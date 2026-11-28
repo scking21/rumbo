@@ -36,6 +36,18 @@ With the new tests, 51 of the 213 survivors that still apply fail a test. The 21
 - Across the 207 saved records (1,053 checks, 142 distinct quotes), no validation, unsourced value, check result or problem line changes. The replay of the saved Stop blocks (80 blocks in 57 runs) is identical: no saved reply writes a block as a range with a bare start.
 - Both suites pass, with their output saved.
 
+## Live
+
+0.3.31 ran live after it merged: sonnet, two sessions each of the workshop, launch and unit-price cases, graded as before.
+
+| Case | Graders | Stop blocks | Write holds |
+| --- | --- | --- | --- |
+| 01 workshop, 15 turns | 6/6, 6/6 | 1, 0 | 3, 3 |
+| 02 launch, 15 turns | 6/6, 6/6 | 1, 1 | 3, 3 |
+| 09 unit-price budget, 1 turn | 2/2, 2/2 | 0, 0 | 0, 0 |
+
+Every grader passed. The holds are within what sonnet's earlier runs of these cases had: the launch case had 3 in each of 0.3.26's three runs, and the workshop case 1 to 3 since 0.3.21. The three Stop blocks each named a date the agent worked out itself and marked as its calculation, such as an insurance proof due 09-23, ten days before an October 3 event. The reply had not yet told the user, and the next turn did. Replaying them, 0.3.26's reader blocks the same three replies, so they come from what the agent wrote, not from this release's readers. The sessions logged no gate error and no traceback. Their error tool results are the holds themselves and `check` exiting 1 on the open problems it reports.
+
 ## Verification and rollback
 
 ```sh
