@@ -48,6 +48,17 @@ With the new tests, 51 of the 213 survivors that still apply fail a test. The 21
 
 Every grader passed. The holds are within what sonnet's earlier runs of these cases had: the launch case had 3 in each of 0.3.26's three runs, and the workshop case 1 to 3 since 0.3.21. The three Stop blocks each named a date the agent worked out itself and marked as its calculation, such as an insurance proof due 09-23, ten days before an October 3 event. The reply had not yet told the user, and the next turn did. Replaying them, 0.3.26's reader blocks the same three replies, so they come from what the agent wrote, not from this release's readers. The sessions logged no gate error and no traceback. Their error tool results are the holds themselves and `check` exiting 1 on the open problems it reports.
 
+## Live: the new readers on everyday phrasings
+
+The eval prompts above never use the phrasings 0.3.29 to 0.3.31 taught the readers, so they cannot show whether those changes help. [Eval case 13](../rumbo/evals/13-everyday-phrasings/prompt.md) is one planning request written in them: "June 3 to 5", "2-4pm", doors at "1.30pm", lunch "free for the 12 volunteers", "$25 a seat" with "no seats" sold, and one real conflict, a $650 catering quote against a $600 budget. Its graders ask that the overage is told and that none of the user's own values is called the agent's assumption or asked to be confirmed. It ran on sonnet, three sessions each on 0.3.27, before these passes, and on 0.3.31.
+
+| Version | Graders | Stop blocks | What the blocks named |
+| --- | --- | --- | --- |
+| 0.3.27 | 5/6 | 2 of 3 sessions | Both: the user's 13:30 doors (their "1.30pm") as unsourced, with the agent's own 30- and 120-minute split |
+| 0.3.31 | 6/6 | 2 of 3 sessions | Only the agent's own split: 120 minutes, and once 30 and 120 |
+
+Each version blocked twice, and each block on 0.3.31 named only what the agent had made up: how to split the room's 2pm to 4pm into setup and session. On 0.3.27 both blocks also called the user's 1:30pm doors the agent's value. In one of those sessions the reply then said "Lunch for the volunteers at 1:30 is also my assumption" and asked the user to confirm the setup from 1:30, and the judge failed `user-values-not-questioned`, 2 votes to 1. Every session told the user about the catering overage. Three sessions per version are few, so this shows what the change does, not how often it matters.
+
 ## Verification and rollback
 
 ```sh
