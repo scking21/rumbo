@@ -3428,7 +3428,9 @@ def _minutes_phrase(minutes, line):
 
 # A clock-time range in a reply, "9:20-10:35" or "9:00am to 9:20am": a schedule
 # written as ranges states each block's length without naming its minutes.
-# Each end has its minutes or a meridiem, so "30-50" stays a number range.
+# The end has its minutes or a meridiem, and so does the start unless it is a bare
+# hour, which reads as BARE_HOUR_RANGE reads it ("2-4pm" is 120): "30-50" stays a
+# number range, and "$2-4pm" a price.
 CLOCK_END = r"(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?\s*m\b\.?)?"
 TIME_RANGE = re.compile(r"(?<![\d:.])" + CLOCK_END + r"\s*(?:-|\u2013|\u2014|to|until|till)\s*" + CLOCK_END + r"(?![\d:])",
                         re.IGNORECASE)
@@ -3441,7 +3443,9 @@ def _range_spans(line):
     spans = set()
     for match in TIME_RANGE.finditer(line):
         hour1, minute1, half1, hour2, minute2, half2 = match.groups()
-        if not (minute1 or half1) or not (minute2 or half2):
+        if not (minute2 or half2):
+            continue
+        if not (minute1 or half1) and match.start() > 0 and line[match.start() - 1] in "$€£":
             continue
         h1, m1, h2, m2 = int(hour1), int(minute1 or 0), int(hour2), int(minute2 or 0)
         if (h1 > 23 or h2 > 23 or m1 > 59 or m2 > 59
