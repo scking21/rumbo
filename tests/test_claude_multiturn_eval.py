@@ -2,8 +2,11 @@
 
 The stand-in answers each turn with a fixed reply and keeps a transcript where
 the real CLI does, and answers the judge with PASS when the text it is shown
-holds that reply. HOME points at a temporary folder, so nothing touches the
-real ~/.claude.
+holds that reply. It numbers new sessions s1, s2, ..., logs each call's
+arguments to ~/calls.jsonl, and while ~/limit-once exists answers the turn
+"When does it end?" with a usage limit once, after the prompt has reached the
+transcript. HOME points at a temporary folder, so nothing touches the real
+~/.claude.
 """
 import json
 import os
@@ -19,18 +22,34 @@ STAND_IN = textwrap.dedent('''\
     #!/usr/bin/env python3
     import json, os, re, sys
     args = sys.argv[1:]
+    home = os.path.expanduser("~")
+    os.makedirs(home, exist_ok=True)
+    with open(os.path.join(home, "calls.jsonl"), "a") as handle:
+        handle.write(json.dumps(args) + "\\n")
     if "--tools" in args:
         prompt = sys.stdin.read()
-        verdict = "PASS" if "[reply in turn" in prompt and "16:50" in prompt else "FAIL"
+        if "ONLY-TURN-2" in prompt:
+            verdict = "PASS" if "[reply in turn 2]" in prompt and "[reply in turn 1]" not in prompt else "FAIL"
+        else:
+            verdict = "PASS" if "[reply in turn" in prompt and "16:50" in prompt else "FAIL"
         print(json.dumps({"type": "result", "is_error": False, "result": verdict}))
         sys.exit()
     turn = args[args.index("-p") + 1]
-    session = args[args.index("--resume") + 1] if "--resume" in args else "stand-in-session"
     slug = re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(os.getcwd()))
     folder = os.path.expanduser("~/.claude/projects/" + slug)
     os.makedirs(folder, exist_ok=True)
+    if "--resume" in args:
+        session = args[args.index("--resume") + 1]
+    else:
+        session = "s%d" % (len([name for name in os.listdir(folder) if name.endswith(".jsonl")]) + 1)
     with open(os.path.join(folder, session + ".jsonl"), "a") as handle:
         handle.write(json.dumps({"type": "user", "message": {"role": "user", "content": turn}}) + "\\n")
+        flag = os.path.join(home, "limit-once")
+        if os.path.exists(flag) and turn == "When does it end?":
+            os.remove(flag)
+            print(json.dumps({"type": "result", "is_error": True, "result": "Claude AI usage limit reached",
+                              "session_id": session}))
+            sys.exit(1)
         handle.write(json.dumps({"type": "assistant", "message": {"role": "assistant", "content": [
             {"type": "text", "text": "That agenda ends at 16:50, past your 16:15 stop."}]}}) + "\\n")
     print(json.dumps({"type": "result", "is_error": False, "result": "ok", "session_id": session,
@@ -190,6 +209,101 @@ class RunnerTests(unittest.TestCase):
         blocks, naming, holds = claude_multiturn_eval.read_session(transcript)
         self.assertEqual((blocks, naming), ([], []))
         self.assertEqual(holds, [(2, reason)])
+
+    def calls(self):
+        with open(os.path.join(self.tmp.name, "home", "calls.jsonl"), encoding="utf-8") as handle:
+            return [json.loads(line) for line in handle if line.strip()]
+
+    def turn_calls(self):
+        return [args for args in self.calls() if "--tools" not in args]
+
+    def test_a_new_session_paragraph_starts_a_fresh_session_in_the_same_project(self):
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("---\nmax_turns: 5\n---\nPlan the afternoon.\n\n[new session]\n\nWhen does it end?\n")
+        with open(os.path.join(self.case, "graders", "second-turn-only.md"), "w") as handle:
+            handle.write(GRADER.replace("weight: 1", "turns: [2]\nweight: 1").replace(
+                "PASS only if", "ONLY-TURN-2. PASS only if"))
+        done = self.runner("--allow-shell", "--grade", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (2, ["s1", "s2"], None))
+        self.assertAlmostEqual(row["cost"], 0.02)
+        first, second = self.turn_calls()
+        self.assertNotIn("--resume", second)
+        self.assertEqual(second[second.index("-p") + 1], "When does it end?")
+        with open(row["transcript"], encoding="utf-8") as handle:
+            self.assertEqual(len(handle.readlines()), 4)
+        # Turn 2 is the second session's; a grader on it sees that turn's reply only.
+        self.assertEqual(row["graders"], {"says-the-end": "PASS", "second-turn-only": "PASS"})
+
+    def test_a_usage_limit_ends_the_session_unless_the_runner_waits_and_continues(self):
+        os.makedirs(os.path.join(self.tmp.name, "home"), exist_ok=True)
+        open(os.path.join(self.tmp.name, "home", "limit-once"), "w").close()
+        done = self.runner("--allow-shell", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("INCOMPLETE (turn 2: Claude AI usage limit reached)", done.stdout)
+        open(os.path.join(self.tmp.name, "home", "limit-once"), "w").close()
+        out = os.path.join(self.tmp.name, "waited")
+        done = self.runner("--allow-shell", "--grade", "--wait-on-limit", "1", "--limit-poll", "0", "--out", out,
+                           self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        with open(os.path.join(out, "summary.json"), encoding="utf-8") as handle:
+            row = json.load(handle)["sessions"][0]
+        self.assertEqual((row["turns"], row["failure"], row["graders"]), (2, None, {"says-the-end": "PASS"}))
+        sent = [args[args.index("-p") + 1] for args in self.turn_calls()[-3:]]
+        # The prompt had reached the session, so the runner asks it to continue.
+        self.assertEqual(sent, ["Plan the afternoon.", "When does it end?", "Please continue from where you left off."])
+        with open(os.path.join(out, "agenda-1", "progress.jsonl"), encoding="utf-8") as handle:
+            notes = [json.loads(line) for line in handle]
+        self.assertEqual([(n["turn"], n["attempt"], n["sent"], n["wait"]) for n in notes],
+                         [(1, 1, "turn", None), (2, 1, "turn", 0), (2, 2, "continue", None)])
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import claude_multiturn_eval
+        # The continue is not a turn of its own: its reply is turn 2's.
+        self.assertEqual(claude_multiturn_eval.replies(row["transcript"]).count("[reply in turn 2]"), 1)
+
+    def test_no_plugin_runs_the_sessions_without_one(self):
+        done = self.runner("--allow-shell", "--no-plugin", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIsNone(self.summary()["plugin"])
+        self.assertTrue(all("--plugin-dir" not in args for args in self.turn_calls()))
+        done = self.runner("--allow-shell", "--out", os.path.join(self.tmp.name, "with"), self.case)
+        self.assertTrue(all("--plugin-dir" in args for args in self.turn_calls()[-2:]))
+
+    def test_the_wait_after_a_limit_runs_to_the_reset_the_message_names(self):
+        import datetime
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        from claude_multiturn_eval import limit_wait
+        sunday = datetime.datetime(2026, 11, 29, 13, 0, tzinfo=datetime.timezone.utc)
+        self.assertEqual(limit_wait("Claude AI usage limit reached|%d" % (sunday.timestamp() + 3600), 900, sunday), 3720)
+        self.assertEqual(limit_wait("You've hit your limit \u00b7 resets 3pm (UTC)", 900, sunday), 7320)
+        self.assertEqual(limit_wait("5-hour limit reached \u2219 resets 1:30pm (UTC)", 900, sunday), 1920)
+        self.assertEqual(limit_wait("resets 12pm (UTC)", 900, sunday), 23 * 3600 + 120)
+        self.assertEqual(limit_wait("Weekly limit reached \u2219 resets Mon 9am (UTC)", 900, sunday), 20 * 3600 + 120)
+        self.assertEqual(limit_wait("resets 9am (America/New_York)", 900, sunday), 1 * 3600 + 120)
+        # No reset named, or not a clock time: try again after the poll.
+        self.assertEqual(limit_wait("Claude AI usage limit reached", 900, sunday), 900)
+        self.assertEqual(limit_wait("resets 13pm (UTC)", 60, sunday), 60)
+
+    def test_a_compaction_summary_is_not_a_turn(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import claude_multiturn_eval
+        transcript = os.path.join(self.tmp.name, "compacted.jsonl")
+        entries = [
+            {"type": "user", "message": {"role": "user", "content": "Plan the offsite."}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "First."}]}},
+            {"type": "system", "subtype": "compact_boundary"},
+            {"type": "user", "isCompactSummary": True, "message": {"role": "user", "content":
+                "This session is being continued from a previous conversation that ran out of context."}},
+            {"type": "user", "message": {"role": "user", "content": "Write plan.md."}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Second."}]}},
+        ]
+        with open(transcript, "w", encoding="utf-8") as handle:
+            for entry in entries:
+                handle.write(json.dumps(entry) + "\n")
+        self.assertEqual(claude_multiturn_eval.replies(transcript),
+                         "[reply in turn 1]\nFirst.\n\n[reply in turn 2]\nSecond.")
+        self.assertEqual(claude_multiturn_eval.replies(transcript, {2}), "[reply in turn 2]\nSecond.")
 
     def test_regrade_takes_only_the_run_directory(self):
         for args in (["--regrade", self.out, self.case], ["--regrade", self.out, "--out", self.out]):
