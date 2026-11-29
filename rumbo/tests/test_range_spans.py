@@ -63,6 +63,20 @@ class QuotedRangeTests(unittest.TestCase):
             with self.subTest(quote=quote, minutes=minutes):
                 self.assertFalse(record._is_minutes_sourced(minutes, quote))
 
+    def test_words_after_the_end_give_its_half(self):
+        # Review of 0.3.32: "in the morning" after the end was ignored, and the
+        # shorter reading of "9:00pm to 10:00" sourced an invented 60 minutes.
+        for quote in ("The shift runs 9:00pm to 10:00 in the morning.", "The shift runs 9:00pm to 10:00a."):
+            with self.subTest(quote=quote):
+                self.assertEqual(record._range_spans(quote), {780})
+                self.assertTrue(record._is_minutes_sourced(780, quote))
+                self.assertFalse(record._is_minutes_sourced(60, quote))
+        self.assertEqual(record._range_spans("Doors 9:00am to 10:00 in the morning."), {60})
+        self.assertEqual(record._range_spans("The bar runs 9:00pm to 1:00p."), {960})
+        shift = document("The shift runs 9:00pm to 10:00 in the morning.", start="21:00", segments_min=[60],
+                         end="10:00", end_next_day=True)
+        self.assertEqual([label for label, _r, _v in record._unsourced(shift, shift["checks"][0])], ["segments_min 60"])
+
     def test_a_range_is_read_within_one_line(self):
         # A check's quotes are joined by line breaks, so two quotes never make one range.
         self.assertFalse(record._is_minutes_sourced(60, "Lunch starts at 12:00\nto 13:00 is free time"))

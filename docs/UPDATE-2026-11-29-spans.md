@@ -20,16 +20,17 @@ Two things were wrong. The source check read a segment's minutes only from a dur
 ## What changed
 
 - **A range the user writes sources its length.** A `segments_min` value is sourced by a clock-time range in the quote that spans it, read within one line as a reply's range is read: "15:45 to 16:45" and "12-1pm" source 60, "2-4pm" 120, "9pm to 1am" 240. What is not two clock times sources no length: "June 3-5", "9 to 5", "3-5 hours", "30-50 people", "$2-4pm".
+- **Words after a range's end give its half.** "in the morning" or a lone "a" or "p" after the end set its half of the day, as they do for a single time: "9:00pm to 10:00 in the morning" spans 780 minutes. Before, the reader took the shorter reading, 60, which in a quote would have sourced an invented 60-minute segment (found in review). The reply reader shares this reading.
 - **Only the range's own span.** A segment between two of the user's times that no single range joins, such as the 180 minutes from a 9:00 start to a 12:00 lunch, stays the agent's calculation. A rule that sourced every segment between two user-given times was tried and dropped. It contradicts 0.3.25, which treats a value worked out from the user's words as the agent's. It also lets a check pass when the agent stretches an activity to fill a slot the user gave, even if the user said the activity takes longer. And it broke about a hundred tests that pin the duration reader, because their windows began and ended at the user's times.
 - **The block asks for a calculation to be called one.** Its closing instruction now reads: "say which values are your assumptions and ask the user to confirm them, and call a value you worked out from the user's own values your calculation, saying from which, without asking them to confirm it". The gate already reads "my calculation" as calling a value the agent's own, so a reply such as "The 180-minute morning and the 240-minute afternoon are my calculation, from your 9:00 start, your 12-1pm lunch and your 17:00 end" passes. The skill says the same.
 
 ## Evidence
 
-- `rumbo/tests/test_range_spans.py` holds 6 tests: the ranges that source a length and those that do not; a range read within one line, so two quotes never make one; the long run's schedule check, where the lunch is now sourced and the morning and afternoon are not; a span sourcing a segment wherever the check puts it; and the block's new request, with a reply that answers it.
+- `rumbo/tests/test_range_spans.py` holds 7 tests: the ranges that source a length and those that do not; words after the end that give its half; a range read within one line, so two quotes never make one; the long run's schedule check, where the lunch is now sourced and the morning and afternoon are not; a span sourcing a segment wherever the check puts it; and the block's new request, with a reply that answers it.
 - In `rumbo/tests/test_math_phrasings.py`, 7 cases quoted ", 9:00 to 11:00" for a window and tested a phrase against 120 minutes. That range now sources 120, so those cases quote ", 9:00 to 12:00" and still test their phrase.
 - Across the 223 saved final records (1,257 checks), 24 values in 24 checks of 10 records become sourced, each the length of a range the user wrote: case 13's "2-4pm" (120), and in the long run's records "12-1pm" and "12:30 to 1:30" (60), the closing panel's "16:15 to 17:15", "15:45 to 16:45" and "16:00 to 17:00" (60), "9:00 to 9:30" (30) and "9:00 to 10:30" (90). None becomes unsourced, no check's result changes, and 5 checks no longer report a problem.
-- The replay of the 88 saved Stop blocks is unchanged: the reply reader is the same.
-- Both suites pass: the adapter's 542 tests, and the repository's.
+- The replay of the 88 saved Stop blocks is unchanged: no saved reply writes a range with "in the morning" or a lone "a" or "p" after its end.
+- Both suites pass: the adapter's 543 tests, and the repository's 463.
 
 ## Verification and rollback
 

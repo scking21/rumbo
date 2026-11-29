@@ -3478,6 +3478,12 @@ def _range_spans(line):
         hour1, minute1, half1, hour2, minute2, half2 = match.groups()
         if not (minute2 or half2):
             continue
+        # Words after the end name its half as they do a time's ("10:00 in the
+        # morning", "10:00a"), so "9:00pm to 10:00 in the morning" is 780 minutes,
+        # never the shorter 60 (review of 0.3.32).
+        after = None if half2 else HALF_OF_DAY.match(line, match.end())
+        if after and 1 <= int(hour2) <= 12:
+            half2 = "a" if re.match(r"\s*(?:[Aa]|in\s)", after.group(0)) else "p"
         if not (minute1 or half1) and match.start() > 0 and line[match.start() - 1] in "$€£":
             continue
         h1, m1, h2, m2 = int(hour1), int(minute1 or 0), int(hour2), int(minute2 or 0)
