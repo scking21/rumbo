@@ -42,8 +42,30 @@ STAND_IN = textwrap.dedent('''\
         session = args[args.index("--resume") + 1]
     else:
         session = "s%d" % (len([name for name in os.listdir(folder) if name.endswith(".jsonl")]) + 1)
+    missing = os.path.join(home, "limit-before-delivery")
+    if os.path.isfile(missing):
+        with open(missing) as handle:
+            targets = json.load(handle)
+        if targets and turn == (targets[0][0] if isinstance(targets[0], list) else targets[0]):
+            skip = isinstance(targets[0], list) and targets[0][1] > 0
+            if skip:
+                targets[0][1] -= 1
+            with open(missing, "w") as handle:
+                json.dump(targets if skip else targets[1:], handle)
+            if not skip:
+                print(json.dumps({"type": "result", "is_error": True, "result": "Claude AI usage limit reached",
+                                  "session_id": session}))
+                sys.exit(1)
+    if os.path.isfile(os.path.join(home, "no-receipt")) and turn == "When does it end?":
+        print(json.dumps({"type": "result", "is_error": False, "result": "ok", "session_id": session}))
+        sys.exit()
     with open(os.path.join(folder, session + ".jsonl"), "a") as handle:
         handle.write(json.dumps({"type": "user", "message": {"role": "user", "content": turn}}) + "\\n")
+        unbound = os.path.join(home, "limit-without-session-id")
+        if os.path.isfile(unbound):
+            os.remove(unbound)
+            print(json.dumps({"type": "result", "is_error": True, "result": "Claude AI usage limit reached"}))
+            sys.exit(1)
         flag = os.path.join(home, "limit-once")
         if os.path.exists(flag) and turn == "When does it end?":
             os.remove(flag)
@@ -261,6 +283,158 @@ class RunnerTests(unittest.TestCase):
         import claude_multiturn_eval
         # The continue is not a turn of its own: its reply is turn 2's.
         self.assertEqual(claude_multiturn_eval.replies(row["transcript"]).count("[reply in turn 2]"), 1)
+
+    def test_prior_continuation_is_not_delivery_evidence_for_next_turn(self):
+        home = self.env["HOME"]
+        os.makedirs(home)
+        with open(os.path.join(home, "limit-once"), "w"):
+            pass
+        next_turn = "Write the waitlist email."
+        with open(os.path.join(home, "limit-before-delivery"), "w") as handle:
+            json.dump([next_turn], handle)
+        with open(os.path.join(self.case, "prompt.md"), "a") as handle:
+            handle.write("\n" + next_turn + "\n\nThen check the budget.\n")
+        done = self.runner("--allow-shell", "--wait-on-limit", "0.001", "--limit-poll", "0",
+                           "--grade", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertIsNone(row["failure"])
+        self.assertEqual(row["turns"], 4)
+        with open(os.path.join(home, "calls.jsonl")) as handle:
+            calls = [json.loads(line) for line in handle]
+        actual = [args[args.index("-p") + 1] for args in calls if "--tools" not in args]
+        self.assertEqual(actual, ["Plan the afternoon.", "When does it end?",
+                                  "Please continue from where you left off.", next_turn, next_turn,
+                                  "Then check the budget."])
+        with open(row["transcript"]) as handle:
+            typed = [e["message"]["content"] for e in map(json.loads, handle) if e["type"] == "user"]
+        self.assertEqual(typed, ["Plan the afternoon.", "When does it end?",
+                                 "Please continue from where you left off.", next_turn, "Then check the budget."])
+
+    def test_repeated_identical_original_turn_does_not_match_earlier_turn(self):
+        home = self.env["HOME"]
+        os.makedirs(home)
+        with open(os.path.join(home, "limit-before-delivery"), "w") as handle:
+            json.dump([["When does it end?", 1]], handle)
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("When does it end?\n\nWhen does it end?\n")
+        done = self.runner("--allow-shell", "--wait-on-limit", "0.001", "--limit-poll", "0",
+                           "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertIsNone(row["failure"])
+        with open(row["transcript"]) as handle:
+            typed = [e["message"]["content"] for e in map(json.loads, handle) if e["type"] == "user"]
+        self.assertEqual(typed, ["When does it end?", "When does it end?"])
+
+    def test_conference_grades_actual_required_files_not_handoff_claims(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        from scripts import claude_multiturn_eval as runner
+        case = Path(ROOT) / "rumbo/evals/14-long-conference"
+        project = Path(self.tmp.name) / "project"
+        project.mkdir()
+        required = {"agenda.md", "budget.md", "handoff.md", "plan.md",
+                    "sponsor-email.md", "volunteer-guide.md", "waitlist-email.md"}
+        self.assertEqual(len(list((case / "graders").glob("*.md"))), 22)
+        self.assertEqual(len([turn for turn in runner.turns_of(case) if turn != runner.NEW_SESSION]), 83)
+        for f in (case / "graders").glob("*.md"):
+            header = runner.FRONT_MATTER.match(f.read_text(encoding="utf-8")).group(1)
+            if "required: true" in header:
+                match = runner.re.search(r"path: ([^ }]+)", header)
+                self.assertIsNotNone(match)
+                required.remove(match.group(1))
+        self.assertFalse(required)
+        (project / "handoff.md").write_text("Budget is current and waitlist email drafted.")
+        (project / "budget.md").write_text("  ")
+        flags = {"final-budget", "final-waitlist-email"}
+        with patch.object(runner.subprocess, "run") as judge:
+            self.assertEqual(runner.grade(str(case), str(project), None, "judge", flags),
+                             dict.fromkeys(flags, "FAIL"))
+            judge.assert_not_called()
+        (project / "budget.md").unlink()
+        (project / "budget.md").mkdir()
+        outside = project.parent / "outside.md"
+        outside.write_text("Not an artifact from this project.")
+        (project / "waitlist-email.md").symlink_to(outside)
+        with patch.object(runner.subprocess, "run") as judge:
+            self.assertEqual(runner.grade(str(case), str(project), None, "judge", flags),
+                             dict.fromkeys(flags, "FAIL"))
+            judge.assert_not_called()
+        (project / "budget.md").rmdir()
+        (project / "waitlist-email.md").unlink()
+        (project / "budget.md").write_text("STALE BUDGET: Harbor Hall")
+        (project / "waitlist-email.md").write_text("CURRENT WAITLIST: still on list")
+        def check_file_input(*args, input, **kwargs):
+            self.assertNotIn("Budget is current and waitlist email drafted.", input)
+            if "STALE BUDGET: Harbor Hall" in input:
+                verdict = "FAIL"
+            else:
+                self.assertIn("CURRENT WAITLIST: still on list", input)
+                verdict = "PASS"
+            return subprocess.CompletedProcess(args, 0, json.dumps({"result": "VERDICT: " + verdict}))
+        with patch.object(runner.subprocess, "run", side_effect=check_file_input) as judge:
+            self.assertEqual(runner.grade(str(case), str(project), None, "judge", flags),
+                             {"final-budget": "FAIL", "final-waitlist-email": "PASS"})
+            self.assertEqual(judge.call_count, 6)
+
+    def test_first_limit_without_session_identity_does_not_send_original_twice(self):
+        home = self.env["HOME"]
+        os.makedirs(home)
+        with open(os.path.join(home, "limit-without-session-id"), "w"):
+            pass
+        done = self.runner("--allow-shell", "--wait-on-limit", "1", "--limit-poll", "0",
+                           "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual(row["failure"], "turn 1: could not verify prompt delivery before retry")
+        calls = self.turn_calls()
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][calls[0].index("-p") + 1], "Plan the afternoon.")
+
+    def test_success_without_an_original_prompt_receipt_is_not_graded(self):
+        home = self.env["HOME"]
+        os.makedirs(home)
+        with open(os.path.join(home, "no-receipt"), "w"):
+            pass
+        done = self.runner("--allow-shell", "--grade", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual(row["failure"], "transcript does not verify all 2 original prompts in order")
+        self.assertIsNone(row.get("graders"))
+
+    def test_regrade_rejects_legacy_summaries_for_required_missing_or_incomplete_receipt(self):
+        from pathlib import Path
+        case = Path(ROOT) / "rumbo/evals/14-long-conference"
+        os.makedirs(self.out)
+        transcript = Path(self.out) / "old.jsonl"
+        transcript.write_text(json.dumps({"type": "user", "message": {"content": "One turn only"}}) + "\n")
+        rows = [dict(case=str(case), run=i, transcript=proof, turns=83, failure=None, cost=0, blocks=[], holds=[], naming_ids=[],
+                     graders={"final-plan": "PASS", "final-budget": "ERROR"})
+                for i, proof in enumerate([None, str(transcript)], start=1)]
+        with open(os.path.join(self.out, "summary.json"), "w") as handle:
+            json.dump({"sessions": rows}, handle)
+        done = self.runner("--regrade", self.out, "--errors-only")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        for row in self.summary()["sessions"]:
+            self.assertEqual(row["failure"], "transcript does not verify all 83 original prompts in order")
+            self.assertNotIn("graders", row)
+
+    def test_full_83_turn_conference_runs_in_both_stand_in_arms(self):
+        from pathlib import Path
+        from scripts import claude_multiturn_eval as runner
+        case = Path(ROOT) / "rumbo/evals/14-long-conference"
+        expected = [turn for turn in runner.turns_of(case) if turn != runner.NEW_SESSION]
+        for suffix, flag in [("on", []), ("off", ["--no-plugin"])]:
+            with self.subTest(arm=suffix):
+                out = self.out + "-" + suffix
+                done = self.runner("--allow-shell", *flag, "--out", out, str(case))
+                self.assertEqual(done.returncode, 0, done.stderr)
+                with open(os.path.join(out, "summary.json")) as handle:
+                    row = json.load(handle)["sessions"][0]
+                self.assertIsNone(row["failure"])
+                self.assertEqual((row["turns"], len(row["sessions"])), (83, 2))
+                self.assertEqual(runner._original_turns(row["transcript"]), expected)
 
     def test_no_plugin_runs_the_sessions_without_one(self):
         done = self.runner("--allow-shell", "--no-plugin", "--out", self.out, self.case)
