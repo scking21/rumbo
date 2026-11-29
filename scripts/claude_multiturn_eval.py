@@ -7,26 +7,37 @@ loaded from --plugin-dir, in a fresh project directory under --out. The
 bundled cases are single prompts for `claude plugin eval`; sent one paragraph
 at a time they exercise what only shows across turns: Stop gate blocks,
 records that outlive the decisions behind them, and replies that name record
-ids to the user.
+ids to the user. A paragraph that is exactly `[new session]` ends the
+conversation: the next turn starts a fresh session in the same project, as a
+person coming back another day would, and the run's transcript holds every
+session in order.
 
 This needs a logged-in Claude Code CLI and spends model usage on your account:
 each session is a full conversation (a 15-turn sonnet session cost about
 $0.6 to $1.1 when this was written), and sessions run at once share one usage
 window, so a few in parallel can use it up. A turn that fails, for example on
-a usage limit, ends its session, which is then reported as incomplete. The
-agent under test runs shell commands without asking, so the script refuses to
-run without --allow-shell; run it in a container or VM you can discard.
+a usage limit, ends its session, which is then reported as incomplete. With
+--wait-on-limit HOURS, a turn that hits a usage limit waits instead, until the
+reset the message names (or --limit-poll seconds when it names none), and is
+sent again; when the prompt had already arrived, the session is asked to
+continue. The agent under test runs shell commands without asking, so the
+script refuses to run without --allow-shell; run it in a container or VM you
+can discard. --no-plugin runs the sessions without the plugin, to compare.
 
     python3 scripts/claude_multiturn_eval.py --allow-shell --out /tmp/mt --runs 2 \\
         rumbo/evals/01-workshop-full rumbo/evals/02-launch-full
 
 The summary counts the Stop hook's blocks, the writes the pre-write hook held
 once, the replies that named a record id such as C5 to the user, and each
-session's cost. --grade also runs the case's
-graders: an llm grader judges the file it focuses on (plan.md), or for
-`focus: trace` the assistant's replies, with a judge model and the majority
-of three votes; a file_exists grader globs its path in the project. An
-incomplete session is not graded. Results are small samples; compare arms over several runs.
+session's cost (`total_cost_usd` adds up over a resumed session, so a run's
+cost is the last value of each of its sessions, added). Each session folder
+gets progress.jsonl, a line per attempted turn, to follow a long run. --grade
+also runs the case's graders: an llm grader judges the file it focuses on
+(plan.md), or for `focus: trace` the assistant's replies, or only those to the
+turns in its `turns: [..]` front matter (counted without `[new session]`), with
+a judge model and the majority of three votes; a file_exists grader globs its
+path in the project. An incomplete session is not graded. Results are small
+samples; compare arms over several runs.
 
 --regrade DIR grades the complete sessions of an earlier run again with each
 case's current graders, as a run with --grade would, without running any
@@ -41,6 +52,7 @@ DIR/summary.json gets its new row.
 """
 import argparse
 import concurrent.futures
+import datetime
 import glob
 import json
 import os
@@ -48,77 +60,206 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 TOOLS = ["Bash", "Read", "Write", "Edit", "Skill", "Glob", "Grep"]
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 RECORD_ID = re.compile(r"\b[CI]\d+\b")
+NEW_SESSION = "[new session]"
+# What the runner sends when a turn it waited for had already reached the session.
+CONTINUE = "Please continue from where you left off."
+LIMITED = re.compile(r"usage limit|limit reached|hit your (?:\w+ )?limit|rate.?limit|overloaded|"
+                     r"API Error:?\s*(?:429|529)", re.I)
 
 
 def turns_of(case):
-    text = open(os.path.join(case, "prompt.md"), encoding="utf-8").read()
+    with open(os.path.join(case, "prompt.md"), encoding="utf-8") as handle:
+        text = handle.read()
     return [part.strip() for part in FRONT_MATTER.sub("", text).split("\n\n") if part.strip()]
 
 
-def run_session(case, plugin, model, out, timeout=900):
+def limit_wait(text, poll, moment=None):
+    """Seconds to wait after a usage limit: until the reset the message names, plus two minutes, else poll.
+
+    The CLI names the reset as a Unix time after "|", or as a clock time such as
+    "resets 3pm" or "resets Mon 9:30am", in the zone it names in brackets or else
+    this machine's.
+    """
+    moment = moment or datetime.datetime.now(datetime.timezone.utc)
+    epoch = re.search(r"\|(\d{10})\b", text)
+    if epoch:
+        return max(60.0, int(epoch.group(1)) - moment.timestamp() + 120)
+    clock = re.search(r"resets?\s+(?:at\s+|on\s+)?(?:(mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?"
+                      r"(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b", text, re.I)
+    if not clock or int(clock.group(2)) > 12 or int(clock.group(3) or 0) > 59:
+        return float(poll)
+    zone = moment.astimezone().tzinfo
+    named = re.search(r"\(([A-Za-z_]+(?:/[A-Za-z_]+)+|UTC)\)", text)
+    if named:
+        try:
+            import zoneinfo
+            zone = zoneinfo.ZoneInfo(named.group(1))
+        except (ImportError, ValueError, KeyError, OSError):
+            pass
+    local = moment.astimezone(zone)
+    hour = int(clock.group(2)) % 12 + (12 if clock.group(4).lower() == "p" else 0)
+    target = local.replace(hour=hour, minute=int(clock.group(3) or 0), second=0, microsecond=0)
+    if clock.group(1):
+        day = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].index(clock.group(1).lower()[:3])
+        target += datetime.timedelta(days=(day - target.weekday()) % 7)
+    while target <= local:
+        target += datetime.timedelta(days=7 if clock.group(1) else 1)
+    return max(60.0, (target - local).total_seconds() + 120)
+
+
+def _original_turns(transcript):
+    """Exact original prompt sequence or None if the receipt is unreadable."""
+    try:
+        with open(transcript, encoding="utf-8") as handle:
+            entries = [json.loads(line) for line in handle]
+        return [text.strip() for entry in entries
+                if (text := _typed(entry)) and text.strip() != CONTINUE]
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError, AttributeError, TypeError):
+        return None
+
+
+def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900):
     project = os.path.join(out, "project")
     os.makedirs(project, exist_ok=True)
     env = dict(os.environ, RUMBO_STATE_DIR=os.path.join(out, "state"))
-    session, costs, failure = None, [], None
+    slug = re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(project))
+
+    def transcript_of(name):
+        return os.path.expanduser("~/.claude/projects/%s/%s.jsonl" % (slug, name))
+
+    # One session per conversation: [new session] starts the next one.
+    session, sessions, costs, failure, number, done_turns = None, [None], {}, None, 0, 0
+    progress = os.path.join(out, "progress.jsonl")
+    delivered, expected = [], []
     for turn in turns_of(case):
-        command = ["claude", "-p", turn, "--model", model, "--plugin-dir", plugin, "--output-format", "json",
-                   "--allowedTools", *TOOLS, "--disallowedTools", "WebFetch", "WebSearch", "Agent", "Task"]
-        if session:
-            command += ["--resume", session]
-        number = len(costs) + 1
-        try:
-            done = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout)
-        except subprocess.TimeoutExpired:
-            failure = "turn %d: no result within %d s" % (number, timeout)
+        if turn == NEW_SESSION:
+            if sessions[-1] is not None:
+                sessions.append(None)
+            session, delivered = None, []
+            continue
+        number += 1
+        expected.append(turn)
+        text, waited, attempt = turn, 0.0, 0
+        while True:
+            attempt += 1
+            command = ["claude", "-p", text, "--model", model]
+            if plugin:
+                command += ["--plugin-dir", plugin]
+            command += ["--output-format", "json", "--allowedTools", *TOOLS,
+                        "--disallowedTools", "WebFetch", "WebSearch", "Agent", "Task"]
+            if session:
+                command += ["--resume", session]
+            failure, result, started = None, {}, time.time()
+            try:
+                done = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout)
+            except subprocess.TimeoutExpired:
+                failure = "turn %d: no result within %d s" % (number, timeout)
+            except OSError as error:
+                failure = "turn %d: could not run claude: %s" % (number, error)
+            else:
+                try:
+                    result = json.loads(done.stdout)
+                except ValueError:
+                    failure = "turn %d: claude -p printed no result: %s" % (number, (done.stderr or done.stdout)[-300:])
+                if not isinstance(result, dict):
+                    failure, result = failure or "turn %d: claude -p printed no result" % number, {}
+                if result.get("session_id"):
+                    session = sessions[-1] = result["session_id"]
+                if result.get("is_error"):
+                    failure = "turn %d: %s" % (number, str(result.get("result"))[:200])
+            pause = None
+            if failure and wait_hours and LIMITED.search(failure) and waited < wait_hours * 3600:
+                pause = min(limit_wait(failure, poll), wait_hours * 3600 - waited)
+            note = {"turn": number, "attempt": attempt, "sent": "turn" if text == turn else "continue",
+                    "session": session, "seconds": round(time.time() - started, 1),
+                    "cost": result.get("total_cost_usd"), "failure": failure, "wait": pause and round(pause)}
+            try:
+                with open(progress, "a", encoding="utf-8") as handle:
+                    handle.write(json.dumps(note) + "\n")
+            except OSError:
+                pass
+            if pause is None:
+                break
+            # Check the exact original prompt at this ordinal in this session.
+            # A previous continuation or identical earlier prompt proves nothing.
+            # Without a session identity the failed call might still have written
+            # the original to a newly created transcript. Do not send it again.
+            observed = _original_turns(transcript_of(session)) if session else None
+            if observed == delivered + [turn]:
+                text = CONTINUE
+            elif observed == delivered:
+                text = turn
+            else:
+                failure = "turn %d: could not verify prompt delivery before retry" % number
+                break
+            time.sleep(pause)
+            waited += pause
+        if failure:
             break
-        except OSError as error:
-            failure = "turn %d: could not run claude: %s" % (number, error)
-            break
-        try:
-            result = json.loads(done.stdout)
-        except ValueError:
-            failure = "turn %d: claude -p printed no result: %s" % (number, (done.stderr or done.stdout)[-300:])
-            break
-        session = result.get("session_id") or session
-        if result.get("is_error"):
-            failure = "turn %d: %s" % (number, str(result.get("result"))[:200])
-            break
-        costs.append(result.get("total_cost_usd"))
+        delivered.append(turn)
+        done_turns += 1
+        costs[len(sessions)] = result.get("total_cost_usd")
     copy = None
-    if session:
-        slug = re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(project))
-        transcript = os.path.expanduser("~/.claude/projects/%s/%s.jsonl" % (slug, session))
-        if os.path.isfile(transcript):
-            copy = os.path.join(out, "transcript.jsonl")
-            shutil.copy(transcript, copy)
-    return {"session": session, "turns": len(costs), "cost": costs[-1] if costs else None,
-            "failure": failure, "transcript": copy}
+    parts = [transcript_of(name) for name in sessions if name and os.path.isfile(transcript_of(name))]
+    if parts:
+        copy = os.path.join(out, "transcript.jsonl")
+        with open(copy, "w", encoding="utf-8") as target:
+            for part in parts:
+                with open(part, encoding="utf-8") as source:
+                    shutil.copyfileobj(source, target)
+    if not failure and expected:
+        observed = _original_turns(copy) if copy else []
+        if observed != expected:
+            failure = "transcript does not verify all %d original prompts in order" % len(expected)
+    # total_cost_usd adds up over a resumed session: each conversation's last value, added.
+    spent = [cost for cost in costs.values() if isinstance(cost, (int, float))]
+    return {"session": session, "sessions": [name for name in sessions if name], "turns": done_turns,
+            "cost": round(sum(spent), 6) if spent else None, "failure": failure, "transcript": copy}
 
 
-def _is_user_turn(entry):
-    """True for a message the person typed, not a tool result, skill text or hook feedback."""
-    if entry.get("type") != "user" or entry.get("isMeta") or "toolUseResult" in entry:
-        return False
+def _typed(entry):
+    """The text of a message typed into the session, by the person or the runner, else None.
+
+    None for a tool result, skill text, hook feedback or a compaction summary.
+    """
+    if entry.get("type") != "user" or entry.get("isMeta") or entry.get("isCompactSummary") or "toolUseResult" in entry:
+        return None
     content = entry.get("message", {}).get("content")
     text = content if isinstance(content, str) else " ".join(
         block.get("text", "") for block in content or [] if isinstance(block, dict) and block.get("type") == "text")
-    return bool(text) and not text.startswith(("Base directory", "Stop hook feedback"))
+    if not text or text.startswith(("Base directory", "Stop hook feedback")):
+        return None
+    return text
 
 
-def replies(transcript):
-    """What the assistant wrote to the person: every text message, marked with its turn."""
+def _is_user_turn(entry):
+    """True for a case turn the person typed: not a tool result, skill text, hook feedback,
+    a compaction summary or the runner's request to continue after a usage limit."""
+    text = _typed(entry)
+    return bool(text) and text.strip() != CONTINUE
+
+
+def replies(transcript, turns=None):
+    """What the assistant wrote to the person: every text message, marked with its turn.
+
+    With turns, only the messages in those turns (numbered from 1, without [new session]).
+    """
     turn, parts = 0, []
-    for line in open(transcript, encoding="utf-8"):
-        entry = json.loads(line)
-        turn += _is_user_turn(entry)
-        if entry.get("type") == "assistant":
-            for block in entry.get("message", {}).get("content") or []:
-                if block.get("type") == "text" and block.get("text", "").strip():
-                    parts.append("[reply in turn %d]\n%s" % (turn, block["text"].strip()))
+    with open(transcript, encoding="utf-8") as handle:
+        for line in handle:
+            entry = json.loads(line)
+            turn += _is_user_turn(entry)
+            if entry.get("type") == "assistant" and (turns is None or turn in turns):
+                for block in entry.get("message", {}).get("content") or []:
+                    if block.get("type") == "text" and block.get("text", "").strip():
+                        parts.append("[reply in turn %d]\n%s" % (turn, block["text"].strip()))
     return "\n\n".join(parts)
 
 
@@ -129,23 +270,24 @@ def read_session(transcript):
     its lines first: the tool result is an error that starts "PreToolUse:".
     """
     turn, blocks, naming, holds = 0, [], set(), []
-    for line in open(transcript, encoding="utf-8"):
-        entry = json.loads(line)
-        attachment = entry.get("attachment") if isinstance(entry.get("attachment"), dict) else {}
-        turn += _is_user_turn(entry)
-        if attachment.get("hookEvent") == "Stop" and attachment.get("type") == "hook_blocking_error":
-            blocks.append((turn, attachment.get("blockingError", {}).get("blockingError", "")))
-        content = entry.get("message", {}).get("content") if entry.get("type") == "user" else None
-        for block in content if isinstance(content, list) else []:
-            text = block.get("content") if isinstance(block, dict) and block.get("type") == "tool_result" else None
-            if isinstance(text, list):
-                text = " ".join(part.get("text", "") for part in text if isinstance(part, dict))
-            if block.get("is_error") and isinstance(text, str) and text.startswith("PreToolUse:") and "rumbo:" in text:
-                holds.append((turn, text.split(": ", 1)[-1] if ": " in text else text))
-        if entry.get("type") == "assistant":
-            for block in entry.get("message", {}).get("content") or []:
-                if block.get("type") == "text" and RECORD_ID.search(block.get("text", "")):
-                    naming.add(turn)
+    with open(transcript, encoding="utf-8") as handle:
+        for line in handle:
+            entry = json.loads(line)
+            attachment = entry.get("attachment") if isinstance(entry.get("attachment"), dict) else {}
+            turn += _is_user_turn(entry)
+            if attachment.get("hookEvent") == "Stop" and attachment.get("type") == "hook_blocking_error":
+                blocks.append((turn, attachment.get("blockingError", {}).get("blockingError", "")))
+            content = entry.get("message", {}).get("content") if entry.get("type") == "user" else None
+            for block in content if isinstance(content, list) else []:
+                text = block.get("content") if isinstance(block, dict) and block.get("type") == "tool_result" else None
+                if isinstance(text, list):
+                    text = " ".join(part.get("text", "") for part in text if isinstance(part, dict))
+                if block.get("is_error") and isinstance(text, str) and text.startswith("PreToolUse:") and "rumbo:" in text:
+                    holds.append((turn, text.split(": ", 1)[-1] if ": " in text else text))
+            if entry.get("type") == "assistant":
+                for block in entry.get("message", {}).get("content") or []:
+                    if block.get("type") == "text" and RECORD_ID.search(block.get("text", "")):
+                        naming.add(turn)
     return blocks, sorted(naming), holds
 
 
@@ -154,7 +296,8 @@ def grade(case, project, transcript, judge, only=None):
 
     An llm grader whose focus is a file judges that file; any other llm grader
     (focus: trace) judges the assistant's replies. A file_exists grader globs
-    its path in the project. With only, just the graders it names are graded,
+    its path in the project. An LLM file grader with required: true fails on a
+    missing or blank file. With only, just the graders it names are graded,
     and their votes join the ones saved earlier.
     """
     verdicts, all_votes = {}, {}
@@ -163,7 +306,8 @@ def grade(case, project, transcript, judge, only=None):
         key = name[:-3]
         if only is not None and key not in only:
             continue
-        text = open(os.path.join(folder, name), encoding="utf-8").read()
+        with open(os.path.join(folder, name), encoding="utf-8") as handle:
+            text = handle.read()
         meta = FRONT_MATTER.match(text)
         header = meta.group(1) if meta else ""
         kind = (re.search(r"^type:\s*(\S+)", header, re.M) or [None, None])[1]
@@ -180,13 +324,25 @@ def grade(case, project, transcript, judge, only=None):
             verdicts[key] = "SKIPPED"
             continue
         focus = re.search(r"^focus:\s*\{[^}]*source:\s*file[^}]*path:\s*([^\s},]+)", header, re.M)
+        required = focus and re.search(r"^required:\s*true\s*$", header, re.M | re.I)
         if focus:
             target = os.path.join(project, focus.group(1))
-            document = open(target, encoding="utf-8").read() if os.path.isfile(target) else ""
+            root, resolved = os.path.realpath(project), os.path.realpath(target)
+            if os.path.commonpath((root, resolved)) != root or not os.path.isfile(target):
+                document = ""
+            else:
+                try:
+                    with open(resolved, encoding="utf-8") as handle:
+                        document = handle.read()
+                except (OSError, UnicodeError):
+                    verdicts[key] = "FAIL" if required else "ERROR"
+                    continue
         else:
-            document = replies(transcript) if transcript else ""
+            wanted = re.search(r"^turns:\s*\[([^\]]*)\]", header, re.M)
+            turns = {int(number) for number in re.findall(r"\d+", wanted.group(1))} if wanted else None
+            document = replies(transcript, turns) if transcript else ""
         if not document.strip():
-            verdicts[key] = "MISSING"
+            verdicts[key] = "FAIL" if required else "MISSING"
             continue
         prompt = "%s\n\n<document>\n%s\n</document>\n\n%s" % (FRONT_MATTER.sub("", text).strip(), document, VERDICT_ASK)
         votes = []
@@ -259,14 +415,25 @@ def regrade(folder, judge, errors_only=False):
     with open(path, encoding="utf-8") as handle:
         summary = json.load(handle)
     for row in summary["sessions"]:
-        # As in a run: an incomplete session is not graded, while a complete one
-        # without a transcript still is (its trace graders report MISSING).
+        # An incomplete session is never regraded.
         if row.get("failure"):
             continue
         if not os.path.isdir(os.path.join(row["case"], "graders")):
             print("%s run %d: no graders at %s; run --regrade from where the run started" % (
                 os.path.basename(os.path.normpath(row["case"])), row["run"], row["case"]), file=sys.stderr)
             continue
+        # Older summaries can claim completion even if a retry silently dropped a prompt.
+        # Keep the legacy no-transcript behavior only for cases that do not require receipts.
+        with open(os.path.join(row["case"], "prompt.md"), encoding="utf-8") as handle:
+            meta = FRONT_MATTER.match(handle.read())
+        strict = meta and re.search(r"^require_prompt_receipts:\s*true\s*$", meta.group(1), re.M | re.I)
+        transcript = row.get("transcript")
+        if transcript or strict:
+            expected = [turn for turn in turns_of(row["case"]) if turn != NEW_SESSION]
+            if not transcript or _original_turns(transcript) != expected:
+                row["failure"] = "transcript does not verify all %d original prompts in order" % len(expected)
+                row.pop("graders", None)
+                continue
         out = os.path.join(folder, "%s-%d" % (os.path.basename(os.path.normpath(row["case"])), row["run"]))
         if not errors_only:
             row["graders"] = grade(row["case"], os.path.join(out, "project"), row.get("transcript"), judge)
@@ -301,14 +468,14 @@ def report(rows):
             "" if not row["failure"] else ", INCOMPLETE (%s)" % row["failure"]))
 
 
-def run_one(case, n, root, plugin, model, turn_timeout, judge=None):
+def run_one(case, n, root, plugin, model, turn_timeout, judge=None, wait_hours=0.0, poll=900):
     """Run of case number n under root, as a summary row; with judge, a complete session is graded."""
     out = os.path.join(root, "%s-%d" % (os.path.basename(os.path.normpath(case)), n))
     row = dict(case=case, run=n, session=None, turns=0, cost=None, transcript=None, failure=None,
                blocks=[], naming_ids=[], holds=[])
     # One broken session, transcript or judge must not lose the others' results.
     try:
-        row.update(run_session(case, plugin, model, out, turn_timeout))
+        row.update(run_session(case, plugin, model, out, turn_timeout, wait_hours, poll))
         if row["transcript"]:
             blocks, row["naming_ids"], holds = read_session(row["transcript"])
             row["blocks"] = [{"turn": turn, "reason": reason} for turn, reason in blocks]
@@ -324,7 +491,7 @@ def run_one(case, n, root, plugin, model, turn_timeout, judge=None):
     return row
 
 
-def rerun(folder, judge, jobs, turn_timeout):
+def rerun(folder, judge, jobs, turn_timeout, wait_hours=0.0, poll=900):
     """Run an earlier run's incomplete sessions again, in place, with the run's plugin and model."""
     path = os.path.join(folder, "summary.json")
     with open(path, encoding="utf-8") as handle:
@@ -346,7 +513,8 @@ def rerun(folder, judge, jobs, turn_timeout):
         # The session starts over in a fresh project, as in the first run.
         if os.path.realpath(os.path.dirname(out)) == os.path.realpath(folder) and os.path.isdir(out):
             shutil.rmtree(out)
-        return run_one(row["case"], row["run"], folder, summary["plugin"], summary["model"], turn_timeout, judge)
+        return run_one(row["case"], row["run"], folder, summary["plugin"], summary["model"], turn_timeout, judge,
+                       wait_hours, poll)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
         for index, row in zip(todo, pool.map(again, todo)):
@@ -368,10 +536,15 @@ def main(argv=None):
     parser.add_argument("--rerun", metavar="DIR",
                         help="run an earlier run's incomplete sessions in DIR again, with its plugin and model")
     parser.add_argument("--plugin-dir", default=os.path.join(os.path.dirname(__file__), os.pardir, "rumbo"))
+    parser.add_argument("--no-plugin", action="store_true", help="run the sessions without the plugin, to compare")
     parser.add_argument("--model", default="sonnet")
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--jobs", type=int, default=1, help="sessions to run at once; they share one usage window")
     parser.add_argument("--turn-timeout", type=int, default=900, help="seconds a turn may take")
+    parser.add_argument("--wait-on-limit", type=float, default=0.0, metavar="HOURS",
+                        help="wait up to HOURS in all for a turn's usage limit to reset, then send it again")
+    parser.add_argument("--limit-poll", type=int, default=900, metavar="SECONDS",
+                        help="with --wait-on-limit, seconds between tries when the limit names no reset")
     parser.add_argument("--grade", action="store_true")
     parser.add_argument("--judge-model", default="haiku")
     parser.add_argument("--allow-shell", action="store_true",
@@ -395,15 +568,16 @@ def main(argv=None):
     if shutil.which("claude") is None:
         parser.error("the claude CLI is not on PATH")
     if args.rerun:
-        return rerun(args.rerun, args.judge_model if args.grade else None, args.jobs, args.turn_timeout)
+        return rerun(args.rerun, args.judge_model if args.grade else None, args.jobs, args.turn_timeout,
+                     args.wait_on_limit, args.limit_poll)
     if os.path.isdir(args.out) and os.listdir(args.out):
         parser.error("--out must be a new or empty directory")
-    plugin = os.path.realpath(args.plugin_dir)
+    plugin = None if args.no_plugin else os.path.realpath(args.plugin_dir)
     jobs = [(case, n) for case in args.cases for n in range(1, args.runs + 1)]
 
     def one(job):
         return run_one(job[0], job[1], args.out, plugin, args.model, args.turn_timeout,
-                       args.judge_model if args.grade else None)
+                       args.judge_model if args.grade else None, args.wait_on_limit, args.limit_poll)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         rows = list(pool.map(one, jobs))
