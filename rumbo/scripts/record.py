@@ -3341,8 +3341,8 @@ def _stop_gate(args, hook_input):
                 ledger_parts.append(LEDGER_UNWRITABLE)
 
     if not parts:
-        ledger_markers = () if ledger_parts else (".ledger-blocks", ".ledger-lastreason")
-        for suffix in (".blocks", ".failed", ".lastreason", ".told") + ledger_markers:
+        ledger_markers = () if ledger_parts else (".ledger-blocks", ".ledger-lastreason", ".ledger-named")
+        for suffix in (".blocks", ".failed", ".lastreason", ".told", ".named") + ledger_markers:
             path = _marker_path(session_id, suffix)
             if path:
                 try:
@@ -3833,9 +3833,37 @@ def _read_failed_ids(session_id):
     return [i for i in ids if isinstance(i, str)] if isinstance(ids, list) else []
 
 
+def _problem_key(part):
+    """What a problem line is about and what is wrong with it, not its wording: "C3 FAIL",
+    "items[2].quote UNVERIFIED", "OUTCOME O1 STALE_EVIDENCE"."""
+    head, _, rest = part.partition(":")
+    status = rest.split(None, 1)[0].rstrip(":") if rest.strip() else ""
+    return "%s %s" % (head, status) if status else part
+
+
+def _read_named(path):
+    try:
+        with _open_marker(path) as handle:
+            keys = _loads(handle.read())
+    except (OSError, TypeError, ValueError):
+        return set()
+    return {key for key in keys if isinstance(key, str)} if isinstance(keys, list) else set()
+
+
+def _write_named(path, keys):
+    if not path:
+        return
+    try:
+        with _open_marker(path, "w") as handle:
+            json.dump(sorted(keys), handle)
+    except OSError:
+        pass
+
+
 def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, marker=".", shown=None,
                    labels=None):
-    """Print a Stop-hook block, at most MAX_BLOCKS times per session; always exit 0.
+    """Print a Stop-hook block, at most MAX_BLOCKS times per session, then once for each problem
+    no block has named, at a stop that is not right after a block; always exit 0.
 
     chained is the harness's stop_hook_active flag: the only loop guard left
     when the per-session counter cannot be saved. marker starts the counter's
@@ -3869,16 +3897,30 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
                 count = int(handle.read().strip() or "0")
         except (OSError, ValueError):
             count = 0
-        if count >= MAX_BLOCKS:
+        # The problems the session's blocks have named, by what each is about and
+        # what is wrong with it. A problem that is gone leaves the set, so one that
+        # comes back is new again.
+        named_path = _marker_path(session_id, marker + "named")
+        named = _read_named(named_path) & {_problem_key(part) for part in parts}
+        visible = parts if shown is None else shown
+        fresh = [part for part in visible if _problem_key(part) not in named]
+        late = count >= MAX_BLOCKS
+        if late and (chained or not fresh):
+            # The session's blocks are spent on problems already named. In a long
+            # live run they were spent within a few turns, and every later
+            # conflict passed; so a problem no block has named still gets one,
+            # once, at a stop the agent reached on its own.
+            _write_named(named_path, named)
             return 0
-        try:
-            with _open_marker(blocks_path, "w") as handle:
-                handle.write(str(count + 1))
-        except OSError:
-            if chained:
+        if not late:
+            try:
+                with _open_marker(blocks_path, "w") as handle:
+                    handle.write(str(count + 1))
+            except OSError:
+                if chained:
+                    return 0
+                print(json.dumps({"decision": "block", "reason": display + "\n" + STATE_UNAVAILABLE}))
                 return 0
-            print(json.dumps({"decision": "block", "reason": display + "\n" + STATE_UNAVAILABLE}))
-            return 0
         try:
             with _open_marker(last_path, "w") as handle:
                 handle.write(reason)
@@ -3887,7 +3929,10 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
                     json.dump(problem_ids, handle)
         except OSError:
             pass
-        if repeat:
+        _write_named(named_path, named | {_problem_key(part) for part in visible})
+        if late:
+            display = "\n".join(fresh) + "\n" + tail
+        elif repeat:
             ids = [part.split(":")[0] for part in (parts if shown is None else shown) if not part.startswith("rumbo")]
             names = ", ".join("%s (%s)" % (name, labels[name]) if labels and name in labels else name
                               for name in ids) or "the decision record"
