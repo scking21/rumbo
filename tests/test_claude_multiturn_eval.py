@@ -5,8 +5,9 @@ the real CLI does, and answers the judge with PASS when the text it is shown
 holds that reply. It numbers new sessions s1, s2, ..., logs each call's
 arguments to ~/calls.jsonl, and while ~/limit-once exists answers the turn
 "When does it end?" with a usage limit once, after the prompt has reached the
-transcript. HOME points at a temporary folder, so nothing touches the real
-~/.claude.
+transcript; while ~/limit-before exists it answers "Who comes?" with one before
+the prompt arrives. HOME points at a temporary folder, so nothing touches the
+real ~/.claude.
 """
 import json
 import os
@@ -42,6 +43,12 @@ STAND_IN = textwrap.dedent('''\
         session = args[args.index("--resume") + 1]
     else:
         session = "s%d" % (len([name for name in os.listdir(folder) if name.endswith(".jsonl")]) + 1)
+    early = os.path.join(home, "limit-before")
+    if os.path.exists(early) and turn == "Who comes?":
+        os.remove(early)
+        print(json.dumps({"type": "result", "is_error": True, "result": "Claude AI usage limit reached",
+                          "session_id": session}))
+        sys.exit(1)
     with open(os.path.join(folder, session + ".jsonl"), "a") as handle:
         handle.write(json.dumps({"type": "user", "message": {"role": "user", "content": turn}}) + "\\n")
         flag = os.path.join(home, "limit-once")
@@ -261,6 +268,27 @@ class RunnerTests(unittest.TestCase):
         import claude_multiturn_eval
         # The continue is not a turn of its own: its reply is turn 2's.
         self.assertEqual(claude_multiturn_eval.replies(row["transcript"]).count("[reply in turn 2]"), 1)
+
+    def test_a_prompt_that_never_arrived_is_sent_again_after_an_earlier_continue(self):
+        # Review of this change: turn 2 is continued after its limit; turn 3's limit
+        # comes before its prompt reaches the session, whose last message is then
+        # turn 2's continue. Turn 3 must be sent again, not continued.
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("---\nmax_turns: 5\n---\nPlan the afternoon.\n\nWhen does it end?\n\nWho comes?\n")
+        home = os.path.join(self.tmp.name, "home")
+        os.makedirs(home, exist_ok=True)
+        for flag in ("limit-once", "limit-before"):
+            open(os.path.join(home, flag), "w").close()
+        done = self.runner("--allow-shell", "--wait-on-limit", "1", "--limit-poll", "0", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual((row["turns"], row["failure"]), (3, None))
+        sent = [args[args.index("-p") + 1] for args in self.turn_calls()]
+        self.assertEqual(sent, ["Plan the afternoon.", "When does it end?", "Please continue from where you left off.",
+                                "Who comes?", "Who comes?"])
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import claude_multiturn_eval
+        self.assertEqual(claude_multiturn_eval.replies(row["transcript"]).count("[reply in turn 3]"), 1)
 
     def test_no_plugin_runs_the_sessions_without_one(self):
         done = self.runner("--allow-shell", "--no-plugin", "--out", self.out, self.case)
