@@ -111,21 +111,22 @@ def limit_wait(text, poll, moment=None):
     return max(60.0, (target - local).total_seconds() + 120)
 
 
-def _last_typed(transcript):
-    """The last message typed into a session's transcript, by the person or the runner, or None."""
-    last = None
+def _typed_messages(transcript):
+    """The messages typed into a session's transcript, by the person or the runner, in order."""
+    typed = []
     try:
         with open(transcript, encoding="utf-8") as handle:
             for line in handle:
                 try:
-                    text = _typed(json.loads(line))
+                    entry = json.loads(line)
                 except ValueError:
                     continue
+                text = _typed(entry) if isinstance(entry, dict) else None
                 if text:
-                    last = text.strip()
+                    typed.append(text.strip())
     except OSError:
-        return None
-    return last
+        return []
+    return typed
 
 
 def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900):
@@ -148,6 +149,9 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900)
             continue
         number += 1
         text, waited, attempt = turn, 0.0, 0
+        # What the session held before this turn: the prompt has arrived once it
+        # shows up after these messages.
+        before = len(_typed_messages(transcript_of(session))) if session else 0
         while True:
             attempt += 1
             command = ["claude", "-p", text, "--model", model]
@@ -190,8 +194,11 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900)
                 break
             time.sleep(pause)
             waited += pause
-            # A prompt that reached the session before the limit is not sent twice.
-            text = CONTINUE if session and _last_typed(transcript_of(session)) in (turn, CONTINUE) else turn
+            # A prompt that reached the session before the limit is not sent twice:
+            # the session is asked to continue it. One that never arrived is sent
+            # again, even when the session's last message is an earlier continue.
+            arrived = session and turn.strip() in _typed_messages(transcript_of(session))[before:]
+            text = CONTINUE if arrived else turn
         if failure:
             break
         done_turns += 1
