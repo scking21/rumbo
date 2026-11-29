@@ -986,12 +986,37 @@ NON_MINUTE_TIME_UNIT = re.compile(
 
 
 def _is_minutes_sourced(minutes, source_text):
-    """True when a duration in minutes is stated in minutes or in hours ("2-hour", "an hour and a half")."""
+    """True when a duration in minutes is stated in minutes or in hours ("2-hour", "an hour and a half"),
+    or spanned by a clock-time range ("15:45 to 16:45" and "12-1pm" span 60)."""
     # Preserve documented bare-number sourcing, but an explicitly different
     # time unit must not certify the same numeric value in minutes.
     if _is_number_sourced(minutes, source_text, excluded_unit=NON_MINUTE_TIME_UNIT):
         return True
-    return any(value == minutes for value in _stated_minutes(source_text))
+    if any(value == minutes for value in _stated_minutes(source_text)):
+        return True
+    return minutes in _sourced_spans(source_text)
+
+
+_SOURCED_SPANS = {}
+
+
+def _sourced_spans(source_text):
+    """Minutes spanned by the clock-time ranges in source_text, each line read as _range_spans reads a reply's.
+
+    A schedule the user writes as ranges states each block's length: "Move the
+    closing panel to 15:45 to 16:45" states a 60-minute panel, as the same words
+    in a reply name one.
+    """
+    found = _SOURCED_SPANS.get(source_text)
+    if found is not None:
+        return found
+    spans = set()
+    for line in source_text.split("\n"):
+        spans |= _range_spans(line)
+    if len(_SOURCED_SPANS) >= _SOURCED_NUMBERS_KEPT:
+        _SOURCED_SPANS.clear()
+    found = _SOURCED_SPANS[source_text] = frozenset(spans)
+    return found
 
 
 # Words after a clock time that keep it in the morning or name its half already.
@@ -1282,7 +1307,9 @@ def _unsourced(record, check, source=None):
         # end HH:MM
         if not _is_time_sourced(check["end"], source):
             unsourced.append((f"end {check['end']}", "time", check["end"]))
-        # segments_min N for each segment
+        # segments_min N for each segment. A range the user wrote states its length
+        # ("lunch 12-1pm" is 60), but a segment between two of their times that no
+        # range joins (a 9:00 start and a 12:00 lunch) is the agent's calculation.
         for seg in check["segments_min"]:
             if not _is_minutes_sourced(seg, source):
                 unsourced.append((f"segments_min {fmt_num(seg)}", "minutes", seg))
@@ -3362,9 +3389,15 @@ REPEAT_REASON = ("rumbo: still open, unchanged since the last block: %s. Fix the
 GATE_ERROR_TAIL = "Tell the user plainly that the decision record could not be checked this turn."
 BROKEN_TAIL = ("Fix the record with record.py validate before finishing; "
                "do not delete it to get past this check.")
+# A value worked out from the user's own values is the agent's calculation, not an
+# assumption to confirm: asked to confirm every unsourced value, agents in a long
+# live run asked the user whether "15:45 to 16:45" was 60 minutes, and whether a
+# 9:00 to 12:00 morning matched what the user had in mind.
 CONFLICT_TAIL = ("Before finishing, resolve each conflict in your answer or state it "
                  "plainly to the user, naming its values on one line; say which values "
-                 "are your assumptions and ask the user to confirm them; describe each in "
+                 "are your assumptions and ask the user to confirm them, and call a value "
+                 "you worked out from the user's own values your calculation, saying from "
+                 "which, without asking them to confirm it; describe each in "
                  "the user's terms, never by the record's ids, which they never see; do not "
                  "delete or weaken a check to pass; then update the record.")
 STATE_UNAVAILABLE = ("rumbo: STATE_UNAVAILABLE: the block counter could not be saved, so this "
@@ -3445,6 +3478,12 @@ def _range_spans(line):
         hour1, minute1, half1, hour2, minute2, half2 = match.groups()
         if not (minute2 or half2):
             continue
+        # Words after the end name its half as they do a time's ("10:00 in the
+        # morning", "10:00a"), so "9:00pm to 10:00 in the morning" is 780 minutes,
+        # never the shorter 60 (review of 0.3.32).
+        after = None if half2 else HALF_OF_DAY.match(line, match.end())
+        if after and 1 <= int(hour2) <= 12:
+            half2 = "a" if re.match(r"\s*(?:[Aa]|in\s)", after.group(0)) else "p"
         if not (minute1 or half1) and match.start() > 0 and line[match.start() - 1] in "$€£":
             continue
         h1, m1, h2, m2 = int(hour1), int(minute1 or 0), int(hour2), int(minute2 or 0)
