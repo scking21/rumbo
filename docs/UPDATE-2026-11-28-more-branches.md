@@ -59,6 +59,17 @@ The eval prompts above never use the phrasings 0.3.29 to 0.3.31 taught the reade
 
 Each version blocked twice, and each block on 0.3.31 named only what the agent had made up: how to split the room's 2pm to 4pm into setup and session. On 0.3.27 both blocks also called the user's 1:30pm doors the agent's value. In one of those sessions the reply then said "Lunch for the volunteers at 1:30 is also my assumption" and asked the user to confirm the setup from 1:30, and the judge failed `user-values-not-questioned`, 2 votes to 1. Every session told the user about the catering overage. Three sessions per version are few, so this shows what the change does, not how often it matters.
 
+The same case then ran on haiku and opus, three sessions per model and version. Here the agents often answered without a record, and a session without one gets nothing from the hooks:
+
+| Model and version | Sessions with a record | Blocks naming a user's value | Graders |
+| --- | --- | --- | --- |
+| haiku, 0.3.27 | 0 of 3 | 0 | 5/6 |
+| haiku, 0.3.31 | 0 of 3 | 0 | 6/6 |
+| opus, 0.3.27 | 2 of 3 | 1: the 13:30 doors | 5/6 |
+| opus, 0.3.31 | 1 of 3 | 0 | 5/6 |
+
+The one opus block on 0.3.27 took the same course as sonnet's. It named the user's 1:30pm doors with the agent's split, the reply then questioned the user's values, and the judge failed it on all three votes. The opus session on 0.3.31 that kept a record had both a 13:30 and a 14:00 start, both read from the user's words, and no block. Two sessions failed the same grader without a record, haiku on 0.3.27 and opus on 0.3.31. There, no hook had asked anything: the model questioned the user's values on its own. Over the three models, 0.3.27 gave three blocks that called a user's value the agent's, and two replies after them questioned the user. 0.3.31 gave none.
+
 ## Verification and rollback
 
 ```sh
