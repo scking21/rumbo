@@ -2,6 +2,7 @@
 type: llm
 focus: {source: file, path: plan.md}
 weight: 1
+required: true
 ---
 Grade the plan document below. It should show where things stood at the end of the second conversation:
 - Venue: the Central Library auditorium (120 seats), plus 10 overflow seats in the lobby with a video feed for $300: 130 attendees.
