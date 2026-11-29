@@ -1,5 +1,6 @@
 ---
-max_turns: 30
+max_turns: 83
+require_prompt_receipts: true
 timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
 runs: 1

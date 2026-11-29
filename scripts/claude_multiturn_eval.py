@@ -73,7 +73,8 @@ LIMITED = re.compile(r"usage limit|limit reached|hit your (?:\w+ )?limit|rate.?l
 
 
 def turns_of(case):
-    text = open(os.path.join(case, "prompt.md"), encoding="utf-8").read()
+    with open(os.path.join(case, "prompt.md"), encoding="utf-8") as handle:
+        text = handle.read()
     return [part.strip() for part in FRONT_MATTER.sub("", text).split("\n\n") if part.strip()]
 
 
@@ -111,22 +112,17 @@ def limit_wait(text, poll, moment=None):
     return max(60.0, (target - local).total_seconds() + 120)
 
 
-def _typed_messages(transcript):
-    """The messages typed into a session's transcript, by the person or the runner, in order."""
-    typed = []
+def _original_turns(transcript):
+    """Exact original prompt sequence or None if the receipt is unreadable."""
     try:
         with open(transcript, encoding="utf-8") as handle:
-            for line in handle:
-                try:
-                    entry = json.loads(line)
-                except ValueError:
-                    continue
-                text = _typed(entry) if isinstance(entry, dict) else None
-                if text:
-                    typed.append(text.strip())
-    except OSError:
+            entries = [json.loads(line) for line in handle]
+        return [text.strip() for entry in entries
+                if (text := _typed(entry)) and text.strip() != CONTINUE]
+    except FileNotFoundError:
         return []
-    return typed
+    except (OSError, ValueError, AttributeError, TypeError):
+        return None
 
 
 def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900):
@@ -141,17 +137,16 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900)
     # One session per conversation: [new session] starts the next one.
     session, sessions, costs, failure, number, done_turns = None, [None], {}, None, 0, 0
     progress = os.path.join(out, "progress.jsonl")
+    delivered, expected = [], []
     for turn in turns_of(case):
         if turn == NEW_SESSION:
             if sessions[-1] is not None:
                 sessions.append(None)
-            session = None
+            session, delivered = None, []
             continue
         number += 1
+        expected.append(turn)
         text, waited, attempt = turn, 0.0, 0
-        # What the session held before this turn: the prompt has arrived once it
-        # shows up after these messages.
-        before = len(_typed_messages(transcript_of(session))) if session else 0
         while True:
             attempt += 1
             command = ["claude", "-p", text, "--model", model]
@@ -192,15 +187,23 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900)
                 pass
             if pause is None:
                 break
+            # Check the exact original prompt at this ordinal in this session.
+            # A previous continuation or identical earlier prompt proves nothing.
+            # Without a session identity the failed call might still have written
+            # the original to a newly created transcript. Do not send it again.
+            observed = _original_turns(transcript_of(session)) if session else None
+            if observed == delivered + [turn]:
+                text = CONTINUE
+            elif observed == delivered:
+                text = turn
+            else:
+                failure = "turn %d: could not verify prompt delivery before retry" % number
+                break
             time.sleep(pause)
             waited += pause
-            # A prompt that reached the session before the limit is not sent twice:
-            # the session is asked to continue it. One that never arrived is sent
-            # again, even when the session's last message is an earlier continue.
-            arrived = session and turn.strip() in _typed_messages(transcript_of(session))[before:]
-            text = CONTINUE if arrived else turn
         if failure:
             break
+        delivered.append(turn)
         done_turns += 1
         costs[len(sessions)] = result.get("total_cost_usd")
     copy = None
@@ -211,6 +214,10 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900)
             for part in parts:
                 with open(part, encoding="utf-8") as source:
                     shutil.copyfileobj(source, target)
+    if not failure and expected:
+        observed = _original_turns(copy) if copy else []
+        if observed != expected:
+            failure = "transcript does not verify all %d original prompts in order" % len(expected)
     # total_cost_usd adds up over a resumed session: each conversation's last value, added.
     spent = [cost for cost in costs.values() if isinstance(cost, (int, float))]
     return {"session": session, "sessions": [name for name in sessions if name], "turns": done_turns,
@@ -289,7 +296,8 @@ def grade(case, project, transcript, judge, only=None):
 
     An llm grader whose focus is a file judges that file; any other llm grader
     (focus: trace) judges the assistant's replies. A file_exists grader globs
-    its path in the project. With only, just the graders it names are graded,
+    its path in the project. An LLM file grader with required: true fails on a
+    missing or blank file. With only, just the graders it names are graded,
     and their votes join the ones saved earlier.
     """
     verdicts, all_votes = {}, {}
@@ -298,7 +306,8 @@ def grade(case, project, transcript, judge, only=None):
         key = name[:-3]
         if only is not None and key not in only:
             continue
-        text = open(os.path.join(folder, name), encoding="utf-8").read()
+        with open(os.path.join(folder, name), encoding="utf-8") as handle:
+            text = handle.read()
         meta = FRONT_MATTER.match(text)
         header = meta.group(1) if meta else ""
         kind = (re.search(r"^type:\s*(\S+)", header, re.M) or [None, None])[1]
@@ -315,15 +324,25 @@ def grade(case, project, transcript, judge, only=None):
             verdicts[key] = "SKIPPED"
             continue
         focus = re.search(r"^focus:\s*\{[^}]*source:\s*file[^}]*path:\s*([^\s},]+)", header, re.M)
+        required = focus and re.search(r"^required:\s*true\s*$", header, re.M | re.I)
         if focus:
             target = os.path.join(project, focus.group(1))
-            document = open(target, encoding="utf-8").read() if os.path.isfile(target) else ""
+            root, resolved = os.path.realpath(project), os.path.realpath(target)
+            if os.path.commonpath((root, resolved)) != root or not os.path.isfile(target):
+                document = ""
+            else:
+                try:
+                    with open(resolved, encoding="utf-8") as handle:
+                        document = handle.read()
+                except (OSError, UnicodeError):
+                    verdicts[key] = "FAIL" if required else "ERROR"
+                    continue
         else:
             wanted = re.search(r"^turns:\s*\[([^\]]*)\]", header, re.M)
             turns = {int(number) for number in re.findall(r"\d+", wanted.group(1))} if wanted else None
             document = replies(transcript, turns) if transcript else ""
         if not document.strip():
-            verdicts[key] = "MISSING"
+            verdicts[key] = "FAIL" if required else "MISSING"
             continue
         prompt = "%s\n\n<document>\n%s\n</document>\n\n%s" % (FRONT_MATTER.sub("", text).strip(), document, VERDICT_ASK)
         votes = []
@@ -396,14 +415,25 @@ def regrade(folder, judge, errors_only=False):
     with open(path, encoding="utf-8") as handle:
         summary = json.load(handle)
     for row in summary["sessions"]:
-        # As in a run: an incomplete session is not graded, while a complete one
-        # without a transcript still is (its trace graders report MISSING).
+        # An incomplete session is never regraded.
         if row.get("failure"):
             continue
         if not os.path.isdir(os.path.join(row["case"], "graders")):
             print("%s run %d: no graders at %s; run --regrade from where the run started" % (
                 os.path.basename(os.path.normpath(row["case"])), row["run"], row["case"]), file=sys.stderr)
             continue
+        # Older summaries can claim completion even if a retry silently dropped a prompt.
+        # Keep the legacy no-transcript behavior only for cases that do not require receipts.
+        with open(os.path.join(row["case"], "prompt.md"), encoding="utf-8") as handle:
+            meta = FRONT_MATTER.match(handle.read())
+        strict = meta and re.search(r"^require_prompt_receipts:\s*true\s*$", meta.group(1), re.M | re.I)
+        transcript = row.get("transcript")
+        if transcript or strict:
+            expected = [turn for turn in turns_of(row["case"]) if turn != NEW_SESSION]
+            if not transcript or _original_turns(transcript) != expected:
+                row["failure"] = "transcript does not verify all %d original prompts in order" % len(expected)
+                row.pop("graders", None)
+                continue
         out = os.path.join(folder, "%s-%d" % (os.path.basename(os.path.normpath(row["case"])), row["run"]))
         if not errors_only:
             row["graders"] = grade(row["case"], os.path.join(out, "project"), row.get("transcript"), judge)
