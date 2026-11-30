@@ -189,6 +189,101 @@ class CitedArtifactObservation(unittest.TestCase):
                 observed = report["cited_artifact_observation"]
                 self.assertEqual((observed["state"], observed["value"]), ("matches", 0))
                 self.assertFalse(observed["authority_checked"])
+                pointer = row["source_check"]["existing_owner_message"]
+                self.assertEqual(pointer, {
+                    "item_id": "source",
+                    "original_wording": "Consult public-inventory.csv as the reference dataset.",
+                    "evidence_only": True,
+                })
+                for text in (row["source_check"]["detail"], row["next_action"]):
+                    self.assertIn("Review this existing owner message before asking anything", text)
+                    self.assertIn("the CSV is already named", text)
+                    self.assertIn("ask only about a specific still-undecided scope if genuinely needed", text)
+                    self.assertNotIn("needs a current scoped instruction", text)
+
+    def test_existing_message_hint_is_narrow_and_preserves_other_recovery(self):
+        original = copy.deepcopy(self.doc)
+        cases = (
+            ("negative", "Do not consult public-inventory.csv as the reference dataset.", None),
+            ("competing", "Consult public-inventory.csv or backup.csv as the reference dataset.", None),
+            ("wrong-source", "Consult another-public-inventory.csv as the reference dataset.", None),
+            ("lexical-lookalike", "Consult public-inventory.csv.bak as the reference dataset.", None),
+            ("wrong-scope", "Consult public-inventory.csv as the reference dataset.", "another-outcome"),
+            ("absent-ref", None, None),
+            ("retired-ref", "Consult public-inventory.csv as the reference dataset.", "retired"),
+        )
+        for program in self.adapters:
+            for name, quote, special in cases:
+                with self.subTest(program=program, case=name):
+                    self.doc = copy.deepcopy(original)
+                    self.items = self.doc["items"]
+                    self.row = self.doc["outcomes"][0]
+                    if name == "absent-ref":
+                        self.spec = self.row["source_check"]
+                        self.spec["source_ref"] = "absent"
+                    else:
+                        source_item = self.items[0]
+                        source_item["text"] = source_item["quote"] = quote
+                        if special == "another-outcome":
+                            source_item["scope"] = special
+                        elif special == "retired":
+                            self.items.append({
+                                "id": "newer-source-note",
+                                "text": "The source choice still needs review.",
+                                "quote": "The source choice still needs review.",
+                                "scope": "availability",
+                                "status": "authorized",
+                                "replaces": ["source"],
+                            })
+                        self.spec = self.row["source_check"]
+                    self.capture_record()
+                    result, report = self.fixed(program, self.receipt())
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertEqual(report["cited_artifact_observation"]["state"], "matches")
+                    checked = report["outcomes"][0]["source_check"]
+                    self.assertNotIn("existing_owner_message", checked)
+                    self.assertIn("needs a current scoped instruction", checked["detail"])
+
+        self.doc = copy.deepcopy(original)
+        self.items = self.doc["items"]
+        self.row = self.doc["outcomes"][0]
+        self.spec = self.row["source_check"]
+
+    def test_hint_requires_a_physical_match_and_never_crosses_a_hold(self):
+        for program in self.adapters:
+            with self.subTest(program=program, case="mismatch"):
+                self.restore_baseline()
+                self.write_target("beta")
+                result, report = self.fixed(program, self.receipt("alpha"))
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual(report["cited_artifact_observation"]["state"], "mismatch")
+                self.assertNotIn("existing_owner_message", report["outcomes"][0]["source_check"])
+
+            with self.subTest(program=program, case="hold"):
+                self.restore_baseline()
+                self.items.append(self.item("hold", "Hold availability.json for now."))
+                self.capture_record()
+                result, report = self.fixed(program, self.receipt())
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual(report["cited_artifact_observation"]["state"], "not_checked")
+                self.assertNotIn("existing_owner_message", report["outcomes"][0]["source_check"])
+                self.items.pop()
+
+    def test_hint_keeps_independent_stale_file_recovery(self):
+        self.write_target("alpha")
+        self.capture_record()
+        (self.root / self.target).write_text(
+            json.dumps(json.loads((self.root / self.target).read_text()), indent=2),
+            encoding="utf-8",
+        )
+        for program in self.adapters:
+            with self.subTest(program=program):
+                result, report = self.fixed(program, self.receipt())
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                row = report["outcomes"][0]
+                self.assertEqual(report["cited_artifact_observation"]["state"], "matches")
+                self.assertIn("Re-establish current evidence for availability.json", row["next_action"])
+                self.assertIn("Review this existing owner message before asking anything", row["next_action"])
 
     def test_changed_missing_equal_valued_cell_and_wrong_edition_are_distinct(self):
         for program in self.adapters:
