@@ -1,6 +1,6 @@
 # Reviewed handoffs
 
-Claude adapter 0.3.39 and Codex adapter 0.3.13 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
+Claude adapter 0.3.40 and Codex adapter 0.3.14 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
 
 ## Repeated reviews
 
@@ -103,3 +103,15 @@ A publisher can revise a CSV without changing its filename, and the new edition 
 Replace the placeholder with the actual digest. With the reviewed object saved as `edition.json`, pass `--expect-cited-value "$(cat edition.json)"` to either handoff helper. A different source digest, publisher, edition or blank policy returns `different_edition` for a submitted completion. A current owner hold retains its blocker and restart condition. The option compares local evidence and the caller’s receipt, and makes no network request.
 
 If Rumbo verifies the source cell and finds a mismatch in the target, the source-check result includes `expected_count` and `expected_citation`. A differing caller-selected binding suppresses the repair citation. After the repair, review the actual saved file, update its artifact digest and run the handoff again. A held task retains its restart condition.
+
+### Reviewing a correction during a stream
+
+When the source, cell or output can change between attempts for one outcome, start the helper with `handoff --record .rumbo/record.json --root . --stream-cited-value delivery`. On each line send a JSON object with `reviewed_record_sha256` and `receipt`. Use the current independently reviewed record digest and the complete edition receipt shown above, including `blank_policy`. For example, this sends one review from two already reviewed local files.
+
+```sh
+python3 -c 'import json, sys; print(json.dumps({"reviewed_record_sha256": sys.argv[1], "receipt": json.load(sys.stdin)}))' \
+  "$reviewed_sha256" < edition.json | \
+  python3 scripts/record.py handoff --record .rumbo/record.json --root . --stream-cited-value delivery
+```
+
+A persistent caller keeps stdin open, reads each response, and sends the next reviewed request after any correction. Each request must name the outcome selected at startup. A rejected line has its own sequence number and error. Later lines can still succeed. Keep each JSON request within 65,536 bytes before its newline. If the record changes after review, inspect the changes and obtain its current digest before retrying. Every attempt rechecks the current files and preserves scoped holds. Other outcomes can retain fixed command-line expectations.

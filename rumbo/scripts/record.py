@@ -3559,7 +3559,7 @@ _CITED_RECEIPT_FIELDS = ("outcome", "source", "target") + _CELL_FIELDS + _EDITIO
 
 def _parse_cited_expectation(fields):
     """Accept literal CLI fields, a JSON array, or an independently reviewed edition receipt."""
-    if len(fields) == 1:
+    if isinstance(fields, list) and len(fields) == 1:
         fields = json.loads(fields[0], object_pairs_hook=_unique_json_fields)
     if isinstance(fields, dict):
         keys = _CITED_RECEIPT_FIELDS + (("blank_policy",) if "blank_policy" in fields else ())
@@ -3702,18 +3702,40 @@ def _handoff_result(record_path, root, expected, project_identity=None, cache=No
     return {"exit_code": 0 if report["status"] == "COMPLETE" else 1, "report": report}
 
 
-def _review_digests(stream):
-    """Read one ASCII digest per line, bounding memory even on malformed input."""
+def _review_lines(stream, limit):
+    """Read bounded lines, draining one oversized request before the next."""
     while True:
-        line = stream.readline(66)  # 64 hex digits and CRLF.
+        line = stream.readline(limit + 1)
         if not line:
             return
-        if len(line) == 66 and not line.endswith(b"\n"):
+        if len(line) > limit and not line.endswith(b"\n"):
             while line and not line.endswith(b"\n"):
                 line = stream.readline(65536)
-            yield ""
+            yield b""
         else:
-            yield line.removesuffix(b"\n").removesuffix(b"\r").decode("ascii", errors="replace")
+            yield line.removesuffix(b"\n").removesuffix(b"\r")
+
+
+def _review_digests(stream):
+    """Read one ASCII digest per line, including a possible trailing CR."""
+    for line in _review_lines(stream, 65):
+        yield line.decode("ascii", errors="replace")
+
+
+def _reviewed_edition_request(line, outcome):
+    request = json.loads(line, object_pairs_hook=_unique_json_fields)
+    if not isinstance(request, dict) or set(request) != {"reviewed_record_sha256", "receipt"}:
+        raise ValueError("supply reviewed_record_sha256 and a complete receipt")
+    digest = request["reviewed_record_sha256"]
+    if not isinstance(digest, str) or not SHA256_TEXT.fullmatch(digest):
+        raise ValueError("supply the lowercase SHA-256 of the reviewed record")
+    receipt = request["receipt"]
+    if not isinstance(receipt, dict) or "blank_policy" not in receipt:
+        raise ValueError("supply the complete edition receipt including blank_policy")
+    named, binding = _parse_cited_expectation(receipt)
+    if named != outcome:
+        raise ValueError("the receipt must name the stream's selected outcome")
+    return digest, binding
 
 
 def _handoff_stream(args, expectations=None, cited_expectations=None):
@@ -3727,9 +3749,21 @@ def _handoff_stream(args, expectations=None, cited_expectations=None):
         return 2
     worst = 0
     cache = {}
-    for sequence, digest in enumerate(_review_digests(sys.stdin.buffer), 1):
-        result = _handoff_result(args.record, args.root, digest, project_identity, cache,
-                                 expectations, cited_expectations)
+    outcome = getattr(args, "stream_cited_value", None)
+    requests = _review_lines(sys.stdin.buffer, 65536) if outcome else _review_digests(sys.stdin.buffer)
+    for sequence, request in enumerate(requests, 1):
+        bindings = cited_expectations
+        try:
+            if outcome:
+                digest, binding = _reviewed_edition_request(request, outcome)
+                bindings = {**(cited_expectations or {}), outcome: binding}
+            else:
+                digest = request
+        except (ValueError, RecursionError) as error:
+            result = {"exit_code": 2, "errors": ["INVALID_REVIEW_REQUEST: " + str(error)]}
+        else:
+            result = _handoff_result(args.record, args.root, digest, project_identity, cache,
+                                     expectations, bindings)
         print(json.dumps({"sequence": sequence, **result}, separators=(",", ":")), flush=True)
         worst = max(worst, result["exit_code"])
     return worst
@@ -3762,7 +3796,12 @@ def cmd_handoff(args):
             print("CONFLICTING_SOURCE_EXPECTATION: source and cited-value expectations must name the same files",
                   file=sys.stderr)
             return 2
-    if getattr(args, "stream", False):
+    stream_outcome = getattr(args, "stream_cited_value", None)
+    if stream_outcome is not None and (not stream_outcome.strip() or not stream_outcome.isprintable()
+                                       or stream_outcome in expectations or stream_outcome in cited_expectations):
+        print("INVALID_STREAM_OUTCOME: name one outcome without a conflicting fixed expectation", file=sys.stderr)
+        return 2
+    if getattr(args, "stream", False) or stream_outcome:
         return _handoff_stream(args, expectations, cited_expectations)
     result = _handoff_result(args.record, args.root, getattr(args, "reviewed_record_sha256", None),
                              expectations=expectations, cited_expectations=cited_expectations)
@@ -4985,6 +5024,9 @@ def build_parser():
                         help="refuse the handoff if the record's bytes differ from this reviewed SHA-256")
     review.add_argument("--stream", action="store_true",
                         help="read one reviewed SHA-256 per stdin line and flush one JSON result per handoff")
+
+    review.add_argument("--stream-cited-value", metavar="OUTCOME",
+                        help="read one reviewed record digest and a full current edition receipt per JSON line")
 
     # show subcommand
     show = subparsers.add_parser("show", help="compact summary for hook injection")

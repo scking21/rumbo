@@ -35,7 +35,7 @@ This helper exposes only init, validate, check, show and handoff. It has no Clau
 
 ## Repeated handoffs and corrected files
 
-For several handoffs on the same project and record, start the same helper with `handoff --record PATH --root ROOT --stream`. Send one previously reviewed lowercase SHA-256 per line. Read that request’s `report` or `errors` and `exit_code` before acting. A new request checks current files again. Use the one-shot command for a single handoff.
+For several handoffs on the same project and record, start the same helper with `handoff --record PATH --root ROOT --stream`. Send one previously reviewed lowercase SHA-256 per line. Read that request’s `report` or `errors` and `exit_code` before acting. A new request checks current files again. Use the one-shot command for a single handoff. When a cited source or destination changes across attempts, use `--stream-cited-value OUTCOME` and send `{"reviewed_record_sha256":"…","receipt":{…}}` per line with the full current edition receipt and explicit blank policy. Verify the returned decision for the final saved files.
 
 When the owner names a CSV and corrects the output, bind the exact source and target paths and their actual digests in the outcome’s `artifacts`. Add a `source_check` to verify their relationship. The source and target instruction items must be current and scoped to the outcome ID. Record the original owner wording, including any conditions. Replace retired instructions explicitly. Reuse an earlier, still-valid selection rule when the owner only changes a filename.
 
