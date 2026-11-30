@@ -65,7 +65,7 @@ ask them to decide it again.
 
 ## Sourced values
 
-A check's values must come from the user's quoted words. If you must assume a value (a start time, a shortened break), leave it visible (`check` shows it as UNSOURCED) and tell the user plainly that it is your assumption. A value you work out from the user's words (a deadline 10 days before their event, a 180-minute morning from their 9:00 start to their 12:00 lunch) is not in their words either: say it is your calculation and from which of their values, and do not ask them to confirm it, since the values are theirs. A range they write states its length: "15:45 to 16:45" sources a 60-minute segment. Never change a value to make a check pass.
+A check's values must come from the user's quoted words. If you must assume a value (a start time, a shortened break), leave it visible (`check` shows it as UNSOURCED) and tell the user plainly that it is your assumption. A value you work out from the user's words (a deadline 10 days before their event, a 180-minute morning from their 9:00 start to their 12:00 lunch) is not in their words either: say it is your calculation and from which of their values, and do not ask them to confirm it, since the values are theirs. A range they write states its length: "15:45 to 16:45" sources a 60-minute segment. When a budget check's line says it `fails only with the unsourced amounts`, look at each of them. A cost you worked out from the user's prices is theirs: record it as a price per unit, so the check keeps it, and run `check` again. Once the line names only amounts you priced yourself, lead with the total on the user's figures and that it is within their budget, then say what your amounts would add, and do not call the plan over budget. Never change a value to make a check pass.
 
 When the user later gives a value you assumed, or their own plan replaces the
 one a check was about, add an item with their words and a check with their
@@ -120,7 +120,10 @@ budget cap, add a check:
 - `within_budget` — `amounts`, `total_cap`, optional `item_cap`. For a price
   per unit ("$45 per person for 12", "$150 an hour for 4 hours") write the
   entry as `{"unit": 45, "quantity": 12}` and let the script multiply; never
-  put a product you computed in `amounts`.
+  put a product you computed in `amounts`. Keep one check of the plan's total:
+  every line of the plan, the user's and any you priced yourself, against their
+  total cap. A line checked alone against the total cap says nothing about the
+  total, and a line you leave out of every check is one the gate cannot see.
 
 Run `check` before delivering any plan, schedule or summary. A FAIL line is a
 conflict: resolve it, or state it plainly to the user with its values.
