@@ -1,6 +1,6 @@
 # Reviewed handoffs
 
-Claude adapter 0.3.40 and Codex adapter 0.3.14 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
+Claude adapter 0.3.41 and Codex adapter 0.3.15 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
 
 ## Repeated reviews
 
@@ -115,3 +115,17 @@ python3 -c 'import json, sys; print(json.dumps({"reviewed_record_sha256": sys.ar
 ```
 
 A persistent caller keeps stdin open, reads each response, and sends the next reviewed request after any correction. Each request must name the outcome selected at startup. A rejected line has its own sequence number and error. Later lines can still succeed. Keep each JSON request within 65,536 bytes before its newline. If the record changes after review, inspect the changes and obtain its current digest before retrying. Every attempt rechecks the current files and preserves scoped holds. Other outcomes can retain fixed command-line expectations.
+
+
+### Checking the saved file on the last attempt
+
+Add `--observe-cited-artifact delivery` to a handoff with a full fixed edition receipt or to a stream that supplies a full receipt for that outcome. The receipt must specify `blank_policy`. The optional `cited_artifact_observation` compares the submitted JSON and its citation with the exact CSV edition, row, column and quantity. It can report a match when the worker saved the right file and a separate instruction still needs review. The handoff status and exit code continue to govern next steps.
+
+| Observation state | Meaning |
+|---|---|
+| `matches` | The named output contained the expected value and exact citation. |
+| `mismatch` | The named source cell was verified and the saved output failed comparison. |
+| `unverified` | Rumbo could not establish the reviewed source cell or read the target. |
+| `not_checked` | The outcome lacks a verified submission with both files, or a recognized scoped hold applies. |
+
+To verify retained files, repeat `--expect-unchanged delivery PATH SHA256` for each independently reviewed original. Capture each digest before edits and retain the manifest outside the worker's editable record. Include every applicable source if the owner asked to preserve all sources. Each request reads the named files again. A changed original reopens a submitted outcome even if the worker updated its recorded fingerprint. These caller-supplied checks apply on the explicit handoff where they are provided.
