@@ -1,6 +1,6 @@
 # Reviewed handoffs
 
-Claude adapter 0.3.35 and Codex adapter 0.3.10 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
+Claude adapter 0.3.37 and Codex adapter 0.3.11 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
 
 ## Repeated reviews
 
@@ -40,6 +40,7 @@ For example, the owner wrote “Count rows in entries.csv where decision equals 
 | --- | --- |
 | `csv_count` | The number of rows whose selected column matches `equals`, including zero. |
 | `csv_value` | The nonnegative integer in `value_column` on the unique matching row. A missing or duplicate matching row needs review. |
+| `csv_cited_value` | The value and its exact cell citation on the unique matching row, including the source release and physical line where the record begins. |
 | `csv_table` | Every heading and ordered cell of a single plain Markdown pipe table matches the CSV. Supply only `kind`, `source`, `target`, `source_ref` and `target_ref`. |
 
 The JSON result must contain the selected integer and the exact source name. The simple table format supports literal cells with outer pipes and a Markdown separator, and excludes escaped pipes and multiline cells. Integer conversion supports up to 4,300 decimal digits. Source-checked files are UTF-8 and limited to 16 MiB each. Inspect an unconfirmed reference, rejected data format, or differing result at the reported outcome. Correct the record or artifact from the existing owner evidence and recheck. A blocked outcome retains its blocker and restart condition.
@@ -60,3 +61,19 @@ python3 scripts/record.py handoff --record .rumbo/record.json --root . \
 A verified outcome must have a passing source check for the specified pair. A dropped check, obsolete filename or missing outcome keeps the handoff open. The report returns `source_expectations` with the observed state for each requested outcome. Genuine holds retain their blocker and independent work keeps its own status. Use the same option with the Codex helper. A stream keeps its requested pairs for the life of the process. Start a new stream with the updated pair after the owner renames a file.
 
 Use the latest instruction available to the caller when choosing the pair. Copying names out of a submitted record can repeat the same stale destination. The option reads the existing project record and its bound artifacts. For multiple approved row counts on the same source digest and column, one pass through the CSV counts the requested labels. Every new handoff checks the files again.
+
+## Verifying an exact cell citation
+
+Use `csv_cited_value` when the owner requires a source citation for a quantity. Set the same fields as `csv_value` and add the reviewed `publisher_url`, `release` and `blank_policy`. For a policy of `"reject"`, the selected cell must contain a nonnegative integer. Use `"null"` when a published empty cell should yield JSON `null`. Both policies require a unique matching row and preserve a published zero as zero.
+
+The target JSON includes its usual `source` and quantity field and a `citation` object. Record the source filename in `artifact`, its digest in `source_sha256`, the agreed `publisher_url` and `release`, and the selector in `row_selector` with `column` and `equals`. Record the quantity column name in `column`, its one-based position in `column_1_based`, and the exact decoded field text in `raw_value`. Use the one-based physical start of the CSV record for `source_start_line`. For `row_sha256`, hash the original UTF-8 CSV record bytes, including quoting and embedded line endings, and omit its final line terminator.
+
+For example, when the reviewed instruction names `entries.csv` and `final.json`, require the citation at completion with this command.
+
+```sh
+python3 scripts/record.py handoff --record .rumbo/record.json --root . \
+  --reviewed-record-sha256 "$reviewed_sha256" \
+  --expect-cited-value delivery entries.csv final.json
+```
+
+The Codex helper accepts the same option. Supply the paths from the owner's current instruction. If the owner specifies a cell, append the selector column, selector value, quantity column and JSON output field to the same option. For example, `--expect-cited-value delivery entries.csv final.json decision admitted students admitted_count` detects a return to the waitlisted row even when both filenames stay the same. Supply these fields from the current authorized request. To preserve literal fields beginning with a dash, supply the same arguments in one JSON array, for example `--expect-cited-value '["delivery","entries.csv","final.json","decision","--confirmed","students","count"]'`. A caller who needs an independently pinned publisher or edition must verify those record fields before pinning the record digest. The helper compares the submitted citation to those reviewed fields and the current local CSV bytes. It makes no network request. For a CSV transcribed from a PDF, independently verify the transcription and retain the PDF page and section.
