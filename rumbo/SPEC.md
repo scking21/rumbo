@@ -88,7 +88,7 @@ Per-session markers (`.nudged`, `.enforced`, `.prompts`, `.blocks`, `.ledger-blo
 
 ## Packaging
 
-- `.claude-plugin/plugin.json`: name `rumbo`, version `0.3.33`, MIT; `.claude-plugin/icon.svg` is the listing icon.
+- `.claude-plugin/plugin.json`: name `rumbo`, version `0.3.34`, MIT; `.claude-plugin/icon.svg` is the listing icon.
 - `hooks/hooks.json`: `UserPromptSubmit` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/show.sh`; `SessionStart` with matcher `compact` runs the same `show.sh`, so the record is back in context right after a compaction, even in the middle of a long autonomous turn when no new prompt arrives; `PreToolUse` with matcher `Write|Edit|MultiEdit|NotebookEdit` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/pre-write.sh`; `Stop` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/stop-gate.sh`. Each is a two-line shell script that runs `record.py` against `${CLAUDE_PROJECT_DIR}/.rumbo/record.json`; the hook command itself names only a literal path inside the plugin, as the directory validator requires.
 - `skills/commitments/SKILL.md`: when and how the agent maintains the record.
 - The repository root's `.claude-plugin/marketplace.json` lists `rumbo` with source `./rumbo`.
@@ -96,3 +96,5 @@ Per-session markers (`.nudged`, `.enforced`, `.prompts`, `.blocks`, `.ledger-blo
 ### Fractional-prefix admission
 
 An amount candidate inside a fractional prefix does not source the full interior amount: `half a million`, `a quarter of a million`, `half of 1 million`, `1/2 of a million`, `½ a million`, `50 percent of one million`, `50% of one million`, and corresponding spelled or currency-scaled forms do not source one million. The same numeric/spelled admission applies when numbers are considered for minute checks, and to durations stated in hours: `150 percent of two hours`, `150% of 2 hours` and `half of two hours` do not source 120. An ordinal fraction is a number ordinal such as `fifth`, `twelfths`, `sixteenths` or `5th`; another word ending in `th`, such as `with`, is not one, so `17:00 with 50 guests` sources 50. No fractional amount arithmetic is inferred. Ordinary complete scaled amounts and punctuation-separated amounts remain eligible. This bounded phrase check is not a general natural-language or unknown-unit interpreter.
+
+The explicit handoff also supports a project-scoped stream and optional reviewed CSV source checks. See [reviewed handoffs](../docs/REVIEWED-HANDOFFS.md).

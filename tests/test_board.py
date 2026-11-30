@@ -548,7 +548,7 @@ class BoardBrowserTests(unittest.TestCase):
         self.page.wait_for_function("messages.some(m=>m.method==='tools/call')")
         calls = self.page.evaluate("messages.filter(m=>m.method==='tools/call')")
         self.assertEqual(calls[0]['params'], {'name': 'rumbo_state', 'arguments': {}})
-        self.assertTrue(self.page.evaluate("messages.some(m=>m.method==='ui/notifications/size-changed')"))
+        self.page.wait_for_function("messages.some(m=>m.method==='ui/notifications/size-changed')")
         # A message forged by the view itself must not impersonate its parent.
         child = self.page.frames[1]
         child.evaluate("""() => dispatchEvent(new MessageEvent('message', {source: window,

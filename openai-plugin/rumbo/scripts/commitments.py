@@ -20,7 +20,9 @@ def main(argv=None):
             sub.add_argument('--max-chars', type=int, default=1500)
         elif name == 'handoff':
             sub.add_argument('--root', required=True, help='Explicit authorized project root')
-            sub.add_argument('--reviewed-record-sha256', help='Limit this handoff to the exact record previously reviewed')
+            review = sub.add_mutually_exclusive_group()
+            review.add_argument('--reviewed-record-sha256', help='Limit this handoff to the exact record previously reviewed')
+            review.add_argument('--stream', action='store_true', help='Read one reviewed SHA-256 per stdin line and flush one JSON result per handoff')
     args = parser.parse_args(argv)
     # Resolve this distribution, not cwd, PATH, an environment variable or a session.
     script = Path(__file__).resolve()

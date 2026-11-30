@@ -45,6 +45,25 @@ class CodexCommitmentsTests(unittest.TestCase):
         invalid = self.run_cli(*args, '--reviewed-record-sha256', 'bad')
         self.assertIn('INVALID_REVIEW_DIGEST', invalid.stderr)
 
+    def test_packaged_stream_reports_each_request_and_recovers_from_bad_framing(self):
+        import hashlib
+        self.record.parent.mkdir(parents=True)
+        self.record.write_text(json.dumps({'version': 1, 'objective': {'text': 'Plan', 'quote': 'Plan'}}))
+        pin = hashlib.sha256(self.record.read_bytes()).hexdigest()
+        args = ('handoff', '--record', str(self.record), '--root', str(self.record.parents[1]))
+        original = self.run_cli(*args, '--reviewed-record-sha256', pin)
+        result = self.run_cli(*args, '--stream', input='x' * 70000 + '\n\n' + pin + '\r\n' + pin)
+        rows = [json.loads(line) for line in result.stdout.splitlines()]
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual([r['sequence'] for r in rows], [1, 2, 3, 4])
+        for row in rows[:2]:
+            self.assertEqual(row['exit_code'], 2)
+            self.assertIn('INVALID_REVIEW_DIGEST', row['errors'][0])
+        for row in rows[2:]:
+            self.assertEqual(row['exit_code'], original.returncode)
+            self.assertEqual(row['report'], json.loads(original.stdout))
+        self.assertEqual(self.run_cli(*args, '--stream', '--reviewed-record-sha256', pin, input='').returncode, 2)
+
     def test_runtime_exact_bytes_and_skill_boundaries(self):
         self.assertEqual((self.plugin/'scripts/_commitments_record.py').read_bytes(), (ROOT/'rumbo/scripts/record.py').read_bytes())
         skill = (self.plugin/'skills/commitments/SKILL.md').read_text()

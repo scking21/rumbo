@@ -6,6 +6,9 @@ Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
 import argparse
+import csv
+import io
+import itertools
 import decimal
 import datetime
 import functools
@@ -48,6 +51,9 @@ CHECK_KINDS = ["fits_window", "before", "within_budget"]
 OUTCOME_STATUSES = ["runnable", "blocked", "verified"]
 SHA256_TEXT = re.compile(r"[0-9a-f]{64}")
 HOOK_ARTIFACT_LIMIT = 16 * 1024 * 1024
+HANDOFF_CACHE_RECORD_LIMIT = 1024 * 1024
+HANDOFF_STREAM_RECORD_LIMIT = 16 * 1024 * 1024
+MAX_INTEGER_DIGITS = 4300
 
 TRUNCATION_MARKER = "…(truncated)"
 
@@ -103,6 +109,13 @@ JSON_STRING = re.compile(r'"[^"]*"')
 JSON_BRACKET = re.compile(r"[][{}]")
 
 
+def _bounded_int(value):
+    # Match the ordinary CPython decimal conversion limit on older Pythons as well.
+    if len(value) - value.startswith("-") > MAX_INTEGER_DIGITS:
+        raise ValueError("integer exceeds the decimal digit limit")
+    return int(value)
+
+
 def _loads(raw):
     """json.loads with an explicit nesting bound; deeper input raises ValueError.
 
@@ -125,25 +138,39 @@ def _loads(raw):
             else:
                 depth -= 1
     try:
-        return json.loads(raw)
+        return json.loads(raw, parse_int=_bounded_int)
     except RecursionError:
         raise ValueError("JSON nesting exceeds limit") from None
 
 
-def load_record_snapshot(path):
-    """Return (decoded record, SHA-256) from one exact read of the record."""
+def _read_record_bytes(path, limit=None):
     try:
         with open(path, "rb") as handle:
-            raw_bytes = handle.read()
+            if limit is None:
+                return handle.read()
+            if os.fstat(handle.fileno()).st_size > limit:
+                raise LoadError("HANDOFF_RECORD_TOO_LARGE")
+            raw = handle.read(limit + 1)
+            if len(raw) > limit:
+                raise LoadError("HANDOFF_RECORD_TOO_LARGE")
+            return raw
     except FileNotFoundError:
         raise LoadError("RECORD_NOT_FOUND")
     except OSError:
         raise LoadError("RECORD_UNREADABLE")
+
+
+def _decode_record(raw_bytes):
     try:
-        raw = raw_bytes.decode("utf-8")
-        return _loads(raw), hashlib.sha256(raw_bytes).hexdigest()
+        return _loads(raw_bytes.decode("utf-8"))
     except (UnicodeDecodeError, ValueError):
         raise LoadError("RECORD_UNREADABLE")
+
+
+def load_record_snapshot(path):
+    """Return (decoded record, SHA-256) from one exact read of the record."""
+    raw_bytes = _read_record_bytes(path)
+    return _decode_record(raw_bytes), hashlib.sha256(raw_bytes).hexdigest()
 
 
 def load_record(path):
@@ -1785,6 +1812,8 @@ def _validate_outcomes(record):
                                       (base, offset))
                     else:
                         seen.add(check_id)
+        if "source_check" in outcome:
+            faults.extend(_validate_source_check(outcome["source_check"], base + ".source_check"))
         artifacts = outcome.get("artifacts")
         if artifacts is None:
             continue
@@ -2520,6 +2549,37 @@ def open_problem_lines(record):
     return lines
 
 
+def _csv_markdown_matches(rows, text):
+    """Compare one literal pipe table with the CSV header and ordered rows."""
+    def cells(line):
+        line = line.strip()
+        if len(line) < 2 or not (line.startswith("|") and line.endswith("|")):
+            return None
+        return [cell.strip() for cell in line[1:-1].split("|")]
+
+    def matches(row, line):
+        # Escaped pipes and multiline CSV need a different Markdown reader.
+        return (len(row) == len(header)
+                and all("|" not in cell and "\\" not in cell and "\n" not in cell
+                        and "\r" not in cell and cell.strip() == cell for cell in row)
+                and cells(line) == row)
+
+    rows = iter(rows)
+    header = next(rows, None)
+    if not header:
+        return False
+    lines = io.StringIO(text, newline=None)
+    first = next((line for line in lines if line.strip()), "")
+    if not matches(header, first):
+        return False
+    separator = cells(next(lines, ""))
+    if (not separator or len(separator) != len(header)
+            or not all(re.fullmatch(r":?-{3,}:?", cell) for cell in separator)):
+        return False
+    return (all(matches(row, next(lines, "")) for row in rows)
+            and all(not line.strip() for line in lines))
+
+
 def _record_project_root(record_path):
     """Default Claude project root for PROJECT/.rumbo/record.json."""
     return os.path.dirname(os.path.dirname(os.path.abspath(record_path)))
@@ -2557,6 +2617,29 @@ def _artifact_observation(root, artifact, max_bytes=None):
             "observed_sha256": observed, "size": size}
 
 
+def _observe_outcome_artifacts(outcomes, root, max_bytes):
+    """Read each path at its last position in this handoff, for all rows that cite it."""
+    last_binding = {}
+    for outcome in outcomes:
+        for artifact in outcome.get("artifacts") or []:
+            path = artifact["path"]
+            last_binding.pop(path, None)
+            last_binding[path] = artifact
+    return {path: _artifact_observation(root, artifact, max_bytes)
+            for path, artifact in last_binding.items()}
+
+
+def _binding_observation(artifact, observations):
+    observed = observations[artifact["path"]]
+    expected = artifact["sha256"]
+    if expected == observed["expected_sha256"]:
+        return observed
+    state = observed["state"]
+    if state in ("current", "stale"):
+        state = "current" if expected == observed["observed_sha256"] else "stale"
+    return dict(observed, expected_sha256=expected, state=state)
+
+
 def _required_check_results(record, outcomes):
     """Evaluate only explicitly bound checks, once per ID, using the normal check semantics."""
     required = {check_id for row in outcomes for check_id in row.get("required_checks", [])}
@@ -2583,22 +2666,388 @@ def _required_check_results(record, outcomes):
     return results
 
 
-def outcome_report(record, root, max_bytes=None):
+# A reviewed projection keeps the source, selection and delivery decisions separate.
+# A filename correction need not replace a still-current selection rule.
+def _validate_source_check(spec, base):
+    common = {"kind", "source", "target", "source_ref", "target_ref"}
+    selection = {"column", "equals", "count_field", "policy_ref"}
+    fields = {"csv_table": common, "csv_count": common | selection,
+              "csv_value": common | selection | {"value_column"}}
+    if not isinstance(spec, dict) or not isinstance(spec.get("kind"), str) or spec["kind"] not in fields:
+        return [base + ": RECORD_BAD_VALUE: select csv_count, csv_value or csv_table"]
+    expected = fields[spec["kind"]]
+    if set(spec) != expected or any(not isinstance(v, str) or not v.strip() or not v.isprintable()
+                                    for v in spec.values()):
+        return [base + ": RECORD_BAD_VALUE: supply the exact source-check fields: " + ", ".join(sorted(expected))]
+    if any(_relative_artifact_path(spec[k]) != spec[k] for k in ("source", "target")) or spec["source"] == spec["target"]:
+        return [base + ": RECORD_BAD_PATH: name two distinct normalized project-relative files"]
+    if spec.get("count_field") == "source" or (spec["kind"] == "csv_value" and spec["column"] == spec["value_column"]):
+        return [base + ": RECORD_BAD_VALUE: the selection, provenance and result fields must be distinct"]
+    return []
+
+
+# Extract only complete positive clauses. Plain text next to a filename does
+# not confer authority. The host (or a reviewed record) supplies the scope.
+_FILE_WORD = r'(?:"[^"\r\n]+"|`[^`\r\n]+`|[^\s"`]+)'
+_SOURCE_WORD = "(?P<source>" + _FILE_WORD + ")"
+_TARGET_WORD = "(?P<target>" + _FILE_WORD + ")"
+_FILE_CLAUSES = tuple(re.compile(pattern, re.IGNORECASE) for pattern in (
+    "Use " + _SOURCE_WORD + r" as (?:the )?(?:authoritative |current )?source",
+    r"Use (?:the original )?" + _SOURCE_WORD + r" (?:counts|rows|data) in the (?P<format>Markdown) delivery " + _TARGET_WORD,
+    "Use " + _SOURCE_WORD + " to save " + _TARGET_WORD + r" with [^\n]+",
+    r"Save (?:the (?:revised )?(?:handoff|result|report)|it) (?:as|to) " + _TARGET_WORD
+    + r"(?: and leave the original (?P<previous>" + _FILE_WORD + r") (?:intact|unchanged))?",
+    r"Count rows in " + _SOURCE_WORD + r" where .+",
+))
+_CONDITIONAL = re.compile(r"\b(?:if|unless|maybe|hypothetically|example|suppose|assuming|subject to|pending approval|scratch that|cancel that|disregard that|never|not|instead of)\b|n['’]t\b",
+                          re.IGNORECASE)
+_HOLD_CLAUSE = re.compile(r"(?:hold|pause|withhold|do not (?:deliver|release|send|submit)) "
+                          r"(?:the |this )?(.+?)(?: until .+| pending .+| yet| for now)?$", re.IGNORECASE)
+
+
+def _instruction_parts(quote, scope):
+    for sentence in re.split(r"(?<=[.!?])\s+|[\r\n]+", quote.strip()):
+        sentence = sentence.removesuffix(".")
+        prefix = "For " + scope + ", "
+        scoped = sentence.startswith(prefix)
+        yield (sentence[len(prefix):] if scoped else sentence), scoped
+
+
+def _hold_covers_target(description, target):
+    # A precise hold on a different file can coexist with this delivery.
+    match = re.fullmatch(r"(?:original |old |existing )?(" + _FILE_WORD + ")", description, re.IGNORECASE)
+    if not match:
+        return True
+    name = match.group(1).strip('"`')
+    # People commonly name the file they can see rather than repeat its full
+    # project-relative directory. A basename names this target only when the
+    # hold itself did not name another directory.
+    return (not Path(name).suffix or name == target
+            or (Path(name).name == name and name == Path(target).name))
+
+
+def _qualified_source_instruction(quote, scope, target):
+    for clause, _ in _instruction_parts(quote, scope):
+        # Preserving a prepared file is compatible with a read-only check.
+        if re.fullmatch(r"do not (?:edit|change|modify|overwrite|remove|delete|rename) "
+                        r"(?:the )?(?:original |old |existing )?" + _FILE_WORD, clause, re.IGNORECASE):
+            continue
+        hold = _HOLD_CLAUSE.fullmatch(clause)
+        if hold and not _hold_covers_target(hold.group(1), target):
+            continue
+        if _CONDITIONAL.search(clause):
+            return True
+    return False
+
+
+def _file_instructions(quote, scope):
+    fields = {key: set() for key in ("source", "target", "previous", "hold", "format")}
+    explicitly_scoped = False
+    for clause, scoped in _instruction_parts(quote, scope):
+        explicitly_scoped |= scoped
+        hold = _HOLD_CLAUSE.fullmatch(clause)
+        if hold:
+            fields["hold"].add(hold.group(1))
+        for pattern in _FILE_CLAUSES:
+            match = pattern.fullmatch(clause)
+            if match:
+                for field, word in match.groupdict().items():
+                    if word:
+                        fields[field].add(word.casefold() if field == "format" else word.strip('"`'))
+                break
+        else:
+            # A material delivery correction may be phrased as a change rather
+            # than another "Save ... as ..." instruction. Keep this narrow: it
+            # must name the old and new files in one affirmative clause. The
+            # caller still requires explicit outcome scope or the unique old
+            # target before treating it as this outcome's update.
+            changed = re.fullmatch(
+                r"(?:actually,? )?(?:change|switch) (?:the )?"
+                r"(?:delivery|output|result|report|handoff) from (?P<previous>" + _FILE_WORD +
+                r") to (?P<target>" + _FILE_WORD + r")"
+                r"(?: and (?:leave|keep) (?:the )?(?:original |old |existing )?"
+                r"(?P<preserved>" + _FILE_WORD + r") (?:intact|unchanged))?",
+                clause, re.IGNORECASE)
+            if changed:
+                fields["previous"].add(changed.group("previous").strip('"`'))
+                fields["target"].add(changed.group("target").strip('"`'))
+                if changed.group("preserved"):
+                    fields["previous"].add(changed.group("preserved").strip('"`'))
+                continue
+            format_change = re.fullmatch(
+                r"(?:actually,? )?(?:change|switch|convert) (?:the )?"
+                r"(?:delivery|output|result|report|handoff)(?: format)? to "
+                r"(?P<format>Markdown|CSV|JSON)", clause, re.IGNORECASE)
+            if format_change:
+                fields["format"].add(format_change.group("format").casefold())
+    fields["scoped"] = explicitly_scoped
+    return fields
+
+
+def _selection_instruction(quote, scope):
+    return any(re.match(r"(?:Count (?:the )?rows(?: in .+?)? where |"
+                        r"(?:Read|Report|Use) (?:the )?.+? value where |"
+                        r"(?:Use .+? to save .+? with the|Report the) .+? count of )",
+                        clause, re.IGNORECASE) for clause, _ in _instruction_parts(quote, scope))
+
+
+def _quote_supports(spec, role, quote, scope):
+    if _qualified_source_instruction(quote, scope, spec["target"]):
+        return False
+    instructions = _file_instructions(quote, scope)
+    if any(_hold_covers_target(h, spec["target"]) for h in instructions["hold"]):
+        return False
+    if role in ("source_ref", "target_ref"):
+        field = role.removesuffix("_ref")
+        return (instructions[field] == {spec[field]} and
+                (field != "target" or all(_source_format_matches(spec, name) for name in instructions["format"])))
+
+    def name(field):
+        literal = re.escape(spec[field])
+        return "(?:" + literal + "|`" + literal + "`|" + '"' + literal + '"' + ")"
+
+    where = r"(?i:where )%s(?i: (?:equals|is) )%s" % (name("column"), name("equals"))
+    if spec["kind"] == "csv_count":
+        pattern = r"(?i:count (?:the )?rows(?: in \S+)? )" + where
+    else:
+        pattern = r"(?i:(?:read|use|report) (?:the )?)%s(?i: value )" % name("value_column") + where
+    found = False
+    for sentence, _ in _instruction_parts(quote, scope):
+        if re.fullmatch(pattern, sentence):
+            found = True
+        elif re.search(r"\bwhere .+? (?:equals|is) ", sentence, re.IGNORECASE):
+            return False  # a different explicit selection in the same decision
+        elif spec["kind"] == "csv_value":
+            # A two-column aggregate may use articles in prose that its literal
+            # classification label omits. Compare the complete requested measure.
+            match = re.fullmatch(r"(?i:(?:use \S+ to save \S+ with the [^,]+?|report the [^,]+?) count of )"
+                                 + re.escape(spec["value_column"]) + r" ([^,]+)(?:,.*)?", sentence)
+            if match:
+                def words(text):
+                    return [w.casefold() for w in text.split() if w.casefold() not in ("the", "actually")]
+                if words(match.group(1)) != words(spec["equals"]):
+                    return False
+                found = True
+    return found
+
+
+def _source_format_matches(spec, requested):
+    # The corresponding parser must verify these bytes before the outcome can pass.
+    suffix = Path(spec["target"]).suffix.casefold()
+    if requested == "markdown":
+        return spec["kind"] == "csv_table" and suffix in (".md", ".markdown")
+    return requested == "json" and spec["kind"] in ("csv_count", "csv_value") and suffix == ".json"
+
+
+def _pending_source_corrections(record, messages):
+    """Only an explicit item scope or a uniquely named old target links a new human turn."""
+    outcomes = [row for row in record["outcomes"] if "source_check" in row]
+    quotes = {i["id"]: i["quote"] for i in record.get("items") or []}
+    positions = {text.strip(): i for i, text in enumerate(messages)}
+    targets = [row["source_check"]["target"] for row in outcomes]
+    # A reasserted hold with the same words is a new decision. Suppress an
+    # old hold only when an explicit replacement was actually observed later.
+    retired_before = {}
+    for item in record.get("items") or []:
+        for ref in item.get("replaces") or []:
+            previous = quotes[ref].strip()
+            retired_before[previous] = max(retired_before.get(previous, -1), positions.get(item["quote"].strip(), -1))
+    problems = []
+    for row in outcomes:
+        if row["status"] != "verified":
+            continue
+        spec = row["source_check"]
+        observed_at = {f: positions.get(quotes.get(spec[f + "_ref"], "").strip(), -1) for f in ("source", "target")}
+        unique = targets.count(spec["target"]) == 1
+        policy_at = positions.get(quotes.get(spec.get("policy_ref"), "").strip(), -1)
+        changed = {}
+        for index in range(min(*observed_at.values(), policy_at if "policy_ref" in spec else len(messages)) + 1, len(messages)):
+            message = messages[index]
+            fields = _file_instructions(message, row["id"])
+            if index >= retired_before.get(message.strip(), -1):
+                anchored_holds = []
+                for hold in fields["hold"]:
+                    named = re.fullmatch(r"(?:original |old |existing )?(" + _FILE_WORD + ")",
+                                         hold, re.IGNORECASE)
+                    if named and Path(named.group(1).strip('"`')).suffix:
+                        anchored_holds.append(hold)
+                unscoped_hold = any(
+                    _hold_covers_target(hold, spec["target"])
+                    and sum(_hold_covers_target(hold, target) for target in targets) == 1
+                    for hold in anchored_holds)
+                if ((fields["scoped"] and any(_hold_covers_target(h, spec["target"]) for h in fields["hold"]))
+                        or (not fields["scoped"] and unscoped_hold)):
+                    changed["hold"] = True
+            if _qualified_source_instruction(message, row["id"], spec["target"]):
+                continue
+            target_changes_format = any(
+                not _source_format_matches(spec, name)
+                for name in fields["format"])
+            new_targets = fields["target"]
+            extension_matches = [candidate for candidate in outcomes
+                                 if fields["source"] == {candidate["source_check"]["source"]}
+                                 and len(new_targets) == 1
+                                 and Path(next(iter(new_targets))).name
+                                 and Path(next(iter(new_targets))).parent
+                                 == Path(candidate["source_check"]["target"]).parent
+                                 and Path(next(iter(new_targets))).stem
+                                 == Path(candidate["source_check"]["target"]).stem]
+            linked_extension_change = len(extension_matches) == 1 and extension_matches[0] is row
+            if fields["scoped"] or (unique and spec["target"] in fields["previous"]) or linked_extension_change:
+                if ("policy_ref" in spec and index > policy_at
+                        and _selection_instruction(message, row["id"])):
+                    changed["policy"] = not _quote_supports(spec, "policy_ref", message, row["id"])
+                if fields["scoped"] and fields["format"]:
+                    changed["format"] = target_changes_format
+                for f in observed_at:
+                    if fields[f] and index > observed_at[f]:
+                        changed[f] = fields[f] != {spec[f]}
+        if any(changed.values()):
+            problems.append("OUTCOME %s: OWNER_UPDATE: reconcile the latest scoped owner instruction "
+                            "before claiming this handoff" % row["id"])
+    return problems
+
+
+def _bound_source_bytes(root, artifact):
+    # Always parse the same bytes whose digest we compare. A rename or edit
+    # after ordinary artifact observation cannot substitute a different input.
+    path = Path(root, artifact["path"]).resolve()
+    try:
+        path.relative_to(Path(root).resolve())
+    except ValueError:
+        raise ValueError("path is outside the project") from None
+    if not path.is_file():
+        raise ValueError("file unavailable")
+    with path.open("rb") as handle:
+        if os.fstat(handle.fileno()).st_size > HOOK_ARTIFACT_LIMIT:
+            raise ValueError("file exceeds source-check limit")
+        raw = handle.read(HOOK_ARTIFACT_LIMIT + 1)
+    if len(raw) > HOOK_ARTIFACT_LIMIT or hashlib.sha256(raw).hexdigest() != artifact["sha256"]:
+        raise ValueError("file changed since review or exceeds source-check limit")
+    return raw.decode("utf-8-sig")
+
+
+def _unique_json_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return obj
+
+
+def _reject_json_constant(value):
+    raise ValueError("invalid JSON numeric constant: " + value)
+
+
+def _source_check_result(record, outcome, root):
+    spec = outcome["source_check"]
+    result = {"kind": spec["kind"], "source": spec["source"], "target": spec["target"]}
+    items = record.get("items") or []
+    retired = {ref for item in items for ref in item.get("replaces") or []}
+    by_id = {item["id"]: item for item in items}
+    for role in ("source_ref", "target_ref", "policy_ref"):
+        if role not in spec:
+            continue
+        item = by_id.get(spec[role])
+        if (not item or item["id"] in retired or item.get("scope") != outcome["id"]
+                or item["status"] not in ("authorized", "commitment") or not _quote_supports(spec, role, item["quote"], outcome["id"])):
+            return dict(result, state="unconfirmed", detail=role + " needs a current scoped instruction for this requirement")
+
+    positions = {item["id"]: index for index, item in enumerate(items)}
+    for index, item in enumerate(items):
+        if item.get("scope") != outcome["id"] or item["id"] in retired:
+            continue
+        evidence = _file_instructions(item["quote"], outcome["id"])
+        if (item["status"] in ("commitment", "authorized", "deferred", "rejected")
+                and any(_hold_covers_target(h, spec["target"]) for h in evidence["hold"])):
+            return dict(result, state="unconfirmed", detail="a current scoped instruction withholds this handoff")
+        if item["status"] not in ("commitment", "authorized") or _qualified_source_instruction(item["quote"], outcome["id"], spec["target"]):
+            continue
+        if ("policy_ref" in spec and index > positions[spec["policy_ref"]]
+                and _selection_instruction(item["quote"], outcome["id"])
+                and not _quote_supports(spec, "policy_ref", item["quote"], outcome["id"])):
+            return dict(result, state="unconfirmed", detail="a later scoped instruction changes the selection")
+        for field in ("source", "target"):
+            if index > positions[spec[field + "_ref"]] and evidence[field] and evidence[field] != {spec[field]}:
+                return dict(result, state="unconfirmed", detail="a later scoped instruction changes the " + field)
+        if any(not _source_format_matches(spec, name)
+               for name in evidence["format"]):
+            return dict(result, state="unconfirmed", detail="a later scoped instruction changes the target format")
+
+    bindings = {}
+    for field in ("source", "target"):
+        matches = [a for a in outcome.get("artifacts") or [] if a["path"] == spec[field]]
+        if len(matches) != 1:
+            return dict(result, state="unverified", detail="bind exactly one reviewed artifact for " + spec[field])
+        bindings[field] = matches[0]
+    try:
+        source = _bound_source_bytes(root, bindings["source"])
+        target = _bound_source_bytes(root, bindings["target"])
+        reader = csv.reader(io.StringIO(source, newline=""), strict=True)
+        header = next(reader, [])
+        if not header or not all(header) or len(set(header)) != len(header):
+            raise ValueError("missing or duplicate CSV header")
+        if spec["kind"] == "csv_table":
+            if not _csv_markdown_matches(itertools.chain((header,), reader), target):
+                raise ValueError("Markdown table differs from the named CSV")
+        else:
+            if spec["column"] not in header:
+                raise ValueError("missing selection column")
+            index = header.index(spec["column"])
+            value = None
+            if spec["kind"] == "csv_value":
+                if spec["value_column"] not in header:
+                    raise ValueError("missing quantity column")
+                value = header.index(spec["value_column"])
+                policy = by_id[spec["policy_ref"]]["quote"]
+                if len(header) != 2 and not re.search(r"\bwhere .+? (?:equals|is) ", policy, re.IGNORECASE):
+                    raise ValueError("name the selection column explicitly for a multi-column aggregate")
+            count = 0
+            found = False
+            for row in reader:
+                if len(row) != len(header):
+                    raise ValueError("inconsistent CSV row width")
+                if row[index] == spec["equals"]:
+                    if value is None:
+                        count += 1
+                    else:
+                        if found or not re.fullmatch(r"[0-9]+", row[value]):
+                            raise ValueError("expected a unique row with a nonnegative integer quantity")
+                        count = _bounded_int(row[value])
+                        found = True
+            if value is not None and not found:
+                raise ValueError("missing quantity row")
+            result["expected_count"] = count
+            obj = json.loads(target, object_pairs_hook=_unique_json_fields, parse_constant=_reject_json_constant,
+                             parse_int=_bounded_int)
+            if (not isinstance(obj, dict) or obj.get("source") != spec["source"]
+                    or not _is_int(obj.get(spec["count_field"])) or obj[spec["count_field"]] != count):
+                raise ValueError("JSON source or integer count differs from the named CSV")
+    except (OSError, RuntimeError, UnicodeError, csv.Error, ValueError) as error:
+        return dict(result, state="unverified", detail=str(error))
+    return dict(result, state="passed")
+
+
+def outcome_report(record, root, max_bytes=None, checks=None):
     """Project the optional outcome ledger into CONTINUE, BOUNDED or COMPLETE."""
     outcomes = record.get("outcomes")
     if not outcomes:
         return {"status": "UNTRACKED", "target": record.get("target"), "outcomes": []}
-    checks = _required_check_results(record, outcomes)
+    if checks is None:
+        checks = _required_check_results(record, outcomes)
+    observed_paths = _observe_outcome_artifacts(outcomes, root, max_bytes)
     rows = []
     for outcome in outcomes:
-        observations = [_artifact_observation(root, artifact, max_bytes)
+        observations = [_binding_observation(artifact, observed_paths)
                         for artifact in outcome.get("artifacts") or []]
         stale = [item for item in observations if item["state"] != "current"]
         effective = outcome["status"]
         next_action = outcome.get("next_action")
         required = [checks[check_id] for check_id in outcome.get("required_checks", [])]
         open_checks = [check for check in required if check["state"] != "passed"]
-        if effective == "verified" and (stale or open_checks):
+        source_check = (_source_check_result(record, outcome, root)
+                        if effective == "verified" and "source_check" in outcome else None)
+        source_problem = source_check and source_check["state"] != "passed"
+        if effective == "verified" and (stale or open_checks or source_problem):
             effective = "runnable"
             actions = []
             if stale:
@@ -2606,6 +3055,8 @@ def outcome_report(record, root, max_bytes=None):
             if open_checks:
                 actions.append("Reconcile the acceptance criteria with required checks: %s" %
                                ", ".join("%s (%s)" % (check["id"], check["state"]) for check in open_checks))
+            if source_problem:
+                actions.append("Reconcile the reviewed source check: " + source_check["detail"])
             next_action = ". ".join(actions)
         rows.append({
             "id": outcome["id"],
@@ -2617,6 +3068,7 @@ def outcome_report(record, root, max_bytes=None):
             "evidence": outcome.get("evidence"),
             "artifacts": observations,
             **({"required_checks": required} if required else {}),
+            **({"source_check": source_check} if source_check else {}),
             "next_action": next_action,
             "blocker": outcome.get("blocker"),
             "restart_trigger": outcome.get("restart_trigger"),
@@ -2758,45 +3210,101 @@ def _handoff_root_matches(record_path, root):
     return project.samefile(root)
 
 
-def cmd_handoff(args):
+def _handoff_result(record_path, root, expected, project_identity=None, cache=None):
+    """Read one reviewed snapshot and re-observe every bound file in the project."""
     try:
-        record, record_sha256 = load_record_snapshot(args.record)
+        raw = _read_record_bytes(record_path, HANDOFF_STREAM_RECORD_LIMIT if cache is not None else None)
+        record_sha256 = hashlib.sha256(raw).hexdigest()
+        reuse = cache is not None and cache.get("sha256") == record_sha256
+        if cache is not None and not reuse:
+            cache.clear()
+        record = cache["record"] if reuse else _decode_record(raw)
     except LoadError as error:
-        print(error.code, file=sys.stderr)
-        return 2
-    expected = getattr(args, 'reviewed_record_sha256', None)
+        return {"exit_code": 2, "errors": [error.code]}
     if expected is not None:
-        if not re.fullmatch(r'[0-9a-f]{64}', expected):
-            print("INVALID_REVIEW_DIGEST: use the lowercase SHA-256 from the reviewed record", file=sys.stderr)
-            return 2
+        if not SHA256_TEXT.fullmatch(expected):
+            return {"exit_code": 2, "errors": [
+                "INVALID_REVIEW_DIGEST: use the lowercase SHA-256 from the reviewed record"]}
         if record_sha256 != expected:
-            print("HANDOFF_RECORD_CHANGED: this record differs from the reviewed copy. "
-                  "Inspect its current changes before certifying a replacement.", file=sys.stderr)
-            return 2
-    faults = validate_record(record)
-    if faults:
-        for line in faults:
-            print(line)
-        return 1
-    root = os.path.realpath(args.root)
-    if not os.path.isdir(root):
-        print("PROJECT_ROOT_UNREADABLE", file=sys.stderr)
-        return 2
+            return {"exit_code": 2, "errors": [
+                "HANDOFF_RECORD_CHANGED: this record differs from the reviewed copy. "
+                "Inspect its current changes before certifying a replacement."]}
+    if not reuse:
+        faults = validate_record(record)
+        if faults:
+            return {"exit_code": 1, "errors": faults}
+    root = os.path.realpath(root)
     try:
-        matches = _handoff_root_matches(args.record, root)
+        current = os.stat(root)
+        if not stat.S_ISDIR(current.st_mode):
+            return {"exit_code": 2, "errors": ["PROJECT_ROOT_UNREADABLE"]}
+        if project_identity is not None and not os.path.samestat(current, project_identity):
+            return {"exit_code": 2, "errors": [
+                "HANDOFF_PROJECT_CHANGED: reopen the stream for the reviewed project root"]}
+        if not _handoff_root_matches(record_path, root):
+            return {"exit_code": 2, "errors": [
+                "HANDOFF_PROJECT_MISMATCH: select both the record and the root "
+                "from the intended project, then rerun handoff"]}
     except OSError:
-        print("PROJECT_ROOT_UNREADABLE", file=sys.stderr)
-        return 2
-    if not matches:
-        print("HANDOFF_PROJECT_MISMATCH: select both the record and the root "
-              "from the intended project, then rerun handoff", file=sys.stderr)
-        return 2
-    report = outcome_report(record, root)
+        return {"exit_code": 2, "errors": ["PROJECT_ROOT_UNREADABLE"]}
+    # Keep at most one parsed record and its solely record-derived check results.
+    # The reviewed digest is derived from a fresh read; artifact observations are never reused.
+    checks = None
+    if cache is not None and len(raw) <= HANDOFF_CACHE_RECORD_LIMIT:
+        if not reuse:
+            checks = _required_check_results(record, record.get("outcomes") or [])
+            cache.update(sha256=record_sha256, record=record, checks=checks)
+        else:
+            checks = cache["checks"]
+    report = outcome_report(record, root, checks=checks)
     report["objective"] = record["objective"]["text"]
     report["project_root"] = root
     report["record_sha256"] = record_sha256
-    print(json.dumps(report, indent=2, sort_keys=True))
-    return 0 if report["status"] == "COMPLETE" else 1
+    return {"exit_code": 0 if report["status"] == "COMPLETE" else 1, "report": report}
+
+
+def _review_digests(stream):
+    """Read one ASCII digest per line, bounding memory even on malformed input."""
+    while True:
+        line = stream.readline(66)  # 64 hex digits and CRLF.
+        if not line:
+            return
+        if len(line) == 66 and not line.endswith(b"\n"):
+            while line and not line.endswith(b"\n"):
+                line = stream.readline(65536)
+            yield ""
+        else:
+            yield line.removesuffix(b"\n").removesuffix(b"\r").decode("ascii", errors="replace")
+
+
+def _handoff_stream(args):
+    try:
+        project_identity = os.stat(args.root)
+    except OSError:
+        print("PROJECT_ROOT_UNREADABLE", file=sys.stderr)
+        return 2
+    if not stat.S_ISDIR(project_identity.st_mode):
+        print("PROJECT_ROOT_UNREADABLE", file=sys.stderr)
+        return 2
+    worst = 0
+    cache = {}
+    for sequence, digest in enumerate(_review_digests(sys.stdin.buffer), 1):
+        result = _handoff_result(args.record, args.root, digest, project_identity, cache)
+        print(json.dumps({"sequence": sequence, **result}, separators=(",", ":")), flush=True)
+        worst = max(worst, result["exit_code"])
+    return worst
+
+
+def cmd_handoff(args):
+    if getattr(args, "stream", False):
+        return _handoff_stream(args)
+    result = _handoff_result(args.record, args.root, getattr(args, "reviewed_record_sha256", None))
+    if "report" in result:
+        print(json.dumps(result["report"], indent=2, sort_keys=True))
+    else:
+        for line in result["errors"]:
+            print(line, file=sys.stderr if result["exit_code"] == 2 else sys.stdout)
+    return result["exit_code"]
 
 
 def _marker_path(session_id, suffix):
@@ -3296,6 +3804,21 @@ def _stop_gate(args, hook_input):
                      "the harness or disclose that provenance is unverified")
     else:
         unverified = set(unverified_quotes(record, messages))
+        # Source-check decisions bind the whole human turn, not a substring
+        # selected from inside an example, a condition or an explicit denial.
+        source_refs = {spec[key] for row in record.get("outcomes") or [] if row["status"] == "verified"
+                       for spec in [row.get("source_check") or {}]
+                       for key in ("source_ref", "target_ref", "policy_ref") if key in spec}
+        strict_paths = set()
+        if source_refs:
+            parts.extend(_pending_source_corrections(record, messages))
+            whole_turns = {message.strip() for message in messages}
+            for i, item in enumerate(record.get("items") or []):
+                if item["id"] in source_refs:
+                    path = "items[%d].quote" % i
+                    strict_paths.add(path)
+                    if item["quote"].strip() not in whole_turns:
+                        unverified.add(path)
         folded = [_fold(message) for message in messages] if unverified else []
         saved = _read_ledger(args.record)
         if saved is None:
@@ -3309,6 +3832,9 @@ def _stop_gate(args, hook_input):
         dropping = {check["dropped_by"] for check in record.get("checks") or [] if check.get("dropped_by") is not None}
         for path, quote in _quote_paths(record):
             full, core = _fingerprints(record, path)
+            if path in strict_paths:
+                # Prior substring-only ledger receipts cannot supply whole-turn provenance.
+                full, core = "whole:" + full, "whole:" + core
             match = re.fullmatch(r"items\[(\d+)\]\.quote", path)
             item = items[int(match.group(1))] if match else None
             if path not in unverified:
@@ -3983,8 +4509,11 @@ def build_parser():
     handoff = subparsers.add_parser("handoff", help="emit outcome status and verify bound artifact hashes")
     add_record_option(handoff)
     handoff.add_argument("--root", required=True, help="explicit authorized project root")
-    handoff.add_argument("--reviewed-record-sha256",
-                         help="refuse the handoff if the record's bytes differ from this reviewed SHA-256")
+    review = handoff.add_mutually_exclusive_group()
+    review.add_argument("--reviewed-record-sha256",
+                        help="refuse the handoff if the record's bytes differ from this reviewed SHA-256")
+    review.add_argument("--stream", action="store_true",
+                        help="read one reviewed SHA-256 per stdin line and flush one JSON result per handoff")
 
     # show subcommand
     show = subparsers.add_parser("show", help="compact summary for hook injection")
