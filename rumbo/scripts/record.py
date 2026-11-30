@@ -3802,8 +3802,34 @@ def _observed_cited_artifact(record, report, outcome_id, binding, root):
     return dict(observation, state="matches", value=count)
 
 
+def _receipt_report(report, outcome_id):
+    """Project a completed handoff report onto one outcome without regrading it."""
+    selected = next((row for row in report["outcomes"] if row["id"] == outcome_id), None)
+    counts = dict.fromkeys(OUTCOME_STATUSES, 0)
+    for row in report["outcomes"]:
+        status = row["effective_status"]
+        counts[status] += 1
+    receipt = {
+        "status": report["status"],
+        "record_sha256": report["record_sha256"],
+        "project_root": report["project_root"],
+        "receipt_for": outcome_id,
+        "outcome": selected,
+        "outcome_counts": counts,
+    }
+    for key in ("source_expectations", "cited_value_expectations", "unchanged_expectations"):
+        if key in report:
+            receipt[key] = [item for item in report[key] if item["outcome"] == outcome_id]
+    observation = report.get("cited_artifact_observation")
+    if observation is not None and observation.get("outcome") == outcome_id:
+        receipt["cited_artifact_observation"] = observation
+    receipt["full_report_available"] = True
+    return receipt
+
+
 def _handoff_result(record_path, root, expected, project_identity=None, cache=None, expectations=None,
-                    cited_expectations=None, unchanged_expectations=None, observe_outcome=None):
+                    cited_expectations=None, unchanged_expectations=None, observe_outcome=None,
+                    receipt_for=None):
     """Read one reviewed snapshot and re-observe every bound file in the project."""
     try:
         raw = _read_record_bytes(record_path, HANDOFF_STREAM_RECORD_LIMIT if cache is not None else None)
@@ -3861,7 +3887,15 @@ def _handoff_result(record_path, root, expected, project_identity=None, cache=No
     report["objective"] = record["objective"]["text"]
     report["project_root"] = root
     report["record_sha256"] = record_sha256
-    return {"exit_code": 0 if report["status"] == "COMPLETE" else 1, "report": report}
+    exit_code = 0 if report["status"] == "COMPLETE" else 1
+    if receipt_for is not None:
+        receipt = _receipt_report(report, receipt_for)
+        if receipt["outcome"] is None:
+            return {"exit_code": 2, "errors": [
+                "RECEIPT_OUTCOME_MISSING: %s is not an outcome in this handoff; "
+                "rerun without --receipt-for for the full handoff report" % receipt_for]}
+        report = receipt
+    return {"exit_code": exit_code, "report": report}
 
 
 def _review_lines(stream, limit):
@@ -3926,13 +3960,18 @@ def _handoff_stream(args, expectations=None, cited_expectations=None, unchanged_
         else:
             result = _handoff_result(args.record, args.root, digest, project_identity, cache,
                                      expectations, bindings, unchanged_expectations,
-                                     getattr(args, "observe_cited_artifact", None))
+                                     getattr(args, "observe_cited_artifact", None),
+                                     getattr(args, "receipt_for", None))
         print(json.dumps({"sequence": sequence, **result}, separators=(",", ":")), flush=True)
         worst = max(worst, result["exit_code"])
     return worst
 
 
 def cmd_handoff(args):
+    receipt_for = getattr(args, "receipt_for", None)
+    if receipt_for is not None and (not receipt_for.strip() or not receipt_for.isprintable()):
+        print("RECEIPT_OUTCOME_INVALID: name one nonblank printable outcome", file=sys.stderr)
+        return 2
     expectations = {}
     for outcome, source, target in getattr(args, "expect_source_check", None) or []:
         if (not outcome.strip() or not outcome.isprintable() or source == target
@@ -3987,10 +4026,11 @@ def cmd_handoff(args):
         return _handoff_stream(args, expectations, cited_expectations, unchanged_expectations)
     result = _handoff_result(args.record, args.root, getattr(args, "reviewed_record_sha256", None),
                              expectations=expectations, cited_expectations=cited_expectations,
-                             unchanged_expectations=unchanged_expectations, observe_outcome=observe)
+                             unchanged_expectations=unchanged_expectations, observe_outcome=observe,
+                             receipt_for=receipt_for)
     if "report" in result:
         print(json.dumps(result["report"], indent=2, sort_keys=True))
-    else:
+    if "errors" in result:
         for line in result["errors"]:
             print(line, file=sys.stderr if result["exit_code"] == 2 else sys.stdout)
     return result["exit_code"]
@@ -5209,6 +5249,8 @@ def build_parser():
                          help="Require a caller-pinned project file to retain its independently captured digest")
     handoff.add_argument("--observe-cited-artifact", metavar="OUTCOME",
                          help="separately compare a submitted file with a complete reviewed edition receipt")
+    handoff.add_argument("--receipt-for", metavar="OUTCOME",
+                         help="emit a compact receipt for one outcome after evaluating the full handoff")
     review = handoff.add_mutually_exclusive_group()
     review.add_argument("--reviewed-record-sha256",
                         help="refuse the handoff if the record's bytes differ from this reviewed SHA-256")

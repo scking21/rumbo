@@ -28,6 +28,8 @@ def main(argv=None):
                              help='Require a caller-pinned project file to retain its independently captured digest')
             sub.add_argument('--observe-cited-artifact', metavar='OUTCOME',
                              help='Separately compare a submitted file with a complete reviewed edition receipt')
+            sub.add_argument('--receipt-for', metavar='OUTCOME',
+                             help='Emit a compact receipt for one outcome after evaluating the full handoff')
             review = sub.add_mutually_exclusive_group()
             review.add_argument('--reviewed-record-sha256', help='Limit this handoff to the exact record previously reviewed')
             review.add_argument('--stream', action='store_true', help='Read one reviewed SHA-256 per stdin line and flush one JSON result per handoff')
