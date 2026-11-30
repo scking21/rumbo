@@ -197,8 +197,8 @@ class CitedArtifactObservation(unittest.TestCase):
                 })
                 for text in (row["source_check"]["detail"], row["next_action"]):
                     self.assertIn("Review this existing owner message before asking anything", text)
-                    self.assertIn("the CSV is already named", text)
-                    self.assertIn("ask only about a specific still-undecided scope if genuinely needed", text)
+                    self.assertIn("It already names the CSV", text)
+                    self.assertIn("Ask only if a specific scope decision is still needed", text)
                     self.assertNotIn("needs a current scoped instruction", text)
 
     def test_existing_message_hint_is_narrow_and_preserves_other_recovery(self):
@@ -206,6 +206,7 @@ class CitedArtifactObservation(unittest.TestCase):
         cases = (
             ("negative", "Do not consult public-inventory.csv as the reference dataset.", None),
             ("competing", "Consult public-inventory.csv or backup.csv as the reference dataset.", None),
+            ("two-sources", "Consult public-inventory.csv and backup.csv as the reference dataset.", None),
             ("wrong-source", "Consult another-public-inventory.csv as the reference dataset.", None),
             ("lexical-lookalike", "Consult public-inventory.csv.bak as the reference dataset.", None),
             ("wrong-scope", "Consult public-inventory.csv as the reference dataset.", "another-outcome"),
@@ -248,6 +249,28 @@ class CitedArtifactObservation(unittest.TestCase):
         self.items = self.doc["items"]
         self.row = self.doc["outcomes"][0]
         self.spec = self.row["source_check"]
+
+    def test_later_source_decision_without_replaces_suppresses_old_pointer(self):
+        for statement, scope, expected in (
+            ("Use backup.csv as the source.", "availability", False),
+            ("Consult backup.csv for these totals.", "availability", False),
+            ("Save the result as replacement.json.", "availability", False),
+            ("For availability, Report the quantity value where item equals beta.", "availability", False),
+            ("Do not use public-inventory.csv.", "availability", False),
+            ("Use backup.csv as the source.", "separate", True),
+            ("Save the independent receipt.", "availability", True),
+        ):
+            later = self.item("later-owner", statement)
+            later["scope"] = scope
+            self.items.append(later)
+            self.capture_record()
+            for program in self.adapters:
+                with self.subTest(program=program, statement=statement, scope=scope):
+                    result, report = self.fixed(program, self.receipt())
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertEqual(report["cited_artifact_observation"]["state"], "matches")
+                    self.assertEqual("existing_owner_message" in report["outcomes"][0]["source_check"], expected)
+            self.items.pop()
 
     def test_hint_requires_a_physical_match_and_never_crosses_a_hold(self):
         for program in self.adapters:
