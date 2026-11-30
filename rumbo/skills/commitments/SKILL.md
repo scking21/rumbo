@@ -223,3 +223,6 @@ When the owner names a CSV and corrects the output, bind the exact source and ta
 * For a JSON count, use `csv_count` and add `column`, `equals`, `count_field` and `policy_ref`. For a quantity already stored on a matching CSV row, use `csv_value` and also supply `value_column`. The saved JSON must name the exact CSV in `source` and contain the correct integer, including zero.
 
 On a mismatch, inspect the named file and current same-outcome owner instruction. Fix the authorized work and recheck. A known hold keeps its own outcome blocked. Ask only when the available instruction or source leaves a material choice unresolved.
+
+
+Before reporting a corrected file complete, take the source and target from the latest authorized instruction. Keep the affected outcome's source check when updating its record. Pass `--expect-source-check OUTCOME SOURCE TARGET` to the handoff helper, for example `--expect-source-check delivery entries.csv final.json`. Inspect and reconcile the existing artifact and record when a check is missing or names an older file. Preserve any independent work and genuine hold.
