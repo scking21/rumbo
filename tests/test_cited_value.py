@@ -110,6 +110,20 @@ class CitedValues(unittest.TestCase):
         self.spec["count_field"] = "citation"
         self.assertTrue(any("reserve the citation field" in item for item in runtime.validate_record(self.doc)))
 
+    def test_json_cell_expectation_preserves_leading_dashes(self):
+        self.spec["equals"] = "--confirmed"
+        self.items[1]["text"] = self.items[1]["quote"] = "Read the quantity value where id equals --confirmed."
+        self.set_source("id,quantity\n--confirmed,0\n")
+        self.write_target(0, self.citation("--confirmed", 2, "quantity", 2, "0", b"--confirmed,0"))
+        self.recapture()
+        wanted = ["answer", self.source, self.target, "id", "--confirmed", "quantity", self.spec["count_field"]]
+        for program in self.adapters:
+            result = subprocess.run([sys.executable, str(program), "handoff", "--record", str(self.record),
+                                     "--root", str(self.root), "--expect-cited-value", json.dumps(wanted)],
+                                    capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(json.loads(result.stdout)["cited_value_expectations"][0]["state"], "passed")
+
     def test_same_files_must_match_the_latest_requested_cell(self):
         fields = tuple(self.spec[k] for k in ("column", "equals", "value_column", "count_field"))
         for program in self.adapters:
