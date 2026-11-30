@@ -23,7 +23,7 @@ def main(argv=None):
             sub.add_argument('--expect-source-check', nargs=3, action='append', metavar=('OUTCOME', 'SOURCE', 'TARGET'),
                              help='Require this source and target before declaring the named outcome verified; repeat per outcome')
             sub.add_argument('--expect-cited-value', nargs='+', action='append', metavar='FIELD',
-                             help='Require OUTCOME SOURCE TARGET, optionally followed by COLUMN EQUALS VALUE_COLUMN COUNT_FIELD')
+                             help='Require OUTCOME SOURCE TARGET with optional cell fields, or supply one reviewed edition JSON object')
             review = sub.add_mutually_exclusive_group()
             review.add_argument('--reviewed-record-sha256', help='Limit this handoff to the exact record previously reviewed')
             review.add_argument('--stream', action='store_true', help='Read one reviewed SHA-256 per stdin line and flush one JSON result per handoff')
