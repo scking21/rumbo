@@ -22,9 +22,17 @@ def main(argv=None):
             sub.add_argument('--root', required=True, help='Explicit authorized project root')
             sub.add_argument('--expect-source-check', nargs=3, action='append', metavar=('OUTCOME', 'SOURCE', 'TARGET'),
                              help='Require this source and target before declaring the named outcome verified; repeat per outcome')
+            sub.add_argument('--expect-cited-value', nargs='+', action='append', metavar='FIELD',
+                             help='Require OUTCOME SOURCE TARGET with optional cell fields, or supply one reviewed edition JSON object')
+            sub.add_argument('--expect-unchanged', nargs=3, action='append', metavar=('OUTCOME', 'PATH', 'SHA256'),
+                             help='Require a caller-pinned project file to retain its independently captured digest')
+            sub.add_argument('--observe-cited-artifact', metavar='OUTCOME',
+                             help='Separately compare a submitted file with a complete reviewed edition receipt')
             review = sub.add_mutually_exclusive_group()
             review.add_argument('--reviewed-record-sha256', help='Limit this handoff to the exact record previously reviewed')
             review.add_argument('--stream', action='store_true', help='Read one reviewed SHA-256 per stdin line and flush one JSON result per handoff')
+            review.add_argument('--stream-cited-value', metavar='OUTCOME',
+                                help='Read one reviewed record digest and a full current edition receipt per JSON line')
     args = parser.parse_args(argv)
     # Resolve this distribution, not cwd, PATH, an environment variable or a session.
     script = Path(__file__).resolve()
