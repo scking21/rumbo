@@ -124,6 +124,68 @@ class CitedValues(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(json.loads(result.stdout)["cited_value_expectations"][0]["state"], "passed")
 
+    def test_complete_edition_receipt_reopens_matching_filenames_with_stale_source_identity(self):
+        fields = {key: self.spec[key] for key in (
+            "source", "target", "column", "equals", "value_column", "count_field",
+            "publisher_url", "release", "blank_policy"
+        )}
+        fields.update(outcome="answer", source_sha256=hashlib.sha256((self.root / self.source).read_bytes()).hexdigest())
+        self.recapture()
+        for program in self.adapters:
+            base = [sys.executable, str(program), "handoff", "--record", str(self.record), "--root", str(self.root)]
+            for mod in ({}, {"source_sha256": "0" * 64}, {"publisher_url": PUBLISHER + "?edition=old"},
+                        {"release": "old"}, {"blank_policy": "null" if fields["blank_policy"] == "reject" else "reject"}):
+                with self.subTest(program=program, mod=mod):
+                    command = base + ["--expect-cited-value", json.dumps({**fields, **mod})]
+                    result = subprocess.run(command, capture_output=True, text=True, timeout=10)
+                    report = json.loads(result.stdout)
+                    self.assertEqual(report["status"], "CONTINUE" if mod else "COMPLETE")
+                    check = report["cited_value_expectations"][0]
+                    self.assertEqual(check["state"], "different_edition" if mod else "passed")
+                    self.assertEqual(check["requested_edition"]["source_sha256"], mod.get("source_sha256", fields["source_sha256"]))
+            edition_only = dict(fields)
+            del edition_only["blank_policy"]
+            result = subprocess.run(base + ["--expect-cited-value", json.dumps(edition_only)],
+                                    capture_output=True, text=True, timeout=10)
+            self.assertEqual(json.loads(result.stdout)["status"], "COMPLETE")
+            incomplete = dict(fields)
+            del incomplete["source_sha256"]
+            malformed = [json.dumps(incomplete), json.dumps(dict(fields, extra=1)),
+                         json.dumps(dict(fields, source_sha256="abc")), json.dumps(dict(fields, publisher_url="http://[")),
+                         json.dumps(fields)[:-1] + ', "release":"twice"}']
+            for encoded in malformed:
+                result = subprocess.run(base + ["--expect-cited-value", encoded], capture_output=True, text=True, timeout=10)
+                self.assertEqual((result.returncode, result.stdout), (2, ""))
+                self.assertIn("INVALID_CITED_VALUE_EXPECTATION", result.stderr)
+
+    def test_verified_cell_can_repair_a_target_on_the_final_attempt(self):
+        for program in self.adapters:
+            with self.subTest(program=program):
+                self.write_target(0, {"column": "other"})
+                _, report = self.run_handoff(program)
+                check = report["outcomes"][0]["source_check"]
+                self.assertEqual((report["status"], check["state"]), ("CONTINUE", "unverified"))
+                self.assertEqual(check["expected_citation"]["column"], self.spec["value_column"])
+                self.write_target(check["expected_count"], check["expected_citation"])
+                _, repaired = self.run_handoff(program)
+                self.assertEqual(repaired["status"], "COMPLETE")
+                self.assertNotIn("expected_citation", repaired["outcomes"][0]["source_check"])
+
+    def test_wrong_requested_cell_suppresses_repair_from_the_old_cell(self):
+        self.write_target(0, {"column": "other"})
+        fields = (self.spec["column"], "different", self.spec["value_column"], self.spec["count_field"])
+        for program in self.adapters:
+            _, report = self.run_handoff(program, cell=fields)
+            self.assertEqual(report["cited_value_expectations"][0]["state"], "different_cell")
+            self.assertNotIn("expected_citation", report["outcomes"][0]["source_check"])
+
+    def test_unavailable_cell_produces_no_repair_citation(self):
+        self.set_source("id,quantity,other,note\nnonmatching,1,1,test\n")
+        self.write_target(1, {"column": "other"})
+        _, report = self.run_handoff(self.adapters[0])
+        self.assertEqual(report["status"], "CONTINUE")
+        self.assertNotIn("expected_citation", report["outcomes"][0]["source_check"])
+
     def test_same_files_must_match_the_latest_requested_cell(self):
         fields = tuple(self.spec[k] for k in ("column", "equals", "value_column", "count_field"))
         for program in self.adapters:
