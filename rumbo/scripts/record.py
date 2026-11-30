@@ -3222,8 +3222,9 @@ def _index_csv_cited_values(group, spec, source):
 
     group["header_width"] = len(header)
     index = header.index(spec["column"])
-    indexes = group["column_indexes"] = {name: i for i, name in enumerate(header)}
     requested = group["requested"]
+    wanted = {name for columns in requested.values() for name in columns}
+    indexes = group["column_indexes"] = {name: i for i, name in enumerate(header) if name in wanted}
     cells = group["cells"] = {}
     errors = group["quantity_errors"] = {}
     try:
