@@ -1,6 +1,6 @@
 # Reviewed handoffs
 
-Claude adapter 0.3.41 and Codex adapter 0.3.15 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
+Claude adapter 0.3.42 and Codex adapter 0.3.16 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
 
 ## Repeated reviews
 
@@ -129,3 +129,9 @@ Add `--observe-cited-artifact delivery` to a handoff with a full fixed edition r
 | `not_checked` | The outcome lacks a verified submission with both files, or a recognized scoped hold applies. |
 
 To verify retained files, repeat `--expect-unchanged delivery PATH SHA256` for each independently reviewed original. Capture each digest before edits and retain the manifest outside the worker's editable record. Include every applicable source if the owner asked to preserve all sources. Each request reads the named files again. A changed original reopens a submitted outcome even if the worker updated its recorded fingerprint. These caller-supplied checks apply on the explicit handoff where they are provided.
+
+### Reading one outcome in a large handoff
+
+Add `--receipt-for OUTCOME` to the explicit handoff or either stream mode when a caller needs one named outcome. Every row, file, required check and supplied expectation still contributes to the overall decision. The receipt returns the project and reviewed record digest, the selected outcome row, counts of all effective statuses, applicable caller expectations and any requested physical observation for that outcome. An unknown outcome returns an error. Rerun without `--receipt-for` to inspect every row.
+
+For example, `--observe-cited-artifact delivery --receipt-for delivery` with a complete edition receipt can return `cited_artifact_observation.state = matches` while `status = CONTINUE`. Report the saved file as a match and the overall handoff as continuing. Inspect the selected row’s `effective_status` and `next_action` for its own next step. If the selected row is verified and the overall handoff is still open, the full report identifies the other pending work.
