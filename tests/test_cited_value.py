@@ -124,6 +124,54 @@ class CitedValues(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(json.loads(result.stdout)["cited_value_expectations"][0]["state"], "passed")
 
+    def edition_request(self):
+        self.recapture()
+        fields = {key: self.spec[key] for key in ("source", "target", "column", "equals", "value_column",
+                  "count_field", "publisher_url", "release", "blank_policy")}
+        fields.update(outcome="answer", source_sha256=hashlib.sha256((self.root / self.source).read_bytes()).hexdigest())
+        return {"reviewed_record_sha256": hashlib.sha256(self.record.read_bytes()).hexdigest(), "receipt": fields}
+
+    def test_changing_edition_stream_checks_each_request_and_recovers_after_invalid_lines(self):
+        request = self.edition_request()
+        receipt = request["receipt"]
+        for program in self.adapters:
+            command = [sys.executable, str(program), "handoff", "--record", str(self.record),
+                       "--root", str(self.root), "--stream-cited-value", "answer"]
+            other = dict(request, receipt=dict(receipt, release="previous"))
+            wrong_outcome = dict(request, receipt=dict(receipt, outcome="independent"))
+            incomplete = dict(request, receipt={k: v for k, v in receipt.items() if k != "blank_policy"})
+            bad_pin = dict(request, reviewed_record_sha256=None)
+            stale_pin = dict(request, reviewed_record_sha256="0" * 64)
+            lines = [json.dumps(request), json.dumps(other), json.dumps(wrong_outcome), json.dumps(incomplete),
+                     json.dumps(bad_pin), json.dumps(stale_pin), "x" * 70000,
+                     '{"receipt":{},' + json.dumps(request)[1:], json.dumps(request)]
+            proc = subprocess.run(command, input="\n".join(lines) + "\n", text=True, capture_output=True, timeout=10)
+            self.assertEqual((proc.returncode, proc.stderr), (2, ""))
+            results = [json.loads(line) for line in proc.stdout.splitlines()]
+            self.assertEqual([r["sequence"] for r in results], list(range(1, len(lines) + 1)))
+            self.assertEqual([r["exit_code"] for r in results], [0, 1, 2, 2, 2, 2, 2, 2, 0])
+            self.assertEqual(results[1]["report"]["cited_value_expectations"][0]["state"], "different_edition")
+            self.assertIn("HANDOFF_RECORD_CHANGED", results[5]["errors"][0])
+            self.assertEqual(results[0]["report"], results[-1]["report"])
+
+    def test_stream_preserves_other_fixed_guards_and_rejects_double_assignment(self):
+        request = self.edition_request()
+        for program in self.adapters:
+            base = [sys.executable, str(program), "handoff", "--record", str(self.record),
+                    "--root", str(self.root), "--stream-cited-value", "answer"]
+            for option in ("--expect-cited-value", "--expect-source-check"):
+                duplicate = subprocess.run(base + [option, "answer", self.source, self.target],
+                                           capture_output=True, text=True, timeout=10)
+                self.assertEqual(duplicate.returncode, 2)
+                self.assertIn("INVALID_STREAM_OUTCOME", duplicate.stderr)
+            fixed = subprocess.run(base + ["--expect-cited-value", "separate", "other.csv", "other.json"],
+                                   input=json.dumps(request) + "\n", text=True, capture_output=True, timeout=10)
+            self.assertEqual(fixed.returncode, 1)
+            report = json.loads(fixed.stdout)["report"]
+            self.assertEqual(report["status"], "CONTINUE")
+            self.assertEqual({r["outcome"]: r["state"] for r in report["cited_value_expectations"]},
+                             {"answer": "passed", "separate": "missing_outcome"})
+
     def test_complete_edition_receipt_reopens_matching_filenames_with_stale_source_identity(self):
         fields = {key: self.spec[key] for key in (
             "source", "target", "column", "equals", "value_column", "count_field",
