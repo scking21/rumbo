@@ -85,6 +85,52 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(json.loads(gate.stdout)["decision"] if gate.stdout else "allow", stop, gate.stdout)
         return report["outcomes"][0]
 
+    def expected_sources(self, program, names, stream=False):
+        pin = hashlib.sha256(self.record.read_bytes()).hexdigest()
+        args = [sys.executable, str(program), "handoff", "--record", str(self.record), "--root", str(self.root)]
+        for parts in names:
+            args.extend(("--expect-source-check", *parts))
+        args.extend(["--stream"] if stream else ["--reviewed-record-sha256", pin])
+        return subprocess.run(args, input=pin + "\n" if stream else "", capture_output=True, text=True, timeout=10)
+
+    def test_callers_can_pin_the_outcome_and_named_files_on_both_adapters(self):
+        self.recapture()
+        for program in (self.codex, REPO / "rumbo/scripts/record.py"):
+            for stream in (False, True):
+                for target, wanted in [(self.target, "passed"), ("renamed.json", "different_binding")]:
+                    run = self.expected_sources(program, [("pickup", self.source, target)], stream)
+                    doc = json.loads(run.stdout)
+                    report = doc["report"] if stream else doc
+                    self.assertEqual(run.returncode, 0 if wanted == "passed" else 1)
+                    self.assertEqual(report["source_expectations"][0]["state"], wanted)
+                    self.assertEqual(report["outcomes"][0]["effective_status"],
+                                     "verified" if wanted == "passed" else "runnable")
+
+    def test_a_missing_required_check_cannot_certify_an_outcome_or_discard_other_work(self):
+        self.row.pop("source_check")
+        self.doc["outcomes"].append(dict(id="other", text="Index", owner="editor", acceptance="Current",
+                                         status="verified", evidence="Verified the index"))
+        self.recapture()
+        expected = [("pickup", self.source, self.target), ("absent", "in.csv", "out.md")]
+        report = json.loads(self.expected_sources(self.codex, expected).stdout)
+        self.assertEqual([v["state"] for v in report["source_expectations"]], ["missing_source_check", "missing_outcome"])
+        self.assertEqual(report["status"], "CONTINUE")
+        self.assertEqual([row["effective_status"] for row in report["outcomes"]], ["runnable", "verified"])
+        self.assertIn(self.target, report["outcomes"][0]["next_action"])
+        self.row.update(status="blocked", blocker="Owner is reviewing", restart_trigger="Owner approves")
+        self.recapture()
+        report = json.loads(self.expected_sources(self.codex, expected[:1]).stdout)
+        self.assertEqual((report["status"], report["source_expectations"][0]["state"]), ("BOUNDED", "blocked"))
+
+    def test_invalid_or_conflicting_named_files_need_new_call_arguments(self):
+        self.recapture()
+        expected = ("pickup", self.source, self.target)
+        for extra in [("pickup", "different.csv", self.target), ("elsewhere", "../outside.csv", "saved.md"),
+                      ("elsewhere", self.source, self.source)]:
+            run = self.expected_sources(self.codex, [expected, extra])
+            self.assertEqual((run.returncode, run.stdout), (2, ""))
+        self.assertEqual(self.expected_sources(self.codex, [expected, expected]).returncode, 0)
+
     def test_valid_zero_and_unchanged_bytes_after_a_source_and_target_correction(self):
         self.recapture()
         for _ in range(2):
