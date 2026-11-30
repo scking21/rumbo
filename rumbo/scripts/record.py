@@ -3648,6 +3648,17 @@ def cmd_handoff(args):
         expectations[outcome] = (source, target)
     cited_expectations = {}
     for fields in getattr(args, "expect_cited_value", None) or []:
+        # A JSON array transports literal column names, labels and filenames
+        # beginning with a dash without argparse treating them as options.
+        if len(fields) == 1:
+            try:
+                fields = json.loads(fields[0])
+            except (ValueError, RecursionError):
+                fields = None
+        if not isinstance(fields, list) or not all(isinstance(value, str) for value in fields):
+            print("INVALID_CITED_VALUE_EXPECTATION: use positional fields or one JSON array of strings",
+                  file=sys.stderr)
+            return 2
         if len(fields) not in (3, 7) or any(not value.strip() for value in fields[3:]):
             print("INVALID_CITED_VALUE_EXPECTATION: supply OUTCOME SOURCE TARGET, optionally followed by "
                   "COLUMN EQUALS VALUE_COLUMN COUNT_FIELD", file=sys.stderr)
