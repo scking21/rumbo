@@ -3787,28 +3787,14 @@ def _apply_unchanged_expectations(report, expectations, observations):
 _SOURCE_REF_UNCONFIRMED = "source_ref needs a current scoped instruction for this requirement"
 _SOURCE_REF_REVIEW = ("Review this existing owner message before asking anything. It already names the CSV. "
                       "Ask only if a specific scope decision is still needed.")
+_TABULAR_SUFFIX = re.compile(r"\.(?:csv|tsv)\b", re.IGNORECASE)
 _AMBIGUOUS_SOURCE_MENTION = re.compile(
     r"\b(?:or|either|versus|alternative|choice|choose|undecided|unresolved)\b|\bvs\.?\b",
     re.IGNORECASE,
 )
 
 
-def _exact_filename_mention(text, filename):
-    """True for the exact project-relative name, not a longer path-like token."""
-    for match in re.finditer(re.escape(filename), text):
-        before = text[match.start() - 1:match.start()]
-        after = text[match.end():match.end() + 2]
-        if before and (before.isalnum() or before in "_./-"):
-            continue
-        if after[:1] and (after[0].isalnum() or after[0] in "_/-"):
-            continue
-        if len(after) == 2 and after[0] == "." and (after[1].isalnum() or after[1] == "_"):
-            continue
-        return True
-    return False
-
-
-def _source_message_is_current(item, source, scope, target, context):
+def _source_message_is_current(item, filename_pattern, scope, target, context):
     """A matching old file cannot confirm which source a later owner message selects."""
     for later in reversed(context["by_scope"][scope]):
         if later["id"] == item["id"]:
@@ -3817,9 +3803,9 @@ def _source_message_is_current(item, source, scope, target, context):
             continue
         quote = later["quote"]
         # Unfamiliar wording may still name a different tabular source or withdraw this one.
-        if re.search(r"\.(?:csv|tsv)\b", quote.replace(source, ""), re.IGNORECASE):
+        if _TABULAR_SUFFIX.search(filename_pattern.sub("", quote)):
             return False
-        if _exact_filename_mention(quote, source) and _qualified_source_instruction(quote, scope, target):
+        if filename_pattern.search(quote) and _qualified_source_instruction(quote, scope, target):
             return False
     return True
 
@@ -3845,12 +3831,15 @@ def _attach_existing_source_message(record, row, reviewed_source, context):
     if _source_check_conflict(outcome, spec, context):
         return
     quote = item["quote"]
-    if (not _exact_filename_mention(quote, reviewed_source)
+    # Remove only complete filenames. An overlapping backup name must stay visible.
+    filename_pattern = re.compile(r"(?<![\w./-])" + re.escape(reviewed_source) + r"(?![\w/-]|\.\w)")
+    other_words = filename_pattern.sub("", quote)
+    if (not filename_pattern.search(quote)
             or not _quote_in(reviewed_source, quote)
             or _qualified_source_instruction(quote, outcome["id"], spec["target"])
-            or _AMBIGUOUS_SOURCE_MENTION.search(quote.replace(reviewed_source, ""))
-            or re.search(r"\.(?:csv|tsv)\b", quote.replace(reviewed_source, ""), re.IGNORECASE)
-            or not _source_message_is_current(item, reviewed_source, outcome["id"], spec["target"], context)):
+            or _AMBIGUOUS_SOURCE_MENTION.search(other_words)
+            or _TABULAR_SUFFIX.search(other_words)
+            or not _source_message_is_current(item, filename_pattern, outcome["id"], spec["target"], context)):
         return
     pointer = {"item_id": ref, "original_wording": quote, "evidence_only": True}
     detail = "%s Existing evidence from item %s: %s" % (_SOURCE_REF_REVIEW, ref, quote)
