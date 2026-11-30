@@ -1,11 +1,11 @@
-# November 30 Claude adapter 0.3.44: a record that stops following the user
+# November 30 Claude adapter 0.3.45: a record that stops following the user
 
 The second session of [eval case 14](UPDATE-2026-11-29-long-run.md) comes a week later, in the same project. In it, sonnet on 0.3.31 and 0.3.33, and haiku on [0.3.43](UPDATE-2026-11-30-own-amounts.md), never loaded the commitments skill and never ran `record.py`. Their records and budget checks stayed as the first session left them, while the user added overflow seats, raised day-two lunch to $16, booked a livestream, brought back the sponsor dinner and replaced the keynote. The checks still passed. Haiku's final budget kept the old prices and said the plan was over, and the gate had nothing to say. Opus loaded the skill again and recorded every one of those messages. This release makes a record that has stopped following the user's figures a problem the Stop gate names.
 
 ## Distribution identities
 
-- The Claude adapter is **0.3.44**.
-- The Python engine **0.3.6**, the OpenAI portable and Codex local adapters **0.3.16** and the Sites candidate **0.1.3** are unchanged. The Codex local package bundles this source tree's `rumbo/scripts/record.py`, so a package built from here carries this code under its own unchanged version.
+- The Claude adapter is **0.3.45**, after 0.3.44, which checks a saved result against the owner's chosen CSV and output filename ([reviewed handoffs](REVIEWED-HANDOFFS.md)).
+- The Python engine **0.3.6**, the OpenAI portable and Codex local adapters **0.3.17** and the Sites candidate **0.1.3** are unchanged by this release. The Codex local package bundles this source tree's `rumbo/scripts/record.py`, so a package built from here carries this code under its own unchanged version.
 
 ## What changed
 
@@ -45,7 +45,7 @@ Values are compared, not meanings, as the source check compares them. A quote's 
     - a check whose id is `record` keeping its label;
     - a block of its own after the session's three.
 
-  On 0.3.43, 14 of them fail. The one that passes pins that a check whose id is `record` keeps its label, as it did before. The five added in review also fail on this release's first form.
+  On 0.3.44, 14 of them fail. The one that passes pins that a check whose id is `record` keeps its label, as it did before. The five added in review also fail on this release's first form.
 - **Replayed on the long run.** Haiku on 0.3.43 and both sonnet runs never touched the record in their second session, so their final records are what the gate saw at each of its stops. With those records, the line comes after the second session's sixth message, or its seventh for sonnet on 0.3.31, whose session has one more message. On opus, and on haiku's 0.3.33 run, which kept recording, it never comes.
 - **Across the 260 saved sessions**, read with their final records, the line is open at the end of 12:
   - 8 of the 53 sessions of the launch case and 1 of the 60 of the workshop case, all on haiku;
@@ -66,4 +66,4 @@ Haiku and sonnet are running the case again on this code. Their results go here 
 python3 -m unittest discover -s tests
 ```
 
-To roll back, return to the 0.3.43 merge on main. There is no data migration and no new marker.
+To roll back, return to the 0.3.44 merge on main. There is no data migration and no new marker.
