@@ -2998,7 +2998,7 @@ def _prepare_source_check(outcome, context):
 
 
 def _source_check_plan(record, outcomes):
-    """Group authorized row counts for one report without reading their sources."""
+    """Group authorized CSV checks for one report without reading their sources."""
     context = _source_check_context(record)
     prepared = {}
     groups = {}
@@ -3008,10 +3008,16 @@ def _source_check_plan(record, outcomes):
         result, bindings = _prepare_source_check(outcome, context)
         prepared[outcome["id"]] = (result, bindings)
         spec = outcome["source_check"]
-        if bindings is None or spec["kind"] != "csv_count":
+        if bindings is None:
             continue
         source = bindings["source"]
-        key = (source["path"], source["sha256"], spec["column"])
+        if spec["kind"] == "csv_count":
+            key = (source["path"], source["sha256"], spec["column"])
+        elif spec["kind"] == "csv_value":
+            key = ("csv_value", source["path"], source["sha256"],
+                   spec["column"], spec["value_column"])
+        else:
+            continue
         groups.setdefault(key, {"labels": set()})["labels"].add(spec["equals"])
     return {"context": context, "prepared": prepared, "groups": groups}
 
@@ -3052,26 +3058,64 @@ def _shared_csv_count(groups, spec, root, bindings):
     return group["counts"][spec["equals"]], target
 
 
-def _csv_quantity(spec, header, reader, policy):
-    if spec["column"] not in header:
-        raise ValueError("missing selection column")
-    if spec["value_column"] not in header:
-        raise ValueError("missing quantity column")
-    if len(header) != 2 and not re.search(r"\bwhere .+? (?:equals|is) ", policy, re.IGNORECASE):
-        raise ValueError("name the selection column explicitly for a multi-column aggregate")
+def _index_csv_values(group, spec, source):
+    try:
+        header, reader = _csv_input(source)
+        if spec["column"] not in header:
+            raise ValueError("missing selection column")
+        if spec["value_column"] not in header:
+            raise ValueError("missing quantity column")
+    except (csv.Error, ValueError) as error:
+        group["header_error"] = str(error)
+        return
+
+    group["header_width"] = len(header)
     index = header.index(spec["column"])
     value = header.index(spec["value_column"])
-    count = None
-    for row in reader:
-        if len(row) != len(header):
-            raise ValueError("inconsistent CSV row width")
-        if row[index] == spec["equals"]:
-            if count is not None or not re.fullmatch(r"[0-9]+", row[value]):
-                raise ValueError("expected a unique row with a nonnegative integer quantity")
-            count = _bounded_int(row[value])
-    if count is None:
+    quantities = group["quantities"] = {}
+    errors = group["quantity_errors"] = {}
+    try:
+        for row in reader:
+            if len(row) != len(header):
+                raise ValueError("inconsistent CSV row width")
+            label = row[index]
+            if label not in group["labels"] or label in errors:
+                continue
+            if label in quantities or not re.fullmatch(r"[0-9]+", row[value]):
+                errors[label] = "expected a unique row with a nonnegative integer quantity"
+                continue
+            try:
+                quantities[label] = _bounded_int(row[value])
+            except ValueError as error:
+                errors[label] = str(error)
+    except (csv.Error, ValueError) as error:
+        # A malformed row ends every independent scan. Earlier per-label errors
+        # take precedence for just the labels that encountered them.
+        group["row_error"] = str(error)
+
+
+def _shared_csv_value(groups, spec, root, bindings, policy):
+    """Return a unique requested quantity after verifying this outcome's target."""
+    binding = bindings["source"]
+    key = ("csv_value", binding["path"], binding["sha256"], spec["column"], spec["value_column"])
+    group = groups.setdefault(key, {"labels": {spec["equals"]}})
+    fresh = "quantities" not in group and "header_error" not in group
+    source = _bound_source_bytes(root, binding) if fresh else None
+    target = _bound_source_bytes(root, bindings["target"])
+    if fresh:
+        _index_csv_values(group, spec, source)
+    if "header_error" in group:
+        raise ValueError(group["header_error"])
+    if group["header_width"] != 2 and not re.search(r"\bwhere .+? (?:equals|is) ", policy, re.IGNORECASE):
+        raise ValueError("name the selection column explicitly for a multi-column aggregate")
+    label = spec["equals"]
+    if label in group["quantity_errors"]:
+        raise ValueError(group["quantity_errors"][label])
+    if "row_error" in group:
+        raise ValueError(group["row_error"])
+    if label not in group["quantities"]:
         raise ValueError("missing quantity row")
-    return count
+    return group["quantities"][label], target
 
 
 def _source_check_result(record, outcome, root, plan=None):
@@ -3089,15 +3133,16 @@ def _source_check_result(record, outcome, root, plan=None):
     try:
         if spec["kind"] == "csv_count":
             count, target = _shared_csv_count(groups, spec, root, bindings)
+        elif spec["kind"] == "csv_value":
+            count, target = _shared_csv_value(
+                groups, spec, root, bindings,
+                context["by_id"][spec["policy_ref"]]["quote"])
         else:
             source = _bound_source_bytes(root, bindings["source"])
             target = _bound_source_bytes(root, bindings["target"])
             header, reader = _csv_input(source)
-            if spec["kind"] == "csv_table":
-                if not _csv_markdown_matches(itertools.chain((header,), reader), target):
-                    raise ValueError("Markdown table differs from the named CSV")
-            else:
-                count = _csv_quantity(spec, header, reader, context["by_id"][spec["policy_ref"]]["quote"])
+            if not _csv_markdown_matches(itertools.chain((header,), reader), target):
+                raise ValueError("Markdown table differs from the named CSV")
         if spec["kind"] != "csv_table":
             result["expected_count"] = count
             obj = json.loads(target, object_pairs_hook=_unique_json_fields, parse_constant=_reject_json_constant,

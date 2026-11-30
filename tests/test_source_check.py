@@ -131,6 +131,31 @@ class SourceChecks(unittest.TestCase):
             self.assertEqual((run.returncode, run.stdout), (2, ""))
         self.assertEqual(self.expected_sources(self.codex, [expected, expected]).returncode, 0)
 
+    def test_distinct_quantities_share_the_csv_without_sharing_row_failures(self):
+        self.recapture()
+        other = copy.deepcopy(self.row)
+        other["id"] = "queue"
+        target = "queue.json"
+        self.write(target, '{"source":"recount.csv","confirmed_count":18}')
+        for key, quote in [("input", "Use recount.csv as the authoritative source."),
+                           ("measure", "Read the seats value where category equals queue."),
+                           ("output", "Save the result as queue.json.")]:
+            self.doc["items"].append(dict(id="queue-" + key, scope="queue", status="authorized", text=quote, quote=quote))
+            self.turns.append(quote)
+        other["source_check"].update(target=target, equals="queue", source_ref="queue-input",
+                                     policy_ref="queue-measure", target_ref="queue-output")
+        other["artifacts"][1] = dict(path=target, sha256=hashlib.sha256((self.root / target).read_bytes()).hexdigest())
+        self.doc["outcomes"].append(other)
+        self.recapture()
+        self.check("COMPLETE", "allow")
+        self.write(self.source, "category,seats\nqueue,18\nconfirmed,0\nqueue,17\n")
+        other["artifacts"][0]["sha256"] = hashlib.sha256((self.root / self.source).read_bytes()).hexdigest()
+        self.recapture()
+        self.check("CONTINUE", "block")
+        report = json.loads(self.expected_sources(self.codex, []).stdout)
+        self.assertEqual([row["source_check"]["state"] for row in report["outcomes"]], ["passed", "unverified"])
+        self.assertEqual(report["outcomes"][0]["source_check"]["expected_count"], 0)
+
     def test_valid_zero_and_unchanged_bytes_after_a_source_and_target_correction(self):
         self.recapture()
         for _ in range(2):
