@@ -1,6 +1,6 @@
 # Reviewed handoffs
 
-Claude adapter 0.3.42 and Codex adapter 0.3.16 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
+Claude adapter 0.3.44 and Codex adapter 0.3.17 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
 
 ## Repeated reviews
 
@@ -135,3 +135,5 @@ To verify retained files, repeat `--expect-unchanged delivery PATH SHA256` for e
 Add `--receipt-for OUTCOME` to the explicit handoff or either stream mode when a caller needs one named outcome. Every row, file, required check and supplied expectation still contributes to the overall decision. The receipt returns the project and reviewed record digest, the selected outcome row, counts of all effective statuses, applicable caller expectations and any requested physical observation for that outcome. An unknown outcome returns an error. Rerun without `--receipt-for` to inspect every row.
 
 For example, `--observe-cited-artifact delivery --receipt-for delivery` with a complete edition receipt can return `cited_artifact_observation.state = matches` while `status = CONTINUE`. Report the saved file as a match and the overall handoff as continuing. Inspect the selected row’s `effective_status` and `next_action` for its own next step. If the selected row is verified and the overall handoff is still open, the full report identifies the other pending work.
+
+When a physical match accompanies an unconfirmed source instruction, the optional observation can point back to the existing scoped owner message that already names the CSV. Read that message before composing a question. The file can be verified while a choice, restriction or approval mentioned in the message still requires attention.
