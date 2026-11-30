@@ -171,6 +171,14 @@ class CitedValues(unittest.TestCase):
                 self.assertEqual(repaired["status"], "COMPLETE")
                 self.assertNotIn("expected_citation", repaired["outcomes"][0]["source_check"])
 
+    def test_wrong_requested_cell_suppresses_repair_from_the_old_cell(self):
+        self.write_target(0, {"column": "other"})
+        fields = (self.spec["column"], "different", self.spec["value_column"], self.spec["count_field"])
+        for program in self.adapters:
+            _, report = self.run_handoff(program, cell=fields)
+            self.assertEqual(report["cited_value_expectations"][0]["state"], "different_cell")
+            self.assertNotIn("expected_citation", report["outcomes"][0]["source_check"])
+
     def test_unavailable_cell_produces_no_repair_citation(self):
         self.set_source("id,quantity,other,note\nnonmatching,1,1,test\n")
         self.write_target(1, {"column": "other"})

@@ -3573,6 +3573,9 @@ def _apply_bound_expectations(report, expectations, cited_specs=None):
             if same_binding and kind_matches and cell_matches and edition_matches:
                 state = check["state"]
             else:
+                # A locally derived cell is not a repair source for a different
+                # caller-selected file, cell or edition.
+                check.pop("expected_citation", None)
                 if not check:
                     state = "missing_source_check"
                 elif not same_binding:
