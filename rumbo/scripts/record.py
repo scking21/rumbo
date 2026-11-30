@@ -1740,14 +1740,14 @@ def unverified_quotes(record, messages):
 # The checks passed, haiku's budget kept the old prices, and the gate had nothing to
 # say. A message that gives an amount the record holds nowhere, and that no item
 # quotes, is one the record has not followed: one may be a passing remark, two are
-# a record falling behind (0.3.44).
+# a record falling behind (0.3.45).
 BEHIND_MIN = 2
 BEHIND_SHOWN = 3
 BEHIND_READ = 20000
 BEHIND_HEAD = "record: BEHIND:"
 BEHIND_LABEL = "amounts from the user's messages that the record does not hold"
 # Code is no price: in "awk '{print $1}'", "s/a/$2/" or `$1` a sign and a digit are
-# an argument (review of 0.3.44). Code spans are left out, and so is an amount right
+# an argument (review of 0.3.45). Code spans are left out, and so is an amount right
 # after or before a character that code puts there and prose does not. A slash comes
 # before a price too ("$11/$16"), so it marks code only before one digit, as in sed.
 CODE_SPAN = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
@@ -1757,7 +1757,7 @@ CODE_AFTER = frozenset("}'\"\\]|>`")
 
 def _money_amounts(text):
     """(start, written, value) for each amount text writes with a currency sign, valued as the
-    source check reads money, so "$1.5k" is 1500, as in a quote that holds it (review of 0.3.44).
+    source check reads money, so "$1.5k" is 1500, as in a quote that holds it (review of 0.3.45).
     Amounts in code are left out (see CODE_SPAN)."""
     found = []
     for match in CURRENCY_NUMBER.finditer(text):
@@ -3217,6 +3217,33 @@ def _source_check_context(record):
     }
 
 
+def _source_check_conflict(outcome, spec, context):
+    """Check the active scoped instructions against each recorded requirement."""
+    positions = context["positions"]
+    retired = context["retired"]
+    for item in context["by_scope"].get(outcome["id"], []):
+        if item["id"] in retired:
+            continue
+        index = positions[item["id"]]
+        evidence = _file_instructions(item["quote"], outcome["id"])
+        if (item["status"] in ("commitment", "authorized", "deferred", "rejected")
+                and any(_hold_covers_target(h, spec["target"]) for h in evidence["hold"])):
+            return "a current scoped instruction withholds this handoff"
+        if item["status"] not in ("commitment", "authorized") or _qualified_source_instruction(item["quote"], outcome["id"], spec["target"]):
+            continue
+        if ("policy_ref" in spec and index > positions[spec["policy_ref"]]
+                and _selection_instruction(item["quote"], outcome["id"])
+                and not _quote_supports(spec, "policy_ref", item["quote"], outcome["id"])):
+            return "a later scoped instruction changes the selection"
+        for field in ("source", "target"):
+            if index > positions[spec[field + "_ref"]] and evidence[field] and evidence[field] != {spec[field]}:
+                return "a later scoped instruction changes the " + field
+        if any(not _source_format_matches(spec, name)
+               for name in evidence["format"]):
+            return "a later scoped instruction changes the target format"
+    return None
+
+
 def _prepare_source_check(outcome, context):
     """Validate one source check's authority and bindings without reading files."""
     spec = outcome["source_check"]
@@ -3231,27 +3258,9 @@ def _prepare_source_check(outcome, context):
                 or item["status"] not in ("authorized", "commitment") or not _quote_supports(spec, role, item["quote"], outcome["id"])):
             return dict(result, state="unconfirmed", detail=role + " needs a current scoped instruction for this requirement"), None
 
-    positions = context["positions"]
-    for item in context["by_scope"].get(outcome["id"], []):
-        if item["id"] in retired:
-            continue
-        index = positions[item["id"]]
-        evidence = _file_instructions(item["quote"], outcome["id"])
-        if (item["status"] in ("commitment", "authorized", "deferred", "rejected")
-                and any(_hold_covers_target(h, spec["target"]) for h in evidence["hold"])):
-            return dict(result, state="unconfirmed", detail="a current scoped instruction withholds this handoff"), None
-        if item["status"] not in ("commitment", "authorized") or _qualified_source_instruction(item["quote"], outcome["id"], spec["target"]):
-            continue
-        if ("policy_ref" in spec and index > positions[spec["policy_ref"]]
-                and _selection_instruction(item["quote"], outcome["id"])
-                and not _quote_supports(spec, "policy_ref", item["quote"], outcome["id"])):
-            return dict(result, state="unconfirmed", detail="a later scoped instruction changes the selection"), None
-        for field in ("source", "target"):
-            if index > positions[spec[field + "_ref"]] and evidence[field] and evidence[field] != {spec[field]}:
-                return dict(result, state="unconfirmed", detail="a later scoped instruction changes the " + field), None
-        if any(not _source_format_matches(spec, name)
-               for name in evidence["format"]):
-            return dict(result, state="unconfirmed", detail="a later scoped instruction changes the target format"), None
+    conflict = _source_check_conflict(outcome, spec, context)
+    if conflict:
+        return dict(result, state="unconfirmed", detail=conflict), None
 
     bindings = {}
     for field in ("source", "target"):
@@ -3869,6 +3878,74 @@ def _apply_unchanged_expectations(report, expectations, observations):
     report["unchanged_expectations"] = results
 
 
+_SOURCE_REF_UNCONFIRMED = "source_ref needs a current scoped instruction for this requirement"
+_SOURCE_REF_REVIEW = ("Review this existing owner message before asking anything. It already names the CSV. "
+                      "Ask only if a specific scope decision is still needed.")
+_TABULAR_SUFFIX = re.compile(r"\.(?:csv|tsv)\b", re.IGNORECASE)
+_AMBIGUOUS_SOURCE_MENTION = re.compile(
+    r"\b(?:or|either|versus|alternative|choice|choose|undecided|unresolved)\b|\bvs\.?\b",
+    re.IGNORECASE,
+)
+
+
+def _source_message_is_current(item, filename_pattern, scope, target, context):
+    """A matching old file cannot confirm which source a later owner message selects."""
+    for later in reversed(context["by_scope"][scope]):
+        if later["id"] == item["id"]:
+            break
+        if later["id"] in context["retired"] or later["status"] not in ("authorized", "commitment"):
+            continue
+        quote = later["quote"]
+        # Unfamiliar wording may still name a different tabular source or withdraw this one.
+        if _TABULAR_SUFFIX.search(filename_pattern.sub("", quote)):
+            return False
+        if filename_pattern.search(quote) and _qualified_source_instruction(quote, scope, target):
+            return False
+    return True
+
+
+def _attach_existing_source_message(record, row, reviewed_source, context):
+    """Point at exact existing evidence without treating a filename mention as authority."""
+    check = row.get("source_check") or {}
+    if check.get("state") != "unconfirmed" or check.get("detail") != _SOURCE_REF_UNCONFIRMED:
+        return
+    outcome = next((item for item in record.get("outcomes") or [] if item["id"] == row["id"]), None)
+    if outcome is None:
+        return
+    spec = outcome.get("source_check") or {}
+    if spec.get("source") != reviewed_source:
+        return
+    ref = spec.get("source_ref")
+    item = context["by_id"].get(ref)
+    if (item is None or ref in context["retired"] or item.get("scope") != outcome["id"]
+            or item.get("status") not in ("authorized", "commitment")):
+        return
+    if any(spec[role] not in context["positions"] for role in ("target_ref", "policy_ref") if role in spec):
+        return
+    if _source_check_conflict(outcome, spec, context):
+        return
+    quote = item["quote"]
+    # Remove only complete filenames. An overlapping backup name must stay visible.
+    filename_pattern = re.compile(
+        r"""(?<![^\s"'`“‘])""" + re.escape(reviewed_source) + r"""(?=$|[\s"'`”’]|[.,;:!?](?=\s|$))"""
+    )
+    other_words = filename_pattern.sub("", quote)
+    if (not filename_pattern.search(quote)
+            or not _quote_in(reviewed_source, quote)
+            or _qualified_source_instruction(quote, outcome["id"], spec["target"])
+            or _AMBIGUOUS_SOURCE_MENTION.search(other_words)
+            or _TABULAR_SUFFIX.search(other_words)
+            or not _source_message_is_current(item, filename_pattern, outcome["id"], spec["target"], context)):
+        return
+    pointer = {"item_id": ref, "original_wording": quote, "evidence_only": True}
+    detail = "%s Existing evidence from item %s: %s" % (_SOURCE_REF_REVIEW, ref, quote)
+    check["detail"] = detail
+    check["existing_owner_message"] = pointer
+    generic = "Reconcile the reviewed source check: " + _SOURCE_REF_UNCONFIRMED
+    if row.get("next_action"):
+        row["next_action"] = row["next_action"].replace(generic, detail)
+
+
 def _observed_cited_artifact(record, report, outcome_id, binding, root):
     """Grade saved bytes against the caller's full receipt without altering any outcome."""
     source, target, column, equals, value_column, count_field, digest, publisher, release, blank = binding
@@ -3911,6 +3988,7 @@ def _observed_cited_artifact(record, report, outcome_id, binding, root):
         _check_saved_value(spec, count, citation, text)
     except (ValueError, RecursionError) as error:
         return dict(observation, state="mismatch", detail=str(error), expected_count=count)
+    _attach_existing_source_message(record, row, source, context)
     return dict(observation, state="matches", value=count)
 
 
@@ -5272,7 +5350,7 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
     reason = "\n".join(parts) + "\n" + tail
     display = reason if shown is None else "\n".join(shown) + "\n" + tail
     # A record falling behind is one problem while it stays, whatever messages it
-    # names: a new one is no reason to repeat every problem in full (review of 0.3.44).
+    # names: a new one is no reason to repeat every problem in full (review of 0.3.45).
     compared = "\n".join(BEHIND_HEAD if part.startswith(BEHIND_HEAD) else part for part in parts) + "\n" + tail
     blocks_path = _marker_path(session_id, marker + "blocks")
     if blocks_path:

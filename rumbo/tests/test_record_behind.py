@@ -1,4 +1,4 @@
-"""A record that stops following the user's figures is a problem (0.3.44).
+"""A record that stops following the user's figures is a problem (0.3.45).
 
 In the second session of a long live run (eval case 14), sonnet and haiku never
 loaded the skill or ran record.py. The record and its budget checks stayed as the
@@ -65,7 +65,7 @@ class RecordBehindTests(unittest.TestCase):
         self.assertIsNone(record.record_behind_line(document(), messages))
 
     def test_an_amount_is_read_with_its_scale_as_a_quote_holds_it(self):
-        # Review of 0.3.44: "$1.5k" was read as 1.5 here and as 1500 in the record.
+        # Review of 0.3.45: "$1.5k" was read as 1.5 here and as 1500 in the record.
         items = [{"id": "I1", "text": "Budget", "quote": "Our total budget is $10,500 and the venue is $1.5k.",
                   "status": "commitment"}]
         self.assertIsNone(record.record_behind_line(document(items), ["Can we stay under $10.5k?",
@@ -75,7 +75,7 @@ class RecordBehindTests(unittest.TestCase):
         self.assertIn("$1.2 million in", line)
 
     def test_amounts_in_code_are_no_prices(self):
-        # Review of 0.3.44: shell and regex arguments read as money.
+        # Review of 0.3.45: shell and regex arguments read as money.
         code = ["Run awk '{print $1}' on the file", "Use sed s/a/$2/ please", "Try `echo $3` first",
                 "```\nprintf '%s' \"$4\"\n```"]
         self.assertIsNone(record.record_behind_line(document(), code))
@@ -158,7 +158,7 @@ class RecordBehindGateTests(unittest.TestCase):
         self.assertIn("record (%s)" % record.BEHIND_LABEL, reason)
 
     def test_a_new_priced_message_while_it_stays_open_is_no_new_problem(self):
-        # Review of 0.3.44: the line names the latest messages, so each new one made the
+        # Review of 0.3.45: the line names the latest messages, so each new one made the
         # block look new and repeat every problem in full.
         self.write(document())
         self.said([OVERFLOW, LUNCH])
