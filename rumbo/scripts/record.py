@@ -1744,7 +1744,49 @@ def unverified_quotes(record, messages):
 BEHIND_MIN = 2
 BEHIND_SHOWN = 3
 BEHIND_READ = 20000
+BEHIND_HEAD = "record: BEHIND:"
 BEHIND_LABEL = "amounts from the user's messages that the record does not hold"
+# Code is no price: in "awk '{print $1}'", "s/a/$2/" or `$1` a sign and a digit are
+# an argument (review of 0.3.44). Code spans are left out, and so is an amount right
+# after or before a character that code puts there and prose does not. A slash comes
+# before a price too ("$11/$16"), so it marks code only before one digit, as in sed.
+CODE_SPAN = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
+CODE_BEFORE = frozenset("{\\'\"=[|<")
+CODE_AFTER = frozenset("}'\"\\]|>`")
+
+
+def _money_amounts(text):
+    """(start, written, value) for each amount text writes with a currency sign, valued as the
+    source check reads money, so "$1.5k" is 1500, as in a quote that holds it (review of 0.3.44).
+    Amounts in code are left out (see CODE_SPAN)."""
+    found = []
+    for match in CURRENCY_NUMBER.finditer(text):
+        start, end = match.span()
+        before = text[start - 1] if start else ""
+        if (before in CODE_BEFORE and before) or (end < len(text) and text[end] in CODE_AFTER) or (
+                before == "/" and end - start == 2):
+            continue
+        plain = decimal.Decimal(match.group(1).replace(",", "") + ("." + match.group(2) if match.group(2) else ""))
+        read = next(iter(_read_numbers(text[start:end + 16], MONEY_EXCLUDED_UNIT)), None)
+        value = read if read in (plain, plain * 1000, plain * 10 ** 6, plain * 10 ** 9) else plain
+        scale = SCALE_SUFFIX.match(text, end) if value != plain else None
+        found.append((start, text[start:scale.end()] if scale else match.group(0), value))
+    return found
+
+
+def _excerpt(text, at, width=100):
+    """About width characters of text around index at, cut at spaces, with an ellipsis where cut."""
+    if len(text) <= width:
+        return text
+    begin = max(0, min(at - width // 3, len(text) - width))
+    stop = begin + width
+    if begin:
+        space = text.find(" ", begin)
+        begin = space + 1 if 0 <= space < at else begin
+    if stop < len(text):
+        space = text.rfind(" ", at, stop)
+        stop = space if space > at else stop
+    return ("\u2026" if begin else "") + text[begin:stop] + ("\u2026" if stop < len(text) else "")
 
 
 def record_behind_line(record, messages):
@@ -1752,8 +1794,9 @@ def record_behind_line(record, messages):
     amount that no quote in the record holds, read as the source check reads money, and
     no item quotes the message; else None.
 
-    The record must have an item: a record with none has its own nudge. Each message is
-    read up to BEHIND_READ characters, and the line shows the last BEHIND_SHOWN of them.
+    The record must have an item: a record with none has its own nudge. Amounts are read
+    in each message's first BEHIND_READ characters, outside code; the line shows the last
+    BEHIND_SHOWN such messages, each around its first such amount.
     """
     items = [item for item in record.get("items") or [] if isinstance(item, dict)]
     if not items:
@@ -1763,23 +1806,26 @@ def record_behind_line(record, messages):
     held = _sourced_numbers("\n".join(quotes + [_fold(objective.get("quote") or "")]), MONEY_EXCLUDED_UNIT)
     behind = []
     for message in messages:
-        text = _fold(message[:BEHIND_READ])
-        amounts = []
-        for match in CURRENCY_NUMBER.finditer(text):
-            whole, cents = match.group(1).replace(",", ""), match.group(2)
-            value = decimal.Decimal(whole + ("." + cents if cents else ""))
-            if value and value not in held and match.group(0) not in amounts:
-                amounts.append(match.group(0))
-        if amounts and not any(quote and _quote_in(quote, text, ignore_negation=True) for quote in quotes):
-            behind.append((text, amounts))
+        text = _fold(CODE_SPAN.sub(" ", message[:BEHIND_READ]))
+        new = [(start, written) for start, written, value in _money_amounts(text) if value and value not in held]
+        if not new:
+            continue
+        whole = _fold(message)
+        if any(quote and _quote_in(quote, whole, ignore_negation=True) for quote in quotes):
+            continue
+        written = []
+        for _start, amount in new:
+            if amount not in written:
+                written.append(amount)
+        behind.append((text, new[0][0], written))
     if len(behind) < BEHIND_MIN:
         return None
-    said = "; ".join('%s in "%s"' % (", ".join(amounts), text if len(text) <= 100 else text[:99] + "\u2026")
-                     for text, amounts in behind[-BEHIND_SHOWN:])
-    return ("record: BEHIND: %d of the user's messages this session give amounts that no item in the record "
-            "holds, among them %s. Record what the user decided, proposed or asked in them, with their exact words "
-            "(see the commitments skill); then update the checks they change and run check again"
-            % (len(behind), said))
+    said = "; ".join('%s in "%s"' % (", ".join(written), _excerpt(text, at))
+                     for text, at, written in behind[-BEHIND_SHOWN:])
+    return ("%s %d of the user's messages this session give amounts that no item in the record holds, among them "
+            "%s. Record what the user decided, proposed or asked in them, with their exact words (see the "
+            "commitments skill), and update the checks they change; an item that quotes a message settles it"
+            % (BEHIND_HEAD, len(behind), said))
 
 
 RETRACTION = re.compile(
@@ -4696,7 +4742,7 @@ def _stop_gate(args, hook_input):
     labels = {check["id"]: check.get("label") or check["kind"] for check in record.get("checks") or []}
     # The short repeat names an outcome by its text, as it names a check by its label.
     labels.update({"OUTCOME %s" % row["id"]: row["text"] for row in record.get("outcomes") or []})
-    labels["record"] = BEHIND_LABEL
+    labels.setdefault("record", BEHIND_LABEL)
     return _block_bounded(session_id, ledger_parts + parts, CONFLICT_TAIL, remembered, chained,
                           shown=ledger_parts + shown, labels=labels)
 
@@ -5225,6 +5271,9 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
     """
     reason = "\n".join(parts) + "\n" + tail
     display = reason if shown is None else "\n".join(shown) + "\n" + tail
+    # A record falling behind is one problem while it stays, whatever messages it
+    # names: a new one is no reason to repeat every problem in full (review of 0.3.44).
+    compared = "\n".join(BEHIND_HEAD if part.startswith(BEHIND_HEAD) else part for part in parts) + "\n" + tail
     blocks_path = _marker_path(session_id, marker + "blocks")
     if blocks_path:
         # Same problems as the last block: ask for a one-line status instead of
@@ -5233,7 +5282,7 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
         repeat = False
         try:
             with _open_marker(last_path) as handle:
-                repeat = handle.read() == reason
+                repeat = handle.read() == compared
         except (OSError, ValueError):
             pass
         if repeat and chained:
@@ -5272,7 +5321,7 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
                 return 0
         try:
             with _open_marker(last_path, "w") as handle:
-                handle.write(reason)
+                handle.write(compared)
             if problem_ids is not None:
                 with _open_marker(_marker_path(session_id, ".failed"), "w") as handle:
                     json.dump(problem_ids, handle)
