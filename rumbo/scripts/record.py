@@ -2879,6 +2879,15 @@ def _pending_source_corrections(record, messages):
     quotes = {i["id"]: i["quote"] for i in record.get("items") or []}
     positions = {text.strip(): i for i, text in enumerate(messages)}
     targets = [row["source_check"]["target"] for row in outcomes]
+    target_counts = {}
+    extension_outcomes = {}
+    for row in outcomes:
+        spec = row["source_check"]
+        target = spec["target"]
+        target_counts[target] = target_counts.get(target, 0) + 1
+        target_path = Path(target)
+        extension_outcomes.setdefault(
+            (spec["source"], target_path.parent, target_path.stem), []).append(row)
     # A reasserted hold with the same words is a new decision. Suppress an
     # old hold only when an explicit replacement was actually observed later.
     retired_before = {}
@@ -2892,7 +2901,7 @@ def _pending_source_corrections(record, messages):
             continue
         spec = row["source_check"]
         observed_at = {f: positions.get(quotes.get(spec[f + "_ref"], "").strip(), -1) for f in ("source", "target")}
-        unique = targets.count(spec["target"]) == 1
+        unique = target_counts[spec["target"]] == 1
         policy_at = positions.get(quotes.get(spec.get("policy_ref"), "").strip(), -1)
         changed = {}
         for index in range(min(*observed_at.values(), policy_at if "policy_ref" in spec else len(messages)) + 1, len(messages)):
@@ -2918,14 +2927,12 @@ def _pending_source_corrections(record, messages):
                 not _source_format_matches(spec, name)
                 for name in fields["format"])
             new_targets = fields["target"]
-            extension_matches = [candidate for candidate in outcomes
-                                 if fields["source"] == {candidate["source_check"]["source"]}
-                                 and len(new_targets) == 1
-                                 and Path(next(iter(new_targets))).name
-                                 and Path(next(iter(new_targets))).parent
-                                 == Path(candidate["source_check"]["target"]).parent
-                                 and Path(next(iter(new_targets))).stem
-                                 == Path(candidate["source_check"]["target"]).stem]
+            extension_matches = []
+            if len(fields["source"]) == 1 and len(new_targets) == 1:
+                new_target = Path(next(iter(new_targets)))
+                if new_target.name:
+                    extension_matches = extension_outcomes.get(
+                        (next(iter(fields["source"])), new_target.parent, new_target.stem), [])
             linked_extension_change = len(extension_matches) == 1 and extension_matches[0] is row
             if fields["scoped"] or (unique and spec["target"] in fields["previous"]) or linked_extension_change:
                 if ("policy_ref" in spec and index > policy_at
