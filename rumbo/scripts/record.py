@@ -2806,6 +2806,31 @@ def _selection_instruction(quote, scope):
                         clause, re.IGNORECASE) for clause, _ in _instruction_parts(quote, scope))
 
 
+_DIRECT_VALUE_POLICY = re.compile(
+    r"(?i:(?:read|use|report) (?:the )?)(?P<value_column>.+?)"
+    r"(?i: value where )(?P<selection_column>.+?)"
+    r"(?i: (?:equals|is) )(?P<selected_value>.+)")
+_DIRECT_COUNT_POLICY = re.compile(
+    r"(?i:count (?:the )?rows(?: in \S+)? where )(?P<selection_column>.+?)"
+    r"(?i: (?:equals|is) )(?P<selected_value>.+)")
+
+
+def _compiled_policy_clause_supports(spec, sentence):
+    """Fast-accept exact literals; ambiguous clauses use the original matcher."""
+    pattern = _DIRECT_COUNT_POLICY if spec["kind"] == "csv_count" else _DIRECT_VALUE_POLICY
+    match = pattern.fullmatch(sentence)
+    if not match:
+        return False
+
+    def exact(group, field):
+        value = match.group(group)
+        literal = spec[field]
+        return value in (literal, "`" + literal + "`", '"' + literal + '"')
+
+    return (exact("selection_column", "column") and exact("selected_value", "equals")
+            and (spec["kind"] == "csv_count" or exact("value_column", "value_column")))
+
+
 def _quote_supports(spec, role, quote, scope):
     if _qualified_source_instruction(quote, scope, spec["target"]):
         return False
@@ -2828,7 +2853,7 @@ def _quote_supports(spec, role, quote, scope):
         pattern = r"(?i:(?:read|use|report) (?:the )?)%s(?i: value )" % name("value_column") + where
     found = False
     for sentence, _ in _instruction_parts(quote, scope):
-        if re.fullmatch(pattern, sentence):
+        if _compiled_policy_clause_supports(spec, sentence) or re.fullmatch(pattern, sentence):
             found = True
         elif re.search(r"\bwhere .+? (?:equals|is) ", sentence, re.IGNORECASE):
             return False  # a different explicit selection in the same decision
