@@ -2688,6 +2688,8 @@ def _validate_source_check(spec, base):
                                                 and spec["column"] == spec["value_column"]):
         return [base + ": RECORD_BAD_VALUE: the selection, provenance and result fields must be distinct"]
     if spec["kind"] == "csv_cited_value":
+        if spec["count_field"] == "citation":
+            return [base + ": RECORD_BAD_VALUE: reserve the citation field for cell provenance"]
         try:
             publisher = urlsplit(spec["publisher_url"])
         except ValueError:
@@ -3470,11 +3472,15 @@ def _handoff_root_matches(record_path, root):
     return project.samefile(root)
 
 
-def _apply_bound_expectations(report, expectations, require_cited):
+_CELL_FIELDS = ("column", "equals", "value_column", "count_field")
+
+
+def _apply_bound_expectations(report, expectations, cited_specs=None):
     """Check caller-supplied paths and, when requested, preserve the cited-value kind."""
     outcomes = {row["id"]: row for row in report["outcomes"]}
     results = []
-    for outcome_id, (source, target) in expectations.items():
+    for outcome_id, binding in expectations.items():
+        source, target, *cell = binding
         row = outcomes.get(outcome_id)
         if row is None:
             state = "missing_outcome"
@@ -3484,32 +3490,32 @@ def _apply_bound_expectations(report, expectations, require_cited):
         else:
             check = row.get("source_check") or {}
             same_binding = (check.get("source"), check.get("target")) == (source, target)
-            if same_binding and (not require_cited or check.get("kind") == "csv_cited_value"):
+            kind_matches = cited_specs is None or check.get("kind") == "csv_cited_value"
+            spec = (cited_specs or {}).get(outcome_id, {})
+            cell_matches = not cell or cell == [spec.get(key) for key in _CELL_FIELDS]
+            if same_binding and kind_matches and cell_matches:
                 state = check["state"]
             else:
                 if not check:
                     state = "missing_source_check"
                 elif not same_binding:
                     state = "different_binding"
-                else:
+                elif not kind_matches:
                     state = "downgraded_source_check"
-                qualifier = "a current cited-value" if require_cited else "the current scoped"
+                else:
+                    state = "different_cell"
+                qualifier = "a current cited-value" if cited_specs is not None else "the current scoped"
                 action = "Verify %s against %s using %s source check" % (target, source, qualifier)
+                if state == "different_cell":
+                    action += " for the caller-selected row, value column and output field"
                 row["effective_status"] = "runnable"
                 row["next_action"] = ". ".join(filter(None, (row["next_action"], action)))
                 report["status"] = "CONTINUE"
-        results.append({"outcome": outcome_id, "source": source, "target": target, "state": state})
-    report["cited_value_expectations" if require_cited else "source_expectations"] = results
-
-
-def _apply_source_expectations(report, expectations):
-    """Check caller-supplied paths against the effective outcomes of this handoff."""
-    _apply_bound_expectations(report, expectations, False)
-
-
-def _apply_cited_value_expectations(report, expectations):
-    """Require a cited-value check so a rewritten record cannot silently downgrade it."""
-    _apply_bound_expectations(report, expectations, True)
+        result = {"outcome": outcome_id, "source": source, "target": target, "state": state}
+        if cell:
+            result["requested_cell"] = dict(zip(_CELL_FIELDS, cell))
+        results.append(result)
+    report["cited_value_expectations" if cited_specs is not None else "source_expectations"] = results
 
 
 def _handoff_result(record_path, root, expected, project_identity=None, cache=None, expectations=None,
@@ -3561,9 +3567,10 @@ def _handoff_result(record_path, root, expected, project_identity=None, cache=No
             checks = cache["checks"]
     report = outcome_report(record, root, checks=checks)
     if expectations:
-        _apply_source_expectations(report, expectations)
+        _apply_bound_expectations(report, expectations)
     if cited_expectations:
-        _apply_cited_value_expectations(report, cited_expectations)
+        specs = {row["id"]: row.get("source_check", {}) for row in record.get("outcomes") or []}
+        _apply_bound_expectations(report, cited_expectations, specs)
     report["objective"] = record["objective"]["text"]
     report["project_root"] = root
     report["record_sha256"] = record_sha256
@@ -3615,18 +3622,24 @@ def cmd_handoff(args):
             return 2
         expectations[outcome] = (source, target)
     cited_expectations = {}
-    for outcome, source, target in getattr(args, "expect_cited_value", None) or []:
+    for fields in getattr(args, "expect_cited_value", None) or []:
+        if len(fields) not in (3, 7) or any(not value.strip() for value in fields[3:]):
+            print("INVALID_CITED_VALUE_EXPECTATION: supply OUTCOME SOURCE TARGET, optionally followed by "
+                  "COLUMN EQUALS VALUE_COLUMN COUNT_FIELD", file=sys.stderr)
+            return 2
+        outcome, source, target = fields[:3]
+        binding = tuple(fields[1:])
         if (not outcome.strip() or not outcome.isprintable() or source == target
                 or any(_relative_artifact_path(p) != p for p in (source, target))):
             print("INVALID_CITED_VALUE_EXPECTATION: name an outcome and two distinct project-relative files",
                   file=sys.stderr)
             return 2
-        if outcome in cited_expectations and cited_expectations[outcome] != (source, target):
-            print("CONFLICTING_CITED_VALUE_EXPECTATION: supply one source and target per outcome", file=sys.stderr)
+        if outcome in cited_expectations and cited_expectations[outcome] != binding:
+            print("CONFLICTING_CITED_VALUE_EXPECTATION: supply one binding per outcome", file=sys.stderr)
             return 2
-        cited_expectations[outcome] = (source, target)
+        cited_expectations[outcome] = binding
     for outcome in expectations.keys() & cited_expectations.keys():
-        if expectations[outcome] != cited_expectations[outcome]:
+        if expectations[outcome] != cited_expectations[outcome][:2]:
             print("CONFLICTING_SOURCE_EXPECTATION: source and cited-value expectations must name the same files",
                   file=sys.stderr)
             return 2
@@ -4846,8 +4859,8 @@ def build_parser():
     handoff.add_argument("--root", required=True, help="explicit authorized project root")
     handoff.add_argument("--expect-source-check", nargs=3, action="append", metavar=("OUTCOME", "SOURCE", "TARGET"),
                          help="Require this source and target before declaring the named outcome verified; repeat per outcome")
-    handoff.add_argument("--expect-cited-value", nargs=3, action="append", metavar=("OUTCOME", "SOURCE", "TARGET"),
-                         help="Require a cited-value check with this source and target before declaring the outcome verified; repeat per outcome")
+    handoff.add_argument("--expect-cited-value", nargs="+", action="append", metavar="FIELD",
+                         help="Require OUTCOME SOURCE TARGET, optionally followed by COLUMN EQUALS VALUE_COLUMN COUNT_FIELD")
     review = handoff.add_mutually_exclusive_group()
     review.add_argument("--reviewed-record-sha256",
                         help="refuse the handoff if the record's bytes differ from this reviewed SHA-256")

@@ -93,18 +93,35 @@ class CitedValues(unittest.TestCase):
         ]
         self.record.write_text(json.dumps(self.doc, ensure_ascii=False), encoding="utf-8")
 
-    def run_handoff(self, program, expect=True, stream=False):
+    def run_handoff(self, program, expect=True, stream=False, cell=()):
         self.recapture()
         digest = hashlib.sha256(self.record.read_bytes()).hexdigest()
         command = [sys.executable, str(program), "handoff", "--record", str(self.record),
                    "--root", str(self.root)]
         if expect:
-            command.extend(("--expect-cited-value", "answer", self.source, self.target))
+            command.extend(("--expect-cited-value", "answer", self.source, self.target, *cell))
         command.extend(("--stream",) if stream else ("--reviewed-record-sha256", digest))
         result = subprocess.run(command, input=digest + "\n" if stream else "", text=True,
                                 capture_output=True, timeout=10)
         parsed = json.loads(result.stdout)
         return result, parsed["report"] if stream else parsed
+
+    def test_cited_output_field_and_citation_are_distinct(self):
+        self.spec["count_field"] = "citation"
+        self.assertTrue(any("reserve the citation field" in item for item in runtime.validate_record(self.doc)))
+
+    def test_same_files_must_match_the_latest_requested_cell(self):
+        fields = tuple(self.spec[k] for k in ("column", "equals", "value_column", "count_field"))
+        for program in self.adapters:
+            for stream in (True, False):
+                _, report = self.run_handoff(program, stream=stream, cell=fields)
+                self.assertEqual(report["status"], "COMPLETE")
+                for position in range(len(fields)):
+                    different = list(fields)
+                    different[position] += "_updated"
+                    result, report = self.run_handoff(program, stream=stream, cell=different)
+                    self.assertEqual((result.returncode, report["status"]), (1, "CONTINUE"))
+                    self.assertEqual(report["cited_value_expectations"][0]["state"], "different_cell")
 
     def test_valid_non_ascii_multiline_crlf_zero_and_caller_metadata(self):
         # U+2028 is data, not a physical CSV line; the internal CRLF is part of the row hash.
