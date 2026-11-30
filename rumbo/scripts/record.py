@@ -1303,6 +1303,89 @@ def replaced_source_note(record, check, unsourced):
     return labels, "only in the words of %s: %s" % (words, action)
 
 
+OWN_AMOUNTS = "fails only with the unsourced amounts"
+
+
+# A price as the user writes one, with its currency sign: "$45", "€1,200.50".
+CURRENCY_NUMBER = re.compile(r"[$€£][^\S\n]?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?![\d,.]*\d)")
+
+
+def _prices(source_text):
+    """The amounts source_text writes with a currency sign."""
+    found = set()
+    for match in CURRENCY_NUMBER.finditer(source_text):
+        whole, cents = match.group(1).replace(",", ""), match.group(2)
+        found.add(decimal.Decimal(whole + ("." + cents if cents else "")))
+    return found
+
+
+def _worked_out(amount, prices, numbers):
+    """True when amount is a price the user wrote times another number they gave: a $45
+    dinner for 20 guests is 900, the user's cost, though 900 is not in their words. Two
+    counts multiplied are no cost: 10 seats times 50 guests is not a $500 line."""
+    try:
+        value = decimal.Decimal(str(amount))
+        return any(price and value % price == 0 and value / price in numbers for price in prices)
+    except decimal.DecimalException:
+        return False
+
+
+def _own_split(record, check, unsourced=None):
+    """(the amounts the agent priced itself, the total without them) for a failing
+    within_budget check that those amounts alone make fail; else None.
+
+    Those amounts are lines the agent priced itself, such as a contingency the user
+    never gave. A price per unit stays in, sourced or not: its quantity is often
+    worked out from the user's numbers (150 people over two days is 300). So does an
+    amount that a replaced item's words give: the user said it, and a replacement
+    that only chose an option took it out of the sources, and an amount that is a
+    price the user wrote times another number they gave (review of 0.3.36). Anything else unsourced
+    may still be the agent's arithmetic on the user's prices, so the note says what
+    the total is without those amounts and leaves to the agent, which knows, whether
+    they are its own estimates. The caps must be the user's, and at least one amount
+    must remain.
+    """
+    if check.get("kind") != "within_budget":
+        return None
+    source = _source_text(record, check)
+    caps = [check["total_cap"]] + ([check["item_cap"]] if check.get("item_cap") is not None else [])
+    if not all(_is_money_sourced(cap, source) for cap in caps):
+        return None
+    if unsourced is None:
+        unsourced = unsourced_values(record, check)
+    replaced = set(replaced_sources(record, check, unsourced)[0])
+    prices, numbers = _prices(source), _sourced_numbers(source)
+
+    def users(amount):
+        return (isinstance(amount, dict) or _is_money_sourced(amount, source)
+                or "amounts %s" % fmt_num(amount) in replaced or _worked_out(amount, prices, numbers))
+
+    own = [amount for amount in check["amounts"] if not users(amount)]
+    if not own:
+        return None
+    rest = [amount for amount in check["amounts"] if users(amount)]
+    if not rest or evaluate_check(check)[0]:
+        return None
+    reduced = dict(check, amounts=rest)
+    if not evaluate_check(reduced)[0]:
+        return None
+    return own, _budget(reduced)[2]
+
+
+def own_amounts_only(record, check, unsourced=None):
+    """The note for a failing within_budget check that its unsourced plain amounts alone make
+    fail (see _own_split); else None."""
+    split = _own_split(record, check, unsourced)
+    if split is None:
+        return None
+    own, total = split
+    return "%s %s: without them total %s is within total_cap %s%s; if they are your own estimates, " \
+        "the plan fits on the user's figures" % (
+            OWN_AMOUNTS, ", ".join(fmt_num(amount) for amount in own), fmt_num(total), fmt_num(check["total_cap"]),
+            ", and no amount exceeds item_cap %s" % fmt_num(check["item_cap"]) if check.get("item_cap") is not None
+            else "")
+
+
 def problem_line(record, check, passed, unsourced):
     """The FAIL or UNSOURCED line `check` prints and the Stop gate shows, or None for a clean check."""
     labels, note = replaced_source_note(record, check, unsourced)
@@ -1311,6 +1394,11 @@ def problem_line(record, check, passed, unsourced):
         line = status_line(check)
         if unsourced:
             line += " (also unsourced: %s%s)" % (", ".join(unsourced), "; " + note if note else "")
+        # In a long live run the agents' own estimates made budgets fail that the
+        # user's figures kept within the cap, and their plans led with "over budget".
+        own = own_amounts_only(record, check, unsourced) if unsourced else None
+        if own:
+            line += " (%s)" % own
         return line
     if unsourced:
         return "%s: UNSOURCED %s%s: %s not in the user's quoted words%s" % (
@@ -2480,6 +2568,11 @@ CONFLICT_ACTIONS = {
     "before": "tell the user the dates conflict, or ask which date is right",
     "within_budget": "tell the user it is over budget, or cut only what they agree to cut",
 }
+# Review of 0.3.43: with the own-amounts note, "tell the user it is over budget"
+# contradicted the note and the skill in the prompt and write hooks.
+OWN_AMOUNTS_ACTION = ("if one of them is a cost you worked out from the user's prices, record it as a price per "
+                      "unit and check again; otherwise tell the user the plan is within their budget on their "
+                      "figures, then what your own amounts would add, and do not call it over budget")
 ASSUMPTION_ACTION = "ask the user, or tell them plainly it is your assumption; never change a value to pass"
 OPEN_HEADER = "Open problems (resolve each in your answer or tell the user before finishing, in their terms rather than the record's ids):"
 COMPACT_NOTE = ("Re-shown after context compaction: the summary may have dropped decisions; "
@@ -2531,7 +2624,11 @@ def open_problem_lines(record):
     """
     lines = []
     for check, detail in failing_checks(record):
-        lines.append("CONFLICT %s: %s -> %s" % (check["id"], detail, CONFLICT_ACTIONS[check["kind"]]))
+        own = own_amounts_only(record, check) if check["kind"] == "within_budget" else None
+        if own:
+            lines.append("CONFLICT %s: %s (%s) -> %s" % (check["id"], detail, own, OWN_AMOUNTS_ACTION))
+        else:
+            lines.append("CONFLICT %s: %s -> %s" % (check["id"], detail, CONFLICT_ACTIONS[check["kind"]]))
     replaced = retired_checks(record)
     for check in record.get("checks") or []:
         if check["id"] in replaced:
@@ -4850,6 +4947,13 @@ def _stated(record, reply, told=None):
             unsourced.append((label, reading, value, products.get(label, [])[index:index + 1]))
         if not ways and not unsourced:
             continue
+        # A budget that fails only with the agent's own amounts is stated the way the
+        # skill asks, by a line that names the total on the user's figures and their
+        # cap; the agent's amounts must still be named as its own (review of 0.3.43).
+        split = _own_split(record, check, [label for label, _reading, _value, _totals in unsourced]) if (
+            ways and unsourced and check["kind"] == "within_budget") else None
+        if split:
+            ways = [alternatives + [[("money", split[1]), ("money", check["total_cap"])]] for alternatives in ways]
         conflict = "conflict " + evaluate_check(check)[1] if ways else None
         conflict_in_full = all(any(all(says(reading, value, index) for reading, value in alternative)
                                    for alternative in alternatives for index in range(len(lines)))
@@ -5014,9 +5118,12 @@ def _read_failed_ids(session_id):
 
 def _problem_key(part):
     """What a problem line is about and what is wrong with it, not its wording: "C3 FAIL",
-    "items[2].quote UNVERIFIED", "OUTCOME O1 STALE_EVIDENCE"."""
+    "items[2].quote UNVERIFIED", "OUTCOME O1 STALE_EVIDENCE". A budget that fails only with
+    the agent's own amounts is a problem apart from one the user's figures put over: "C3 FAIL own"."""
     head, _, rest = part.partition(":")
     status = rest.split(None, 1)[0].rstrip(":") if rest.strip() else ""
+    if status == "FAIL" and "(%s " % OWN_AMOUNTS in rest:
+        status = "FAIL own"
     return "%s %s" % (head, status) if status else part
 
 
