@@ -1,6 +1,6 @@
-# Rumbo 0.3.15 local plugin review candidate
+# Rumbo 0.3.16 local plugin review candidate
 
-The OpenAI adapter is versioned independently at 0.3.15; the bundled Python engine is 0.3.6. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
+The OpenAI adapter is versioned independently at 0.3.16; the bundled Python engine is 0.3.6. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
 
 Python 3.9+ on Linux/macOS is required. The installed launcher starts unbound. The human operator first initializes the approved project through the trusted source-release CLI, then registers an alias using `python3 -m rumbo.registry --plugin-data /absolute/plugin/data add project-alias --root /absolute/project`. The host supplies that same private directory as `PLUGIN_DATA`; aliases live in `projects.json`. The agent calls `rumbo_list_projects`, then `rumbo_connect_project` with only the approved alias. It cannot supply paths or roles or reconnect within that process.
 
@@ -31,9 +31,9 @@ remain unchanged. Local package tests do not verify installation, discovery or
 a live session in Codex. Retain the previous reviewed package for rollback; do
 not overwrite active installed files or user records during activation.
 
-## Reviewed handoffs in 0.3.15
+## Reviewed handoffs in 0.3.16
 
-Use the commitments skill to verify a corrected CSV and its saved result. A stream can receive a fresh reviewed record digest and edition receipt for one outcome on each request. The explicit helper verifies a caller-reviewed edition and source cell for cited quantities, reports stale files and preserves bounded work per outcome. An optional physical check compares the saved file with the latest full receipt even when an instruction needs review. A caller can also pin each protected file to its independently observed pre-edit digest. See the commitments skill for the citation fields.
+Use the commitments skill to verify a corrected CSV and its saved result. A stream can receive a fresh reviewed record digest and edition receipt for one outcome on each request. The explicit helper verifies a caller-reviewed edition and source cell for cited quantities, reports stale files and preserves bounded work per outcome. An optional physical check compares the saved file with the latest full receipt even when an instruction needs review. A caller can also pin each protected file to its independently observed pre-edit digest. For a large handoff, request a single outcome receipt to return its evidence and the overall decision after every row has been checked. See the commitments skill for the citation fields.
 
 ## Guarded questions on local stdio (0.3.8 candidate)
 
