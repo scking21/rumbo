@@ -77,11 +77,29 @@ class RecordBehindTests(unittest.TestCase):
     def test_amounts_in_code_are_no_prices(self):
         # Review of 0.3.45: shell and regex arguments read as money.
         code = ["Run awk '{print $1}' on the file", "Use sed s/a/$2/ please", "Try `echo $3` first",
-                "```\nprintf '%s' \"$4\"\n```"]
+                "```\nprintf '%s' \"$4\"\n```", "my script takes $1 as the input and $2 as output"]
         self.assertIsNone(record.record_behind_line(document(), code))
-        # A slash before a price is still a price.
-        line = record.record_behind_line(document(), ["Lunch is $11/$16 for day one/day two.", LUNCH])
-        self.assertIn("$11, $16 in", line)
+        # A fence that crosses the cut is still code.
+        fence = "x " * 9700 + "```\nawk '{print $1}'; echo $2 $3\n" + "y " * 1000 + "```"
+        self.assertIsNone(record.record_behind_line(document(), [fence, LUNCH]))
+        # A slash before a price is still a price, one digit or two; so is a price in quotes,
+        # and a one-digit price in a message about the plan.
+        line = record.record_behind_line(document(), ["Lunch is $9/$8 for day one/day two.", LUNCH])
+        self.assertIn("$9, $8 in", line)
+        line = record.record_behind_line(document(), ["The caterer wrote: \u201c$16 per person from now on\u201d",
+                                                      'The venue said "$300 for the lobby"'])
+        self.assertIn('$16 in "The caterer wrote: "$16 per person from now on""', line)
+        self.assertIn("$300 in", line)
+        self.assertIn("$5 in", record.record_behind_line(document(), ["Coffee goes to $5 per person.", LUNCH]))
+
+    def test_a_short_quote_ties_no_message_but_the_objective_does(self):
+        # Review of 0.3.45: an item quoting "Yes" made every message with "Yes" followed.
+        items = document()["items"] + [{"id": "I2", "text": "Approved", "quote": "Yes", "status": "commitment"}]
+        self.assertIsNotNone(record.record_behind_line(document(items), ["Yes, but the caterer is now $16 per person",
+                                                                         "Yes, and add the $300 livestream"]))
+        # The objective's quote ties the message it came from.
+        self.assertIsNone(record.record_behind_line(document(), [OBJECTIVE + " Venue $2,000, catering $3,000.",
+                                                                 "Parking was $12."]))
 
     def test_the_excerpt_is_around_the_amount(self):
         long = "x " * 150 + "and the hall wants $450 for cleaning, payable on the day. " + "y " * 40
@@ -150,24 +168,37 @@ class RecordBehindGateTests(unittest.TestCase):
              "status": "commitment"}]))
         self.assertIsNone(self.stop())
 
-    def test_the_short_repeat_names_it_in_words(self):
+    def test_once_per_lapse(self):
+        # Review of 0.3.45: a reply cannot settle it, so repeating it spent the session's
+        # blocks. After its block it counts as heard until the record follows.
         self.write(document())
         self.said([OVERFLOW, LUNCH])
         self.assertIn("record: BEHIND", self.stop())
-        reason = self.stop()
-        self.assertIn("record (%s)" % record.BEHIND_LABEL, reason)
-
-    def test_a_new_priced_message_while_it_stays_open_is_no_new_problem(self):
-        # Review of 0.3.45: the line names the latest messages, so each new one made the
-        # block look new and repeat every problem in full.
-        self.write(document())
-        self.said([OVERFLOW, LUNCH])
-        self.assertTrue(self.stop().startswith("record: BEHIND: 2 "))
-        self.assertIsNone(self.stop(chained=True))
+        self.assertIsNone(self.stop())
         self.said(["Swag is $40 each."])
+        self.assertIsNone(self.stop(), "a new message with an amount is the same lapse")
+        # The record follows, then falls behind again: a new lapse.
+        self.write(document(document()["items"] + [
+            {"id": "I2", "text": "Overflow seats", "quote": "10 overflow seats in the lobby with a video feed, for "
+                                                             "$300", "status": "exploring"},
+            {"id": "I3", "text": "Day-two lunch", "quote": "day-two lunch goes up to $16 per person",
+             "status": "commitment"},
+            {"id": "I4", "text": "Swag", "quote": "Swag is $40 each.", "status": "commitment"}]))
+        self.assertIsNone(self.stop())
+        self.said(["The livestream crew is $650.", "Badges went up to $4 each."])
+        self.assertIn("record: BEHIND: 2 ", self.stop())
+
+    def test_once_named_it_stays_out_of_blocks_for_other_problems(self):
+        doc = document()
+        self.write(doc)
+        self.said([OVERFLOW, LUNCH])
+        self.assertIn("record: BEHIND", self.stop())
+        doc["checks"] = [{"id": "C1", "kind": "within_budget", "label": "lunch", "amounts": [11000],
+                          "total_cap": 10500, "refs": ["I1"]}]
+        self.write(doc)
         reason = self.stop()
-        self.assertTrue(reason.startswith("rumbo: still open, unchanged since the last block: record (%s)"
-                                          % record.BEHIND_LABEL), reason)
+        self.assertIn("C1: FAIL", reason)
+        self.assertNotIn("record: BEHIND", reason)
 
     def test_a_check_named_record_keeps_its_label(self):
         doc = document()

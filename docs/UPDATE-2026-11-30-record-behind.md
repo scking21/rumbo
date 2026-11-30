@@ -14,12 +14,18 @@ The second session of [eval case 14](UPDATE-2026-11-29-long-run.md) comes a week
   `record: BEHIND: 2 of the user's messages this session give amounts that no item in the record holds, among them $300 in "The library can add 10 overflow seats in the lobby with a video feed, for $300. What would that do …"; $16 in "The caterer says day-two lunch goes up to $16 per person.". Record what the user decided, proposed or asked in them, with their exact words (see the commitments skill), and update the checks they change; an item that quotes a message settles it`
 
   Haiku's and sonnet's second sessions would have had that line after their sixth message.
-- **What counts.** An amount is a `$`, `€` or `£` sign with digits, read in the first 20,000 characters of each message and valued as the source check reads money, so "$1.5k" is 1500 (found in review).
+- **What counts.** An amount is a `$`, `€` or `£` sign with digits, read in the first 20,000 characters of each message. It is valued as the source check reads money, so "$1.5k" is 1500 (found in review).
   - An amount that any item's quote holds does not count, whatever the item's status; neither does one in the objective's quote. So "What could we cut to get under $10,500?" restates a budget the record already has.
-  - Amounts in code do not count (found in review). That covers code spans in backticks and fenced blocks, and an amount next to a character that code puts there, as in `awk '{print $1}'`. A slash before one digit counts as code too, as in sed's `s/a/$2/`, while `$11/$16` is still two prices.
-  - A message that any item quotes, even in part, has been followed.
+  - Amounts in code do not count (found in review):
+    - code spans in backticks and fenced blocks, including a fence that crosses the 20,000-character cut;
+    - an amount next to a character that code puts there, as in `awk '{print $1}'`;
+    - an amount between two slashes, as in sed's `s/a/$2/`;
+    - in a message about a script, the shell, arguments, a regex, sed or awk, a one-digit amount with no cents.
+
+    Quote marks are not code: a vendor's "$16 per person from now on" is a price, and so is each of "$9/$8". The shell words leave out "function" and "variable", since an event has a function room and a budget has variable costs.
+  - A message is tied to the record when an item's or the objective's quote of at least three words occurs in it, so "Yes" ties nothing (found in review).
   - One such message may be a passing remark, so it takes two.
-- **Named once, new again.** The problem's key is `record BEHIND`. It gets a block like any other problem, including a block of its own after the session's three, and it is not named again while it stays open. A block's repeat test reads it as that one problem whatever messages it names. So a new message with an amount gets the short repeat, not every open problem explained again in full (found in review). Once the record follows, the problem is gone; if the record falls behind again later, it is new. The short repeat calls it "amounts from the user's messages that the record does not hold", unless a check's own id is `record`.
+- **Once per lapse.** The problem's key is `record BEHIND`. A reply cannot settle it, and repeating it would spend the session's blocks on what may be a remark (found in review). So once a block has named it, it counts as heard, as a stated check does: later stops do not block for it, and later blocks for other problems do not show it. That includes a block of its own after the session's three. Once the record follows, the problem is gone; if the record falls behind again later, it is new.
 - **Where to look.** The line shows each message around its first such amount, and it says that an item quoting a message settles it. `check` does not report this problem, since it does not read the user's messages.
 - **The skill** says that a later session in the same project keeps the same record, and what to do when the gate reports `record: BEHIND`.
 
@@ -29,23 +35,23 @@ Values are compared, not meanings, as the source check compares them. A quote's 
 
 ## Evidence
 
-- `rumbo/tests/test_record_behind.py` holds 15 tests:
+- `rumbo/tests/test_record_behind.py` holds 16 tests:
   - two messages with amounts the record does not hold, and the problem's key;
   - one such message, which is not yet a record falling behind;
   - amounts the record already holds, as a restated budget or in a rejected item's words;
-  - a message an item quotes;
+  - a message an item quotes, a short quote that ties nothing, and the objective's quote;
   - numbers without a currency sign, and $0;
   - a record without items;
   - only the last three messages shown, and only the start of a long message read;
-  - amounts with a scale, amounts in code, and two prices around a slash;
+  - amounts with a scale; amounts in code, in a fence across the cut and in a message about a script; prices around a slash, in quotes, and of one digit;
   - the excerpt around the amount;
   - at the Stop gate:
     - a block until the record follows, with none right after that block;
-    - the short repeat naming the problem in words, also when a new message with an amount comes;
+    - once per lapse, a new lapse after the record follows, and staying out of later blocks for other problems;
     - a check whose id is `record` keeping its label;
     - a block of its own after the session's three.
 
-  On 0.3.44, 14 of them fail. The one that passes pins that a check whose id is `record` keeps its label, as it did before. The five added in review also fail on this release's first form.
+  On 0.3.44, 15 of them fail. The one that passes pins that a check whose id is `record` keeps its label, as it did before. The tests added in the two reviews also fail on the forms before each.
 - **Replayed on the long run.** Haiku on 0.3.43 and both sonnet runs never touched the record in their second session, so their final records are what the gate saw at each of its stops. With those records, the line comes after the second session's sixth message, or its seventh for sonnet on 0.3.31, whose session has one more message. On opus, and on haiku's 0.3.33 run, which kept recording, it never comes.
 - **Across the 260 saved sessions**, read with their final records, the line is open at the end of 12:
   - 8 of the 53 sessions of the launch case and 1 of the 60 of the workshop case, all on haiku;
@@ -53,7 +59,7 @@ Values are compared, not meanings, as the source check compares them. A quote's 
 
   In each of them the record lacks prices the user gave, such as the $300 social-media option or a $180 insurance quote. No sonnet or opus session of the shorter cases has it. A final record cannot show a lag that was later caught up, so the line can come at more stops than this count shows.
 - The check takes 2 to 8 ms at a stop on the long run's sessions, and about 1 ms once the record's numbers are read. The whole Stop gate takes 180 to 250 ms at the median on their 1.4 to 2.5 MB transcripts, with and without the change, within the noise of a machine that was also running two live sessions.
-- Both suites pass: the adapter's 585 tests, and the repository's 526.
+- Both suites pass: the adapter's 586 tests, and the repository's 530.
 
 ## Live
 
