@@ -79,7 +79,12 @@ class ReplacedSourcesTests(unittest.TestCase):
     def test_a_failing_check_keeps_its_conflict_and_names_the_replaced_words(self):
         doc = document([check(amounts=(650, 300, 180, 100), refs=("I1", "I10"))])
         lines = record.open_problem_lines(doc)
-        self.assertTrue(lines[0].startswith("CONFLICT C3: total 1230 exceeds total_cap 1200 by 30 -> "), lines)
+        # The user's 650 and 300 come to 950, within the 1,200; only the agent's 180 and
+        # 100 put it over, so since 0.3.43 the line says so, with its own action.
+        self.assertTrue(lines[0].startswith("CONFLICT C3: total 1230 exceeds total_cap 1200 by 30 (fails only with "
+                                            "the unsourced amounts 180, 100: without them total 950 is within "
+                                            "total_cap 1200; "), lines)
+        self.assertTrue(lines[0].endswith(" -> " + record.OWN_AMOUNTS_ACTION), lines)
         self.assertTrue(lines[1].startswith("SOURCE C3: amounts 650, amounts 300 are only in the words of I2 and I7"))
         self.assertEqual(lines[2:], [])
         part = record.record_problems(doc)[0][0]

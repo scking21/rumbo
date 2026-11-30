@@ -1330,9 +1330,9 @@ def _worked_out(amount, prices, numbers):
         return False
 
 
-def own_amounts_only(record, check, unsourced=None):
-    """For a failing within_budget check that its unsourced plain amounts alone make fail, the
-    note that says so; else None.
+def _own_split(record, check, unsourced=None):
+    """(the amounts the agent priced itself, the total without them) for a failing
+    within_budget check that those amounts alone make fail; else None.
 
     Those amounts are lines the agent priced itself, such as a contingency the user
     never gave. A price per unit stays in, sourced or not: its quantity is often
@@ -1369,7 +1369,16 @@ def own_amounts_only(record, check, unsourced=None):
     reduced = dict(check, amounts=rest)
     if not evaluate_check(reduced)[0]:
         return None
-    total = _budget(reduced)[2]
+    return own, _budget(reduced)[2]
+
+
+def own_amounts_only(record, check, unsourced=None):
+    """The note for a failing within_budget check that its unsourced plain amounts alone make
+    fail (see _own_split); else None."""
+    split = _own_split(record, check, unsourced)
+    if split is None:
+        return None
+    own, total = split
     return "%s %s: without them total %s is within total_cap %s%s; if they are your own estimates, " \
         "the plan fits on the user's figures" % (
             OWN_AMOUNTS, ", ".join(fmt_num(amount) for amount in own), fmt_num(total), fmt_num(check["total_cap"]),
@@ -2559,6 +2568,11 @@ CONFLICT_ACTIONS = {
     "before": "tell the user the dates conflict, or ask which date is right",
     "within_budget": "tell the user it is over budget, or cut only what they agree to cut",
 }
+# Review of 0.3.43: with the own-amounts note, "tell the user it is over budget"
+# contradicted the note and the skill in the prompt and write hooks.
+OWN_AMOUNTS_ACTION = ("if one of them is a cost you worked out from the user's prices, record it as a price per "
+                      "unit and check again; otherwise tell the user the plan is within their budget on their "
+                      "figures, then what your own amounts would add, and do not call it over budget")
 ASSUMPTION_ACTION = "ask the user, or tell them plainly it is your assumption; never change a value to pass"
 OPEN_HEADER = "Open problems (resolve each in your answer or tell the user before finishing, in their terms rather than the record's ids):"
 COMPACT_NOTE = ("Re-shown after context compaction: the summary may have dropped decisions; "
@@ -2610,7 +2624,11 @@ def open_problem_lines(record):
     """
     lines = []
     for check, detail in failing_checks(record):
-        lines.append("CONFLICT %s: %s -> %s" % (check["id"], detail, CONFLICT_ACTIONS[check["kind"]]))
+        own = own_amounts_only(record, check) if check["kind"] == "within_budget" else None
+        if own:
+            lines.append("CONFLICT %s: %s (%s) -> %s" % (check["id"], detail, own, OWN_AMOUNTS_ACTION))
+        else:
+            lines.append("CONFLICT %s: %s -> %s" % (check["id"], detail, CONFLICT_ACTIONS[check["kind"]]))
     replaced = retired_checks(record)
     for check in record.get("checks") or []:
         if check["id"] in replaced:
@@ -4929,6 +4947,13 @@ def _stated(record, reply, told=None):
             unsourced.append((label, reading, value, products.get(label, [])[index:index + 1]))
         if not ways and not unsourced:
             continue
+        # A budget that fails only with the agent's own amounts is stated the way the
+        # skill asks, by a line that names the total on the user's figures and their
+        # cap; the agent's amounts must still be named as its own (review of 0.3.43).
+        split = _own_split(record, check, [label for label, _reading, _value, _totals in unsourced]) if (
+            ways and unsourced and check["kind"] == "within_budget") else None
+        if split:
+            ways = [alternatives + [[("money", split[1]), ("money", check["total_cap"])]] for alternatives in ways]
         conflict = "conflict " + evaluate_check(check)[1] if ways else None
         conflict_in_full = all(any(all(says(reading, value, index) for reading, value in alternative)
                                    for alternative in alternatives for index in range(len(lines)))

@@ -1,4 +1,4 @@
-"""A budget that fails only with the agent's own amounts says so (0.3.35).
+"""A budget that fails only with the agent's own amounts says so (0.3.43).
 
 In a long live run (eval case 14), three of four final budgets on 0.3.31 and
 haiku's again on 0.3.33 said the plan was over the user's $10,500, while the
@@ -130,6 +130,44 @@ class OwnAmountsTests(unittest.TestCase):
         self.assertTrue(text.endswith("(fails only with the unsourced amounts 900: without them total 400 is within "
                                       "total_cap 1200%s" % TAIL), text)
 
+    def test_the_prompt_and_write_hooks_say_the_same(self):
+        # Review of 0.3.43: their CONFLICT line told the agent to "tell the user it is
+        # over budget", against the note and the skill.
+        words = "Budget $1,200. Venue $400."
+        self.assertEqual(record.open_problem_lines(document([400, 900], total_cap=1200, words=words)), [
+            "CONFLICT C1: total 1300 exceeds total_cap 1200 by 100 (fails only with the unsourced amounts 900: "
+            "without them total 400 is within total_cap 1200%s -> %s" % (TAIL, record.OWN_AMOUNTS_ACTION)])
+        self.assertIn("do not call it over budget", record.OWN_AMOUNTS_ACTION)
+        # Over on the user's figures, the action is as before.
+        theirs = document([400, 900], total_cap=1200, words=words + " Marketing $900.")
+        self.assertEqual(record.open_problem_lines(theirs), [
+            "CONFLICT C1: total 1300 exceeds total_cap 1200 by 100 -> tell the user it is over budget, or cut only "
+            "what they agree to cut"])
+
+    def test_a_reply_that_leads_with_the_users_figures_states_the_problem(self):
+        # Review of 0.3.43: the gate read a budget as stated only by its total with the
+        # agent's amounts, or its excess, so a reply that did what the skill asks was blocked.
+        words = "Budget $1,200. Venue $400."
+        doc = document([400, 900], total_cap=1200, words=words)
+        for reply in ("Your figures total $400, within your $1,200 budget. My optional marketing estimate would "
+                      "add $900.",
+                      "Your figures total $400, within your $1,200 budget.\nMy marketing estimate would add $900."):
+            self.assertEqual(record.stated_checks(doc, reply), {"C1"}, reply)
+        # The agent's amount must still be named as its own.
+        self.assertEqual(record.stated_checks(doc, "Your figures total $400, within your $1,200 budget."), set())
+        # The total with the agent's amounts still states it.
+        self.assertEqual(record.stated_checks(doc, "With my $900 marketing estimate the plan is $1,300, over your "
+                                                   "$1,200 budget."), {"C1"})
+        # Over on the user's figures, their part of the total within the cap says nothing.
+        theirs = document([400, 900], total_cap=1200, words=words + " Marketing $900.")
+        self.assertEqual(record.stated_checks(theirs, "The venue is $400, within your $1,200 budget. Marketing "
+                                                      "would add $900, my estimate."), set())
+        # With an item cap, the line states both failures.
+        doc = document(USERS + [4500], item_cap=4000)
+        self.assertEqual(record.stated_checks(doc, "On your figures the plan comes to $8,560, within your $10,500 "
+                                                   "budget, and no line is over $4,000.\nMy signage estimate would "
+                                                   "add $4,500."), {"C1"})
+
     def test_failing_only_on_own_lines_is_a_problem_apart(self):
         own = line(document(USERS + [600, 300, 1200]))
         theirs = line(document(USERS + [600], total_cap=8000, words=WORDS.replace("$10,500", "$8,000")))
@@ -167,6 +205,33 @@ class OwnAmountsGateTests(unittest.TestCase):
                               input=json.dumps(payload), text=True, capture_output=True, env=self.env, timeout=10)
         self.assertEqual((proc.returncode, proc.stderr), (0, ""))
         return json.loads(proc.stdout)["reason"] if proc.stdout.strip() else None
+
+    def run_hook(self, command, payload):
+        proc = subprocess.run([sys.executable, SCRIPT, command, "--record", self.record], input=json.dumps(payload),
+                              text=True, capture_output=True, env=self.env, timeout=10)
+        self.assertEqual((proc.returncode, proc.stderr), (0, ""))
+        return proc.stdout
+
+    def test_the_prompt_and_write_hooks_show_the_note_and_its_action(self):
+        self.write(document(USERS + [600, 300, 1200]))
+        note = ("(fails only with the unsourced amounts 600, 300, 1200: without them total 8560 is within "
+                "total_cap 10500; if they are your own estimates, the plan fits on the user's figures) -> "
+                + record.OWN_AMOUNTS_ACTION)
+        shown = self.run_hook("show", {"prompt": "What does the budget look like?", "session_id": "s1"})
+        self.assertIn("CONFLICT C1: total 10660 exceeds total_cap 10500 by 160 (45 x 50 = 2250) " + note, shown)
+        held = json.loads(self.run_hook("pre-write", {
+            "session_id": "s1", "cwd": os.path.dirname(os.path.dirname(self.record)), "tool_name": "Write",
+            "tool_input": {"file_path": os.path.join(os.path.dirname(os.path.dirname(self.record)), "budget.md")}}))
+        reason = held["hookSpecificOutput"]["permissionDecisionReason"]
+        self.assertIn(note, reason)
+        self.assertNotIn("tell the user it is over budget", shown + reason)
+
+    def test_a_reply_that_leads_with_the_users_figures_passes(self):
+        self.write(document(USERS + [600, 300, 1200]))
+        self.assertIsNone(self.stop("On your figures the plan comes to $8,560, within your $10,500 budget.\n"
+                                    "My own estimates would add marketing $600, insurance $300 and a $1,200 "
+                                    "contingency."))
+        self.assertIn("fails only with the unsourced amounts 600, 300, 1200", self.stop())
 
     def test_the_change_to_failing_only_on_own_lines_gets_its_own_block(self):
         # Over on the user's figures too: lunch counted twice.
