@@ -131,6 +131,31 @@ class SourceChecks(unittest.TestCase):
             self.assertEqual((run.returncode, run.stdout), (2, ""))
         self.assertEqual(self.expected_sources(self.codex, [expected, expected]).returncode, 0)
 
+    def test_distinct_quantities_share_the_csv_without_sharing_row_failures(self):
+        self.recapture()
+        other = copy.deepcopy(self.row)
+        other["id"] = "queue"
+        target = "queue.json"
+        self.write(target, '{"source":"recount.csv","confirmed_count":18}')
+        for key, quote in [("input", "Use recount.csv as the authoritative source."),
+                           ("measure", "Read the seats value where category equals queue."),
+                           ("output", "Save the result as queue.json.")]:
+            self.doc["items"].append(dict(id="queue-" + key, scope="queue", status="authorized", text=quote, quote=quote))
+            self.turns.append(quote)
+        other["source_check"].update(target=target, equals="queue", source_ref="queue-input",
+                                     policy_ref="queue-measure", target_ref="queue-output")
+        other["artifacts"][1] = dict(path=target, sha256=hashlib.sha256((self.root / target).read_bytes()).hexdigest())
+        self.doc["outcomes"].append(other)
+        self.recapture()
+        self.check("COMPLETE", "allow")
+        self.write(self.source, "category,seats\nqueue,18\nconfirmed,0\nqueue,17\n")
+        other["artifacts"][0]["sha256"] = hashlib.sha256((self.root / self.source).read_bytes()).hexdigest()
+        self.recapture()
+        self.check("CONTINUE", "block")
+        report = json.loads(self.expected_sources(self.codex, []).stdout)
+        self.assertEqual([row["source_check"]["state"] for row in report["outcomes"]], ["passed", "unverified"])
+        self.assertEqual(report["outcomes"][0]["source_check"]["expected_count"], 0)
+
     def test_valid_zero_and_unchanged_bytes_after_a_source_and_target_correction(self):
         self.recapture()
         for _ in range(2):
@@ -214,6 +239,60 @@ class SourceChecks(unittest.TestCase):
         self.spec["equals"] = "queue"
         self.recapture()
         self.check("CONTINUE", "block")
+
+    def test_direct_policy_forms_preserve_exact_literal_authority(self):
+        value_cases = [
+            ("Read the seats value where category equals confirmed.", True),
+            ("Report seats value where category is confirmed.", True),
+            ('Use the "seats" value where `category` equals "confirmed".', True),
+            ("For pickup, READ `seats` VALUE WHERE category IS confirmed.", True),
+            ("Read the seats value where category equalſ confirmed.", True),
+            ("Read the Seats value where category equals confirmed.", False),
+            ("Read  the seats value where category equals confirmed.", False),
+            ("For billing, read the seats value where category equals confirmed.", False),
+            ("If approved, read the seats value where category equals confirmed.", False),
+            ("Hold pickup.json until approval. Read the seats value where category equals confirmed.", False),
+            ("Read the seats value where category equals queue. "
+             "Read the seats value where category equals confirmed.", False),
+        ]
+        for quote, expected in value_cases:
+            with self.subTest(kind="csv_value", quote=quote):
+                self.assertEqual(runtime._quote_supports(self.spec, "policy_ref", quote, "pickup"), expected)
+
+        cryptic_cases = [
+            ("A value where B", "C equals D", "E value where F",
+             "Read the A value where B value where C equals D equals E value where F."),
+            ("seat equals count", "where column", "the selected value",
+             "Report seat equals count value where where column is the selected value."),
+            ('x"y', "a`b", 'c"d', 'Use x"y value where a`b equals c"d.'),
+            ("入学 value", "学校 is code", "東京 equals α",
+             "READ 入学 value VALUE WHERE 学校 is code IS 東京 equals α."),
+        ]
+        for value_column, column, selected, quote in cryptic_cases:
+            spec = dict(self.spec, value_column=value_column, column=column, equals=selected)
+            with self.subTest(kind="csv_value-cryptic", quote=quote):
+                self.assertTrue(runtime._quote_supports(spec, "policy_ref", quote, "pickup"))
+
+        natural = dict(self.spec, value_column="seat total", equals="the active group")
+        quote = "Report the admission count of seat total the active group, source equal to recount.csv."
+        self.assertTrue(runtime._quote_supports(natural, "policy_ref", quote, "pickup"))
+        conflicting = ("Report the admission count of seat total the active group, "
+                       "where category equals queue.")
+        self.assertFalse(runtime._quote_supports(natural, "policy_ref", conflicting, "pickup"))
+
+        count_spec = dict(self.spec, kind="csv_count")
+        count_spec.pop("value_column")
+        count_cases = [
+            ("Count rows where category equals confirmed.", True),
+            ("COUNT THE ROWS IN recount.csv WHERE `category` IS \"confirmed\".", True),
+            ("Count rows in 入学.csv where category equals confirmed.", True),
+            ("Count rows where Category equals confirmed.", False),
+            ("Count rows in \"recount file.csv\" where category equals confirmed.", False),
+            ("Do not count rows where category equals confirmed.", False),
+        ]
+        for quote, expected in count_cases:
+            with self.subTest(kind="csv_count", quote=quote):
+                self.assertEqual(runtime._quote_supports(count_spec, "policy_ref", quote, "pickup"), expected)
 
 
     def test_newer_same_outcome_decision_cannot_be_hidden_by_an_old_ref(self):
