@@ -206,6 +206,8 @@ class CitedArtifactObservation(unittest.TestCase):
         cases = (
             ("negative", "Do not consult public-inventory.csv as the reference dataset.", None),
             ("competing", "Consult public-inventory.csv or backup.csv as the reference dataset.", None),
+            ("punctuated-suffix", "Consult public-inventory.csv+snapshot as the source.", None),
+            ("punctuated-prefix", "Consult backup+public-inventory.csv as the source.", None),
             ("overlapping-names", "Consult public-inventory.csv and backup-public-inventory.csv today.", None),
             ("two-sources", "Consult public-inventory.csv and backup.csv as the reference dataset.", None),
             ("wrong-source", "Consult another-public-inventory.csv as the reference dataset.", None),
@@ -254,6 +256,7 @@ class CitedArtifactObservation(unittest.TestCase):
     def test_later_source_decision_without_replaces_suppresses_old_pointer(self):
         for statement, scope, expected in (
             ("Use backup.csv as the source.", "availability", False),
+            ("Consult backup+public-inventory.csv for these totals.", "availability", False),
             ("Consult backup-public-inventory.csv for these totals.", "availability", False),
             ("Consult backup.csv for these totals.", "availability", False),
             ("Save the result as replacement.json.", "availability", False),

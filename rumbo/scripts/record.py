@@ -3832,7 +3832,9 @@ def _attach_existing_source_message(record, row, reviewed_source, context):
         return
     quote = item["quote"]
     # Remove only complete filenames. An overlapping backup name must stay visible.
-    filename_pattern = re.compile(r"(?<![\w./-])" + re.escape(reviewed_source) + r"(?![\w/-]|\.\w)")
+    filename_pattern = re.compile(
+        r"""(?<![^\s"'`“‘])""" + re.escape(reviewed_source) + r"""(?=$|[\s"'`”’]|[.,;:!?](?=\s|$))"""
+    )
     other_words = filename_pattern.sub("", quote)
     if (not filename_pattern.search(quote)
             or not _quote_in(reviewed_source, quote)
