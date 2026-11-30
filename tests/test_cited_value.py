@@ -158,6 +158,26 @@ class CitedValues(unittest.TestCase):
                 self.assertEqual((result.returncode, result.stdout), (2, ""))
                 self.assertIn("INVALID_CITED_VALUE_EXPECTATION", result.stderr)
 
+    def test_verified_cell_can_repair_a_target_on_the_final_attempt(self):
+        for program in self.adapters:
+            with self.subTest(program=program):
+                self.write_target(0, {"column": "other"})
+                _, report = self.run_handoff(program)
+                check = report["outcomes"][0]["source_check"]
+                self.assertEqual((report["status"], check["state"]), ("CONTINUE", "unverified"))
+                self.assertEqual(check["expected_citation"]["column"], self.spec["value_column"])
+                self.write_target(check["expected_count"], check["expected_citation"])
+                _, repaired = self.run_handoff(program)
+                self.assertEqual(repaired["status"], "COMPLETE")
+                self.assertNotIn("expected_citation", repaired["outcomes"][0]["source_check"])
+
+    def test_unavailable_cell_produces_no_repair_citation(self):
+        self.set_source("id,quantity,other,note\nnonmatching,1,1,test\n")
+        self.write_target(1, {"column": "other"})
+        _, report = self.run_handoff(self.adapters[0])
+        self.assertEqual(report["status"], "CONTINUE")
+        self.assertNotIn("expected_citation", report["outcomes"][0]["source_check"])
+
     def test_same_files_must_match_the_latest_requested_cell(self):
         fields = tuple(self.spec[k] for k in ("column", "equals", "value_column", "count_field"))
         for program in self.adapters:

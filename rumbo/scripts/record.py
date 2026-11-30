@@ -3309,6 +3309,10 @@ def _source_check_result(record, outcome, root, plan=None):
                         or not _is_int(observed_citation.get("column_1_based"))):
                     raise ValueError("JSON citation differs from the selected cell in the named CSV")
     except (OSError, RuntimeError, UnicodeError, csv.Error, ValueError) as error:
+        if spec["kind"] == "csv_cited_value" and "expected_count" in result:
+            # The selected cell was already verified against the bound source.
+            # Return it on a target error so a caller can repair and recheck.
+            result["expected_citation"] = citation
         return dict(result, state="unverified", detail=str(error))
     return dict(result, state="passed")
 
