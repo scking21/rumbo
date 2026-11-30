@@ -97,6 +97,18 @@ class LateBlockTests(unittest.TestCase):
         self.checks([DEADLINE, budget(650)])
         self.assertIn("C2: FAIL", self.stop())
 
+    def test_a_problem_settled_while_the_reply_states_the_rest_is_new_again(self):
+        # Review of 0.3.33: a stop whose reply states every remaining problem
+        # passes without a block, and the named set must still drop what was settled.
+        self.checks([DEADLINE, budget(650)])
+        self.spend_the_blocks()
+        self.checks([DEADLINE, budget(600)])
+        self.assertIsNone(self.stop("The printer needs the names by March 20, but the conference is March 12."))
+        self.checks([DEADLINE, budget(650)])
+        reason = self.stop()
+        self.assertIn("C2: FAIL", reason)
+        self.assertNotIn("C1", reason)
+
     def test_a_new_problem_the_reply_states_needs_no_block(self):
         self.spend_the_blocks()
         self.checks([DEADLINE, budget(650)])

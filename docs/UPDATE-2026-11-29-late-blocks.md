@@ -23,19 +23,19 @@ Opus's 8 include two failing checks, a room headcount over 120 and a livestream 
 
 - **A problem no block has named still gets one.** Once a session's three blocks are spent, a stop that is not right after a block (`stop_hook_active` false) blocks again for each problem that the reply does not state and no block in the session has named, and names only those problems. A stop right after a block never gets one, so the agent answers each new problem once and cannot loop.
 - **A problem is known by what it is about and what is wrong with it**: `C3 FAIL`, `C21 UNSOURCED`, `items[2].quote UNVERIFIED`, `OUTCOME O1 STALE_EVIDENCE`. New wording of the same problem, such as a check whose total changed but still fails, is not new. A check that goes from unsourced to failing is.
-- **A problem that is gone leaves the named set**, so a conflict that is settled and comes back is new again. When every problem is gone the count resets, as before.
+- **A problem that is gone leaves the named set**, so a conflict that is settled and comes back is new again. This holds at a stop that blocks and at one that passes because the reply states every problem still open (found in review). When every problem is gone the count resets, as before.
 - The three blocks for problems already named, their short repeat text, and the separate limit for ledger problems are unchanged.
 
 ## Evidence
 
-- `rumbo/tests/test_late_blocks.py` holds 6 tests. They cover:
+- `rumbo/tests/test_late_blocks.py` holds 7 tests. They cover:
   - after three blocks, a still-open problem gets no fourth, and a new conflict gets one block naming only it;
   - never right after a block;
-  - a conflict settled with the user's figure and then reopened is new again;
+  - a conflict settled with the user's figure and then reopened is new again, also when it was settled at a stop whose reply stated the rest;
   - a new problem the reply states needs no block;
   - the count still resets once every problem is gone;
   - how a problem is keyed.
-- On 0.3.32 four of them fail; the two that pin the old limit pass on both.
+- On 0.3.32 five of them fail; the two that pin the old limit pass on both.
 - Both suites pass.
 
 ## Verification and rollback
