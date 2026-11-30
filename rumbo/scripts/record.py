@@ -2693,7 +2693,7 @@ _SOURCE_WORD = "(?P<source>" + _FILE_WORD + ")"
 _TARGET_WORD = "(?P<target>" + _FILE_WORD + ")"
 _FILE_CLAUSES = tuple(re.compile(pattern, re.IGNORECASE) for pattern in (
     "Use " + _SOURCE_WORD + r" as (?:the )?(?:authoritative |current )?source",
-    r"Use (?:the original )?" + _SOURCE_WORD + r" (?:counts|rows|data) in the Markdown delivery " + _TARGET_WORD,
+    r"Use (?:the original )?" + _SOURCE_WORD + r" (?:counts|rows|data) in the (?P<format>Markdown) delivery " + _TARGET_WORD,
     "Use " + _SOURCE_WORD + " to save " + _TARGET_WORD + r" with [^\n]+",
     r"Save (?:the (?:revised )?(?:handoff|result|report)|it) (?:as|to) " + _TARGET_WORD
     + r"(?: and leave the original (?P<previous>" + _FILE_WORD + r") (?:intact|unchanged))?",
@@ -2753,7 +2753,7 @@ def _file_instructions(quote, scope):
             if match:
                 for field, word in match.groupdict().items():
                     if word:
-                        fields[field].add(word.strip('"`'))
+                        fields[field].add(word.casefold() if field == "format" else word.strip('"`'))
                 break
         else:
             # A material delivery correction may be phrased as a change rather
@@ -2799,7 +2799,8 @@ def _quote_supports(spec, role, quote, scope):
         return False
     if role in ("source_ref", "target_ref"):
         field = role.removesuffix("_ref")
-        return instructions[field] == {spec[field]}
+        return (instructions[field] == {spec[field]} and
+                (field != "target" or all(_source_format_matches(spec, name) for name in instructions["format"])))
 
     def name(field):
         literal = re.escape(spec[field])
@@ -2828,6 +2829,14 @@ def _quote_supports(spec, role, quote, scope):
                     return False
                 found = True
     return found
+
+
+def _source_format_matches(spec, requested):
+    # The corresponding parser must verify these bytes before the outcome can pass.
+    suffix = Path(spec["target"]).suffix.casefold()
+    if requested == "markdown":
+        return spec["kind"] == "csv_table" and suffix in (".md", ".markdown")
+    return requested == "json" and spec["kind"] in ("csv_count", "csv_value") and suffix == ".json"
 
 
 def _pending_source_corrections(record, messages):
@@ -2872,8 +2881,7 @@ def _pending_source_corrections(record, messages):
             if _qualified_source_instruction(message, row["id"], spec["target"]):
                 continue
             target_changes_format = any(
-                Path(spec["target"]).suffix.casefold() not in {
-                    "markdown": {".md", ".markdown"}, "csv": {".csv"}, "json": {".json"}}[name]
+                not _source_format_matches(spec, name)
                 for name in fields["format"])
             new_targets = fields["target"]
             extension_matches = [candidate for candidate in outcomes
@@ -2961,8 +2969,7 @@ def _source_check_result(record, outcome, root):
         for field in ("source", "target"):
             if index > positions[spec[field + "_ref"]] and evidence[field] and evidence[field] != {spec[field]}:
                 return dict(result, state="unconfirmed", detail="a later scoped instruction changes the " + field)
-        if any(Path(spec["target"]).suffix.casefold() not in {
-                "markdown": {".md", ".markdown"}, "csv": {".csv"}, "json": {".json"}}[name]
+        if any(not _source_format_matches(spec, name)
                for name in evidence["format"]):
             return dict(result, state="unconfirmed", detail="a later scoped instruction changes the target format")
 

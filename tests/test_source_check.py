@@ -276,6 +276,24 @@ class SourceChecks(unittest.TestCase):
         self.recapture()
         self.check("COMPLETE", "allow")
 
+    def test_format_instruction_requires_the_payload_parser_and_filename_to_agree(self):
+        self.target = self.spec["target"] = "pickup.md"
+        self.turns[-1] = self.turns[-1].replace("pickup.json", self.target)
+        self.doc["items"][-1].update(text=self.turns[-1], quote=self.turns[-1])
+        self.write(self.target, '{"confirmed_count":0,"source":"recount.csv"}')
+        fmt = "For pickup, switch the output to Markdown."
+        self.turns.append(fmt)
+        self.recapture()
+        self.check("COMPLETE", "block")  # Only Stop has the extra owner turn.
+        self.doc["items"].append(dict(id="format", text=fmt, quote=fmt, scope="pickup", status="authorized"))
+        self.recapture()
+        self.assertEqual(self.check("CONTINUE", "block")["source_check"]["state"], "unconfirmed")
+        self.spec.clear()
+        self.spec.update(kind="csv_table", source=self.source, target=self.target, source_ref="revision", target_ref="revision")
+        self.write(self.target, "| category | seats |\n| --- | --- |\n| queue | 18 |\n| confirmed | 0 |\n")
+        self.recapture()
+        self.check("COMPLETE", "allow")
+
     def test_hold_on_nested_target_basename_is_not_mistaken_for_an_unrelated_file(self):
         self.target = "reports/pickup.json"
         (self.root / "reports").mkdir()
