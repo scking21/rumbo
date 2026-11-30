@@ -374,6 +374,24 @@ class CitedValues(unittest.TestCase):
             self.assertEqual(reads.count(self.source), 1)
             self.assertEqual(runtime.outcome_report(self.doc, self.root)["status"], "COMPLETE")
             self.assertEqual(reads.count(self.source), 2)
+
+            # The requested amount is also zero in the neighboring column. Its
+            # submitted citation still names quantity, and must be corrected.
+            policy = next(item for item in self.items if item["id"] == "beta-measure")
+            for column in ("other", "missing"):
+                policy["text"] = policy["quote"] = "Read the %s value where id equals β." % column
+                second["source_check"]["value_column"] = column
+                reads.clear()
+                report = runtime.outcome_report(self.doc, self.root)
+                first, changed = report["outcomes"]
+                self.assertEqual(first["source_check"]["state"], "passed")
+                self.assertEqual(changed["effective_status"], "runnable")
+                self.assertEqual(reads.count(self.source), 1)
+                if column == "other":
+                    citation = changed["source_check"]["expected_citation"]
+                    self.assertEqual((citation["column"], citation["column_1_based"]), ("other", 3))
+                else:
+                    self.assertIn("missing quantity column", changed["source_check"]["detail"])
         finally:
             runtime._bound_source_bytes = original
 

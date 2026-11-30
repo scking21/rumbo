@@ -1,6 +1,6 @@
 # Reviewed handoffs
 
-Claude adapter 0.3.38 and Codex adapter 0.3.12 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
+Claude adapter 0.3.39 and Codex adapter 0.3.13 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
 
 ## Repeated reviews
 
@@ -79,6 +79,8 @@ python3 scripts/record.py handoff --record .rumbo/record.json --root . \
 The Codex helper accepts the same option. Supply the paths from the owner's current instruction. If the owner specifies a cell, append the selector column, selector value, quantity column and JSON output field to the same option. For example, `--expect-cited-value delivery entries.csv final.json decision admitted students admitted_count` detects a return to the waitlisted row even when both filenames stay the same. Supply these fields from the current authorized request. To preserve literal fields beginning with a dash, supply the same arguments in one JSON array, for example `--expect-cited-value '["delivery","entries.csv","final.json","decision","--confirmed","students","count"]'`. When an edition can change under the same filename, pass the edition receipt described below. The helper compares the submitted citation to those reviewed fields and the current local CSV bytes. It makes no network request. For a CSV transcribed from a PDF, independently verify the transcription and retain the PDF page and section.
 
 ### Binding a reviewed edition
+
+A report that requests several quantities from one CSV indexes the selected rows once per source digest and selection column. Each outcome still checks its own quantity column, citation and output. A missing quantity column affects only the outcomes that require it.
 
 A publisher can revise a CSV without changing its filename, and the new edition may even contain the same number. When the task requires a particular edition, pass one JSON object to `--expect-cited-value`. The receipt can also pin the treatment of a blank cell with the optional `blank_policy` field. Get the digest, publisher URL and edition from the source the caller independently reviewed. Read the already-named source directly when it is available and retain its verified digest across worker retries. Keep that receipt outside the submitted outcome. A caller who has only the filenames can still use the shorter path form.
 
