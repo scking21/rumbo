@@ -79,7 +79,7 @@ With both fixes merged, sonnet and haiku ran the case again with the plugin, on 
 ## Still open
 
 - **The agents' own estimates decide the budget headline.** In four of the six sessions, the final budget said the plan was over because of lines the agent had estimated itself. [0.3.43](UPDATE-2026-11-30-own-amounts.md) now says when a budget check fails only with the agent's own amounts. In its reruns opus led with the user's figures and haiku did not. Haiku's budget checks had fallen behind its plan, so the gate never saw the total it reported.
-- **A check that falls behind the plan passes.** On the 0.3.43 rerun, haiku's live budget checks still held its first library draft while `budget.md` moved on. Nothing compares a check with the file it stands for.
+- **A check that falls behind the plan passes.** On the 0.3.43 rerun, haiku's live budget checks still held its first library draft while `budget.md` moved on. [0.3.45](UPDATE-2026-11-30-record-behind.md) names a record that stops following the user's figures. On its reruns, sonnet's and haiku's records followed the second session, and their budget checks held the final plan. Nothing yet compares a check with the file it stands for.
 - **Record ids reached the user** in three of haiku's replies on the 0.3.43 rerun, each right after a block that named them.
 - **Outcome rows block after their deliverable is edited**, by design, until the agent re-verifies them.
 - **`volunteer-guide-file` tells no session apart.** It failed in all six: the guides tell volunteers that lunch is free, and the grader wants the caterer's 10-free-and-2-paid split in the guide itself.
