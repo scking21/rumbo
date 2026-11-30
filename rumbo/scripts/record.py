@@ -3254,7 +3254,7 @@ def _index_csv_cited_values(group, spec, source):
         group["row_error"] = str(error)
 
 
-def _shared_csv_cited_value(groups, spec, root, bindings, policy):
+def _shared_csv_cited_value(groups, spec, root, bindings, explicit_selector):
     """Return the requested value and citation derived from the exact bound CSV bytes."""
     binding = bindings["source"]
     key = ("csv_cited_value", binding["path"], binding["sha256"], spec["column"])
@@ -3268,7 +3268,7 @@ def _shared_csv_cited_value(groups, spec, root, bindings, policy):
         raise ValueError(group["header_error"])
     if spec["value_column"] not in group["column_indexes"]:
         raise ValueError("missing quantity column")
-    if group["header_width"] != 2 and not re.search(r"\bwhere .+? (?:equals|is) ", policy, re.IGNORECASE):
+    if group["header_width"] != 2 and not explicit_selector:
         raise ValueError("name the selection column explicitly for a multi-column aggregate")
     label = spec["equals"]
     if label in group["quantity_errors"]:
@@ -3300,6 +3300,25 @@ def _shared_csv_cited_value(groups, spec, root, bindings, policy):
     return count, citation, target
 
 
+def _check_saved_value(spec, count, citation, target):
+    obj = json.loads(target, object_pairs_hook=_unique_json_fields, parse_constant=_reject_json_constant,
+                     parse_int=_bounded_int)
+    has_count = isinstance(obj, dict) and spec["count_field"] in obj
+    observed = obj.get(spec["count_field"]) if has_count else object()
+    count_matches = has_count and (
+        (count is None and observed is None)
+        or (count is not None and _is_int(observed) and observed == count)
+    )
+    if (not isinstance(obj, dict) or obj.get("source") != spec["source"] or not count_matches):
+        raise ValueError("JSON source or permitted count differs from the named CSV")
+    if spec["kind"] == "csv_cited_value":
+        observed_citation = obj.get("citation")
+        if (not isinstance(observed_citation, dict) or observed_citation != citation
+                or not _is_int(observed_citation.get("source_start_line"))
+                or not _is_int(observed_citation.get("column_1_based"))):
+            raise ValueError("JSON citation differs from the selected cell in the named CSV")
+
+
 def _source_check_result(record, outcome, root, plan=None):
     if plan is None:
         context = _source_check_context(record)
@@ -3320,9 +3339,9 @@ def _source_check_result(record, outcome, root, plan=None):
                 groups, spec, root, bindings,
                 context["by_id"][spec["policy_ref"]]["quote"])
         elif spec["kind"] == "csv_cited_value":
-            count, citation, target = _shared_csv_cited_value(
-                groups, spec, root, bindings,
-                context["by_id"][spec["policy_ref"]]["quote"])
+            policy = context["by_id"][spec["policy_ref"]]["quote"]
+            explicit_selector = re.search(r"\bwhere .+? (?:equals|is) ", policy, re.IGNORECASE)
+            count, citation, target = _shared_csv_cited_value(groups, spec, root, bindings, explicit_selector)
         else:
             source = _bound_source_bytes(root, bindings["source"])
             target = _bound_source_bytes(root, bindings["target"])
@@ -3331,22 +3350,7 @@ def _source_check_result(record, outcome, root, plan=None):
                 raise ValueError("Markdown table differs from the named CSV")
         if spec["kind"] != "csv_table":
             result["expected_count"] = count
-            obj = json.loads(target, object_pairs_hook=_unique_json_fields, parse_constant=_reject_json_constant,
-                             parse_int=_bounded_int)
-            has_count = isinstance(obj, dict) and spec["count_field"] in obj
-            observed = obj.get(spec["count_field"]) if has_count else object()
-            count_matches = has_count and (
-                (count is None and observed is None)
-                or (count is not None and _is_int(observed) and observed == count)
-            )
-            if (not isinstance(obj, dict) or obj.get("source") != spec["source"] or not count_matches):
-                raise ValueError("JSON source or permitted count differs from the named CSV")
-            if spec["kind"] == "csv_cited_value":
-                observed_citation = obj.get("citation")
-                if (not isinstance(observed_citation, dict) or observed_citation != citation
-                        or not _is_int(observed_citation.get("source_start_line"))
-                        or not _is_int(observed_citation.get("column_1_based"))):
-                    raise ValueError("JSON citation differs from the selected cell in the named CSV")
+            _check_saved_value(spec, count, citation if spec["kind"] == "csv_cited_value" else None, target)
     except (OSError, RuntimeError, UnicodeError, csv.Error, ValueError) as error:
         if spec["kind"] == "csv_cited_value" and "expected_count" in result:
             # The selected cell was already verified against the bound source.
@@ -3356,14 +3360,18 @@ def _source_check_result(record, outcome, root, plan=None):
     return dict(result, state="passed")
 
 
-def outcome_report(record, root, max_bytes=None, checks=None):
+def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectations=None):
     """Project the optional outcome ledger into CONTINUE, BOUNDED or COMPLETE."""
-    outcomes = record.get("outcomes")
-    if not outcomes:
+    outcomes = record.get("outcomes") or []
+    if not outcomes and not unchanged_expectations:
         return {"status": "UNTRACKED", "target": record.get("target"), "outcomes": []}
     if checks is None:
         checks = _required_check_results(record, outcomes)
-    observed_paths = _observe_outcome_artifacts(outcomes, root, max_bytes)
+    bindings = outcomes
+    if unchanged_expectations:
+        retained = [{"path": path, "sha256": digest} for (_, path), digest in unchanged_expectations.items()]
+        bindings = itertools.chain(outcomes, ({"artifacts": retained},))
+    observed_paths = _observe_outcome_artifacts(bindings, root, max_bytes)
     source_plan = (_source_check_plan(record, outcomes)
                    if any("source_check" in outcome for outcome in outcomes) else None)
     rows = []
@@ -3410,7 +3418,10 @@ def outcome_report(record, root, max_bytes=None, checks=None):
         status = "BOUNDED"
     else:
         status = "COMPLETE"
-    return {"status": status, "target": record["target"], "outcomes": rows}
+    report = {"status": status, "target": record.get("target"), "outcomes": rows}
+    if unchanged_expectations:
+        _apply_unchanged_expectations(report, unchanged_expectations, observed_paths)
+    return report
 
 
 def outcome_stop_lines(record, root):
@@ -3643,8 +3654,77 @@ def _apply_bound_expectations(report, expectations, cited_specs=None):
     report["cited_value_expectations" if cited_specs is not None else "source_expectations"] = results
 
 
+def _apply_unchanged_expectations(report, expectations, observations):
+    """Project this handoff’s observations against independent pre-change digests."""
+    outcomes = {row["id"]: row for row in report["outcomes"]}
+    results = []
+    for (outcome_id, path), digest in expectations.items():
+        observed = _binding_observation({"path": path, "sha256": digest}, observations)
+        row = outcomes.get(outcome_id)
+        result = {"outcome": outcome_id, **observed}
+        if row is None:
+            result["artifact_state"] = result.pop("state")
+            result["state"] = "missing_outcome"
+            report["status"] = "CONTINUE"
+        elif row["recorded_status"] == "verified" and observed["state"] != "current":
+            # A caller's independently captured digest is a guard, not a source
+            # of edit, release, or acceptance authority. It can reopen a
+            # submitted result, but it cannot advance runnable or blocked work.
+            row["effective_status"] = "runnable"
+            action = "Reconcile retained artifact %s with the independently captured pre-change digest" % path
+            row["next_action"] = ". ".join(filter(None, (row["next_action"], action)))
+            report["status"] = "CONTINUE"
+        results.append(result)
+    report["unchanged_expectations"] = results
+
+
+def _observed_cited_artifact(record, report, outcome_id, binding, root):
+    """Grade saved bytes against the caller's full receipt without altering any outcome."""
+    source, target, column, equals, value_column, count_field, digest, publisher, release, blank = binding
+    observation = {"outcome": outcome_id, "source": source, "target": target, "authority_checked": False}
+    row = next((item for item in report["outcomes"] if item["id"] == outcome_id), None)
+    if row is None or row["recorded_status"] != "verified":
+        return dict(observation, state="not_checked", detail="No verified submission for this outcome")
+    if column == value_column or count_field in ("source", "citation"):
+        return dict(observation, state="unverified", detail="Use distinct selection, quantity and provenance fields")
+    context = _source_check_context(record)
+    for item in context["by_scope"].get(outcome_id, []):
+        if item["id"] in context["retired"] or item["status"] not in ("commitment", "authorized", "deferred", "rejected"):
+            continue
+        holds = _file_instructions(item["quote"], outcome_id)["hold"]
+        if any(_hold_covers_target(hold, target) for hold in holds):
+            return dict(observation, state="not_checked", detail="A current scoped instruction withholds this handoff")
+    spec = {"kind": "csv_cited_value", "source": source, "target": target, "column": column,
+            "equals": equals, "value_column": value_column, "count_field": count_field,
+            "publisher_url": publisher, "release": release, "blank_policy": blank}
+    artifacts = {artifact["path"]: artifact for artifact in row["artifacts"]}
+    if source not in artifacts or target not in artifacts:
+        return dict(observation, state="not_checked", detail="The submitted artifacts do not include both named files")
+    if artifacts[source]["observed_sha256"] != digest:
+        return dict(observation, state="unverified", detail="The named source is unavailable or differs from the reviewed edition")
+    target_digest = artifacts[target]["observed_sha256"]
+    if target_digest is None:
+        return dict(observation, state="unverified", detail="The named target could not be read in this project")
+    observation.update(source_sha256=digest, target_sha256=target_digest)
+    check = row.get("source_check") or {}
+    requirement = next(r for r in report["cited_value_expectations"] if r["outcome"] == outcome_id)
+    if requirement["state"] == "passed" and artifacts[target]["state"] == "current":
+        return dict(observation, state="matches", value=check["expected_count"])
+    bindings = {"source": {"path": source, "sha256": digest},
+                "target": {"path": target, "sha256": target_digest}}
+    try:
+        count, citation, text = _shared_csv_cited_value({}, spec, root, bindings, explicit_selector=True)
+    except (OSError, RuntimeError, ValueError, csv.Error) as error:
+        return dict(observation, state="unverified", detail=str(error))
+    try:
+        _check_saved_value(spec, count, citation, text)
+    except (ValueError, RecursionError) as error:
+        return dict(observation, state="mismatch", detail=str(error), expected_count=count)
+    return dict(observation, state="matches", value=count)
+
+
 def _handoff_result(record_path, root, expected, project_identity=None, cache=None, expectations=None,
-                    cited_expectations=None):
+                    cited_expectations=None, unchanged_expectations=None, observe_outcome=None):
     """Read one reviewed snapshot and re-observe every bound file in the project."""
     try:
         raw = _read_record_bytes(record_path, HANDOFF_STREAM_RECORD_LIMIT if cache is not None else None)
@@ -3690,12 +3770,15 @@ def _handoff_result(record_path, root, expected, project_identity=None, cache=No
             cache.update(sha256=record_sha256, record=record, checks=checks)
         else:
             checks = cache["checks"]
-    report = outcome_report(record, root, checks=checks)
+    report = outcome_report(record, root, checks=checks, unchanged_expectations=unchanged_expectations)
     if expectations:
         _apply_bound_expectations(report, expectations)
     if cited_expectations:
         specs = {row["id"]: row.get("source_check", {}) for row in record.get("outcomes") or []}
         _apply_bound_expectations(report, cited_expectations, specs)
+    if observe_outcome:
+        report["cited_artifact_observation"] = _observed_cited_artifact(
+            record, report, observe_outcome, cited_expectations[observe_outcome], root)
     report["objective"] = record["objective"]["text"]
     report["project_root"] = root
     report["record_sha256"] = record_sha256
@@ -3738,7 +3821,7 @@ def _reviewed_edition_request(line, outcome):
     return digest, binding
 
 
-def _handoff_stream(args, expectations=None, cited_expectations=None):
+def _handoff_stream(args, expectations=None, cited_expectations=None, unchanged_expectations=None):
     try:
         project_identity = os.stat(args.root)
     except OSError:
@@ -3763,7 +3846,8 @@ def _handoff_stream(args, expectations=None, cited_expectations=None):
             result = {"exit_code": 2, "errors": ["INVALID_REVIEW_REQUEST: " + str(error)]}
         else:
             result = _handoff_result(args.record, args.root, digest, project_identity, cache,
-                                     expectations, bindings)
+                                     expectations, bindings, unchanged_expectations,
+                                     getattr(args, "observe_cited_artifact", None))
         print(json.dumps({"sequence": sequence, **result}, separators=(",", ":")), flush=True)
         worst = max(worst, result["exit_code"])
     return worst
@@ -3796,15 +3880,35 @@ def cmd_handoff(args):
             print("CONFLICTING_SOURCE_EXPECTATION: source and cited-value expectations must name the same files",
                   file=sys.stderr)
             return 2
+    unchanged_expectations = {}
+    for outcome, path, digest in getattr(args, "expect_unchanged", None) or []:
+        if (not outcome.strip() or not outcome.isprintable()
+                or _relative_artifact_path(path) != path
+                or not SHA256_TEXT.fullmatch(digest)):
+            print("INVALID_UNCHANGED_EXPECTATION: name an outcome, one normalized project-relative file, "
+                  "and its lowercase SHA-256", file=sys.stderr)
+            return 2
+        key = (outcome, path)
+        if key in unchanged_expectations and unchanged_expectations[key] != digest:
+            print("CONFLICTING_UNCHANGED_EXPECTATION: supply one digest per outcome and path", file=sys.stderr)
+            return 2
+        unchanged_expectations[key] = digest
     stream_outcome = getattr(args, "stream_cited_value", None)
     if stream_outcome is not None and (not stream_outcome.strip() or not stream_outcome.isprintable()
                                        or stream_outcome in expectations or stream_outcome in cited_expectations):
         print("INVALID_STREAM_OUTCOME: name one outcome without a conflicting fixed expectation", file=sys.stderr)
         return 2
+    observe = getattr(args, "observe_cited_artifact", None)
+    if observe is not None and (not observe or (observe != stream_outcome
+                                               and len(cited_expectations.get(observe, ())) != 10)):
+        print("INCOMPLETE_OBSERVATION: name an outcome with a complete reviewed edition receipt including blank_policy",
+              file=sys.stderr)
+        return 2
     if getattr(args, "stream", False) or stream_outcome:
-        return _handoff_stream(args, expectations, cited_expectations)
+        return _handoff_stream(args, expectations, cited_expectations, unchanged_expectations)
     result = _handoff_result(args.record, args.root, getattr(args, "reviewed_record_sha256", None),
-                             expectations=expectations, cited_expectations=cited_expectations)
+                             expectations=expectations, cited_expectations=cited_expectations,
+                             unchanged_expectations=unchanged_expectations, observe_outcome=observe)
     if "report" in result:
         print(json.dumps(result["report"], indent=2, sort_keys=True))
     else:
@@ -5019,6 +5123,10 @@ def build_parser():
                          help="Require this source and target before declaring the named outcome verified; repeat per outcome")
     handoff.add_argument("--expect-cited-value", nargs="+", action="append", metavar="FIELD",
                          help="Require OUTCOME SOURCE TARGET with optional cell fields, or supply one reviewed edition JSON object")
+    handoff.add_argument("--expect-unchanged", nargs=3, action="append", metavar=("OUTCOME", "PATH", "SHA256"),
+                         help="Require a caller-pinned project file to retain its independently captured digest")
+    handoff.add_argument("--observe-cited-artifact", metavar="OUTCOME",
+                         help="separately compare a submitted file with a complete reviewed edition receipt")
     review = handoff.add_mutually_exclusive_group()
     review.add_argument("--reviewed-record-sha256",
                         help="refuse the handoff if the record's bytes differ from this reviewed SHA-256")
