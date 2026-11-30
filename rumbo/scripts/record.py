@@ -1734,6 +1734,54 @@ def unverified_quotes(record, messages):
     return unverified
 
 
+# In a long live run's second session, sonnet and haiku never loaded the skill or
+# ran record.py: the record and its budget checks stayed as the first session left
+# them while the user raised a price, booked a livestream and replaced the keynote.
+# The checks passed, haiku's budget kept the old prices, and the gate had nothing to
+# say. A message that gives an amount the record holds nowhere, and that no item
+# quotes, is one the record has not followed: one may be a passing remark, two are
+# a record falling behind (0.3.44).
+BEHIND_MIN = 2
+BEHIND_SHOWN = 3
+BEHIND_READ = 20000
+BEHIND_LABEL = "amounts from the user's messages that the record does not hold"
+
+
+def record_behind_line(record, messages):
+    """The BEHIND problem line when at least BEHIND_MIN of messages each give a currency
+    amount that no quote in the record holds, read as the source check reads money, and
+    no item quotes the message; else None.
+
+    The record must have an item: a record with none has its own nudge. Each message is
+    read up to BEHIND_READ characters, and the line shows the last BEHIND_SHOWN of them.
+    """
+    items = [item for item in record.get("items") or [] if isinstance(item, dict)]
+    if not items:
+        return None
+    quotes = [_fold(item.get("quote") or "") for item in items]
+    objective = record.get("objective") if isinstance(record.get("objective"), dict) else {}
+    held = _sourced_numbers("\n".join(quotes + [_fold(objective.get("quote") or "")]), MONEY_EXCLUDED_UNIT)
+    behind = []
+    for message in messages:
+        text = _fold(message[:BEHIND_READ])
+        amounts = []
+        for match in CURRENCY_NUMBER.finditer(text):
+            whole, cents = match.group(1).replace(",", ""), match.group(2)
+            value = decimal.Decimal(whole + ("." + cents if cents else ""))
+            if value and value not in held and match.group(0) not in amounts:
+                amounts.append(match.group(0))
+        if amounts and not any(quote and _quote_in(quote, text, ignore_negation=True) for quote in quotes):
+            behind.append((text, amounts))
+    if len(behind) < BEHIND_MIN:
+        return None
+    said = "; ".join('%s in "%s"' % (", ".join(amounts), text if len(text) <= 100 else text[:99] + "\u2026")
+                     for text, amounts in behind[-BEHIND_SHOWN:])
+    return ("record: BEHIND: %d of the user's messages this session give amounts that no item in the record "
+            "holds, among them %s. Record what the user decided, proposed or asked in them, with their exact words "
+            "(see the commitments skill); then update the checks they change and run check again"
+            % (len(behind), said))
+
+
 RETRACTION = re.compile(
     r"\b(?:cancel(?:led|ling)?|revoke[sd]?|withdraw(?:n)?|undo|scrap|scratch that|never ?mind|"
     r"instead|change[sd]? my mind|no longer|not anymore|take (?:it|that) back|reverse)\b",
@@ -4612,6 +4660,9 @@ def _stop_gate(args, hook_input):
                 _write_ledger(args.record, ledger)
             except OSError:
                 ledger_parts.append(LEDGER_UNWRITABLE)
+        behind = record_behind_line(record, messages)
+        if behind:
+            parts.append(behind)
 
     if not parts:
         ledger_markers = () if ledger_parts else (".ledger-blocks", ".ledger-lastreason", ".ledger-named")
@@ -4645,6 +4696,7 @@ def _stop_gate(args, hook_input):
     labels = {check["id"]: check.get("label") or check["kind"] for check in record.get("checks") or []}
     # The short repeat names an outcome by its text, as it names a check by its label.
     labels.update({"OUTCOME %s" % row["id"]: row["text"] for row in record.get("outcomes") or []})
+    labels["record"] = BEHIND_LABEL
     return _block_bounded(session_id, ledger_parts + parts, CONFLICT_TAIL, remembered, chained,
                           shown=ledger_parts + shown, labels=labels)
 
