@@ -1305,6 +1305,30 @@ def replaced_source_note(record, check, unsourced):
 OWN_AMOUNTS = "fails only with the unsourced amounts"
 
 
+# A price as the user writes one, with its currency sign: "$45", "€1,200.50".
+CURRENCY_NUMBER = re.compile(r"[$€£][^\S\n]?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?![\d,.]*\d)")
+
+
+def _prices(source_text):
+    """The amounts source_text writes with a currency sign."""
+    found = set()
+    for match in CURRENCY_NUMBER.finditer(source_text):
+        whole, cents = match.group(1).replace(",", ""), match.group(2)
+        found.add(decimal.Decimal(whole + ("." + cents if cents else "")))
+    return found
+
+
+def _worked_out(amount, prices, numbers):
+    """True when amount is a price the user wrote times another number they gave: a $45
+    dinner for 20 guests is 900, the user's cost, though 900 is not in their words. Two
+    counts multiplied are no cost: 10 seats times 50 guests is not a $500 line."""
+    try:
+        value = decimal.Decimal(str(amount))
+        return any(price and value % price == 0 and value / price in numbers for price in prices)
+    except decimal.DecimalException:
+        return False
+
+
 def own_amounts_only(record, check, unsourced=None):
     """For a failing within_budget check that its unsourced plain amounts alone make fail, the
     note that says so; else None.
@@ -1313,8 +1337,12 @@ def own_amounts_only(record, check, unsourced=None):
     never gave. A price per unit stays in, sourced or not: its quantity is often
     worked out from the user's numbers (150 people over two days is 300). So does an
     amount that a replaced item's words give: the user said it, and a replacement
-    that only chose an option took it out of the sources (review of 0.3.36). The
-    caps must be the user's, and at least one amount must remain.
+    that only chose an option took it out of the sources, and an amount that is a
+    price the user wrote times another number they gave (review of 0.3.36). Anything else unsourced
+    may still be the agent's arithmetic on the user's prices, so the note says what
+    the total is without those amounts and leaves to the agent, which knows, whether
+    they are its own estimates. The caps must be the user's, and at least one amount
+    must remain.
     """
     if check.get("kind") != "within_budget":
         return None
@@ -1325,10 +1353,11 @@ def own_amounts_only(record, check, unsourced=None):
     if unsourced is None:
         unsourced = unsourced_values(record, check)
     replaced = set(replaced_sources(record, check, unsourced)[0])
+    prices, numbers = _prices(source), _sourced_numbers(source)
 
     def users(amount):
         return (isinstance(amount, dict) or _is_money_sourced(amount, source)
-                or "amounts %s" % fmt_num(amount) in replaced)
+                or "amounts %s" % fmt_num(amount) in replaced or _worked_out(amount, prices, numbers))
 
     own = [amount for amount in check["amounts"] if not users(amount)]
     if not own:
@@ -1340,10 +1369,11 @@ def own_amounts_only(record, check, unsourced=None):
     if not evaluate_check(reduced)[0]:
         return None
     total = _budget(reduced)[2]
-    return "%s %s: without them total %s is within total_cap %s%s" % (
-        OWN_AMOUNTS, ", ".join(fmt_num(amount) for amount in own), fmt_num(total), fmt_num(check["total_cap"]),
-        ", and no amount exceeds item_cap %s" % fmt_num(check["item_cap"]) if check.get("item_cap") is not None
-        else "")
+    return "%s %s: without them total %s is within total_cap %s%s; if they are your own estimates, " \
+        "the plan fits on the user's figures" % (
+            OWN_AMOUNTS, ", ".join(fmt_num(amount) for amount in own), fmt_num(total), fmt_num(check["total_cap"]),
+            ", and no amount exceeds item_cap %s" % fmt_num(check["item_cap"]) if check.get("item_cap") is not None
+            else "")
 
 
 def problem_line(record, check, passed, unsourced):

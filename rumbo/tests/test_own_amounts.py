@@ -41,6 +41,7 @@ def line(doc):
 
 
 USERS = [3510, 1300, {"unit": 45, "quantity": 50}, 1500]  # 8560 on the user's figures
+TAIL = "; if they are your own estimates, the plan fits on the user's figures)"
 
 
 class OwnAmountsTests(unittest.TestCase):
@@ -49,7 +50,7 @@ class OwnAmountsTests(unittest.TestCase):
         self.assertIn("C1: FAIL within_budget conference budget: total 10660 exceeds total_cap 10500 by 160", text)
         self.assertIn("(also unsourced: amounts 600, amounts 300, amounts 1200)", text)
         self.assertTrue(text.endswith("(fails only with the unsourced amounts 600, 300, 1200: without them total "
-                                      "8560 is within total_cap 10500)"), text)
+                                      "8560 is within total_cap 10500; if they are your own estimates, the plan fits on the user's figures)"), text)
 
     def test_a_budget_the_users_figures_put_over_gets_no_such_note(self):
         text = line(document(USERS + [600], total_cap=8000, words=WORDS.replace("$10,500", "$8,000")))
@@ -63,13 +64,13 @@ class OwnAmountsTests(unittest.TestCase):
         text = line(document(users + [4000], words=words))
         self.assertIn("amounts quantity 300", text)
         self.assertIn("(fails only with the unsourced amounts 4000: without them total 6700 is within total_cap "
-                      "10500)", text)
+                      "10500; if they are your own estimates, the plan fits on the user's figures)", text)
 
     def test_an_item_over_the_cap_only_by_the_agents_own_line(self):
         text = line(document(USERS + [4500], item_cap=4000))
         self.assertIn("amount 4500 exceeds item_cap 4000", text)
         self.assertIn("(fails only with the unsourced amounts 4500: without them total 8560 is within total_cap "
-                      "10500, and no amount exceeds item_cap 4000)", text)
+                      "10500, and no amount exceeds item_cap 4000; if they are your own estimates, the plan fits on the user's figures)", text)
 
     def test_no_note_when_the_cap_is_not_the_users_or_nothing_of_theirs_is_left(self):
         self.assertNotIn("fails only with", line(document(USERS + [2500], total_cap=9000)))
@@ -108,7 +109,26 @@ class OwnAmountsTests(unittest.TestCase):
         # user's 650 and 300 stay in the total.
         doc["checks"][0]["amounts"] = [650, 300, 900]
         self.assertTrue(line(doc).endswith("(fails only with the unsourced amounts 900: without them total 950 is "
-                                           "within total_cap 1200)"), line(doc))
+                                           "within total_cap 1200; if they are your own estimates, the plan fits on the user's figures)"), line(doc))
+
+    def test_an_amount_worked_out_from_the_users_prices_is_theirs(self):
+        # Review of 0.3.36: "Dinner $45 per guest for 20 guests" recorded as a plain
+        # 900 is the user's cost, not the agent's line; without it the plan would
+        # seem to fit at $400, while the user's costs come to $1,300.
+        words = "Budget $1,200. Venue $400. Dinner $45 per guest for 20 guests."
+        text = line(document([400, 900], total_cap=1200, words=words))
+        self.assertIn("C1: FAIL within_budget conference budget: total 1300 exceeds total_cap 1200 by 100", text)
+        self.assertNotIn("fails only with", text)
+        # Two counts multiplied are no cost: 10 seats times 50 guests is not a $500 line.
+        words = "Budget $1,200. Venue $400. 10 overflow seats; the dinner is for 50 guests."
+        self.assertIn("fails only with the unsourced amounts 500", line(document([400, 500, 400], total_cap=1200,
+                                                                                  words=words)))
+        # A sum or a longer product is not recognised, so the note says what the total
+        # is without the amount and leaves to the agent whether it is its own.
+        words = "Budget $1,200. Venue $400. Dinner $45 per guest for 10 guests on both days."
+        text = line(document([400, 900], total_cap=1200, words=words))
+        self.assertTrue(text.endswith("(fails only with the unsourced amounts 900: without them total 400 is within "
+                                      "total_cap 1200%s" % TAIL), text)
 
     def test_failing_only_on_own_lines_is_a_problem_apart(self):
         own = line(document(USERS + [600, 300, 1200]))
@@ -159,7 +179,7 @@ class OwnAmountsGateTests(unittest.TestCase):
         self.write(document(USERS + [1200, 1000]))
         reason = self.stop()
         self.assertIn("(fails only with the unsourced amounts 1200, 1000: without them total 8560 is within "
-                      "total_cap 10500)", reason)
+                      "total_cap 10500; if they are your own estimates, the plan fits on the user's figures)", reason)
 
 
 if __name__ == "__main__":
