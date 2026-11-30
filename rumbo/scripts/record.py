@@ -1305,14 +1305,16 @@ def replaced_source_note(record, check, unsourced):
 OWN_AMOUNTS = "fails only with the unsourced amounts"
 
 
-def own_amounts_only(record, check):
+def own_amounts_only(record, check, unsourced=None):
     """For a failing within_budget check that its unsourced plain amounts alone make fail, the
     note that says so; else None.
 
     Those amounts are lines the agent priced itself, such as a contingency the user
     never gave. A price per unit stays in, sourced or not: its quantity is often
-    worked out from the user's numbers (150 people over two days is 300). The caps
-    must be the user's, and at least one amount must remain.
+    worked out from the user's numbers (150 people over two days is 300). So does an
+    amount that a replaced item's words give: the user said it, and a replacement
+    that only chose an option took it out of the sources (review of 0.3.36). The
+    caps must be the user's, and at least one amount must remain.
     """
     if check.get("kind") != "within_budget":
         return None
@@ -1320,12 +1322,18 @@ def own_amounts_only(record, check):
     caps = [check["total_cap"]] + ([check["item_cap"]] if check.get("item_cap") is not None else [])
     if not all(_is_money_sourced(cap, source) for cap in caps):
         return None
-    own = [amount for amount in check["amounts"]
-           if not isinstance(amount, dict) and not _is_money_sourced(amount, source)]
+    if unsourced is None:
+        unsourced = unsourced_values(record, check)
+    replaced = set(replaced_sources(record, check, unsourced)[0])
+
+    def users(amount):
+        return (isinstance(amount, dict) or _is_money_sourced(amount, source)
+                or "amounts %s" % fmt_num(amount) in replaced)
+
+    own = [amount for amount in check["amounts"] if not users(amount)]
     if not own:
         return None
-    rest = [amount for amount in check["amounts"]
-            if isinstance(amount, dict) or _is_money_sourced(amount, source)]
+    rest = [amount for amount in check["amounts"] if users(amount)]
     if not rest or evaluate_check(check)[0]:
         return None
     reduced = dict(check, amounts=rest)
@@ -1348,7 +1356,7 @@ def problem_line(record, check, passed, unsourced):
             line += " (also unsourced: %s%s)" % (", ".join(unsourced), "; " + note if note else "")
         # In a long live run the agents' own estimates made budgets fail that the
         # user's figures kept within the cap, and their plans led with "over budget".
-        own = own_amounts_only(record, check) if unsourced else None
+        own = own_amounts_only(record, check, unsourced) if unsourced else None
         if own:
             line += " (%s)" % own
         return line

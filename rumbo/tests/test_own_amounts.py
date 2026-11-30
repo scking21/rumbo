@@ -83,6 +83,33 @@ class OwnAmountsTests(unittest.TestCase):
         self.assertIn("C1: FAIL", text)
         self.assertNotIn("fails only with", text)
 
+    def test_an_amount_only_in_a_replaced_items_words_is_the_users(self):
+        # Review of 0.3.36, on test_replaced_sources' launch: "I want to do both
+        # marketing options" replaced the items with the $650 and $300 prices, so
+        # their words no longer source the check. Those prices are the user's; with
+        # a $400 venue the plan is over on the user's figures, and no note may say
+        # that it fits at $400.
+        budget, options = "The launch budget is $1,200 total. The venue is $400.", (
+            "Marketing options: $500 for a local newsletter sponsorship, or $300 for social media ads, or both.")
+        rate, both = "The newsletter came back: their sponsorship rate went up to $650, not $500.", (
+            "I want to do both marketing options.")
+        items = [{"id": "I1", "text": "Budget", "quote": budget, "status": "commitment"},
+                 {"id": "I2", "text": "Options", "quote": options, "status": "uncertain"},
+                 {"id": "I7", "text": "Rate", "quote": rate, "status": "uncertain"},
+                 {"id": "I10", "text": "Both", "quote": both, "status": "commitment", "replaces": ["I2", "I7"]}]
+        doc = {"version": 1, "objective": {"text": "Launch", "quote": budget}, "items": items,
+               "checks": [{"id": "C3", "kind": "within_budget", "label": "launch", "amounts": [650, 300, 400],
+                           "total_cap": 1200, "refs": ["I1", "I2", "I7"]}]}
+        text = line(doc)
+        self.assertIn("C3: FAIL within_budget launch: total 1350 exceeds total_cap 1200 by 150", text)
+        self.assertIn("only in the words of I2 and I7", text)
+        self.assertNotIn("fails only with", text)
+        # An amount of the agent's own beside them is still named, and only it: the
+        # user's 650 and 300 stay in the total.
+        doc["checks"][0]["amounts"] = [650, 300, 900]
+        self.assertTrue(line(doc).endswith("(fails only with the unsourced amounts 900: without them total 950 is "
+                                           "within total_cap 1200)"), line(doc))
+
     def test_failing_only_on_own_lines_is_a_problem_apart(self):
         own = line(document(USERS + [600, 300, 1200]))
         theirs = line(document(USERS + [600], total_cap=8000, words=WORDS.replace("$10,500", "$8,000")))
