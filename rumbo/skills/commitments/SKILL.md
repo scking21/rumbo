@@ -212,3 +212,14 @@ clause ("We don't have a venue yet, so let's book the library" does not verify
 
 The record never creates permission the user did not give. A summary field in
 the record is not evidence of what the user said — the verbatim quote is.
+
+## Repeated handoffs and corrected files
+
+For several handoffs on the same project and record, start the same helper with `handoff --record PATH --root ROOT --stream`. Send one previously reviewed lowercase SHA-256 per line. Read that request’s `report` or `errors` and `exit_code` before acting. A new request checks current files again. Use the one-shot command for a single handoff.
+
+When the owner names a CSV and corrects the output, bind the exact source and target paths and their actual digests in the outcome’s `artifacts`. Add a `source_check` to verify their relationship. The source and target instruction items must be current and scoped to the outcome ID. Record the original owner wording, including any conditions. Replace retired instructions explicitly. Reuse an earlier, still-valid selection rule when the owner only changes a filename.
+
+* For a plain Markdown table, use `{"kind":"csv_table","source":"input.csv","target":"result.md","source_ref":"input-choice","target_ref":"output-choice"}`. Both refs can be the same owner instruction. Check the header, values and row order.
+* For a JSON count, use `csv_count` and add `column`, `equals`, `count_field` and `policy_ref`. For a quantity already stored on a matching CSV row, use `csv_value` and also supply `value_column`. The saved JSON must name the exact CSV in `source` and contain the correct integer, including zero.
+
+On a mismatch, inspect the named file and current same-outcome owner instruction. Fix the authorized work and recheck. A known hold keeps its own outcome blocked. Ask only when the available instruction or source leaves a material choice unresolved.

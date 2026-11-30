@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 
 
@@ -123,6 +124,83 @@ class OutcomeHandoffTests(unittest.TestCase):
         self.assertIn("HANDOFF_RECORD_CHANGED", refused.stderr)
         self.assertIn("INVALID_REVIEW_DIGEST", self.run_cli(*args, "--reviewed-record-sha256", "bad").stderr)
         self.assertEqual(json.loads(self.run_cli(*args).stdout)["outcomes"][0]["owner"], "another worker")
+
+    def test_oversized_stream_record_recovers_on_the_next_request(self):
+        self.write(self.base([self.verified()]))
+        pin = self.sha(self.record_path)
+        with open(self.record_path, "ab") as handle:
+            handle.truncate(16 * 1024 * 1024 + 1)
+        with subprocess.Popen([sys.executable, SCRIPT, "handoff", "--stream", "--record", self.record_path,
+                               "--root", self.project], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              text=True, env=self.env) as process:
+            process.stdin.write(pin + "\n")
+            process.stdin.flush()
+            first = json.loads(process.stdout.readline())
+            self.assertEqual(first, {"sequence": 1, "exit_code": 2, "errors": ["HANDOFF_RECORD_TOO_LARGE"]})
+            self.write(self.base([self.verified()]))
+            process.stdin.write(pin + "\n")
+            process.stdin.close()
+            second = json.loads(process.stdout.readline())
+            self.assertEqual((second["sequence"], second["exit_code"], second["report"]["status"]), (2, 0, "COMPLETE"))
+            self.assertEqual(process.wait(timeout=5), 2)
+
+    def test_stream_rechecks_record_artifacts_and_project_for_each_request(self):
+        self.write(self.base([self.verified()]))
+        pin = self.sha(self.record_path)
+        alias = os.path.join(self.temp.name, "project-alias")
+        os.symlink(self.project, alias, target_is_directory=True)
+        args = ["handoff", "--record", self.record_path, "--root", alias]
+        with subprocess.Popen([sys.executable, SCRIPT, *args, "--stream"], stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, text=True, env=self.env) as process:
+            # A missing flush should fail the test even while the stream stays open.
+            timer = threading.Timer(10, process.kill)
+            timer.start()
+            try:
+                def request(digest):
+                    process.stdin.write(digest + "\n")
+                    process.stdin.flush()
+                    return json.loads(process.stdout.readline())
+
+                self.assertEqual(request(pin), {"sequence": 1, "exit_code": 0,
+                                                "report": json.loads(self.run_cli(*args).stdout)})
+                before = os.stat(self.report_path)
+                with open(self.report_path, "w", encoding="utf-8") as handle:
+                    handle.write("modified report\n")
+                os.utime(self.report_path, ns=(before.st_atime_ns, before.st_mtime_ns))
+                self.assertEqual(request(pin)["report"]["outcomes"][0]["artifacts"][0]["state"], "stale")
+
+                self.write(self.base([self.blocked()]))
+                self.assertIn("HANDOFF_RECORD_CHANGED", request(pin)["errors"][0])
+                pin = self.sha(self.record_path)
+                self.assertEqual(request(pin)["report"]["status"], "BOUNDED")
+                with open(self.record_path, "wb") as handle:
+                    handle.write(b"{unfinished record")
+                self.assertEqual(request(pin)["errors"], ["RECORD_UNREADABLE"])
+
+                budget = self.base([self.verified()])
+                budget["objective"]["quote"] = "The cost is $10 and the cap is $40."
+                budget["outcomes"][0]["required_checks"] = ["C1"]
+                budget["checks"] = [{"id": "C1", "kind": "within_budget", "amounts": [10], "total_cap": 40}]
+                self.write(budget)
+                pin = self.sha(self.record_path)
+                checked = request(pin)["report"]["outcomes"][0]["required_checks"]
+                self.assertEqual(checked[0]["state"], "passed")
+                budget["checks"][0]["amounts"] = [90]
+                self.write(budget)
+                self.assertIn("HANDOFF_RECORD_CHANGED", request(pin)["errors"][0])
+                pin = self.sha(self.record_path)
+                checked = request(pin)["report"]["outcomes"][0]["required_checks"]
+                self.assertEqual(checked[0]["state"], "failed")
+
+                os.unlink(alias)
+                os.symlink(self.temp.name, alias, target_is_directory=True)
+                self.assertIn("HANDOFF_PROJECT_CHANGED", request(pin)["errors"][0])
+                process.stdin.close()
+                self.assertEqual(process.wait(timeout=5), 2)
+            finally:
+                timer.cancel()
+                process.kill()
+                timer.join()
 
     def test_a_repeat_names_a_runnable_outcome_by_its_text(self):
         self.write(self.base([self.runnable()]))
