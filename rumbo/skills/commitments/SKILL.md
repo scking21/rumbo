@@ -225,4 +225,6 @@ When the owner names a CSV and corrects the output, bind the exact source and ta
 On a mismatch, inspect the named file and current same-outcome owner instruction. Fix the authorized work and recheck. A known hold keeps its own outcome blocked. Ask only when the available instruction or source leaves a material choice unresolved.
 
 
+When the owner requests an exact cell citation, use `csv_cited_value` with the publisher URL, release identifier and blank policy from the reviewed source. Pass `--expect-cited-value OUTCOME SOURCE TARGET` to preserve this requirement if the record changes. Compare the citation in the target with the bound CSV cell. A published blank can be represented by JSON `null` only under the explicit `null` policy.
+
 Before reporting a corrected file complete, take the source and target from the latest authorized instruction. Keep the affected outcome's source check when updating its record. Pass `--expect-source-check OUTCOME SOURCE TARGET` to the handoff helper, for example `--expect-source-check delivery entries.csv final.json`. Inspect and reconcile the existing artifact and record when a check is missing or names an older file. Preserve any independent work and genuine hold.
