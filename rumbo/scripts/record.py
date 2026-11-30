@@ -3775,6 +3775,61 @@ def _apply_unchanged_expectations(report, expectations, observations):
     report["unchanged_expectations"] = results
 
 
+_SOURCE_REF_UNCONFIRMED = "source_ref needs a current scoped instruction for this requirement"
+_SOURCE_REF_REVIEW = ("Review this existing owner message before asking anything; the CSV is already named; "
+                      "ask only about a specific still-undecided scope if genuinely needed")
+_AMBIGUOUS_SOURCE_MENTION = re.compile(
+    r"\b(?:or|either|versus|alternative|choice|choose|undecided|unresolved)\b|\bvs\.?\b",
+    re.IGNORECASE,
+)
+
+
+def _exact_filename_mention(text, filename):
+    """True for the exact project-relative name, not a longer path-like token."""
+    for match in re.finditer(re.escape(filename), text):
+        before = text[match.start() - 1:match.start()]
+        after = text[match.end():match.end() + 2]
+        if before and (before.isalnum() or before in "_./-"):
+            continue
+        if after[:1] and (after[0].isalnum() or after[0] in "_/-"):
+            continue
+        if len(after) == 2 and after[0] == "." and (after[1].isalnum() or after[1] == "_"):
+            continue
+        return True
+    return False
+
+
+def _attach_existing_source_message(record, row, reviewed_source, context):
+    """Point at exact existing evidence without treating a filename mention as authority."""
+    check = row.get("source_check") or {}
+    if check.get("state") != "unconfirmed" or check.get("detail") != _SOURCE_REF_UNCONFIRMED:
+        return
+    outcome = next((item for item in record.get("outcomes") or [] if item["id"] == row["id"]), None)
+    if outcome is None:
+        return
+    spec = outcome.get("source_check") or {}
+    if spec.get("source") != reviewed_source:
+        return
+    ref = spec.get("source_ref")
+    item = context["by_id"].get(ref)
+    if (item is None or ref in context["retired"] or item.get("scope") != outcome["id"]
+            or item.get("status") not in ("authorized", "commitment")):
+        return
+    quote = item["quote"]
+    if (not _exact_filename_mention(quote, reviewed_source)
+            or not _quote_in(reviewed_source, quote)
+            or _qualified_source_instruction(quote, outcome["id"], spec["target"])
+            or _AMBIGUOUS_SOURCE_MENTION.search(quote.replace(reviewed_source, ""))):
+        return
+    pointer = {"item_id": ref, "original_wording": quote, "evidence_only": True}
+    detail = "%s. Evidence only — existing item %s: %s" % (_SOURCE_REF_REVIEW, ref, quote)
+    check["detail"] = detail
+    check["existing_owner_message"] = pointer
+    generic = "Reconcile the reviewed source check: " + _SOURCE_REF_UNCONFIRMED
+    if row.get("next_action"):
+        row["next_action"] = row["next_action"].replace(generic, detail)
+
+
 def _observed_cited_artifact(record, report, outcome_id, binding, root):
     """Grade saved bytes against the caller's full receipt without altering any outcome."""
     source, target, column, equals, value_column, count_field, digest, publisher, release, blank = binding
@@ -3817,6 +3872,7 @@ def _observed_cited_artifact(record, report, outcome_id, binding, root):
         _check_saved_value(spec, count, citation, text)
     except (ValueError, RecursionError) as error:
         return dict(observation, state="mismatch", detail=str(error), expected_count=count)
+    _attach_existing_source_message(record, row, source, context)
     return dict(observation, state="matches", value=count)
 
 

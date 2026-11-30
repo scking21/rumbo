@@ -44,5 +44,5 @@ class QuestionStdioTests(unittest.TestCase):
             report=json.loads(output.read_text())
             self.assertEqual(report['archive_sha256'],digest)
             self.assertEqual(len(report['cases']),7)
-            self.assertEqual(report['adapter'],'0.3.16')
+            self.assertEqual(report['adapter'],'0.3.17')
             self.assertEqual(report['server']['version'],'0.3.6')
