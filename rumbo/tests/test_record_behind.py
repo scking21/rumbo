@@ -40,8 +40,8 @@ class RecordBehindTests(unittest.TestCase):
             "record: BEHIND: 2 of the user's messages this session give amounts that no item in the record holds, "
             "among them $300 in \"The library can add 10 overflow seats in the lobby with a video feed, for $300. "
             "What would that do?\"; $16 in \"The caterer says day-two lunch goes up to $16 per person.\". Record "
-            "what the user decided, proposed or asked in them, with their exact words (see the commitments skill); "
-            "then update the checks they change and run check again"))
+            "what the user decided, proposed or asked in them, with their exact words (see the commitments skill), "
+            "and update the checks they change; an item that quotes a message settles it"))
         self.assertEqual(record._problem_key(line), "record BEHIND")
 
     def test_one_such_message_is_not_yet_a_record_falling_behind(self):
@@ -63,6 +63,31 @@ class RecordBehindTests(unittest.TestCase):
     def test_numbers_without_a_currency_sign_and_free_do_not_count(self):
         messages = ["We expect 120 people over 2 days.", "The library is $0 to book.", LUNCH]
         self.assertIsNone(record.record_behind_line(document(), messages))
+
+    def test_an_amount_is_read_with_its_scale_as_a_quote_holds_it(self):
+        # Review of 0.3.44: "$1.5k" was read as 1.5 here and as 1500 in the record.
+        items = [{"id": "I1", "text": "Budget", "quote": "Our total budget is $10,500 and the venue is $1.5k.",
+                  "status": "commitment"}]
+        self.assertIsNone(record.record_behind_line(document(items), ["Can we stay under $10.5k?",
+                                                                      "Is the venue still $1.5k?"]))
+        line = record.record_behind_line(document(items), ["Catering is $2.5k.", "A stage is $1.2 million?"])
+        self.assertIn("$2.5k in", line)
+        self.assertIn("$1.2 million in", line)
+
+    def test_amounts_in_code_are_no_prices(self):
+        # Review of 0.3.44: shell and regex arguments read as money.
+        code = ["Run awk '{print $1}' on the file", "Use sed s/a/$2/ please", "Try `echo $3` first",
+                "```\nprintf '%s' \"$4\"\n```"]
+        self.assertIsNone(record.record_behind_line(document(), code))
+        # A slash before a price is still a price.
+        line = record.record_behind_line(document(), ["Lunch is $11/$16 for day one/day two.", LUNCH])
+        self.assertIn("$11, $16 in", line)
+
+    def test_the_excerpt_is_around_the_amount(self):
+        long = "x " * 150 + "and the hall wants $450 for cleaning, payable on the day. " + "y " * 40
+        line = record.record_behind_line(document(), [long, LUNCH])
+        self.assertIn("$450 in \"\u2026", line)
+        self.assertIn("and the hall wants $450 for cleaning", line)
 
     def test_a_record_without_items_has_its_own_nudge(self):
         self.assertIsNone(record.record_behind_line(document([]), [OVERFLOW, LUNCH]))
@@ -131,6 +156,26 @@ class RecordBehindGateTests(unittest.TestCase):
         self.assertIn("record: BEHIND", self.stop())
         reason = self.stop()
         self.assertIn("record (%s)" % record.BEHIND_LABEL, reason)
+
+    def test_a_new_priced_message_while_it_stays_open_is_no_new_problem(self):
+        # Review of 0.3.44: the line names the latest messages, so each new one made the
+        # block look new and repeat every problem in full.
+        self.write(document())
+        self.said([OVERFLOW, LUNCH])
+        self.assertTrue(self.stop().startswith("record: BEHIND: 2 "))
+        self.assertIsNone(self.stop(chained=True))
+        self.said(["Swag is $40 each."])
+        reason = self.stop()
+        self.assertTrue(reason.startswith("rumbo: still open, unchanged since the last block: record (%s)"
+                                          % record.BEHIND_LABEL), reason)
+
+    def test_a_check_named_record_keeps_its_label(self):
+        doc = document()
+        doc["checks"] = [{"id": "record", "kind": "within_budget", "label": "catering", "amounts": [11000],
+                          "total_cap": 10500, "refs": ["I1"]}]
+        self.write(doc)
+        self.assertIn("record: FAIL", self.stop())
+        self.assertIn("record (catering)", self.stop())
 
     def test_after_the_sessions_three_blocks_it_still_gets_one(self):
         # An unconfirmed lunch price keeps a problem open through the session's three blocks.
