@@ -120,7 +120,10 @@ budget cap, add a check:
 - `within_budget` — `amounts`, `total_cap`, optional `item_cap`. For a price
   per unit ("$45 per person for 12", "$150 an hour for 4 hours") write the
   entry as `{"unit": 45, "quantity": 12}` and let the script multiply; never
-  put a product you computed in `amounts`.
+  put a product you computed in `amounts`. Keep one check of the plan's total:
+  every line of the plan, the user's and any you priced yourself, against their
+  total cap. A line checked alone against the total cap says nothing about the
+  total, and a line you leave out of every check is one the gate cannot see.
 
 Run `check` before delivering any plan, schedule or summary. A FAIL line is a
 conflict: resolve it, or state it plainly to the user with its values.
