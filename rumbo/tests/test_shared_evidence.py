@@ -1,5 +1,6 @@
 """Shared file snapshots and literal tabular handoffs."""
 import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -60,6 +61,46 @@ class SharedEvidenceTests(unittest.TestCase):
                 self.assertEqual(grade["state"], "passed" if csv_value == json_value else "unverified")
                 if grade["state"] == "unverified":
                     self.assertIn("digit limit", grade["detail"])
+
+    def test_shared_csv_counts_check_each_scope_and_reread_changes(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "roster.csv"
+            raw = b"badge,role\n1,admitted\n2,waitlisted\n3,waitlisted\n"
+            path.write_bytes(raw)
+            source_hash = hashlib.sha256(raw).hexdigest()
+            items, outcomes = [], []
+            for scope, role, count in [("entry", "admitted", 1), ("queue", "waitlisted", 2),
+                                       ("empty", "absent", 0), ("paused", "on-hold", 0)]:
+                target = scope + ".json"
+                body = json.dumps({"source": path.name, "count": count}).encode()
+                (Path(root) / target).write_bytes(body)
+                policy = "Count rows in roster.csv where role equals %s." % role
+                output = "Save the result as %s." % target
+                for label, quote in [("policy", policy), ("output", output)]:
+                    items.append(dict(id=scope + label, status="authorized", scope=scope, quote=quote))
+                outcomes.append(dict(id=scope, owner="desk", text="Count this role", acceptance="Agrees with the roster",
+                                     status="verified", evidence="Reviewed", artifacts=[
+                                         dict(path=path.name, sha256=source_hash),
+                                         dict(path=target, sha256=hashlib.sha256(body).hexdigest())],
+                                     source_check=dict(kind="csv_count", source=path.name, target=target,
+                                                       source_ref=scope + "policy", policy_ref=scope + "policy",
+                                                       target_ref=scope + "output", column="role", equals=role,
+                                                       count_field="count")))
+            items.append(dict(id="pause", status="commitment", scope="paused", quote="Hold paused.json until I approve."))
+            packet = dict(items=items, outcomes=outcomes, target="Admission report")
+            with patch.object(record, "_bound_source_bytes", wraps=record._bound_source_bytes) as reader:
+                rows = record.outcome_report(packet, root)["outcomes"]
+            paths = [call.args[1]["path"] for call in reader.call_args_list]
+            self.assertEqual(paths.count(path.name), 1)
+            self.assertNotIn("paused.json", paths)
+            self.assertEqual([row["source_check"].get("expected_count") for row in rows], [1, 2, 0, None])
+            self.assertEqual(rows[-1]["source_check"]["state"], "unconfirmed")
+            outcomes[1]["artifacts"][0]["sha256"] = "0" * 64
+            rows = record.outcome_report(packet, root)["outcomes"]
+            self.assertEqual([row["effective_status"] for row in rows], ["verified", "runnable", "verified", "runnable"])
+            path.write_bytes(raw.replace(b"admitted", b"accepted"))
+            rows = record.outcome_report(packet, root)["outcomes"]
+            self.assertTrue(all(row["effective_status"] == "runnable" for row in rows))
 
     def test_table_checks_every_value_and_role(self):
         rows = [["Status", "Count"], ["Admitted", "0"], ["Waitlisted", "17"]]

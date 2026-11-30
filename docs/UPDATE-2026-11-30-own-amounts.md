@@ -1,11 +1,11 @@
-# November 30 Claude adapter 0.3.35: a budget over only on the agent's own amounts
+# November 30 Claude adapter 0.3.36: a budget over only on the agent's own amounts
 
 [Eval case 14](UPDATE-2026-11-29-long-run.md) left one finding open. The user's figures come to $10,204, $296 under their $10,500 budget. Yet three of the four final budgets on 0.3.31, and haiku's again on 0.3.33, said the plan was over. The overage came from lines the agents priced themselves: marketing, insurance, a contingency. The source check already called those amounts unsourced, but a failing line never said that the total was over only because of them, so the agents led with "over budget". This release says so in the line.
 
 ## Distribution identities
 
-- The Claude adapter is **0.3.35**, after 0.3.34's [reviewed handoffs](REVIEWED-HANDOFFS.md).
-- The Python engine **0.3.6**, the OpenAI portable and Codex local adapters **0.3.8** and the Sites candidate **0.1.3** are unchanged. The Codex local package bundles this source tree's `rumbo/scripts/record.py`, so a package built from here carries this code under its own unchanged version.
+- The Claude adapter is **0.3.36**, after 0.3.34 and 0.3.35, which added [reviewed handoffs](REVIEWED-HANDOFFS.md).
+- The Python engine **0.3.6**, the OpenAI portable and Codex local adapters **0.3.10** and the Sites candidate **0.1.3** are unchanged. The Codex local package bundles this source tree's `rumbo/scripts/record.py`, so a package built from here carries this code under its own unchanged version.
 
 ## What changed
 
@@ -29,9 +29,9 @@ Values are compared, not meanings. An amount that repeats a value in the user's 
   - the problem keys;
   - after the session's three blocks, a budget that comes to fail only on the agent's lines getting its own block.
 
-  On 0.3.34 five of them fail; the three that pin when no note appears pass on both.
+  On 0.3.35 five of them fail; the three that pin when no note appears pass on both.
 - Across the 227 saved final records (1,326 checks), no unsourced value or check result changes. Seven failing lines in six records gain the note. They come from the launch case, the draft case, an older workshop run and the long run, on haiku and opus. Each of those checks' own labels already calls those lines the agent's ("non-travel lines are my estimates", "other lines Claude's estimate", "assumed event costs").
-- Both suites pass: the adapter's 563 tests, and the repository's 485.
+- Both suites pass: the adapter's 564 tests, and the repository's 488.
 
 ## Verification and rollback
 
@@ -40,4 +40,4 @@ Values are compared, not meanings. An amount that repeats a value in the user's 
 python3 -m unittest discover -s tests
 ```
 
-To roll back, return to the 0.3.34 merge on main. There is no data migration.
+To roll back, return to the 0.3.35 merge on main. There is no data migration.

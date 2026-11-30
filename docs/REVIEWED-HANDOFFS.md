@@ -1,6 +1,6 @@
 # Reviewed handoffs
 
-Claude adapter 0.3.34 and Codex adapter 0.3.9 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
+Claude adapter 0.3.35 and Codex adapter 0.3.10 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
 
 ## Repeated reviews
 
@@ -45,3 +45,18 @@ For example, the owner wrote “Count rows in entries.csv where decision equals 
 The JSON result must contain the selected integer and the exact source name. The simple table format supports literal cells with outer pipes and a Markdown separator, and excludes escaped pipes and multiline cells. Integer conversion supports up to 4,300 decimal digits. Source-checked files are UTF-8 and limited to 16 MiB each. Inspect an unconfirmed reference, rejected data format, or differing result at the reported outcome. Correct the record or artifact from the existing owner evidence and recheck. A blocked outcome retains its blocker and restart condition.
 
 Codex uses a caller-reviewed record. Claude's Stop hook also checks the enrolled owner wording against its host transcript. The recognized source instructions cover explicit affirmative forms; complex or ambiguous ownership still needs review. A missing transcript, a hash alone, or an independently prepared sibling file cannot establish a new release decision.
+
+
+## Pinning the source and output chosen by the caller
+
+When the current task names a source and delivery, pass their exact project-relative paths from that instruction together with the outcome ID. You can repeat the option for independent outcomes.
+
+```sh
+python3 scripts/record.py handoff --record .rumbo/record.json --root . \
+  --reviewed-record-sha256 "$reviewed_sha256" \
+  --expect-source-check delivery entries.csv final.json
+```
+
+A verified outcome must have a passing source check for the specified pair. A dropped check, obsolete filename or missing outcome keeps the handoff open. The report returns `source_expectations` with the observed state for each requested outcome. Genuine holds retain their blocker and independent work keeps its own status. Use the same option with the Codex helper. A stream keeps its requested pairs for the life of the process. Start a new stream with the updated pair after the owner renames a file.
+
+Use the latest instruction available to the caller when choosing the pair. Copying names out of a submitted record can repeat the same stale destination. The option reads the existing project record and its bound artifacts. For multiple approved row counts on the same source digest and column, one pass through the CSV counts the requested labels. Every new handoff checks the files again.
