@@ -19,7 +19,7 @@ def run(archive, destination):
         argv=[v.replace('${PLUGIN_ROOT}',str(plugin)) for v in manifest['args']]
         portable=json.loads((plugin/'plugin.json').read_text())
         codex=json.loads((plugin/'.codex-plugin/plugin.json').read_text())
-        assert portable['version']==codex['version']=='0.3.11'
+        assert portable['version']==codex['version']=='0.3.12'
         def task(id):
             return dict(id=id,title='Heading for '+id,acceptance=[dict(id='text',kind='file_contains',value='notes')],dependencies=[])
         contract=dict(project_id='notebook',goal='Prepare notes',original_request='Draft the two headings.',

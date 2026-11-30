@@ -331,6 +331,19 @@ class SourceChecks(unittest.TestCase):
         self.recapture()
         self.check("COMPLETE", "allow")
 
+    def test_late_hold_and_scope_in_a_second_sentence_keep_their_meaning(self):
+        for quote, decision in (
+            ("For billing, hold invoice.json. For pickup, switch the output to Markdown.", "block"),
+            ("The invoice is ready. Hold pickup.json until I approve.", "block"),
+            ("For billing, hold invoice.json. For pickup, switch the output to JSON.", "allow"),
+            ("The invoice is ready. Hold invoice.json until I approve.", "allow"),
+        ):
+            with self.subTest(quote=quote):
+                self.turns.append(quote)
+                self.recapture()
+                self.check("COMPLETE", decision)
+                self.turns.pop()
+
     def test_late_scoped_format_correction_blocks_but_current_or_unrelated_work_does_not(self):
         self.turns.append(
             "For pickup, change the delivery from pickup.json to pickup.md and leave pickup.json intact.")
