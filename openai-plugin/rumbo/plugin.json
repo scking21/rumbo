@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rumbo",
-  "version": "0.3.16",
+  "version": "0.3.17",
   "description": "Keep agreed work connected to its artifacts, evidence and human decisions.",
   "author": {
     "name": "Corby King"
@@ -36,7 +36,7 @@
         ]
       },
       "publication": {
-        "release_notes": "0.3.16 can return the current receipt for a single named outcome after checking the full handoff. 0.3.15 compares a submitted artifact with a caller-reviewed edition and can recheck protected files against pre-edit fingerprints. 0.3.14 accepts a fresh reviewed edition receipt for each handoff on one project stream. 0.3.13 shares one CSV scan across independently cited quantities. 0.3.12 can pin a reviewed source digest, publisher and edition when checking a cited CSV cell. Includes optional question observations on local MCP stdio with engine 0.3.6. Existing clients keep full snapshots by default and unguarded questions are unchanged. Guarded stale questions append nothing; reread and reconsider. Mutations still support response_mode=receipt; tools/list schemas are larger even without opt-in. Receipts are incomplete operation-time observations with a full-state recovery call. No new roles. No deployment, live installation or human approval claimed. The local commitments helper bundles the record runtime of the Claude adapter in the same source tree, where a check can name older checks of its kind in replaces (since 0.3.12) or the user's decision that dropped its option in dropped_by (since 0.3.14)."
+        "release_notes": "0.3.17 points a worker back to a scoped instruction that already names the verified CSV. 0.3.16 can return the current receipt for a single named outcome after checking the full handoff. 0.3.15 compares a submitted artifact with a caller-reviewed edition and can recheck protected files against pre-edit fingerprints. 0.3.14 accepts a fresh reviewed edition receipt for each handoff on one project stream. 0.3.13 shares one CSV scan across independently cited quantities. 0.3.12 can pin a reviewed source digest, publisher and edition when checking a cited CSV cell. Includes optional question observations on local MCP stdio with engine 0.3.6. Existing clients keep full snapshots by default and unguarded questions are unchanged. Guarded stale questions append nothing; reread and reconsider. Mutations still support response_mode=receipt; tools/list schemas are larger even without opt-in. Receipts are incomplete operation-time observations with a full-state recovery call. No new roles. No deployment, live installation or human approval claimed. The local commitments helper bundles the record runtime of the Claude adapter in the same source tree, where a check can name older checks of its kind in replaces (since 0.3.12) or the user's decision that dropped its option in dropped_by (since 0.3.14)."
       }
     }
   }
