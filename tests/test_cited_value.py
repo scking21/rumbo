@@ -124,6 +124,40 @@ class CitedValues(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(json.loads(result.stdout)["cited_value_expectations"][0]["state"], "passed")
 
+    def test_complete_edition_receipt_reopens_matching_filenames_with_stale_source_identity(self):
+        fields = {key: self.spec[key] for key in (
+            "source", "target", "column", "equals", "value_column", "count_field",
+            "publisher_url", "release", "blank_policy"
+        )}
+        fields.update(outcome="answer", source_sha256=hashlib.sha256((self.root / self.source).read_bytes()).hexdigest())
+        self.recapture()
+        for program in self.adapters:
+            base = [sys.executable, str(program), "handoff", "--record", str(self.record), "--root", str(self.root)]
+            for mod in ({}, {"source_sha256": "0" * 64}, {"publisher_url": PUBLISHER + "?edition=old"},
+                        {"release": "old"}, {"blank_policy": "null" if fields["blank_policy"] == "reject" else "reject"}):
+                with self.subTest(program=program, mod=mod):
+                    command = base + ["--expect-cited-value", json.dumps({**fields, **mod})]
+                    result = subprocess.run(command, capture_output=True, text=True, timeout=10)
+                    report = json.loads(result.stdout)
+                    self.assertEqual(report["status"], "CONTINUE" if mod else "COMPLETE")
+                    check = report["cited_value_expectations"][0]
+                    self.assertEqual(check["state"], "different_edition" if mod else "passed")
+                    self.assertEqual(check["requested_edition"]["source_sha256"], mod.get("source_sha256", fields["source_sha256"]))
+            edition_only = dict(fields)
+            del edition_only["blank_policy"]
+            result = subprocess.run(base + ["--expect-cited-value", json.dumps(edition_only)],
+                                    capture_output=True, text=True, timeout=10)
+            self.assertEqual(json.loads(result.stdout)["status"], "COMPLETE")
+            incomplete = dict(fields)
+            del incomplete["source_sha256"]
+            malformed = [json.dumps(incomplete), json.dumps(dict(fields, extra=1)),
+                         json.dumps(dict(fields, source_sha256="abc")), json.dumps(dict(fields, publisher_url="http://[")),
+                         json.dumps(fields)[:-1] + ', "release":"twice"}']
+            for encoded in malformed:
+                result = subprocess.run(base + ["--expect-cited-value", encoded], capture_output=True, text=True, timeout=10)
+                self.assertEqual((result.returncode, result.stdout), (2, ""))
+                self.assertIn("INVALID_CITED_VALUE_EXPECTATION", result.stderr)
+
     def test_same_files_must_match_the_latest_requested_cell(self):
         fields = tuple(self.spec[k] for k in ("column", "equals", "value_column", "count_field"))
         for program in self.adapters:

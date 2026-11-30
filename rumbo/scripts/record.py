@@ -2690,13 +2690,7 @@ def _validate_source_check(spec, base):
     if spec["kind"] == "csv_cited_value":
         if spec["count_field"] == "citation":
             return [base + ": RECORD_BAD_VALUE: reserve the citation field for cell provenance"]
-        try:
-            publisher = urlsplit(spec["publisher_url"])
-        except ValueError:
-            publisher = None
-        if (publisher is None or spec["blank_policy"] not in ("reject", "null")
-                or publisher.scheme not in ("http", "https") or not publisher.netloc
-                or publisher.username or publisher.password):
+        if spec["blank_policy"] not in ("reject", "null") or not _reviewed_publisher_url(spec["publisher_url"]):
             return [base + ": RECORD_BAD_VALUE: use blank_policy reject or null and a reviewed HTTP(S) publisher URL"]
     return []
 
@@ -3497,7 +3491,46 @@ def _handoff_root_matches(record_path, root):
     return project.samefile(root)
 
 
+def _reviewed_publisher_url(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        publisher = urlsplit(value)
+    except ValueError:
+        return False
+    return (publisher.scheme in ("http", "https") and bool(publisher.netloc)
+            and not publisher.username and not publisher.password)
+
+
 _CELL_FIELDS = ("column", "equals", "value_column", "count_field")
+_EDITION_FIELDS = ("source_sha256", "publisher_url", "release", "blank_policy")
+_CITED_RECEIPT_FIELDS = ("outcome", "source", "target") + _CELL_FIELDS + _EDITION_FIELDS[:3]
+
+
+def _parse_cited_expectation(fields):
+    """Accept literal CLI fields, a JSON array, or an independently reviewed edition receipt."""
+    if len(fields) == 1:
+        fields = json.loads(fields[0], object_pairs_hook=_unique_json_fields)
+    if isinstance(fields, dict):
+        keys = _CITED_RECEIPT_FIELDS + (("blank_policy",) if "blank_policy" in fields else ())
+        if set(fields) != set(keys):
+            raise ValueError("edition receipt fields must be " + ", ".join(_CITED_RECEIPT_FIELDS)
+                             + " with optional blank_policy")
+        if (not isinstance(fields["source_sha256"], str) or not SHA256_TEXT.fullmatch(fields["source_sha256"])
+                or not _reviewed_publisher_url(fields["publisher_url"])
+                or fields.get("blank_policy", "reject") not in ("null", "reject")):
+            raise ValueError("supply a lowercase source SHA-256, a reviewed HTTP(S) publisher URL, "
+                             "and blank_policy null or reject when specified")
+        fields = [fields[key] for key in keys]
+    elif not isinstance(fields, list) or len(fields) not in (3, 7):
+        raise ValueError("supply OUTCOME SOURCE TARGET, optionally followed by COLUMN EQUALS VALUE_COLUMN COUNT_FIELD")
+    if not all(isinstance(v, str) and v.strip() for v in fields):
+        raise ValueError("use nonempty string expectation fields")
+    outcome, source, target = fields[:3]
+    if (not outcome.isprintable() or source == target
+            or any(_relative_artifact_path(path) != path for path in (source, target))):
+        raise ValueError("name an outcome and two distinct project-relative files")
+    return outcome, tuple(fields[1:])
 
 
 def _apply_bound_expectations(report, expectations, cited_specs=None):
@@ -3505,7 +3538,9 @@ def _apply_bound_expectations(report, expectations, cited_specs=None):
     outcomes = {row["id"]: row for row in report["outcomes"]}
     results = []
     for outcome_id, binding in expectations.items():
-        source, target, *cell = binding
+        source, target = binding[:2]
+        cell = binding[2:6]
+        edition = binding[6:]
         row = outcomes.get(outcome_id)
         if row is None:
             state = "missing_outcome"
@@ -3517,8 +3552,14 @@ def _apply_bound_expectations(report, expectations, cited_specs=None):
             same_binding = (check.get("source"), check.get("target")) == (source, target)
             kind_matches = cited_specs is None or check.get("kind") == "csv_cited_value"
             spec = (cited_specs or {}).get(outcome_id, {})
-            cell_matches = not cell or cell == [spec.get(key) for key in _CELL_FIELDS]
-            if same_binding and kind_matches and cell_matches:
+            cell_matches = not cell or cell == tuple(spec.get(key) for key in _CELL_FIELDS)
+            edition_matches = True
+            if edition:
+                source_artifact = next((a for a in row["artifacts"] if a["path"] == source), {})
+                observed_edition = (source_artifact.get("observed_sha256"), spec.get("publisher_url"),
+                                    spec.get("release"), spec.get("blank_policy"))
+                edition_matches = edition == observed_edition[:len(edition)]
+            if same_binding and kind_matches and cell_matches and edition_matches:
                 state = check["state"]
             else:
                 if not check:
@@ -3527,18 +3568,24 @@ def _apply_bound_expectations(report, expectations, cited_specs=None):
                     state = "different_binding"
                 elif not kind_matches:
                     state = "downgraded_source_check"
-                else:
+                elif not cell_matches:
                     state = "different_cell"
+                else:
+                    state = "different_edition"
                 qualifier = "a current cited-value" if cited_specs is not None else "the current scoped"
                 action = "Verify %s against %s using %s source check" % (target, source, qualifier)
                 if state == "different_cell":
                     action += " for the caller-selected row, value column and output field"
+                elif state == "different_edition":
+                    action += " from the caller-reviewed source bytes, publisher, release and blank policy"
                 row["effective_status"] = "runnable"
                 row["next_action"] = ". ".join(filter(None, (row["next_action"], action)))
                 report["status"] = "CONTINUE"
         result = {"outcome": outcome_id, "source": source, "target": target, "state": state}
         if cell:
             result["requested_cell"] = dict(zip(_CELL_FIELDS, cell))
+        if edition:
+            result["requested_edition"] = dict(zip(_EDITION_FIELDS, edition))
         results.append(result)
     report["cited_value_expectations" if cited_specs is not None else "source_expectations"] = results
 
@@ -3648,27 +3695,10 @@ def cmd_handoff(args):
         expectations[outcome] = (source, target)
     cited_expectations = {}
     for fields in getattr(args, "expect_cited_value", None) or []:
-        # A JSON array transports literal column names, labels and filenames
-        # beginning with a dash without argparse treating them as options.
-        if len(fields) == 1:
-            try:
-                fields = json.loads(fields[0])
-            except (ValueError, RecursionError):
-                fields = None
-        if not isinstance(fields, list) or not all(isinstance(value, str) for value in fields):
-            print("INVALID_CITED_VALUE_EXPECTATION: use positional fields or one JSON array of strings",
-                  file=sys.stderr)
-            return 2
-        if len(fields) not in (3, 7) or any(not value.strip() for value in fields[3:]):
-            print("INVALID_CITED_VALUE_EXPECTATION: supply OUTCOME SOURCE TARGET, optionally followed by "
-                  "COLUMN EQUALS VALUE_COLUMN COUNT_FIELD", file=sys.stderr)
-            return 2
-        outcome, source, target = fields[:3]
-        binding = tuple(fields[1:])
-        if (not outcome.strip() or not outcome.isprintable() or source == target
-                or any(_relative_artifact_path(p) != p for p in (source, target))):
-            print("INVALID_CITED_VALUE_EXPECTATION: name an outcome and two distinct project-relative files",
-                  file=sys.stderr)
+        try:
+            outcome, binding = _parse_cited_expectation(fields)
+        except (ValueError, RecursionError) as error:
+            print("INVALID_CITED_VALUE_EXPECTATION: " + str(error), file=sys.stderr)
             return 2
         if outcome in cited_expectations and cited_expectations[outcome] != binding:
             print("CONFLICTING_CITED_VALUE_EXPECTATION: supply one binding per outcome", file=sys.stderr)
@@ -4896,7 +4926,7 @@ def build_parser():
     handoff.add_argument("--expect-source-check", nargs=3, action="append", metavar=("OUTCOME", "SOURCE", "TARGET"),
                          help="Require this source and target before declaring the named outcome verified; repeat per outcome")
     handoff.add_argument("--expect-cited-value", nargs="+", action="append", metavar="FIELD",
-                         help="Require OUTCOME SOURCE TARGET, optionally followed by COLUMN EQUALS VALUE_COLUMN COUNT_FIELD")
+                         help="Require OUTCOME SOURCE TARGET with optional cell fields, or supply one reviewed edition JSON object")
     review = handoff.add_mutually_exclusive_group()
     review.add_argument("--reviewed-record-sha256",
                         help="refuse the handoff if the record's bytes differ from this reviewed SHA-256")
