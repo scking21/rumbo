@@ -2714,9 +2714,13 @@ _HOLD_CLAUSE = re.compile(r"(?:hold|pause|withhold|do not (?:deliver|release|sen
                           r"(?:the |this )?(.+?)(?: until .+| pending .+| yet| for now)?$", re.IGNORECASE)
 
 
-def _instruction_parts(quote, scope):
+def _instruction_sentences(quote):
     for sentence in re.split(r"(?<=[.!?])\s+|[\r\n]+", quote.strip()):
-        sentence = sentence.removesuffix(".")
+        yield sentence.removesuffix(".")
+
+
+def _instruction_parts(quote, scope):
+    for sentence in _instruction_sentences(quote):
         prefix = "For " + scope + ", "
         scoped = sentence.startswith(prefix)
         yield (sentence[len(prefix):] if scoped else sentence), scoped
@@ -2873,6 +2877,31 @@ def _source_format_matches(spec, requested):
     return requested == "json" and spec["kind"] in ("csv_count", "csv_value", "csv_cited_value") and suffix == ".json"
 
 
+def _source_correction_turn_indexes(outcome, messages, after=-1, sentences=None, unscoped_holds=None):
+    """Ordered turns that can reach this outcome's existing linkage rules.
+
+    The full parsers remain authoritative.  This only applies necessary cheap
+    conditions before calling them: an exact outcome scope, a possible hold,
+    the current target (needed for previous-target linkage), or the current
+    source plus target stem (needed for extension-change linkage).
+    """
+    spec = outcome["source_check"]
+    target = spec["target"]
+    target_stem = Path(target).stem
+    if sentences is None:
+        sentences = [tuple(_instruction_sentences(message)) for message in messages]
+    if unscoped_holds is None:
+        unscoped_holds = [any(_HOLD_CLAUSE.fullmatch(sentence) for sentence in parts)
+                          for parts in sentences]
+    prefix = "For " + outcome["id"] + ", "
+    for index in range(after + 1, len(messages)):
+        message = messages[index]
+        scoped = any(sentence.startswith(prefix) for sentence in sentences[index])
+        if (scoped or unscoped_holds[index] or target in message
+                or (spec["source"] in message and target_stem and target_stem in message)):
+            yield index
+
+
 def _pending_source_corrections(record, messages):
     """Only an explicit item scope or a uniquely named old target links a new human turn."""
     outcomes = [row for row in record["outcomes"] if "source_check" in row]
@@ -2888,6 +2917,9 @@ def _pending_source_corrections(record, messages):
         target_path = Path(target)
         extension_outcomes.setdefault(
             (spec["source"], target_path.parent, target_path.stem), []).append(row)
+    sentences = [tuple(_instruction_sentences(message)) for message in messages]
+    unscoped_holds = [any(_HOLD_CLAUSE.fullmatch(sentence) for sentence in parts)
+                      for parts in sentences]
     # A reasserted hold with the same words is a new decision. Suppress an
     # old hold only when an explicit replacement was actually observed later.
     retired_before = {}
@@ -2904,7 +2936,8 @@ def _pending_source_corrections(record, messages):
         unique = target_counts[spec["target"]] == 1
         policy_at = positions.get(quotes.get(spec.get("policy_ref"), "").strip(), -1)
         changed = {}
-        for index in range(min(*observed_at.values(), policy_at if "policy_ref" in spec else len(messages)) + 1, len(messages)):
+        after = min(*observed_at.values(), policy_at if "policy_ref" in spec else len(messages))
+        for index in _source_correction_turn_indexes(row, messages, after, sentences, unscoped_holds):
             message = messages[index]
             fields = _file_instructions(message, row["id"])
             if index >= retired_before.get(message.strip(), -1):
