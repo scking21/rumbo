@@ -3363,6 +3363,9 @@ def _stop_gate(args, hook_input):
         # Every open problem is a check the reply states. Keep their ids so a
         # check deleted later is still reported, and leave the block count as it is.
         _remember_failed(session_id, remembered)
+        # A problem settled at this stop leaves the named set here too, so it is
+        # new again if it comes back (review of 0.3.33).
+        _prune_named(session_id, ".", ledger_parts + parts)
         if ledger_parts:
             return _block_bounded(session_id, ledger_parts, CONFLICT_TAIL, chained=chained, marker=".ledger-")
         return 0
@@ -3858,6 +3861,17 @@ def _write_named(path, keys):
             json.dump(sorted(keys), handle)
     except OSError:
         pass
+
+
+def _prune_named(session_id, marker, parts):
+    """Drop from a session's named set the problems that are gone, as a block does."""
+    path = _marker_path(session_id, marker + "named")
+    if not path:
+        return
+    named = _read_named(path)
+    kept = named & {_problem_key(part) for part in parts}
+    if kept != named:
+        _write_named(path, kept)
 
 
 def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, marker=".", shown=None,
