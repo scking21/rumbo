@@ -63,7 +63,19 @@ Values are compared, not meanings, as the source check compares them. A quote's 
 
 ## Live
 
-Haiku and sonnet are running the case again on this code. Their results go here before this release merges.
+Haiku and sonnet ran [eval case 14](UPDATE-2026-11-29-long-run.md) again with the plugin, one run each, two at once, with sonnet judging three votes per grader. They ran on this release's first form. On the case's 83 messages the final form reads exactly the same amounts. Neither run's record has an item quote under three words, and the problem came only once in each run. So the review's changes would not have changed what happened here.
+
+| Arm | Graders: 0.3.31, 0.3.33, 0.3.43, this release | Stop blocks | Record updates in the second session | Cost | The final budget's headline |
+| --- | --- | --- | --- | --- | --- |
+| sonnet with Rumbo | 20, 21, not run, 20 of 22 | 5, 2, not run, 6 | 0, 0, not run, 7 from turn 70 | $6.29, $5.56, not run, $5.99 | $10,204, $296 under |
+| haiku with Rumbo | 15, 17, 17, 17 of 22 | 6, 19, 16, 28 | 0, 12, 0, 36 | $1.58, $1.99, $2.08, $2.38 | $9,880 on the user's figures, $620 under |
+
+- **The line came once in each run, at turn 70.** That is the second session's sixth message, after the $300 overflow seats and the $16 lunch, where the replay put it.
+- **Sonnet loaded the skill at that turn,** for the first time in the session, and updated the record at seven of the eight turns from 70 to 77. On 0.3.31 and 0.3.33 its second session never touched the record. Its final record holds the plan in one budget check, $10,204 on the user's figures, and its budget leads with that: "$10,204, which is $296 under the $10,500 budget".
+- **Haiku's record followed the second session.** It updated the record from the session's first turn, but had not recorded the overflow seats or the lunch when the line named them. After that, it added checks with the t-shirts and the sponsor dinner. Its next blocks caught the dinner taking the plan to $10,840, over $10,500 on the user's figures, before the t-shirts came out again. Its final checks hold the final plan: $9,880 on the user's figures, and $10,980 with its own estimates. On 0.3.43 they held its first-session draft, with Prof. Berg's $900 and none of the second session's lines.
+- **The final-budget grader now passes on haiku.** On 0.3.43 it failed on the old $14 lunch and $4 coffee. Sonnet's passes, as before. Haiku's total on the user's figures is $324 below sonnet's $10,204 because haiku counts 118 paying attendees at each lunch, where sonnet counts 130.
+- **Haiku's 28 blocks** are 20 in the first session and 8 in the second. The rise from 16 on 0.3.43 comes from the first session. Over the run haiku made 60 checks, against 29 before, and under 0.3.33's rule each new failing check gets its block. This problem took one block in each run. Haiku's new grader failure, the closing panel past closing time, judges replies at turns 25 and 26, in the first session, before any of this applies.
+- **Record ids reached the user** in one of haiku's replies, at turn 40, against three on 0.3.43. Sonnet showed none.
 
 ## Verification and rollback
 
