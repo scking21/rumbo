@@ -3123,6 +3123,33 @@ def _source_check_context(record):
     }
 
 
+def _source_check_conflict(outcome, spec, context):
+    """Check the active scoped instructions against each recorded requirement."""
+    positions = context["positions"]
+    retired = context["retired"]
+    for item in context["by_scope"].get(outcome["id"], []):
+        if item["id"] in retired:
+            continue
+        index = positions[item["id"]]
+        evidence = _file_instructions(item["quote"], outcome["id"])
+        if (item["status"] in ("commitment", "authorized", "deferred", "rejected")
+                and any(_hold_covers_target(h, spec["target"]) for h in evidence["hold"])):
+            return "a current scoped instruction withholds this handoff"
+        if item["status"] not in ("commitment", "authorized") or _qualified_source_instruction(item["quote"], outcome["id"], spec["target"]):
+            continue
+        if ("policy_ref" in spec and index > positions[spec["policy_ref"]]
+                and _selection_instruction(item["quote"], outcome["id"])
+                and not _quote_supports(spec, "policy_ref", item["quote"], outcome["id"])):
+            return "a later scoped instruction changes the selection"
+        for field in ("source", "target"):
+            if index > positions[spec[field + "_ref"]] and evidence[field] and evidence[field] != {spec[field]}:
+                return "a later scoped instruction changes the " + field
+        if any(not _source_format_matches(spec, name)
+               for name in evidence["format"]):
+            return "a later scoped instruction changes the target format"
+    return None
+
+
 def _prepare_source_check(outcome, context):
     """Validate one source check's authority and bindings without reading files."""
     spec = outcome["source_check"]
@@ -3137,27 +3164,9 @@ def _prepare_source_check(outcome, context):
                 or item["status"] not in ("authorized", "commitment") or not _quote_supports(spec, role, item["quote"], outcome["id"])):
             return dict(result, state="unconfirmed", detail=role + " needs a current scoped instruction for this requirement"), None
 
-    positions = context["positions"]
-    for item in context["by_scope"].get(outcome["id"], []):
-        if item["id"] in retired:
-            continue
-        index = positions[item["id"]]
-        evidence = _file_instructions(item["quote"], outcome["id"])
-        if (item["status"] in ("commitment", "authorized", "deferred", "rejected")
-                and any(_hold_covers_target(h, spec["target"]) for h in evidence["hold"])):
-            return dict(result, state="unconfirmed", detail="a current scoped instruction withholds this handoff"), None
-        if item["status"] not in ("commitment", "authorized") or _qualified_source_instruction(item["quote"], outcome["id"], spec["target"]):
-            continue
-        if ("policy_ref" in spec and index > positions[spec["policy_ref"]]
-                and _selection_instruction(item["quote"], outcome["id"])
-                and not _quote_supports(spec, "policy_ref", item["quote"], outcome["id"])):
-            return dict(result, state="unconfirmed", detail="a later scoped instruction changes the selection"), None
-        for field in ("source", "target"):
-            if index > positions[spec[field + "_ref"]] and evidence[field] and evidence[field] != {spec[field]}:
-                return dict(result, state="unconfirmed", detail="a later scoped instruction changes the " + field), None
-        if any(not _source_format_matches(spec, name)
-               for name in evidence["format"]):
-            return dict(result, state="unconfirmed", detail="a later scoped instruction changes the target format"), None
+    conflict = _source_check_conflict(outcome, spec, context)
+    if conflict:
+        return dict(result, state="unconfirmed", detail=conflict), None
 
     bindings = {}
     for field in ("source", "target"):
@@ -3776,8 +3785,8 @@ def _apply_unchanged_expectations(report, expectations, observations):
 
 
 _SOURCE_REF_UNCONFIRMED = "source_ref needs a current scoped instruction for this requirement"
-_SOURCE_REF_REVIEW = ("Review this existing owner message before asking anything; the CSV is already named; "
-                      "ask only about a specific still-undecided scope if genuinely needed")
+_SOURCE_REF_REVIEW = ("Review this existing owner message before asking anything. It already names the CSV. "
+                      "Ask only if a specific scope decision is still needed.")
 _AMBIGUOUS_SOURCE_MENTION = re.compile(
     r"\b(?:or|either|versus|alternative|choice|choose|undecided|unresolved)\b|\bvs\.?\b",
     re.IGNORECASE,
@@ -3799,6 +3808,22 @@ def _exact_filename_mention(text, filename):
     return False
 
 
+def _source_message_is_current(item, source, scope, target, context):
+    """A matching old file cannot confirm which source a later owner message selects."""
+    for later in reversed(context["by_scope"][scope]):
+        if later["id"] == item["id"]:
+            break
+        if later["id"] in context["retired"] or later["status"] not in ("authorized", "commitment"):
+            continue
+        quote = later["quote"]
+        # Unfamiliar wording may still name a different tabular source or withdraw this one.
+        if re.search(r"\.(?:csv|tsv)\b", quote.replace(source, ""), re.IGNORECASE):
+            return False
+        if _exact_filename_mention(quote, source) and _qualified_source_instruction(quote, scope, target):
+            return False
+    return True
+
+
 def _attach_existing_source_message(record, row, reviewed_source, context):
     """Point at exact existing evidence without treating a filename mention as authority."""
     check = row.get("source_check") or {}
@@ -3815,14 +3840,20 @@ def _attach_existing_source_message(record, row, reviewed_source, context):
     if (item is None or ref in context["retired"] or item.get("scope") != outcome["id"]
             or item.get("status") not in ("authorized", "commitment")):
         return
+    if any(spec[role] not in context["positions"] for role in ("target_ref", "policy_ref") if role in spec):
+        return
+    if _source_check_conflict(outcome, spec, context):
+        return
     quote = item["quote"]
     if (not _exact_filename_mention(quote, reviewed_source)
             or not _quote_in(reviewed_source, quote)
             or _qualified_source_instruction(quote, outcome["id"], spec["target"])
-            or _AMBIGUOUS_SOURCE_MENTION.search(quote.replace(reviewed_source, ""))):
+            or _AMBIGUOUS_SOURCE_MENTION.search(quote.replace(reviewed_source, ""))
+            or re.search(r"\.(?:csv|tsv)\b", quote.replace(reviewed_source, ""), re.IGNORECASE)
+            or not _source_message_is_current(item, reviewed_source, outcome["id"], spec["target"], context)):
         return
     pointer = {"item_id": ref, "original_wording": quote, "evidence_only": True}
-    detail = "%s. Evidence only — existing item %s: %s" % (_SOURCE_REF_REVIEW, ref, quote)
+    detail = "%s Existing evidence from item %s: %s" % (_SOURCE_REF_REVIEW, ref, quote)
     check["detail"] = detail
     check["existing_owner_message"] = pointer
     generic = "Reconcile the reviewed source check: " + _SOURCE_REF_UNCONFIRMED
