@@ -398,7 +398,7 @@ class RecordTest(unittest.TestCase):
         self.assertTrue(lines[10].startswith("[draft] I1"))
         self.assertEqual(err, "")
 
-    def test_show_omits_done_and_rejected_and_replaced(self):
+    def test_show_keeps_rejections_and_omits_done_and_replaced(self):
         record = {
             "version": 1,
             "objective": {"text": "x", "quote": "y"},
@@ -419,7 +419,7 @@ class RecordTest(unittest.TestCase):
         # I3 replaces I4, so I4 (the replaced item) is omitted; I3 is shown.
         self.assertTrue(any(line.startswith("[draft] I3") for line in lines))
         self.assertFalse(any("I1" in line for line in lines))
-        self.assertFalse(any("I2" in line for line in lines))
+        self.assertIn("[rejected] I2 rejected", lines)
         self.assertFalse(any("I4" in line for line in lines))
 
     def test_show_orders_by_status(self):
