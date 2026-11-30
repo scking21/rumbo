@@ -65,7 +65,7 @@ ask them to decide it again.
 
 ## Sourced values
 
-A check's values must come from the user's quoted words. If you must assume a value (a start time, a shortened break), leave it visible (`check` shows it as UNSOURCED) and tell the user plainly that it is your assumption. A value you work out from the user's words (a deadline 10 days before their event, a 180-minute morning from their 9:00 start to their 12:00 lunch) is not in their words either: say it is your calculation and from which of their values, and do not ask them to confirm it, since the values are theirs. A range they write states its length: "15:45 to 16:45" sources a 60-minute segment. Never change a value to make a check pass.
+A check's values must come from the user's quoted words. If you must assume a value (a start time, a shortened break), leave it visible (`check` shows it as UNSOURCED) and tell the user plainly that it is your assumption. A value you work out from the user's words (a deadline 10 days before their event, a 180-minute morning from their 9:00 start to their 12:00 lunch) is not in their words either: say it is your calculation and from which of their values, and do not ask them to confirm it, since the values are theirs. A range they write states its length: "15:45 to 16:45" sources a 60-minute segment. When a budget check fails only with amounts you priced yourself (its line says `fails only with the unsourced amounts`), lead with the total on the user's figures and that it is within their budget, then say what your amounts would add; do not call the plan over budget. Never change a value to make a check pass.
 
 When the user later gives a value you assumed, or their own plan replaces the
 one a check was about, add an item with their words and a check with their

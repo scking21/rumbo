@@ -1302,6 +1302,42 @@ def replaced_source_note(record, check, unsourced):
     return labels, "only in the words of %s: %s" % (words, action)
 
 
+OWN_AMOUNTS = "fails only with the unsourced amounts"
+
+
+def own_amounts_only(record, check):
+    """For a failing within_budget check that its unsourced plain amounts alone make fail, the
+    note that says so; else None.
+
+    Those amounts are lines the agent priced itself, such as a contingency the user
+    never gave. A price per unit stays in, sourced or not: its quantity is often
+    worked out from the user's numbers (150 people over two days is 300). The caps
+    must be the user's, and at least one amount must remain.
+    """
+    if check.get("kind") != "within_budget":
+        return None
+    source = _source_text(record, check)
+    caps = [check["total_cap"]] + ([check["item_cap"]] if check.get("item_cap") is not None else [])
+    if not all(_is_money_sourced(cap, source) for cap in caps):
+        return None
+    own = [amount for amount in check["amounts"]
+           if not isinstance(amount, dict) and not _is_money_sourced(amount, source)]
+    if not own:
+        return None
+    rest = [amount for amount in check["amounts"]
+            if isinstance(amount, dict) or _is_money_sourced(amount, source)]
+    if not rest or evaluate_check(check)[0]:
+        return None
+    reduced = dict(check, amounts=rest)
+    if not evaluate_check(reduced)[0]:
+        return None
+    total = _budget(reduced)[2]
+    return "%s %s: without them total %s is within total_cap %s%s" % (
+        OWN_AMOUNTS, ", ".join(fmt_num(amount) for amount in own), fmt_num(total), fmt_num(check["total_cap"]),
+        ", and no amount exceeds item_cap %s" % fmt_num(check["item_cap"]) if check.get("item_cap") is not None
+        else "")
+
+
 def problem_line(record, check, passed, unsourced):
     """The FAIL or UNSOURCED line `check` prints and the Stop gate shows, or None for a clean check."""
     labels, note = replaced_source_note(record, check, unsourced)
@@ -1310,6 +1346,11 @@ def problem_line(record, check, passed, unsourced):
         line = status_line(check)
         if unsourced:
             line += " (also unsourced: %s%s)" % (", ".join(unsourced), "; " + note if note else "")
+        # In a long live run the agents' own estimates made budgets fail that the
+        # user's figures kept within the cap, and their plans led with "over budget".
+        own = own_amounts_only(record, check) if unsourced else None
+        if own:
+            line += " (%s)" % own
         return line
     if unsourced:
         return "%s: UNSOURCED %s%s: %s not in the user's quoted words%s" % (
@@ -4364,9 +4405,12 @@ def _read_failed_ids(session_id):
 
 def _problem_key(part):
     """What a problem line is about and what is wrong with it, not its wording: "C3 FAIL",
-    "items[2].quote UNVERIFIED", "OUTCOME O1 STALE_EVIDENCE"."""
+    "items[2].quote UNVERIFIED", "OUTCOME O1 STALE_EVIDENCE". A budget that fails only with
+    the agent's own amounts is a problem apart from one the user's figures put over: "C3 FAIL own"."""
     head, _, rest = part.partition(":")
     status = rest.split(None, 1)[0].rstrip(":") if rest.strip() else ""
+    if status == "FAIL" and "(%s " % OWN_AMOUNTS in rest:
+        status = "FAIL own"
     return "%s %s" % (head, status) if status else part
 
 
