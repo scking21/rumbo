@@ -1,0 +1,152 @@
+"""A record that stops following the user's figures is a problem (0.3.44).
+
+In the second session of a long live run (eval case 14), sonnet and haiku never
+loaded the skill or ran record.py. The record and its budget checks stayed as the
+first session left them, while the user raised a price, booked a livestream and
+replaced the keynote. The checks passed, haiku's final budget kept the old prices,
+and the gate had nothing to say. Now, once two of a session's messages give amounts
+that no item in the record holds, the Stop gate says so.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT = os.path.join(ROOT, "scripts", "record.py")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import record  # noqa: E402
+
+OBJECTIVE = "Help me plan Riverside Data Day."
+BUDGET = "The board's total is $10,500 and day-two lunch is $14 per person."
+OVERFLOW = "The library can add 10 overflow seats in the lobby with a video feed, for $300. What would that do?"
+LUNCH = "The caterer says day-two lunch goes up to $16 per person."
+RESTATED = "Ugh. What could we cut to get under $10,500?"
+
+
+def document(items=None):
+    if items is None:
+        items = [{"id": "I1", "text": "Budget", "quote": BUDGET, "status": "commitment"}]
+    return {"version": 1, "objective": {"text": "Riverside Data Day", "quote": OBJECTIVE}, "items": items,
+            "checks": []}
+
+
+class RecordBehindTests(unittest.TestCase):
+    def test_two_messages_with_amounts_the_record_does_not_hold(self):
+        line = record.record_behind_line(document(), [OBJECTIVE, BUDGET, OVERFLOW, LUNCH])
+        self.assertEqual(line, (
+            "record: BEHIND: 2 of the user's messages this session give amounts that no item in the record holds, "
+            "among them $300 in \"The library can add 10 overflow seats in the lobby with a video feed, for $300. "
+            "What would that do?\"; $16 in \"The caterer says day-two lunch goes up to $16 per person.\". Record "
+            "what the user decided, proposed or asked in them, with their exact words (see the commitments skill); "
+            "then update the checks they change and run check again"))
+        self.assertEqual(record._problem_key(line), "record BEHIND")
+
+    def test_one_such_message_is_not_yet_a_record_falling_behind(self):
+        self.assertIsNone(record.record_behind_line(document(), [OBJECTIVE, BUDGET, LUNCH]))
+
+    def test_amounts_the_record_holds_do_not_count(self):
+        # A restated cap is in the record already, wherever it was quoted.
+        self.assertIsNone(record.record_behind_line(document(), [BUDGET, RESTATED, LUNCH]))
+        # So is a value in a rejected or replaced item's words: the record has followed it.
+        items = [{"id": "I1", "text": "Budget", "quote": BUDGET, "status": "commitment"},
+                 {"id": "I2", "text": "Overflow", "quote": "for $300", "status": "rejected"}]
+        self.assertIsNone(record.record_behind_line(document(items), [OVERFLOW, LUNCH]))
+
+    def test_a_message_an_item_quotes_has_been_followed(self):
+        items = document()["items"] + [{"id": "I2", "text": "Lunch", "quote": "day-two lunch goes up to $16",
+                                         "status": "commitment"}]
+        self.assertIsNone(record.record_behind_line(document(items), [OVERFLOW, LUNCH]))
+
+    def test_numbers_without_a_currency_sign_and_free_do_not_count(self):
+        messages = ["We expect 120 people over 2 days.", "The library is $0 to book.", LUNCH]
+        self.assertIsNone(record.record_behind_line(document(), messages))
+
+    def test_a_record_without_items_has_its_own_nudge(self):
+        self.assertIsNone(record.record_behind_line(document([]), [OVERFLOW, LUNCH]))
+
+    def test_the_line_shows_the_last_three_and_reads_a_long_message_only_so_far(self):
+        messages = ["Option %d costs $%d." % (n, 100 + n) for n in range(5)]
+        line = record.record_behind_line(document(), messages)
+        self.assertIn("5 of the user's messages", line)
+        self.assertNotIn("$101", line)
+        self.assertIn("$102 in \"Option 2 costs $102.\"; $103", line)
+        late = "x " * record.BEHIND_READ + "$999"
+        self.assertIsNone(record.record_behind_line(document(), [late, LUNCH]))
+
+
+class RecordBehindGateTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        project = os.path.join(self.tmp.name, "project")
+        os.makedirs(os.path.join(project, ".rumbo"))
+        self.record = os.path.join(project, ".rumbo", "record.json")
+        self.env = dict(os.environ, RUMBO_STATE_DIR=os.path.join(self.tmp.name, "state"))
+        self.transcript = os.path.join(self.tmp.name, "t.jsonl")
+        self.said([OBJECTIVE, BUDGET])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def said(self, texts):
+        with open(self.transcript, "a", encoding="utf-8") as handle:
+            for text in texts:
+                handle.write(json.dumps({"type": "user", "origin": {"kind": "human"},
+                                         "message": {"role": "user", "content": text}}) + "\n")
+
+    def write(self, doc):
+        with open(self.record, "w", encoding="utf-8") as handle:
+            json.dump(doc, handle)
+
+    def stop(self, chained=False):
+        payload = {"session_id": "s1", "transcript_path": self.transcript, "stop_hook_active": chained,
+                   "last_assistant_message": "Here is the update."}
+        proc = subprocess.run([sys.executable, SCRIPT, "stop-gate", "--record", self.record],
+                              input=json.dumps(payload), text=True, capture_output=True, env=self.env, timeout=10)
+        self.assertEqual((proc.returncode, proc.stderr), (0, ""))
+        return json.loads(proc.stdout)["reason"] if proc.stdout.strip() else None
+
+    def test_the_gate_blocks_until_the_record_follows(self):
+        self.write(document())
+        self.said([OVERFLOW])
+        self.assertIsNone(self.stop(), "one message is not yet a record falling behind")
+        self.said([LUNCH])
+        reason = self.stop()
+        self.assertTrue(reason.startswith("record: BEHIND: 2 of the user's messages"), reason)
+        # Right after that block, the same problem does not block again.
+        self.assertIsNone(self.stop(chained=True))
+        # The record follows: an item quotes each message.
+        self.write(document(document()["items"] + [
+            {"id": "I2", "text": "Overflow seats", "quote": "10 overflow seats in the lobby with a video feed, for "
+                                                             "$300", "status": "exploring"},
+            {"id": "I3", "text": "Day-two lunch", "quote": "day-two lunch goes up to $16 per person",
+             "status": "commitment"}]))
+        self.assertIsNone(self.stop())
+
+    def test_the_short_repeat_names_it_in_words(self):
+        self.write(document())
+        self.said([OVERFLOW, LUNCH])
+        self.assertIn("record: BEHIND", self.stop())
+        reason = self.stop()
+        self.assertIn("record (%s)" % record.BEHIND_LABEL, reason)
+
+    def test_after_the_sessions_three_blocks_it_still_gets_one(self):
+        # An unconfirmed lunch price keeps a problem open through the session's three blocks.
+        doc = document()
+        doc["checks"] = [{"id": "C1", "kind": "within_budget", "label": "lunch", "amounts": [{"unit": 15,
+                          "quantity": 120}], "total_cap": 10500, "refs": ["I1"]}]
+        self.write(doc)
+        reasons = [self.stop() for _ in range(4)]
+        self.assertTrue(all(reasons[:3]), reasons)
+        self.assertIsNone(reasons[3])
+        self.said([OVERFLOW, LUNCH])
+        reason = self.stop()
+        self.assertTrue(reason.startswith("record: BEHIND"), reason)
+        self.assertNotIn("C1", reason)
+        self.assertIsNone(self.stop(), "once named, it has had its block")
+
+
+if __name__ == "__main__":
+    unittest.main()

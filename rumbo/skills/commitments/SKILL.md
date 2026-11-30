@@ -35,6 +35,11 @@ one, record the decisions the user has already made, and keep adding them.
 
 Update only when a message adds, narrows, replaces, defers or rejects something
 that affects later work. Do not atomize every sentence into an item.
+A later session in the same project keeps the same record: go on updating it
+there. When the Stop gate reports `record: BEHIND`, two or more of the
+session's messages give amounts that no item holds; record what the user
+decided, proposed or asked in them, with their words, and update the checks
+they change.
 
 For multi-deliverable or delegated work, add a top-level `target` naming the exact project or artifact target and one top-level `outcomes` row per requested result. Each row needs `id`, `text`, `owner`, `acceptance`, and `status`: `runnable`, `blocked`, or `verified`. Runnable rows need an exact `next_action`. Blocked rows need a specific `blocker` and `restart_trigger`. Verified rows need concise exact `evidence`; if that evidence is a local project file, bind it with `artifacts: [{"path":"project/relative/file","sha256":"..."}]`. A worker return, checkpoint, negative check or blocker on a different row never verifies this row. Keep unrelated runnable rows moving.
 
