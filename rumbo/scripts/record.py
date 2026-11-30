@@ -3087,7 +3087,12 @@ def _source_check_plan(record, outcomes):
         source = bindings["source"]
         if spec["kind"] == "csv_count":
             key = (source["path"], source["sha256"], spec["column"])
-        elif spec["kind"] in ("csv_value", "csv_cited_value"):
+        elif spec["kind"] == "csv_cited_value":
+            key = (spec["kind"], source["path"], source["sha256"], spec["column"])
+            group = groups.setdefault(key, {"requested": {}})
+            group["requested"].setdefault(spec["equals"], set()).add(spec["value_column"])
+            continue
+        elif spec["kind"] == "csv_value":
             key = (spec["kind"], source["path"], source["sha256"],
                    spec["column"], spec["value_column"])
         else:
@@ -3211,16 +3216,15 @@ def _index_csv_cited_values(group, spec, source):
             raise ValueError("missing or duplicate CSV header")
         if spec["column"] not in header:
             raise ValueError("missing selection column")
-        if spec["value_column"] not in header:
-            raise ValueError("missing quantity column")
     except (csv.Error, ValueError) as error:
         group["header_error"] = str(error)
         return
 
     group["header_width"] = len(header)
     index = header.index(spec["column"])
-    value_index = header.index(spec["value_column"])
-    group["value_column_1_based"] = value_index + 1
+    requested = group["requested"]
+    wanted = {name for columns in requested.values() for name in columns}
+    indexes = group["column_indexes"] = {name: i for i, name in enumerate(header) if name in wanted}
     cells = group["cells"] = {}
     errors = group["quantity_errors"] = {}
     try:
@@ -3234,7 +3238,7 @@ def _index_csv_cited_values(group, spec, source):
             if len(row) != len(header):
                 raise ValueError("inconsistent CSV row width")
             label = row[index]
-            if label not in group["labels"] or label in errors:
+            if label not in requested or label in errors:
                 continue
             if label in cells:
                 cells.pop(label, None)
@@ -3242,7 +3246,7 @@ def _index_csv_cited_values(group, spec, source):
                 continue
             raw_row = _strip_csv_record_terminator(source[record_start:stream.tell()]).encode("utf-8")
             cells[label] = {
-                "raw_value": row[value_index],
+                "values": {name: row[indexes[name]] for name in requested[label] if name in indexes},
                 "source_start_line": start_line,
                 "row_sha256": hashlib.sha256(raw_row).hexdigest(),
             }
@@ -3253,8 +3257,8 @@ def _index_csv_cited_values(group, spec, source):
 def _shared_csv_cited_value(groups, spec, root, bindings, policy):
     """Return the requested value and citation derived from the exact bound CSV bytes."""
     binding = bindings["source"]
-    key = ("csv_cited_value", binding["path"], binding["sha256"], spec["column"], spec["value_column"])
-    group = groups.setdefault(key, {"labels": {spec["equals"]}})
+    key = ("csv_cited_value", binding["path"], binding["sha256"], spec["column"])
+    group = groups.setdefault(key, {"requested": {spec["equals"]: {spec["value_column"]}}})
     fresh = "cells" not in group and "header_error" not in group
     source = _bound_source_bytes(root, binding) if fresh else None
     target = _bound_source_bytes(root, bindings["target"])
@@ -3262,6 +3266,8 @@ def _shared_csv_cited_value(groups, spec, root, bindings, policy):
         _index_csv_cited_values(group, spec, source)
     if "header_error" in group:
         raise ValueError(group["header_error"])
+    if spec["value_column"] not in group["column_indexes"]:
+        raise ValueError("missing quantity column")
     if group["header_width"] != 2 and not re.search(r"\bwhere .+? (?:equals|is) ", policy, re.IGNORECASE):
         raise ValueError("name the selection column explicitly for a multi-column aggregate")
     label = spec["equals"]
@@ -3272,7 +3278,7 @@ def _shared_csv_cited_value(groups, spec, root, bindings, policy):
     if label not in group["cells"]:
         raise ValueError("missing quantity row")
     cell = group["cells"][label]
-    raw_value = cell["raw_value"]
+    raw_value = cell["values"][spec["value_column"]]
     if raw_value == "" and spec["blank_policy"] == "null":
         count = None
     elif not re.fullmatch(r"[0-9]+", raw_value):
@@ -3287,7 +3293,7 @@ def _shared_csv_cited_value(groups, spec, root, bindings, policy):
         "source_start_line": cell["source_start_line"],
         "row_selector": {"column": spec["column"], "equals": label},
         "column": spec["value_column"],
-        "column_1_based": group["value_column_1_based"],
+        "column_1_based": group["column_indexes"][spec["value_column"]] + 1,
         "raw_value": raw_value,
         "row_sha256": cell["row_sha256"],
     }
