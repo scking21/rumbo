@@ -1,6 +1,6 @@
 # Reviewed handoffs
 
-Claude adapter 0.3.37 and Codex adapter 0.3.11 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
+Claude adapter 0.3.38 and Codex adapter 0.3.12 can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. The bundled MCP engine is 0.3.6.
 
 ## Repeated reviews
 
