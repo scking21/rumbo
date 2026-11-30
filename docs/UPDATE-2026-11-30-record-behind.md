@@ -9,7 +9,7 @@ The second session of [eval case 14](UPDATE-2026-11-29-long-run.md) comes a week
 
 ## What changed
 
-- **A record that has not followed the user's figures is a problem.** This applies when the record has at least one item. Once two of a session's messages each give a currency amount that no quote in the record holds, and no item quotes either message, the Stop gate adds a line like this one:
+- **A record that has not followed the user's figures is a problem.** This applies when the record has at least one item. Once two of a session's messages each give a currency amount that no quote in the record holds, and neither message is tied to the record by one of its quotes, the Stop gate adds a line like this one:
 
   `record: BEHIND: 2 of the user's messages this session give amounts that no item in the record holds, among them $300 in "The library can add 10 overflow seats in the lobby with a video feed, for $300. What would that do …"; $16 in "The caterer says day-two lunch goes up to $16 per person.". Record what the user decided, proposed or asked in them, with their exact words (see the commitments skill), and update the checks they change; an item that quotes a message settles it`
 
@@ -25,7 +25,7 @@ The second session of [eval case 14](UPDATE-2026-11-29-long-run.md) comes a week
     Quote marks are not code: a vendor's "$16 per person from now on" is a price, and so is each of "$9/$8". The shell words leave out "function" and "variable", since an event has a function room and a budget has variable costs.
   - A message is tied to the record when an item's or the objective's quote of at least three words occurs in it, so "Yes" ties nothing (found in review).
   - One such message may be a passing remark, so it takes two.
-- **Once per lapse.** The problem's key is `record BEHIND`. A reply cannot settle it, and repeating it would spend the session's blocks on what may be a remark (found in review). So once a block has named it, it counts as heard, as a stated check does: later stops do not block for it, and later blocks for other problems do not show it. That includes a block of its own after the session's three. Once the record follows, the problem is gone; if the record falls behind again later, it is new.
+- **Once per lapse.** The problem's key is `record BEHIND`. A reply cannot settle it, and repeating it would spend the session's blocks on what may be a remark (found in review). So once a block has named it, it counts as heard, as a stated check does: later stops do not block for it, and later blocks for other problems do not show it. That one block can come after the session's three, as any new problem's can. Once the record follows, the problem is gone; if the record falls behind again later, it is new.
 - **Where to look.** The line shows each message around its first such amount, and it says that an item quoting a message settles it. `check` does not report this problem, since it does not read the user's messages.
 - **The skill** says that a later session in the same project keeps the same record, and what to do when the gate reports `record: BEHIND`.
 
