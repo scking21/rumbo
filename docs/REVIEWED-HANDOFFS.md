@@ -80,7 +80,7 @@ The Codex helper accepts the same option. Supply the paths from the owner's curr
 
 ### Binding a reviewed edition
 
-A publisher can revise a CSV without changing its filename, and the new edition may even contain the same number. When the task requires a particular edition, pass one JSON object to `--expect-cited-value`. The receipt can also pin the treatment of a blank cell with the optional `blank_policy` field. Get the digest, publisher URL and edition from the source the caller independently reviewed. Keep that receipt outside the submitted outcome. A caller who has only the filenames can still use the shorter path form.
+A publisher can revise a CSV without changing its filename, and the new edition may even contain the same number. When the task requires a particular edition, pass one JSON object to `--expect-cited-value`. The receipt can also pin the treatment of a blank cell with the optional `blank_policy` field. Get the digest, publisher URL and edition from the source the caller independently reviewed. Read the already-named source directly when it is available and retain its verified digest across worker retries. Keep that receipt outside the submitted outcome. A caller who has only the filenames can still use the shorter path form.
 
 ```json
 {
