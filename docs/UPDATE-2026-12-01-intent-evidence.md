@@ -51,3 +51,18 @@ The first campaign ran 586 serial batches on 46,257 distinct records. Successful
 The timed runs used deterministic renderers. The separate blinded readings evaluated model choices. Results here describe the published fixtures and do not establish a population-wide accuracy multiplier.
 
 For byte-for-byte historical replay, check out the referenced study revision in a separate directory. The original compact-handoff commit is `87880035124978e711ac28a1fde6a4bd55b64a6f`. The correction-study commit is `ca5aace4b293b45745147ad058ae0d970c709917`. The five-way study used the historical record runtime with SHA-256 `f9c09ed8faa1b4657fef85a790ed95adda01c1664ece260542d5fa2ed8142f9a`. Use the linked study commit for that experiment and this update's checkout for the integrated lookup tests. To regenerate the hard-case freeze manifest itself, copy the frozen `fixtures/hard_cases.py` and `fixtures/hard-design.md` into a temporary directory, name the second file `design.md`, then compare the script’s output with `fixtures/hard-freeze.json`.
+
+### Replaying from a source ZIP or a fresh clone
+
+The packaged source ZIP includes the adapter and this note. The larger experiment files are available in Git. [Product experiment and independent fixture replays](https://github.com/scking21/rumbo/tree/760bedcb3f5d01555840b8511750bbdf4099c50f/experiments/intent-lookup-validation) · [Five-way study and full checkpoint archive](https://github.com/scking21/rumbo/tree/1fea086f1e2c49a450c4b3e698b19a4b204dbda7/experiments/intent-recovery-5) · [Correction study and original answers](https://github.com/scking21/rumbo/tree/ca5aace4b293b45745147ad058ae0d970c709917/experiments/correction-reconciliation)
+
+A squash merge gives main a single commit. To reproduce earlier implementations, fetch the reviewed pull-request history from a full clone. The pull ref is maintained by GitHub independently of the contributor branch. These commands locate the combined pull request, fetch that history and check the objects needed by the replay instructions above.
+
+```sh
+pr_number=$(gh pr list --repo scking21/rumbo --head codex/rumbo-intent-update --state all --json number --jq '.[0].number')
+git fetch https://github.com/scking21/rumbo.git "refs/pull/${pr_number}/head:refs/remotes/origin/rumbo-intent-reviewed"
+for revision in 90f267d 1370ccd 271c35d 8788003 ca5aace d33efb3 1fea086
+do
+  git cat-file -e "${revision}^{commit}" || exit 1
+done
+```
