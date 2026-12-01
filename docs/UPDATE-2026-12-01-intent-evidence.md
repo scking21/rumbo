@@ -38,6 +38,10 @@ In the 14 pairs of long and opposite permission decisions, the initial bounded v
 
 [Initial evidence and primary research](INTENT-HANDOFF.md) · [Five approaches, public corpus and limits](../experiments/intent-recovery-5/README.md) · [Seven-worker study, graders and all 63 answers](../experiments/correction-reconciliation/README.md) · [Integrated CLI validation](../experiments/intent-lookup-validation/)
 
+## Product verification
+
+The strict repository suite passed all 531 tests with Chromium and optional authentication dependencies installed. The adapter suite ran 609 tests with one optional skip. The clean installed-wheel check passed 206 tests. Replaying the integrated lookup against the frozen corpus reproduced the archived per-case JSON byte for byte. The historical reader comparisons can be checked separately from the product suite using the pinned revisions below.
+
 ## Timed evidence and replay
 
 The first campaign ran 586 serial batches on 46,257 distinct records. Successful batches totaled 14,404.483 seconds. [First run](intent-evaluation/soak-results.md) · [Timestamped checkpoints](intent-evaluation/soak-batches.jsonl) · [Archived early harnesses](intent-evaluation/historical-harnesses/README.md)
