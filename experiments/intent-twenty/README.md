@@ -2,7 +2,9 @@
 
 This campaign tests whether a change in interpretation leads to the requested action or artifact under varied wording, state and competing choices. Each experiment has its own author, transparent baseline, candidate policy, case generator and exact outcome. The same public input goes to both policies. The [experiment roster](EXPERIMENTS.md) links every lane to its author, comparisons and limits. A generated seed is a trial, and repeated wording or equivalent decisions can occur across seeds.
 
-## Three-hour measurement
+## Timing protocol and hard stop
+
+The user set a hard stop of **4:00 p.m. Central on December 1, 2026** after the registered run started at **1:34:23 p.m.** on that day. The live workers close their batches early enough to archive and publish the measured evidence by the cutoff. The table will report the measured duration. The original three-hour target exceeds the time available. [Timestamped launch evidence](https://github.com/scking21/rumbo/pull/84#issuecomment-7323049905)
 
 Twenty independent Python processes run on one shared host. Each worker repeatedly generates a new case and executes both policies. The supervisor requires at least 10,800 seconds of overlapping execution and 10,800 credited seconds for every lane in a single uninterrupted campaign attempt. Setup, sleep, breaks between attempts and time spent waiting for GitHub do not count. Process CPU time is reported separately from wall time on the shared machine. A checkpoint records start and end, CPU time, first seed, number of matched predictions, error categories, public-input diversity estimate and result digest. Checkpoint chains permit independent verification. Failed or interrupted attempts remain visible.
 
