@@ -82,13 +82,17 @@ Claude Code passes every hook a `transcript_path`. When it is missing, malformed
 
 Per-session markers (`.nudged`, `.enforced`, `.prompts`, `.blocks`, `.ledger-blocks`, `.failed`, `.lastreason`, `.ledger-lastreason`, `.told`, `.empty`, `.prewrite`, `.holds`, `.norecord-held`) live in `$RUMBO_STATE_DIR` (default: the system temp directory under `rumbo/`). The directory is created private (0700, markers 0600), and a directory or marker an earlier version left readable by others is tightened on first use. A directory named by `RUMBO_STATE_DIR` is the user's choice and is resolved through any link; the shared default is not. Markers are read and written only when the directory is a real directory owned by the current user (one open to other users is closed first) and are never opened through a symlink; otherwise the count cannot be saved and the gate falls back to `STATE_UNAVAILABLE`, so another local user cannot silence the gate or redirect a write through a shared temp directory. `init` creates `.rumbo/` as 0700.
 
+### Looking up a recorded decision
+
+Use `lookup --record PATH --question TEXT` to search current decision items in a crowded record. The question view can show competing items. A reference to a former name or a historical ID can lead to several current successors through explicit replacement links. When a quote exceeds the display budget, use `lookup --record PATH --item ID` to read its complete stored wording, agent-written summary, scope and status. Exact lookup also covers historical items and reports replacement relationships. The default question budget is 1,500 characters and can be set with `--max-chars N`. The helper reads the explicit local record. A disagreement about what the user actually said requires the original conversation when available.
+
 ## Tests
 
 `python3 -m unittest discover -s tests -v` from the plugin root. Tests run the script as a subprocess in temporary directories and cover every validation code, check kind, the source check, the nudge and its once-per-session enforcement, the stop gate, and the workshop fixture in `tests/fixtures/workshop.json`.
 
 ## Packaging
 
-- `.claude-plugin/plugin.json`: name `rumbo`, version `0.3.45`, MIT; `.claude-plugin/icon.svg` is the listing icon.
+- `.claude-plugin/plugin.json`: name `rumbo`, version `0.3.46`, MIT; `.claude-plugin/icon.svg` is the listing icon.
 - `hooks/hooks.json`: `UserPromptSubmit` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/show.sh`; `SessionStart` with matcher `compact` runs the same `show.sh`, so the record is back in context right after a compaction, even in the middle of a long autonomous turn when no new prompt arrives; `PreToolUse` with matcher `Write|Edit|MultiEdit|NotebookEdit` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/pre-write.sh`; `Stop` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/stop-gate.sh`. Each is a two-line shell script that runs `record.py` against `${CLAUDE_PROJECT_DIR}/.rumbo/record.json`; the hook command itself names only a literal path inside the plugin, as the directory validator requires.
 - `skills/commitments/SKILL.md`: when and how the agent maintains the record.
 - The repository root's `.claude-plugin/marketplace.json` lists `rumbo` with source `./rumbo`.
