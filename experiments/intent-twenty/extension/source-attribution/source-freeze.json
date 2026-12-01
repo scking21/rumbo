@@ -1,0 +1,9 @@
+{
+  "frozen_utc": "2026-12-01T22:04:32.791710+00:00",
+  "file": "experiment.py",
+  "bytes": 19703,
+  "sha256": "f17eeaa9103de56b0d96bd8ccb68e4f142c7cb891df2366e9f7ac141be1e8753",
+  "primary_data": "not read by developer before freeze",
+  "development": "fixed seeds 2342 and 4862 used before freeze",
+  "interface": "batch(seed,count)"
+}

@@ -1,0 +1,7 @@
+# Sustained source-attribution comparison
+
+The paired experiment uses four policies on the same sequence of records. Its unit is the (block seed, within-block index) pair. Each block has 256 items and advances the block seed by 256, starting from 9,350,000,000. A two-second recorder pilot used a different seed namespace and is excluded. The stopping rule is the first block boundary after 4:54:30 p.m. Central. Time spent generating answers is recorded separately from wall time and process CPU time. The source hash and runner hash are recorded before the first measured block.
+
+The primary endpoints are correct action, unsupported action and unnecessary clarification. Correct-source identity on grounded actions is secondary. We preserve all registered case families and paired wins and losses for every pair of policies. Fixed template families and alternative renderings can repeat. The trial count measures executions. No generalization to production prevalence follows from raw counts.
+
+A chained index commits to the full output of every block. Every twenty seconds, the runner records family and policy totals, cumulative time and the last digest. The independent replay reproduces the first, middle and final blocks and two additional positions derived from fixed hash strings. A snapshot of the first measured block and reproducible first errors accompany the aggregate results. Before publication the author’s independent hand cases and any parser or provenance failures will remain visible.
