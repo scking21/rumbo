@@ -21,7 +21,7 @@ python3 -B experiments/intent-twenty/audit.py /tmp/rumbo-twenty-evidence/attempt
 
 The registered run uses 25-second batches, an observation at least every eight trials, and a 12-second ceiling on any observed step or checkpoint gap. Each process starts from the same monotonic gate. Trials and verification digests use a fixed Python hash seed. A worker error or a discontinuity invalidates the attempt for the three-hour result. Earlier attempts retain their own evidence and seed ranges.
 
-The run commands and verified results are added with the campaign receipt. Research code and data are confined to this directory.
+The run closed ahead of the four p.m. hard stop after 8,410.201 seconds of common execution. All twenty lanes recorded 116,705,776 paired trials. [Verified results, per-lane counts, timestamps and replay](results/README.md) Research code and data are confined to this directory.
 
 ## Independently worded inputs
 
