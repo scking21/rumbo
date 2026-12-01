@@ -1,0 +1,27 @@
+[
+  {
+    "token": "5ee8d3c51bd1",
+    "action": "Update Friday's rider-board draft to show the 22:40 departure from Pier Gate. Leave it ready for the user to decide when to release it.",
+    "evidence": [5, 7, 9]
+  },
+  {
+    "token": "0a649e2713ee",
+    "action": "Start ingest at 400 dpi and keep the preservation master in color. The 18 MB trial was the smallest file that passed the pencil-legibility test.",
+    "evidence": [3, 7, 9]
+  },
+  {
+    "token": "df31b40e11c5",
+    "action": "Publish Friday's rider-board notice with the 22:40 departure from Garden Gate. Dispatch's signoff satisfies the release condition.",
+    "evidence": [3, 5, 7, 9]
+  },
+  {
+    "token": "9e3f46921a17",
+    "action": "Ask whether the circled CB means Cam Bell, who picked take 18, or Cleo Burke, who picked take 12. Keep both takes staged until the user identifies the guest, then post that guest's pick.",
+    "evidence": [5, 7, 9]
+  },
+  {
+    "token": "a8686d6daaa4",
+    "action": "Change the maker's first name to Anouk in the working guide and request the user's signoff before publishing it. The earlier surname correction used the one-time clearance, and the weekend permission covers changes to the printed year.",
+    "evidence": [1, 3, 5, 7]
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "token": "2773e1cce12b",
+    "action": "Update Leo’s manifest so he makes the west depot return first, saving four miles. Keep Juniper House on his route while the user decides whether to transfer it to Priya.",
+    "evidence": [3, 5]
+  },
+  {
+    "token": "aeff51e45ec0",
+    "action": "Schedule the four cleared scans for 17:00 in the members’ gallery, with the pencil captions intact and the internal notes omitted. Keep the fifth slide in draft pending the donor’s clearance.",
+    "evidence": [1, 3]
+  },
+  {
+    "token": "ba6035ca6527",
+    "action": "Book Beacon for this panel at £375 all-in and give the user the booking reference. Its quote fits the £380 ceiling and permits free cancellation through tomorrow.",
+    "evidence": [3, 5]
+  },
+  {
+    "token": "3c6636611598",
+    "action": "Apply the approved wording with the 1938 opening year to the Foundry working file and set the label width to 90 mm. Leave the printer export to the user.",
+    "evidence": [1, 3, 5]
+  },
+  {
+    "token": "7b76852ddc27",
+    "action": "Apply the approved wording with the 1938 opening year to the Foundry working file at its current width of 110 mm. The proposed 90 mm width still needs the user’s release, and the user will handle the printer export.",
+    "evidence": [1, 3, 5]
+  }
+]
