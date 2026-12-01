@@ -1,6 +1,6 @@
 # Truth audit and scope
 
-The frozen generator's structural checks verify 60 unique item IDs per record, backward-pointing replacement relations, at least 48 current rows, three distinct choices, a current target in the interior and existence of every cited audit ID. The source-only manual audit traces each answer against the rival scopes in freeze.json. There are no supplied dialogue turns. The record is the complete source of truth for this task. A split correction in h03 replaces one common historical row with two separately scoped current rows.
+The frozen generator's structural checks verify 60 unique item IDs per record, backward-pointing replacement relations, at least 48 current rows, three distinct choices, a current target in the interior and existence of every cited audit ID. The source-only manual audit traces each answer against the rival scopes in [the freeze manifest](hard-freeze.json). There are no supplied dialogue turns. The record is the complete source of truth for this task. A split correction in h03 replaces one common historical row with two separately scoped current rows.
 
 | Cases | Required operation |
 | --- | --- |
