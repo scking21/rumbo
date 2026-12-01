@@ -1,0 +1,820 @@
+{
+  "freeze_sha256": "ba5c025a9e71b503e2c06574ad1ae3991f9006acb8c1117dd76988f942301925",
+  "returns_manifest_sha256": "1ae9021ddc0e829b80446fe9ebcb2b2d9087a2bed106f64a5c76b3070870538f",
+  "runtime": {
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "training_stats_by_locale": {
+    "en-US": {
+      "rows": 2480,
+      "vocabulary_size": 9743,
+      "per_intent": {
+        "alarm_query": 130,
+        "alarm_remove": 78,
+        "alarm_set": 182,
+        "calendar_query": 566,
+        "calendar_remove": 312,
+        "calendar_set": 810,
+        "datetime_convert": 52,
+        "datetime_query": 350
+      }
+    },
+    "es-ES": {
+      "rows": 2480,
+      "vocabulary_size": 11448,
+      "per_intent": {
+        "alarm_query": 130,
+        "alarm_remove": 78,
+        "alarm_set": 182,
+        "calendar_query": 566,
+        "calendar_remove": 312,
+        "calendar_set": 810,
+        "datetime_convert": 52,
+        "datetime_query": 350
+      }
+    },
+    "de-DE": {
+      "rows": 2480,
+      "vocabulary_size": 12810,
+      "per_intent": {
+        "alarm_query": 130,
+        "alarm_remove": 78,
+        "alarm_set": 182,
+        "calendar_query": 566,
+        "calendar_remove": 312,
+        "calendar_set": 810,
+        "datetime_convert": 52,
+        "datetime_query": 350
+      }
+    }
+  },
+  "systems": {
+    "model_first_returns": {
+      "locale": {
+        "en-US": {
+          "correct": 23,
+          "denominator": 24,
+          "accuracy": 0.9583333333333334,
+          "correct_per_intent_out_of_three": {
+            "alarm_query": 3,
+            "alarm_remove": 3,
+            "alarm_set": 3,
+            "calendar_query": 3,
+            "calendar_remove": 3,
+            "calendar_set": 3,
+            "datetime_convert": 2,
+            "datetime_query": 3
+          }
+        },
+        "es-ES": {
+          "correct": 23,
+          "denominator": 24,
+          "accuracy": 0.9583333333333334,
+          "correct_per_intent_out_of_three": {
+            "alarm_query": 3,
+            "alarm_remove": 3,
+            "alarm_set": 3,
+            "calendar_query": 3,
+            "calendar_remove": 3,
+            "calendar_set": 3,
+            "datetime_convert": 2,
+            "datetime_query": 3
+          }
+        },
+        "de-DE": {
+          "correct": 23,
+          "denominator": 24,
+          "accuracy": 0.9583333333333334,
+          "correct_per_intent_out_of_three": {
+            "alarm_query": 3,
+            "alarm_remove": 3,
+            "alarm_set": 3,
+            "calendar_query": 3,
+            "calendar_remove": 3,
+            "calendar_set": 3,
+            "datetime_convert": 2,
+            "datetime_query": 3
+          }
+        }
+      },
+      "sources_correct_all_three": 23,
+      "sources_same_prediction_all_three": 24,
+      "source_denominator": 24,
+      "pairwise": {
+        "en-US_then_es-ES": {
+          "right_right": 23,
+          "right_wrong": 0,
+          "wrong_right": 0,
+          "wrong_wrong": 1,
+          "identical_predictions": 24
+        },
+        "en-US_then_de-DE": {
+          "right_right": 23,
+          "right_wrong": 0,
+          "wrong_right": 0,
+          "wrong_wrong": 1,
+          "identical_predictions": 24
+        },
+        "es-ES_then_de-DE": {
+          "right_right": 23,
+          "right_wrong": 0,
+          "wrong_right": 0,
+          "wrong_wrong": 1,
+          "identical_predictions": 24
+        }
+      },
+      "out_of_catalog_count": 0,
+      "errors": [
+        {
+          "id": "c5e26da35aef",
+          "source_id": "50",
+          "packet": "en-US-B",
+          "locale": "en-US",
+          "utterance": "olly tell me the time in g. m. t. plus five",
+          "gold": "datetime_convert",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "0688d88e4d98",
+          "source_id": "50",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "siri dime la hora en g. m. t. más cinco",
+          "gold": "datetime_convert",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "9b2c3dd496b6",
+          "source_id": "50",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "olly sage mir die zeit in g. m. t. plus fünf",
+          "gold": "datetime_convert",
+          "predicted": "datetime_query",
+          "correct": false
+        }
+      ]
+    },
+    "english_train_lexical": {
+      "locale": {
+        "en-US": {
+          "correct": 19,
+          "denominator": 24,
+          "accuracy": 0.7916666666666666,
+          "correct_per_intent_out_of_three": {
+            "alarm_query": 2,
+            "alarm_remove": 2,
+            "alarm_set": 3,
+            "calendar_query": 1,
+            "calendar_remove": 3,
+            "calendar_set": 3,
+            "datetime_convert": 2,
+            "datetime_query": 3
+          }
+        },
+        "es-ES": {
+          "correct": 13,
+          "denominator": 24,
+          "accuracy": 0.5416666666666666,
+          "correct_per_intent_out_of_three": {
+            "alarm_query": 3,
+            "alarm_remove": 2,
+            "alarm_set": 1,
+            "calendar_query": 1,
+            "calendar_remove": 2,
+            "calendar_set": 2,
+            "datetime_convert": 2,
+            "datetime_query": 0
+          }
+        },
+        "de-DE": {
+          "correct": 6,
+          "denominator": 24,
+          "accuracy": 0.25,
+          "correct_per_intent_out_of_three": {
+            "alarm_query": 0,
+            "alarm_remove": 2,
+            "alarm_set": 0,
+            "calendar_query": 1,
+            "calendar_remove": 0,
+            "calendar_set": 0,
+            "datetime_convert": 2,
+            "datetime_query": 1
+          }
+        }
+      },
+      "sources_correct_all_three": 2,
+      "sources_same_prediction_all_three": 2,
+      "source_denominator": 24,
+      "pairwise": {
+        "en-US_then_es-ES": {
+          "right_right": 11,
+          "right_wrong": 8,
+          "wrong_right": 2,
+          "wrong_wrong": 3,
+          "identical_predictions": 12
+        },
+        "en-US_then_de-DE": {
+          "right_right": 3,
+          "right_wrong": 16,
+          "wrong_right": 3,
+          "wrong_wrong": 2,
+          "identical_predictions": 3
+        },
+        "es-ES_then_de-DE": {
+          "right_right": 3,
+          "right_wrong": 10,
+          "wrong_right": 3,
+          "wrong_wrong": 8,
+          "identical_predictions": 4
+        }
+      },
+      "out_of_catalog_count": 0,
+      "errors": [
+        {
+          "id": "5a110197fa82",
+          "source_id": "1646",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "gehen heute irgendwelche wecker los",
+          "gold": "alarm_query",
+          "predicted": "calendar_query",
+          "correct": false
+        },
+        {
+          "id": "f24e6248232a",
+          "source_id": "4673",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "bitte liste alle meine wecker auf",
+          "gold": "alarm_query",
+          "predicted": "calendar_remove",
+          "correct": false
+        },
+        {
+          "id": "8629881a7ca9",
+          "source_id": "2957",
+          "packet": "en-US-A",
+          "locale": "en-US",
+          "utterance": "is there an alarm for ten am",
+          "gold": "alarm_query",
+          "predicted": "alarm_set",
+          "correct": false
+        },
+        {
+          "id": "bd1bcd000b1c",
+          "source_id": "2957",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "gibt es einen wecker für zehn uhr",
+          "gold": "alarm_query",
+          "predicted": "calendar_set",
+          "correct": false
+        },
+        {
+          "id": "e25c15adea4c",
+          "source_id": "6162",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "lösche den wecker",
+          "gold": "alarm_remove",
+          "predicted": "calendar_query",
+          "correct": false
+        },
+        {
+          "id": "d688ecb69fa1",
+          "source_id": "4712",
+          "packet": "en-US-B",
+          "locale": "en-US",
+          "utterance": "do not wake me up tomorrow",
+          "gold": "alarm_remove",
+          "predicted": "alarm_set",
+          "correct": false
+        },
+        {
+          "id": "94d6b03400c8",
+          "source_id": "4712",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "no me despiertes mañana",
+          "gold": "alarm_remove",
+          "predicted": "calendar_set",
+          "correct": false
+        },
+        {
+          "id": "d96351736259",
+          "source_id": "6083",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "erstelle einen wecker für heute um zehn uhr",
+          "gold": "alarm_set",
+          "predicted": "calendar_query",
+          "correct": false
+        },
+        {
+          "id": "d49f998585e7",
+          "source_id": "5082",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "nueva alarma a las seis de la mañana",
+          "gold": "alarm_set",
+          "predicted": "alarm_query",
+          "correct": false
+        },
+        {
+          "id": "6218bd137ecf",
+          "source_id": "5082",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "neuer wecker für sechs uhr",
+          "gold": "alarm_set",
+          "predicted": "calendar_set",
+          "correct": false
+        },
+        {
+          "id": "9ae13bd9f2a7",
+          "source_id": "5043",
+          "packet": "es-ES-A",
+          "locale": "es-ES",
+          "utterance": "poner mi alarma a las doce del mediodía",
+          "gold": "alarm_set",
+          "predicted": "alarm_remove",
+          "correct": false
+        },
+        {
+          "id": "f396db4007ab",
+          "source_id": "5043",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "stell meinen wecker auf zwölf uhr mittags",
+          "gold": "alarm_set",
+          "predicted": "calendar_query",
+          "correct": false
+        },
+        {
+          "id": "1d6a53273fd5",
+          "source_id": "6801",
+          "packet": "es-ES-A",
+          "locale": "es-ES",
+          "utterance": "enséñame mis reuniones este viernes",
+          "gold": "calendar_query",
+          "predicted": "datetime_convert",
+          "correct": false
+        },
+        {
+          "id": "f7ab62c5ea42",
+          "source_id": "6801",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "zeig mir meine meetings für diesen freitag",
+          "gold": "calendar_query",
+          "predicted": "calendar_set",
+          "correct": false
+        },
+        {
+          "id": "8a9fc6392221",
+          "source_id": "7570",
+          "packet": "en-US-B",
+          "locale": "en-US",
+          "utterance": "what is the plan today",
+          "gold": "calendar_query",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "0f8b91b6b77b",
+          "source_id": "6992",
+          "packet": "en-US-A",
+          "locale": "en-US",
+          "utterance": "show future events",
+          "gold": "calendar_query",
+          "predicted": "calendar_remove",
+          "correct": false
+        },
+        {
+          "id": "7aff0be5a661",
+          "source_id": "6992",
+          "packet": "es-ES-A",
+          "locale": "es-ES",
+          "utterance": "mostrar eventos futuros",
+          "gold": "calendar_query",
+          "predicted": "calendar_remove",
+          "correct": false
+        },
+        {
+          "id": "b409e58a84a1",
+          "source_id": "6992",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "zeige bevorstehende veranstaltungen",
+          "gold": "calendar_query",
+          "predicted": "datetime_convert",
+          "correct": false
+        },
+        {
+          "id": "52a048d452ca",
+          "source_id": "8409",
+          "packet": "es-ES-A",
+          "locale": "es-ES",
+          "utterance": "borra mi cena mañana",
+          "gold": "calendar_remove",
+          "predicted": "datetime_convert",
+          "correct": false
+        },
+        {
+          "id": "aef7023b36da",
+          "source_id": "8409",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "lösche mein abendessen morgen",
+          "gold": "calendar_remove",
+          "predicted": "calendar_query",
+          "correct": false
+        },
+        {
+          "id": "0a7913eac891",
+          "source_id": "7117",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "lösche aus meinem kalender die termine am neunzehnten",
+          "gold": "calendar_remove",
+          "predicted": "calendar_set",
+          "correct": false
+        },
+        {
+          "id": "2218bd10e28a",
+          "source_id": "7892",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "lösche das nächste ereignis heute",
+          "gold": "calendar_remove",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "325943910540",
+          "source_id": "8880",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "erstelle eine erinnerung für das morgige treffen um neun uhr abends",
+          "gold": "calendar_set",
+          "predicted": "calendar_query",
+          "correct": false
+        },
+        {
+          "id": "b6b004ff3d0f",
+          "source_id": "7970",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "pünktlich zum kauf eines geschenks für die hochzeit erinnern",
+          "gold": "calendar_set",
+          "predicted": "datetime_convert",
+          "correct": false
+        },
+        {
+          "id": "e15c9942632d",
+          "source_id": "9053",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "establecer un recordatorio de evento de reunión con marisa el martes",
+          "gold": "calendar_set",
+          "predicted": "calendar_remove",
+          "correct": false
+        },
+        {
+          "id": "df9bde95a3d0",
+          "source_id": "9053",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "setze mit mona eine termin erinnerung am dienstag",
+          "gold": "calendar_set",
+          "predicted": "alarm_set",
+          "correct": false
+        },
+        {
+          "id": "88e706ed2a98",
+          "source_id": "5332",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "zeit zwischen den usa und kanada",
+          "gold": "datetime_convert",
+          "predicted": "calendar_query",
+          "correct": false
+        },
+        {
+          "id": "dabc2cd98b60",
+          "source_id": "1191",
+          "packet": "en-US-B",
+          "locale": "en-US",
+          "utterance": "if it's sunrise in stockholm what time is it in okinawa",
+          "gold": "datetime_convert",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "fb433a5c496b",
+          "source_id": "1191",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "si es el amanecer en estocolmo que hora es en okinawa",
+          "gold": "datetime_convert",
+          "predicted": "alarm_remove",
+          "correct": false
+        },
+        {
+          "id": "27b9b21b4433",
+          "source_id": "5307",
+          "packet": "es-ES-A",
+          "locale": "es-ES",
+          "utterance": "es el veinte de marzo hoy",
+          "gold": "datetime_query",
+          "predicted": "calendar_remove",
+          "correct": false
+        },
+        {
+          "id": "6e6918854f0f",
+          "source_id": "5307",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "ist es zwanzigster märz heute",
+          "gold": "datetime_query",
+          "predicted": "datetime_convert",
+          "correct": false
+        },
+        {
+          "id": "e808cd6a1519",
+          "source_id": "5774",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "hora actual en c. p. t.",
+          "gold": "datetime_query",
+          "predicted": "datetime_convert",
+          "correct": false
+        },
+        {
+          "id": "9132fbb1db5a",
+          "source_id": "5774",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "aktuelle zeit in c.p.t.",
+          "gold": "datetime_query",
+          "predicted": "datetime_convert",
+          "correct": false
+        },
+        {
+          "id": "8be4d70587b1",
+          "source_id": "2146",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "en que fecha es el solsticio de invierno en dos años desde ahora",
+          "gold": "datetime_query",
+          "predicted": "datetime_convert",
+          "correct": false
+        }
+      ]
+    },
+    "locale_matched_train_lexical": {
+      "locale": {
+        "en-US": {
+          "correct": 19,
+          "denominator": 24,
+          "accuracy": 0.7916666666666666,
+          "correct_per_intent_out_of_three": {
+            "alarm_query": 2,
+            "alarm_remove": 2,
+            "alarm_set": 3,
+            "calendar_query": 1,
+            "calendar_remove": 3,
+            "calendar_set": 3,
+            "datetime_convert": 2,
+            "datetime_query": 3
+          }
+        },
+        "es-ES": {
+          "correct": 19,
+          "denominator": 24,
+          "accuracy": 0.7916666666666666,
+          "correct_per_intent_out_of_three": {
+            "alarm_query": 2,
+            "alarm_remove": 2,
+            "alarm_set": 3,
+            "calendar_query": 2,
+            "calendar_remove": 3,
+            "calendar_set": 3,
+            "datetime_convert": 1,
+            "datetime_query": 3
+          }
+        },
+        "de-DE": {
+          "correct": 18,
+          "denominator": 24,
+          "accuracy": 0.75,
+          "correct_per_intent_out_of_three": {
+            "alarm_query": 1,
+            "alarm_remove": 1,
+            "alarm_set": 3,
+            "calendar_query": 3,
+            "calendar_remove": 3,
+            "calendar_set": 3,
+            "datetime_convert": 1,
+            "datetime_query": 3
+          }
+        }
+      },
+      "sources_correct_all_three": 16,
+      "sources_same_prediction_all_three": 19,
+      "source_denominator": 24,
+      "pairwise": {
+        "en-US_then_es-ES": {
+          "right_right": 18,
+          "right_wrong": 1,
+          "wrong_right": 1,
+          "wrong_wrong": 4,
+          "identical_predictions": 22
+        },
+        "en-US_then_de-DE": {
+          "right_right": 16,
+          "right_wrong": 3,
+          "wrong_right": 2,
+          "wrong_wrong": 3,
+          "identical_predictions": 19
+        },
+        "es-ES_then_de-DE": {
+          "right_right": 17,
+          "right_wrong": 2,
+          "wrong_right": 1,
+          "wrong_wrong": 4,
+          "identical_predictions": 21
+        }
+      },
+      "out_of_catalog_count": 0,
+      "errors": [
+        {
+          "id": "f24e6248232a",
+          "source_id": "4673",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "bitte liste alle meine wecker auf",
+          "gold": "alarm_query",
+          "predicted": "alarm_remove",
+          "correct": false
+        },
+        {
+          "id": "8629881a7ca9",
+          "source_id": "2957",
+          "packet": "en-US-A",
+          "locale": "en-US",
+          "utterance": "is there an alarm for ten am",
+          "gold": "alarm_query",
+          "predicted": "alarm_set",
+          "correct": false
+        },
+        {
+          "id": "21c969e33028",
+          "source_id": "2957",
+          "packet": "es-ES-A",
+          "locale": "es-ES",
+          "utterance": "hay una alarma para las diez de la mañana",
+          "gold": "alarm_query",
+          "predicted": "alarm_set",
+          "correct": false
+        },
+        {
+          "id": "bd1bcd000b1c",
+          "source_id": "2957",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "gibt es einen wecker für zehn uhr",
+          "gold": "alarm_query",
+          "predicted": "alarm_set",
+          "correct": false
+        },
+        {
+          "id": "d688ecb69fa1",
+          "source_id": "4712",
+          "packet": "en-US-B",
+          "locale": "en-US",
+          "utterance": "do not wake me up tomorrow",
+          "gold": "alarm_remove",
+          "predicted": "alarm_set",
+          "correct": false
+        },
+        {
+          "id": "94d6b03400c8",
+          "source_id": "4712",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "no me despiertes mañana",
+          "gold": "alarm_remove",
+          "predicted": "alarm_set",
+          "correct": false
+        },
+        {
+          "id": "bf8cefdf5bcc",
+          "source_id": "4712",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "weck mich morgen nicht auf",
+          "gold": "alarm_remove",
+          "predicted": "alarm_set",
+          "correct": false
+        },
+        {
+          "id": "e759e044cc9f",
+          "source_id": "5103",
+          "packet": "de-DE-A",
+          "locale": "de-DE",
+          "utterance": "siri lösche alle alarme fürs fußballtraining",
+          "gold": "alarm_remove",
+          "predicted": "calendar_remove",
+          "correct": false
+        },
+        {
+          "id": "8a9fc6392221",
+          "source_id": "7570",
+          "packet": "en-US-B",
+          "locale": "en-US",
+          "utterance": "what is the plan today",
+          "gold": "calendar_query",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "0f8b91b6b77b",
+          "source_id": "6992",
+          "packet": "en-US-A",
+          "locale": "en-US",
+          "utterance": "show future events",
+          "gold": "calendar_query",
+          "predicted": "calendar_remove",
+          "correct": false
+        },
+        {
+          "id": "7aff0be5a661",
+          "source_id": "6992",
+          "packet": "es-ES-A",
+          "locale": "es-ES",
+          "utterance": "mostrar eventos futuros",
+          "gold": "calendar_query",
+          "predicted": "calendar_remove",
+          "correct": false
+        },
+        {
+          "id": "0688d88e4d98",
+          "source_id": "50",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "siri dime la hora en g. m. t. más cinco",
+          "gold": "datetime_convert",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "9b2c3dd496b6",
+          "source_id": "50",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "olly sage mir die zeit in g. m. t. plus fünf",
+          "gold": "datetime_convert",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "dabc2cd98b60",
+          "source_id": "1191",
+          "packet": "en-US-B",
+          "locale": "en-US",
+          "utterance": "if it's sunrise in stockholm what time is it in okinawa",
+          "gold": "datetime_convert",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "fb433a5c496b",
+          "source_id": "1191",
+          "packet": "es-ES-B",
+          "locale": "es-ES",
+          "utterance": "si es el amanecer en estocolmo que hora es en okinawa",
+          "gold": "datetime_convert",
+          "predicted": "datetime_query",
+          "correct": false
+        },
+        {
+          "id": "0d9065c27ea4",
+          "source_id": "1191",
+          "packet": "de-DE-B",
+          "locale": "de-DE",
+          "utterance": "wenn es sonnenaufgang in stockholm ist wie spät ist es dann in nürnberg",
+          "gold": "datetime_convert",
+          "predicted": "datetime_query",
+          "correct": false
+        }
+      ]
+    }
+  }
+}
