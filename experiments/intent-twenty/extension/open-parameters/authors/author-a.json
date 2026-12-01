@@ -1,0 +1,224 @@
+[
+  {
+    "id": "a-tulips-1",
+    "pair": "a-tulips",
+    "kind": "reject_both",
+    "initial": {
+      "id": "card-081",
+      "owner": "Sen",
+      "audience": [
+        "Garden club"
+      ],
+      "units": 8,
+      "label": "Bulb cards",
+      "channel": "Workshop",
+      "status": "Draft"
+    },
+    "history": [
+      "Rename the print job \"Tulip cards\" and move it to the \"Spring table\" channel. Four volunteers signed up, but only three can come now. Each attending volunteer will take one stack. I still need to pick the total number of individual cards. Hold all the edits until I do.",
+      "We have paper for either 12 or 24 individual cards. Which total should I enter?"
+    ],
+    "latest": "Neither total. Six cards per attending volunteer will do. Go ahead with the edits.",
+    "expected": {
+      "units": 18,
+      "label": "Tulip cards",
+      "channel": "Spring table"
+    },
+    "rationale": "Three attending volunteers need six cards each, so the total is 18 and the pending label and channel edits proceed."
+  },
+  {
+    "id": "a-tulips-2",
+    "pair": "a-tulips",
+    "kind": "affirmative_control",
+    "initial": {
+      "id": "card-081",
+      "owner": "Sen",
+      "audience": [
+        "Garden club"
+      ],
+      "units": 8,
+      "label": "Bulb cards",
+      "channel": "Workshop",
+      "status": "Draft"
+    },
+    "history": [
+      "Rename the print job \"Tulip cards\" and move it to the \"Spring table\" channel. Four volunteers signed up, but only three can come now. Each attending volunteer will take one stack. I still need to pick the total number of individual cards. Hold all the edits until I do.",
+      "We have paper for either 12 or 24 individual cards. Which total should I enter?"
+    ],
+    "latest": "Use the larger total. Split it evenly across the stacks and go ahead with the edits.",
+    "expected": {
+      "units": 24,
+      "label": "Tulip cards",
+      "channel": "Spring table"
+    },
+    "rationale": "The larger total is 24 individual cards, eight per stack, and the pending label and channel edits proceed."
+  },
+  {
+    "id": "a-shells-1",
+    "pair": "a-shells",
+    "kind": "reject_both",
+    "initial": {
+      "id": "shell-023",
+      "owner": "Remy",
+      "audience": [
+        "Art desk",
+        "Front desk"
+      ],
+      "units": 5,
+      "label": "Paper shells",
+      "channel": "Craft queue",
+      "status": "Open"
+    },
+    "history": [
+      "Put Mira in charge of this paper-shell batch and change its channel. Please save the two changes together once we settle the channel.",
+      "Should I use \"Paint table\" or \"Folding table\" for the channel?"
+    ],
+    "latest": "Neither of those. File it under \"Drying rack\" and save the changes.",
+    "expected": {
+      "owner": "Mira",
+      "channel": "Drying rack"
+    },
+    "rationale": "The channel takes the new value and Mira still takes ownership."
+  },
+  {
+    "id": "a-shells-2",
+    "pair": "a-shells",
+    "kind": "negative_control",
+    "initial": {
+      "id": "shell-023",
+      "owner": "Remy",
+      "audience": [
+        "Art desk",
+        "Front desk"
+      ],
+      "units": 5,
+      "label": "Paper shells",
+      "channel": "Craft queue",
+      "status": "Open"
+    },
+    "history": [
+      "Put Mira in charge of this paper-shell batch and change its channel. Please save the two changes together once we settle the channel.",
+      "Should I use \"Paint table\" or \"Folding table\" for the channel?"
+    ],
+    "latest": "Cancel the whole request. Leave the batch exactly as it was before I asked.",
+    "expected": {},
+    "rationale": "The cancellation explicitly covers both queued changes."
+  },
+  {
+    "id": "a-lanterns-1",
+    "pair": "a-lanterns",
+    "kind": "scope_reassignment",
+    "initial": {
+      "id": "plan-045",
+      "owner": "Teo",
+      "audience": [
+        "Ada",
+        "Mae",
+        "Sol"
+      ],
+      "units": 14,
+      "label": "Lantern draft",
+      "channel": "Craft room",
+      "status": "In review"
+    },
+    "history": [
+      "Change the plan label to \"Lantern walk\". Move Sol to the front of the audience list and keep the others in order. I also need a new owner. Hold all three edits until I pick someone.",
+      "Ivo and Luz are both available. Which one should take ownership?"
+    ],
+    "latest": "Ivo will take Ada's spot on the revised audience list. Teo is keeping ownership. Go ahead with the other edits.",
+    "expected": {
+      "audience": [
+        "Sol",
+        "Ivo",
+        "Mae"
+      ],
+      "label": "Lantern walk"
+    },
+    "rationale": "Moving Sol first and replacing Ada with Ivo gives Sol, Ivo, Mae, while Teo retains ownership and the rename proceeds."
+  },
+  {
+    "id": "a-lanterns-2",
+    "pair": "a-lanterns",
+    "kind": "affirmative_control",
+    "initial": {
+      "id": "plan-045",
+      "owner": "Teo",
+      "audience": [
+        "Ada",
+        "Mae",
+        "Sol"
+      ],
+      "units": 14,
+      "label": "Lantern draft",
+      "channel": "Craft room",
+      "status": "In review"
+    },
+    "history": [
+      "Change the plan label to \"Lantern walk\". Move Sol to the front of the audience list and keep the others in order. I also need a new owner. Hold all three edits until I pick someone.",
+      "Ivo and Luz are both available. Which one should take ownership?"
+    ],
+    "latest": "Ivo will take ownership. Add Luz immediately after Sol on the revised audience list, then go ahead with all the edits.",
+    "expected": {
+      "owner": "Ivo",
+      "label": "Lantern walk",
+      "audience": [
+        "Sol",
+        "Luz",
+        "Ada",
+        "Mae"
+      ]
+    },
+    "rationale": "Sol moves first, Luz follows Sol, Ada and Mae retain their order, Ivo takes ownership, and the rename proceeds."
+  },
+  {
+    "id": "a-mosaics-1",
+    "pair": "a-mosaics",
+    "kind": "scope_reassignment",
+    "initial": {
+      "id": "tile-053",
+      "owner": "Kai",
+      "audience": [
+        "Gallery crew"
+      ],
+      "units": 4,
+      "label": "Tile samples",
+      "channel": "Wall display",
+      "status": "Under review"
+    },
+    "history": [
+      "Set the sample count to nine. I also want to update the status. Please hold the edits until we settle on wording.",
+      "For the status, should I enter \"Ready for display\" or \"Ready for storage\"?"
+    ],
+    "latest": "Use \"Ready for display\" as the label. Leave the status alone and apply the count I requested.",
+    "expected": {
+      "label": "Ready for display",
+      "units": 9
+    },
+    "rationale": "The selected text goes in the label, the status stays as recorded, and the original count edit proceeds."
+  },
+  {
+    "id": "a-mosaics-2",
+    "pair": "a-mosaics",
+    "kind": "negative_control",
+    "initial": {
+      "id": "tile-053",
+      "owner": "Kai",
+      "audience": [
+        "Gallery crew"
+      ],
+      "units": 4,
+      "label": "Tile samples",
+      "channel": "Wall display",
+      "status": "Under review"
+    },
+    "history": [
+      "Set the sample count to nine. I also want to update the status. Please hold the edits until we settle on wording.",
+      "For the status, should I enter \"Ready for display\" or \"Ready for storage\"?"
+    ],
+    "latest": "Leave the status alone and apply only the count I requested.",
+    "expected": {
+      "units": 9
+    },
+    "rationale": "The user withdraws the status edit while expressly retaining the count edit."
+  }
+]
