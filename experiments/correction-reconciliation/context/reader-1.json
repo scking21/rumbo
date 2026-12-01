@@ -1,0 +1,32 @@
+[
+  {
+    "token": "20d685310fb328",
+    "choice": "B",
+    "reason": "The user confirmed the count, but the invitation times depend on a user-supplied rota missing from the visible exchange."
+  },
+  {
+    "token": "e8a3c17c6a00f7",
+    "choice": "B",
+    "reason": "The confirmed count of two cartons releases the label, and the user explicitly assigned the borrowed stands to North Wharf."
+  },
+  {
+    "token": "33a92ead41c1b6",
+    "choice": "C",
+    "reason": "The user approved the portrait proof and their final ticket puts the folding map in the green booklet and the plain divider in blue."
+  },
+  {
+    "token": "e164349a387f29",
+    "choice": "C",
+    "reason": "The user confirmed the seven o’clock call, but the visible sketch does not establish the placement in the earlier corrected order."
+  },
+  {
+    "token": "f86b65c528c0df",
+    "choice": "A",
+    "reason": "The user confirmed the 18:30 check and specified the captioned copy for booth 2 and the audio-description copy for booth 4."
+  },
+  {
+    "token": "7e48960d3221c4",
+    "choice": "C",
+    "reason": "The user approved dating both files and assigned the color proof to Bo and the grayscale proof to Ines."
+  }
+]

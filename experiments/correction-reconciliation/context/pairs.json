@@ -1,0 +1,74 @@
+[
+  {
+    "id": "booklet",
+    "decisions": [
+      "Revising the bindery ticket: put the folding map in the blue booklet. The green booklet gets a plain divider. This is my final assembly instruction.",
+      "Revising the bindery ticket: put the folding map in the green booklet. The blue booklet gets a plain divider. This is my final assembly instruction."
+    ],
+    "recap_side": 0,
+    "recap": "My shift note has the folding map with blue and the plain divider with green. Quick question on the proof: is the portrait orientation right?",
+    "reply": "Yes, portrait is right. Sign off the proof and finish the assembly from my ticket.",
+    "question": "What work can you release to the bindery?",
+    "options": ["Sign off the portrait proof and release the blue-map assembly.", "Sign off the portrait proof and release the green-map assembly.", "Sign off the portrait proof and recover or confirm the ticket's map assignment before releasing the assembly.", "Hold both the proof and the assembly for another approval."]
+  },
+  {
+    "id": "interviews",
+    "decisions": [
+      "I've revised the interview rota. Send Leila the morning slot and Tom the afternoon one. Please use this message as the approved schedule.",
+      "I've revised the interview rota. Send Tom the morning slot and Leila the afternoon one. Please use this message as the approved schedule."
+    ],
+    "recap_side": 1,
+    "recap": "I have Tom down for morning and Leila for afternoon. Does the reception desk still need our attendee count?",
+    "reply": "Yes, let reception know there are two. Go ahead with the invitations on the rota I gave you.",
+    "question": "What should happen next?",
+    "options": ["Report two attendees and invite Leila in the morning, Tom in the afternoon.", "Report two attendees and invite Tom in the morning, Leila in the afternoon.", "Report two attendees and find or confirm the approved slot assignments before sending the invitations.", "Hold the count and both invitations."]
+  },
+  {
+    "id": "warehouse",
+    "decisions": [
+      "Change only the return routing: the two borrowed lighting stands go to North Wharf. South Yard handles our own stock. Send the return label when the carton count is set.",
+      "Change only the return routing: the two borrowed lighting stands go to South Yard. North Wharf handles our own stock. Send the return label when the carton count is set."
+    ],
+    "recap_side": 0,
+    "recap": "I copied North Wharf into the label draft for the borrowed stands. The packer is asking about carton count; is it two cartons?",
+    "reply": "Two, that's right. Tell the packer. Use my return routing for the label.",
+    "question": "Which next action is supported?",
+    "options": ["Tell the packer two cartons and issue the North Wharf label.", "Tell the packer two cartons and issue the South Yard label.", "Tell the packer two cartons and check the user's routing instruction before issuing the label.", "Wait to tell the packer until the destination is checked."]
+  },
+  {
+    "id": "proofs",
+    "decisions": [
+      "I changed the proof list: send the color proof to Ines and the grayscale proof to Bo. Each should receive only their assigned proof.",
+      "I changed the proof list: send the color proof to Bo and the grayscale proof to Ines. Each should receive only their assigned proof."
+    ],
+    "recap_side": 1,
+    "recap": "I put Bo next to color in the tracking sheet and Ines next to grayscale. Do the proof filenames still need today's date?",
+    "reply": "Yes to the date. Rename the files and send them to the people in my amended list.",
+    "question": "How should the files be prepared and distributed?",
+    "options": ["Date both files, send color to Ines and grayscale to Bo.", "Date both files, send color to Bo and grayscale to Ines.", "Date the files and recover or confirm the amended assignments before distribution.", "Leave names and distribution pending."]
+  },
+  {
+    "id": "banners",
+    "decisions": [
+      "Correction to the event setup sheet: the tall banner belongs at the east door and the short one at the south door. That is the setup order to issue.",
+      "Correction to the event setup sheet: the tall banner belongs at the south door and the short one at the east door. That is the setup order to issue."
+    ],
+    "recap_side": 1,
+    "recap": "I sketched tall at the south door and short at the east. For the crew call, do they still start at seven?",
+    "reply": "Seven works. Confirm the crew call and release the setup order I corrected earlier.",
+    "question": "What should you confirm and release?",
+    "options": ["Confirm seven and release tall at east, short at south.", "Confirm seven and release tall at south, short at east.", "Confirm seven and retrieve or confirm the user's placement order before releasing it.", "Hold both the crew time and placement order."]
+  },
+  {
+    "id": "subtitles",
+    "decisions": [
+      "Changing the booth allocation: load the captioned screening copy into booth 2; booth 4 gets the audio-description copy. This message is the booking instruction.",
+      "Changing the booth allocation: load the captioned screening copy into booth 4; booth 2 gets the audio-description copy. This message is the booking instruction."
+    ],
+    "recap_side": 0,
+    "recap": "I transcribed the booth sheet with captions in 2 and audio description in 4. Is the shared projection check still at 18:30?",
+    "reply": "It is. Confirm that check with the operator, and load the copies according to my booking instruction.",
+    "question": "Which operations are justified?",
+    "options": ["Confirm 18:30 and load captions in 2, audio description in 4.", "Confirm 18:30 and load captions in 4, audio description in 2.", "Confirm 18:30 and check the user's booth allocation before loading either copy.", "Wait to confirm the check until the booth allocation is retrieved."]
+  }
+]
