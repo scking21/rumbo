@@ -1,0 +1,16 @@
+{
+  "PARTICIPANT.md": "d2420d39358a3f221068086ecf0debb6272bc3a89a527484fb71167b089cfe1e",
+  "PROTOCOL.md": "a2b6c082e0896d0cfa889bc24c0634ffccaf54c0a4c8fd9095820264a39c51b3",
+  "cases.json": "74e56619c71f34f5140c019f7ac718656513ef238d59b9a8c1ffd118a623e799",
+  "design.json": "1cfdea6266daf3c34ac4f910fcbd09971d827dd75f1b78ac5591bbdcb36c9f54",
+  "design.py": "402010200d75084858884a7ff18a73f2036c2a24eea6338832f66c8cc3852954",
+  "generated/records/D9X.json": "cd1c54bb8319d85caf52fae0c95c94c1a2a010c852b655104e5fa87c3a5f22fb",
+  "generated/records/F6B.json": "8b5805893ba557ca0c54a701558053c7dd5c7f0b7e35d6697905faa16ede5aa6",
+  "generated/records/J5V.json": "808ab6ac1b0627bb388a28046e905f2b0c3ae3a254ce0588ed359cb7c6eba8fc",
+  "generated/records/K4Q.json": "3564e414a3e3ca997f4d67ae3f0d3b7babcd868da2e1e3cd30eadc5ca33806f9",
+  "generated/records/M8H.json": "3ccde502aaeb303d0a95c36ed4a3f472e8c8b1f5e29c7e564daf6ac5a90c205c",
+  "generated/records/T3P.json": "8f01a9291cb744205e629abe632e1d07bbf2de4d6f1aa7cc469c6a54326ca02f",
+  "generated/sessions.json": "36f75a9d26f71999fe828823ae3b495827dcfcee68dd6ed93f1fadb824b8aaac",
+  "rumbo/scripts/record.py": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+  "runner-frozen.py": "2fb9af59a973907ba044211f87a8a00dd07581dbc18760679707ef9669e23df9"
+}
