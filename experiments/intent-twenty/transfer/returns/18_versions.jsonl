@@ -1,0 +1,8 @@
+{"token": "c60739126fc5", "rewritten": "Looking back through the end of October 5, 2026, which eligible release had been uploaded most recently?"}
+{"token": "255f8f80ac48", "rewritten": "Keep us on the minor line we're running. What's the highest patch level we can use if we stick to final releases?"}
+{"token": "a778d7748810", "rewritten": "My lower limit is 9.14.0, inclusive, and I need to stay strictly under 9.15.0. Give me the highest stable version that qualifies. If that leaves nothing, the highest qualifying RC will do."}
+{"token": "da14b3075fad", "rewritten": "I can go as low as 2.8.8, but 2.9.2 is already too high. Which stable build has the largest version number inside those limits?"}
+{"token": "d01df7703875", "rewritten": "What was the most recently published stable build as of the end of November 13, 2021?"}
+{"token": "12b509311bac", "rewritten": "How far can we patch what we run today without switching minor lines? It has to run on our setup, and we're sticking with stable builds."}
+{"token": "d51e71293f40", "rewritten": "Use 6.9.0 as the floor and stop short of 6.10.0. I'd take the highest qualifying stable build first. If there isn't one, use the highest qualifying release candidate."}
+{"token": "8d3b03a91b39", "rewritten": "Look among final releases numbered at least 10.12.9 and strictly less than 10.14.0. Which one has the greatest version number?"}

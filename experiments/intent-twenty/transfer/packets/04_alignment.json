@@ -1,0 +1,166 @@
+[
+  {
+    "token": "4faf6e810e45",
+    "material": {
+      "request": "For this handoff, please use the following. The names are Min, Tess, Fay. The tickets are Room survey / Welcome map / Water order. Put Min on Water order; Put Tess on Room survey; Give Welcome map to Fay.",
+      "people": [
+        "Fay",
+        "Tess",
+        "Omar",
+        "Bea",
+        "Min",
+        "Dev"
+      ],
+      "tickets": [
+        "Welcome map",
+        "Lighting check",
+        "Water order",
+        "Room survey",
+        "Badge inventory",
+        "Floor plan"
+      ]
+    },
+    "rewrite_field": "request"
+  },
+  {
+    "token": "d52618c127df",
+    "material": {
+      "request": "Here is the coverage request. Assign Catering invoice, Stage layout, and Room survey to Ada, Omar, and Min.",
+      "people": [
+        "Omar",
+        "Min",
+        "Ada",
+        "Dev",
+        "Paz",
+        "Remy"
+      ],
+      "tickets": [
+        "Help desk",
+        "Room survey",
+        "Stage layout",
+        "Catering invoice"
+      ]
+    },
+    "rewrite_field": "request"
+  },
+  {
+    "token": "c27b32accd51",
+    "material": {
+      "request": "For this handoff, please use the following. Pair the owners (Jae, Eli, Kit) with the tickets (Poster proof / Help desk / Catering invoice) in the listed order, one apiece.",
+      "people": [
+        "Tess",
+        "Jae",
+        "Dev",
+        "Kit",
+        "Eli"
+      ],
+      "tickets": [
+        "Catering invoice",
+        "Help desk",
+        "Sign audit",
+        "Travel claim",
+        "Poster proof"
+      ]
+    },
+    "rewrite_field": "request"
+  },
+  {
+    "token": "3b12bbfd4309",
+    "material": {
+      "request": "Here is the coverage request. Owners: Omar, Kit, Gus. Tickets: Booth setup, Poster proof, Badge inventory. Walk the owners bottom-up and the tickets top-down.",
+      "people": [
+        "Paz",
+        "Kit",
+        "Gus",
+        "Cam",
+        "Omar"
+      ],
+      "tickets": [
+        "Badge inventory",
+        "Poster proof",
+        "Lighting check",
+        "Booth setup"
+      ]
+    },
+    "rewrite_field": "request"
+  },
+  {
+    "token": "69682145b0c7",
+    "material": {
+      "request": "Assign Guest list, Stage layout, Chair count, Floor plan, and Booth setup to Bea, Jae, and Remy, respectively.",
+      "people": [
+        "Jae",
+        "Bea",
+        "Remy",
+        "Cam",
+        "Dev"
+      ],
+      "tickets": [
+        "Water order",
+        "Floor plan",
+        "Booth setup",
+        "Help desk",
+        "Chair count",
+        "Stage layout",
+        "Guest list",
+        "Meal count"
+      ]
+    },
+    "rewrite_field": "request"
+  },
+  {
+    "token": "2d2f5af96401",
+    "material": {
+      "request": "The tickets are Booth setup and Door schedule. The people are Cam / Gus. The former ticket goes to the latter person, and the latter ticket goes to the former person.",
+      "people": [
+        "Gus",
+        "Fay",
+        "Cam"
+      ],
+      "tickets": [
+        "Travel claim",
+        "Booth setup",
+        "Door schedule"
+      ]
+    },
+    "rewrite_field": "request"
+  },
+  {
+    "token": "f82ff7a8c4dd",
+    "material": {
+      "request": "Both Bea and Leo should own every ticket listed here: Help desk, Floor plan, Bus roster.",
+      "people": [
+        "Bea",
+        "Leo",
+        "Gus"
+      ],
+      "tickets": [
+        "Door schedule",
+        "Floor plan",
+        "Help desk",
+        "Bus roster",
+        "Badge inventory"
+      ]
+    },
+    "rewrite_field": "request"
+  },
+  {
+    "token": "7086e1d4ec65",
+    "material": {
+      "request": "Here is the coverage request. Owners: Kit and Nia. Tickets: Room survey, Help desk. Assign one each, using their availability. Help desk ends at noon. Room survey begins after lunch. Nia leaves at noon. Kit only works afternoons.",
+      "people": [
+        "Gus",
+        "Nia",
+        "Kit"
+      ],
+      "tickets": [
+        "Bus roster",
+        "Stage layout",
+        "Room survey",
+        "Help desk",
+        "Hall booking"
+      ]
+    },
+    "rewrite_field": "request"
+  }
+]

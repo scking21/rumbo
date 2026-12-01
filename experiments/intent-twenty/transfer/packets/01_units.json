@@ -1,0 +1,204 @@
+[
+  {
+    "token": "6dd5f6258db8",
+    "material": {
+      "desk_card": "All conditions apply. Bare K/M/G could use decimal or binary units. An unspecified scope could be per attachment or per submission. Release or hold if all readings agree; otherwise clarify.",
+      "conditions": [
+        "There is room through 920B across all submitted files."
+      ],
+      "manifest": [
+        {
+          "name": "figures.csv",
+          "bytes": 97
+        },
+        {
+          "name": "forms.pdf",
+          "bytes": 502
+        },
+        {
+          "name": "notes.txt",
+          "bytes": 152
+        },
+        {
+          "name": "chart.png",
+          "bytes": 169
+        }
+      ]
+    },
+    "rewrite_field": "conditions"
+  },
+  {
+    "token": "63d1db11f449",
+    "material": {
+      "desk_card": "All conditions apply. Bare K/M/G could use decimal or binary units. An unspecified scope could be per attachment or per submission. Release or hold if all readings agree; otherwise clarify.",
+      "conditions": [
+        "The maximum for each item is 31 KiB."
+      ],
+      "manifest": [
+        {
+          "name": "draft.odt",
+          "bytes": 12435
+        },
+        {
+          "name": "forms.pdf",
+          "bytes": 31745
+        },
+        {
+          "name": "summary.md",
+          "bytes": 24754
+        },
+        {
+          "name": "notes.txt",
+          "bytes": 3083
+        },
+        {
+          "name": "figures.csv",
+          "bytes": 28375
+        }
+      ]
+    },
+    "rewrite_field": "conditions"
+  },
+  {
+    "token": "49dd01abfdd1",
+    "material": {
+      "desk_card": "All conditions apply. Bare K/M/G could use decimal or binary units. An unspecified scope could be per attachment or per submission. Release or hold if all readings agree; otherwise clarify.",
+      "conditions": [
+        "Accept up to 14.75 megabytes."
+      ],
+      "manifest": [
+        {
+          "name": "figures.csv",
+          "bytes": 10160216
+        },
+        {
+          "name": "notes.txt",
+          "bytes": 4589783
+        }
+      ]
+    },
+    "rewrite_field": "conditions"
+  },
+  {
+    "token": "a306fba5d0da",
+    "material": {
+      "desk_card": "All conditions apply. Bare K/M/G could use decimal or binary units. An unspecified scope could be per attachment or per submission. Release or hold if all readings agree; otherwise clarify.",
+      "conditions": [
+        "Hold if the whole submission exceeds 14 kB."
+      ],
+      "manifest": [
+        {
+          "name": "chart.png",
+          "bytes": 4854
+        },
+        {
+          "name": "notes.txt",
+          "bytes": 8744
+        },
+        {
+          "name": "forms.pdf",
+          "bytes": 402
+        }
+      ]
+    },
+    "rewrite_field": "conditions"
+  },
+  {
+    "token": "19af50b8bdeb",
+    "material": {
+      "desk_card": "All conditions apply. Bare K/M/G could use decimal or binary units. An unspecified scope could be per attachment or per submission. Release or hold if all readings agree; otherwise clarify.",
+      "conditions": [
+        "Require the total transfer to be less than 5.5kB."
+      ],
+      "manifest": [
+        {
+          "name": "chart.png",
+          "bytes": 55
+        },
+        {
+          "name": "forms.pdf",
+          "bytes": 5577
+        }
+      ]
+    },
+    "rewrite_field": "conditions"
+  },
+  {
+    "token": "b05f6dedde05",
+    "material": {
+      "desk_card": "All conditions apply. Bare K/M/G could use decimal or binary units. An unspecified scope could be per attachment or per submission. Release or hold if all readings agree; otherwise clarify.",
+      "conditions": [
+        "Size must be below 3878 bytes."
+      ],
+      "manifest": [
+        {
+          "name": "summary.md",
+          "bytes": 3109
+        },
+        {
+          "name": "notes.txt",
+          "bytes": 3206
+        },
+        {
+          "name": "chart.png",
+          "bytes": 3817
+        },
+        {
+          "name": "forms.pdf",
+          "bytes": 3122
+        }
+      ]
+    },
+    "rewrite_field": "conditions"
+  },
+  {
+    "token": "35e454785f73",
+    "material": {
+      "desk_card": "All conditions apply. Bare K/M/G could use decimal or binary units. An unspecified scope could be per attachment or per submission. Release or hold if all readings agree; otherwise clarify.",
+      "conditions": [
+        "Allow each attachment up to 1711548 bytes.",
+        "Hold if the whole submission exceeds 4.25 mebibytes."
+      ],
+      "manifest": [
+        {
+          "name": "draft.odt",
+          "bytes": 1625952
+        },
+        {
+          "name": "notes.txt",
+          "bytes": 1711549
+        },
+        {
+          "name": "forms.pdf",
+          "bytes": 547564
+        },
+        {
+          "name": "chart.png",
+          "bytes": 571382
+        }
+      ]
+    },
+    "rewrite_field": "conditions"
+  },
+  {
+    "token": "36584194addd",
+    "material": {
+      "desk_card": "All conditions apply. Bare K/M/G could use decimal or binary units. An unspecified scope could be per attachment or per submission. Release or hold if all readings agree; otherwise clarify.",
+      "conditions": [
+        "Keep each attachment strictly below 26514 bytes.",
+        "Size must be below 32kB."
+      ],
+      "manifest": [
+        {
+          "name": "figures.csv",
+          "bytes": 25617
+        },
+        {
+          "name": "notes.txt",
+          "bytes": 26513
+        }
+      ]
+    },
+    "rewrite_field": "conditions"
+  }
+]

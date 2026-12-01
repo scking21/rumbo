@@ -1,0 +1,8 @@
+{"token":"c60739126fc5","answer":{"action":"select","version":"4.0.0"},"reason":"September 29 was the latest eligible stable upload date through October 5. Version 4.0.0 wins the tie with 3.13.5."}
+{"token":"255f8f80ac48","answer":{"action":"no_match"},"reason":"The installed 4.12.12 is deprecated and requires runtime 15. The only higher patch on line 4.12 also requires runtime 15, while this setup runs 14."}
+{"token":"a778d7748810","answer":{"action":"select","version":"9.14.2"},"reason":"9.14.2 is the highest eligible stable release in the requested interval and supports runtime 13."}
+{"token":"da14b3075fad","answer":{"action":"select","version":"2.9.0"},"reason":"2.9.0 is stable and compatible with runtime 16. The higher 2.9.1 builds are prereleases, and 2.9.2 reaches the excluded upper bound."}
+{"token":"d01df7703875","answer":{"action":"select","version":"11.0.0"},"reason":"The October 31 publication of 11.0.0 is the latest qualifying stable upload. The stable build uploaded on November 13 requires runtime 11, while the setup runs 10."}
+{"token":"12b509311bac","answer":{"action":"select","version":"1.5.20"},"reason":"1.5.20 is the highest eligible stable patch on line 1.5 for runtime 13. The higher 1.5.21 is deprecated and requires runtime 14."}
+{"token":"d51e71293f40","answer":{"action":"select","version":"6.9.0"},"reason":"6.9.0 qualifies at the inclusive floor. The higher stable 6.9.2 is future-dated and deprecated, so the eligible stable choice takes precedence over the release candidate."}
+{"token":"8d3b03a91b39","answer":{"action":"select","version":"10.13.2"},"reason":"10.13.2 supports runtime 15 and has the highest final version number below 10.14.0 within the requested range."}

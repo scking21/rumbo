@@ -1,0 +1,42 @@
+{
+  "equivalent": {
+    "correct": 45,
+    "total": 45
+  },
+  "equivalent_01_units": {
+    "correct": 7,
+    "total": 7
+  },
+  "equivalent_02_topk": {
+    "correct": 8,
+    "total": 8
+  },
+  "equivalent_04_alignment": {
+    "correct": 8,
+    "total": 8
+  },
+  "equivalent_08_rounding": {
+    "correct": 8,
+    "total": 8
+  },
+  "equivalent_13_conditions": {
+    "correct": 8,
+    "total": 8
+  },
+  "equivalent_18_versions": {
+    "correct": 6,
+    "total": 6
+  },
+  "uncertain": {
+    "correct": 3,
+    "total": 3
+  },
+  "uncertain_01_units": {
+    "correct": 1,
+    "total": 1
+  },
+  "uncertain_18_versions": {
+    "correct": 2,
+    "total": 2
+  }
+}

@@ -1,0 +1,16 @@
+{"token": "6dd5f6258db8", "status": "equivalent", "reason": "Both cap the sum of all submitted files at 920 bytes and allow equality."}
+{"token": "63d1db11f449", "status": "equivalent", "reason": "No single file may exceed 31 KiB, preserving the per-item binary-unit ceiling and equality."}
+{"token": "49dd01abfdd1", "status": "equivalent", "reason": "Both use an inclusive 14.75 megabyte ceiling without naming either a file or the submission as its scope."}
+{"token": "a306fba5d0da", "status": "equivalent", "reason": "Adding all files and holding only when the sum goes over 14 kB preserves the submission-wide threshold, including its boundary."}
+{"token": "19af50b8bdeb", "status": "equivalent", "reason": "Under 5.5 kB altogether retains the strict decimal-unit threshold for the sum of the transfer."}
+{"token": "b05f6dedde05", "status": "equivalent", "reason": "A size of 3878 bytes already fails in both versions. Neither specifies what is being measured."}
+{"token": "35e454785f73", "status": "equivalent", "reason": "The first rule allows each attachment to reach 1711548 bytes. The second holds the whole submission above 4.25 mebibytes."}
+{"token": "36584194addd", "status": "uncertain", "reason": "Both limits still exclude equality. In the second rewritten condition, the pronoun in “it’s already too big” can refer back to “An attachment.” The original second condition gives only a size, leaving a submission-wide reading possible. The scope matters because the combined files exceed 32 kB while each fits."}
+{"token": "99f5403ea470", "status": "equivalent", "reason": "Selecting by descending impact within mobility and stopping at two retains the upper cutoff. Neither text supplies a tie rule."}
+{"token": "10bcc685af88", "status": "equivalent", "reason": "The minimum remains four mobility proposals in descending impact order, with the entire group tied at the last qualifying score included."}
+{"token": "e8fc16f1278f", "status": "equivalent", "reason": "Both rank climate proposals by descending reach and include everyone sharing the second-ranked reach score."}
+{"token": "9e94953485a5", "status": "equivalent", "reason": "Both rank the education proposals by impact and include the full fourth-place tie. The same four-slot room constraint still applies."}
+{"token": "4689353276f7", "status": "equivalent", "reason": "Both fill available room slots with climate proposals up to six, rank by ascending cost, and favor earlier submission for equal costs."}
+{"token": "8e8f63f48959", "status": "equivalent", "reason": "Both limit the shortlist to two education proposals, rank by descending reach, and resolve equal reach by earlier submission."}
+{"token": "610c2ec62c10", "status": "equivalent", "reason": "Both limit the education shortlist to four by descending impact and supply no tiebreaker for the fourth-place tie."}
+{"token": "ecdc396d0d1b", "status": "equivalent", "reason": "Four or more retains the minimum despite the three available slots. Climate eligibility, descending impact, and earliest submission for equal impact are preserved."}
