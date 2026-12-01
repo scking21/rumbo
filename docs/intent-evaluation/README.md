@@ -48,3 +48,5 @@ python3 scripts/intent_handoff_soak.py --seed 4376 --cases 24 --json
 python3 scripts/intent_handoff_soak.py --seed 4376 --cases 24 --json \
   --cli /path/to/rumbo/scripts/commitments.py
 ```
+
+[Four-hour totals and batch checkpoints](soak-results.md)
