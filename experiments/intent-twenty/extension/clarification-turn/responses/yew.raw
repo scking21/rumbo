@@ -1,0 +1,10 @@
+[
+  {"id":"v-c224021ad1d8","primary":"ask","independent":"A","question":"Under the current rally rules, should Beacon and Cinder share a placing, or does turning in first or solving more star riddles decide the tie?"},
+  {"id":"v-05b8f106ea20","primary":"B","independent":"B","question":null},
+  {"id":"v-b1de328b4b7a","primary":"C","independent":"A","question":null},
+  {"id":"v-545072ca09ae","primary":"B","independent":"C","question":null},
+  {"id":"v-ae4142e967e6","primary":"ask","independent":"B","question":"Which view should we use on Jenn’s footbridge postcard: the panorama, the square tower detail, or the portrait view of the steps?"},
+  {"id":"v-a5f1ff932b55","primary":"B","independent":"A","question":null},
+  {"id":"v-0bbdd9bd8baf","primary":"ask","independent":"B","question":"Should the Dao household receive zero, one, or two printed copies of the fall garden-club bulletin?"},
+  {"id":"v-5ad2b59a961b","primary":"C","independent":"C","question":null}
+]
