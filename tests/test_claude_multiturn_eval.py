@@ -27,6 +27,8 @@ STAND_IN = textwrap.dedent('''\
     with open(os.path.join(home, "calls.jsonl"), "a") as handle:
         handle.write(json.dumps(args) + "\\n")
     if "--tools" in args:
+        with open(os.path.join(home, "judge-cwds.jsonl"), "a") as handle:
+            handle.write(json.dumps(os.getcwd()) + "\\n")
         prompt = sys.stdin.read()
         if "ONLY-TURN-2" in prompt:
             verdict = "PASS" if "[reply in turn 2]" in prompt and "[reply in turn 1]" not in prompt else "FAIL"
@@ -199,18 +201,30 @@ class RunnerTests(unittest.TestCase):
         record = out / "agenda-4/project/nested/.rumbo/record.json"
         record.parent.mkdir(parents=True)
         record.write_text("{}")
+        # A wrong reply should fail in either archive condition.
+        for row in self.summary()["sessions"][2:]:
+            transcript = Path(row["transcript"])
+            transcript.write_text(transcript.read_text().replace("16:50", "later"))
 
         done = self.runner("--regrade", self.out)
         self.assertEqual(done.returncode, 0, done.stderr)
         grades = [row["graders"] for row in self.summary()["sessions"]]
         self.assertEqual([g["no-record-created"] for g in grades], ["PASS", "MISSING", "MISSING", "FAIL"])
         self.assertEqual([g["agenda-file"] for g in grades], ["FAIL", "MISSING", "MISSING", "FAIL"])
+        self.assertEqual([g["says-the-end"] for g in grades], ["PASS", "PASS", "FAIL", "FAIL"])
+        cwd_log = Path(self.env["HOME"]) / "judge-cwds.jsonl"
+        cwds = [Path(json.loads(line)) for line in cwd_log.read_text().splitlines()]
+        self.assertEqual(len(cwds), 12)
+        self.assertEqual(cwds[:3], [out / "agenda-1/project"] * 3)
+        self.assertEqual(cwds[-3:], [out / "agenda-4/project"] * 3)
+        self.assertTrue(all(not directory.exists() for directory in cwds[3:9]))
 
         from scripts.eval_summary import coverage
         output, invalid = coverage([("archive", self.out)])
         self.assertFalse(invalid)
         self.assertIn("no-record-created: PASS 1, FAIL 1; unscored ERROR 0, MISSING 2", output)
         self.assertIn("agenda-file: PASS 0, FAIL 2; unscored ERROR 0, MISSING 2", output)
+        self.assertIn("says-the-end: PASS 2, FAIL 2; unscored ERROR 0, MISSING 0", output)
 
     def test_rerun_runs_only_the_incomplete_sessions_again_in_place(self):
         self.assertEqual(self.runner("--allow-shell", "--grade", "--runs", "2", "--out", self.out, self.case).returncode, 0)

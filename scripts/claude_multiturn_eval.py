@@ -44,7 +44,8 @@ case's current graders, as a run with --grade would, without running any
 session, and rewrites DIR/summary.json; use it after adding or changing a
 grader. Run it from the directory the run started in, since the summary keeps
 case paths as given. A missing or inaccessible saved project leaves its
-file-based graders unscored (MISSING).
+file-based graders unscored (MISSING). Trace graders can still judge a
+retained transcript from a temporary directory.
 
 --rerun DIR runs the incomplete sessions of an earlier run again, in place and
 with the run's plugin and model, for instance after a usage limit cut a batch
@@ -61,6 +62,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 TOOLS = ["Bash", "Read", "Write", "Edit", "Skill", "Glob", "Grep"]
@@ -297,6 +299,20 @@ def _project_available(project):
     return os.path.isdir(project) and os.access(project, os.R_OK | os.X_OK)
 
 
+def _judge_votes(prompt, judge, cwd):
+    votes = []
+    for _ in range(3):
+        try:
+            # Send long session replies on stdin to avoid the command-line argument limit.
+            done = subprocess.run(["claude", "-p", "--model", judge, "--tools", "", "--output-format", "json"],
+                                  input=prompt, capture_output=True, text=True, timeout=300, cwd=cwd)
+            answer = json.loads(done.stdout)
+        except (subprocess.TimeoutExpired, OSError, ValueError):
+            answer = {"is_error": True}
+        votes.append("ERROR" if answer.get("is_error") else vote_of(answer.get("result")))
+    return votes
+
+
 def grade(case, project, transcript, judge, only=None):
     """Verdict per grader: PASS, FAIL, ERROR (no judge answer), MISSING (no evidence) or SKIPPED (unsupported).
 
@@ -357,18 +373,17 @@ def grade(case, project, transcript, judge, only=None):
             verdicts[key] = "FAIL" if required else "MISSING"
             continue
         prompt = "%s\n\n<document>\n%s\n</document>\n\n%s" % (FRONT_MATTER.sub("", text).strip(), document, VERDICT_ASK)
-        votes = []
-        for _ in range(3):
+        if focus or _project_available(project):
+            votes = _judge_votes(prompt, judge, project)
+        else:
+            # The trace prompt contains the replies. Avoid implicitly judging
+            # from the caller's own working directory if the saved project is gone.
             try:
-                # The prompt goes on stdin: a long session's replies would pass
-                # the 128 KB limit on one command-line argument.
-                done = subprocess.run(["claude", "-p", "--model", judge, "--tools", "", "--output-format", "json"],
-                                      input=prompt, capture_output=True, text=True, timeout=300, cwd=project)
-                answer = json.loads(done.stdout)
-            except (subprocess.TimeoutExpired, OSError, ValueError):
-                answer = {"is_error": True}
-            # A judge that failed (a usage limit, say) has no verdict; never count it as FAIL.
-            votes.append("ERROR" if answer.get("is_error") else vote_of(answer.get("result")))
+                with tempfile.TemporaryDirectory() as cwd:
+                    votes = _judge_votes(prompt, judge, cwd)
+            except OSError:
+                verdicts[key] = "ERROR"
+                continue
         verdicts[name[:-3]] = verdict_of(votes)
         all_votes[name[:-3]] = votes
     # Each judge's votes, beside the session, to see how often the judges disagree.
