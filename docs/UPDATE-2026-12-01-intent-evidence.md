@@ -46,7 +46,9 @@ The strict repository suite passed all 531 tests with Chromium and optional auth
 
 The first campaign ran 586 serial batches on 46,257 distinct records. Successful batches totaled 14,404.483 seconds. [First run](intent-evaluation/soak-results.md) · [Timestamped checkpoints](intent-evaluation/soak-batches.jsonl) · [Archived early harnesses](intent-evaluation/historical-harnesses/README.md)
 
-<!-- FINAL_CAMPAIGN -->
+The second campaign ran **11,351 serial batches**, testing **908,080 distinct counterfactual pairs** with **9,080,800 renderer calls**. Credited batch time was **4.01840 hours**; process CPU time was **4.00021 hours**. There were **0 structural errors**. On generated paraphrased questions, the complete pair retained its respective identifier in 97.4% of cases for the quote-first prototype, 9.8% for lexical question retrieval and 9.9% for the original compact view. These fractions measure identifier visibility. Target and distractor IDs have different prefixes in this generator. The equal-wording cases above give a separate test of the lexical methods. [Final results, durations and all arms](../experiments/intent-recovery-5/results/soak.md) · [Gzipped timestamped checkpoints](../experiments/intent-recovery-5/results/batches.jsonl.gz) · [Frozen study code](https://github.com/scking21/rumbo/tree/1fea086f1e2c49a450c4b3e698b19a4b204dbda7/experiments/intent-recovery-5)
+
+The SHA-256 of the first 6,554 decompressed lines is `5aa4e08f2ae344f62c3fff78db13df7dc07e7a1c19933fcffc3362e36d22fcc0`, matching the digest published in chat while the run was underway. The complete uncompressed log has SHA-256 `e0edf7a9f93f8c90000a5aca2496756694b35cc7afbf0d19a2b86ef365b0d639`. [Intermediate receipt](../experiments/intent-recovery-5/results/checkpoint-0616.json)
 
 The timed runs used deterministic renderers. The separate blinded readings evaluated model choices. Results here describe the published fixtures and do not establish a population-wide accuracy multiplier.
 
