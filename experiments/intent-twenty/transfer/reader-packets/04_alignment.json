@@ -1,0 +1,265 @@
+{
+  "instructions": "Infer each user’s requested decision independently from the public input. You have no answers for the eight test requests. Give exactly one JSONL row with token, answer, and brief reason for each in packet order. No access to other packets, study source, lookup, predictions or original wording. You may do local arithmetic on supplied inputs.",
+  "output_rules": "Assign using [owner,ticket] pairs sorted lexicographically. For clarify, give the reason code from the demonstrations that captures the blocking issue.",
+  "format_demonstrations": [
+    {
+      "public_input": {
+        "request": "Here is the coverage request. The tickets are Welcome map / Door schedule. The people are Kit / Ada. The former ticket goes to the latter person, and the latter ticket goes to the former person.",
+        "people": [
+          "Bea",
+          "Eli",
+          "Kit",
+          "Ada"
+        ],
+        "tickets": [
+          "Booth setup",
+          "Welcome map",
+          "Sign audit",
+          "Poster proof",
+          "Door schedule"
+        ]
+      },
+      "answer": {
+        "action": "assign",
+        "pairs": [
+          [
+            "Ada",
+            "Welcome map"
+          ],
+          [
+            "Kit",
+            "Door schedule"
+          ]
+        ]
+      }
+    },
+    {
+      "public_input": {
+        "request": "Here is the coverage request. Bea and Ada each need one of Travel claim, Door schedule. Those names are in no particular order.",
+        "people": [
+          "Jae",
+          "Bea",
+          "Ada"
+        ],
+        "tickets": [
+          "Equipment log",
+          "Hall booking",
+          "Door schedule",
+          "Travel claim",
+          "Room survey"
+        ]
+      },
+      "answer": {
+        "action": "clarify",
+        "reason": "pairing"
+      }
+    },
+    {
+      "public_input": {
+        "request": "Here is the coverage request. Assign Room survey, Equipment log, Lighting check, Travel claim, and Water order to Nia and Ada, respectively.",
+        "people": [
+          "Nia",
+          "Ada",
+          "Kit",
+          "Inez"
+        ],
+        "tickets": [
+          "Meal count",
+          "Water order",
+          "Welcome map",
+          "Room survey",
+          "Travel claim",
+          "Floor plan",
+          "Equipment log",
+          "Lighting check"
+        ]
+      },
+      "answer": {
+        "action": "clarify",
+        "reason": "unequal_lists"
+      }
+    },
+    {
+      "public_input": {
+        "request": "Here is the coverage request. Put Kit / Nia / Ada down for Lighting check, Help desk, Welcome map.",
+        "people": [
+          "Leo",
+          "Kit",
+          "Dev",
+          "Ada",
+          "Nia"
+        ],
+        "tickets": [
+          "Door schedule",
+          "Travel claim",
+          "Welcome map",
+          "Lighting check",
+          "Help desk",
+          "Meal count"
+        ]
+      },
+      "answer": {
+        "action": "clarify",
+        "reason": "distribution"
+      }
+    }
+  ],
+  "new_requests": [
+    {
+      "token": "4faf6e810e45",
+      "public_input": {
+        "request": "For the handoff, Tess is taking Room survey. Fay has Welcome map, and Water order is Min’s responsibility.",
+        "people": [
+          "Fay",
+          "Tess",
+          "Omar",
+          "Bea",
+          "Min",
+          "Dev"
+        ],
+        "tickets": [
+          "Welcome map",
+          "Lighting check",
+          "Water order",
+          "Room survey",
+          "Badge inventory",
+          "Floor plan"
+        ]
+      }
+    },
+    {
+      "token": "d52618c127df",
+      "public_input": {
+        "request": "Could Ada, Omar and Min take care of Catering invoice, Stage layout and Room survey?",
+        "people": [
+          "Omar",
+          "Min",
+          "Ada",
+          "Dev",
+          "Paz",
+          "Remy"
+        ],
+        "tickets": [
+          "Help desk",
+          "Room survey",
+          "Stage layout",
+          "Catering invoice"
+        ]
+      }
+    },
+    {
+      "token": "c27b32accd51",
+      "public_input": {
+        "request": "The people lined up for this are Jae, Eli and Kit. Hand out Poster proof, Help desk and Catering invoice down the line, with the first job going to the first person and one job per person.",
+        "people": [
+          "Tess",
+          "Jae",
+          "Dev",
+          "Kit",
+          "Eli"
+        ],
+        "tickets": [
+          "Catering invoice",
+          "Help desk",
+          "Sign audit",
+          "Travel claim",
+          "Poster proof"
+        ]
+      }
+    },
+    {
+      "token": "3b12bbfd4309",
+      "public_input": {
+        "request": "My roster reads Omar, Kit, Gus. Start with the last name and work back up the roster as you hand out Booth setup, Poster proof and Badge inventory in that sequence.",
+        "people": [
+          "Paz",
+          "Kit",
+          "Gus",
+          "Cam",
+          "Omar"
+        ],
+        "tickets": [
+          "Badge inventory",
+          "Poster proof",
+          "Lighting check",
+          "Booth setup"
+        ]
+      }
+    },
+    {
+      "token": "69682145b0c7",
+      "public_input": {
+        "request": "The work queue runs Guest list, Stage layout, Chair count, Floor plan, Booth setup. Please match those jobs one for one, in sequence, to Bea, Jae and Remy.",
+        "people": [
+          "Jae",
+          "Bea",
+          "Remy",
+          "Cam",
+          "Dev"
+        ],
+        "tickets": [
+          "Water order",
+          "Floor plan",
+          "Booth setup",
+          "Help desk",
+          "Chair count",
+          "Stage layout",
+          "Guest list",
+          "Meal count"
+        ]
+      }
+    },
+    {
+      "token": "2d2f5af96401",
+      "public_input": {
+        "request": "I have Cam and Gus down for two jobs, Booth setup and Door schedule. The second name should get the first job, and the first name should get the second.",
+        "people": [
+          "Gus",
+          "Fay",
+          "Cam"
+        ],
+        "tickets": [
+          "Travel claim",
+          "Booth setup",
+          "Door schedule"
+        ]
+      }
+    },
+    {
+      "token": "f82ff7a8c4dd",
+      "public_input": {
+        "request": "Put Bea and Leo down as co-owners on each of these three jobs. They’re covering Help desk, Floor plan and Bus roster together.",
+        "people": [
+          "Bea",
+          "Leo",
+          "Gus"
+        ],
+        "tickets": [
+          "Door schedule",
+          "Floor plan",
+          "Help desk",
+          "Bus roster",
+          "Badge inventory"
+        ]
+      }
+    },
+    {
+      "token": "7086e1d4ec65",
+      "public_input": {
+        "request": "Could you split Help desk and Room survey between Nia and Kit, one job per person? Nia heads out at noon, and Kit works afternoons only. Help desk wraps up at noon, while Room survey starts after lunch.",
+        "people": [
+          "Gus",
+          "Nia",
+          "Kit"
+        ],
+        "tickets": [
+          "Bus roster",
+          "Stage layout",
+          "Room survey",
+          "Help desk",
+          "Hall booking"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{"token": "4faf6e810e45", "answer": {"action": "assign", "pairs": [["Fay", "Welcome map"], ["Min", "Water order"], ["Tess", "Room survey"]]}, "reason": "The handoff names one owner for each of the three tickets."}
+{"token": "d52618c127df", "answer": {"action": "clarify", "reason": "distribution"}, "reason": "The request names a group and three tickets but leaves open whether the group shares them or splits them."}
+{"token": "c27b32accd51", "answer": {"action": "assign", "pairs": [["Eli", "Help desk"], ["Jae", "Poster proof"], ["Kit", "Catering invoice"]]}, "reason": "The first person gets the first job and the remaining jobs go down the line in order."}
+{"token": "3b12bbfd4309", "answer": {"action": "assign", "pairs": [["Gus", "Booth setup"], ["Kit", "Poster proof"], ["Omar", "Badge inventory"]]}, "reason": "Reading the roster backwards gives Gus, Kit and Omar for the three jobs in the stated sequence."}
+{"token": "69682145b0c7", "answer": {"action": "clarify", "reason": "unequal_lists"}, "reason": "Five jobs and three named people cannot be matched one for one."}
+{"token": "2d2f5af96401", "answer": {"action": "assign", "pairs": [["Cam", "Door schedule"], ["Gus", "Booth setup"]]}, "reason": "Gus is second on the list and gets the first job. Cam gets the second."}
+{"token": "f82ff7a8c4dd", "answer": {"action": "assign", "pairs": [["Bea", "Bus roster"], ["Bea", "Floor plan"], ["Bea", "Help desk"], ["Leo", "Bus roster"], ["Leo", "Floor plan"], ["Leo", "Help desk"]]}, "reason": "The request names both people as co-owners of every listed job."}
+{"token": "7086e1d4ec65", "answer": {"action": "assign", "pairs": [["Kit", "Room survey"], ["Nia", "Help desk"]]}, "reason": "Nia can cover the desk until noon, and Kit can take the afternoon survey."}

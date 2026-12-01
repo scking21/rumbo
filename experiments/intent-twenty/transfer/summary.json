@@ -1,0 +1,136 @@
+{
+  "equivalent": {
+    "01_units": {
+      "baseline_gained": 0,
+      "baseline_lost": 3,
+      "baseline_original": 5,
+      "baseline_rewritten": 2,
+      "baseline_uncaught": 0,
+      "candidate_gained": 0,
+      "candidate_lost": 1,
+      "candidate_original": 7,
+      "candidate_rewritten": 6,
+      "candidate_uncaught": 0,
+      "count": 7
+    },
+    "02_topk": {
+      "baseline_gained": 0,
+      "baseline_lost": 7,
+      "baseline_original": 7,
+      "baseline_rewritten": 0,
+      "baseline_uncaught": 8,
+      "candidate_gained": 0,
+      "candidate_lost": 8,
+      "candidate_original": 8,
+      "candidate_rewritten": 0,
+      "candidate_uncaught": 8,
+      "count": 8
+    },
+    "04_alignment": {
+      "baseline_gained": 0,
+      "baseline_lost": 1,
+      "baseline_original": 5,
+      "baseline_rewritten": 4,
+      "baseline_uncaught": 0,
+      "candidate_gained": 0,
+      "candidate_lost": 5,
+      "candidate_original": 7,
+      "candidate_rewritten": 2,
+      "candidate_uncaught": 0,
+      "count": 8
+    },
+    "08_rounding": {
+      "baseline_gained": 0,
+      "baseline_lost": 2,
+      "baseline_original": 6,
+      "baseline_rewritten": 4,
+      "baseline_uncaught": 0,
+      "candidate_gained": 0,
+      "candidate_lost": 4,
+      "candidate_original": 8,
+      "candidate_rewritten": 4,
+      "candidate_uncaught": 0,
+      "count": 8
+    },
+    "13_conditions": {
+      "baseline_gained": 0,
+      "baseline_lost": 6,
+      "baseline_original": 7,
+      "baseline_rewritten": 1,
+      "baseline_uncaught": 0,
+      "candidate_gained": 0,
+      "candidate_lost": 6,
+      "candidate_original": 7,
+      "candidate_rewritten": 1,
+      "candidate_uncaught": 0,
+      "count": 8
+    },
+    "18_versions": {
+      "baseline_gained": 0,
+      "baseline_lost": 2,
+      "baseline_original": 4,
+      "baseline_rewritten": 2,
+      "baseline_uncaught": 0,
+      "candidate_gained": 1,
+      "candidate_lost": 4,
+      "candidate_original": 5,
+      "candidate_rewritten": 2,
+      "candidate_uncaught": 0,
+      "count": 6
+    },
+    "all": {
+      "baseline_gained": 0,
+      "baseline_lost": 21,
+      "baseline_original": 34,
+      "baseline_rewritten": 13,
+      "baseline_uncaught": 8,
+      "candidate_gained": 1,
+      "candidate_lost": 28,
+      "candidate_original": 42,
+      "candidate_rewritten": 15,
+      "candidate_uncaught": 8,
+      "count": 45
+    }
+  },
+  "uncertain": {
+    "01_units": {
+      "baseline_gained": 0,
+      "baseline_lost": 0,
+      "baseline_original": 1,
+      "baseline_rewritten": 1,
+      "baseline_uncaught": 0,
+      "candidate_gained": 0,
+      "candidate_lost": 0,
+      "candidate_original": 1,
+      "candidate_rewritten": 1,
+      "candidate_uncaught": 0,
+      "count": 1
+    },
+    "18_versions": {
+      "baseline_gained": 0,
+      "baseline_lost": 1,
+      "baseline_original": 1,
+      "baseline_rewritten": 0,
+      "baseline_uncaught": 0,
+      "candidate_gained": 0,
+      "candidate_lost": 1,
+      "candidate_original": 2,
+      "candidate_rewritten": 1,
+      "candidate_uncaught": 0,
+      "count": 2
+    },
+    "all": {
+      "baseline_gained": 0,
+      "baseline_lost": 1,
+      "baseline_original": 2,
+      "baseline_rewritten": 1,
+      "baseline_uncaught": 0,
+      "candidate_gained": 0,
+      "candidate_lost": 1,
+      "candidate_original": 3,
+      "candidate_rewritten": 2,
+      "candidate_uncaught": 0,
+      "count": 3
+    }
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "method": "Select up to eight distinct families from the first 300 cases of a fixed per-lane stream, then complete any shortage with the earliest skipped cases. Selection uses family only. Writers see public inputs only and rewrite one field while preserving meaning. Original and rewritten exact decisions are compared against the same reference. Independent reviewer checks whether meaning was preserved before results are opened. Invalid or unresolved rewrites are shown separately. Eight matched inputs per selected lane are descriptive only.",
+  "rows": {
+    "6dd5f6258db8": {
+      "lane": "01_units",
+      "seed": 33745618,
+      "field": "conditions",
+      "family": "heldout_wording"
+    },
+    "63d1db11f449": {
+      "lane": "01_units",
+      "seed": 54467220,
+      "field": "conditions",
+      "family": "plain"
+    },
+    "49dd01abfdd1": {
+      "lane": "01_units",
+      "seed": 58388347,
+      "field": "conditions",
+      "family": "ambiguous_agreement"
+    },
+    "a306fba5d0da": {
+      "lane": "01_units",
+      "seed": 43668381,
+      "field": "conditions",
+      "family": "inclusive_edge"
+    },
+    "19af50b8bdeb": {
+      "lane": "01_units",
+      "seed": 72432603,
+      "field": "conditions",
+      "family": "si_iec_gap"
+    },
+    "b05f6dedde05": {
+      "lane": "01_units",
+      "seed": 31298885,
+      "field": "conditions",
+      "family": "omitted_scope"
+    },
+    "35e454785f73": {
+      "lane": "01_units",
+      "seed": 32089614,
+      "field": "conditions",
+      "family": "joint_limits"
+    },
+    "36584194addd": {
+      "lane": "01_units",
+      "seed": 63119859,
+      "field": "conditions",
+      "family": "joint_ambiguity"
+    },
+    "99f5403ea470": {
+      "lane": "02_topk",
+      "seed": 74533525,
+      "field": "request",
+      "family": "clear_cutoff"
+    },
+    "10bcc685af88": {
+      "lane": "02_topk",
+      "seed": 38950856,
+      "field": "request",
+      "family": "minimum_with_ties"
+    },
+    "e8fc16f1278f": {
+      "lane": "02_topk",
+      "seed": 80221662,
+      "field": "request",
+      "family": "keep_ties"
+    },
+    "9e94953485a5": {
+      "lane": "02_topk",
+      "seed": 76876800,
+      "field": "request",
+      "family": "seat_conflict"
+    },
+    "4689353276f7": {
+      "lane": "02_topk",
+      "seed": 71434799,
+      "field": "request",
+      "family": "shift_budget"
+    },
+    "8e8f63f48959": {
+      "lane": "02_topk",
+      "seed": 44295372,
+      "field": "request",
+      "family": "fixed_limit"
+    },
+    "610c2ec62c10": {
+      "lane": "02_topk",
+      "seed": 69602269,
+      "field": "request",
+      "family": "ambiguous_tie"
+    },
+    "ecdc396d0d1b": {
+      "lane": "02_topk",
+      "seed": 37483178,
+      "field": "request",
+      "family": "minimum_seats"
+    },
+    "4faf6e810e45": {
+      "lane": "04_alignment",
+      "seed": 49695588,
+      "field": "request",
+      "family": "explicit_crossing"
+    },
+    "d52618c127df": {
+      "lane": "04_alignment",
+      "seed": 45314255,
+      "field": "request",
+      "family": "scope_unspecified"
+    },
+    "c27b32accd51": {
+      "lane": "04_alignment",
+      "seed": 65382351,
+      "field": "request",
+      "family": "ordered"
+    },
+    "3b12bbfd4309": {
+      "lane": "04_alignment",
+      "seed": 51180331,
+      "field": "request",
+      "family": "new_order_idiom"
+    },
+    "69682145b0c7": {
+      "lane": "04_alignment",
+      "seed": 88642722,
+      "field": "request",
+      "family": "unequal_lists"
+    },
+    "2d2f5af96401": {
+      "lane": "04_alignment",
+      "seed": 50488187,
+      "field": "request",
+      "family": "ordinal_reference"
+    },
+    "f82ff7a8c4dd": {
+      "lane": "04_alignment",
+      "seed": 47947146,
+      "field": "request",
+      "family": "shared"
+    },
+    "7086e1d4ec65": {
+      "lane": "04_alignment",
+      "seed": 84696895,
+      "field": "request",
+      "family": "availability_shift"
+    },
+    "d638f445acaa": {
+      "lane": "08_rounding",
+      "seed": 85602705,
+      "field": "instructions",
+      "family": "vague"
+    },
+    "b4464da3f82a": {
+      "lane": "08_rounding",
+      "seed": 44703638,
+      "field": "instructions",
+      "family": "superseded"
+    },
+    "5eb0af69e82e": {
+      "lane": "08_rounding",
+      "seed": 32929557,
+      "field": "instructions",
+      "family": "idiomatic"
+    },
+    "b977ef6c2f3b": {
+      "lane": "08_rounding",
+      "seed": 80623546,
+      "field": "instructions",
+      "family": "ordinary"
+    },
+    "f9d2661a8236": {
+      "lane": "08_rounding",
+      "seed": 60476782,
+      "field": "instructions",
+      "family": "direct"
+    },
+    "b770dd7ff819": {
+      "lane": "08_rounding",
+      "seed": 79484554,
+      "field": "instructions",
+      "family": "preserve_detail"
+    },
+    "b8874730863c": {
+      "lane": "08_rounding",
+      "seed": 35018231,
+      "field": "instructions",
+      "family": "no_difference"
+    },
+    "9c2483cccffb": {
+      "lane": "08_rounding",
+      "seed": 35948407,
+      "field": "instructions",
+      "family": "vague"
+    },
+    "6cf497e0c990": {
+      "lane": "13_conditions",
+      "seed": 59851956,
+      "field": "rules",
+      "family": "compound_complete"
+    },
+    "104d1f81c15b": {
+      "lane": "13_conditions",
+      "seed": 52981637,
+      "field": "rules",
+      "family": "two_sentence"
+    },
+    "ccb67586d2e6": {
+      "lane": "13_conditions",
+      "seed": 85708797,
+      "field": "rules",
+      "family": "missing"
+    },
+    "ec2144d78e7b": {
+      "lane": "13_conditions",
+      "seed": 62783042,
+      "field": "rules",
+      "family": "alternative"
+    },
+    "da9c2e179ede": {
+      "lane": "13_conditions",
+      "seed": 70119516,
+      "field": "rules",
+      "family": "fronted"
+    },
+    "1cdaafd0c490": {
+      "lane": "13_conditions",
+      "seed": 87432484,
+      "field": "rules",
+      "family": "direction"
+    },
+    "816cf2b89bcf": {
+      "lane": "13_conditions",
+      "seed": 83605377,
+      "field": "rules",
+      "family": "partial_compound"
+    },
+    "2ab18aa3d926": {
+      "lane": "13_conditions",
+      "seed": 86578396,
+      "field": "rules",
+      "family": "single_control"
+    },
+    "c60739126fc5": {
+      "lane": "18_versions",
+      "seed": 69538524,
+      "field": "request",
+      "family": "date_boundary"
+    },
+    "255f8f80ac48": {
+      "lane": "18_versions",
+      "seed": 84763704,
+      "field": "request",
+      "family": "patch_line"
+    },
+    "a778d7748810": {
+      "lane": "18_versions",
+      "seed": 44782059,
+      "field": "request",
+      "family": "rc_fallback"
+    },
+    "da14b3075fad": {
+      "lane": "18_versions",
+      "seed": 85604326,
+      "field": "request",
+      "family": "prose_range"
+    },
+    "d01df7703875": {
+      "lane": "18_versions",
+      "seed": 89311613,
+      "field": "request",
+      "family": "historical_idiom"
+    },
+    "12b509311bac": {
+      "lane": "18_versions",
+      "seed": 34729076,
+      "field": "request",
+      "family": "numeric_control"
+    },
+    "d51e71293f40": {
+      "lane": "18_versions",
+      "seed": 43132614,
+      "field": "request",
+      "family": "negated_fallback"
+    },
+    "8d3b03a91b39": {
+      "lane": "18_versions",
+      "seed": 62992620,
+      "field": "request",
+      "family": "symbolic_range"
+    }
+  },
+  "implementations": {
+    "01_units": "5680343c8bcde02c962548954c41352f15bc88a21bc9edff8600d85907ee2e61",
+    "02_topk": "773b7ebf08b1353a8ac195d69a7f757ae21d2984e079ebaac466c10ad4eed6c9",
+    "04_alignment": "d65a4eadc49fc516724f3b7bd5a7a4f9c737b0db0f4ab8b967b457178e48a3c7",
+    "08_rounding": "8925312c867bed5c658a0d4bee8653420dbdf8c63b75fe5b4d2ad2f221d685f1",
+    "13_conditions": "5b904f3d1e9d886ac09448c0ea17c437d0bf4e285ee6e7af70c05ca77a7f6a17",
+    "18_versions": "319733b741d9076c590375169bb96eced76179cbbc9a9622b65c2eca4a1c2aca"
+  }
+}
