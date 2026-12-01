@@ -1,0 +1,114 @@
+{
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "scope": "deliberate record replacement between two successful read-only commands",
+  "captures": [
+    {
+      "surface": "Claude",
+      "original_record_sha256": "bb5c2322e96dba0c39287ca8772daffaee79d28fbefaa168cfd0afa77dea994a",
+      "changed_record_sha256": "37336bf4fcc137a3b5f7925fb9d96f2589d3b7c37bbd812767c7404171dbe3fe",
+      "pointer_before_change": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "X",
+            "status": "commitment",
+            "scope": "desk",
+            "user_lines": [
+              2
+            ],
+            "--item": "X"
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "exact_after_change": {
+        "id": "X",
+        "status": "commitment",
+        "scope": "desk",
+        "recorded_quote": "Hand the sealed sample to the exhibit manager on Monday.",
+        "summary": "Sealed sample",
+        "current": true,
+        "replaces": [],
+        "replaced_by": []
+      },
+      "focused_recheck_after_change": {
+        "action": "review",
+        "reasons": [
+          "whole_user_turn_unverified",
+          "matching_user_turn_outside_record"
+        ],
+        "evidence": [
+          {
+            "id": "X",
+            "status": "commitment",
+            "scope": "desk",
+            "user_lines": [],
+            "--item": "X"
+          }
+        ],
+        "history": [],
+        "outside_record": [
+          {
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "surface": "Codex",
+      "original_record_sha256": "bb5c2322e96dba0c39287ca8772daffaee79d28fbefaa168cfd0afa77dea994a",
+      "changed_record_sha256": "37336bf4fcc137a3b5f7925fb9d96f2589d3b7c37bbd812767c7404171dbe3fe",
+      "pointer_before_change": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "X",
+            "status": "commitment",
+            "scope": "desk",
+            "user_lines": [
+              2
+            ],
+            "--item": "X"
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "exact_after_change": {
+        "id": "X",
+        "status": "commitment",
+        "scope": "desk",
+        "recorded_quote": "Hand the sealed sample to the exhibit manager on Monday.",
+        "summary": "Sealed sample",
+        "current": true,
+        "replaces": [],
+        "replaced_by": []
+      },
+      "focused_recheck_after_change": {
+        "action": "review",
+        "reasons": [
+          "whole_user_turn_unverified",
+          "matching_user_turn_outside_record"
+        ],
+        "evidence": [
+          {
+            "id": "X",
+            "status": "commitment",
+            "scope": "desk",
+            "user_lines": [],
+            "--item": "X"
+          }
+        ],
+        "history": [],
+        "outside_record": [
+          {
+            "line": 2
+          }
+        ]
+      }
+    }
+  ]
+}

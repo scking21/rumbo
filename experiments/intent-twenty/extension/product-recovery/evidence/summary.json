@@ -1,0 +1,315 @@
+{
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "data_sha256": "bdf7349abab4388a860f2a079def1d7ada5bea13a46f92716b2fff6ce7f9f3ea",
+  "gold_sha256": "f11537b818dd68ab5c7ce58acd8810d31962e500fc63ab8c1fe00e6615dbb358",
+  "patch_sha256": "ec6ea3907df5c3fad1fa15838d1d8dedb4b145d7be3c8c303302923244231ee1",
+  "both_surfaces_identical": true,
+  "archive_apply_and_build_ns": 2053111781,
+  "packages": {
+    "stock": {
+      "elapsed_ns": 181438939,
+      "runtime_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+      "codex_adapter_sha256": "996832a50d66fc1557a29448119139e5108ba1b49d6452cb18979164a13e3feb",
+      "package_bytes": 172249
+    },
+    "candidate": {
+      "elapsed_ns": 174328373,
+      "runtime_sha256": "e3534abec5da03a6036873271c3c6b316f328dbd81ed7662af710d112e2ef9a1",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 175208
+    }
+  },
+  "gold_actions": {
+    "report": 10,
+    "no_match": 4,
+    "review": 14
+  },
+  "results": {
+    "Claude": {
+      "stock_rows": {
+        "cases": 28,
+        "exact_current_set": 21,
+        "all_required_visible": 28,
+        "extra_current_candidates": 15,
+        "missed_current_candidates": 0,
+        "complete_quotes_for_required": 28,
+        "cli_calls": {
+          "sum": 28,
+          "median": 1.0,
+          "max": 1
+        },
+        "cli_output_bytes": {
+          "sum": 8511,
+          "median": 236.5,
+          "max": 1161
+        },
+        "lookup_wall_ns": {
+          "sum": 16324364123,
+          "median": 468867838.5,
+          "max": 1685770965
+        },
+        "setup_plus_lookup_ns": {
+          "sum": 84106649422,
+          "median": 2359394866.5,
+          "max": 7253741684
+        }
+      },
+      "stock_one": {
+        "cases": 28,
+        "action": 21,
+        "evidence": 23,
+        "history": 28,
+        "joint": 21,
+        "quote_fidelity": 28,
+        "unsupported_reports": 2,
+        "misses": [
+          "quill",
+          "brass",
+          "terra",
+          "hinge",
+          "fern",
+          "stencil",
+          "tangerine"
+        ],
+        "cli_calls": {
+          "sum": 85,
+          "median": 3.0,
+          "max": 8
+        },
+        "cli_output_bytes": {
+          "sum": 26933,
+          "median": 930.5,
+          "max": 3578
+        },
+        "lookup_wall_ns": {
+          "sum": 40347550820,
+          "median": 1201865835.5,
+          "max": 4114727066
+        },
+        "setup_plus_lookup_ns": {
+          "sum": 95916935374,
+          "median": 3083243360.5,
+          "max": 7212656545
+        }
+      },
+      "stock_persistent": {
+        "cases": 28,
+        "action": 21,
+        "evidence": 23,
+        "history": 28,
+        "joint": 21,
+        "quote_fidelity": 28,
+        "unsupported_reports": 2,
+        "misses": [
+          "quill",
+          "brass",
+          "terra",
+          "hinge",
+          "fern",
+          "stencil",
+          "tangerine"
+        ],
+        "cli_calls": {
+          "sum": 141,
+          "median": 5.0,
+          "max": 10
+        },
+        "cli_output_bytes": {
+          "sum": 43191,
+          "median": 1586.5,
+          "max": 5036
+        },
+        "lookup_wall_ns": {
+          "sum": 86676456581,
+          "median": 2288290700.0,
+          "max": 11430537728
+        },
+        "setup_plus_lookup_ns": {
+          "sum": 145057678003,
+          "median": 4106949811.5,
+          "max": 16398575455
+        }
+      },
+      "focused": {
+        "cases": 28,
+        "action": 22,
+        "evidence": 23,
+        "history": 28,
+        "joint": 22,
+        "quote_fidelity": 28,
+        "unsupported_reports": 2,
+        "misses": [
+          "quill",
+          "terra",
+          "hinge",
+          "fern",
+          "stencil",
+          "tangerine"
+        ],
+        "cli_calls": {
+          "sum": 28,
+          "median": 1.0,
+          "max": 1
+        },
+        "cli_output_bytes": {
+          "sum": 9417,
+          "median": 338.5,
+          "max": 554
+        },
+        "lookup_wall_ns": {
+          "sum": 13898583281,
+          "median": 478881156.5,
+          "max": 1070643330
+        },
+        "setup_plus_lookup_ns": {
+          "sum": 73288054602,
+          "median": 2409299897.0,
+          "max": 6030130430
+        }
+      }
+    },
+    "Codex": {
+      "stock_rows": {
+        "cases": 28,
+        "exact_current_set": 21,
+        "all_required_visible": 28,
+        "extra_current_candidates": 15,
+        "missed_current_candidates": 0,
+        "complete_quotes_for_required": 28,
+        "cli_calls": {
+          "sum": 28,
+          "median": 1.0,
+          "max": 1
+        },
+        "cli_output_bytes": {
+          "sum": 8511,
+          "median": 236.5,
+          "max": 1161
+        },
+        "lookup_wall_ns": {
+          "sum": 15519445225,
+          "median": 463866203.5,
+          "max": 1283582454
+        },
+        "setup_plus_lookup_ns": {
+          "sum": 77234901717,
+          "median": 2541928213.5,
+          "max": 6191619626
+        }
+      },
+      "stock_one": {
+        "cases": 28,
+        "action": 21,
+        "evidence": 23,
+        "history": 28,
+        "joint": 21,
+        "quote_fidelity": 28,
+        "unsupported_reports": 2,
+        "misses": [
+          "quill",
+          "brass",
+          "terra",
+          "hinge",
+          "fern",
+          "stencil",
+          "tangerine"
+        ],
+        "cli_calls": {
+          "sum": 85,
+          "median": 3.0,
+          "max": 8
+        },
+        "cli_output_bytes": {
+          "sum": 26933,
+          "median": 930.5,
+          "max": 3578
+        },
+        "lookup_wall_ns": {
+          "sum": 45755583746,
+          "median": 1400793514.0,
+          "max": 4162270712
+        },
+        "setup_plus_lookup_ns": {
+          "sum": 109167570621,
+          "median": 3468794810.5,
+          "max": 6882937363
+        }
+      },
+      "stock_persistent": {
+        "cases": 28,
+        "action": 21,
+        "evidence": 23,
+        "history": 28,
+        "joint": 21,
+        "quote_fidelity": 28,
+        "unsupported_reports": 2,
+        "misses": [
+          "quill",
+          "brass",
+          "terra",
+          "hinge",
+          "fern",
+          "stencil",
+          "tangerine"
+        ],
+        "cli_calls": {
+          "sum": 141,
+          "median": 5.0,
+          "max": 10
+        },
+        "cli_output_bytes": {
+          "sum": 43191,
+          "median": 1586.5,
+          "max": 5036
+        },
+        "lookup_wall_ns": {
+          "sum": 75703664509,
+          "median": 2403428846.5,
+          "max": 7623705368
+        },
+        "setup_plus_lookup_ns": {
+          "sum": 138659743459,
+          "median": 4549187610.0,
+          "max": 12168213669
+        }
+      },
+      "focused": {
+        "cases": 28,
+        "action": 22,
+        "evidence": 23,
+        "history": 28,
+        "joint": 22,
+        "quote_fidelity": 28,
+        "unsupported_reports": 2,
+        "misses": [
+          "quill",
+          "terra",
+          "hinge",
+          "fern",
+          "stencil",
+          "tangerine"
+        ],
+        "cli_calls": {
+          "sum": 28,
+          "median": 1.0,
+          "max": 1
+        },
+        "cli_output_bytes": {
+          "sum": 9417,
+          "median": 338.5,
+          "max": 554
+        },
+        "lookup_wall_ns": {
+          "sum": 14274211836,
+          "median": 452897521.0,
+          "max": 1150241853
+        },
+        "setup_plus_lookup_ns": {
+          "sum": 73727106642,
+          "median": 2424461085.0,
+          "max": 6708170147
+        }
+      }
+    }
+  }
+}

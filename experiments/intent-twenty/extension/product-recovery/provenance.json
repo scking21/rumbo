@@ -1,0 +1,34 @@
+{
+  "upstream": "https://github.com/scking21/rumbo",
+  "verified_origin_main": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "pin_subject": "Recover user decisions from crowded Rumbo handoffs (#80)",
+  "runtime": "3.12.14",
+  "git": "git version 2.56.1",
+  "v1_freeze_utc": "2026-12-01T22:10:23Z",
+  "v2_patch_and_protocol_frozen_utc": "2026-12-01T22:15:51Z",
+  "v2_full_evaluator_freeze_utc": "2026-12-01T22:16:21Z",
+  "design_separation": "Two distinct fresh author contexts each wrote a full synthetic case set and its gold without inspecting implementations, prior cases, or each other. The implementer saw only digests before freezing each revision. Shared filesystem isolation relied on the agreed access boundary.",
+  "evaluation_unit": "A unique synthetic record and question. Claude source and packaged Codex helper are execution-parity checks.",
+  "artifacts": [
+    {
+      "path": "FREEZE.sha256",
+      "sha256": "b430db2a3c8ad5fde019c550d9205e58a8ab69753578dcd520481d0d6b4af287"
+    },
+    {
+      "path": "holdout/SHA256SUMS",
+      "sha256": "7351d15ce240af0bfb861feeb23064e7fa7aa656c48270e878b5ca890d0e8764"
+    },
+    {
+      "path": "followup/FREEZE.sha256",
+      "sha256": "e12c2396afc6c4417d3567981df1560a98c0b77f9995c01d3b3b30c389a120e7"
+    },
+    {
+      "path": "followup/holdout/SHA256SUMS",
+      "sha256": "3f5409cca214b325151d25e9a7473999ba6177b9815d4c04d0a8d8cbbb78ec3d"
+    },
+    {
+      "path": "followup/sensitivity/SHA256SUMS",
+      "sha256": "628ca705a11b7c26ef2ced1cb95401cab1696c09faaef8137a212dcb57f336f3"
+    }
+  ]
+}
