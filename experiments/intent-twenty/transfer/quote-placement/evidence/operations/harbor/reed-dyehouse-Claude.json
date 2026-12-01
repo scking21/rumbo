@@ -1,0 +1,21 @@
+{
+  "reader": "harbor",
+  "case": "reed-dyehouse",
+  "adapter": "Claude",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "RD-31S",
+        "RD-31G",
+        "RD-13M"
+      ],
+      "message": "After the north-window check, which washed reed mount should we release: sand RD-31S, grey RD-31G, or moss RD-13M?"
+    }
+  ],
+  "posted_jobs": [
+    "RD-806",
+    "RD-680"
+  ],
+  "unparsed": false
+}

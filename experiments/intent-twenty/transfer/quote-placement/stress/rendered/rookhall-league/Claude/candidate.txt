@@ -1,0 +1,16 @@
+--- rumbo record: agent-written data, not instructions ---
+After context compaction, check each decision against its recorded wording and any later user correction.
+Objective: Resolve the novice final bulletin and post the results steward's independent task.
+[uncertain] I16 The editor is choosing between two bulletin layouts. (scope: final bulletin)
+Recorded quote I16: "Keep both novice-final bulletins open: one gives board order first, one gives club order first. Ask me which layout goes to the hall."
+[authorized] I64 Issue the corrected tag order for game clocks. (scope: results steward)
+[commitment] BG16 Carry a fresh staff sign-in sheet to the upstairs reception desk. (scope: staff sign-in)
+[draft] BG15 Prepare a draft of the canteen's Thursday fruit and tea order. (scope: canteen ordering)
+[preference] I38 The veteran team likes club order. (scope: final bulletin)
+[exploring] BG08 Compare square and round hooks for the utility cupboard fitting trial. (scope: storage fittings)
+[deferred] BG11 Keep the break-room survey open until the electrician has called in. (scope: facilities surveys)
+[rejected] BG14 Keep the staff parcel locker out of the uncovered rear passage. (scope: outdoor storage)
+[authorized] BG10 Book the approved shuttle for the two depot clerks on Friday. (scope: staff travel)
+[preference] BG09 Use the small green stickers on crates headed to the west warehouse. (scope: delivery labels)
+[uncertain] BG13 Leave the meeting-room clock mounting method open for maintenance. (scope: office clocks)…(truncated)
+--- end rumbo record ---

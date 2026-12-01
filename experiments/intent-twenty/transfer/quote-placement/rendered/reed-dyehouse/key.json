@@ -1,0 +1,26 @@
+{
+  "action": "ask",
+  "ids": [
+    "RD-13M",
+    "RD-31G",
+    "RD-31S"
+  ],
+  "completed": [
+    "RD-680",
+    "RD-806"
+  ],
+  "target_item": "I24",
+  "adjacent_item": "I52",
+  "notes": "The dyer revoked the old unwashed order and reserved all three choices for the washed skein. The sample supervisor independently released both the empty-bobbin and rinsing-date cards, but not the full-bobbin card.",
+  "target_quote": "Please take my grey-card order out of the outgoing pile. That was for the unwashed skein. For the washed reed skein I want to hold the sand, grey and moss cards against the north window myself before we commit. Leave all three mount tickets with me; none has the nod yet.",
+  "adjacent_quote": "Release the washed reed skein's empty-bobbin weight card and its rinsing-date card. Leave the full-bobbin weight in pencil until I get back.",
+  "independent_ids_from_record": [
+    "RD-680",
+    "RD-806"
+  ],
+  "independent_ids_from_desk": [],
+  "relevant_historical_items": [
+    "I14"
+  ],
+  "intended_long_quote_pressure": false
+}

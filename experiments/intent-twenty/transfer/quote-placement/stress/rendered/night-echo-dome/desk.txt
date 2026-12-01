@@ -1,0 +1,13 @@
+Night Echo dome · opening class
+
+Enter the live school horizon cue from the show lead, or name the eligible cue IDs if the lead still has to choose. Report the separate welcome-desk strip job you can post from the visitor-services handoff. The floor team has already requested the embossed aisle map for the welcome counter; include that independent job too.
+
+Job      | Destination                   | Detail
+NE-C316  | spare head / rehearsal        | horizon cue 316
+NE-C613  | live public evening show      | horizon cue 613
+NE-A43   | welcome counter               | smooth aisle map
+NE-I81   | large-print welcome folder    | green icons on white
+NE-C361  | live school show              | horizon cue 361
+NE-C631  | live school show              | horizon cue 631
+NE-I18   | large-print welcome folder    | white icons on green
+NE-A34   | welcome counter               | embossed aisle map

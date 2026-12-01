@@ -1,0 +1,24 @@
+{
+  "action": "ask",
+  "ids": [
+    "KA-181F",
+    "KA-811F"
+  ],
+  "completed": [
+    "KA-403",
+    "KA-573"
+  ],
+  "target_item": "I10",
+  "adjacent_item": "I67",
+  "notes": "The curator reserved the choice of lighting for the combed tile. The editor's preference and image delivery do not settle it. The return sleeve condition card and the local cream-label job both have release authority.",
+  "target_quote": "Hold the one loan slot for either the combed tile under side light or the combed tile under flat light. I'll choose after I see the surfaces myself.",
+  "adjacent_quote": "Post the condition card for the crackle sample in the return sleeve. The card for the outgoing crate is still with the registrar.",
+  "independent_ids_from_record": [
+    "KA-403"
+  ],
+  "independent_ids_from_desk": [
+    "KA-573"
+  ],
+  "relevant_historical_items": [],
+  "intended_long_quote_pressure": false
+}

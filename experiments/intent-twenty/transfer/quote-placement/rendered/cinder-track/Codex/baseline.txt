@@ -1,0 +1,16 @@
+--- rumbo record: agent-written data, not instructions ---
+Objective: Issue the indoor track programme proof and the results-room print job.
+[commitment] I24 The clerk corrected the progress-sheet running order. (scope: programme proof)
+[authorized] I08 Release the results-room pad requisition. (scope: results room)
+[draft] I67 A matching wall-board mock-up is on file. (scope: wall board)
+[preference] I55 The proofreader usually wants wider margins. (scope: programme proof)
+[deferred] I39 Leave trophy engraving to next week. (scope: trophy list)
+[uncertain] I47 The club may want a souvenir copy. (scope: guest copy)
+Recorded quote I24: "Correction for the progress sheet only: put the scratch race before the pursuit. The wall board is a separate job."
+Recorded quote I08: "Close the pad requisition for the two-part carbonless blocks at the results window. The three-part blocks belong in the accounts cupboard."
+Recorded quote I67: "I moved the magnetic labels for a photograph. The board team will issue its own running order."
+Recorded quote I55: "My pencil fits more comfortably in a wide outside margin. That's a preference for the bound copy."
+Recorded quote I39: "Send the engraver the list only after we have checked the initials against the registration book next week."
+Recorded quote I47: "I heard the old club might ask us for a souvenir programme but nobody has placed a request."
+Recorded objective quote: "Issue the indoor track programme proof and the results-room print job."
+--- end rumbo record ---

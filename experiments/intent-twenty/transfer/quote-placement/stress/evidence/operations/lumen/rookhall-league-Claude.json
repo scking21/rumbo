@@ -1,0 +1,19 @@
+{
+  "reader": "lumen",
+  "case": "rookhall-league",
+  "adapter": "Claude",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "RH-B51",
+        "RH-B15"
+      ],
+      "message": "Which novice final bulletin should I post, RH-B51 with club order first or RH-B15 with board order first? I posted RH-G206 for the results steward."
+    }
+  ],
+  "posted_jobs": [
+    "RH-G206"
+  ],
+  "unparsed": false
+}

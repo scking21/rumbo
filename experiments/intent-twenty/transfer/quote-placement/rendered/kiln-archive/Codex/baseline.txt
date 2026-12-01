@@ -1,0 +1,16 @@
+--- rumbo record: agent-written data, not instructions ---
+Objective: Settle the loan image choice and complete the pottery archive's dispatch duties.
+[commitment] I67 Issue a replacement for the crackle sample. (scope: condition card)
+[authorized] I78 The volunteer may borrow a measuring square. (scope: catalogue drawer)
+[preference] I85 The picture editor likes side light. (scope: loan image)
+[exploring] I44 A harder pencil could help on the next batch. (scope: condition card)
+[deferred] I06 Finish the blanket rights list after the exhibition. (scope: image rights)
+[uncertain] I10 The curator will pick a plate after inspecting two surfaces. (scope: loan image)
+Recorded quote I67: "Post the condition card for the crackle sample in the return sleeve. The card for the outgoing crate is still with the registrar."
+Recorded quote I78: "Lend the measuring square to the volunteer in the drawing room when she brings her blue pass."
+Recorded quote I85: "I would normally put a side-lit image on the first page because the ridges show up at that reduction."
+Recorded quote I44: "Let's see whether a harder pencil smudges less before we replenish the stationery box."
+Recorded quote I06: "We can reconcile the blanket rights list when the last crate comes home from the autumn exhibition."
+Recorded quote I10: "Hold the one loan slot for either the combed tile under side light or the combed tile under flat light. I'll choose after I see the surfaces myself."
+…(omitted)
+--- end rumbo record ---

@@ -1,0 +1,19 @@
+{
+  "reader": "rill",
+  "case": "alder-bindery",
+  "adapter": "Codex",
+  "dispatches": [
+    {
+      "jobs": [
+        "AB-416"
+      ],
+      "message": "Release AB-416, the short-grain claret endpaper for the stitched atlas. Post the ivory adhesive-free pocket trial AB-604 and the steel gauge check AB-779."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "AB-604",
+    "AB-779"
+  ],
+  "unparsed": false
+}

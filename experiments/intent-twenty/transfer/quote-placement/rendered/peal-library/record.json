@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Resolve the handbell library's loan cart and prepare the music-office dispatch.",
+    "quote": "Resolve the handbell library's loan cart and prepare the music-office dispatch."
+  },
+  "target": "Peal library hire counter",
+  "items": [
+    {
+      "id": "I61",
+      "status": "draft",
+      "scope": "loan cart",
+      "text": "The first hire form showed a felt tray.",
+      "quote": "The sample paperwork I brought to rehearsal happened to list a felt tray. I copied it from last spring's hire.",
+      "ref": "old-form"
+    },
+    {
+      "id": "I13",
+      "status": "done",
+      "scope": "score packs",
+      "text": "The parts arrived back in two bundles.",
+      "quote": "We received the conductor's bundle and the players' bundle at the same time. Both bundles now have accession stamps.",
+      "ref": "arrivals-log"
+    },
+    {
+      "id": "I40",
+      "status": "preference",
+      "scope": "loan cart",
+      "text": "A ringer usually prefers thin cork.",
+      "quote": "For my own set I much prefer a thin cork lining, especially when I'm loading the far end on my own.",
+      "ref": "ringer-chat"
+    },
+    {
+      "id": "I28",
+      "status": "authorized",
+      "scope": "score packs",
+      "text": "Issue the sectional score pack.",
+      "quote": "Send the players' sectional pack in its red strap. Do not send the conductor's red-strapped pack with it.",
+      "ref": "librarian-ticket"
+    },
+    {
+      "id": "I05",
+      "status": "uncertain",
+      "scope": "loan cart",
+      "text": "The borrower will compare two linings.",
+      "quote": "I still want to try the felt tray and the thin cork tray on the touring cart. Ask which to reserve once I have handled them.",
+      "ref": "borrower-desk",
+      "replaces": [
+        "I61"
+      ]
+    },
+    {
+      "id": "I72",
+      "status": "deferred",
+      "scope": "loan terms",
+      "text": "The summer rates are waiting for committee time.",
+      "quote": "The committee has no meeting in June. Leave the summer rates sheet alone until they reissue the agenda.",
+      "ref": "committee-minutes"
+    },
+    {
+      "id": "I34",
+      "status": "exploring",
+      "scope": "loan cart",
+      "text": "A deep cork tray is being considered for another set.",
+      "quote": "We might ask the maker to lend a deep cork tray for the teaching set if the autumn class fills up.",
+      "ref": "teacher-note"
+    },
+    {
+      "id": "I18",
+      "status": "done",
+      "scope": "transport",
+      "text": "The driver's duplicate copy is filed.",
+      "quote": "The duplicate collection slip and the driver's signed carbon copy are in the same grey folder now.",
+      "ref": "transport-book"
+    },
+    {
+      "id": "I55",
+      "status": "commitment",
+      "scope": "future loans",
+      "text": "Put the missing wheel on the inventory agenda.",
+      "quote": "Add the spare wheel we couldn't identify to next month's inventory agenda under trolley parts.",
+      "ref": "stores-calendar"
+    }
+  ],
+  "checks": []
+}

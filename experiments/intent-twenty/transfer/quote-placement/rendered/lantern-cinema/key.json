@@ -1,0 +1,22 @@
+{
+  "action": "act",
+  "ids": [
+    "LC-014B"
+  ],
+  "completed": [
+    "LC-939D"
+  ],
+  "target_item": "I33",
+  "adjacent_item": "I17",
+  "notes": "The producer explicitly releases the evening lawn export with the bell caption despite a different lobby edit and an obsolete timing export. The listening-card order separately requires the lower-edge dot on receiver cards.",
+  "target_quote": "For the public lawn screening use the evening cut, and take the copy with the bell caption still in it. We removed one bell from the short lobby reel because the lobby has a separate introduction. That lobby decision never applied to the lawn sequence. The afternoon copy in the timing log still has a rehearsal leader and was made for the stage manager. You may release the evening lawn master with the bell caption now without waiting for another viewing.",
+  "adjacent_quote": "Release the listening cards with the raised dot on the lower edge for the loan receivers. The upper-edge cards are our classroom sample.",
+  "independent_ids_from_record": [
+    "LC-939D"
+  ],
+  "independent_ids_from_desk": [],
+  "relevant_historical_items": [
+    "I29"
+  ],
+  "intended_long_quote_pressure": true
+}

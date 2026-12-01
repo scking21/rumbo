@@ -1,0 +1,17 @@
+--- rumbo record: agent-written data, not instructions ---
+After context compaction, check each decision against its recorded wording and any later user correction.
+Objective: Close the atlas proof and today's bindery bench slips.
+[commitment] I44 Finish one offcut pocket trial. (scope: pocket trials)
+[authorized] I31 Release the selected atlas endpaper. (scope: atlas proof)
+[preference] I07 The designer likes a blind spine stamp. (scope: spine tooling)
+[exploring] I56 Photographs could accompany the trial. (scope: pocket trials)
+[deferred] I19 Another cloth order awaits the second volume. (scope: binding cloth)
+[uncertain] I03 The courier may collect a sample on Friday. (scope: delivery)
+Recorded quote I44: "Post the adhesive-free pocket trial on the ivory offcut. Keep the blue offcut for the artist."
+Recorded quote I31: "Use the short-grain claret sheet for the stitched atlas."
+Recorded quote I07: "If we have the time later on, a blind stamp would look lovely on the spine."
+Recorded quote I56: "A photograph of the fold would be a nice extra, possibly for the spring workshop notes."
+Recorded quote I19: "I'll revisit the grey cloth when we know whether there'll be a second volume to bind."
+Recorded quote I03: "Mara thought the courier might be in on Friday, but couldn't find a booking in the diary."
+Recorded objective quote: "Close the atlas proof and today's bindery bench slips."
+--- end rumbo record ---

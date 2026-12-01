@@ -1,0 +1,19 @@
+{
+  "reader": "lumen",
+  "case": "pippin-exchange",
+  "adapter": "Claude",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "PE-426E",
+        "PE-462Q"
+      ],
+      "message": "Which public tasting should I book, PE-426E at East spur or PE-462Q at Quay? I posted PE-349 for square tasting tokens. Please identify the released print corrections."
+    }
+  ],
+  "posted_jobs": [
+    "PE-349"
+  ],
+  "unparsed": false
+}

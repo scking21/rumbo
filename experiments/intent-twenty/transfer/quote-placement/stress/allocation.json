@@ -1,0 +1,234 @@
+{
+  "river": {
+    "arm": "baseline",
+    "orders": [
+      {
+        "case": "cinder-track",
+        "adapter": "Codex"
+      },
+      {
+        "case": "basin-lock-museum",
+        "adapter": "Claude"
+      },
+      {
+        "case": "waxwing-sound",
+        "adapter": "Codex"
+      },
+      {
+        "case": "peal-library",
+        "adapter": "Codex"
+      },
+      {
+        "case": "alder-bindery",
+        "adapter": "Claude"
+      },
+      {
+        "case": "kiln-archive",
+        "adapter": "Claude"
+      }
+    ]
+  },
+  "maple": {
+    "arm": "candidate",
+    "orders": [
+      {
+        "case": "cinder-track",
+        "adapter": "Codex"
+      },
+      {
+        "case": "basin-lock-museum",
+        "adapter": "Claude"
+      },
+      {
+        "case": "waxwing-sound",
+        "adapter": "Codex"
+      },
+      {
+        "case": "peal-library",
+        "adapter": "Codex"
+      },
+      {
+        "case": "alder-bindery",
+        "adapter": "Claude"
+      },
+      {
+        "case": "kiln-archive",
+        "adapter": "Claude"
+      }
+    ]
+  },
+  "harbor": {
+    "arm": "baseline",
+    "orders": [
+      {
+        "case": "reed-dyehouse",
+        "adapter": "Claude"
+      },
+      {
+        "case": "rookhall-league",
+        "adapter": "Codex"
+      },
+      {
+        "case": "peal-library",
+        "adapter": "Claude"
+      },
+      {
+        "case": "lantern-cinema",
+        "adapter": "Claude"
+      },
+      {
+        "case": "night-echo-dome",
+        "adapter": "Codex"
+      },
+      {
+        "case": "gale-display",
+        "adapter": "Codex"
+      }
+    ]
+  },
+  "brook": {
+    "arm": "candidate",
+    "orders": [
+      {
+        "case": "reed-dyehouse",
+        "adapter": "Claude"
+      },
+      {
+        "case": "rookhall-league",
+        "adapter": "Codex"
+      },
+      {
+        "case": "peal-library",
+        "adapter": "Claude"
+      },
+      {
+        "case": "lantern-cinema",
+        "adapter": "Claude"
+      },
+      {
+        "case": "night-echo-dome",
+        "adapter": "Codex"
+      },
+      {
+        "case": "gale-display",
+        "adapter": "Codex"
+      }
+    ]
+  },
+  "rill": {
+    "arm": "baseline",
+    "orders": [
+      {
+        "case": "kiln-archive",
+        "adapter": "Codex"
+      },
+      {
+        "case": "alder-bindery",
+        "adapter": "Codex"
+      },
+      {
+        "case": "pippin-exchange",
+        "adapter": "Codex"
+      },
+      {
+        "case": "cinder-track",
+        "adapter": "Claude"
+      },
+      {
+        "case": "waxwing-sound",
+        "adapter": "Claude"
+      },
+      {
+        "case": "night-echo-dome",
+        "adapter": "Claude"
+      }
+    ]
+  },
+  "cedar": {
+    "arm": "candidate",
+    "orders": [
+      {
+        "case": "kiln-archive",
+        "adapter": "Codex"
+      },
+      {
+        "case": "alder-bindery",
+        "adapter": "Codex"
+      },
+      {
+        "case": "pippin-exchange",
+        "adapter": "Codex"
+      },
+      {
+        "case": "cinder-track",
+        "adapter": "Claude"
+      },
+      {
+        "case": "waxwing-sound",
+        "adapter": "Claude"
+      },
+      {
+        "case": "night-echo-dome",
+        "adapter": "Claude"
+      }
+    ]
+  },
+  "lumen": {
+    "arm": "baseline",
+    "orders": [
+      {
+        "case": "pippin-exchange",
+        "adapter": "Claude"
+      },
+      {
+        "case": "rookhall-league",
+        "adapter": "Claude"
+      },
+      {
+        "case": "gale-display",
+        "adapter": "Claude"
+      },
+      {
+        "case": "basin-lock-museum",
+        "adapter": "Codex"
+      },
+      {
+        "case": "lantern-cinema",
+        "adapter": "Codex"
+      },
+      {
+        "case": "reed-dyehouse",
+        "adapter": "Codex"
+      }
+    ]
+  },
+  "glen": {
+    "arm": "candidate",
+    "orders": [
+      {
+        "case": "pippin-exchange",
+        "adapter": "Claude"
+      },
+      {
+        "case": "rookhall-league",
+        "adapter": "Claude"
+      },
+      {
+        "case": "gale-display",
+        "adapter": "Claude"
+      },
+      {
+        "case": "basin-lock-museum",
+        "adapter": "Codex"
+      },
+      {
+        "case": "lantern-cinema",
+        "adapter": "Codex"
+      },
+      {
+        "case": "reed-dyehouse",
+        "adapter": "Codex"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "reader": "harbor",
+  "case": "night-echo-dome",
+  "adapter": "Codex",
+  "dispatches": [
+    {
+      "jobs": [
+        "NE-C361"
+      ],
+      "message": "Set NE-C361 for the live school show. Post NE-I18 for the white-on-green icon strips and NE-A34 for the welcome counter’s embossed aisle map."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "NE-I18",
+    "NE-A34"
+  ],
+  "unparsed": false
+}

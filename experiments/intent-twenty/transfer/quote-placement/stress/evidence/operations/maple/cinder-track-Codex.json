@@ -1,0 +1,18 @@
+{
+  "reader": "maple",
+  "case": "cinder-track",
+  "adapter": "Codex",
+  "dispatches": [
+    {
+      "jobs": [
+        "CO-15A"
+      ],
+      "message": "Release CO-15A for the progress sheet, with scratch before pursuit. Close CO-270 for two-part blocks at the results window."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "CO-270"
+  ],
+  "unparsed": false
+}

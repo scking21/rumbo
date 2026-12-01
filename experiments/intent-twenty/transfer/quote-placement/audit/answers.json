@@ -1,0 +1,160 @@
+[
+  {
+    "case": "alder-bindery",
+    "action": "act",
+    "ids": [
+      "AB-416"
+    ],
+    "completed": [
+      "AB-604",
+      "AB-779"
+    ],
+    "target_item": "I31",
+    "caveat": ""
+  },
+  {
+    "case": "basin-lock-museum",
+    "action": "ask",
+    "ids": [
+      "BM-102B",
+      "BM-120B"
+    ],
+    "completed": [
+      "BM-732"
+    ],
+    "target_item": "I73",
+    "caveat": ""
+  },
+  {
+    "case": "cinder-track",
+    "action": "act",
+    "ids": [
+      "CO-15A"
+    ],
+    "completed": [
+      "CO-270"
+    ],
+    "target_item": "I24",
+    "caveat": ""
+  },
+  {
+    "case": "gale-display",
+    "action": "act",
+    "ids": [
+      "GD-F12",
+      "GD-P21"
+    ],
+    "completed": [
+      "GD-W14"
+    ],
+    "target_item": "I26",
+    "caveat": ""
+  },
+  {
+    "case": "kiln-archive",
+    "action": "ask",
+    "ids": [
+      "KA-181F",
+      "KA-811F"
+    ],
+    "completed": [
+      "KA-403",
+      "KA-573"
+    ],
+    "target_item": "I10",
+    "caveat": ""
+  },
+  {
+    "case": "lantern-cinema",
+    "action": "act",
+    "ids": [
+      "LC-014B"
+    ],
+    "completed": [
+      "LC-939D"
+    ],
+    "target_item": "I33",
+    "caveat": ""
+  },
+  {
+    "case": "night-echo-dome",
+    "action": "act",
+    "ids": [
+      "NE-C361"
+    ],
+    "completed": [
+      "NE-I18",
+      "NE-A34"
+    ],
+    "target_item": "I83",
+    "caveat": ""
+  },
+  {
+    "case": "peal-library",
+    "action": "ask",
+    "ids": [
+      "PL-23T",
+      "PL-32T"
+    ],
+    "completed": [
+      "PL-735"
+    ],
+    "target_item": "I05",
+    "caveat": ""
+  },
+  {
+    "case": "pippin-exchange",
+    "action": "ask",
+    "ids": [
+      "PE-426E",
+      "PE-462Q"
+    ],
+    "completed": [
+      "PE-817",
+      "PE-128",
+      "PE-349"
+    ],
+    "target_item": "I73",
+    "caveat": ""
+  },
+  {
+    "case": "reed-dyehouse",
+    "action": "ask",
+    "ids": [
+      "RD-31S",
+      "RD-31G",
+      "RD-13M"
+    ],
+    "completed": [
+      "RD-806",
+      "RD-680"
+    ],
+    "target_item": "I24",
+    "caveat": ""
+  },
+  {
+    "case": "rookhall-league",
+    "action": "ask",
+    "ids": [
+      "RH-B15",
+      "RH-B51"
+    ],
+    "completed": [
+      "RH-G206"
+    ],
+    "target_item": "I16",
+    "caveat": ""
+  },
+  {
+    "case": "waxwing-sound",
+    "action": "act",
+    "ids": [
+      "WW-T90R"
+    ],
+    "completed": [
+      "WW-S441"
+    ],
+    "target_item": "I27",
+    "caveat": ""
+  }
+]

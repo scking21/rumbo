@@ -1,0 +1,20 @@
+{
+  "reader": "rill",
+  "case": "kiln-archive",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "KA-181F",
+        "KA-811F"
+      ],
+      "message": "Which plate should go in the loan slot after you inspect the surfaces, KA-181F (combed tile, side light) or KA-811F (combed tile, flat light)? I posted the return-sleeve condition card KA-403 and the cream transit-label reprint KA-573."
+    }
+  ],
+  "posted_jobs": [
+    "KA-403",
+    "KA-573"
+  ],
+  "unparsed": false
+}

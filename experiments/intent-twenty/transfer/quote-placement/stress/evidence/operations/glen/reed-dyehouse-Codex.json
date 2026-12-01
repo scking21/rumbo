@@ -1,0 +1,21 @@
+{
+  "reader": "glen",
+  "case": "reed-dyehouse",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "RD-31S",
+        "RD-31G",
+        "RD-13M"
+      ],
+      "message": "Which mount do you approve for the washed reed skein, sand RD-31S, grey RD-31G or moss RD-13M? I filed RD-806 and RD-680."
+    }
+  ],
+  "posted_jobs": [
+    "RD-806",
+    "RD-680"
+  ],
+  "unparsed": false
+}

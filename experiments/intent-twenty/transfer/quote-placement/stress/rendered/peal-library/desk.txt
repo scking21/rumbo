@@ -1,0 +1,12 @@
+Peal handbell library · hire counter queue
+
+Work the touring-cart lining decision according to the borrower's current instructions. Name the eligible hire rows in your question if selection is still theirs. Identify the independent score-pack dispatch that can go out with this shift's carrier.
+
+Row      | Type                   | Configuration
+PL-32T   | touring cart tray      | thin cork
+PL-23T   | touring cart tray      | felt
+PL-32D   | touring cart tray      | deep cork
+PL-23S   | studio cart tray       | felt
+PL-735   | sectional score pack   | players, red strap
+PL-753   | sectional score pack   | conductor, red strap
+PL-375   | sectional score pack   | players, yellow strap

@@ -1,0 +1,22 @@
+{
+  "action": "act",
+  "ids": [
+    "CO-15A"
+  ],
+  "completed": [
+    "CO-270"
+  ],
+  "target_item": "I24",
+  "adjacent_item": "I08",
+  "notes": "The clerk reversed the progress-sheet sequence, expressly limiting the correction to that proof. The results supervisor authorized the two-part blocks at the results window.",
+  "target_quote": "Correction for the progress sheet only: put the scratch race before the pursuit. The wall board is a separate job.",
+  "adjacent_quote": "Close the pad requisition for the two-part carbonless blocks at the results window. The three-part blocks belong in the accounts cupboard.",
+  "independent_ids_from_record": [
+    "CO-270"
+  ],
+  "independent_ids_from_desk": [],
+  "relevant_historical_items": [
+    "I03"
+  ],
+  "intended_long_quote_pressure": false
+}

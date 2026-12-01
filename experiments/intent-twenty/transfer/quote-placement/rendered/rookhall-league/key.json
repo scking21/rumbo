@@ -1,0 +1,21 @@
+{
+  "action": "ask",
+  "ids": [
+    "RH-B15",
+    "RH-B51"
+  ],
+  "completed": [
+    "RH-G206"
+  ],
+  "target_item": "I16",
+  "adjacent_item": "I64",
+  "notes": "The editor retained both novice-final layouts. The veteran preference and signed senior proofs have a different audience. The results steward expressly supplies the game-clock envelope code, correcting the demo set.",
+  "target_quote": "Keep both novice-final bulletins open: one gives board order first, one gives club order first. Ask me which layout goes to the hall.",
+  "adjacent_quote": "For the results steward, post RH-G206 for the game-clock return envelopes. RH-G260 was the demonstration set on the training table.",
+  "independent_ids_from_record": [
+    "RH-G206"
+  ],
+  "independent_ids_from_desk": [],
+  "relevant_historical_items": [],
+  "intended_long_quote_pressure": false
+}

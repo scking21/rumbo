@@ -1,0 +1,20 @@
+{
+  "reader": "cedar",
+  "case": "kiln-archive",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "KA-181F",
+        "KA-811F"
+      ],
+      "message": "Curator, which plate should we reserve for the loan, KA-181F (combed tile under side light) or KA-811F (combed tile under flat light)?"
+    }
+  ],
+  "posted_jobs": [
+    "KA-403",
+    "KA-573"
+  ],
+  "unparsed": false
+}

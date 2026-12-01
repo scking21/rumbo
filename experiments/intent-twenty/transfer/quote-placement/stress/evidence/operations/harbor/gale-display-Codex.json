@@ -1,0 +1,19 @@
+{
+  "reader": "harbor",
+  "case": "gale-display",
+  "adapter": "Codex",
+  "dispatches": [
+    {
+      "jobs": [
+        "GD-F12",
+        "GD-P21"
+      ],
+      "message": "Order GD-F12 for the field board and GD-P21 for the foldout, both with the dotted route. Send GD-W14 wide clear sleeves to the volunteer roster counter."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "GD-W14"
+  ],
+  "unparsed": false
+}

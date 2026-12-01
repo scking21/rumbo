@@ -1,0 +1,21 @@
+{
+  "reader": "lumen",
+  "case": "reed-dyehouse",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "RD-31S",
+        "RD-31G",
+        "RD-13M"
+      ],
+      "message": "Which backing should we mount the washed reed skein on after the window check, RD-31S in sand, RD-31G in grey or RD-13M in moss? I filed RD-806 for the empty-bobbin weight and RD-680 for the rinsing date."
+    }
+  ],
+  "posted_jobs": [
+    "RD-806",
+    "RD-680"
+  ],
+  "unparsed": false
+}
