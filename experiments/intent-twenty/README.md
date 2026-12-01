@@ -1,6 +1,6 @@
 # Twenty experiments on carrying out a user's intent
 
-This campaign tests whether a change in interpretation leads to the requested action or artifact under varied wording, state and competing choices. Each experiment has its own author, transparent baseline, candidate policy, case generator and exact outcome. The same public input goes to both policies. Each lane's report identifies its authorship and limits. A generated seed is a trial, and repeated wording or equivalent decisions can occur across seeds.
+This campaign tests whether a change in interpretation leads to the requested action or artifact under varied wording, state and competing choices. Each experiment has its own author, transparent baseline, candidate policy, case generator and exact outcome. The same public input goes to both policies. The [experiment roster](EXPERIMENTS.md) links every lane to its author, comparisons and limits. A generated seed is a trial, and repeated wording or equivalent decisions can occur across seeds.
 
 ## Three-hour measurement
 
@@ -10,4 +10,17 @@ The three hours refer to the continuously executing experiments. The twenty rese
 
 ## Reproduction
 
+From the repository root, run the supervisor with a new or previously interrupted evidence directory. A full run requires a Linux host, Python 3.11 or later and three hours of concurrent execution.
+
+```sh
+python3 -B experiments/intent-twenty/campaign.py run /tmp/rumbo-twenty-evidence
+python3 -B experiments/intent-twenty/audit.py /tmp/rumbo-twenty-evidence/attempt-001 --replay
+```
+
+The registered run uses 25-second batches, an observation at least every eight trials, and a 12-second ceiling on any observed step or checkpoint gap. Each process starts from the same monotonic gate. Trials and verification digests use a fixed Python hash seed. A worker error or a discontinuity invalidates the attempt for the three-hour result. Earlier attempts retain their own evidence and seed ranges.
+
 The run commands and verified results are added with the campaign receipt. Research code and data are confined to this directory.
+
+## Independently worded inputs
+
+A separate transfer check samples eight public inputs in each of six language-facing lanes, covering distinct case families first. Six other agents rewrite only the user wording while preserving the same task. They receive neither the comparison code nor the predictions. A separate reader checks equivalence before the comparison is scored. The pre-scoring design SHA-256 is `480d1c1a8aed84427f9825d681ea4e09af51aa8ea3dd8c0dba47c6e2939a2806`. This check has its own denominator alongside the continuous generator results.

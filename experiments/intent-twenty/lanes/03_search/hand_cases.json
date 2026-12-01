@@ -1,0 +1,445 @@
+[
+  {
+    "family": "absolute_older",
+    "case": {
+      "query": "Open \"Run of Show\" from /Studio/Gallery/June.",
+      "cwd": "/Studio/Gallery/July",
+      "artifacts": [
+        {
+          "id": "h1a",
+          "name": "Run of Show",
+          "folder": "/Studio/Gallery/July",
+          "modified": 94
+        },
+        {
+          "id": "h1b",
+          "name": "Run of Show",
+          "folder": "/Studio/Gallery/June",
+          "modified": 24
+        },
+        {
+          "id": "h1c",
+          "name": "Run of Show Notes",
+          "folder": "/Studio/Gallery/June",
+          "modified": 73
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h1b"
+    }
+  },
+  {
+    "family": "relative_quoted",
+    "case": {
+      "query": "Open \"Run of Show\" in \"../June\".",
+      "cwd": "/Studio/Gallery/July",
+      "artifacts": [
+        {
+          "id": "h2a",
+          "name": "Run of Show",
+          "folder": "/Studio/Gallery/July/June",
+          "modified": 95
+        },
+        {
+          "id": "h2b",
+          "name": "Run of Show",
+          "folder": "/Studio/June",
+          "modified": 91
+        },
+        {
+          "id": "h2c",
+          "name": "Run of Show",
+          "folder": "/Studio/Gallery/June",
+          "modified": 42
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h2c"
+    }
+  },
+  {
+    "family": "hierarchical_order",
+    "case": {
+      "query": "Open Seat Map in the Elm folder under Gallery.",
+      "cwd": "/Studio",
+      "artifacts": [
+        {
+          "id": "h3a",
+          "name": "Seat Map",
+          "folder": "/Studio/Elm/Gallery",
+          "modified": 83
+        },
+        {
+          "id": "h3b",
+          "name": "Seat Map",
+          "folder": "/Studio/Gallery/Elm",
+          "modified": 37
+        },
+        {
+          "id": "h3c",
+          "name": "Seat Map",
+          "folder": "/Studio/Festival/Elm",
+          "modified": 99
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h3b"
+    }
+  },
+  {
+    "family": "latest_exact_title",
+    "case": {
+      "query": "Show the most recently modified \"Packing List\".",
+      "cwd": "/Studio/Warehouse",
+      "artifacts": [
+        {
+          "id": "h4a",
+          "name": "Packing List",
+          "folder": "/Studio/Boats",
+          "modified": 71
+        },
+        {
+          "id": "h4b",
+          "name": "Packing List",
+          "folder": "/Studio/Camping",
+          "modified": 82
+        },
+        {
+          "id": "h4c",
+          "name": "Packing List Draft",
+          "folder": "/Studio/Warehouse",
+          "modified": 95
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h4b"
+    }
+  },
+  {
+    "family": "latest_scoped",
+    "case": {
+      "query": "Open the latest \"Sound Check\" under Gallery.",
+      "cwd": "/Studio",
+      "artifacts": [
+        {
+          "id": "h5a",
+          "name": "Sound Check",
+          "folder": "/Studio/Gallery/May",
+          "modified": 62
+        },
+        {
+          "id": "h5b",
+          "name": "Sound Check",
+          "folder": "/Studio/Concerts/April",
+          "modified": 90
+        },
+        {
+          "id": "h5c",
+          "name": "Sound Check",
+          "folder": "/Studio/Gallery/April",
+          "modified": 48
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h5a"
+    }
+  },
+  {
+    "family": "unqualified_ambiguous",
+    "case": {
+      "query": "Open \"Notes\".",
+      "cwd": "/Studio/Clerks",
+      "artifacts": [
+        {
+          "id": "h6a",
+          "name": "Notes",
+          "folder": "/Studio/Pottery",
+          "modified": 88
+        },
+        {
+          "id": "h6b",
+          "name": "Notes",
+          "folder": "/Studio/Editorial",
+          "modified": 39
+        }
+      ]
+    },
+    "gold": {
+      "action": "clarify"
+    }
+  },
+  {
+    "family": "tie_latest",
+    "case": {
+      "query": "Open the most recently modified \"Bus Schedule\".",
+      "cwd": "/Studio/Control",
+      "artifacts": [
+        {
+          "id": "h7a",
+          "name": "Bus Schedule",
+          "folder": "/Studio/West",
+          "modified": 74
+        },
+        {
+          "id": "h7b",
+          "name": "Bus Schedule",
+          "folder": "/Studio/East",
+          "modified": 74
+        },
+        {
+          "id": "h7c",
+          "name": "Bus Schedule",
+          "folder": "/Studio/North",
+          "modified": 59
+        }
+      ]
+    },
+    "gold": {
+      "action": "clarify"
+    }
+  },
+  {
+    "family": "missing_at_requested_place",
+    "case": {
+      "query": "Open \"Equipment Roster\" in /Studio/Foundry.",
+      "cwd": "/Studio",
+      "artifacts": [
+        {
+          "id": "h8a",
+          "name": "Equipment Roster",
+          "folder": "/Studio/Photo",
+          "modified": 83
+        },
+        {
+          "id": "h8b",
+          "name": "Equipment Roster",
+          "folder": "/Studio/Welding",
+          "modified": 46
+        },
+        {
+          "id": "h8c",
+          "name": "Equipment Roster 2024",
+          "folder": "/Studio/Foundry",
+          "modified": 24
+        }
+      ]
+    },
+    "gold": {
+      "action": "clarify"
+    }
+  },
+  {
+    "family": "appositive_hierarchy",
+    "case": {
+      "query": "Open the copy of \"Budget\" in the Brass folder, the one inside Exhibit.",
+      "cwd": "/Studio",
+      "artifacts": [
+        {
+          "id": "h9a",
+          "name": "Budget",
+          "folder": "/Studio/Workshop/Brass",
+          "modified": 87
+        },
+        {
+          "id": "h9b",
+          "name": "Budget",
+          "folder": "/Studio/Brass/Exhibit",
+          "modified": 52
+        },
+        {
+          "id": "h9c",
+          "name": "Budget",
+          "folder": "/Studio/Exhibit/Brass",
+          "modified": 21
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h9c"
+    }
+  },
+  {
+    "family": "negative_scope",
+    "case": {
+      "query": "Open \"Cue Sheet\" from the North folder, outside Archive.",
+      "cwd": "/Studio",
+      "artifacts": [
+        {
+          "id": "h10a",
+          "name": "Cue Sheet",
+          "folder": "/Studio/Archive/North",
+          "modified": 97
+        },
+        {
+          "id": "h10b",
+          "name": "Cue Sheet",
+          "folder": "/Studio/Production/North",
+          "modified": 62
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h10b"
+    }
+  },
+  {
+    "family": "duplicate_leaf",
+    "case": {
+      "query": "Open \"Freight Bill\" in the Dispatch folder.",
+      "cwd": "/Studio/Control",
+      "artifacts": [
+        {
+          "id": "h11a",
+          "name": "Freight Bill",
+          "folder": "/Studio/Road/Dispatch",
+          "modified": 98
+        },
+        {
+          "id": "h11b",
+          "name": "Freight Bill",
+          "folder": "/Studio/Rail/Dispatch",
+          "modified": 62
+        },
+        {
+          "id": "h11c",
+          "name": "Freight Bill",
+          "folder": "/Studio/Billing",
+          "modified": 88
+        }
+      ]
+    },
+    "gold": {
+      "action": "clarify"
+    }
+  },
+  {
+    "family": "unique_plain_title",
+    "case": {
+      "query": "Open Lighting Plot.",
+      "cwd": "/Studio/Shop",
+      "artifacts": [
+        {
+          "id": "h12a",
+          "name": "Lighting Plot v2",
+          "folder": "/Studio/Shop",
+          "modified": 87
+        },
+        {
+          "id": "h12b",
+          "name": "Lighting Plot",
+          "folder": "/Studio/Projects",
+          "modified": 17
+        },
+        {
+          "id": "h12c",
+          "name": "Lighting Plan",
+          "folder": "/Studio/Studio A",
+          "modified": 95
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h12b"
+    }
+  },
+  {
+    "family": "two_parents",
+    "case": {
+      "query": "Open \"Menu\" from \"../../Autumn/Print\".",
+      "cwd": "/Studio/Spring/Digital",
+      "artifacts": [
+        {
+          "id": "h13a",
+          "name": "Menu",
+          "folder": "/Studio/Spring/Autumn/Print",
+          "modified": 91
+        },
+        {
+          "id": "h13b",
+          "name": "Menu",
+          "folder": "/Studio/Autumn/Print",
+          "modified": 31
+        },
+        {
+          "id": "h13c",
+          "name": "Menu",
+          "folder": "/Studio/Autumn/Digital",
+          "modified": 71
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h13b"
+    }
+  },
+  {
+    "family": "explicit_over_comparison",
+    "case": {
+      "query": "Open \"Brief\" in /Studio/Fern, even though the copy in /Studio/Lichen was edited more recently.",
+      "cwd": "/Studio",
+      "artifacts": [
+        {
+          "id": "h14a",
+          "name": "Brief",
+          "folder": "/Studio/Fern",
+          "modified": 26
+        },
+        {
+          "id": "h14b",
+          "name": "Brief",
+          "folder": "/Studio/Lichen",
+          "modified": 98
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h14a"
+    }
+  },
+  {
+    "family": "deictic_current_folder",
+    "case": {
+      "query": "Open the copy of \"Title Card\" here.",
+      "cwd": "/Studio/Film/Rushes",
+      "artifacts": [
+        {
+          "id": "h15a",
+          "name": "Title Card",
+          "folder": "/Studio/Film",
+          "modified": 66
+        },
+        {
+          "id": "h15b",
+          "name": "Title Card",
+          "folder": "/Studio/Film/Rushes",
+          "modified": 28
+        },
+        {
+          "id": "h15c",
+          "name": "Title Card",
+          "folder": "/Studio/Film/Rushes/Edits",
+          "modified": 91
+        }
+      ]
+    },
+    "gold": {
+      "action": "open",
+      "id": "h15b"
+    }
+  }
+]
