@@ -1,0 +1,477 @@
+{
+  "change_dialogues": 129,
+  "changes_both": {
+    "all": {
+      "cases": 139,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 105,
+          "capture_only": 31,
+          "comparator_only": 3,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 136,
+          "capture_only": 0,
+          "comparator_only": 3,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 108,
+        "capture_source": 136,
+        "full_dialogue": 139,
+        "user_only_tail": 139
+      }
+    },
+    "all_role_over_budget": {
+      "cases": 72,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 38,
+          "capture_only": 31,
+          "comparator_only": 3,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 69,
+          "capture_only": 0,
+          "comparator_only": 3,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 41,
+        "capture_source": 69,
+        "full_dialogue": 72,
+        "user_only_tail": 72
+      }
+    },
+    "user_only_over_budget": {
+      "cases": 0,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 0,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 0,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 0,
+        "capture_source": 0,
+        "full_dialogue": 0,
+        "user_only_tail": 0
+      }
+    }
+  },
+  "changes_final": {
+    "all": {
+      "cases": 139,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 124,
+          "capture_only": 12,
+          "comparator_only": 3,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 136,
+          "capture_only": 0,
+          "comparator_only": 3,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 127,
+        "capture_source": 136,
+        "full_dialogue": 139,
+        "user_only_tail": 139
+      }
+    },
+    "all_role_over_budget": {
+      "cases": 72,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 57,
+          "capture_only": 12,
+          "comparator_only": 3,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 69,
+          "capture_only": 0,
+          "comparator_only": 3,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 60,
+        "capture_source": 69,
+        "full_dialogue": 72,
+        "user_only_tail": 72
+      }
+    },
+    "user_only_over_budget": {
+      "cases": 0,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 0,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 0,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 0,
+        "capture_source": 0,
+        "full_dialogue": 0,
+        "user_only_tail": 0
+      }
+    }
+  },
+  "dialogues_in_split": 1000,
+  "eligible_dialogue_slots": 1754,
+  "eligible_dialogues": 896,
+  "frozen_candidate_sha256": "c6bf7731c29da7809bd49aeda07eabd996a18997db5fa6921f26f374c9c5d581",
+  "limit": 1500,
+  "primary": {
+    "all": {
+      "cases": 896,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 843,
+          "capture_only": 48,
+          "comparator_only": 2,
+          "neither": 3
+        },
+        "user_only_tail": {
+          "both": 891,
+          "capture_only": 0,
+          "comparator_only": 5,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 845,
+        "capture_source": 891,
+        "full_dialogue": 896,
+        "user_only_tail": 896
+      }
+    },
+    "all_role_over_budget": {
+      "cases": 237,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 184,
+          "capture_only": 48,
+          "comparator_only": 2,
+          "neither": 3
+        },
+        "user_only_tail": {
+          "both": 232,
+          "capture_only": 0,
+          "comparator_only": 5,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 186,
+        "capture_source": 232,
+        "full_dialogue": 237,
+        "user_only_tail": 237
+      }
+    },
+    "user_only_over_budget": {
+      "cases": 0,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 0,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 0,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 0,
+        "capture_source": 0,
+        "full_dialogue": 0,
+        "user_only_tail": 0
+      }
+    }
+  },
+  "primary_by_slot": {
+    "attraction-name": {
+      "cases": 68,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 64,
+          "capture_only": 1,
+          "comparator_only": 0,
+          "neither": 3
+        },
+        "user_only_tail": {
+          "both": 65,
+          "capture_only": 0,
+          "comparator_only": 3,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 64,
+        "capture_source": 65,
+        "full_dialogue": 68,
+        "user_only_tail": 68
+      }
+    },
+    "hotel-name": {
+      "cases": 85,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 79,
+          "capture_only": 5,
+          "comparator_only": 1,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 84,
+          "capture_only": 0,
+          "comparator_only": 1,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 80,
+        "capture_source": 84,
+        "full_dialogue": 85,
+        "user_only_tail": 85
+      }
+    },
+    "restaurant-booktime": {
+      "cases": 107,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 103,
+          "capture_only": 3,
+          "comparator_only": 1,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 106,
+          "capture_only": 0,
+          "comparator_only": 1,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 104,
+        "capture_source": 106,
+        "full_dialogue": 107,
+        "user_only_tail": 107
+      }
+    },
+    "restaurant-food": {
+      "cases": 145,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 127,
+          "capture_only": 18,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 145,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 127,
+        "capture_source": 145,
+        "full_dialogue": 145,
+        "user_only_tail": 145
+      }
+    },
+    "restaurant-name": {
+      "cases": 59,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 58,
+          "capture_only": 1,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 59,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 58,
+        "capture_source": 59,
+        "full_dialogue": 59,
+        "user_only_tail": 59
+      }
+    },
+    "taxi-arriveby": {
+      "cases": 17,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 17,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 17,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 17,
+        "capture_source": 17,
+        "full_dialogue": 17,
+        "user_only_tail": 17
+      }
+    },
+    "taxi-departure": {
+      "cases": 34,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 34,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 34,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 34,
+        "capture_source": 34,
+        "full_dialogue": 34,
+        "user_only_tail": 34
+      }
+    },
+    "taxi-destination": {
+      "cases": 17,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 17,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 17,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 17,
+        "capture_source": 17,
+        "full_dialogue": 17,
+        "user_only_tail": 17
+      }
+    },
+    "taxi-leaveat": {
+      "cases": 46,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 46,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 46,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 46,
+        "capture_source": 46,
+        "full_dialogue": 46,
+        "user_only_tail": 46
+      }
+    },
+    "train-arriveby": {
+      "cases": 194,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 180,
+          "capture_only": 14,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 194,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 180,
+        "capture_source": 194,
+        "full_dialogue": 194,
+        "user_only_tail": 194
+      }
+    },
+    "train-leaveat": {
+      "cases": 124,
+      "paired_vs_tail": {
+        "all_role_tail": {
+          "both": 118,
+          "capture_only": 6,
+          "comparator_only": 0,
+          "neither": 0
+        },
+        "user_only_tail": {
+          "both": 124,
+          "capture_only": 0,
+          "comparator_only": 0,
+          "neither": 0
+        }
+      },
+      "retained": {
+        "all_role_tail": 118,
+        "capture_source": 124,
+        "full_dialogue": 124,
+        "user_only_tail": 124
+      }
+    }
+  },
+  "source_commit": "fe0c8e65cfcd8462bd33c86e35f21addc84ca82b"
+}

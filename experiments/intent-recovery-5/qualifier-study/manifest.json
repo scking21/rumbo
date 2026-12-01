@@ -1,0 +1,29 @@
+{
+  "method_sha256": {
+    "capture": "c6bf7731c29da7809bd49aeda07eabd996a18997db5fa6921f26f374c9c5d581",
+    "coverage": "d8407b876a225fd7bc4850d075bdcd351028b7268b359f27e9e4992c3f5356dc",
+    "provenance": "e8667f760d0797620ef5ff58e2fcd5c37c23a2a2f326ff0e7a253d0a7c8af501",
+    "query": "e01773db68105ef19f51cead72d94259963d10a57289464d546f69adb084cdae",
+    "active": "4a3fa086d24f7455fd93ce875342d2a2f1f4ee54f22a37855da06a00ba1e278a",
+    "baseline": "f9c09ed8faa1b4657fef85a790ed95adda01c1664ece260542d5fa2ed8142f9a"
+  },
+  "operating_caps": [
+    300,
+    750,
+    1500
+  ],
+  "large_cap_control": 30000,
+  "paired_comparisons": 1728,
+  "rendered_views": 3456,
+  "quote_character_range": {
+    "short": [
+      168,
+      187
+    ],
+    "long": [
+      4871,
+      4890
+    ]
+  },
+  "unique_pairs": 72
+}
