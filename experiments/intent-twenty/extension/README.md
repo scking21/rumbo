@@ -7,3 +7,5 @@ New experiments test when an agent can recover an omitted instruction from the s
 The four deterministic routing policies and their adjudication rules were frozen before the timed source-attribution run. [Policies and development fixtures](source-attribution/README.md) · [Registered timing and replay protocol](source-attribution/PROTOCOL.md)
 
 Four fresh readers tested what happens after a clarification. They selected both correct operations in 32/32 follow-ups across eight fictional domains, including all sixteen unresolved controls. [Requester replies, native decisions and replay](clarification-turn/README.md)
+
+Eight native readers made 48 first decisions on 24 paired handoffs. Both prompts scored 24/24. The evidence-aware prompt reduced source lookups from 32 to 26. [Matched decisions, source-call logs and replay](native-readers/RESULT.md)
