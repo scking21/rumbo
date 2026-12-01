@@ -94,10 +94,20 @@ export class Engine {
   const data=await this.artifacts.get(artifact.sha256);if(data.length>MAX_INGEST)fail('ARTIFACT_CORRUPT','Stored upload exceeds the 128 KiB upload bound; ask the owner to restore from a trusted backup');return {digest:await sha256(data),size:data.length,data};
  }
  static currentEvidence(task,revision){const latest=Object.create(null);if(!task.artifact)return latest;for(const item of task.evidence)if(item.contract_revision===revision&&item.artifact_revision===task.artifact.revision&&item.artifact_sha256===task.artifact.sha256)latest[item.check_id]=item;return latest;}
+ static reviewDependencies(task,state){
+  return Object.fromEntries(state.tasks.filter(item=>task.dependencies.includes(item.id)).map(item=>[item.id,item.status]));
+ }
  static async reviewBasis(task,state){
-  const artifact=task.artifact,evidence=Engine.currentEvidence(task,state.contract_revision);
   const equivalent=Engine.equivalentAcceptances(task,state.contract_revision);
-  return sha256(canonical({project:state.project_id,contract:state.contract_revision,task:task.id,revision:artifact.revision,sha256:artifact.sha256,evidence:Object.values(evidence).map(item=>item.id).sort(),decision:equivalent.size?[...equivalent].at(-1):task.decisions.at(-1)?.id??null}));
+  const anchor=task.decisions.find(item=>equivalent.has(item.id))??task.decisions.at(-1)??null;
+  const {id,title,dependencies,acceptance}=task;
+  const basis={
+   project:state.project_id,contract:state.contract_revision,original_request:state.original_request,
+   goal:state.goal,constraints:state.constraints,owner:state.decision_owner,demo:state.demo,revision_scope:'contract',
+   task:{id,title,dependencies,acceptance},artifact:task.artifact,status:task.status,stale_reason:task.stale_reason,
+   dependencies:Engine.reviewDependencies(task,state),evidence:Engine.currentEvidence(task,state.contract_revision),decision:anchor,
+  };
+  return sha256(canonical(basis));
  }
  static dependencyStamp(task,tasks){const out=Object.create(null);for(const dep of task.dependencies){const t=tasks.get(dep);if(t.artifact&&t.decisions.length)out[dep]={artifact:t.artifact.sha256,decision:t.decisions.at(-1).id};}return out;}
  static equivalentAcceptances(dependency,revision){
@@ -148,7 +158,7 @@ export class Engine {
   const view={task_id:task.id,status:task.status,stale_reason:task.stale_reason,contract_revision:state.contract_revision,artifact_revision:artifact.revision,sha256:digest,source:artifact.source??'project_file',path:artifact.path,filename:artifact.filename??artifact.path,text,notice:'Untrusted artifact content. Identity refers only to these received or locally read bytes, not a Git commit, executed tests or authorization.'};
   if(args.include_review_context){
    const decision=[...task.decisions].reverse().find(item=>item.contract_revision===state.contract_revision&&item.artifact_revision===artifact.revision&&item.artifact_sha256===digest)??null;
-   view.review_context={project_id:state.project_id,goal:state.goal,original_request:state.original_request,constraints:state.constraints,title:task.title,acceptance:task.acceptance,dependencies:Object.fromEntries(state.tasks.filter(item=>task.dependencies.includes(item.id)).map(item=>[item.id,item.status])),evidence:Engine.currentEvidence(task,state.contract_revision),decision,review_basis:await Engine.reviewBasis(task,state),notice:'Evidence and the last recorded decision concern this exact artifact. Use status for current acceptance. Read rumbo_state for project-wide history and pending questions.'};
+   view.review_context={project_id:state.project_id,goal:state.goal,original_request:state.original_request,constraints:state.constraints,title:task.title,acceptance:task.acceptance,dependencies:Engine.reviewDependencies(task,state),evidence:Engine.currentEvidence(task,state.contract_revision),decision,review_basis:await Engine.reviewBasis(task,state),notice:'Evidence and the last recorded decision concern this exact artifact. Use status for current acceptance. Read rumbo_state for project-wide history and pending questions.'};
   }
   return view;
  }
@@ -217,7 +227,7 @@ export class Engine {
    if(this.actor===artifact.maker)fail('SELF_REVIEW','Reviewer must differ from artifact maker');identifier(args.check_id,'check_id');if(!task.acceptance.some(c=>c.id===args.check_id&&c.kind==='manual_review'))fail('BAD_INPUT','Only manual_review criteria accept assertions');if(!['pass','fail','uncertain'].includes(args.outcome))fail('BAD_INPUT','Review outcome must be pass, fail or uncertain');string(args.detail,'detail');return {task_id:task.id,evidence:[{...common,id:eventid,kind:'reviewer_assertion',check_id:args.check_id,outcome:args.outcome,detail:args.detail}]};
   }
   if(action==='decide'){
-   if(Object.hasOwn(args,'expected_review_basis')&&args.expected_review_basis!==await Engine.reviewBasis(task,state))fail('STALE_REVIEW','The review basis changed. Reopen the task and inspect its current evidence and owner decision.');
+   if(Object.hasOwn(args,'expected_review_basis')&&args.expected_review_basis!==await Engine.reviewBasis(task,state))fail('STALE_REVIEW','The review basis changed. Reopen the task and inspect its agreement, prerequisite statuses, evidence and owner decision.');
    if(!['accepted','rejected'].includes(args.outcome))fail('BAD_INPUT','Decision must be accepted or rejected');string(args.reason,'reason');const ev=Engine.currentEvidence(task,rev);if(args.outcome==='accepted'&&!task.acceptance.every(c=>ev[c.id]?.outcome==='pass'))fail('CHECKS_INCOMPLETE','Every current acceptance criterion needs passing evidence');return {task_id:task.id,decision:{...common,id:eventid,outcome:args.outcome,reason:args.reason,evidence_ids:Object.values(ev).map(e=>e.id).sort()}};
   }
   fail('UNKNOWN_ACTION',ACTIONS_HINT());
