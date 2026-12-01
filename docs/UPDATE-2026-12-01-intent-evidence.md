@@ -13,7 +13,7 @@ python3 rumbo/scripts/record.py lookup --record .rumbo/record.json --question "W
 python3 rumbo/scripts/record.py lookup --record .rumbo/record.json --item I4
 ```
 
-Question lookup ranks current items using words from the question and returns competing matches within a character budget. If a question mentions a former name or an explicit historical item ID, lookup can follow the stored replacement links to current successors. Related names can yield multiple candidates. When a complete quote will not fit, look up the item by ID to read it. Stored quotes come from the decision record. They can reflect a recorder's mistake. Exact lookup also exposes status, scope and replacement information to help check whether a decision still applies. [Claude helper specification](../rumbo/SPEC.md) · [Codex-local commitments helper](../openai-plugin/rumbo/skills/commitments/SKILL.md)
+Question lookup ranks current items using words from the question and returns competing matches within a character budget. If a question mentions a former name or an explicit historical item ID, lookup can follow the stored replacement links to current successors. Related names can yield multiple candidates. Extra terms in the question can rank a partially matching former name above the intended name, so inspect the returned IDs and scopes. When a complete quote will not fit, look up the item by ID to read it. Stored quotes come from the decision record. They can reflect a recorder's mistake. Exact lookup also exposes status, scope and replacement information to help check whether a decision still applies. [Claude helper specification](../rumbo/SPEC.md) · [Codex-local commitments helper](../openai-plugin/rumbo/skills/commitments/SKILL.md)
 
 ## Installed adapter check
 
