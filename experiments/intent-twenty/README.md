@@ -36,3 +36,9 @@ Independent reviewers found cases where the expected action depends on an unstat
 On 22 independently written ranking requests, a revised reader produced the intended result 17 times. Both original readers raised an exception on all 22. In a separate calendar experiment the revised and original scoped readers each solved 5 of 24 requests, while a simpler reader solved 9. Preserving a moved appointment fixed the known development example. New ways of specifying the start date kept the repair from reaching that decision on the held-out pairs. [Ranking results and errors](transfer/topk-followup/README.md) · [Calendar results and missed cases](transfer/recurrence-followup/scored/REPORT.md)
 
 On 1,350 fresh catalogs the itinerary candidate led by 16.22 percentage points when unqualified amenities had to occur together. When the same wording allowed amenities anywhere in the itinerary, the candidate trailed by 4.37 points. Accepting either answer on ambiguous requests gave the candidate a 5.93-point lead. [Independent interpretation sensitivity and intervals](quality/facet-sensitivity/README.md)
+
+## Performance with setup and updates included
+
+On two workloads starting with 4,096 events, a retained index used 678× and 2,144× less CPU time per warm lookup. Constructing and updating the index reduced its advantage across 64 reads to 7.35× and 6.69×. For one read, scanning used 17% and 15% of the index method’s CPU time. The two implementations agreed on all 3,240 oracle checks across 18 new histories. [Paired CPU and wall timings, workload definitions and limits](quality/lookup-replication/README.md)
+
+The research notes connect experiments on clarification, intent summaries, agent evaluation and benchmark validity to specific follow-up tests for Rumbo. [Primary studies from OpenAI, Anthropic and Google](quality/research/README.md)
