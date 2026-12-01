@@ -10,3 +10,13 @@ The primary studies use a fixed implementation and state their data, metrics and
 | 4 p.m. | Transfer a material result to new scenes or externally checked cases. Prefer independent visual readers comparing identical location information in image and text. A time-zone oracle replication is the fallback if readers are unavailable. | Actual observed responses or independent oracle outputs, matched information, misses, and full replay. |
 
 Only completed measurements with an accompanying receipt and reproducible inputs count as results. The kickoff, public artifacts, and subsequent additions are tracked in the same research draft.
+
+## Inputs sealed before evaluation
+
+A second writer prepared 18 rehearsal call-sheet cases before viewing any of the edit parsers or their original fixtures. Each request comes with the printed sheet and the current board, including changes by other staff. Four require clarification. Three separately instantiated readers each received 12 masked cases. The packets cover each case twice. All 36 responses and their token order were verified against the readers' original digests before opening the scores. [Independent cases](replications/registered/edit-transfer-1pm.json) · [Reader assignments and design](replications/registered/edit-readers-1pm/design.json) · [Response receipts](replications/registered/edit-readers-1pm/returned-receipts.json)
+
+A different investigator selected the banking and small-talk domains for two separate removals from CLINC150. They chose the domains using only the public list of action IDs. Each removal leaves 135 available actions. The protocol freezes how to compare a late veto against ranking the available actions directly. [Catalog protocol](replications/registered/catalog-2pm.json)
+
+For the two-session report study, an independent writer prepared 18 histories using the two raw event and roster tables. Four histories call for clarification. An independent SQLite calculation checked 44 site-level results, including the alternatives for ambiguous requests. Those checks establish the numerical answer key. They do not score a reader. [Reporting packet and checksums](replications/registered/report-3pm/README.md)
+
+The visual follow-up uses six new scenes from a different designer. The PNG, spatial text and layout-only assignments are counterbalanced. Each reader must inspect the assigned PNGs and return a first response for each of their six cases. The archive includes the evidence needed to regenerate the inputs and distinguish direct tool traces from reader attestations. The reader outcomes will be collected at the scheduled follow-up. [Operator protocol and source](replications/registered/visual-4pm/OPERATOR.md)
