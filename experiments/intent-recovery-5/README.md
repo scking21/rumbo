@@ -62,6 +62,10 @@ The five agents also served as readers in the first trial. In the hard trial the
 
 The [6:16 a.m. Central checkpoint](results/checkpoint-0616.json) fixes the SHA-256 of the first 6,554 timestamped batches while the second run was still underway. After downloading the final log, verify that prefix from this directory with `gzip -dc results/batches.jsonl.gz | head -n 6554 | sha256sum`.
 
+## Four-hour generated test
+
+The sustained run tested **908,080 distinct paired inputs** with **9,080,800 renderer calls**. There were **0 structural failures**. Each seed has two alternative decisions. The measured score records whether each view retained its own changed identifier. [Results by method, measured duration and raw checkpoints](results/soak.md)
+
 ## Reproduce a comparison
 
 Run these commands from this directory with Python 3.12 and the standard library.
