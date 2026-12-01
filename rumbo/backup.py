@@ -22,6 +22,7 @@ import zipfile
 from .core import Engine, RumboError, binder, MAX_EVENTS, MAX_INGEST, MAX_LEDGER_BYTES, MAX_UPLOAD_TOTAL
 
 MAX_DATABASE_BYTES = MAX_LEDGER_BYTES + MAX_EVENTS * 1024 + 1024 * 1024
+MAX_SOURCE_DATABASE_BYTES = 2 * MAX_DATABASE_BYTES
 MAX_MANIFEST_BYTES = 4 * 1024 * 1024
 MAX_ARCHIVE_BYTES = MAX_DATABASE_BYTES + MAX_UPLOAD_TOTAL + MAX_MANIFEST_BYTES + 8 * 1024 * 1024
 BACKUP_TIMEOUT_SECONDS = 30
@@ -115,22 +116,22 @@ def _readonly(path):
     return db
 
 
-def _bounded_database(path):
+def _bounded_database(path, limit):
     """Check by name: closing any descriptor on a SQLite file drops this process's locks on it."""
     info = path.lstat()
     if not stat.S_ISREG(info.st_mode):
         _fail('PATH_UNSAFE', 'Expected a regular file')
-    if info.st_size > MAX_DATABASE_BYTES:
+    if info.st_size > limit:
         _fail('BACKUP_LIMIT', 'File exceeds the bounded backup size')
 
 
 def _snapshot(source, target):
     """Dedicated read-only connection: never call backup inside a write transaction."""
-    _bounded_database(source)
+    _bounded_database(source, MAX_SOURCE_DATABASE_BYTES)
     deadline = time.monotonic() + BACKUP_TIMEOUT_SECONDS
     def progress(status, remaining, total):
-        if total * page_size > MAX_DATABASE_BYTES:
-            _fail('BACKUP_LIMIT', 'Snapshot database exceeds the backup bound')
+        if total * page_size > MAX_SOURCE_DATABASE_BYTES:
+            _fail('BACKUP_LIMIT', 'Source database exceeds the backup bound')
         if time.monotonic() > deadline:
             _fail('BACKUP_BUSY', 'Snapshot timed out; retry when the project is less busy')
     _write(target, b'')
@@ -138,11 +139,15 @@ def _snapshot(source, target):
     target_db = sqlite3.connect(str(target))
     try:
         page_size = source_db.execute('PRAGMA page_size').fetchone()[0]
-        if source_db.execute('PRAGMA page_count').fetchone()[0] * page_size > MAX_DATABASE_BYTES:
+        if source_db.execute('PRAGMA page_count').fetchone()[0] * page_size > MAX_SOURCE_DATABASE_BYTES:
             _fail('BACKUP_LIMIT', 'Source database exceeds the backup bound')
         source_db.backup(target_db, pages=256, progress=progress, sleep=0.01)
         # A restore must not require a source WAL/journal or include deleted-page residue.
         target_db.execute('PRAGMA journal_mode=DELETE')
+        if target.stat().st_size > MAX_DATABASE_BYTES:
+            # Valid event rows can each occupy just over half a leaf page.
+            # Repack the private copy using smaller pages to limit unused space.
+            target_db.execute('PRAGMA page_size=1024')
         target_db.execute('VACUUM')
     finally:
         target_db.close()
@@ -154,7 +159,7 @@ def _snapshot(source, target):
 def _database_info(root):
     """Bound the database before replay; collect references from ALL history."""
     path = root / DATABASE
-    _bounded_database(path)
+    _bounded_database(path, MAX_DATABASE_BYTES)
     db = _readonly(path)
     try:
         objects = db.execute("SELECT type,name FROM sqlite_master").fetchall()

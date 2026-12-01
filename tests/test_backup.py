@@ -327,12 +327,35 @@ class BackupTests(unittest.TestCase):
     def test_explicit_database_upload_event_and_archive_bounds(self):
         api = self.api()
         self.upload('proof')
-        for constant, limit in [('MAX_DATABASE_BYTES', 1), ('MAX_INGEST', 1), ('MAX_UPLOAD_TOTAL', 1), ('MAX_EVENTS', 1), ('MAX_LEDGER_BYTES', 1)]:
-            with self.subTest(constant=constant), mock.patch.object(api, constant, limit):
+        for constant in ('MAX_SOURCE_DATABASE_BYTES', 'MAX_DATABASE_BYTES', 'MAX_INGEST',
+                         'MAX_UPLOAD_TOTAL', 'MAX_EVENTS', 'MAX_LEDGER_BYTES'):
+            with self.subTest(constant=constant), mock.patch.object(api, constant, 1):
                 with self.assertRaises(RumboError): self.backup()
                 self.assertFalse(self.archive.exists())
         self.backup()
         with mock.patch.object(api, 'MAX_ARCHIVE_BYTES', 1): self.assert_restore_rejected()
+
+    def test_repack_page_slack_without_changing_source_or_archive_limit(self):
+        api = self.api()
+        source = self.root / api.DATABASE
+        with self.owner._db() as db:
+            db.execute('PRAGMA page_size=4096')
+            db.execute('VACUUM')
+        for i in range(48):
+            self.worker.execute('request_decision', dict(task_id='task', question=f'Review {i} ' + 'x' * 1900))
+        before = source.read_bytes()
+        checkpoint = self.owner.checkpoint()
+        # Each request needs just over half a 4 KiB leaf page. Use a smaller
+        # archive limit to exercise the same packing without thousands of writes.
+        archive_limit = 128 * 1024
+        self.assertGreater(len(before), archive_limit)
+        with mock.patch.object(api, 'MAX_DATABASE_BYTES', archive_limit):
+            self.backup()
+            with zipfile.ZipFile(self.archive) as archive:
+                self.assertLessEqual(archive.getinfo(api.DATABASE).file_size, archive_limit)
+            api.restore_project(self.archive, self.destination)
+        self.assertEqual(source.read_bytes(), before)
+        self.assertEqual(Engine(self.destination, 'reader', 'viewer', read_only=True).checkpoint(), checkpoint)
 
     def test_unreferenced_uploads_are_not_copied(self):
         digest = self.upload('proof')

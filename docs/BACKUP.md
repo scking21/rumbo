@@ -114,15 +114,19 @@ Limits are checked before allocation where applicable:
 | Event payloads | 16 MiB total |
 | One uploaded-text blob | 128 KiB |
 | All referenced uploads | 64 MiB total |
-| SQLite snapshot file | 28,065,792 bytes (about 26.77 MiB) |
+| Live SQLite database, including committed WAL pages in the snapshot | 56,131,584 bytes (about 53.53 MiB) |
+| Archived SQLite database | 28,065,792 bytes (about 26.77 MiB) |
 | Manifest | 4 MiB |
 | Complete archive | 107,757,568 bytes (about 102.77 MiB) |
 | Archive entries | 10,002 |
 
-The database allowance includes SQLite page/index overhead in addition to ledger
-payloads. A source database above this bound is refused even if much of its space
-is free. The ZIP central directory is bounded before Python's ZIP parser loads its
-entries. Only uncompressed entries are accepted, preventing decompression bombs.
+SQLite can allocate a whole page for an event that fills just over half of it.
+When the live snapshot exceeds the archived database limit, backup repacks the
+private copy using 1 KiB pages. The source keeps its original page size. The live
+database ceiling also applies when much of its space is free. The compacted
+database must fit the archived limit. The ZIP central directory is bounded before
+Python's ZIP parser loads its entries. Only uncompressed entries are accepted,
+preventing decompression bombs.
 
 Private staging is created beside the destination, with directories mode `0700`
 and files mode `0600`. Backup publishes with an atomic no-clobber hard link.
