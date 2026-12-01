@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "case": "S01",
+      "handoff": "Action: Draft the printer’s work order for 320 trail-day volunteer maps bundled in forties.\nConstraints: Print black only, one sheet of writable uncoated stock per map. Wait for the user’s go-ahead before sending.\nOpen questions: Office chooses letter or A4 once it knows which cases it’s taking."
+    },
+    {
+      "case": "S04",
+      "handoff": "Draft only the pilot tablet sign-in notice using the grey production help button. Preserve approved Spanish copy verbatim, including spacing. Resize the box if needed. Omit the after-hours phone number from visible copy and flag it in reviewer comments for Operations to settle."
+    },
+    {
+      "case": "S05",
+      "handoff": "Action: Give South the first 18 sound mugs and North the rest. Hold all saucers in the stockroom.\nConstraints: Put chips in the returns crate even if a site offers to take them. Exclude chips from both consignments and bills.\nOpen questions: Await South buyer’s call on saucers."
+    },
+    {
+      "case": "S07",
+      "handoff": "Deliver the editable oral-history DOCX now without an index. Transcribe quoted speech exactly as heard, including old street names. Put corrections in endnotes. Mark the house number [unclear] in the transcript. Cite the directory’s sixteen as a possibility in an endnote pending family verification."
+    },
+    {
+      "case": "S11",
+      "handoff": "Action: Draft the community soup judging sheet. Score flavour and texture out of ten each. Include a comment box. Leave presentation unscored.\nConstraints: Never show judges cook names, even after public voting starts. Count crowd ballots separately and keep the tally internal.\nOpen questions: Sponsor’s crowd-prize funding decision."
+    },
+    {
+      "case": "S09",
+      "handoff": "Reconcile two-day workshop expenses in cost-centre order. Post verified room and taxi lines today. Charge only the room fee to Training. Keep taxis under Travel, one row per receipt even for shared rides. Leave catering unposted with its draft code blank pending Finance’s reply."
+    }
+  ]
+}

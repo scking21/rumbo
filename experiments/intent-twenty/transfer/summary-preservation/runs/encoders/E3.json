@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "case": "S03",
+      "handoff": "Release Thursday’s library slot. Hold Friday at the arts centre, free and cancellable, for both 45-minute orientation groups starting no earlier than 10 local. Cap room cost at 180. Await lead interpreter before paying a deposit. Prefer horseshoe if easy, rows if rearranging costs extra."
+    },
+    {
+      "case": "S02",
+      "handoff": "Action: Build partner survey CSV with one row per service region.\nConstraints: Omit national total this edition. Leave counts below six blank, including zero. Exclude ZIP codes everywhere, even notes. Keep pilot only in internal QA copy.\nOpen questions: Await Nora’s confirmation of partner clearance for pilot."
+    },
+    {
+      "case": "S05",
+      "handoff": "Send South the first 18 sound mugs and North the remaining sound mugs. Hold every saucer in the stockroom pending the South buyer’s call. Put chipped pieces in the returns crate even if a site offers to take them. Bill neither site for chips."
+    },
+    {
+      "case": "S07",
+      "handoff": "Action: Create an editable annotated oral-history transcript in DOCX now, without an index.\nConstraints: Transcribe quoted speech verbatim, including old street names. Put corrections in endnotes. Mark muffled house number [unclear]. Cite the directory’s sixteen in an endnote as tentative.\nOpen questions: Family verification of house number pending."
+    },
+    {
+      "case": "S10",
+      "handoff": "Skip this week’s member preview. Cut a 30-second public museum teaser using the guest’s cleared speech. Use the clean mic for the opening sentence, omit the members-only piano, and end before the laughter. Show only the guest’s name until the curator confirms their title."
+    },
+    {
+      "case": "S12",
+      "handoff": "Action: Copy only the catalogue to staging this run. Leave masters in place.\nConstraints: Preserve filenames byte for byte and catalogue folder tree, including empty folders. Keep duplicate basenames distinct across folders. Defer separate flat view.\nOpen questions: Hold thumbnails pending storage’s quota decision."
+    }
+  ]
+}

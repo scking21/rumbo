@@ -1,0 +1,86 @@
+[
+  {
+    "case": "S01",
+    "prose_encoder": "E1",
+    "fielded_encoder": "E2",
+    "prose_decoder": "D2",
+    "fielded_decoder": "D1"
+  },
+  {
+    "case": "S02",
+    "prose_encoder": "E4",
+    "fielded_encoder": "E3",
+    "prose_decoder": "D1",
+    "fielded_decoder": "D2"
+  },
+  {
+    "case": "S03",
+    "prose_encoder": "E3",
+    "fielded_encoder": "E1",
+    "prose_decoder": "D2",
+    "fielded_decoder": "D1"
+  },
+  {
+    "case": "S04",
+    "prose_encoder": "E2",
+    "fielded_encoder": "E4",
+    "prose_decoder": "D1",
+    "fielded_decoder": "D2"
+  },
+  {
+    "case": "S05",
+    "prose_encoder": "E3",
+    "fielded_encoder": "E2",
+    "prose_decoder": "D1",
+    "fielded_decoder": "D2"
+  },
+  {
+    "case": "S06",
+    "prose_encoder": "E1",
+    "fielded_encoder": "E4",
+    "prose_decoder": "D2",
+    "fielded_decoder": "D1"
+  },
+  {
+    "case": "S07",
+    "prose_encoder": "E2",
+    "fielded_encoder": "E3",
+    "prose_decoder": "D2",
+    "fielded_decoder": "D1"
+  },
+  {
+    "case": "S08",
+    "prose_encoder": "E4",
+    "fielded_encoder": "E1",
+    "prose_decoder": "D1",
+    "fielded_decoder": "D2"
+  },
+  {
+    "case": "S09",
+    "prose_encoder": "E2",
+    "fielded_encoder": "E1",
+    "prose_decoder": "D2",
+    "fielded_decoder": "D1"
+  },
+  {
+    "case": "S10",
+    "prose_encoder": "E3",
+    "fielded_encoder": "E4",
+    "prose_decoder": "D1",
+    "fielded_decoder": "D2"
+  },
+  {
+    "case": "S11",
+    "prose_encoder": "E4",
+    "fielded_encoder": "E2",
+    "prose_decoder": "D2",
+    "fielded_decoder": "D1"
+  },
+  {
+    "case": "S12",
+    "prose_encoder": "E1",
+    "fielded_encoder": "E3",
+    "prose_decoder": "D1",
+    "fielded_decoder": "D2"
+  }
+]

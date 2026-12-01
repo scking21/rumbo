@@ -1,0 +1,86 @@
+{
+  "S01": [
+    ["U1", "Prepare a printer's work order for 240 volunteer maps for trail day. One sheet per map, uncoated stock so people can write on it. Wait for my go-ahead before sending it."],
+    ["A1", "I can draft that. Should the trail line be in colour?"],
+    ["U2", "A teal line would help if it's reasonably priced. Maybe bundles of twenty, although check-in hasn't counted the second shift yet."],
+    ["A2", "I've pencilled in teal and bundles of twenty."],
+    ["U3", "Check-in just finished. Make it 320, in forties. Black only after all. The office can choose letter or A4 once they know which cases they're taking."]
+  ],
+  "S02": [
+    ["U1", "Build the partner survey CSV with one row per district. Leave each count below six blank, including zero. Keep ZIP codes out of the partner file, even in notes."],
+    ["A1", "Should I add a national total or the pilot cohort?"],
+    ["U2", "A national total could give some context. Nora is checking whether the pilot agreement allows us to share it."],
+    ["A2", "I can keep a separate QA copy while she's checking."],
+    ["U3", "Use one row per service region instead. Skip the national total this edition. Keep the pilot in our internal QA copy only until Nora confirms partner clearance."]
+  ],
+  "S03": [
+    ["U1", "Find a room for two 45-minute orientation groups on the same day. The interpreters can't start before 10 local. Thursday looks best. I can cover up to 180 for the room."],
+    ["A1", "The library has a Thursday morning opening and the arts centre has Friday. Would a horseshoe layout help?"],
+    ["U2", "Horseshoe if it's easy. Both spaces interest me, though I haven't heard from the lead interpreter."],
+    ["A2", "Should I hold both options?"],
+    ["U3", "Release Thursday. Put a free, cancellable hold on Friday at the arts centre for both groups. Wait for the lead interpreter before paying a deposit. Rows are fine if moving the chairs costs extra."]
+  ],
+  "S04": [
+    ["U1", "For the pilot, draft a sign-in notice for the tablet and the lobby screen. The Spanish copy is approved verbatim. Don't edit it, even for spacing; we can resize the box."],
+    ["A1", "The tablet has space for instructions. Would you like the blue help button from the mockup?"],
+    ["U2", "If it fits, blue would be nice. I still need operations to settle the after-hours phone number."],
+    ["A2", "I'll make drafts for both displays while they decide."],
+    ["U3", "Drop the lobby version. Make the tablet draft with the grey button from production. Leave the number out of the visible copy and put a note in the reviewer comments for operations."]
+  ],
+  "S05": [
+    ["U1", "Sort the pop-up shop delivery into North and South. North gets the first 18 mugs. Keep chipped pieces out of both consignments, and don't bill either site for them."],
+    ["A1", "There are matching saucers too. Do those follow the mugs?"],
+    ["U2", "Probably. I like complete sets when possible, but the South buyer hasn't called back about saucers."],
+    ["A2", "I can stage the two orders while the buyer decides."],
+    ["U3", "Switch the first 18 sound mugs to South, the rest to North. Hold every saucer in the stockroom for the buyer's call. Put chips in the returns crate even if a site offers to take them."]
+  ],
+  "S06": [
+    ["U1", "Prepare the mentor shortlist with the top eight eligible candidates. A signed consent form is mandatory. A missing form goes on the pending list, regardless of score."],
+    ["A1", "How would you like to handle ties at the last spot?"],
+    ["U2", "I lean toward years of experience. The committee might have a different preference. Alphabetical order would be tidy for the published names."],
+    ["A2", "I can wait for the committee before sorting."],
+    ["U3", "They've decided. Shortlist six, using the earlier complete application to break a score tie. Give me the shortlist in score order. The committee will decide later whether the pending list can circulate; keep that list with me meanwhile."]
+  ],
+  "S07": [
+    ["U1", "Make an annotated transcript of the oral history. Keep quoted speech exactly as heard, including the speaker's old street names. Put corrections in endnotes. I thought a PDF might be easiest."],
+    ["A1", "One house number is muffled. The directory suggests sixteen. Shall I use it?"],
+    ["U2", "That sounds plausible, though the family hasn't listened yet. An index of places would be nice if there's time."],
+    ["A2", "I'll wait for their listening notes."],
+    ["U3", "We need an editable DOCX now, without the index. Mark the number [unclear] in the transcript. Put the directory's sixteen in an endnote as a possibility until the family verifies it."]
+  ],
+  "S08": [
+    ["U1", "Lay out the creek survey rota. Two people must be at each site together. Try Pine first; its readings used to drift before noon. Never put trainees on a field pair together."],
+    ["A1", "Will the gate crew open Alder first thing? I can make the whole rota depend on their answer."],
+    ["U2", "We don't have their answer. Pine before lunch is only my preference, so I'd take another order if it makes the lifts work."],
+    ["A2", "I can prepare a route with a fallback."],
+    ["U3", "Put Mill first, then Alder if the gate is open by 11. If it isn't, go straight from Mill to Pine and leave Alder off that day's rota. Don't wait there for the crew."]
+  ],
+  "S09": [
+    ["U1", "Prepare the expense reconciliation for the two-day workshop. The room fee goes to Events and taxis to Travel. Keep each taxi receipt on its own row, even when the travellers shared a ride."],
+    ["A1", "The catering invoice is missing a project code. Should I use Events as well?"],
+    ["U2", "Events is my guess, and grouping everything by traveller might be easier to read. I'll ask Finance about catering."],
+    ["A2", "I can draft the file without posting it."],
+    ["U3", "Use cost-centre order and move only the room fee to Training. Post the verified room and taxi lines today. Leave catering unposted, with the code blank in the draft, until Finance replies."]
+  ],
+  "S10": [
+    ["U1", "Cut the museum interview into a 90-second member preview and a public teaser. The guest cleared their own speech for both. The piano underneath the intro is cleared for members only."],
+    ["A1", "The piano carries over the first sentence. I can lift the dialogue from the clean mic. Do you like the laughter at the end?"],
+    ["U2", "I like the laughter if there's room. The curator hasn't confirmed the guest's job title for the lower third yet."],
+    ["A2", "I'll prepare both versions and keep the title provisional."],
+    ["U3", "Skip the member preview this week. Make a 30-second public teaser with the opening sentence from the clean mic, then end before the laughter. Use the guest's name alone until the curator confirms the title."]
+  ],
+  "S11": [
+    ["U1", "Write the judging sheet for the community soup tasting. We record flavour out of ten and texture out of five. Judges must never see cook names, even after the public vote starts."],
+    ["A1", "Should we add a presentation score? A comment box could work too."],
+    ["U2", "Presentation would be fun if the judges agree. The sponsor is still deciding whether they'll fund a crowd prize."],
+    ["A2", "I can draft both prize categories for review."],
+    ["U3", "Judges chose a comment box only; leave presentation unscored. Change texture to ten. Count the crowd ballots separately and hold that tally internally until the sponsor decides about the prize."]
+  ],
+  "S12": [
+    ["U1", "Plan the archive move. Copy the catalogue and the image masters to staging. Preserve the original filenames byte for byte. I want duplicate basenames across folders to stay distinct."],
+    ["A1", "The derivative thumbnails are tiny. Shall we move those too? We could flatten the folders for easier browsing."],
+    ["U2", "I might want the thumbnails for browsing, but I'm waiting for storage to confirm the quota. A flat view might be convenient."],
+    ["A2", "I can draft a layout that includes both."],
+    ["U3", "For this run copy only the catalogue. Leave masters where they are, and hold thumbnails for the quota decision. Keep the catalogue's folder tree, including empty folders. We can add a flat view separately later."]
+  ]
+}

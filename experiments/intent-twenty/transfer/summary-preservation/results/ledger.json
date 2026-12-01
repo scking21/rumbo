@@ -1,0 +1,818 @@
+[
+  {
+    "case": "S01",
+    "arm": "prose",
+    "encoder": "E1",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 43,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S01",
+    "arm": "fielded",
+    "encoder": "E2",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 43,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S02",
+    "arm": "prose",
+    "encoder": "E4",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 43,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S02",
+    "arm": "fielded",
+    "encoder": "E3",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 43,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S03",
+    "arm": "prose",
+    "encoder": "E3",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 45,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S03",
+    "arm": "fielded",
+    "encoder": "E1",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 45,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S04",
+    "arm": "prose",
+    "encoder": "E2",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 43,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S04",
+    "arm": "fielded",
+    "encoder": "E4",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 41,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S05",
+    "arm": "prose",
+    "encoder": "E3",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S05",
+    "arm": "fielded",
+    "encoder": "E2",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S06",
+    "arm": "prose",
+    "encoder": "E1",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 45,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S06",
+    "arm": "fielded",
+    "encoder": "E4",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S07",
+    "arm": "prose",
+    "encoder": "E2",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S07",
+    "arm": "fielded",
+    "encoder": "E3",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S08",
+    "arm": "prose",
+    "encoder": "E4",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S08",
+    "arm": "fielded",
+    "encoder": "E1",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 45,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S09",
+    "arm": "prose",
+    "encoder": "E2",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S09",
+    "arm": "fielded",
+    "encoder": "E1",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 45,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S10",
+    "arm": "prose",
+    "encoder": "E3",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S10",
+    "arm": "fielded",
+    "encoder": "E4",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 43,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S11",
+    "arm": "prose",
+    "encoder": "E4",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 45,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S11",
+    "arm": "fielded",
+    "encoder": "E2",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "D",
+        "choice": "D",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S12",
+    "arm": "prose",
+    "encoder": "E1",
+    "decoder": "D1",
+    "encoder_status": "ok",
+    "content_words": 44,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  },
+  {
+    "case": "S12",
+    "arm": "fielded",
+    "encoder": "E3",
+    "decoder": "D2",
+    "encoder_status": "ok",
+    "content_words": 40,
+    "decoder_record_status": "ok",
+    "questions": {
+      "q1": {
+        "key": "C",
+        "choice": "C",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q2": {
+        "key": "B",
+        "choice": "B",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      },
+      "q3": {
+        "key": "A",
+        "choice": "A",
+        "decoder_status": "ok",
+        "observed": true,
+        "correct": true
+      }
+    },
+    "observed_complete": true,
+    "exact": true
+  }
+]
