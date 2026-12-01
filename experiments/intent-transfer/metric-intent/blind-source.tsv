@@ -1,0 +1,6 @@
+m1	Per signup, how many orders did A place over the full four weeks? Keep people who ordered nothing in the denominator.	order count divided by registered A users, all weeks
+m2	Looking only at people who bought something, give each B buyer equal weight. What is the average of their personal fulfillment percentages across the full period?	mean individual buyer fulfillment percentage, cohort B, all weeks
+m3	For a typical week at this site, give me the median number of orders over all four weeks. Empty weeks count.	median weekly order count over all four weeks, all cohorts, zeros retained
+m4	By how many percentage points did B exceed A on fulfillment, giving fast and slow tiers equal weight in each cohort?	B minus A difference of equally tier-weighted fulfillment percentages, percentage points
+m5	What fraction of actual orders placed during week four was fulfilled?	fraction of week 4 orders fulfilled, all cohorts; undefined on empty order denominator
+m6	Which cohort did better?	ambiguous success metric; clarify before calculating

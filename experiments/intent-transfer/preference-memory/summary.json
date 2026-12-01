@@ -1,0 +1,139 @@
+{
+  "candidate_vs_scoped": {
+    "both_correct": 138,
+    "candidate_only": 6
+  },
+  "correct_by_family": {
+    "disagree-or-agree": {
+      "latest_value": 10,
+      "probes": 12,
+      "scoped_chronological": 10,
+      "scoped_precedence": 12
+    },
+    "end-or-start": {
+      "latest_value": 8,
+      "probes": 12,
+      "scoped_chronological": 12,
+      "scoped_precedence": 12
+    },
+    "exception-or-reset": {
+      "latest_value": 8,
+      "probes": 12,
+      "scoped_chronological": 12,
+      "scoped_precedence": 12
+    },
+    "fallback-or-replace": {
+      "latest_value": 10,
+      "probes": 12,
+      "scoped_chronological": 10,
+      "scoped_precedence": 12
+    },
+    "milestone-status": {
+      "latest_value": 6,
+      "probes": 12,
+      "scoped_chronological": 12,
+      "scoped_precedence": 12
+    },
+    "pick-or-save": {
+      "latest_value": 8,
+      "probes": 12,
+      "scoped_chronological": 12,
+      "scoped_precedence": 12
+    },
+    "project-or-series": {
+      "latest_value": 8,
+      "probes": 12,
+      "scoped_chronological": 12,
+      "scoped_precedence": 12
+    },
+    "shipment-quota": {
+      "latest_value": 6,
+      "probes": 12,
+      "scoped_chronological": 12,
+      "scoped_precedence": 12
+    },
+    "standing-or-choice": {
+      "latest_value": 6,
+      "probes": 12,
+      "scoped_chronological": 12,
+      "scoped_precedence": 12
+    },
+    "unsettled-or-resolved": {
+      "latest_value": 10,
+      "probes": 12,
+      "scoped_chronological": 10,
+      "scoped_precedence": 12
+    },
+    "withdraw-one-or-all": {
+      "latest_value": 8,
+      "probes": 12,
+      "scoped_chronological": 12,
+      "scoped_precedence": 12
+    },
+    "withdraw-or-review": {
+      "latest_value": 6,
+      "probes": 12,
+      "scoped_chronological": 12,
+      "scoped_precedence": 12
+    }
+  },
+  "policy": {
+    "latest_value": {
+      "answerable": 132,
+      "changed_value_transitions": 38,
+      "changed_value_transitions_correct": 10,
+      "concrete_on_unsettled": 12,
+      "correct": 94,
+      "histories": 48,
+      "histories_exact": 12,
+      "override": 12,
+      "override_correct": 10,
+      "pairs": 24,
+      "pairs_exact": 0,
+      "probes": 144,
+      "reversion": 16,
+      "reversion_correct": 0,
+      "unnecessary_ask": 0,
+      "unsettled": 12,
+      "wrong_value_on_answerable": 38
+    },
+    "scoped_chronological": {
+      "answerable": 132,
+      "changed_value_transitions": 38,
+      "changed_value_transitions_correct": 36,
+      "concrete_on_unsettled": 4,
+      "correct": 138,
+      "histories": 48,
+      "histories_exact": 42,
+      "override": 12,
+      "override_correct": 12,
+      "pairs": 24,
+      "pairs_exact": 18,
+      "probes": 144,
+      "reversion": 16,
+      "reversion_correct": 16,
+      "unnecessary_ask": 0,
+      "unsettled": 12,
+      "wrong_value_on_answerable": 2
+    },
+    "scoped_precedence": {
+      "answerable": 132,
+      "changed_value_transitions": 38,
+      "changed_value_transitions_correct": 38,
+      "concrete_on_unsettled": 0,
+      "correct": 144,
+      "histories": 48,
+      "histories_exact": 48,
+      "override": 12,
+      "override_correct": 12,
+      "pairs": 24,
+      "pairs_exact": 24,
+      "probes": 144,
+      "reversion": 16,
+      "reversion_correct": 16,
+      "unnecessary_ask": 0,
+      "unsettled": 12,
+      "wrong_value_on_answerable": 0
+    }
+  }
+}

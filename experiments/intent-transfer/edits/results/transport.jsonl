@@ -1,0 +1,34 @@
+{"index": 0, "ok": true, "value": {}}
+{"index": 1, "ok": true, "value": {"foo": 1}}
+{"index": 2, "ok": true, "value": {"bar": 2, "foo": 1}}
+{"index": 3, "ok": true, "value": [{"bar": 2, "foo": 1}]}
+{"index": 4, "ok": true, "value": {"foo": {"bar": 2, "foo": 1}}}
+{"index": 7, "ok": true, "value": ["foo"]}
+{"index": 29, "ok": true, "value": {"1e0": "foo"}}
+{"error": "invalid array index", "index": 30, "ok": true}
+{"index": 35, "ok": true, "value": {"baz": [{"qux": "hello"}], "foo": [1, 2, 3, 4]}}
+{"index": 36, "ok": true, "value": {"baz": [{"qux": "world"}], "foo": [1, 2, 3, 4]}}
+{"index": 37, "ok": true, "value": ["bar"]}
+{"index": 38, "ok": true, "value": [0]}
+{"index": 39, "ok": true, "value": [true]}
+{"index": 40, "ok": true, "value": [false]}
+{"index": 41, "ok": true, "value": [null]}
+{"index": 42, "ok": true, "value": ["foo", ["bar", "baz"]]}
+{"index": 43, "ok": true, "value": {"baz": "qux"}}
+{"error": "missing member", "index": 44, "ok": true}
+{"index": 45, "ok": true, "value": {"foo": 1}}
+{"index": 46, "ok": true, "value": {"foo": null}}
+{"index": 47, "ok": true, "value": {"foo": "truthy"}}
+{"index": 51, "ok": true, "value": {"foo": null}}
+{"index": 52, "ok": true, "value": {"foo": {"bar": 2, "foo": 1}}}
+{"index": 53, "ok": true, "value": {"foo": [{"bar": 2, "foo": 1}]}}
+{"index": 54, "ok": true, "value": {"foo": {"bar": [1, 2, 5, 4]}}}
+{"error": "test failed", "index": 55, "ok": true}
+{"index": 57, "ok": true, "value": {"": 1}}
+{"index": 58, "ok": true, "value": {"": 0, " ": 7, "a/b": 1, "c%d": 2, "e^f": 3, "foo": ["bar", "baz"], "g|h": 4, "i\\j": 5, "k\"l": 6, "m~n": 8}}
+{"error": "invalid array index", "index": 70, "ok": true}
+{"error": "missing operation property", "index": 78, "ok": true}
+{"error": "missing operation property", "index": 79, "ok": true}
+{"error": "missing operation property", "index": 80, "ok": true}
+{"error": "invalid array index", "index": 87, "ok": true}
+{"error": "invalid array index", "index": 88, "ok": true}

@@ -1,0 +1,36 @@
+id	family	text	requested_label@target (| separated)
+C01	coordination	Check the weather in Quito and then book a table for two in Lima.	GetWeather@Quito|BookRestaurant@Lima
+C02	coordination	Play Silver Coast. Also find the screening times for Coral Reef.	PlayMusic@Silver Coast|SearchScreeningEvent@Coral Reef
+C03	coordination	Give Stone Bridge four stars and add Blue Hour to my running playlist.	RateBook@Stone Bridge|AddToPlaylist@Blue Hour
+C04	coordination	Can I get a reservation for six in Oslo, and could you find the graphic novel Tiny Atlas?	BookRestaurant@Oslo|SearchCreativeWork@Tiny Atlas
+C05	coordination	Put New Roads on my jazz playlist, play North Wind, and tell me whether it will rain in Vienna.	AddToPlaylist@New Roads|PlayMusic@North Wind|GetWeather@Vienna
+C06	internal_and	Play the song Black and Gold.	PlayMusic@Black and Gold
+C07	internal_and	Find a table for my brother and me in Lisbon.	BookRestaurant@Lisbon
+C08	internal_and	Can you rate the book War and Peace five stars?	RateBook@War and Peace
+C09	internal_and	Add the song Paper and Ink to my writing playlist.	AddToPlaylist@Paper and Ink
+C10	repeated_targets	Book a table for two in Madrid and book a table for four in Rome.	BookRestaurant@Madrid|BookRestaurant@Rome
+C11	repeated_targets	Play Turn Again and then play Lost Summer.	PlayMusic@Turn Again|PlayMusic@Lost Summer
+C12	repeated_targets	Will it rain in Oslo? Will it rain in Prague?	GetWeather@Oslo|GetWeather@Prague
+C13	repeated_targets	Give Glass River three stars and give Open Sky five stars.	RateBook@Glass River|RateBook@Open Sky
+C14	repeated_targets	Add Pearl to my morning playlist. Also add Rust to my driving playlist.	AddToPlaylist@Pearl|AddToPlaylist@Rust
+C15	restatement	Play Soft Light. Play Soft Light.	PlayMusic@Soft Light
+C16	restatement	Book a table for two in Athens. To be clear, I mean that same reservation in Athens.	BookRestaurant@Athens
+C17	restatement	Check the forecast in Kyoto. In other words, tell me the weather in Kyoto.	GetWeather@Kyoto
+C18	restatement	Give Little Oak four stars. I mean four stars for Little Oak.	RateBook@Little Oak
+C19	exclusion	Play Island Time, but don't add it to my playlist.	PlayMusic@Island Time
+C20	exclusion	Don't check the weather in Boston. Book me a table in Boston.	BookRestaurant@Boston
+C21	exclusion	Find showtimes for The Long Walk and do not book a restaurant.	SearchScreeningEvent@The Long Walk
+C22	exclusion	No need to rate the novel City Birds; find a copy of City Birds.	SearchCreativeWork@City Birds
+C23	exclusion	Do not play Easy Street and don't add it to my playlist either.	-
+C24	exclusion	Instead of booking a table in Turin, check tomorrow's weather in Turin.	GetWeather@Turin
+C25	demonstration	Example only: play Golden Sands. My request is to find the book Summer House.	SearchCreativeWork@Summer House
+C26	demonstration	For example, “book a table for two” is just a sample. Please rate Tiny Giant four stars.	RateBook@Tiny Giant
+C27	demonstration	“Show me the movie times” is an example. Check the weather in Denver.	GetWeather@Denver
+C28	demonstration	If I say “play Quiet Roads”, that is an example. Actually add Quiet Roads to my running playlist.	AddToPlaylist@Quiet Roads
+C29	demonstration	Here is an example: check the weather in Rome. That's only to illustrate the wording.	-
+C30	shared_object	Play Violet Sky and add it to my workout playlist.	PlayMusic@Violet Sky|AddToPlaylist@Violet Sky
+C31	shared_object	Find the recording Copper Lantern and play it.	SearchCreativeWork@Copper Lantern|PlayMusic@Copper Lantern
+C32	shared_object	Find the audiobook Harbor Lights and rate it four stars.	SearchCreativeWork@Harbor Lights|RateBook@Harbor Lights
+C33	shared_object	Find and rate the novel Paper Kingdom.	SearchCreativeWork@Paper Kingdom|RateBook@Paper Kingdom
+C34	shared_object	Add Winter Parade to my driving playlist and then play that track.	AddToPlaylist@Winter Parade|PlayMusic@Winter Parade
+C35	shared_object	Play and then add Golden Hour to my road trip playlist.	PlayMusic@Golden Hour|AddToPlaylist@Golden Hour
