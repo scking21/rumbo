@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-01T22:29:40.421624+00:00",
+  "files": {
+    "gate.py": "4c77cc6717701ec0d43b81a6ead36004666def35c06bc79d950eb931ca930e36",
+    "source_experiment.py": "f17eeaa9103de56b0d96bd8ccb68e4f142c7cb891df2366e9f7ac141be1e8753",
+    "registration.json": "03a30e43584e79106a744a5b1ca7e0144b1c96244e77b84fbdb9918e31877e9d"
+  },
+  "heldout_rows_read_by_gate_implementer": 0
+}
