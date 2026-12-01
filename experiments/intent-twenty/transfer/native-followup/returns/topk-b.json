@@ -1,0 +1,13 @@
+[
+  {"key":"Q-19a888319915","answer":{"action":"select","ids":["P445","P803"]}},
+  {"key":"Q-73f0e6947c56","answer":{"action":"select","ids":["P184","P239"]}},
+  {"key":"Q-6c5186b02693","answer":{"action":"ask_tie","ids":["P227","P536"]}},
+  {"key":"Q-af388c807e85","answer":{"action":"select","ids":["P344","P805","P972"]}},
+  {"key":"Q-fa39353da8ed","answer":{"action":"select","ids":["P154","P412","P715"]}},
+  {"key":"Q-6ad69ba1faa5","answer":{"action":"select","ids":["P286","P687"]}},
+  {"key":"Q-1c91b00250f9","answer":{"action":"report_shortfall","required":4,"available":2}},
+  {"key":"Q-52b34c074d05","answer":{"action":"ask_tie","ids":["P108","P493","P628"]}},
+  {"key":"Q-db664c4522e4","answer":{"action":"select","ids":["P591","P685"]}},
+  {"key":"Q-ba41a831c9cb","answer":{"action":"select","ids":["P481"]}},
+  {"key":"Q-21bbeafd75e0","answer":{"action":"report_shortfall","required":3,"available":1}}
+]
