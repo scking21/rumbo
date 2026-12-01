@@ -1,0 +1,6 @@
+{
+  "authored_utc": "2026-12-01T18:45:23.502979+00:00",
+  "source_sha256": "bbd8407f4aeef66163979761299a2926202b867bb7fb785439cede51978c43aa",
+  "assignments_sha256": "8198c04323e959d814190dadf457bc7e94f609d93dfd11f47e501f55fa9751c0",
+  "design": "Three independent model readers, each gets 12 of 18 screens. Two responses planned per case. No original gold or alternate response visible; readers can inspect only their own packet. Time and provenance are logged for each reader. Gold and predictions scored only at the 1 p.m. checkpoint. Report exact set or disposition, wrong targets and extraneous changes, duplication and agreement. Responses simulate single-field decisions, without any live calendar writes."
+}

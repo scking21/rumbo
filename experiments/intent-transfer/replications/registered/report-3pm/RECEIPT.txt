@@ -1,0 +1,5 @@
+Pre-scoring freeze UTC: 2026-12-01T18:47:14Z
+Manifest SHA-256: c5eb5192fc7109de4f79f56206f8e1948873e667366961074e93e9a477e23e7d
+Manifest: FROZEN.sha256
+18 two-session cases. 14 plans, 4 clarifications. 44 independently checked site outcomes.
+No candidate run.

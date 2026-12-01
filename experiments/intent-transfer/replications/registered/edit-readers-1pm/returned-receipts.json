@@ -1,0 +1,23 @@
+{
+  "verified_utc": "2026-12-01T18:46:32.257054+00:00",
+  "receipts": [
+    {
+      "reader": "R1",
+      "file": "R1.responses.jsonl",
+      "decisions": 12,
+      "sha256": "14a86a2bf0bb3227fdba75a79ddbbf6fab3182250346ebaae7bf28cfef133d28"
+    },
+    {
+      "reader": "R2",
+      "file": "R2.responses.jsonl",
+      "decisions": 12,
+      "sha256": "5de98648fd061f961263cd4476aa18bc1dc40307d485c4be6afdf155eb23c8f9"
+    },
+    {
+      "reader": "R3",
+      "file": "R3.responses.jsonl",
+      "decisions": 12,
+      "sha256": "32247273864917f6a0aca6fa21e2013ddf868963692be114d6c5594896acf7fa"
+    }
+  ]
+}

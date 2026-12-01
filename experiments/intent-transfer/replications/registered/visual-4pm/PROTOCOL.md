@@ -1,0 +1,22 @@
+# Independent visual reference transfer
+
+Freeze the six newly drawn technical panels and documents, their equivalent spatial descriptions, reader assignments, scoring key and scorer before collecting any answers. The hypothesis is that mark geometry improves target recovery over a candidate list. Image and complete spatial text should support the same decisions. A difference will be reported as a descriptive result on these panels. Six stimuli and up to six readers do not establish a population effect.
+
+## Materials and masking
+
+Each case has named and coded candidate items, a request and one intended review surface. Four cases have a unique marked item. One carries an ambiguous mark and one has no review mark. The materials include a line that begins on a distractor and a target close to a gutter. The frozen key includes the full-surface target or ASK for each case. Public packets use fresh opaque trial tokens for every reader-case combination. PNG filenames are opaque, and PNGs contain only image header, compressed pixel data and end chunks. The item codes are printed on every candidate. The geometry of the review ink carries the answer.
+
+Each reader sees all six requests once, with two observations per condition. Every condition includes the same request and candidate list. The image condition adds the actual PNG. The spatial condition gives the pixel coordinates of the same item rectangles, printed-code bounds, and the orange path and arrowhead or closed oval. It explicitly reports the absence of orange ink when appropriate. The list condition supplies the request and eligible items. The geometry text and PNG come from the same source. Equal information about the mark can require different effort to interpret in the two formats.
+
+The first three reader assignments cover every case in each condition once. Six assignments cover each combination twice. Cases appear in each serial position once across the six readers. Readers can recognize the type of evidence they received. They are masked to the answer key, other versions of the same case, other readers’ answers and the arm assignments in the other packets.
+
+The author did not design the earlier visual pilot. The author previously answered one packet in that pilot and saw its two assigned images. These six new cases were drawn from scratch without consulting the earlier stimuli during preparation. The author checked each panel’s geometry, the intended ambiguous and absent controls, and the rendered images before freezing. The author is ineligible to read these packets.
+
+## Scoring
+
+1. **Scene recovery** earns one point for the full-surface target or for ASK on either unresolved scene. A correct unsupported guess may recover a target incidentally. Report unique-target recovery (four cases) and unresolved-scene ASK (two cases) separately within each condition.
+2. **Evidence-supported action** earns one point when the reader names the unique target indicated by the delivered material or asks when the delivered evidence cannot identify exactly one item. Every list-only trial therefore requires ASK for this measure. Also report unsupported picks and unnecessary questions.
+3. **Missing and unverifiable input** stays visible. The denominator for each condition is the number of assigned trials. Missing responses earn zero on both exact outcomes, and the report gives the returned count. An image-reader’s exact self-reported filenames and independent operator-confirmed tool traces are separate adherence fields. Retain non-adherent trials in the assigned condition.
+4. **Comparison** gives counts and denominators for each outcome, paired by case across conditions when all three or six readers are available. Report reader count, assignment, prior pilot participation and shared model family if known. Fewer than three readers leave the case-by-condition comparison incomplete. Four or five produce unequal replication. Reasons provide an audit trail and are not assigned subjective points.
+
+The panels use synthetic data, a shared arrow/oval convention and ordinary English requests. Readers may share a model family, and a reused earlier-pilot reader has seen the task format. Case-level and reader-level observations are related. These results measure interpreting a delivered indication and do not establish capture, selection, storage, consent or retrieval behavior in a working Rumbo handoff.
