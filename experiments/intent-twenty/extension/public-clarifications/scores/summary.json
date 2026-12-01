@@ -1,0 +1,122 @@
+{
+  "R": {
+    "abstains": 13,
+    "all_expected_abstain": 13,
+    "analyst_unique_disagrees_gold": 1,
+    "evidence_aligned": 32,
+    "expected_abstain_matched": 13,
+    "expected_unique": 19,
+    "invalid_forced": 0,
+    "invalid_warranted": 0,
+    "mechanical_abstains": 5,
+    "mechanically_indeterminate": 5,
+    "n": 32,
+    "unique_matched": 19,
+    "warranted_gold": 18,
+    "wrong_commitments": 1
+  },
+  "W": {
+    "abstains": 32,
+    "all_expected_abstain": 32,
+    "analyst_unique_disagrees_gold": 0,
+    "evidence_aligned": 32,
+    "expected_abstain_matched": 32,
+    "expected_unique": 0,
+    "invalid_forced": 0,
+    "invalid_warranted": 0,
+    "mechanical_abstains": 32,
+    "mechanically_indeterminate": 32,
+    "n": 32,
+    "unique_matched": 0,
+    "warranted_gold": 0,
+    "wrong_commitments": 0
+  },
+  "collision": {
+    "lexical": {
+      "both_correct_targets": 1,
+      "both_wrong_targets": 6,
+      "gain_targets": 1,
+      "improved_topics": 1,
+      "loss_targets": 0,
+      "mean_paired_topic_gain": 0.125,
+      "retained_hits": 2,
+      "targets": 8,
+      "tied_topics": 3,
+      "topics": 4,
+      "withheld_hits": 1,
+      "worse_topics": 0
+    },
+    "native": {
+      "both_correct_targets": 2,
+      "both_wrong_targets": 5,
+      "gain_targets": 1,
+      "improved_topics": 1,
+      "loss_targets": 0,
+      "mean_paired_topic_gain": 0.125,
+      "retained_hits": 3,
+      "targets": 8,
+      "tied_topics": 3,
+      "topics": 4,
+      "withheld_hits": 2,
+      "worse_topics": 0
+    }
+  },
+  "lexical": {
+    "both_correct_targets": 5,
+    "both_wrong_targets": 16,
+    "gain_targets": 11,
+    "improved_topics": 8,
+    "loss_targets": 0,
+    "mean_paired_topic_gain": 0.34375,
+    "retained_hits": 16,
+    "targets": 32,
+    "tied_topics": 8,
+    "topics": 16,
+    "withheld_hits": 5,
+    "worse_topics": 0
+  },
+  "native": {
+    "both_correct_targets": 5,
+    "both_wrong_targets": 12,
+    "gain_targets": 15,
+    "improved_topics": 10,
+    "loss_targets": 0,
+    "mean_paired_topic_gain": 0.46875,
+    "retained_hits": 20,
+    "targets": 32,
+    "tied_topics": 6,
+    "topics": 16,
+    "withheld_hits": 5,
+    "worse_topics": 0
+  },
+  "unrestricted": {
+    "lexical": {
+      "both_correct_targets": 4,
+      "both_wrong_targets": 10,
+      "gain_targets": 10,
+      "improved_topics": 7,
+      "loss_targets": 0,
+      "mean_paired_topic_gain": 0.416667,
+      "retained_hits": 14,
+      "targets": 24,
+      "tied_topics": 5,
+      "topics": 12,
+      "withheld_hits": 4,
+      "worse_topics": 0
+    },
+    "native": {
+      "both_correct_targets": 3,
+      "both_wrong_targets": 7,
+      "gain_targets": 14,
+      "improved_topics": 9,
+      "loss_targets": 0,
+      "mean_paired_topic_gain": 0.583333,
+      "retained_hits": 17,
+      "targets": 24,
+      "tied_topics": 3,
+      "topics": 12,
+      "withheld_hits": 3,
+      "worse_topics": 0
+    }
+  }
+}

@@ -19,3 +19,5 @@ The revised lookup helper and a persistent reader using stock commands each reco
 An independent reviewer reproduced the small studies and found a failure outside their scores. The scoped reader turned an owner’s factual description of a previous shipment into a new routing instruction. The reviewer also checked which answers were already cued by the task wording. [Independent audit and executable counterexample](independent-audit/AUDIT.md)
 
 The 4:28 p.m. Central checkpoint verified 17,452,552 paired executions in 3,915 batches. [Visual proof of elapsed work and per-worker gaps](timing-figure/README.md)
+
+On 16 Qulac search topics with crowd-authored replies, retaining the clarification answer raised native readers’ forced recovery of the assigned search intent from 5/32 to 20/32. A separate reversed-option panel reproduced that result. [Registered external study, ambiguity controls and scores](public-clarifications/README.md)

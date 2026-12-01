@@ -1,0 +1,10 @@
+{
+  "allowlist_complete": true,
+  "complete_fields_of_4_or_more_tokens_checked": 149,
+  "distinct_protected_7grams": 441,
+  "raw_code_only_lines": 128,
+  "scope": "Normalized seven-token fragments and complete four-to-six-token fields in selected case groups. Short coincidental phrases, paraphrases and training exposure are outside this check.",
+  "screened_public_files": 36,
+  "source_rows_in_selected_topic_question_groups": 71,
+  "substantial_text_matches": 0
+}
