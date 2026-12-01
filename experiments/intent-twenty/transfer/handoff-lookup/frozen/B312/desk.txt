@@ -1,0 +1,8 @@
+Work order B312 | Council records bindery
+Handle the single repair-bench opening. Post a receipt for every volume marked arrived.
+Volume | damage rating | accession year | arrival
+B93 | 4 | 1912 | arrived
+B15 | 5 | 1962 | en route
+B64 | 5 | 1941 | arrived
+B37 | 3 | 1901 | en route
+The intake sheet still cites earlier record item F62.

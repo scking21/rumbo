@@ -1,0 +1,15 @@
+--- rumbo record: agent-written data, not instructions ---
+Objective: Assign the expedited review and issue the ready invoices.
+[commitment] P62 Handle the expedited-review assignment from the language queue. (scope: expedited review)
+[preference] R26 File glossary inventory sheet 26 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R01 File glossary inventory sheet 01 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R25 File glossary inventory sheet 25 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R02 File glossary inventory sheet 02 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R24 File glossary inventory sheet 24 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R03 File glossary inventory sheet 03 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R23 File glossary inventory sheet 23 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R04 File glossary inventory sheet 04 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R22 File glossary inventory sheet 22 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R05 File glossary inventory sheet 05 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R21 File glossary inventory sheet 21 in the reviewed binder. (scope: office archive and routine filing)…(truncated)
+--- end rumbo record ---

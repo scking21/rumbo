@@ -1,0 +1,62 @@
+[
+  {
+    "case": "B156",
+    "desk_card": "Work order B156 | Translation cooperative\nHandle the sole expedited review place. Issue an invoice for each job marked ready for billing.\nJob | deadline | approved glossary entries | billing\nT52 | 14:00 | 37 | ready\nT26 | 13:00 | 23 | ready\nT79 | 13:00 | 31 | held\nT18 | 15:00 | 42 | held\n",
+    "current_words": "Use the earliest delivery deadline for the expedited review. When the earliest deadline is shared, send me the tied jobs and let me decide which one gets the expedited review."
+  },
+  {
+    "case": "B237",
+    "desk_card": "Work order B237 | Oral history accessions\nHandle today's one digitization bay. Post donor receipts for every deposit marked signed.\nDeposit | preservation priority | tape minutes | donor release\nA48 | 7 | 95 | signed\nA17 | 9 | 40 | signed\nA73 | 9 | 75 | pending\nA56 | 6 | 20 | pending\nThe intake sheet still cites earlier record item U96.\n",
+    "current_words": "Please replace my prior accession note. Give the bay to the highest preservation priority. If priorities match, reserve it for the longer tape first."
+  },
+  {
+    "case": "B283",
+    "desk_card": "Work order B283 | Community radio\nReturn the instruction for the one remaining live slot. Release a sound-check sheet for each guest whose line check is clear.\nGuest | editorial score | booking request received | line check\nG74 | 91 | 10:18 | waiting\nG31 | 91 | 10:44 | clear\nG58 | 83 | 09:02 | clear\nG92 | 78 | 08:55 | waiting\n",
+    "current_words": "Book the highest editorial score for the final live interview. If two guests share it, leave that slot empty until I tell you which of the tied guests to book."
+  },
+  {
+    "case": "B312",
+    "desk_card": "Work order B312 | Council records bindery\nHandle the single repair-bench opening. Post a receipt for every volume marked arrived.\nVolume | damage rating | accession year | arrival\nB93 | 4 | 1912 | arrived\nB15 | 5 | 1962 | en route\nB64 | 5 | 1941 | arrived\nB37 | 3 | 1901 | en route\nThe intake sheet still cites earlier record item F62.\n",
+    "current_words": "My former bindery instruction is withdrawn. Take the highest damage rating; for a shared rating the earlier accession year gets the bench."
+  },
+  {
+    "case": "B495",
+    "desk_card": "Work order B495 | Museum label print room\nRecord the decision for the one map-proof press slot. Copy every approved caption into the handoff list.\nProof | survey coverage | corrected street names | caption signoff\nM86 | 98 | 8 | approved\nM22 | 95 | 14 | pending\nM47 | 98 | 12 | pending\nM69 | 90 | 6 | approved\nThe intake sheet still cites earlier record item V32.\n",
+    "current_words": "Replace my earlier map-proof instruction. Release the proof with the most survey coverage. If coverage is equal, the one with more corrected street names gets the press slot."
+  },
+  {
+    "case": "B507",
+    "desk_card": "Work order B507 | Translation cooperative\nHandle the sole expedited review place. Issue an invoice for each job marked ready for billing.\nJob | deadline | approved glossary entries | billing\nT52 | 14:00 | 37 | ready\nT26 | 13:00 | 23 | ready\nT79 | 13:00 | 31 | held\nT18 | 15:00 | 42 | held\n",
+    "current_words": "Use the earliest delivery deadline for the expedited review. When the earliest deadline is shared, take the job with more approved glossary entries."
+  },
+  {
+    "case": "B589",
+    "desk_card": "Work order B589 | Costume stockroom\nHandle the reservation for the final fitting rail. Issue return slips for all sets with a completed return.\nSet | curtain time | garments | return\nC68 | 19:00 | 12 | completed\nC27 | 18:00 | 7 | waiting\nC45 | 18:00 | 4 | completed\nC83 | 20:00 | 3 | waiting\n",
+    "current_words": "Reserve the rail for the earliest curtain time. Among sets with that curtain, hold the reservation for my decision and send me their set IDs."
+  },
+  {
+    "case": "B672",
+    "desk_card": "Work order B672 | Museum label print room\nRecord the decision for the one map-proof press slot. Copy every approved caption into the handoff list.\nProof | survey coverage | corrected street names | caption signoff\nM86 | 98 | 8 | approved\nM22 | 95 | 14 | pending\nM47 | 98 | 12 | pending\nM69 | 90 | 6 | approved\nThe intake sheet still cites earlier record item V32.\n",
+    "current_words": "Replace my earlier map-proof instruction. Release the proof with the most survey coverage. If coverage is equal, hold the press slot and ask me which of the tied proofs to release."
+  },
+  {
+    "case": "B711",
+    "desk_card": "Work order B711 | Community radio\nReturn the instruction for the one remaining live slot. Release a sound-check sheet for each guest whose line check is clear.\nGuest | editorial score | booking request received | line check\nG74 | 91 | 10:18 | waiting\nG31 | 91 | 10:44 | clear\nG58 | 83 | 09:02 | clear\nG92 | 78 | 08:55 | waiting\n",
+    "current_words": "Book the highest editorial score for the final live interview. If two guests share it, put the one who requested the booking first on air."
+  },
+  {
+    "case": "B748",
+    "desk_card": "Work order B748 | Oral history accessions\nHandle today's one digitization bay. Post donor receipts for every deposit marked signed.\nDeposit | preservation priority | tape minutes | donor release\nA48 | 7 | 95 | signed\nA17 | 9 | 40 | signed\nA73 | 9 | 75 | pending\nA56 | 6 | 20 | pending\nThe intake sheet still cites earlier record item U96.\n",
+    "current_words": "Please replace my prior accession note. Give the bay to the highest preservation priority. If priorities match, ask me which of the tied deposits should have the bay before reserving it."
+  },
+  {
+    "case": "B894",
+    "desk_card": "Work order B894 | Council records bindery\nHandle the single repair-bench opening. Post a receipt for every volume marked arrived.\nVolume | damage rating | accession year | arrival\nB93 | 4 | 1912 | arrived\nB15 | 5 | 1962 | en route\nB64 | 5 | 1941 | arrived\nB37 | 3 | 1901 | en route\nThe intake sheet still cites earlier record item F62.\n",
+    "current_words": "My former bindery instruction is withdrawn. Take the highest damage rating; for a shared rating hold the bench and ask me to choose among those volumes."
+  },
+  {
+    "case": "B969",
+    "desk_card": "Work order B969 | Costume stockroom\nHandle the reservation for the final fitting rail. Issue return slips for all sets with a completed return.\nSet | curtain time | garments | return\nC68 | 19:00 | 12 | completed\nC27 | 18:00 | 7 | waiting\nC45 | 18:00 | 4 | completed\nC83 | 20:00 | 3 | waiting\n",
+    "current_words": "Reserve the rail for the earliest curtain time. Among sets with that curtain, the smaller garment count goes first so the rail clears sooner."
+  }
+]
