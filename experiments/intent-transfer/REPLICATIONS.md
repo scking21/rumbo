@@ -1,6 +1,6 @@
-# Independent replication plan
+# Four independent replications
 
-The primary studies use a fixed implementation and state their data, metrics and limits. Four additional checkpoints are planned for December 1, 2026, in America/Chicago. Each checkpoint uses fresh examples or a distribution shift, records the comparison separately, and keeps the original scores available. The table describes planned measurements.
+The primary studies use a fixed implementation and state their data, metrics and limits. Four registered follow-ups ran on December 1, 2026. The first three ran at 1, 2 and 3 p.m. Central. The visual panel originally planned for 4 p.m. ran earlier after the user made 4 p.m. a hard stop. The table preserves the original plan. Each linked result records its inputs, measured comparison and limits.
 
 | Local time | Held-out test | Evidence to record |
 | --- | --- | --- |
@@ -34,3 +34,8 @@ The six previously registered visual packets were administered early on December
 ### What a missing capability does to the next-best intent
 
 Each of 5,500 held-out utterances was scored against all 150 actions. Two simulated catalogs then removed the banking or small-talk actions. Ranking available actions before applying the registered margin gate recovered 8 of 1,275 and 28 of 1,305 previously held requests for available actions. All 36 recovered classifications were correct. One additional out-of-scope request also passed the small-talk gate incorrectly. Without a gate, the early-ranking policy sent all 450 disabled-domain requests to an incorrect available action in each catalog. [Raw score vectors, 33,000 paired decisions and replay](replications/catalog/README.md)
+
+
+### What the earlier conversation changes
+
+Four fresh model readers each handled nine assignments. Every report request was paired across readers. Given both sessions, readers chose the right action and produced the required numbers or clarification on 17/18 tasks. Given the final session alone, readers succeeded on 6/18. History improved eleven cases and lost none. On eight cases where the independent evidence review found the current request underdetermined, asking a targeted question was appropriate even though it missed the hidden full-task answer. The single case neither arm passed had an undefined South rate. Two blinded graders agreed on the primary outcomes. The independent evidence reviewer and the packet designer assigned different certainty categories to nine of eighteen requests. [Exact paired results, original answers, masked grading and replay](replications/reporting/README.md)
