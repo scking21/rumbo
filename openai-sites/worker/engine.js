@@ -101,10 +101,13 @@ export class Engine {
   const equivalent=Engine.equivalentAcceptances(task,state.contract_revision);
   const anchor=task.decisions.find(item=>equivalent.has(item.id))??task.decisions.at(-1)??null;
   const {id,title,dependencies,acceptance}=task;
-  const basis={
+  const agreement={
    project:state.project_id,contract:state.contract_revision,original_request:state.original_request,
    goal:state.goal,constraints:state.constraints,owner:state.decision_owner,demo:state.demo,revision_scope:'contract',
-   task:{id,title,dependencies,acceptance},artifact:task.artifact,status:task.status,stale_reason:task.stale_reason,
+  };
+  const basis={
+   agreement_sha256:await sha256(canonical(agreement)),task:{id,title,dependencies,acceptance},
+   artifact:task.artifact,status:task.status,stale_reason:task.stale_reason,
    dependencies:Engine.reviewDependencies(task,state),evidence:Engine.currentEvidence(task,state.contract_revision),decision:anchor,
   };
   return sha256(canonical(basis));
