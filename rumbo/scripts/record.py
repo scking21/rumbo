@@ -4360,16 +4360,27 @@ def _summary_field(value):
     return value if value.isprintable() else _summary_string(value)
 
 
+def _recent_and_early(rows):
+    """Alternate ends so a crowded summary keeps recent changes and early decisions still in force."""
+    first, last = 0, len(rows) - 1
+    while first < last:
+        yield rows[last]
+        yield rows[first]
+        first += 1
+        last -= 1
+    if first == last:
+        yield rows[first]
+
+
 def _crowded_summary(header, status_groups, limit):
     """Keep the header and whole decision rows from different statuses when space is tight."""
     if len(header) >= limit:
         return header[:limit] + TRUNCATION_MARKER
     lines = [header]
     remaining = limit - len(header)
-    # Start with the most recently appended item in each status. Otherwise a
-    # long run of commitments can hide every trial or explicit rejection.
-    newest_first = [reversed(group) for group in status_groups]
-    for candidates in itertools.zip_longest(*newest_first):
+    # Rotate statuses so a long run of commitments cannot hide every trial or rejection.
+    groups = [_recent_and_early(group) for group in status_groups]
+    for candidates in itertools.zip_longest(*groups):
         for line in candidates:
             if line is not None and len(line) + 1 <= remaining:
                 lines.append(line)
