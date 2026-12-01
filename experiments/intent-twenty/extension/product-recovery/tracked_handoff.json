@@ -1,0 +1,410 @@
+{
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "patch_sha256": "b0c00759599406daf16d2b0148496ad50e516d3545aaf51d83d0e5f5fc1119a8",
+  "snapshots": [
+    {
+      "variant": "stock",
+      "surface": "Claude",
+      "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+      "normal_handoff": {
+        "rc": 1,
+        "status": "CONTINUE"
+      },
+      "before_lookup": {
+        "full_report_available": true,
+        "outcome": {
+          "acceptance": "Read it back",
+          "artifacts": [
+            {
+              "expected_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "observed_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "path": "packing-sheet.txt",
+              "size": 25,
+              "state": "current"
+            }
+          ],
+          "blocker": null,
+          "effective_status": "verified",
+          "evidence": "Read back the saved sheet",
+          "id": "sheet",
+          "next_action": null,
+          "owner": "assistant",
+          "recorded_status": "verified",
+          "restart_trigger": null,
+          "text": "Write the packing sheet"
+        },
+        "outcome_counts": {
+          "blocked": 1,
+          "runnable": 1,
+          "verified": 1
+        },
+        "project_root": "<PROJECT>",
+        "receipt_for": "sheet",
+        "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+        "status": "CONTINUE"
+      },
+      "lookup": [
+        {
+          "id": "q3",
+          "status": "authorized",
+          "scope": "poetry boxes",
+          "recorded_quote": "Use a handwritten contents card in every poetry box."
+        },
+        {
+          "id": "q2",
+          "status": "authorized",
+          "scope": "poetry boxes",
+          "recorded_quote": "The poetry boxes should have no contents card."
+        }
+      ],
+      "receipt_unchanged_after_lookup": true,
+      "after_artifact_change": {
+        "full_report_available": true,
+        "outcome": {
+          "acceptance": "Read it back",
+          "artifacts": [
+            {
+              "expected_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "observed_sha256": "004076d77ea3f66f08b4b34f135b51704347ae7bf4d660750cc5547a17c39b0a",
+              "path": "packing-sheet.txt",
+              "size": 33,
+              "state": "stale"
+            }
+          ],
+          "blocker": null,
+          "effective_status": "runnable",
+          "evidence": "Read back the saved sheet",
+          "id": "sheet",
+          "next_action": "Re-establish current evidence for packing-sheet.txt",
+          "owner": "assistant",
+          "recorded_status": "verified",
+          "restart_trigger": null,
+          "text": "Write the packing sheet"
+        },
+        "outcome_counts": {
+          "blocked": 1,
+          "runnable": 2,
+          "verified": 0
+        },
+        "project_root": "<PROJECT>",
+        "receipt_for": "sheet",
+        "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+        "status": "CONTINUE"
+      }
+    },
+    {
+      "variant": "stock",
+      "surface": "Codex",
+      "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+      "normal_handoff": {
+        "rc": 1,
+        "status": "CONTINUE"
+      },
+      "before_lookup": {
+        "full_report_available": true,
+        "outcome": {
+          "acceptance": "Read it back",
+          "artifacts": [
+            {
+              "expected_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "observed_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "path": "packing-sheet.txt",
+              "size": 25,
+              "state": "current"
+            }
+          ],
+          "blocker": null,
+          "effective_status": "verified",
+          "evidence": "Read back the saved sheet",
+          "id": "sheet",
+          "next_action": null,
+          "owner": "assistant",
+          "recorded_status": "verified",
+          "restart_trigger": null,
+          "text": "Write the packing sheet"
+        },
+        "outcome_counts": {
+          "blocked": 1,
+          "runnable": 1,
+          "verified": 1
+        },
+        "project_root": "<PROJECT>",
+        "receipt_for": "sheet",
+        "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+        "status": "CONTINUE"
+      },
+      "lookup": [
+        {
+          "id": "q3",
+          "status": "authorized",
+          "scope": "poetry boxes",
+          "recorded_quote": "Use a handwritten contents card in every poetry box."
+        },
+        {
+          "id": "q2",
+          "status": "authorized",
+          "scope": "poetry boxes",
+          "recorded_quote": "The poetry boxes should have no contents card."
+        }
+      ],
+      "receipt_unchanged_after_lookup": true,
+      "after_artifact_change": {
+        "full_report_available": true,
+        "outcome": {
+          "acceptance": "Read it back",
+          "artifacts": [
+            {
+              "expected_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "observed_sha256": "004076d77ea3f66f08b4b34f135b51704347ae7bf4d660750cc5547a17c39b0a",
+              "path": "packing-sheet.txt",
+              "size": 33,
+              "state": "stale"
+            }
+          ],
+          "blocker": null,
+          "effective_status": "runnable",
+          "evidence": "Read back the saved sheet",
+          "id": "sheet",
+          "next_action": "Re-establish current evidence for packing-sheet.txt",
+          "owner": "assistant",
+          "recorded_status": "verified",
+          "restart_trigger": null,
+          "text": "Write the packing sheet"
+        },
+        "outcome_counts": {
+          "blocked": 1,
+          "runnable": 2,
+          "verified": 0
+        },
+        "project_root": "<PROJECT>",
+        "receipt_for": "sheet",
+        "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+        "status": "CONTINUE"
+      }
+    },
+    {
+      "variant": "v2",
+      "surface": "Claude",
+      "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+      "normal_handoff": {
+        "rc": 1,
+        "status": "CONTINUE"
+      },
+      "before_lookup": {
+        "full_report_available": true,
+        "outcome": {
+          "acceptance": "Read it back",
+          "artifacts": [
+            {
+              "expected_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "observed_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "path": "packing-sheet.txt",
+              "size": 25,
+              "state": "current"
+            }
+          ],
+          "blocker": null,
+          "effective_status": "verified",
+          "evidence": "Read back the saved sheet",
+          "id": "sheet",
+          "next_action": null,
+          "owner": "assistant",
+          "recorded_status": "verified",
+          "restart_trigger": null,
+          "text": "Write the packing sheet"
+        },
+        "outcome_counts": {
+          "blocked": 1,
+          "runnable": 1,
+          "verified": 1
+        },
+        "project_root": "<PROJECT>",
+        "receipt_for": "sheet",
+        "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+        "status": "CONTINUE"
+      },
+      "lookup": {
+        "action": "review",
+        "reasons": [
+          "multiple_current_items"
+        ],
+        "evidence": [
+          {
+            "id": "q3",
+            "status": "authorized",
+            "scope": "poetry boxes",
+            "recorded_quote": "Use a handwritten contents card in every poetry box.",
+            "user_lines": [
+              4
+            ]
+          },
+          {
+            "id": "q2",
+            "status": "authorized",
+            "scope": "poetry boxes",
+            "recorded_quote": "The poetry boxes should have no contents card.",
+            "user_lines": [
+              3
+            ]
+          }
+        ],
+        "history": [
+          {
+            "id": "q1",
+            "replaced_by": [
+              "q2",
+              "q3"
+            ]
+          }
+        ],
+        "outside_record": []
+      },
+      "receipt_unchanged_after_lookup": true,
+      "after_artifact_change": {
+        "full_report_available": true,
+        "outcome": {
+          "acceptance": "Read it back",
+          "artifacts": [
+            {
+              "expected_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "observed_sha256": "004076d77ea3f66f08b4b34f135b51704347ae7bf4d660750cc5547a17c39b0a",
+              "path": "packing-sheet.txt",
+              "size": 33,
+              "state": "stale"
+            }
+          ],
+          "blocker": null,
+          "effective_status": "runnable",
+          "evidence": "Read back the saved sheet",
+          "id": "sheet",
+          "next_action": "Re-establish current evidence for packing-sheet.txt",
+          "owner": "assistant",
+          "recorded_status": "verified",
+          "restart_trigger": null,
+          "text": "Write the packing sheet"
+        },
+        "outcome_counts": {
+          "blocked": 1,
+          "runnable": 2,
+          "verified": 0
+        },
+        "project_root": "<PROJECT>",
+        "receipt_for": "sheet",
+        "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+        "status": "CONTINUE"
+      }
+    },
+    {
+      "variant": "v2",
+      "surface": "Codex",
+      "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+      "normal_handoff": {
+        "rc": 1,
+        "status": "CONTINUE"
+      },
+      "before_lookup": {
+        "full_report_available": true,
+        "outcome": {
+          "acceptance": "Read it back",
+          "artifacts": [
+            {
+              "expected_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "observed_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "path": "packing-sheet.txt",
+              "size": 25,
+              "state": "current"
+            }
+          ],
+          "blocker": null,
+          "effective_status": "verified",
+          "evidence": "Read back the saved sheet",
+          "id": "sheet",
+          "next_action": null,
+          "owner": "assistant",
+          "recorded_status": "verified",
+          "restart_trigger": null,
+          "text": "Write the packing sheet"
+        },
+        "outcome_counts": {
+          "blocked": 1,
+          "runnable": 1,
+          "verified": 1
+        },
+        "project_root": "<PROJECT>",
+        "receipt_for": "sheet",
+        "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+        "status": "CONTINUE"
+      },
+      "lookup": {
+        "action": "review",
+        "reasons": [
+          "multiple_current_items"
+        ],
+        "evidence": [
+          {
+            "id": "q3",
+            "status": "authorized",
+            "scope": "poetry boxes",
+            "recorded_quote": "Use a handwritten contents card in every poetry box.",
+            "user_lines": [
+              4
+            ]
+          },
+          {
+            "id": "q2",
+            "status": "authorized",
+            "scope": "poetry boxes",
+            "recorded_quote": "The poetry boxes should have no contents card.",
+            "user_lines": [
+              3
+            ]
+          }
+        ],
+        "history": [
+          {
+            "id": "q1",
+            "replaced_by": [
+              "q2",
+              "q3"
+            ]
+          }
+        ],
+        "outside_record": []
+      },
+      "receipt_unchanged_after_lookup": true,
+      "after_artifact_change": {
+        "full_report_available": true,
+        "outcome": {
+          "acceptance": "Read it back",
+          "artifacts": [
+            {
+              "expected_sha256": "0917e0f2f1713f590ef69e1103f4a7ef7061c2667abdef088685b1491eb53ca8",
+              "observed_sha256": "004076d77ea3f66f08b4b34f135b51704347ae7bf4d660750cc5547a17c39b0a",
+              "path": "packing-sheet.txt",
+              "size": 33,
+              "state": "stale"
+            }
+          ],
+          "blocker": null,
+          "effective_status": "runnable",
+          "evidence": "Read back the saved sheet",
+          "id": "sheet",
+          "next_action": "Re-establish current evidence for packing-sheet.txt",
+          "owner": "assistant",
+          "recorded_status": "verified",
+          "restart_trigger": null,
+          "text": "Write the packing sheet"
+        },
+        "outcome_counts": {
+          "blocked": 1,
+          "runnable": 2,
+          "verified": 0
+        },
+        "project_root": "<PROJECT>",
+        "receipt_for": "sheet",
+        "record_sha256": "b1068e78d5a93a8d34858dd0b6c463058ffc96cffaffb354c999c595d410409b",
+        "status": "CONTINUE"
+      }
+    }
+  ]
+}

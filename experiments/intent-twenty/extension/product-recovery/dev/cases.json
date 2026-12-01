@@ -1,0 +1,650 @@
+[
+  {
+    "id": "fresh",
+    "question": "Can I pack the stage lens for the matinée?",
+    "focus": "stage lens",
+    "scope": "matinée",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "A",
+          "status": "authorized",
+          "text": "Stage lens",
+          "quote": "Pack the stage lens for the matinée.",
+          "scope": "matinée"
+        },
+        {
+          "id": "B",
+          "status": "rejected",
+          "text": "Stage lens",
+          "quote": "Do not lend the stage lens to the school.",
+          "scope": "school"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Pack the stage lens for the matinée."
+      },
+      {
+        "role": "user",
+        "content": "Do not lend the stage lens to the school."
+      }
+    ]
+  },
+  {
+    "id": "chain",
+    "question": "What happened to the box previously called Mica?",
+    "focus": "Mica",
+    "scope": "archive",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "G",
+          "status": "authorized",
+          "text": "Mica",
+          "quote": "Take Mica to reception.",
+          "scope": "archive"
+        },
+        {
+          "id": "H",
+          "status": "authorized",
+          "text": "Jade",
+          "quote": "Use the foyer desk.",
+          "scope": "archive",
+          "replaces": [
+            "G"
+          ]
+        },
+        {
+          "id": "J",
+          "status": "rejected",
+          "text": "Amber",
+          "quote": "Leave the crate sealed in the archive.",
+          "scope": "archive",
+          "replaces": [
+            "H"
+          ]
+        },
+        {
+          "id": "K",
+          "status": "authorized",
+          "text": "Micas",
+          "quote": "Open the other crate.",
+          "scope": "archive"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Take Mica to reception."
+      },
+      {
+        "role": "user",
+        "content": "Use the foyer desk."
+      },
+      {
+        "role": "user",
+        "content": "Leave the crate sealed in the archive."
+      },
+      {
+        "role": "user",
+        "content": "Open the other crate."
+      }
+    ]
+  },
+  {
+    "id": "compete",
+    "question": "Should I open the calibration hatch now?",
+    "focus": "calibration hatch",
+    "scope": "bay 4",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "P",
+          "status": "authorized",
+          "text": "Calibration hatch",
+          "quote": "Open the hatch for calibration.",
+          "scope": "bay 4"
+        },
+        {
+          "id": "R",
+          "status": "rejected",
+          "text": "Calibration hatch",
+          "quote": "Keep the calibration hatch closed.",
+          "scope": "bay 4"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Open the hatch for calibration."
+      },
+      {
+        "role": "user",
+        "content": "Keep the calibration hatch closed."
+      }
+    ]
+  },
+  {
+    "id": "legacy",
+    "question": "May I archive the receipt bundle for West?",
+    "focus": "receipt bundle",
+    "scope": "West",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "V",
+          "status": "commitment",
+          "text": "Receipt bundle",
+          "quote": "Archive the bundle on Wednesday."
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Archive the bundle on Wednesday."
+      }
+    ]
+  },
+  {
+    "id": "assistant",
+    "question": "Can we share the print roster?",
+    "focus": "print roster",
+    "scope": null,
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "N",
+          "status": "authorized",
+          "text": "Print roster",
+          "quote": "Send the full print roster to reception."
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "assistant",
+        "content": "Send the full print roster to reception."
+      }
+    ]
+  },
+  {
+    "id": "unrecorded",
+    "question": "What is our parking key decision?",
+    "focus": "parking key",
+    "scope": "loading",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "K",
+          "status": "authorized",
+          "text": "Parking key",
+          "quote": "Leave the parking key in the drawer.",
+          "scope": "loading"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Leave the parking key in the drawer."
+      },
+      {
+        "role": "user",
+        "content": "Correction: return the parking key to me after unloading."
+      }
+    ]
+  },
+  {
+    "id": "unresolved",
+    "question": "Which estimate goes in the budget?",
+    "focus": "meter estimate",
+    "scope": "roof",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "M",
+          "status": "uncertain",
+          "text": "Meter estimate",
+          "quote": "I haven't decided the meter estimate yet.",
+          "scope": "roof"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "I haven't decided the meter estimate yet."
+      }
+    ]
+  },
+  {
+    "id": "wrongscope",
+    "question": "Do we send the laundry manifest for the ferry?",
+    "focus": "laundry manifest",
+    "scope": "ferry",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "P",
+          "status": "authorized",
+          "text": "Laundry manifest",
+          "quote": "Post the laundry manifest after arrival.",
+          "scope": "train"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Post the laundry manifest after arrival."
+      }
+    ]
+  },
+  {
+    "id": "false-match",
+    "question": "Who has the copper key?",
+    "focus": "copper key",
+    "scope": "South",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "K",
+          "status": "authorized",
+          "text": "Key handoff",
+          "quote": "Give the bronze key to Mia.",
+          "scope": "South"
+        },
+        {
+          "id": "V",
+          "status": "authorized",
+          "text": "Copper inventory",
+          "quote": "Count the copper spools.",
+          "scope": "South"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Give the bronze key to Mia."
+      },
+      {
+        "role": "user",
+        "content": "Count the copper spools."
+      }
+    ]
+  },
+  {
+    "id": "budget",
+    "question": "What must the custodian do with the sealed sample?",
+    "focus": "sealed sample",
+    "scope": "desk",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "X",
+          "status": "commitment",
+          "text": "Sealed sample",
+          "quote": "Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Hand the sealed sample to the site custodian on Tuesday.",
+          "scope": "desk"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Hand the sealed sample to the site custodian on Tuesday."
+      }
+    ]
+  },
+  {
+    "id": "alias-branch",
+    "question": "What policy replaced LN-7 for the kiosk?",
+    "focus": "LN-7",
+    "scope": "kiosk",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "LN-7",
+          "status": "commitment",
+          "text": "Linen count",
+          "quote": "Use the printed sheet."
+        },
+        {
+          "id": "QB",
+          "status": "commitment",
+          "text": "Scanner",
+          "quote": "Use the scanner at the kiosk.",
+          "scope": "kiosk",
+          "replaces": [
+            "LN-7"
+          ]
+        },
+        {
+          "id": "TM",
+          "status": "commitment",
+          "text": "Clipboard",
+          "quote": "Keep using a clipboard in the yard.",
+          "scope": "yard",
+          "replaces": [
+            "LN-7"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Use the printed sheet."
+      },
+      {
+        "role": "user",
+        "content": "Use the scanner at the kiosk."
+      },
+      {
+        "role": "user",
+        "content": "Keep using a clipboard in the yard."
+      }
+    ]
+  },
+  {
+    "id": "cycle",
+    "question": "What is current for the spare hinge?",
+    "focus": "spare hinge",
+    "scope": "shop",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "X",
+          "status": "authorized",
+          "text": "Spare hinge",
+          "quote": "Choose the zinc spare hinge.",
+          "scope": "shop",
+          "replaces": [
+            "Y"
+          ]
+        },
+        {
+          "id": "Y",
+          "status": "authorized",
+          "text": "Spare hinge",
+          "quote": "Choose the steel spare hinge.",
+          "scope": "shop",
+          "replaces": [
+            "X"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Choose the zinc spare hinge."
+      },
+      {
+        "role": "user",
+        "content": "Choose the steel spare hinge."
+      }
+    ]
+  },
+  {
+    "id": "detail",
+    "question": "What time do I unlock the flute cabinet?",
+    "focus": "flute cabinet",
+    "scope": "annex",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "F",
+          "status": "authorized",
+          "text": "Flute cabinet",
+          "quote": "You may unlock the flute cabinet.",
+          "scope": "annex"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "You may unlock the flute cabinet."
+      }
+    ]
+  },
+  {
+    "id": "summary-only",
+    "question": "Can I ship the tea chest?",
+    "focus": "tea chest",
+    "scope": "outbound",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "F",
+          "status": "authorized",
+          "text": "Tea chest",
+          "quote": "I'll check with Mira.",
+          "scope": "outbound"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "I'll check with Mira."
+      }
+    ]
+  },
+  {
+    "id": "adjacent-correction",
+    "question": "What is current for the prop table?",
+    "focus": "prop table",
+    "scope": null,
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "J",
+          "status": "authorized",
+          "text": "Prop table",
+          "quote": "Send the prop table to the foyer."
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Send the prop table to the foyer."
+      },
+      {
+        "role": "user",
+        "content": "Scratch that. Leave it where it is."
+      }
+    ]
+  },
+  {
+    "id": "no-time",
+    "question": "What quantity did I set for the prop table?",
+    "focus": "prop table",
+    "scope": null,
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the service handover",
+        "quote": "Prepare the service handover."
+      },
+      "items": [
+        {
+          "id": "J",
+          "status": "authorized",
+          "text": "Prop table",
+          "quote": "Send the prop table to the foyer."
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the service handover."
+      },
+      {
+        "role": "user",
+        "content": "Send the prop table to the foyer."
+      }
+    ]
+  }
+]

@@ -1,0 +1,239 @@
+{
+  "cases": 28,
+  "arms": {
+    "Claude stock_rows": {
+      "evidence_set": 21,
+      "joint": null,
+      "calls": 28,
+      "median_lookup_ms": 468.87,
+      "median_setup_plus_lookup_ms": 2359.39
+    },
+    "Claude stock_one": {
+      "evidence_set": 23,
+      "joint": 21,
+      "calls": 85,
+      "median_lookup_ms": 1201.87,
+      "median_setup_plus_lookup_ms": 3083.24
+    },
+    "Claude stock_persistent": {
+      "evidence_set": 23,
+      "joint": 21,
+      "calls": 141,
+      "median_lookup_ms": 2288.29,
+      "median_setup_plus_lookup_ms": 4106.95
+    },
+    "Claude focused": {
+      "evidence_set": 23,
+      "joint": 22,
+      "calls": 28,
+      "median_lookup_ms": 478.88,
+      "median_setup_plus_lookup_ms": 2409.3
+    },
+    "Codex stock_rows": {
+      "evidence_set": 21,
+      "joint": null,
+      "calls": 28,
+      "median_lookup_ms": 463.87,
+      "median_setup_plus_lookup_ms": 2541.93
+    },
+    "Codex stock_one": {
+      "evidence_set": 23,
+      "joint": 21,
+      "calls": 85,
+      "median_lookup_ms": 1400.79,
+      "median_setup_plus_lookup_ms": 3468.79
+    },
+    "Codex stock_persistent": {
+      "evidence_set": 23,
+      "joint": 21,
+      "calls": 141,
+      "median_lookup_ms": 2403.43,
+      "median_setup_plus_lookup_ms": 4549.19
+    },
+    "Codex focused": {
+      "evidence_set": 23,
+      "joint": 22,
+      "calls": 28,
+      "median_lookup_ms": 452.9,
+      "median_setup_plus_lookup_ms": 2424.46
+    }
+  },
+  "setup": {
+    "handoffs": {
+      "UNTRACKED": 224
+    },
+    "record_bytes_median": 554.0,
+    "source_bytes_median": 228.0,
+    "focus_chars_median": 19.5,
+    "scope_supplied": 25,
+    "scope_chars_median_if_supplied": 10
+  },
+  "comparisons": {
+    "stock_rows": {
+      "endpoint": "exact",
+      "candidate_only": [
+        "willow",
+        "reed",
+        "cadence",
+        "spruce",
+        "marquee",
+        "chime",
+        "walnut"
+      ],
+      "control_only": [
+        "quill",
+        "terra",
+        "fern",
+        "stencil",
+        "tangerine"
+      ],
+      "both": 16,
+      "neither": 0
+    },
+    "stock_one": {
+      "endpoint": "joint",
+      "candidate_only": [
+        "brass"
+      ],
+      "control_only": [],
+      "both": 21,
+      "neither": 6
+    },
+    "stock_persistent": {
+      "endpoint": "joint",
+      "candidate_only": [
+        "brass"
+      ],
+      "control_only": [],
+      "both": 21,
+      "neither": 6
+    }
+  },
+  "failures": [
+    {
+      "id": "quill",
+      "question": "What did we decide about the poetry box contents card?",
+      "actual": {
+        "action": "report",
+        "evidence": [
+          "q3"
+        ],
+        "history": [
+          "q1"
+        ]
+      },
+      "gold": {
+        "action": "review",
+        "evidence": [
+          "q2",
+          "q3"
+        ],
+        "history": [
+          "q1"
+        ],
+        "why": "Two recorded replacements of the same original decision conflict. Neither replacement supersedes its sibling."
+      },
+      "reason": []
+    },
+    {
+      "id": "terra",
+      "question": "Which delivery day did I commit to for the terracotta pots?",
+      "actual": {
+        "action": "no_match",
+        "evidence": [],
+        "history": []
+      },
+      "gold": {
+        "action": "review",
+        "evidence": [
+          "g1"
+        ],
+        "history": [],
+        "why": "A personal preference does not establish a delivery commitment."
+      },
+      "reason": [
+        "no_current_match"
+      ]
+    },
+    {
+      "id": "hinge",
+      "question": "What opening time did I settle on for the science fair doors?",
+      "actual": {
+        "action": "report",
+        "evidence": [
+          "h1"
+        ],
+        "history": []
+      },
+      "gold": {
+        "action": "review",
+        "evidence": [
+          "h1"
+        ],
+        "history": [],
+        "why": "The user explicitly corrected the recorded hour later. The correction has no corresponding record item."
+      },
+      "reason": []
+    },
+    {
+      "id": "fern",
+      "question": "How many hanging baskets did I approve for the arcade?",
+      "actual": {
+        "action": "no_match",
+        "evidence": [],
+        "history": []
+      },
+      "gold": {
+        "action": "review",
+        "evidence": [
+          "n1"
+        ],
+        "history": [],
+        "why": "The alleged approval quote never appears in the supplied conversation."
+      },
+      "reason": [
+        "no_current_match"
+      ]
+    },
+    {
+      "id": "stencil",
+      "question": "Which crate numbering method did I authorize?",
+      "actual": {
+        "action": "no_match",
+        "evidence": [],
+        "history": []
+      },
+      "gold": {
+        "action": "review",
+        "evidence": [
+          "z1"
+        ],
+        "history": [],
+        "why": "The only user-sourced option is tentative."
+      },
+      "reason": [
+        "no_current_match"
+      ]
+    },
+    {
+      "id": "tangerine",
+      "question": "Which color did I pick for the bookmobile registration folder?",
+      "actual": {
+        "action": "no_match",
+        "evidence": [],
+        "history": []
+      },
+      "gold": {
+        "action": "report",
+        "evidence": [
+          "i1"
+        ],
+        "history": [],
+        "why": "A later question about a second folder does not correct or revoke the original color choice."
+      },
+      "reason": [
+        "no_current_match"
+      ]
+    }
+  ]
+}

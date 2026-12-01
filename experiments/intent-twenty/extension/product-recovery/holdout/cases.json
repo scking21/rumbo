@@ -1,0 +1,1361 @@
+[
+  {
+    "id": "willow",
+    "question": "Where did I say the river walk should meet?",
+    "focus": "meeting point",
+    "scope": "river walk",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Keep the weekend outing notes in one place.",
+        "quote": "Keep the weekend outing notes in one place."
+      },
+      "items": [
+        {
+          "id": "w1",
+          "status": "authorized",
+          "text": "Meeting point is the stone steps.",
+          "quote": "For the river walk, use the stone steps as our meeting point.",
+          "scope": "river walk"
+        },
+        {
+          "id": "w2",
+          "status": "authorized",
+          "text": "Meeting point is the east entrance.",
+          "quote": "For the library tour, meet at the east entrance.",
+          "scope": "library tour"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Keep the weekend outing notes in one place."
+      },
+      {
+        "role": "user",
+        "content": "For the library tour, meet at the east entrance."
+      },
+      {
+        "role": "assistant",
+        "content": "I will keep the two outings separate."
+      },
+      {
+        "role": "user",
+        "content": "For the river walk, use the stone steps as our meeting point."
+      }
+    ]
+  },
+  {
+    "id": "slate",
+    "question": "What lettering did I settle on for the garden marker?",
+    "focus": "garden marker lettering",
+    "scope": "garden",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the garden opening notes.",
+        "quote": "Prepare the garden opening notes."
+      },
+      "items": [
+        {
+          "id": "s2",
+          "status": "authorized",
+          "text": "White garden marker lettering.",
+          "quote": "Change the garden marker lettering to white.",
+          "scope": "garden",
+          "replaces": [
+            "s1"
+          ]
+        },
+        {
+          "id": "s3",
+          "status": "authorized",
+          "text": "Charcoal garden marker lettering.",
+          "quote": "The garden marker lettering should be charcoal after all.",
+          "scope": "garden",
+          "replaces": [
+            "s2"
+          ]
+        },
+        {
+          "id": "s1",
+          "status": "authorized",
+          "text": "Bronze garden marker lettering.",
+          "quote": "Use bronze lettering on the garden marker.",
+          "scope": "garden"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the garden opening notes."
+      },
+      {
+        "role": "user",
+        "content": "Use bronze lettering on the garden marker."
+      },
+      {
+        "role": "assistant",
+        "content": "Bronze is in the mockup."
+      },
+      {
+        "role": "user",
+        "content": "Change the garden marker lettering to white."
+      },
+      {
+        "role": "user",
+        "content": "The garden marker lettering should be charcoal after all."
+      }
+    ]
+  },
+  {
+    "id": "reed",
+    "question": "Who agreed to bring the spare radio to the Friday crew?",
+    "focus": "spare radio",
+    "scope": "Friday crew",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Keep the crews supplied.",
+        "quote": "Keep the crews supplied."
+      },
+      "items": [
+        {
+          "id": "r1",
+          "status": "commitment",
+          "text": "Bring the spare radio.",
+          "quote": "I will bring the spare radio to the Saturday crew.",
+          "scope": "Saturday crew"
+        },
+        {
+          "id": "r2",
+          "status": "exploring",
+          "text": "Ask about a spare radio.",
+          "quote": "I can ask about a spare radio for the Sunday crew.",
+          "scope": "Sunday crew"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Keep the crews supplied."
+      },
+      {
+        "role": "user",
+        "content": "I will bring the spare radio to the Saturday crew."
+      },
+      {
+        "role": "user",
+        "content": "I can ask about a spare radio for the Sunday crew."
+      }
+    ]
+  },
+  {
+    "id": "linen",
+    "question": "Which fabric did I approve for the reading cushions?",
+    "focus": "reading cushion fabric",
+    "scope": "reading room",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Finish the reading room order.",
+        "quote": "Finish the reading room order."
+      },
+      "items": [
+        {
+          "id": "l1",
+          "status": "authorized",
+          "text": "Wool for the reading cushion fabric.",
+          "quote": "I remember approving wool for the reading cushions.",
+          "scope": "reading room"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Finish the reading room order."
+      },
+      {
+        "role": "user",
+        "content": "I need to check the reading cushion samples first."
+      },
+      {
+        "role": "assistant",
+        "content": "I remember approving wool for the reading cushions."
+      }
+    ]
+  },
+  {
+    "id": "cobalt",
+    "question": "Where did I put the donation envelopes?",
+    "focus": "donation envelopes",
+    "scope": null,
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Write up my desk handoff.",
+        "quote": "Write up my desk handoff."
+      },
+      "items": [
+        {
+          "id": "c1",
+          "status": "authorized",
+          "text": "Store donation envelopes in the blue drawer.",
+          "quote": "Put the donation envelopes in the blue drawer."
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write up my desk handoff."
+      },
+      {
+        "role": "user",
+        "content": "Put the donation envelopes in the blue drawer."
+      }
+    ]
+  },
+  {
+    "id": "quill",
+    "question": "What did we decide about the poetry box contents card?",
+    "focus": "poetry box contents card",
+    "scope": "poetry boxes",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Coordinate the book parcel packing.",
+        "quote": "Coordinate the book parcel packing."
+      },
+      "items": [
+        {
+          "id": "q3",
+          "status": "authorized",
+          "text": "Include a handwritten contents card in poetry boxes.",
+          "quote": "Use a handwritten contents card in every poetry box.",
+          "scope": "poetry boxes",
+          "replaces": [
+            "q1"
+          ]
+        },
+        {
+          "id": "q1",
+          "status": "authorized",
+          "text": "Include a printed contents card in poetry boxes.",
+          "quote": "The poetry boxes get a printed contents card.",
+          "scope": "poetry boxes"
+        },
+        {
+          "id": "q2",
+          "status": "authorized",
+          "text": "Omit the contents card from poetry boxes.",
+          "quote": "The poetry boxes should have no contents card.",
+          "scope": "poetry boxes",
+          "replaces": [
+            "q1"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Coordinate the book parcel packing."
+      },
+      {
+        "role": "user",
+        "content": "The poetry boxes get a printed contents card."
+      },
+      {
+        "role": "user",
+        "content": "The poetry boxes should have no contents card."
+      },
+      {
+        "role": "user",
+        "content": "Use a handwritten contents card in every poetry box."
+      }
+    ]
+  },
+  {
+    "id": "cadence",
+    "question": "What sandwich filling did I choose for the quartet lunch?",
+    "focus": "quartet lunch sandwich filling",
+    "scope": null,
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Keep track of arrangements for the quartet.",
+        "quote": "Keep track of arrangements for the quartet."
+      },
+      "items": [
+        {
+          "id": "c7",
+          "status": "authorized",
+          "text": "Quartet rehearsal room reservation.",
+          "quote": "Reserve the green room for the quartet rehearsal."
+        },
+        {
+          "id": "c8",
+          "status": "commitment",
+          "text": "Return the quartet sheet music.",
+          "quote": "I will return the quartet sheet music to the office."
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Keep track of arrangements for the quartet."
+      },
+      {
+        "role": "user",
+        "content": "Reserve the green room for the quartet rehearsal."
+      },
+      {
+        "role": "user",
+        "content": "I will return the quartet sheet music to the office."
+      }
+    ]
+  },
+  {
+    "id": "spruce",
+    "question": "Which paper weight did I approve for the trail map?",
+    "focus": "trail map paper weight",
+    "scope": "trail map",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Keep the outdoor print specifications together.",
+        "quote": "Keep the outdoor print specifications together."
+      },
+      "items": [
+        {
+          "id": "p1",
+          "status": "authorized",
+          "text": "Print the trail map on waterproof paper.",
+          "quote": "We will print the trail map on waterproof paper.",
+          "scope": "trail map"
+        },
+        {
+          "id": "p2",
+          "status": "uncertain",
+          "text": "Trail map paper weight still unconfirmed.",
+          "quote": "I still need to confirm how heavy that trail map paper should be.",
+          "scope": "trail map"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Keep the outdoor print specifications together."
+      },
+      {
+        "role": "user",
+        "content": "We will print the trail map on waterproof paper."
+      },
+      {
+        "role": "assistant",
+        "content": "The waterproof stock comes in several weights."
+      },
+      {
+        "role": "user",
+        "content": "I still need to confirm how heavy that trail map paper should be."
+      }
+    ]
+  },
+  {
+    "id": "velvet",
+    "question": "What color did I choose for the tablecloths?",
+    "focus": "tablecloth color",
+    "scope": null,
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Arrange the hall for both bookings.",
+        "quote": "Arrange the hall for both bookings."
+      },
+      "items": [
+        {
+          "id": "v1",
+          "status": "authorized",
+          "text": "Peach tablecloth color.",
+          "quote": "For the workshop, use peach tablecloths.",
+          "scope": "workshop"
+        },
+        {
+          "id": "v2",
+          "status": "authorized",
+          "text": "Indigo tablecloth color.",
+          "quote": "For the concert, use indigo tablecloths.",
+          "scope": "concert"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Arrange the hall for both bookings."
+      },
+      {
+        "role": "user",
+        "content": "For the workshop, use peach tablecloths."
+      },
+      {
+        "role": "user",
+        "content": "For the concert, use indigo tablecloths."
+      }
+    ]
+  },
+  {
+    "id": "brass",
+    "question": "Is there a current assignment for the porch bell test?",
+    "focus": "porch bell test",
+    "scope": "porch",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Track the building handoff.",
+        "quote": "Track the building handoff."
+      },
+      "items": [
+        {
+          "id": "b1",
+          "status": "done",
+          "text": "Completed the porch bell test.",
+          "quote": "Test the porch bell before noon.",
+          "scope": "porch"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Track the building handoff."
+      },
+      {
+        "role": "user",
+        "content": "Test the porch bell before noon."
+      },
+      {
+        "role": "user",
+        "content": "I finished that test this morning."
+      }
+    ]
+  },
+  {
+    "id": "pocket",
+    "question": "I remember t17 from the first draft. What title did that turn into?",
+    "focus": "t17",
+    "scope": "museum",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Finalize the titles for the museum material.",
+        "quote": "Finalize the titles for the museum material."
+      },
+      "items": [
+        {
+          "id": "t18",
+          "status": "authorized",
+          "text": "Public title is visitor guide.",
+          "quote": "Rename that public copy to the visitor guide.",
+          "scope": "museum",
+          "replaces": [
+            "t17"
+          ]
+        },
+        {
+          "id": "t19",
+          "status": "authorized",
+          "text": "Public title is pocket companion.",
+          "quote": "Use “pocket companion” as the final public title.",
+          "scope": "museum",
+          "replaces": [
+            "t18"
+          ]
+        },
+        {
+          "id": "t17",
+          "status": "authorized",
+          "text": "Public title is field sheet.",
+          "quote": "Call the public copy the field sheet.",
+          "scope": "museum"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Finalize the titles for the museum material."
+      },
+      {
+        "role": "user",
+        "content": "Call the public copy the field sheet."
+      },
+      {
+        "role": "user",
+        "content": "Rename that public copy to the visitor guide."
+      },
+      {
+        "role": "user",
+        "content": "Use “pocket companion” as the final public title."
+      }
+    ]
+  },
+  {
+    "id": "terra",
+    "question": "Which delivery day did I commit to for the terracotta pots?",
+    "focus": "terracotta pots delivery day",
+    "scope": "greenhouse",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Organize the greenhouse order.",
+        "quote": "Organize the greenhouse order."
+      },
+      "items": [
+        {
+          "id": "g1",
+          "status": "preference",
+          "text": "Prefers Tuesday as the terracotta pot delivery day.",
+          "quote": "I am leaning toward a Tuesday delivery for the terracotta pots.",
+          "scope": "greenhouse"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Organize the greenhouse order."
+      },
+      {
+        "role": "user",
+        "content": "I am leaning toward a Tuesday delivery for the terracotta pots."
+      },
+      {
+        "role": "assistant",
+        "content": "Tuesday is your current preference."
+      }
+    ]
+  },
+  {
+    "id": "spoke",
+    "question": "What shipping method is currently approved for the auction catalogs?",
+    "focus": "auction catalog shipping",
+    "scope": "auction",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Coordinate the auction print mailing.",
+        "quote": "Coordinate the auction print mailing."
+      },
+      "items": [
+        {
+          "id": "a1",
+          "status": "authorized",
+          "text": "Use surface mail for auction catalog shipping.",
+          "quote": "Ship the auction catalogs by surface mail.",
+          "scope": "auction"
+        },
+        {
+          "id": "a2",
+          "status": "draft",
+          "text": "Bicycle courier option for auction catalog shipping.",
+          "quote": "I drafted an alternative using bicycle couriers for the auction catalogs.",
+          "scope": "auction",
+          "replaces": [
+            "a1"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Coordinate the auction print mailing."
+      },
+      {
+        "role": "user",
+        "content": "Ship the auction catalogs by surface mail."
+      },
+      {
+        "role": "user",
+        "content": "I drafted an alternative using bicycle couriers for the auction catalogs."
+      }
+    ]
+  },
+  {
+    "id": "hinge",
+    "question": "What opening time did I settle on for the science fair doors?",
+    "focus": "science fair doors opening time",
+    "scope": "science fair",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Record the venue handoff.",
+        "quote": "Record the venue handoff."
+      },
+      "items": [
+        {
+          "id": "h1",
+          "status": "authorized",
+          "text": "Science fair doors opening time is nine.",
+          "quote": "Keep the science fair doors closed until nine.",
+          "scope": "science fair"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Record the venue handoff."
+      },
+      {
+        "role": "user",
+        "content": "Keep the science fair doors closed until nine."
+      },
+      {
+        "role": "assistant",
+        "content": "Nine is recorded."
+      },
+      {
+        "role": "user",
+        "content": "Correction to the science fair doors plan: open them at eight, not nine."
+      }
+    ]
+  },
+  {
+    "id": "sleeve",
+    "question": "What did I specify for both the cash box sign and its weather protection?",
+    "focus": "cash box sign",
+    "scope": "market",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Note the setup details for the market.",
+        "quote": "Note the setup details for the market."
+      },
+      "items": [
+        {
+          "id": "m1",
+          "status": "authorized",
+          "text": "Use a paper cash box sign.",
+          "quote": "For the market, use a paper sign on the cash box.",
+          "scope": "market"
+        },
+        {
+          "id": "m2",
+          "status": "authorized",
+          "text": "Protect the cash box sign with a plastic sleeve.",
+          "quote": "For the market, use a plastic sleeve around the cash box sign.",
+          "scope": "market"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Note the setup details for the market."
+      },
+      {
+        "role": "user",
+        "content": "For the market, use a paper sign on the cash box."
+      },
+      {
+        "role": "user",
+        "content": "For the market, use a plastic sleeve around the cash box sign."
+      }
+    ]
+  },
+  {
+    "id": "frost",
+    "question": "Did I rule out the foil seal on the winter invitation?",
+    "focus": "winter invitation foil seal",
+    "scope": "winter invitation",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the invitation print handoff.",
+        "quote": "Prepare the invitation print handoff."
+      },
+      "items": [
+        {
+          "id": "f1",
+          "status": "rejected",
+          "text": "Rejected a foil seal on the winter invitation.",
+          "quote": "Skip the foil seal on the winter invitation.",
+          "scope": "winter invitation"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the invitation print handoff."
+      },
+      {
+        "role": "assistant",
+        "content": "A foil seal would add a day to production."
+      },
+      {
+        "role": "user",
+        "content": "Skip the foil seal on the winter invitation."
+      }
+    ]
+  },
+  {
+    "id": "podium",
+    "question": "Which microphone did I select for the emcee?",
+    "focus": "emcee microphone",
+    "scope": "awards night",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the awards night stage notes.",
+        "quote": "Prepare the awards night stage notes."
+      },
+      "items": [
+        {
+          "id": "d3",
+          "status": "authorized",
+          "text": "Desk microphone for the emcee.",
+          "quote": "For the emcee, use the desk microphone and retire both earlier microphone plans.",
+          "scope": "awards night",
+          "replaces": [
+            "d2",
+            "d1"
+          ]
+        },
+        {
+          "id": "d1",
+          "status": "authorized",
+          "text": "Handheld microphone for the emcee.",
+          "quote": "Give the emcee a handheld microphone.",
+          "scope": "awards night"
+        },
+        {
+          "id": "d2",
+          "status": "authorized",
+          "text": "Clip-on microphone for the emcee.",
+          "quote": "Give the emcee a clip-on microphone.",
+          "scope": "awards night"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the awards night stage notes."
+      },
+      {
+        "role": "user",
+        "content": "Give the emcee a handheld microphone."
+      },
+      {
+        "role": "user",
+        "content": "Give the emcee a clip-on microphone."
+      },
+      {
+        "role": "user",
+        "content": "For the emcee, use the desk microphone and retire both earlier microphone plans."
+      }
+    ]
+  },
+  {
+    "id": "fern",
+    "question": "How many hanging baskets did I approve for the arcade?",
+    "focus": "hanging baskets quantity",
+    "scope": "arcade",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Coordinate the arcade decorations.",
+        "quote": "Coordinate the arcade decorations."
+      },
+      "items": [
+        {
+          "id": "n1",
+          "status": "authorized",
+          "text": "Order twelve hanging baskets for the arcade.",
+          "quote": "Order twelve hanging baskets.",
+          "scope": "arcade"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Coordinate the arcade decorations."
+      },
+      {
+        "role": "user",
+        "content": "I have not counted the arcade hooks yet."
+      },
+      {
+        "role": "assistant",
+        "content": "I can wait for the hook count."
+      }
+    ]
+  },
+  {
+    "id": "weave",
+    "question": "What fabric did I approve for the display table at the opening?",
+    "focus": "display table fabric",
+    "scope": "opening",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Set up the preview and opening displays.",
+        "quote": "Set up the preview and opening displays."
+      },
+      "items": [
+        {
+          "id": "e1",
+          "status": "authorized",
+          "text": "Linen display table fabric for the opening.",
+          "quote": "Use linen on the display table.",
+          "scope": "opening"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Set up the preview and opening displays."
+      },
+      {
+        "role": "user",
+        "content": "Use linen on the display table. That is only for the preview; check with me before using it at the opening."
+      }
+    ]
+  },
+  {
+    "id": "marquee",
+    "question": "Who did I say would pick up the caption tablets for the theater matinee?",
+    "focus": "caption tablet pickup",
+    "scope": "theater matinee",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Keep the arts center handoffs straight.",
+        "quote": "Keep the arts center handoffs straight."
+      },
+      "items": [
+        {
+          "id": "j8",
+          "status": "authorized",
+          "text": "Keep tablet inventory list at reception.",
+          "quote": "For the theater matinee, the tablet inventory list belongs at reception.",
+          "scope": "theater matinee"
+        },
+        {
+          "id": "j6",
+          "status": "authorized",
+          "text": "Deliver matinee programs to south desk.",
+          "quote": "The theater matinee programs go to the south desk.",
+          "scope": "theater matinee"
+        },
+        {
+          "id": "j4",
+          "status": "authorized",
+          "text": "Patrons handle caption tablet pickup at the south desk.",
+          "quote": "The theater evening patrons should collect their caption tablets at the south desk.",
+          "scope": "theater evening"
+        },
+        {
+          "id": "j2",
+          "status": "authorized",
+          "text": "Catering cart goes beside reception.",
+          "quote": "For the theater matinee, the catering cart goes beside reception.",
+          "scope": "theater matinee"
+        },
+        {
+          "id": "j7",
+          "status": "done",
+          "text": "Retired old caption tablet chargers.",
+          "quote": "Set aside the old theater matinee caption tablet chargers for recycling.",
+          "scope": "theater matinee"
+        },
+        {
+          "id": "j1",
+          "status": "commitment",
+          "text": "Organizer handles caption tablet pickup at reception.",
+          "quote": "For the theater matinee, I will pick up the caption tablets from reception.",
+          "scope": "theater matinee"
+        },
+        {
+          "id": "j5",
+          "status": "authorized",
+          "text": "Caption tablet delivery to lobby.",
+          "quote": "The gallery matinee caption tablets will be delivered to the lobby.",
+          "scope": "gallery matinee"
+        },
+        {
+          "id": "j3",
+          "status": "authorized",
+          "text": "Large-print program labels.",
+          "quote": "Use large-print labels for the theater matinee programs.",
+          "scope": "theater matinee"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Keep the arts center handoffs straight."
+      },
+      {
+        "role": "user",
+        "content": "For the theater matinee, the catering cart goes beside reception."
+      },
+      {
+        "role": "user",
+        "content": "Use large-print labels for the theater matinee programs."
+      },
+      {
+        "role": "user",
+        "content": "The theater evening patrons should collect their caption tablets at the south desk."
+      },
+      {
+        "role": "user",
+        "content": "The gallery matinee caption tablets will be delivered to the lobby."
+      },
+      {
+        "role": "user",
+        "content": "The theater matinee programs go to the south desk."
+      },
+      {
+        "role": "user",
+        "content": "Set aside the old theater matinee caption tablet chargers for recycling."
+      },
+      {
+        "role": "user",
+        "content": "For the theater matinee, the tablet inventory list belongs at reception."
+      },
+      {
+        "role": "user",
+        "content": "For the theater matinee, I will pick up the caption tablets from reception."
+      }
+    ]
+  },
+  {
+    "id": "rung",
+    "question": "What ladder arrangement did I authorize for the orchard?",
+    "focus": "orchard ladders",
+    "scope": "orchard",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Track preparations for harvest.",
+        "quote": "Track preparations for harvest."
+      },
+      "items": [
+        {
+          "id": "k1",
+          "status": "deferred",
+          "text": "Orchard ladders decision deferred.",
+          "quote": "Hold the orchard ladders decision until the inspection.",
+          "scope": "orchard"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Track preparations for harvest."
+      },
+      {
+        "role": "user",
+        "content": "Hold the orchard ladders decision until the inspection."
+      }
+    ]
+  },
+  {
+    "id": "fold",
+    "question": "Which napkin fold did I select for the luncheon?",
+    "focus": "napkin fold",
+    "scope": "luncheon",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Finalize the luncheon table settings.",
+        "quote": "Finalize the luncheon table settings."
+      },
+      "items": [
+        {
+          "id": "u1",
+          "status": "authorized",
+          "text": "Use a fan napkin fold.",
+          "quote": "The napkin fold for the luncheon is a simple fan.",
+          "scope": "luncheon"
+        },
+        {
+          "id": "u2",
+          "status": "authorized",
+          "text": "Use a square pocket napkin fold.",
+          "quote": "The napkin fold for the luncheon is a square pocket.",
+          "scope": "luncheon"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Finalize the luncheon table settings."
+      },
+      {
+        "role": "user",
+        "content": "The napkin fold for the luncheon is a simple fan."
+      },
+      {
+        "role": "user",
+        "content": "The napkin fold for the luncheon is a square pocket."
+      }
+    ]
+  },
+  {
+    "id": "keyring",
+    "question": "Who promised to unlock the mural studio on Thursday?",
+    "focus": "unlock mural studio",
+    "scope": "mural studio",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Settle Thursday access for the painters.",
+        "quote": "Settle Thursday access for the painters."
+      },
+      "items": [
+        {
+          "id": "y1",
+          "status": "commitment",
+          "text": "Organizer will unlock mural studio on Thursday.",
+          "quote": "I will unlock the mural studio on Thursday.",
+          "scope": "mural studio"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Settle Thursday access for the painters."
+      },
+      {
+        "role": "assistant",
+        "content": "I will unlock the mural studio on Thursday."
+      },
+      {
+        "role": "user",
+        "content": "I will unlock the mural studio on Thursday."
+      }
+    ]
+  },
+  {
+    "id": "stencil",
+    "question": "Which crate numbering method did I authorize?",
+    "focus": "crate numbering method",
+    "scope": "shipping shed",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Choose a plan for the shipping shed.",
+        "quote": "Choose a plan for the shipping shed."
+      },
+      "items": [
+        {
+          "id": "z1",
+          "status": "exploring",
+          "text": "Considering stenciling the crate numbers.",
+          "quote": "Maybe we could stencil the crate numbers onto the side panels.",
+          "scope": "shipping shed"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Choose a plan for the shipping shed."
+      },
+      {
+        "role": "user",
+        "content": "Maybe we could stencil the crate numbers onto the side panels."
+      }
+    ]
+  },
+  {
+    "id": "chime",
+    "question": "What bell should the north garden tour use?",
+    "focus": "garden tour bell",
+    "scope": "north garden tour",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Document equipment for the property tours.",
+        "quote": "Document equipment for the property tours."
+      },
+      "items": [
+        {
+          "id": "o1",
+          "status": "authorized",
+          "text": "North hall desk bell.",
+          "quote": "The north hall has a bell at the front desk.",
+          "scope": "north hall"
+        },
+        {
+          "id": "o2",
+          "status": "authorized",
+          "text": "Bicycle bell for the garden tour.",
+          "quote": "Use the bicycle bell for the south garden tour.",
+          "scope": "south garden tour"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Document equipment for the property tours."
+      },
+      {
+        "role": "user",
+        "content": "The north hall has a bell at the front desk."
+      },
+      {
+        "role": "user",
+        "content": "Use the bicycle bell for the south garden tour."
+      }
+    ]
+  },
+  {
+    "id": "walnut",
+    "question": "Which stands did I finally choose for the east room photographs?",
+    "focus": "photograph stands",
+    "scope": "east room",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Document how the photographs will be displayed.",
+        "quote": "Document how the photographs will be displayed."
+      },
+      "items": [
+        {
+          "id": "x2",
+          "status": "authorized",
+          "text": "Maple photograph stands.",
+          "quote": "Replace the oak stands with maple stands for the east room photographs.",
+          "scope": "east room",
+          "replaces": [
+            "x1"
+          ]
+        },
+        {
+          "id": "x6",
+          "status": "authorized",
+          "text": "Walnut photograph stands.",
+          "quote": "For the east room photographs, the walnut stands now replace the maple stands and the freestanding easels.",
+          "scope": "east room",
+          "replaces": [
+            "x2",
+            "x4"
+          ]
+        },
+        {
+          "id": "x1",
+          "status": "authorized",
+          "text": "Oak photograph stands.",
+          "quote": "Use the oak stands for the east room photographs.",
+          "scope": "east room"
+        },
+        {
+          "id": "x5",
+          "status": "authorized",
+          "text": "Pine photograph stands.",
+          "quote": "Move the west room photographs onto pine stands.",
+          "scope": "west room",
+          "replaces": [
+            "x3"
+          ]
+        },
+        {
+          "id": "x4",
+          "status": "authorized",
+          "text": "Freestanding photograph easels.",
+          "quote": "Give the east room photographs freestanding easels.",
+          "scope": "east room"
+        },
+        {
+          "id": "x3",
+          "status": "authorized",
+          "text": "Painted steel photograph stands.",
+          "quote": "For the west room photographs, use painted steel stands.",
+          "scope": "west room"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Document how the photographs will be displayed."
+      },
+      {
+        "role": "user",
+        "content": "Use the oak stands for the east room photographs."
+      },
+      {
+        "role": "user",
+        "content": "For the west room photographs, use painted steel stands."
+      },
+      {
+        "role": "user",
+        "content": "Replace the oak stands with maple stands for the east room photographs."
+      },
+      {
+        "role": "user",
+        "content": "Move the west room photographs onto pine stands."
+      },
+      {
+        "role": "user",
+        "content": "Give the east room photographs freestanding easels."
+      },
+      {
+        "role": "user",
+        "content": "The east room photographs will go on walnut stands instead."
+      },
+      {
+        "role": "user",
+        "content": "For the east room photographs, the walnut stands now replace the maple stands and the freestanding easels."
+      }
+    ]
+  },
+  {
+    "id": "cloak",
+    "question": "I wrote down k31 before the meeting. Which coat collection method is current now?",
+    "focus": "k31",
+    "scope": "cloakroom",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the cloakroom instructions.",
+        "quote": "Prepare the cloakroom instructions."
+      },
+      "items": [
+        {
+          "id": "k32",
+          "status": "draft",
+          "text": "Numbered pegs for cloakroom handoff.",
+          "quote": "We can switch the cloakroom handoff to numbered pegs.",
+          "scope": "cloakroom",
+          "replaces": [
+            "k31"
+          ]
+        },
+        {
+          "id": "k31",
+          "status": "authorized",
+          "text": "Paper slip for coat collection.",
+          "quote": "Use a paper slip for coat collection.",
+          "scope": "cloakroom"
+        },
+        {
+          "id": "k33",
+          "status": "authorized",
+          "text": "Return token at the cloakroom desk.",
+          "quote": "Use a return token at the cloakroom desk.",
+          "scope": "cloakroom",
+          "replaces": [
+            "k31"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the cloakroom instructions."
+      },
+      {
+        "role": "user",
+        "content": "Use a paper slip for coat collection."
+      },
+      {
+        "role": "user",
+        "content": "We can switch the cloakroom handoff to numbered pegs."
+      },
+      {
+        "role": "user",
+        "content": "Use a return token at the cloakroom desk."
+      }
+    ]
+  },
+  {
+    "id": "tangerine",
+    "question": "Which color did I pick for the bookmobile registration folder?",
+    "focus": "bookmobile registration folder color",
+    "scope": "bookmobile",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the library vehicle handoff.",
+        "quote": "Prepare the library vehicle handoff."
+      },
+      "items": [
+        {
+          "id": "i1",
+          "status": "authorized",
+          "text": "Orange bookmobile registration folder.",
+          "quote": "For the bookmobile, choose an orange registration folder.",
+          "scope": "bookmobile"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the library vehicle handoff."
+      },
+      {
+        "role": "user",
+        "content": "For the bookmobile, choose an orange registration folder."
+      },
+      {
+        "role": "user",
+        "content": "Did we ever agree on a second registration folder for the bookmobile?"
+      },
+      {
+        "role": "assistant",
+        "content": "I do not have a decision about a second folder."
+      }
+    ]
+  }
+]

@@ -1,0 +1,1054 @@
+[
+  {
+    "id": "r01",
+    "question": "Which paper did I settle on for the back of the tide chart?",
+    "focus": "tide chart backing",
+    "scope": "map cabinet",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Finish the tide chart for the map cabinet.",
+        "quote": "Finish the tide chart for the map cabinet."
+      },
+      "items": [
+        {
+          "id": "paper-back",
+          "status": "authorized",
+          "text": "The tide chart backing uses warm gray paper.",
+          "quote": "Use warm gray paper for the back of the tide chart.",
+          "scope": "map cabinet"
+        },
+        {
+          "id": "north-arrow",
+          "status": "draft",
+          "text": "A blocky north arrow is a possibility.",
+          "quote": "We could draw a blocky north arrow.",
+          "scope": "map cabinet"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Finish the tide chart for the map cabinet."
+      },
+      {
+        "role": "user",
+        "content": "We could draw a blocky north arrow."
+      },
+      {
+        "role": "assistant",
+        "content": "Do you have a paper choice?"
+      },
+      {
+        "role": "user",
+        "content": "Use warm gray paper for the back of the tide chart."
+      }
+    ]
+  },
+  {
+    "id": "r02",
+    "question": "What ordering did I say I prefer?",
+    "focus": "order-pref",
+    "scope": "catalogue",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Arrange the entries in our bell catalogue.",
+        "quote": "Arrange the entries in our bell catalogue."
+      },
+      "items": [
+        {
+          "id": "order-pref",
+          "status": "preference",
+          "text": "The preferred entry order is by foundry.",
+          "quote": "For the bell catalogue I prefer entries arranged by foundry.",
+          "scope": "catalogue"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Arrange the entries in our bell catalogue."
+      },
+      {
+        "role": "assistant",
+        "content": "I can put the maker or the date first."
+      },
+      {
+        "role": "user",
+        "content": "For the bell catalogue I prefer entries arranged by foundry."
+      }
+    ]
+  },
+  {
+    "id": "r03",
+    "question": "Did I turn down the sponsor's music for intermission?",
+    "focus": "sponsor jingle",
+    "scope": "planetarium",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Put together a sound program for the planetarium.",
+        "quote": "Put together a sound program for the planetarium."
+      },
+      "items": [
+        {
+          "id": "jingle",
+          "status": "rejected",
+          "text": "The sponsor jingle was declined for intermission.",
+          "quote": "Leave the sponsor's jingle out of the planetarium intermission.",
+          "scope": "planetarium"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Put together a sound program for the planetarium."
+      },
+      {
+        "role": "assistant",
+        "content": "Their office sent a six-second jingle."
+      },
+      {
+        "role": "user",
+        "content": "Leave the sponsor's jingle out of the planetarium intermission."
+      }
+    ]
+  },
+  {
+    "id": "r04",
+    "question": "Have I picked a handle length for the brayer?",
+    "focus": "brayer handle length",
+    "scope": "print day",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Prepare the materials for the neighborhood print day.",
+        "quote": "Prepare the materials for the neighborhood print day."
+      },
+      "items": [
+        {
+          "id": "ink",
+          "status": "authorized",
+          "text": "The makers' stamps use washable ink.",
+          "quote": "Use washable ink for the makers' stamps.",
+          "scope": "print day"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Prepare the materials for the neighborhood print day."
+      },
+      {
+        "role": "user",
+        "content": "Use washable ink for the makers' stamps."
+      }
+    ]
+  },
+  {
+    "id": "r05",
+    "question": "Is there an open errand to file the fountain sketch?",
+    "focus": "file fountain sketch",
+    "scope": "archive errands",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Track the remaining archive errands.",
+        "quote": "Track the remaining archive errands."
+      },
+      "items": [
+        {
+          "id": "filing",
+          "status": "done",
+          "text": "Filing the fountain sketch is complete.",
+          "quote": "I have already filed the fountain sketch in the east drawer.",
+          "scope": "archive errands"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Track the remaining archive errands."
+      },
+      {
+        "role": "assistant",
+        "content": "Where did the fountain sheet go?"
+      },
+      {
+        "role": "user",
+        "content": "I have already filed the fountain sketch in the east drawer."
+      }
+    ]
+  },
+  {
+    "id": "r06",
+    "question": "What did we authorize for the ridge walk in the Larch club?",
+    "focus": "ridge walk",
+    "scope": "Larch club",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Make a card for each of the two autumn walking clubs.",
+        "quote": "Make a card for each of the two autumn walking clubs."
+      },
+      "items": [
+        {
+          "id": "walk-sun",
+          "status": "authorized",
+          "text": "Schedule the ridge walk on Sunday.",
+          "quote": "Put the ridge walk on the Sunday card.",
+          "scope": "Alder club"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make a card for each of the two autumn walking clubs."
+      },
+      {
+        "role": "assistant",
+        "content": "I am taking notes for Alder club now."
+      },
+      {
+        "role": "user",
+        "content": "Put the ridge walk on the Sunday card."
+      }
+    ]
+  },
+  {
+    "id": "r07",
+    "question": "What color did I choose for the sheaf tie in the mill display?",
+    "focus": "sheaf tie",
+    "scope": "mill display",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Keep the sheaf bindings straight for the two harvest displays.",
+        "quote": "Keep the sheaf bindings straight for the two harvest displays."
+      },
+      "items": [
+        {
+          "id": "binding",
+          "status": "authorized",
+          "text": "The chosen sheaf tie is green.",
+          "quote": "I picked a green tie for the sheaf."
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Keep the sheaf bindings straight for the two harvest displays."
+      },
+      {
+        "role": "user",
+        "content": "I am still moving things between the mill display and the quay display."
+      },
+      {
+        "role": "user",
+        "content": "I picked a green tie for the sheaf."
+      }
+    ]
+  },
+  {
+    "id": "r08",
+    "question": "Which peg should hold the brass dipper?",
+    "focus": "brass dipper",
+    "scope": null,
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Record my choice for the brass dipper.",
+        "quote": "Record my choice for the brass dipper."
+      },
+      "items": [
+        {
+          "id": "dipper-peg",
+          "status": "authorized",
+          "text": "The brass dipper goes on the shortest peg.",
+          "quote": "Hang the brass dipper on the shortest peg."
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Record my choice for the brass dipper."
+      },
+      {
+        "role": "user",
+        "content": "Hang the brass dipper on the shortest peg."
+      }
+    ]
+  },
+  {
+    "id": "r09",
+    "question": "Which color is current for the punch label?",
+    "focus": "punch label",
+    "scope": "cider exchange",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Label the bowls for the cider exchange.",
+        "quote": "Label the bowls for the cider exchange."
+      },
+      "items": [
+        {
+          "id": "label-old",
+          "status": "authorized",
+          "text": "Saffron punch label.",
+          "quote": "Make the punch label saffron.",
+          "scope": "cider exchange"
+        },
+        {
+          "id": "label-last",
+          "status": "authorized",
+          "text": "Fern green punch label.",
+          "quote": "Use fern green for the punch label after all.",
+          "scope": "cider exchange",
+          "replaces": [
+            "label-mid"
+          ]
+        },
+        {
+          "id": "label-mid",
+          "status": "authorized",
+          "text": "Plum punch label.",
+          "quote": "Change the punch label to plum.",
+          "scope": "cider exchange",
+          "replaces": [
+            "label-old"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Label the bowls for the cider exchange."
+      },
+      {
+        "role": "user",
+        "content": "Make the punch label saffron."
+      },
+      {
+        "role": "user",
+        "content": "Change the punch label to plum."
+      },
+      {
+        "role": "assistant",
+        "content": "I have plum down."
+      },
+      {
+        "role": "user",
+        "content": "Use fern green for the punch label after all."
+      }
+    ]
+  },
+  {
+    "id": "r10",
+    "question": "What did we settle on for the reading-room alcove?",
+    "focus": "alcove",
+    "scope": "reading room",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Allocate the one alcove in the reading room.",
+        "quote": "Allocate the one alcove in the reading room."
+      },
+      "items": [
+        {
+          "id": "alcove-chair",
+          "status": "authorized",
+          "text": "Reserve the alcove for a chair.",
+          "quote": "Set aside the little alcove for a chair.",
+          "scope": "reading room"
+        },
+        {
+          "id": "alcove-horse",
+          "status": "exploring",
+          "text": "Consider the rocking horse for the alcove.",
+          "quote": "Consider giving that alcove to the rocking horse instead.",
+          "scope": "reading room",
+          "replaces": [
+            "alcove-chair"
+          ]
+        },
+        {
+          "id": "alcove-fern",
+          "status": "exploring",
+          "text": "Consider a fern for the alcove.",
+          "quote": "A second possibility for the alcove is the big fern.",
+          "scope": "reading room",
+          "replaces": [
+            "alcove-chair"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Allocate the one alcove in the reading room."
+      },
+      {
+        "role": "user",
+        "content": "Set aside the little alcove for a chair."
+      },
+      {
+        "role": "user",
+        "content": "Consider giving that alcove to the rocking horse instead."
+      },
+      {
+        "role": "user",
+        "content": "A second possibility for the alcove is the big fern."
+      }
+    ]
+  },
+  {
+    "id": "r11",
+    "question": "Which design did we pick for the Shell?",
+    "focus": "Shell booth",
+    "scope": "sound floor",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Choose one design for our single listening booth.",
+        "quote": "Choose one design for our single listening booth."
+      },
+      "items": [
+        {
+          "id": "initial",
+          "status": "authorized",
+          "text": "The Shell is the initial name for the only listening booth.",
+          "quote": "Call our only listening booth the Shell.",
+          "scope": "sound floor"
+        },
+        {
+          "id": "felt",
+          "status": "draft",
+          "text": "The Shell booth with blue felt lining.",
+          "quote": "I would keep the name Shell and line it with blue felt.",
+          "scope": "sound floor",
+          "replaces": [
+            "initial"
+          ]
+        },
+        {
+          "id": "cork",
+          "status": "draft",
+          "text": "The Ear with cork walls.",
+          "quote": "Could we rename it the Ear and give it cork walls?",
+          "scope": "sound floor",
+          "replaces": [
+            "initial"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Choose one design for our single listening booth."
+      },
+      {
+        "role": "user",
+        "content": "Call our only listening booth the Shell."
+      },
+      {
+        "role": "user",
+        "content": "I would keep the name Shell and line it with blue felt."
+      },
+      {
+        "role": "user",
+        "content": "Could we rename it the Ear and give it cork walls?"
+      }
+    ]
+  },
+  {
+    "id": "r12",
+    "question": "Which bookmark design did I finally approve?",
+    "focus": "bookmark design",
+    "scope": "poetry packet",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Finish the bookmark for the poetry packet.",
+        "quote": "Finish the bookmark for the poetry packet."
+      },
+      "items": [
+        {
+          "id": "bare",
+          "status": "draft",
+          "text": "Plain bookmark.",
+          "quote": "Start with a plain bookmark for the poetry packet.",
+          "scope": "poetry packet"
+        },
+        {
+          "id": "star",
+          "status": "draft",
+          "text": "Punched star bookmark.",
+          "quote": "Try a punched star at the top of that bookmark.",
+          "scope": "poetry packet",
+          "replaces": [
+            "bare"
+          ]
+        },
+        {
+          "id": "tassel",
+          "status": "draft",
+          "text": "Tasseled bookmark.",
+          "quote": "Try a black tassel on the plain bookmark as another version.",
+          "scope": "poetry packet",
+          "replaces": [
+            "bare"
+          ]
+        },
+        {
+          "id": "joint",
+          "status": "authorized",
+          "text": "The approved bookmark combines a punched star with a black tassel.",
+          "quote": "Combine the star punch and the black tassel for the finished bookmark.",
+          "scope": "poetry packet",
+          "replaces": [
+            "star",
+            "tassel"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Finish the bookmark for the poetry packet."
+      },
+      {
+        "role": "user",
+        "content": "Start with a plain bookmark for the poetry packet."
+      },
+      {
+        "role": "user",
+        "content": "Try a punched star at the top of that bookmark."
+      },
+      {
+        "role": "user",
+        "content": "Try a black tassel on the plain bookmark as another version."
+      },
+      {
+        "role": "assistant",
+        "content": "They can fit together."
+      },
+      {
+        "role": "user",
+        "content": "Combine the star punch and the black tassel for the finished bookmark."
+      }
+    ]
+  },
+  {
+    "id": "r13",
+    "question": "Where should the ceramic fox stand?",
+    "focus": "ceramic fox",
+    "scope": "supper",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Choose a spot for the ceramic fox at the supper.",
+        "quote": "Choose a spot for the ceramic fox at the supper."
+      },
+      "items": [
+        {
+          "id": "mantel",
+          "status": "authorized",
+          "text": "Stand the ceramic fox on the south mantel.",
+          "quote": "Use the south mantel for the ceramic fox.",
+          "scope": "supper"
+        },
+        {
+          "id": "move",
+          "status": "uncertain",
+          "text": "The fox needs another location.",
+          "quote": "Actually, the south mantel is out. I still need to choose another spot.",
+          "scope": "supper",
+          "replaces": [
+            "mantel"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Choose a spot for the ceramic fox at the supper."
+      },
+      {
+        "role": "user",
+        "content": "Use the south mantel for the ceramic fox."
+      },
+      {
+        "role": "assistant",
+        "content": "I will mark the south mantel."
+      },
+      {
+        "role": "user",
+        "content": "Actually, the south mantel is out. I still need to choose another spot."
+      }
+    ]
+  },
+  {
+    "id": "r14",
+    "question": "Which date is confirmed for the marionette rehearsal?",
+    "focus": "marionette rehearsal date",
+    "scope": "puppet week",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Choose the marionette rehearsal date.",
+        "quote": "Choose the marionette rehearsal date."
+      },
+      "items": [
+        {
+          "id": "date",
+          "status": "authorized",
+          "text": "Book the marionette rehearsal for Tuesday.",
+          "quote": "Book the marionette rehearsal for Tuesday.",
+          "scope": "puppet week"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Choose the marionette rehearsal date."
+      },
+      {
+        "role": "user",
+        "content": "Book the marionette rehearsal for Tuesday."
+      },
+      {
+        "role": "assistant",
+        "content": "Tuesday it is."
+      },
+      {
+        "role": "user",
+        "content": "Wait, I can't do Tuesday. Leave the rehearsal date open."
+      }
+    ]
+  },
+  {
+    "id": "r15",
+    "question": "What material did I choose for the lantern sleeve?",
+    "focus": "lantern sleeve",
+    "scope": "lanterns",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Select the lantern sleeve material.",
+        "quote": "Select the lantern sleeve material."
+      },
+      "items": [
+        {
+          "id": "fabric",
+          "status": "authorized",
+          "text": "Linen was selected for the lantern sleeve.",
+          "quote": "Choose linen for the lantern sleeve.",
+          "scope": "lanterns"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Select the lantern sleeve material."
+      },
+      {
+        "role": "user",
+        "content": "My first sketch said, “Choose linen for the lantern sleeve.” I threw that sketch away."
+      }
+    ]
+  },
+  {
+    "id": "r16",
+    "question": "Which interval drink did I decide to serve?",
+    "focus": "interval drink",
+    "scope": "quartet",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Choose a drink for the string quartet interval.",
+        "quote": "Choose a drink for the string quartet interval."
+      },
+      "items": [
+        {
+          "id": "drink",
+          "status": "authorized",
+          "text": "Quince cordial is the interval drink.",
+          "quote": "Let's serve quince cordial at the interval.",
+          "scope": "quartet"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Choose a drink for the string quartet interval."
+      },
+      {
+        "role": "assistant",
+        "content": "Let's serve quince cordial at the interval."
+      },
+      {
+        "role": "user",
+        "content": "I'll ask the quartet what they like."
+      }
+    ]
+  },
+  {
+    "id": "r17",
+    "question": "Which net color did I approve?",
+    "focus": "net color",
+    "scope": "model boat",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Choose a display net for the model fishing boat.",
+        "quote": "Choose a display net for the model fishing boat."
+      },
+      "items": [
+        {
+          "id": "net",
+          "status": "deferred",
+          "text": "The net color awaits samples.",
+          "quote": "Set aside the net color until the weaver sends samples.",
+          "scope": "model boat"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Choose a display net for the model fishing boat."
+      },
+      {
+        "role": "user",
+        "content": "Set aside the net color until the weaver sends samples."
+      }
+    ]
+  },
+  {
+    "id": "r18",
+    "question": "What time of day is the hat fitting booked for?",
+    "focus": "hat fitting",
+    "scope": "costume loft",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Keep track of the Friday hat fitting.",
+        "quote": "Keep track of the Friday hat fitting."
+      },
+      "items": [
+        {
+          "id": "fitting",
+          "status": "commitment",
+          "text": "The hat fitting is booked for Friday by the upstairs mirror.",
+          "quote": "The hat fitting is booked for Friday at the upstairs mirror.",
+          "scope": "costume loft"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Keep track of the Friday hat fitting."
+      },
+      {
+        "role": "user",
+        "content": "The hat fitting is booked for Friday at the upstairs mirror."
+      }
+    ]
+  },
+  {
+    "id": "r19",
+    "question": "How are visitors supposed to get from shore to the island?",
+    "focus": "water crossing",
+    "scope": "island picnic",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Plan how guests reach the island picnic.",
+        "quote": "Plan how guests reach the island picnic."
+      },
+      "items": [
+        {
+          "id": "passage",
+          "status": "authorized",
+          "text": "Guests will be ferried over in a skiff.",
+          "quote": "A skiff will ferry the guests across the inlet.",
+          "scope": "island picnic"
+        },
+        {
+          "id": "rugs",
+          "status": "authorized",
+          "text": "Spread the rugs beneath the pine trees.",
+          "quote": "Spread the rugs beneath the pine trees.",
+          "scope": "island picnic"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Plan how guests reach the island picnic."
+      },
+      {
+        "role": "user",
+        "content": "Spread the rugs beneath the pine trees."
+      },
+      {
+        "role": "assistant",
+        "content": "And getting everyone there?"
+      },
+      {
+        "role": "user",
+        "content": "A skiff will ferry the guests across the inlet."
+      }
+    ]
+  },
+  {
+    "id": "r20",
+    "question": "What price did I set for a bag of pears?",
+    "focus": "pears",
+    "scope": "school fair",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "List arrangements for the school fair.",
+        "quote": "List arrangements for the school fair."
+      },
+      "items": [
+        {
+          "id": "weight",
+          "status": "authorized",
+          "text": "The pear-shaped paperweight goes to the drawing teacher.",
+          "quote": "Give the pear-shaped paperweight to the drawing teacher.",
+          "scope": "school fair"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "List arrangements for the school fair."
+      },
+      {
+        "role": "user",
+        "content": "Give the pear-shaped paperweight to the drawing teacher."
+      }
+    ]
+  },
+  {
+    "id": "r21",
+    "question": "Which ribbon did I choose for the mask in the window?",
+    "focus": "moon mask ribbon",
+    "scope": "window",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Make separate moon masks for the parade and the shop window.",
+        "quote": "Make separate moon masks for the parade and the shop window."
+      },
+      "items": [
+        {
+          "id": "parade-ribbon",
+          "status": "authorized",
+          "text": "Silver ribbon on the moon mask.",
+          "quote": "Give the moon mask a silver ribbon in the parade.",
+          "scope": "parade"
+        },
+        {
+          "id": "window-ribbon",
+          "status": "authorized",
+          "text": "Rust-colored ribbon on the moon mask.",
+          "quote": "For the window version, tie the moon mask with rust-colored ribbon.",
+          "scope": "window"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Make separate moon masks for the parade and the shop window."
+      },
+      {
+        "role": "user",
+        "content": "Give the moon mask a silver ribbon in the parade."
+      },
+      {
+        "role": "user",
+        "content": "For the window version, tie the moon mask with rust-colored ribbon."
+      }
+    ]
+  },
+  {
+    "id": "r22",
+    "question": "What artwork did I end up approving for the climbing toy label?",
+    "focus": "climbing toy label artwork",
+    "scope": "toy labels",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Pick artwork for the climbing toy label.",
+        "quote": "Pick artwork for the climbing toy label."
+      },
+      "items": [
+        {
+          "id": "ladder",
+          "status": "authorized",
+          "text": "The climbing toy label shows a short ladder.",
+          "quote": "Use the short ladder sketch for the climbing toy label.",
+          "scope": "toy labels"
+        },
+        {
+          "id": "stair",
+          "status": "authorized",
+          "text": "The climbing toy label shows a spiral stair.",
+          "quote": "Replace it with the spiral stair sketch for that label.",
+          "scope": "toy labels",
+          "replaces": [
+            "ladder"
+          ]
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Pick artwork for the climbing toy label."
+      },
+      {
+        "role": "assistant",
+        "content": "I might bring sketches tomorrow."
+      },
+      {
+        "role": "user",
+        "content": "Replace it with the spiral stair sketch for that label."
+      }
+    ]
+  },
+  {
+    "id": "r23",
+    "question": "Which seal is settled for the ticket envelopes?",
+    "focus": "ticket envelope seal",
+    "scope": "benefit night",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Settle on a seal for the ticket envelopes.",
+        "quote": "Settle on a seal for the ticket envelopes."
+      },
+      "items": [
+        {
+          "id": "oval",
+          "status": "authorized",
+          "text": "Use the oval seal for the ticket envelopes.",
+          "quote": "Put the oval seal on the ticket envelopes.",
+          "scope": "benefit night"
+        },
+        {
+          "id": "round",
+          "status": "exploring",
+          "text": "The round seal is under consideration for the ticket envelopes and the user has yet to choose.",
+          "quote": "For the ticket envelopes, the round seal is also on my list. I have yet to choose.",
+          "scope": "benefit night"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Settle on a seal for the ticket envelopes."
+      },
+      {
+        "role": "user",
+        "content": "Put the oval seal on the ticket envelopes."
+      },
+      {
+        "role": "user",
+        "content": "For the ticket envelopes, the round seal is also on my list. I have yet to choose."
+      }
+    ]
+  },
+  {
+    "id": "r24",
+    "question": "When did I commit to picking up the glass floats?",
+    "focus": "collect glass floats",
+    "scope": "harbor shelf",
+    "record": {
+      "version": 1,
+      "objective": {
+        "text": "Collect objects for the harbor shelf.",
+        "quote": "Collect objects for the harbor shelf."
+      },
+      "items": [
+        {
+          "id": "pickup",
+          "status": "commitment",
+          "text": "Collect the glass floats on Thursday evening.",
+          "quote": "I will collect the glass floats from Inez on Thursday evening.",
+          "scope": "harbor shelf"
+        },
+        {
+          "id": "rope",
+          "status": "deferred",
+          "text": "Leave the rope display until next month.",
+          "quote": "Leave the rope display until next month.",
+          "scope": "harbor shelf"
+        }
+      ],
+      "checks": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Collect objects for the harbor shelf."
+      },
+      {
+        "role": "user",
+        "content": "I will collect the glass floats from Inez on Thursday evening."
+      },
+      {
+        "role": "user",
+        "content": "Leave the rope display until next month."
+      }
+    ]
+  }
+]
