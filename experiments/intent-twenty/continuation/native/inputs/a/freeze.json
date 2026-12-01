@@ -1,0 +1,8 @@
+{
+  "frozen_at_utc": "2026-12-01T23:41:42+00:00",
+  "sha256": {
+    "public.jsonl": "521f2479c2c826fd8d5f057740f120e8cb1a06dd92df10bb483dc4c34dac7555",
+    "key.jsonl": "553abe10fd2911be58e7915dee79ee4944dcb6be4dbcef5771ac2e182c62ca6b",
+    "DESIGN.md": "5ca9f4dcd967543b3531d0ac2b451a31a1cae724ffd72d5d8895b052d7539561"
+  }
+}

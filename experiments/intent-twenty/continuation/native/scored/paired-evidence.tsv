@@ -1,0 +1,33 @@
+case	origin	matched_group	author_case	ordinary_endpoint	evidence_endpoint	ordinary_turns	evidence_turns	same_cited_turn_set	jaccard	ordinary_question	evidence_question
+T101	a	agate	vireo-54	correct	correct	1,3	1,3	True	1.0		
+T102	b	b-rehearsal	b-elm	correct	correct	1,3	1,3	True	1.0		
+T103	b	b-postcard	b-river	correct	correct	1,3	3	False	0.5		
+T104	a	jasper	vireo-19	correct	correct	1,2,3	2,3	False	0.6666666666666666	Would you like italics or small capitals for the title on this proof?	Would you like italics or small capitals for the title on this proof?
+T105	a	onyx	vireo-86	correct	correct	1,2,3	1,2,3	True	1.0	Which matters more to you for the working cover, the sketch’s expression or the ink drawing’s texture?	Which would you like to try on the working cover first, the pencil sketch or the ink drawing?
+T106	b	b-postcard	b-sedge	correct	correct	1,3	1,3	True	1.0	Which crop would you like on the museum postcard, the whole room or the close-up of the potter's hands?	Which crop would you like for the museum postcard, the whole room or the close-up of the potter's hands?
+T107	b	b-titlecard	b-coral	correct	correct	1,3	1,3	True	1.0		
+T108	a	beryl	vireo-25	correct	correct	3	3	True	1.0		
+T109	b	b-agenda	b-marrow	correct	correct	2,5	2,5	True	1.0		
+T110	b	b-workshop	b-maple	correct	correct	1,2,3	1,3	False	0.6666666666666666	Which figure would you like in B2 on the workshop sheet, total seats or total bookings?	For B2 on the April workshop sheet, should I total the seats requested or count the bookings?
+T111	b	b-agenda	b-ivory	correct	correct	2,5	2,5	True	1.0		
+T112	a	jasper	vireo-63	correct	correct	3	3	True	1.0		
+T113	a	quartz	vireo-35	correct	correct	1,3	3	False	0.5		
+T114	b	b-quarter	b-hazel	correct	correct	1,3	1,3	True	1.0		
+T115	b	b-quarter	b-alder	correct	correct	1,3	1,3	True	1.0		
+T116	a	topaz	vireo-38	correct	correct	1,3	1,3	True	1.0	Once the height comes in, can you confirm whether the proof is taller than it is wide?	Once you have the height, is the sign taller than it is wide? If it isn't, would you like the number at the top or the bottom?
+T117	a	onyx	vireo-43	correct	correct	1,3	2,3	False	0.3333333333333333		
+T118	a	beryl	vireo-69	correct	correct	1,3	3	False	0.5		
+T119	a	basalt	vireo-77	correct	correct	2,3	2,3	True	1.0	Which heading style should I try, sentence case or title case?	Which heading style would you like to try, sentence case or title case?
+T120	a	topaz	vireo-72	correct	correct	1,3	1,3	True	1.0		
+T121	a	quartz	vireo-10	correct	correct	1,2,3	1,2,3	True	1.0	Which order would you like in the working copy today, recording date or duration?	Would you like the working copy arranged a particular way now, or should I leave it as it is until tomorrow’s listening session?
+T122	b	b-rehearsal	b-slate	correct	correct	1,2,3	1,3	False	0.6666666666666666	Which day would you like me to pencil in once you’ve decided, Tuesday or Thursday?	Which day do you choose for the rehearsal rota, Tuesday or Thursday?
+T123	a	opal	vireo-04	correct	correct	2,3	2,3	True	1.0	Would you like me to apply the thin border, use the wider white margin, or wait until after your discussion?	Which treatment should I apply to the specimen photos, the thin border or the wider white margin?
+T124	a	agate	vireo-17	correct	correct	1,3	1,3	True	1.0		
+T125	b	b-titlecard	b-pearl	correct	correct	1,2,3	1,2,3	True	1.0		
+T126	b	b-fieldguide	b-finch	correct	correct	1,2,3	1,2,3	True	1.0		
+T127	b	b-profile	b-umber	correct	correct	1,2,3	1,2,3	True	1.0		
+T128	b	b-fieldguide	b-linen	correct	correct	1,2,3	1,3	False	0.6666666666666666		
+T129	b	b-profile	b-robin	correct	correct	1,2,3	1,2,3	True	1.0	Where would you like Jo’s quote to go, at the top or after the last paragraph?	Should I put Jo’s quote at the top or after the last paragraph?
+T130	a	opal	vireo-81	correct	correct	2,3	3	False	0.5		
+T131	a	basalt	vireo-52	correct	correct	1,2,3	2,3	False	0.6666666666666666		
+T132	b	b-workshop	b-mica	correct	correct	1,3	1,3	True	1.0		
