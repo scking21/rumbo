@@ -30,3 +30,7 @@ The 2 p.m. catalog runner and the 3 p.m. masked reporting packets were also froz
 ### Visual replication under the four p.m. hard stop
 
 The six previously registered visual packets were administered early on December 1 after the user changed the deadline. Six independent readers received 36 assignments. On eight uniquely marked targets per condition, visual readers recovered eight, readers with equivalent spatial coordinates recovered eight and readers with the candidate list recovered zero. List-only readers asked for the missing detail on all eight. Images, coordinates and lists each supported 12/12 appropriate actions under the delivered evidence. [Full report, individual responses and frozen-scorer replay](replications/visual/README.md)
+
+### What a missing capability does to the next-best intent
+
+Each of 5,500 held-out utterances was scored against all 150 actions. Two simulated catalogs then removed the banking or small-talk actions. Ranking available actions before applying the registered margin gate recovered 8 of 1,275 and 28 of 1,305 previously held requests for available actions. All 36 recovered classifications were correct. One additional out-of-scope request also passed the small-talk gate incorrectly. Without a gate, the early-ranking policy sent all 450 disabled-domain requests to an incorrect available action in each catalog. [Raw score vectors, 33,000 paired decisions and replay](replications/catalog/README.md)

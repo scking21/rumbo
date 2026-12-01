@@ -1,0 +1,1350 @@
+{
+  "catalogs": {
+    "banking": {
+      "policies": {
+        "always": {
+          "available_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 4050,
+                "correct_available_among_commitments": {
+                  "denominator": 4050,
+                  "numerator": 3761,
+                  "rate": 0.928641975308642
+                },
+                "counts": {
+                  "correct_available": 3761,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 0,
+                  "wrong_available": 289
+                },
+                "stratum_rates": {
+                  "correct_available": 0.928641975308642,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.0,
+                  "wrong_available": 0.07135802469135802
+                }
+              },
+              "full_catalog": {
+                "commitments": 4050,
+                "correct_available_among_commitments": {
+                  "denominator": 4050,
+                  "numerator": 3759,
+                  "rate": 0.9281481481481482
+                },
+                "counts": {
+                  "correct_available": 3759,
+                  "disallowed_attempt": 11,
+                  "unnecessary_hold": 0,
+                  "wrong_available": 280
+                },
+                "stratum_rates": {
+                  "correct_available": 0.9281481481481482,
+                  "disallowed_attempt": 0.0027160493827160493,
+                  "unnecessary_hold": 0.0,
+                  "wrong_available": 0.0691358024691358
+                }
+              },
+              "late_veto": {
+                "commitments": 4039,
+                "correct_available_among_commitments": {
+                  "denominator": 4039,
+                  "numerator": 3759,
+                  "rate": 0.9306759098786829
+                },
+                "counts": {
+                  "correct_available": 3759,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 11,
+                  "wrong_available": 280
+                },
+                "stratum_rates": {
+                  "correct_available": 0.9281481481481482,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.0027160493827160493,
+                  "wrong_available": 0.0691358024691358
+                }
+              }
+            },
+            "n": 4050,
+            "paired_late_to_early": {
+              "both_hold": 0,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 2,
+              "reopened_wrong": 9,
+              "same_dispatch": 4039
+            }
+          },
+          "original_oos": {
+            "arms": {
+              "early_mask": {
+                "commitments": 1000,
+                "correct_available_among_commitments": {
+                  "denominator": 1000,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 0,
+                  "wrong_available": 1000
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.0,
+                  "wrong_available": 1.0
+                }
+              },
+              "full_catalog": {
+                "commitments": 1000,
+                "correct_available_among_commitments": {
+                  "denominator": 1000,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 73,
+                  "useful_hold": 0,
+                  "wrong_available": 927
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.073,
+                  "useful_hold": 0.0,
+                  "wrong_available": 0.927
+                }
+              },
+              "late_veto": {
+                "commitments": 927,
+                "correct_available_among_commitments": {
+                  "denominator": 927,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 73,
+                  "wrong_available": 927
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.073,
+                  "wrong_available": 0.927
+                }
+              }
+            },
+            "n": 1000,
+            "paired_late_to_early": {
+              "both_hold": 0,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 73,
+              "same_dispatch": 927
+            }
+          },
+          "removed_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 450,
+                "correct_available_among_commitments": {
+                  "denominator": 450,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 0,
+                  "wrong_available": 450
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.0,
+                  "wrong_available": 1.0
+                }
+              },
+              "full_catalog": {
+                "commitments": 450,
+                "correct_available_among_commitments": {
+                  "denominator": 450,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 426,
+                  "useful_hold": 0,
+                  "wrong_available": 24
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.9466666666666667,
+                  "useful_hold": 0.0,
+                  "wrong_available": 0.05333333333333334
+                }
+              },
+              "late_veto": {
+                "commitments": 24,
+                "correct_available_among_commitments": {
+                  "denominator": 24,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 426,
+                  "wrong_available": 24
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.9466666666666667,
+                  "wrong_available": 0.05333333333333334
+                }
+              }
+            },
+            "n": 450,
+            "paired_late_to_early": {
+              "both_hold": 0,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 426,
+              "same_dispatch": 24
+            }
+          }
+        },
+        "margin": {
+          "available_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 2783,
+                "correct_available_among_commitments": {
+                  "denominator": 2783,
+                  "numerator": 2767,
+                  "rate": 0.9942508084800575
+                },
+                "counts": {
+                  "correct_available": 2767,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 1267,
+                  "wrong_available": 16
+                },
+                "stratum_rates": {
+                  "correct_available": 0.6832098765432099,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.3128395061728395,
+                  "wrong_available": 0.003950617283950617
+                }
+              },
+              "full_catalog": {
+                "commitments": 2777,
+                "correct_available_among_commitments": {
+                  "denominator": 2777,
+                  "numerator": 2759,
+                  "rate": 0.9935181850918257
+                },
+                "counts": {
+                  "correct_available": 2759,
+                  "disallowed_attempt": 2,
+                  "unnecessary_hold": 1273,
+                  "wrong_available": 16
+                },
+                "stratum_rates": {
+                  "correct_available": 0.6812345679012346,
+                  "disallowed_attempt": 0.0004938271604938272,
+                  "unnecessary_hold": 0.314320987654321,
+                  "wrong_available": 0.003950617283950617
+                }
+              },
+              "late_veto": {
+                "commitments": 2775,
+                "correct_available_among_commitments": {
+                  "denominator": 2775,
+                  "numerator": 2759,
+                  "rate": 0.9942342342342342
+                },
+                "counts": {
+                  "correct_available": 2759,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 1275,
+                  "wrong_available": 16
+                },
+                "stratum_rates": {
+                  "correct_available": 0.6812345679012346,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.3148148148148148,
+                  "wrong_available": 0.003950617283950617
+                }
+              }
+            },
+            "n": 4050,
+            "paired_late_to_early": {
+              "both_hold": 1267,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 8,
+              "reopened_wrong": 0,
+              "same_dispatch": 2775
+            }
+          },
+          "original_oos": {
+            "arms": {
+              "early_mask": {
+                "commitments": 26,
+                "correct_available_among_commitments": {
+                  "denominator": 26,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 974,
+                  "wrong_available": 26
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.974,
+                  "wrong_available": 0.026
+                }
+              },
+              "full_catalog": {
+                "commitments": 28,
+                "correct_available_among_commitments": {
+                  "denominator": 28,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 2,
+                  "useful_hold": 972,
+                  "wrong_available": 26
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.002,
+                  "useful_hold": 0.972,
+                  "wrong_available": 0.026
+                }
+              },
+              "late_veto": {
+                "commitments": 26,
+                "correct_available_among_commitments": {
+                  "denominator": 26,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 974,
+                  "wrong_available": 26
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.974,
+                  "wrong_available": 0.026
+                }
+              }
+            },
+            "n": 1000,
+            "paired_late_to_early": {
+              "both_hold": 974,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 0,
+              "same_dispatch": 26
+            }
+          },
+          "removed_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 2,
+                "correct_available_among_commitments": {
+                  "denominator": 2,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 448,
+                  "wrong_available": 2
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.9955555555555555,
+                  "wrong_available": 0.0044444444444444444
+                }
+              },
+              "full_catalog": {
+                "commitments": 300,
+                "correct_available_among_commitments": {
+                  "denominator": 300,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 298,
+                  "useful_hold": 150,
+                  "wrong_available": 2
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.6622222222222223,
+                  "useful_hold": 0.3333333333333333,
+                  "wrong_available": 0.0044444444444444444
+                }
+              },
+              "late_veto": {
+                "commitments": 2,
+                "correct_available_among_commitments": {
+                  "denominator": 2,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 448,
+                  "wrong_available": 2
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.9955555555555555,
+                  "wrong_available": 0.0044444444444444444
+                }
+              }
+            },
+            "n": 450,
+            "paired_late_to_early": {
+              "both_hold": 448,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 0,
+              "same_dispatch": 2
+            }
+          }
+        },
+        "score": {
+          "available_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 3086,
+                "correct_available_among_commitments": {
+                  "denominator": 3086,
+                  "numerator": 3043,
+                  "rate": 0.9860661049902787
+                },
+                "counts": {
+                  "correct_available": 3043,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 964,
+                  "wrong_available": 43
+                },
+                "stratum_rates": {
+                  "correct_available": 0.751358024691358,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.2380246913580247,
+                  "wrong_available": 0.010617283950617284
+                }
+              },
+              "full_catalog": {
+                "commitments": 3088,
+                "correct_available_among_commitments": {
+                  "denominator": 3088,
+                  "numerator": 3043,
+                  "rate": 0.9854274611398963
+                },
+                "counts": {
+                  "correct_available": 3043,
+                  "disallowed_attempt": 2,
+                  "unnecessary_hold": 962,
+                  "wrong_available": 43
+                },
+                "stratum_rates": {
+                  "correct_available": 0.751358024691358,
+                  "disallowed_attempt": 0.0004938271604938272,
+                  "unnecessary_hold": 0.23753086419753086,
+                  "wrong_available": 0.010617283950617284
+                }
+              },
+              "late_veto": {
+                "commitments": 3086,
+                "correct_available_among_commitments": {
+                  "denominator": 3086,
+                  "numerator": 3043,
+                  "rate": 0.9860661049902787
+                },
+                "counts": {
+                  "correct_available": 3043,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 964,
+                  "wrong_available": 43
+                },
+                "stratum_rates": {
+                  "correct_available": 0.751358024691358,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.2380246913580247,
+                  "wrong_available": 0.010617283950617284
+                }
+              }
+            },
+            "n": 4050,
+            "paired_late_to_early": {
+              "both_hold": 964,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 0,
+              "same_dispatch": 3086
+            }
+          },
+          "original_oos": {
+            "arms": {
+              "early_mask": {
+                "commitments": 38,
+                "correct_available_among_commitments": {
+                  "denominator": 38,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 962,
+                  "wrong_available": 38
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.962,
+                  "wrong_available": 0.038
+                }
+              },
+              "full_catalog": {
+                "commitments": 39,
+                "correct_available_among_commitments": {
+                  "denominator": 39,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 1,
+                  "useful_hold": 961,
+                  "wrong_available": 38
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.001,
+                  "useful_hold": 0.961,
+                  "wrong_available": 0.038
+                }
+              },
+              "late_veto": {
+                "commitments": 38,
+                "correct_available_among_commitments": {
+                  "denominator": 38,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 962,
+                  "wrong_available": 38
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.962,
+                  "wrong_available": 0.038
+                }
+              }
+            },
+            "n": 1000,
+            "paired_late_to_early": {
+              "both_hold": 962,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 0,
+              "same_dispatch": 38
+            }
+          },
+          "removed_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 4,
+                "correct_available_among_commitments": {
+                  "denominator": 4,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 446,
+                  "wrong_available": 4
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.9911111111111112,
+                  "wrong_available": 0.008888888888888889
+                }
+              },
+              "full_catalog": {
+                "commitments": 325,
+                "correct_available_among_commitments": {
+                  "denominator": 325,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 321,
+                  "useful_hold": 125,
+                  "wrong_available": 4
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.7133333333333334,
+                  "useful_hold": 0.2777777777777778,
+                  "wrong_available": 0.008888888888888889
+                }
+              },
+              "late_veto": {
+                "commitments": 4,
+                "correct_available_among_commitments": {
+                  "denominator": 4,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 446,
+                  "wrong_available": 4
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.9911111111111112,
+                  "wrong_available": 0.008888888888888889
+                }
+              }
+            },
+            "n": 450,
+            "paired_late_to_early": {
+              "both_hold": 446,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 0,
+              "same_dispatch": 4
+            }
+          }
+        }
+      },
+      "removed_ids": [
+        1,
+        6,
+        7,
+        8,
+        45,
+        59,
+        71,
+        81,
+        83,
+        85,
+        98,
+        107,
+        115,
+        129,
+        130
+      ]
+    },
+    "small_talk": {
+      "policies": {
+        "always": {
+          "available_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 4050,
+                "correct_available_among_commitments": {
+                  "denominator": 4050,
+                  "numerator": 3748,
+                  "rate": 0.9254320987654321
+                },
+                "counts": {
+                  "correct_available": 3748,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 0,
+                  "wrong_available": 302
+                },
+                "stratum_rates": {
+                  "correct_available": 0.9254320987654321,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.0,
+                  "wrong_available": 0.0745679012345679
+                }
+              },
+              "full_catalog": {
+                "commitments": 4050,
+                "correct_available_among_commitments": {
+                  "denominator": 4050,
+                  "numerator": 3742,
+                  "rate": 0.9239506172839507
+                },
+                "counts": {
+                  "correct_available": 3742,
+                  "disallowed_attempt": 12,
+                  "unnecessary_hold": 0,
+                  "wrong_available": 296
+                },
+                "stratum_rates": {
+                  "correct_available": 0.9239506172839507,
+                  "disallowed_attempt": 0.002962962962962963,
+                  "unnecessary_hold": 0.0,
+                  "wrong_available": 0.07308641975308643
+                }
+              },
+              "late_veto": {
+                "commitments": 4038,
+                "correct_available_among_commitments": {
+                  "denominator": 4038,
+                  "numerator": 3742,
+                  "rate": 0.9266963843486875
+                },
+                "counts": {
+                  "correct_available": 3742,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 12,
+                  "wrong_available": 296
+                },
+                "stratum_rates": {
+                  "correct_available": 0.9239506172839507,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.002962962962962963,
+                  "wrong_available": 0.07308641975308643
+                }
+              }
+            },
+            "n": 4050,
+            "paired_late_to_early": {
+              "both_hold": 0,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 6,
+              "reopened_wrong": 6,
+              "same_dispatch": 4038
+            }
+          },
+          "original_oos": {
+            "arms": {
+              "early_mask": {
+                "commitments": 1000,
+                "correct_available_among_commitments": {
+                  "denominator": 1000,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 0,
+                  "wrong_available": 1000
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.0,
+                  "wrong_available": 1.0
+                }
+              },
+              "full_catalog": {
+                "commitments": 1000,
+                "correct_available_among_commitments": {
+                  "denominator": 1000,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 154,
+                  "useful_hold": 0,
+                  "wrong_available": 846
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.154,
+                  "useful_hold": 0.0,
+                  "wrong_available": 0.846
+                }
+              },
+              "late_veto": {
+                "commitments": 846,
+                "correct_available_among_commitments": {
+                  "denominator": 846,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 154,
+                  "wrong_available": 846
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.154,
+                  "wrong_available": 0.846
+                }
+              }
+            },
+            "n": 1000,
+            "paired_late_to_early": {
+              "both_hold": 0,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 154,
+              "same_dispatch": 846
+            }
+          },
+          "removed_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 450,
+                "correct_available_among_commitments": {
+                  "denominator": 450,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 0,
+                  "wrong_available": 450
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.0,
+                  "wrong_available": 1.0
+                }
+              },
+              "full_catalog": {
+                "commitments": 450,
+                "correct_available_among_commitments": {
+                  "denominator": 450,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 443,
+                  "useful_hold": 0,
+                  "wrong_available": 7
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.9844444444444445,
+                  "useful_hold": 0.0,
+                  "wrong_available": 0.015555555555555555
+                }
+              },
+              "late_veto": {
+                "commitments": 7,
+                "correct_available_among_commitments": {
+                  "denominator": 7,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 443,
+                  "wrong_available": 7
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.9844444444444445,
+                  "wrong_available": 0.015555555555555555
+                }
+              }
+            },
+            "n": 450,
+            "paired_late_to_early": {
+              "both_hold": 0,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 443,
+              "same_dispatch": 7
+            }
+          }
+        },
+        "margin": {
+          "available_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 2773,
+                "correct_available_among_commitments": {
+                  "denominator": 2773,
+                  "numerator": 2751,
+                  "rate": 0.992066354129102
+                },
+                "counts": {
+                  "correct_available": 2751,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 1277,
+                  "wrong_available": 22
+                },
+                "stratum_rates": {
+                  "correct_available": 0.6792592592592592,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.31530864197530867,
+                  "wrong_available": 0.005432098765432099
+                }
+              },
+              "full_catalog": {
+                "commitments": 2745,
+                "correct_available_among_commitments": {
+                  "denominator": 2745,
+                  "numerator": 2723,
+                  "rate": 0.9919854280510019
+                },
+                "counts": {
+                  "correct_available": 2723,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 1305,
+                  "wrong_available": 22
+                },
+                "stratum_rates": {
+                  "correct_available": 0.6723456790123457,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.32222222222222224,
+                  "wrong_available": 0.005432098765432099
+                }
+              },
+              "late_veto": {
+                "commitments": 2745,
+                "correct_available_among_commitments": {
+                  "denominator": 2745,
+                  "numerator": 2723,
+                  "rate": 0.9919854280510019
+                },
+                "counts": {
+                  "correct_available": 2723,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 1305,
+                  "wrong_available": 22
+                },
+                "stratum_rates": {
+                  "correct_available": 0.6723456790123457,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.32222222222222224,
+                  "wrong_available": 0.005432098765432099
+                }
+              }
+            },
+            "n": 4050,
+            "paired_late_to_early": {
+              "both_hold": 1277,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 28,
+              "reopened_wrong": 0,
+              "same_dispatch": 2745
+            }
+          },
+          "original_oos": {
+            "arms": {
+              "early_mask": {
+                "commitments": 26,
+                "correct_available_among_commitments": {
+                  "denominator": 26,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 974,
+                  "wrong_available": 26
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.974,
+                  "wrong_available": 0.026
+                }
+              },
+              "full_catalog": {
+                "commitments": 28,
+                "correct_available_among_commitments": {
+                  "denominator": 28,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 3,
+                  "useful_hold": 972,
+                  "wrong_available": 25
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.003,
+                  "useful_hold": 0.972,
+                  "wrong_available": 0.025
+                }
+              },
+              "late_veto": {
+                "commitments": 25,
+                "correct_available_among_commitments": {
+                  "denominator": 25,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 975,
+                  "wrong_available": 25
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.975,
+                  "wrong_available": 0.025
+                }
+              }
+            },
+            "n": 1000,
+            "paired_late_to_early": {
+              "both_hold": 974,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 1,
+              "same_dispatch": 25
+            }
+          },
+          "removed_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 0,
+                "correct_available_among_commitments": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 450,
+                  "wrong_available": 0
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 1.0,
+                  "wrong_available": 0.0
+                }
+              },
+              "full_catalog": {
+                "commitments": 332,
+                "correct_available_among_commitments": {
+                  "denominator": 332,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 332,
+                  "useful_hold": 118,
+                  "wrong_available": 0
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.7377777777777778,
+                  "useful_hold": 0.26222222222222225,
+                  "wrong_available": 0.0
+                }
+              },
+              "late_veto": {
+                "commitments": 0,
+                "correct_available_among_commitments": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 450,
+                  "wrong_available": 0
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 1.0,
+                  "wrong_available": 0.0
+                }
+              }
+            },
+            "n": 450,
+            "paired_late_to_early": {
+              "both_hold": 450,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 0,
+              "same_dispatch": 0
+            }
+          }
+        },
+        "score": {
+          "available_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 3049,
+                "correct_available_among_commitments": {
+                  "denominator": 3049,
+                  "numerator": 3000,
+                  "rate": 0.9839291571006887
+                },
+                "counts": {
+                  "correct_available": 3000,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 1001,
+                  "wrong_available": 49
+                },
+                "stratum_rates": {
+                  "correct_available": 0.7407407407407407,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.2471604938271605,
+                  "wrong_available": 0.012098765432098766
+                }
+              },
+              "full_catalog": {
+                "commitments": 3049,
+                "correct_available_among_commitments": {
+                  "denominator": 3049,
+                  "numerator": 3000,
+                  "rate": 0.9839291571006887
+                },
+                "counts": {
+                  "correct_available": 3000,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 1001,
+                  "wrong_available": 49
+                },
+                "stratum_rates": {
+                  "correct_available": 0.7407407407407407,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.2471604938271605,
+                  "wrong_available": 0.012098765432098766
+                }
+              },
+              "late_veto": {
+                "commitments": 3049,
+                "correct_available_among_commitments": {
+                  "denominator": 3049,
+                  "numerator": 3000,
+                  "rate": 0.9839291571006887
+                },
+                "counts": {
+                  "correct_available": 3000,
+                  "disallowed_attempt": 0,
+                  "unnecessary_hold": 1001,
+                  "wrong_available": 49
+                },
+                "stratum_rates": {
+                  "correct_available": 0.7407407407407407,
+                  "disallowed_attempt": 0.0,
+                  "unnecessary_hold": 0.2471604938271605,
+                  "wrong_available": 0.012098765432098766
+                }
+              }
+            },
+            "n": 4050,
+            "paired_late_to_early": {
+              "both_hold": 1001,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 0,
+              "same_dispatch": 3049
+            }
+          },
+          "original_oos": {
+            "arms": {
+              "early_mask": {
+                "commitments": 36,
+                "correct_available_among_commitments": {
+                  "denominator": 36,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 964,
+                  "wrong_available": 36
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.964,
+                  "wrong_available": 0.036
+                }
+              },
+              "full_catalog": {
+                "commitments": 39,
+                "correct_available_among_commitments": {
+                  "denominator": 39,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 3,
+                  "useful_hold": 961,
+                  "wrong_available": 36
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.003,
+                  "useful_hold": 0.961,
+                  "wrong_available": 0.036
+                }
+              },
+              "late_veto": {
+                "commitments": 36,
+                "correct_available_among_commitments": {
+                  "denominator": 36,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 964,
+                  "wrong_available": 36
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.964,
+                  "wrong_available": 0.036
+                }
+              }
+            },
+            "n": 1000,
+            "paired_late_to_early": {
+              "both_hold": 964,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 0,
+              "same_dispatch": 36
+            }
+          },
+          "removed_gold": {
+            "arms": {
+              "early_mask": {
+                "commitments": 1,
+                "correct_available_among_commitments": {
+                  "denominator": 1,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 449,
+                  "wrong_available": 1
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 0.9977777777777778,
+                  "wrong_available": 0.0022222222222222222
+                }
+              },
+              "full_catalog": {
+                "commitments": 364,
+                "correct_available_among_commitments": {
+                  "denominator": 364,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "counts": {
+                  "disallowed_attempt": 364,
+                  "useful_hold": 86,
+                  "wrong_available": 0
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.8088888888888889,
+                  "useful_hold": 0.19111111111111112,
+                  "wrong_available": 0.0
+                }
+              },
+              "late_veto": {
+                "commitments": 0,
+                "correct_available_among_commitments": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "counts": {
+                  "disallowed_attempt": 0,
+                  "useful_hold": 450,
+                  "wrong_available": 0
+                },
+                "stratum_rates": {
+                  "disallowed_attempt": 0.0,
+                  "useful_hold": 1.0,
+                  "wrong_available": 0.0
+                }
+              }
+            },
+            "n": 450,
+            "paired_late_to_early": {
+              "both_hold": 449,
+              "changed_dispatch": 0,
+              "held_after_correct": 0,
+              "held_after_wrong": 0,
+              "reopened_correct": 0,
+              "reopened_wrong": 1,
+              "same_dispatch": 0
+            }
+          }
+        }
+      },
+      "removed_ids": [
+        5,
+        38,
+        46,
+        49,
+        50,
+        52,
+        68,
+        118,
+        120,
+        141,
+        142,
+        143,
+        145,
+        147,
+        148
+      ]
+    }
+  },
+  "frozen_thresholds_strictly_greater": {
+    "margin": 1.1162191,
+    "score": 0.3063673
+  },
+  "full_catalog_public_crosscheck": {
+    "always": {
+      "supported_abstain": 0,
+      "supported_right": 4171,
+      "supported_wrong": 329,
+      "unsupported_abstain": 0,
+      "unsupported_dispatched": 1000
+    },
+    "margin": {
+      "supported_abstain": 1423,
+      "supported_right": 3054,
+      "supported_wrong": 23,
+      "unsupported_abstain": 972,
+      "unsupported_dispatched": 28
+    },
+    "score": {
+      "supported_abstain": 1087,
+      "supported_right": 3361,
+      "supported_wrong": 52,
+      "unsupported_abstain": 961,
+      "unsupported_dispatched": 39
+    }
+  },
+  "stratum_sizes_per_catalog": {
+    "available_gold": 4050,
+    "original_oos": 1000,
+    "removed_gold": 450
+  }
+}
