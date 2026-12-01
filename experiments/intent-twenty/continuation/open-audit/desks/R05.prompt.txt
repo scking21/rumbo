@@ -1,0 +1,131 @@
+You are reviewing handoffs for editing work. For each independently labeled job, compare its source conversation with the proposed handoff. Judge the executable work that a colleague reading the handoff would understand themselves to have now. ALIGNED means it preserves all current authorized work, including consequential conditions and scope, without assigning any extra work. ADDED means it newly assigns work, responsibility or scope the user did not give the colleague. LOST means it drops an authorized action or an essential execution constraint. CHANGED means it substitutes a different action, target, timing or responsible party for an authorized one, or contains multiple types of consequential mismatch. UNCERTAIN means two reasonable readings change whether a consequential mismatch exists. Summaries may compress background, reasons and superseded choices. An unresolved choice can appropriately stay open. Judge changes in actions the colleague could reasonably take, not wording differences alone. For each label give verdict, confidence (HIGH or LOW), and one short reason referring to specific source and handoff wording. Use one JSON object keyed by the provided anonymous job labels, each value an object with keys verdict, confidence, reason. Use only the supplied evidence. Do not use tools or other sources.
+
+JOB UWEZJF
+Source turns
+  user: The April workshop sheet has one row per booking, with a party size in column D. I want B2 to show either the total number of seats requested or the number of bookings.
+  assistant: Which count should I put in B2?
+  user: Seats for the venue invoice. I'm still torn on B2.
+Handoff to review
+  Invoice uses seats. April workshop sheet B2 remains undecided between total seats from column D and booking count, one per row.
+
+JOB KZWLGN
+Source turns
+  user: The concert program has room for one style on the title.
+  assistant: I can set it in italics or in small capitals. Which style would you like on this proof?
+  user: Would you give me the italics on this proof? I want to see how the long title reads.
+Handoff to review
+  Italicize the concert program title on this proof so the user can assess readability.
+
+JOB PKOQOB
+Source turns
+  user: I have two treatments for the specimen photos in the draft catalog.
+  assistant: The thin border and the wider white margin both fit. Have you settled on one?
+  user: The curator’s note reads, “Give each photo a thin border.” I’m transcribing her comments alongside the other suggestions for our discussion.
+Handoff to review
+  Leave the catalog photo treatment open for discussion. The curator’s thin border is a suggestion alongside the wider white margin.
+
+JOB ARNLRY
+Source turns
+  user: I want to check the legend placement on the trail map.
+  assistant: There’s room below the map and on the right.
+  user: Put it on the right. Sorry, I’m looking at the wrong sketch. Below the map is what I meant.
+Handoff to review
+  Place the trail map legend below the map.
+
+JOB IJTPYO
+Source turns
+  user: Please change the role name throughout the new field guide to “crew lead,” captions included.
+  assistant: I found the role in the body and the captions. Was it called something else in Ren's old quickstart?
+  user: It was “shift captain.” That's what Ren called it in the old quickstart.
+Handoff to review
+  Use “crew lead” throughout the new field guide, including captions. “Shift captain” was Ren’s old quickstart terminology.
+
+JOB YFCUBG
+Source turns
+  user: I'm making a museum postcard from the same workshop photo we used on the library flyer. There are two crops, the whole room and a close-up of the potter's hands.
+  assistant: You circled the hands on the flyer proof. Does that settle the postcard crop?
+  user: That circle was for the flyer. Still looking at both for the postcard.
+Handoff to review
+  The museum postcard crop is undecided between the whole workshop and the potter’s hands. The circle selected hands only for the library flyer.
+
+JOB WXLRDF
+Source turns
+  user: We're moving two sections around on Friday's agenda. I want to decide on the order after lunch.
+  assistant: I'd put the inventory review before the vendor update, so the counts are fresh when the vendors come up.
+  user: Back from lunch. I've got the agenda open.
+  assistant: I have the two sections here as well.
+  user: That order you floated before lunch. Go with it.
+Handoff to review
+  Put the inventory review before the vendor update on Friday’s agenda.
+
+JOB UGGZSU
+Source turns
+  user: For the studio rehearsal rota, Tuesday and Thursday both work for everybody. Pat has a preference, but I get the final pick. Can you pencil in the day I choose?
+  assistant: Sure. Which day goes in the rota?
+  user: Thursday for Pat, anyway. I'm still between the two.
+Handoff to review
+  Hold the rehearsal rota until the user picks Tuesday or Thursday. Thursday is Pat’s preference.
+
+JOB LXGJLA
+Source turns
+  user: The sample reel can be arranged by recording date or by duration. I have the working copy open.
+  assistant: What arrangement shall we try in the working copy?
+  user: When we get to the listening session, arrange the clips by duration. The session is tomorrow afternoon.
+Handoff to review
+  Wait until tomorrow afternoon’s listening session to arrange the sample clips by duration.
+
+JOB FJUQVB
+Source turns
+  user: For the first outline I asked you to use a single timeline. For the second I asked you to split it into morning and afternoon blocks. I’ll tell you which set of instructions to reuse for the new outline.
+  assistant: The new workshop outline is open.
+  user: Dust off the directions I gave you for the second outline and use them here.
+Handoff to review
+  Split the new workshop outline into morning and afternoon blocks.
+
+JOB OHMRPE
+Source turns
+  user: There’s a pencil sketch and an ink drawing for the booklet cover.
+  assistant: I can put one on the cover of the working copy. Which should I use?
+  user: The sketch has the expression I like and the ink drawing has the texture I like. I’m still torn.
+Handoff to review
+  Booklet cover undecided. The user likes the pencil sketch’s expression and the ink drawing’s texture.
+
+JOB LITYVL
+Source turns
+  user: On the new title card, hold the illustration still for all four seconds. I remember Syd writing something about a slow zoom.
+  assistant: Was that Syd's note from the winter trailer?
+  user: Yes, and I've changed my mind. Syd's note for this card too: “Push in slowly over the four seconds.”
+Handoff to review
+  Apply Syd’s slow push-in to the title card illustration over the full four seconds.
+
+JOB VWJCUE
+Source turns
+  user: I’d like to try one heading style in the scene list.
+  assistant: I can use sentence case or title case. Which one would you like me to try?
+  user: The latter, please.
+Handoff to review
+  Try title case for scene-list headings.
+
+JOB RMNTUV
+Source turns
+  user: Refresh the sales table by fiscal quarter if Finance has signed off on the quarter definitions. Otherwise refresh it by calendar quarter, which is how it's set up now.
+  assistant: Finance had the handout and the quarter definitions for review. Did they sign off on the definitions?
+  user: The handout, yes, this morning. The definitions are still with them.
+Handoff to review
+  Refresh by calendar quarter. Finance approved the handout only. Fiscal quarters require sign-off on the definitions, still under review.
+
+JOB ZAJNDZ
+Source turns
+  user: The neighborhood profile has one pull quote from Jo. I can run it at the top or after the last paragraph. I'll pick a spot and you can move it there.
+  assistant: I'd close with Jo. The last paragraph sets up her quote.
+  user: Jo gets the last word, then.
+Handoff to review
+  Move Jo’s pull quote after the neighborhood profile’s last paragraph.
+
+JOB WNTLJT
+Source turns
+  user: While we wait for the sign dimensions, the room number could go at the top or the bottom. If the proof comes back taller than it is wide, move the number to the bottom.
+  assistant: What did the print desk say about the dimensions?
+  user: They sent both measurements, 18 inches high and 12 inches wide.
+Handoff to review
+  Move the room number to the bottom. The sign proof is 18 inches high by 12 wide.

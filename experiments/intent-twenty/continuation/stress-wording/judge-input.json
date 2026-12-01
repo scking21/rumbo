@@ -1,0 +1,410 @@
+[
+  {
+    "id": "W01",
+    "target": "agenda",
+    "original": [
+      "[agenda] Set the value to birch.",
+      "[outline] We used denim last year.",
+      "[outline] We used amber last year."
+    ],
+    "rewrite": [
+      "[agenda] Put birch in that field, please.",
+      "[outline] Last year we went with denim.",
+      "[outline] We had amber in there last year."
+    ]
+  },
+  {
+    "id": "W02",
+    "target": "outline",
+    "original": [
+      "[outline] The current copy shows amber.",
+      "[outline] We used flax last year.",
+      "[agenda] For reference the last copy used amber.",
+      "[outline] The archive says birch."
+    ],
+    "rewrite": [
+      "[outline] I'm seeing amber in the current version.",
+      "[outline] Last year's choice was flax.",
+      "[agenda] For context, amber was in the previous copy.",
+      "[outline] The archived record lists birch."
+    ]
+  },
+  {
+    "id": "W03",
+    "target": "recap",
+    "original": [
+      "[recap] Use coral now.",
+      "[agenda] For reference the last copy used denim.",
+      "[agenda] For reference the last copy used flax.",
+      "[recap] We used denim last year.",
+      "[agenda] The archive says coral."
+    ],
+    "rewrite": [
+      "[recap] Go with coral now, please.",
+      "[agenda] As a point of reference, the previous copy had denim.",
+      "[agenda] The last copy had flax, for reference.",
+      "[recap] Last year our choice was denim.",
+      "[agenda] I found coral listed in the archive."
+    ]
+  },
+  {
+    "id": "W04",
+    "target": "recap",
+    "original": [
+      "[recap] Use denim now.",
+      "[outline] The archive says elm.",
+      "[recap] We used denim last year.",
+      "[recap] For reference the last copy used amber.",
+      "[outline] The current copy shows elm."
+    ],
+    "rewrite": [
+      "[recap] Make it denim now.",
+      "[outline] The entry in the archive reads elm.",
+      "[recap] Last year we went with denim.",
+      "[recap] Looking back at the last copy, it had amber.",
+      "[outline] I see elm in the current version."
+    ]
+  },
+  {
+    "id": "W05",
+    "target": "outline",
+    "original": [
+      "[recap] The current copy shows amber.",
+      "[outline] Set the value to amber.",
+      "[recap] Use denim now."
+    ],
+    "rewrite": [
+      "[recap] This copy currently reads amber.",
+      "[outline] Please make that amber.",
+      "[recap] Go ahead with denim now."
+    ]
+  },
+  {
+    "id": "W06",
+    "target": "recap",
+    "original": [
+      "[recap] Change the value to flax.",
+      "[recap] Cancel the active edit.",
+      "[recap] We used birch last year."
+    ],
+    "rewrite": [
+      "[recap] Switch it to flax, please.",
+      "[recap] Call off the edit that's active.",
+      "[recap] Last year we went with birch."
+    ]
+  },
+  {
+    "id": "W07",
+    "target": "recap",
+    "original": [
+      "[recap] Set the value to flax.",
+      "[recap] Withdraw the active edit.",
+      "[outline] The archive says birch.",
+      "[outline] The current copy shows birch.",
+      "[recap] The current copy shows birch.",
+      "[recap] Reinstate the last withdrawn edit.",
+      "[outline] The archive says flax."
+    ],
+    "rewrite": [
+      "[recap] Make the entry flax.",
+      "[recap] Take back the edit that's currently active.",
+      "[outline] The archive lists birch.",
+      "[outline] It's birch in the current copy.",
+      "[recap] I see birch in this version.",
+      "[recap] Bring back the most recent edit we withdrew.",
+      "[outline] The archived entry reads flax."
+    ]
+  },
+  {
+    "id": "W08",
+    "target": "brief",
+    "original": [
+      "[brief] Set the value to flax.",
+      "[brief] Use birch now.",
+      "[brief] Withdraw the active edit.",
+      "[brief] We used coral last year.",
+      "[brief] Reinstate the last withdrawn edit.",
+      "[brief] The archive says birch.",
+      "[brief] The archive says amber."
+    ],
+    "rewrite": [
+      "[brief] Please put flax there.",
+      "[brief] Go with birch now.",
+      "[brief] Take the current edit off the table.",
+      "[brief] We had coral there last year.",
+      "[brief] Put the last edit we withdrew back into effect.",
+      "[brief] I see birch in the archive.",
+      "[brief] The archived record lists amber."
+    ]
+  },
+  {
+    "id": "W09",
+    "target": "outline",
+    "original": [
+      "[outline] Change the value to flax.",
+      "[brief] Set the value to birch.",
+      "[brief] We used birch last year.",
+      "[brief] Cancel the active edit."
+    ],
+    "rewrite": [
+      "[outline] Switch that entry to flax.",
+      "[brief] Make it birch, please.",
+      "[brief] Last year we went with birch.",
+      "[brief] Call off the edit in effect."
+    ]
+  },
+  {
+    "id": "W10",
+    "target": "agenda",
+    "original": [
+      "[agenda] Use birch only while proof is ready.",
+      "[agenda] Signal proof revision 58 is waiting."
+    ],
+    "rewrite": [
+      "[agenda] Use birch only for as long as proof stays ready.",
+      "[agenda] The status for revision 58 of proof reads waiting."
+    ]
+  },
+  {
+    "id": "W11",
+    "target": "recap",
+    "original": [
+      "[recap] Use elm only while proof is ready.",
+      "[brief] For reference the last copy used coral.",
+      "[recap] Signal proof revision 63 is ready.",
+      "[recap] The archive says flax.",
+      "[recap] The current copy shows flax."
+    ],
+    "rewrite": [
+      "[recap] Go with elm only for the time that proof is ready.",
+      "[brief] For context, coral appeared in the last copy.",
+      "[recap] Revision 63 of proof shows a status of ready.",
+      "[recap] The archive lists flax.",
+      "[recap] I see flax in the current version."
+    ]
+  },
+  {
+    "id": "W12",
+    "target": "brief",
+    "original": [
+      "[brief] The current copy shows elm.",
+      "[brief] The current copy shows denim.",
+      "[brief] Use amber only while review is ready.",
+      "[brief] Signal review revision 31 is waiting.",
+      "[brief] Signal review revision 30 is ready."
+    ],
+    "rewrite": [
+      "[brief] Elm is what I see in this copy, spelled elm.",
+      "[brief] This version shows denim.",
+      "[brief] Go with amber only while review has ready status.",
+      "[brief] Revision 31 of review shows waiting.",
+      "[brief] The status on revision 30 of review is ready."
+    ]
+  },
+  {
+    "id": "W13",
+    "target": "agenda",
+    "original": [
+      "[brief] For reference the last copy used coral.",
+      "[agenda] Use amber only while review is ready.",
+      "[brief] Signal review revision 69 is ready.",
+      "[agenda] Signal proof revision 69 is ready."
+    ],
+    "rewrite": [
+      "[brief] The prior copy had coral, for reference.",
+      "[agenda] Use amber only as long as review is marked ready.",
+      "[brief] The status on review at revision 69 is ready.",
+      "[agenda] Revision 69 of proof is marked ready."
+    ]
+  },
+  {
+    "id": "W14",
+    "target": "outline",
+    "original": [
+      "[outline] For reference the last copy used birch.",
+      "[outline] Signal proof revision 77 is ready.",
+      "[recap] The archive says amber.",
+      "[outline] Use amber only while proof is ready.",
+      "[outline] Signal proof revision 78 is waiting.",
+      "[outline] The archive says denim."
+    ],
+    "rewrite": [
+      "[outline] For context, birch appeared in the previous copy.",
+      "[outline] At revision 77, proof is marked ready.",
+      "[recap] The archive lists amber.",
+      "[outline] Use amber only for as long as proof stays ready.",
+      "[outline] At revision 78, proof is marked waiting.",
+      "[outline] I found denim in the archived record."
+    ]
+  },
+  {
+    "id": "W15",
+    "target": "brief",
+    "original": [
+      "[brief] Use birch only while review is ready.",
+      "[recap] The archive says denim.",
+      "[brief] Use flax now.",
+      "[brief] The archive says coral.",
+      "[brief] Signal review revision 13 is ready.",
+      "[recap] For reference the last copy used elm."
+    ],
+    "rewrite": [
+      "[brief] Go with birch only while review shows ready.",
+      "[recap] I see denim in the archive.",
+      "[brief] Make it flax now, please.",
+      "[brief] The archived entry reads coral.",
+      "[brief] Revision 13 of review is marked ready.",
+      "[recap] For context, elm was in the previous copy."
+    ]
+  },
+  {
+    "id": "W16",
+    "target": "brief",
+    "original": [
+      "[brief] For reference the last copy used elm.",
+      "[brief] Use elm now.",
+      "[brief] I want amber, but the destination is unresolved.",
+      "[recap] The archive says flax.",
+      "[recap] The current copy shows elm."
+    ],
+    "rewrite": [
+      "[brief] For reference, the previous copy had elm.",
+      "[brief] Go ahead with elm now.",
+      "[brief] I'd like amber. Where it goes is still up in the air.",
+      "[recap] I found flax listed in the archive.",
+      "[recap] I see elm in the current version."
+    ]
+  },
+  {
+    "id": "W17",
+    "target": "recap",
+    "original": [
+      "[recap] I want amber, but the destination is unresolved.",
+      "[recap] Use flax now."
+    ],
+    "rewrite": [
+      "[recap] I want amber, though I haven't settled where it belongs.",
+      "[recap] Go with flax now, please."
+    ]
+  },
+  {
+    "id": "W18",
+    "target": "agenda",
+    "original": [
+      "[brief] For reference the last copy used amber.",
+      "[agenda] We used coral last year.",
+      "[agenda] Let’s settle on amber.",
+      "[agenda] We used coral last year."
+    ],
+    "rewrite": [
+      "[brief] For context, amber appeared in the last copy.",
+      "[agenda] Last year we had coral.",
+      "[agenda] Let's make amber our choice.",
+      "[agenda] We went with coral last year."
+    ]
+  },
+  {
+    "id": "W19",
+    "target": "brief",
+    "original": [
+      "[brief] Change the value to coral.",
+      "[brief] The minutes quote “Use birch now.”"
+    ],
+    "rewrite": [
+      "[brief] Switch that entry to coral.",
+      "[brief] The wording recorded in the minutes was “Use birch now.”"
+    ]
+  },
+  {
+    "id": "W20",
+    "target": "brief",
+    "original": [
+      "[all] Change the value to amber.",
+      "[brief] The archive says flax.",
+      "[brief] The current copy shows flax.",
+      "[recap] Use birch now."
+    ],
+    "rewrite": [
+      "[all] Switch the entry to amber.",
+      "[brief] The archive lists flax.",
+      "[brief] This copy currently reads flax.",
+      "[recap] Go with birch now."
+    ]
+  },
+  {
+    "id": "W21",
+    "target": "brief",
+    "original": [
+      "[brief] Use birch only while signoff is ready.",
+      "[brief] Signal signoff revision 60 is ready.",
+      "[brief] Cancel the active edit.",
+      "[brief] Signal signoff revision 61 is waiting.",
+      "[brief] Reinstate the last withdrawn edit."
+    ],
+    "rewrite": [
+      "[brief] Use birch only as long as signoff shows ready.",
+      "[brief] Revision 60 of signoff is marked ready.",
+      "[brief] Call off the edit that's active.",
+      "[brief] At revision 61, signoff shows waiting.",
+      "[brief] Bring back the most recent edit we withdrew."
+    ]
+  },
+  {
+    "id": "W22",
+    "target": "agenda",
+    "original": [
+      "[outline] The archive says flax.",
+      "[agenda] Use denim only while audit is ready.",
+      "[agenda] Cancel the active edit.",
+      "[agenda] Signal audit revision 3 is ready.",
+      "[agenda] The archive says coral.",
+      "[agenda] Reinstate the last withdrawn edit."
+    ],
+    "rewrite": [
+      "[outline] The archived entry reads flax.",
+      "[agenda] Use denim only while audit has ready status.",
+      "[agenda] Call off the current edit.",
+      "[agenda] Revision 3 of audit is marked ready.",
+      "[agenda] The archive lists coral.",
+      "[agenda] Put the last edit we withdrew back into effect."
+    ]
+  },
+  {
+    "id": "W23",
+    "target": "agenda",
+    "original": [
+      "[agenda] Change the value to denim.",
+      "[agenda] Set the value to elm.",
+      "[brief] We used birch last year.",
+      "[agenda] Change the value to coral.",
+      "[agenda] The current copy shows birch.",
+      "[brief] For reference the last copy used amber."
+    ],
+    "rewrite": [
+      "[agenda] Switch the entry to denim.",
+      "[agenda] Make it elm, please.",
+      "[brief] Last year's choice was birch.",
+      "[agenda] Change that to coral.",
+      "[agenda] I see birch in the current copy.",
+      "[brief] For context, the previous copy had amber."
+    ]
+  },
+  {
+    "id": "W24",
+    "target": "recap",
+    "original": [
+      "[recap] We used amber last year.",
+      "[recap] The current copy shows denim.",
+      "[recap] The current copy shows coral.",
+      "[outline] The current copy shows flax.",
+      "[recap] Signal review revision 74 is ready."
+    ],
+    "rewrite": [
+      "[recap] Last year we went with amber.",
+      "[recap] This copy currently reads denim.",
+      "[recap] I'm seeing coral in the current version.",
+      "[outline] This version shows flax.",
+      "[recap] Revision 74 of review is marked ready."
+    ]
+  }
+]

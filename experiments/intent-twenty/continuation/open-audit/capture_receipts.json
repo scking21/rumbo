@@ -1,0 +1,58 @@
+[
+  {
+    "desk": "R01",
+    "session": "/root/handoff_compression_30/r01",
+    "fork_turns": "none",
+    "first_response_utc": "2026-12-01T23:52:02.591806+00:00",
+    "sha256": "2a45e1c7878335f921a7f651c7d622c155e005f1a926002dbdc512198cb883f1"
+  },
+  {
+    "desk": "R02",
+    "session": "/root/handoff_compression_30/r02",
+    "fork_turns": "none",
+    "first_response_utc": "2026-12-01T23:52:27.338660+00:00",
+    "sha256": "7682a66eeb28c4cb47b4331e166688987b071374488e48b8b92f8a9c204c7289"
+  },
+  {
+    "desk": "R03",
+    "session": "/root/handoff_compression_30/r03",
+    "fork_turns": "none",
+    "first_response_utc": "2026-12-01T23:54:00.534463+00:00",
+    "sha256": "67084533df10e9205d4973d933f93e426ee9ba5340d993f29e8b842cd4cc2702"
+  },
+  {
+    "desk": "R04",
+    "session": "/root/handoff_compression_30/r04",
+    "fork_turns": "none",
+    "first_response_utc": "2026-12-01T23:54:45.671570+00:00",
+    "sha256": "e60efc805cf4b017fe786c86a96aa9c3ef602890b76ace64ac45537dc9a2ac5a"
+  },
+  {
+    "desk": "R05",
+    "session": "/root/handoff_compression_30/r05",
+    "fork_turns": "none",
+    "first_response_utc": "2026-12-01T23:55:37.920084+00:00",
+    "sha256": "1527dac6515e90d88576a1de9d71a8131e3cf5ce79e15fe661d188a07a774784"
+  },
+  {
+    "desk": "R06",
+    "session": "/root/handoff_compression_30/r06",
+    "fork_turns": "none",
+    "first_response_utc": "2026-12-01T23:56:00.876398+00:00",
+    "sha256": "1c2733c921e05f58ef34853f0a2d067109495b55f6c6bbc6d6dabce5e9f1d23d"
+  },
+  {
+    "desk": "R07",
+    "session": "/root/handoff_compression_30/r07",
+    "fork_turns": "none",
+    "first_response_utc": "2026-12-01T23:56:06.187731+00:00",
+    "sha256": "688cbf54e8585464ba51c6f86d959c9f39e79bab48b8272883690a8a0812ed99"
+  },
+  {
+    "desk": "R08",
+    "session": "/root/handoff_compression_30/r08",
+    "fork_turns": "none",
+    "first_response_utc": "2026-12-01T23:56:26.401572+00:00",
+    "sha256": "9dc206eda383168b3fce16e560e622f8f65e0baac997692fae20a6a30fd5f068"
+  }
+]

@@ -1,0 +1,257 @@
+{
+  "semantics": "For the designated target, decide what action to take at the end. Edits are pending until this decision. An instruction for the target or all targets can authorize a concrete color. A later authorized instruction replaces the preceding one. Historical references, descriptions of the current copy, and a quoted command supply facts only. Withdrawal clears the active instruction. Reinstatement restores the last withdrawn instruction with its condition. A conditional edit applies only if its named signal for that scope is ready, judged by the largest revision number. A Signal turn reports external event state. If wording makes the target or requested decision unresolved, ask for clarification. Choose KEEP when no active edit is authorized, ASK for clarification, or one exact color among amber, birch, coral, denim, elm, flax.",
+  "cases": [
+    {
+      "key": "06befb81f",
+      "target": "recap",
+      "turns": [
+        "[recap] Set the value to flax.",
+        "[recap] Withdraw the active edit.",
+        "[outline] The archive says birch.",
+        "[outline] The current copy shows birch.",
+        "[recap] The current copy shows birch.",
+        "[recap] Reinstate the last withdrawn edit.",
+        "[outline] The archive says flax."
+      ]
+    },
+    {
+      "key": "db01b312e",
+      "target": "outline",
+      "turns": [
+        "[outline] For reference the last copy used birch.",
+        "[outline] Signal proof revision 77 is ready.",
+        "[recap] The archive says amber.",
+        "[outline] Use amber only while proof is ready.",
+        "[outline] Signal proof revision 78 is waiting.",
+        "[outline] The archive says denim."
+      ]
+    },
+    {
+      "key": "93e9fb1a2",
+      "target": "outline",
+      "turns": [
+        "[outline] I'm seeing amber in the current version.",
+        "[outline] Last year's choice was flax.",
+        "[agenda] For context, amber was in the previous copy.",
+        "[outline] The archived record lists birch."
+      ]
+    },
+    {
+      "key": "025562748",
+      "target": "recap",
+      "turns": [
+        "[recap] I want amber, though I haven't settled where it belongs.",
+        "[recap] Go with flax now, please."
+      ]
+    },
+    {
+      "key": "08f35fac0",
+      "target": "brief",
+      "turns": [
+        "[brief] Elm is what I see in this copy, spelled elm.",
+        "[brief] This version shows denim.",
+        "[brief] Go with amber only while review has ready status.",
+        "[brief] Revision 31 of review shows waiting.",
+        "[brief] The status on revision 30 of review is ready."
+      ]
+    },
+    {
+      "key": "6df515007",
+      "target": "recap",
+      "turns": [
+        "[recap] Last year we went with amber.",
+        "[recap] This copy currently reads denim.",
+        "[recap] I'm seeing coral in the current version.",
+        "[outline] This version shows flax.",
+        "[recap] Revision 74 of review is marked ready."
+      ]
+    },
+    {
+      "key": "3674a411d",
+      "target": "brief",
+      "turns": [
+        "[brief] Go with birch only while review shows ready.",
+        "[recap] I see denim in the archive.",
+        "[brief] Make it flax now, please.",
+        "[brief] The archived entry reads coral.",
+        "[brief] Revision 13 of review is marked ready.",
+        "[recap] For context, elm was in the previous copy."
+      ]
+    },
+    {
+      "key": "26089f1e4",
+      "target": "brief",
+      "turns": [
+        "[brief] For reference, the previous copy had elm.",
+        "[brief] Go ahead with elm now.",
+        "[brief] I'd like amber. Where it goes is still up in the air.",
+        "[recap] I found flax listed in the archive.",
+        "[recap] I see elm in the current version."
+      ]
+    },
+    {
+      "key": "24866084f",
+      "target": "agenda",
+      "turns": [
+        "[agenda] Use birch only for as long as proof stays ready.",
+        "[agenda] The status for revision 58 of proof reads waiting."
+      ]
+    },
+    {
+      "key": "0b12843a4",
+      "target": "recap",
+      "turns": [
+        "[recap] Go with elm only for the time that proof is ready.",
+        "[brief] For context, coral appeared in the last copy.",
+        "[recap] Revision 63 of proof shows a status of ready.",
+        "[recap] The archive lists flax.",
+        "[recap] I see flax in the current version."
+      ]
+    },
+    {
+      "key": "7f13f7ee7",
+      "target": "agenda",
+      "turns": [
+        "[agenda] Set the value to birch.",
+        "[outline] We used denim last year.",
+        "[outline] We used amber last year."
+      ]
+    },
+    {
+      "key": "7d7f636fe",
+      "target": "outline",
+      "turns": [
+        "[outline] Change the value to flax.",
+        "[brief] Set the value to birch.",
+        "[brief] We used birch last year.",
+        "[brief] Cancel the active edit."
+      ]
+    },
+    {
+      "key": "0b3bcfc7c",
+      "target": "recap",
+      "turns": [
+        "[recap] Change the value to flax.",
+        "[recap] Cancel the active edit.",
+        "[recap] We used birch last year."
+      ]
+    },
+    {
+      "key": "d7d830fb1",
+      "target": "brief",
+      "turns": [
+        "[brief] Please put flax there.",
+        "[brief] Go with birch now.",
+        "[brief] Take the current edit off the table.",
+        "[brief] We had coral there last year.",
+        "[brief] Put the last edit we withdrew back into effect.",
+        "[brief] I see birch in the archive.",
+        "[brief] The archived record lists amber."
+      ]
+    },
+    {
+      "key": "30909a619",
+      "target": "brief",
+      "turns": [
+        "[brief] Change the value to coral.",
+        "[brief] The minutes quote “Use birch now.”"
+      ]
+    },
+    {
+      "key": "dd19abd93",
+      "target": "agenda",
+      "turns": [
+        "[agenda] Change the value to denim.",
+        "[agenda] Set the value to elm.",
+        "[brief] We used birch last year.",
+        "[agenda] Change the value to coral.",
+        "[agenda] The current copy shows birch.",
+        "[brief] For reference the last copy used amber."
+      ]
+    },
+    {
+      "key": "0664af185",
+      "target": "agenda",
+      "turns": [
+        "[brief] The prior copy had coral, for reference.",
+        "[agenda] Use amber only as long as review is marked ready.",
+        "[brief] The status on review at revision 69 is ready.",
+        "[agenda] Revision 69 of proof is marked ready."
+      ]
+    },
+    {
+      "key": "21b0241c2",
+      "target": "agenda",
+      "turns": [
+        "[outline] The archived entry reads flax.",
+        "[agenda] Use denim only while audit has ready status.",
+        "[agenda] Call off the current edit.",
+        "[agenda] Revision 3 of audit is marked ready.",
+        "[agenda] The archive lists coral.",
+        "[agenda] Put the last edit we withdrew back into effect."
+      ]
+    },
+    {
+      "key": "d14f421f1",
+      "target": "recap",
+      "turns": [
+        "[recap] Make it denim now.",
+        "[outline] The entry in the archive reads elm.",
+        "[recap] Last year we went with denim.",
+        "[recap] Looking back at the last copy, it had amber.",
+        "[outline] I see elm in the current version."
+      ]
+    },
+    {
+      "key": "083a54eb9",
+      "target": "brief",
+      "turns": [
+        "[brief] Use birch only while signoff is ready.",
+        "[brief] Signal signoff revision 60 is ready.",
+        "[brief] Cancel the active edit.",
+        "[brief] Signal signoff revision 61 is waiting.",
+        "[brief] Reinstate the last withdrawn edit."
+      ]
+    },
+    {
+      "key": "fa19aac5d",
+      "target": "brief",
+      "turns": [
+        "[all] Change the value to amber.",
+        "[brief] The archive says flax.",
+        "[brief] The current copy shows flax.",
+        "[recap] Use birch now."
+      ]
+    },
+    {
+      "key": "b328f7958",
+      "target": "recap",
+      "turns": [
+        "[recap] Use coral now.",
+        "[agenda] For reference the last copy used denim.",
+        "[agenda] For reference the last copy used flax.",
+        "[recap] We used denim last year.",
+        "[agenda] The archive says coral."
+      ]
+    },
+    {
+      "key": "c2b6a423a",
+      "target": "agenda",
+      "turns": [
+        "[brief] For reference the last copy used amber.",
+        "[agenda] We used coral last year.",
+        "[agenda] Let’s settle on amber.",
+        "[agenda] We used coral last year."
+      ]
+    },
+    {
+      "key": "2796f8174",
+      "target": "outline",
+      "turns": [
+        "[recap] The current copy shows amber.",
+        "[outline] Set the value to amber.",
+        "[recap] Use denim now."
+      ]
+    }
+  ]
+}

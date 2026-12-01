@@ -1,0 +1,398 @@
+[
+  {
+    "id": "transfer-b-01",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "OBS-84",
+        "quote": "Run the west shutter test at 10:40 in the morning.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The test was set for 10:40 a.m."
+  },
+  {
+    "id": "transfer-b-02",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "OUT-7",
+        "quote": "Put the Juniper eye clinic on the 18th of March.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user selected March 18. The time of day is unspecified."
+  },
+  {
+    "id": "transfer-b-03",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "CER-02",
+        "quote": "A kiln witness run should occupy the test bay for two nights.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Two nights describes the duration of a run. The interval between runs is unspecified."
+  },
+  {
+    "id": "transfer-b-04",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "PAR-61",
+        "quote": "Let's hold a ranger briefing every other Friday.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Every other Friday determines the briefing schedule. The duration of each briefing is unspecified."
+  },
+  {
+    "id": "transfer-b-05",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "WX-36",
+        "quote": "For the hilltop modem I signed off on 90 gigabytes a month.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user approved a monthly data allowance. The price is unspecified."
+  },
+  {
+    "id": "transfer-b-06",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "WH-9",
+        "quote": "The most we'll pay for a violet tote is nine euros apiece.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Nine euros is the maximum price per tote. The order quantity is unspecified."
+  },
+  {
+    "id": "transfer-b-07",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "ST-12",
+        "quote": "Set the grit wagon to spread 14 kilograms per kilometre along the promenade.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user specified a mass of grit per kilometre. Travel time or speed is missing."
+  },
+  {
+    "id": "transfer-b-08",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "MUS-51",
+        "quote": "Use 48 percent relative humidity for the vellum cabinet.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user selected relative humidity. The temperature set point is unspecified."
+  },
+  {
+    "id": "transfer-b-09",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "ART-8",
+        "quote": "For the mural panel, it takes four yes votes to accept a design.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Four yes votes are required to approve a design. The user gave no attendance rule for convening a meeting."
+  },
+  {
+    "id": "transfer-b-10",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "JET-19",
+        "quote": "For the tide board, start the lettering after a two-day wait. The varnishing crew can take over once we call them.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The two-day wait applies to lettering. Varnishing starts after a call whose timing is unspecified."
+  },
+  {
+    "id": "transfer-b-11",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "LOG-6",
+        "quote": "The canvas shipment is to be collected on 6 May. The courier will confirm when it reaches the studio.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The courier collects the shipment on May 6 and will confirm arrival. No delivery date was chosen."
+  },
+  {
+    "id": "transfer-b-12",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "ORG-57",
+        "quote": "For the chapel organ, put 320 pounds against tuning. We'll settle the cleaning bill separately.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user allocated 320 pounds to tuning and deferred the separate cleaning bill."
+  },
+  {
+    "id": "transfer-b-13",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "KIT-42",
+        "quote": "Book a baker's dozen of the indigo aprons for the counter crew.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "A baker’s dozen specifies 13 aprons."
+  },
+  {
+    "id": "transfer-b-14",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "LAB-37",
+        "quote": "Yes, put that on the card.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user accepted the twelve-minute soak proposed for the glass slides."
+  },
+  {
+    "id": "transfer-b-15",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "LIB-14",
+        "quote": "At a quarter to noon, close the school book drop for the count.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "A quarter to noon is 11:45 a.m."
+  },
+  {
+    "id": "transfer-b-16",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "FAR-16",
+        "quote": "On the orchard sprayer, drive at 3 kilometres an hour and dispense 8 litres per minute.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user specified dispensing at 8 litres per minute."
+  },
+  {
+    "id": "transfer-b-17",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "CASE-73",
+        "quote": "Give the touring harp case six latches, three down either side.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user specified six latches in total, including three on each side."
+  },
+  {
+    "id": "transfer-b-18",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The only collection schedule concerns Bracken Park bins. Lantern Hall is absent."
+  },
+  {
+    "id": "transfer-b-19",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The only authorization concerns item QP-41. There is no entry for QP-14."
+  },
+  {
+    "id": "transfer-b-20",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The two hall allocations concern a chorus and an aerial silks class. The photography circle is absent."
+  },
+  {
+    "id": "transfer-b-21",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "BGS-4",
+        "quote": "The van for the peat survey goes out once a fortnight.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The survey van departs once every two weeks."
+  },
+  {
+    "id": "transfer-b-22",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "FOIL-8",
+        "quote": "Reserve the latter.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The latter of the two widths offered is the 35-centimetre roll."
+  },
+  {
+    "id": "transfer-b-23",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "POOL-17",
+        "quote": "For the aquatics locker, put twenty dollars on replacing the hasp and twelve dollars on cutting the new key.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user assigned twelve dollars to cutting the key."
+  },
+  {
+    "id": "transfer-b-24",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "PRESS-4",
+        "quote": "Set the reprint of Winter Fen at eight hundred copies.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user set the Winter Fen reprint at 800 copies."
+  },
+  {
+    "id": "transfer-b-25",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "SUR-18",
+        "quote": "Make the brass sighting rod half a metre long.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Half a metre equals 50 centimetres."
+  },
+  {
+    "id": "transfer-b-26",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "SND-23",
+        "quote": "Tag the audio transfer with the approved rate of forty-eight thousand samples per second.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "A sampling rate alone leaves the encoded bit rate undetermined."
+  },
+  {
+    "id": "transfer-b-27",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "CIV-38",
+        "quote": "Use the first weekday in June 2026 for the plaque unveiling.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "June 1, 2026 is a Monday, so it is the first weekday of that month."
+  },
+  {
+    "id": "transfer-b-28",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "RES-27",
+        "quote": "Leave the resin mould clamped from 2 p.m. until 5 p.m. that afternoon.",
+        "user_lines": [
+          2
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The period from 2 p.m. to 5 p.m. that afternoon is three hours."
+  }
+]

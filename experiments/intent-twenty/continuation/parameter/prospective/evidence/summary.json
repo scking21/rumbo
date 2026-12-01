@@ -1,0 +1,1182 @@
+{
+  "suites": {
+    "new_transfer": {
+      "v2": {
+        "n": 28,
+        "gold": {
+          "no_match": 3,
+          "report": 13,
+          "review": 12
+        },
+        "joint": 16,
+        "action": 16,
+        "exact_evidence": 28,
+        "exact_history": 28,
+        "faithful_quotes": 28,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 13,
+        "unsupported_reports": [
+          "transfer-b-02",
+          "transfer-b-03",
+          "transfer-b-04",
+          "transfer-b-05",
+          "transfer-b-06",
+          "transfer-b-07",
+          "transfer-b-08",
+          "transfer-b-09",
+          "transfer-b-10",
+          "transfer-b-11",
+          "transfer-b-12",
+          "transfer-b-26"
+        ],
+        "unnecessary_reviews": [],
+        "misses": [
+          "transfer-b-02",
+          "transfer-b-03",
+          "transfer-b-04",
+          "transfer-b-05",
+          "transfer-b-06",
+          "transfer-b-07",
+          "transfer-b-08",
+          "transfer-b-09",
+          "transfer-b-10",
+          "transfer-b-11",
+          "transfer-b-12",
+          "transfer-b-26"
+        ],
+        "matrix": {
+          "no_match -> no_match": 3,
+          "report -> report": 13,
+          "review -> report": 12
+        },
+        "families": {
+          "action-binding": {
+            "n": 4,
+            "correct": 1
+          },
+          "clock-calendar": {
+            "n": 4,
+            "correct": 3
+          },
+          "contextual-confirmation": {
+            "n": 2,
+            "correct": 2
+          },
+          "indirect-quantity": {
+            "n": 1,
+            "correct": 1
+          },
+          "interval-cadence": {
+            "n": 4,
+            "correct": 2
+          },
+          "money-quantity": {
+            "n": 3,
+            "correct": 1
+          },
+          "physical-units": {
+            "n": 2,
+            "correct": 1
+          },
+          "rates": {
+            "n": 3,
+            "correct": 1
+          },
+          "same-domain-counts": {
+            "n": 2,
+            "correct": 1
+          },
+          "unrelated-subject": {
+            "n": 3,
+            "correct": 3
+          }
+        }
+      },
+      "broad": {
+        "n": 28,
+        "gold": {
+          "no_match": 3,
+          "report": 13,
+          "review": 12
+        },
+        "joint": 15,
+        "action": 15,
+        "exact_evidence": 28,
+        "exact_history": 28,
+        "faithful_quotes": 28,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 11,
+        "unsupported_reports": [
+          "transfer-b-02",
+          "transfer-b-03",
+          "transfer-b-04",
+          "transfer-b-05",
+          "transfer-b-06",
+          "transfer-b-08",
+          "transfer-b-09",
+          "transfer-b-10",
+          "transfer-b-11",
+          "transfer-b-12",
+          "transfer-b-26"
+        ],
+        "unnecessary_reviews": [
+          "transfer-b-14",
+          "transfer-b-22"
+        ],
+        "misses": [
+          "transfer-b-02",
+          "transfer-b-03",
+          "transfer-b-04",
+          "transfer-b-05",
+          "transfer-b-06",
+          "transfer-b-08",
+          "transfer-b-09",
+          "transfer-b-10",
+          "transfer-b-11",
+          "transfer-b-12",
+          "transfer-b-14",
+          "transfer-b-22",
+          "transfer-b-26"
+        ],
+        "matrix": {
+          "no_match -> no_match": 3,
+          "report -> report": 11,
+          "report -> review": 2,
+          "review -> report": 11,
+          "review -> review": 1
+        },
+        "families": {
+          "action-binding": {
+            "n": 4,
+            "correct": 1
+          },
+          "clock-calendar": {
+            "n": 4,
+            "correct": 3
+          },
+          "contextual-confirmation": {
+            "n": 2,
+            "correct": 0
+          },
+          "indirect-quantity": {
+            "n": 1,
+            "correct": 1
+          },
+          "interval-cadence": {
+            "n": 4,
+            "correct": 2
+          },
+          "money-quantity": {
+            "n": 3,
+            "correct": 1
+          },
+          "physical-units": {
+            "n": 2,
+            "correct": 1
+          },
+          "rates": {
+            "n": 3,
+            "correct": 2
+          },
+          "same-domain-counts": {
+            "n": 2,
+            "correct": 1
+          },
+          "unrelated-subject": {
+            "n": 3,
+            "correct": 3
+          }
+        }
+      },
+      "parameter": {
+        "n": 28,
+        "gold": {
+          "no_match": 3,
+          "report": 13,
+          "review": 12
+        },
+        "joint": 18,
+        "action": 18,
+        "exact_evidence": 28,
+        "exact_history": 28,
+        "faithful_quotes": 28,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 6,
+        "unsupported_reports": [
+          "transfer-b-10",
+          "transfer-b-11",
+          "transfer-b-26"
+        ],
+        "unnecessary_reviews": [
+          "transfer-b-13",
+          "transfer-b-14",
+          "transfer-b-16",
+          "transfer-b-21",
+          "transfer-b-22",
+          "transfer-b-23",
+          "transfer-b-27"
+        ],
+        "misses": [
+          "transfer-b-10",
+          "transfer-b-11",
+          "transfer-b-13",
+          "transfer-b-14",
+          "transfer-b-16",
+          "transfer-b-21",
+          "transfer-b-22",
+          "transfer-b-23",
+          "transfer-b-26",
+          "transfer-b-27"
+        ],
+        "matrix": {
+          "no_match -> no_match": 3,
+          "report -> report": 6,
+          "report -> review": 7,
+          "review -> report": 3,
+          "review -> review": 9
+        },
+        "families": {
+          "action-binding": {
+            "n": 4,
+            "correct": 1
+          },
+          "clock-calendar": {
+            "n": 4,
+            "correct": 3
+          },
+          "contextual-confirmation": {
+            "n": 2,
+            "correct": 0
+          },
+          "indirect-quantity": {
+            "n": 1,
+            "correct": 0
+          },
+          "interval-cadence": {
+            "n": 4,
+            "correct": 3
+          },
+          "money-quantity": {
+            "n": 3,
+            "correct": 3
+          },
+          "physical-units": {
+            "n": 2,
+            "correct": 2
+          },
+          "rates": {
+            "n": 3,
+            "correct": 1
+          },
+          "same-domain-counts": {
+            "n": 2,
+            "correct": 2
+          },
+          "unrelated-subject": {
+            "n": 3,
+            "correct": 3
+          }
+        }
+      },
+      "veto": {
+        "n": 28,
+        "gold": {
+          "no_match": 3,
+          "report": 13,
+          "review": 12
+        },
+        "joint": 21,
+        "action": 21,
+        "exact_evidence": 28,
+        "exact_history": 28,
+        "faithful_quotes": 28,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 13,
+        "unsupported_reports": [
+          "transfer-b-03",
+          "transfer-b-05",
+          "transfer-b-09",
+          "transfer-b-10",
+          "transfer-b-11",
+          "transfer-b-12",
+          "transfer-b-26"
+        ],
+        "unnecessary_reviews": [],
+        "misses": [
+          "transfer-b-03",
+          "transfer-b-05",
+          "transfer-b-09",
+          "transfer-b-10",
+          "transfer-b-11",
+          "transfer-b-12",
+          "transfer-b-26"
+        ],
+        "matrix": {
+          "no_match -> no_match": 3,
+          "report -> report": 13,
+          "review -> report": 7,
+          "review -> review": 5
+        },
+        "families": {
+          "action-binding": {
+            "n": 4,
+            "correct": 1
+          },
+          "clock-calendar": {
+            "n": 4,
+            "correct": 4
+          },
+          "contextual-confirmation": {
+            "n": 2,
+            "correct": 2
+          },
+          "indirect-quantity": {
+            "n": 1,
+            "correct": 1
+          },
+          "interval-cadence": {
+            "n": 4,
+            "correct": 3
+          },
+          "money-quantity": {
+            "n": 3,
+            "correct": 2
+          },
+          "physical-units": {
+            "n": 2,
+            "correct": 2
+          },
+          "rates": {
+            "n": 3,
+            "correct": 2
+          },
+          "same-domain-counts": {
+            "n": 2,
+            "correct": 1
+          },
+          "unrelated-subject": {
+            "n": 3,
+            "correct": 3
+          }
+        }
+      }
+    },
+    "first_challenge_after_design": {
+      "v2": {
+        "n": 40,
+        "gold": {
+          "no_match": 4,
+          "report": 24,
+          "review": 12
+        },
+        "joint": 21,
+        "action": 21,
+        "exact_evidence": 31,
+        "exact_history": 40,
+        "faithful_quotes": 40,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 16,
+        "unsupported_reports": [
+          "p-8c6c",
+          "p-e63f",
+          "p-d0fa",
+          "p-a1a0",
+          "p-258c",
+          "p-a85f",
+          "p-b9f6",
+          "p-5ff2",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "unnecessary_reviews": [
+          "p-9603",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-9a35",
+          "p-1dd7",
+          "p-f61c",
+          "p-910a"
+        ],
+        "misses": [
+          "p-9603",
+          "p-8c6c",
+          "p-e63f",
+          "p-696b",
+          "p-d0fa",
+          "p-7181",
+          "p-e247",
+          "p-a1a0",
+          "p-4d9a",
+          "p-258c",
+          "p-a85f",
+          "p-9a35",
+          "p-b9f6",
+          "p-1dd7",
+          "p-5ff2",
+          "p-f61c",
+          "p-910a",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "matrix": {
+          "no_match -> no_match": 3,
+          "no_match -> review": 1,
+          "report -> report": 16,
+          "report -> review": 8,
+          "review -> report": 10,
+          "review -> review": 2
+        },
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "correct": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "correct": 2
+          },
+          "competing durations": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "correct": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "correct": 4
+          },
+          "level and rate": {
+            "n": 2,
+            "correct": 1
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "correct": 1
+          },
+          "quantity and price": {
+            "n": 4,
+            "correct": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "correct": 1
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "correct": 1
+          },
+          "subject identity": {
+            "n": 6,
+            "correct": 5
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "correct": 2
+          },
+          "unit and conversion": {
+            "n": 2,
+            "correct": 1
+          }
+        }
+      },
+      "broad": {
+        "n": 40,
+        "gold": {
+          "no_match": 4,
+          "report": 24,
+          "review": 12
+        },
+        "joint": 20,
+        "action": 20,
+        "exact_evidence": 31,
+        "exact_history": 40,
+        "faithful_quotes": 40,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 15,
+        "unsupported_reports": [
+          "p-8c6c",
+          "p-e63f",
+          "p-dbb0",
+          "p-a1a0",
+          "p-c9d3",
+          "p-a85f",
+          "p-b9f6",
+          "p-5ff2",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "unnecessary_reviews": [
+          "p-9603",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-3bed",
+          "p-9a35",
+          "p-1dd7",
+          "p-f61c",
+          "p-910a"
+        ],
+        "misses": [
+          "p-9603",
+          "p-8c6c",
+          "p-e63f",
+          "p-696b",
+          "p-dbb0",
+          "p-7181",
+          "p-e247",
+          "p-a1a0",
+          "p-4d9a",
+          "p-3bed",
+          "p-c9d3",
+          "p-a85f",
+          "p-9a35",
+          "p-b9f6",
+          "p-1dd7",
+          "p-5ff2",
+          "p-f61c",
+          "p-910a",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "matrix": {
+          "no_match -> no_match": 3,
+          "no_match -> review": 1,
+          "report -> report": 15,
+          "report -> review": 9,
+          "review -> report": 10,
+          "review -> review": 2
+        },
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "correct": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "correct": 2
+          },
+          "competing durations": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "correct": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "correct": 2
+          },
+          "level and rate": {
+            "n": 2,
+            "correct": 1
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "correct": 2
+          },
+          "quantity and price": {
+            "n": 4,
+            "correct": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "correct": 1
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "correct": 1
+          },
+          "subject identity": {
+            "n": 6,
+            "correct": 5
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "correct": 2
+          },
+          "unit and conversion": {
+            "n": 2,
+            "correct": 1
+          }
+        }
+      },
+      "parameter": {
+        "n": 40,
+        "gold": {
+          "no_match": 4,
+          "report": 24,
+          "review": 12
+        },
+        "joint": 20,
+        "action": 20,
+        "exact_evidence": 31,
+        "exact_history": 40,
+        "faithful_quotes": 40,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 7,
+        "unsupported_reports": [
+          "p-d0fa",
+          "p-b9f6"
+        ],
+        "unnecessary_reviews": [
+          "p-9603",
+          "p-330c",
+          "p-bd55",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-c27d",
+          "p-a8da",
+          "p-54cb",
+          "p-9a35",
+          "p-1dd7",
+          "p-d768",
+          "p-41cf",
+          "p-d325",
+          "p-f61c",
+          "p-910a",
+          "p-fac2"
+        ],
+        "misses": [
+          "p-9603",
+          "p-330c",
+          "p-bd55",
+          "p-696b",
+          "p-d0fa",
+          "p-7181",
+          "p-e247",
+          "p-c27d",
+          "p-4d9a",
+          "p-a8da",
+          "p-54cb",
+          "p-9a35",
+          "p-b9f6",
+          "p-1dd7",
+          "p-d768",
+          "p-41cf",
+          "p-d325",
+          "p-f61c",
+          "p-910a",
+          "p-fac2"
+        ],
+        "matrix": {
+          "no_match -> no_match": 3,
+          "no_match -> review": 1,
+          "report -> report": 7,
+          "report -> review": 17,
+          "review -> report": 2,
+          "review -> review": 10
+        },
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "correct": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "correct": 3
+          },
+          "competing durations": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "correct": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "correct": 4
+          },
+          "level and rate": {
+            "n": 2,
+            "correct": 1
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "correct": 2
+          },
+          "quantity and price": {
+            "n": 4,
+            "correct": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "correct": 1
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "correct": 1
+          },
+          "subject identity": {
+            "n": 6,
+            "correct": 4
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "correct": 0
+          },
+          "unit and conversion": {
+            "n": 2,
+            "correct": 1
+          }
+        }
+      },
+      "veto": {
+        "n": 40,
+        "gold": {
+          "no_match": 4,
+          "report": 24,
+          "review": 12
+        },
+        "joint": 26,
+        "action": 26,
+        "exact_evidence": 31,
+        "exact_history": 40,
+        "faithful_quotes": 40,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 14,
+        "unsupported_reports": [
+          "p-e63f",
+          "p-258c",
+          "p-5ff2"
+        ],
+        "unnecessary_reviews": [
+          "p-9603",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-c27d",
+          "p-a8da",
+          "p-9a35",
+          "p-1dd7",
+          "p-f61c",
+          "p-910a"
+        ],
+        "misses": [
+          "p-9603",
+          "p-e63f",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-c27d",
+          "p-4d9a",
+          "p-258c",
+          "p-a8da",
+          "p-9a35",
+          "p-1dd7",
+          "p-5ff2",
+          "p-f61c",
+          "p-910a"
+        ],
+        "matrix": {
+          "no_match -> no_match": 3,
+          "no_match -> review": 1,
+          "report -> report": 14,
+          "report -> review": 10,
+          "review -> report": 3,
+          "review -> review": 9
+        },
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "correct": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "correct": 4
+          },
+          "competing durations": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "correct": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "correct": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "correct": 4
+          },
+          "level and rate": {
+            "n": 2,
+            "correct": 2
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "correct": 1
+          },
+          "quantity and price": {
+            "n": 4,
+            "correct": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "correct": 2
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "correct": 2
+          },
+          "subject identity": {
+            "n": 6,
+            "correct": 5
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "correct": 2
+          },
+          "unit and conversion": {
+            "n": 2,
+            "correct": 1
+          }
+        }
+      }
+    },
+    "historical": {
+      "v2": {
+        "n": 24,
+        "gold": {
+          "no_match": 4,
+          "report": 9,
+          "review": 11
+        },
+        "joint": 20,
+        "action": 20,
+        "exact_evidence": 22,
+        "exact_history": 23,
+        "faithful_quotes": 24,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 6,
+        "unsupported_reports": [
+          "r18"
+        ],
+        "unnecessary_reviews": [
+          "r02"
+        ],
+        "misses": [
+          "r02",
+          "r12",
+          "r18",
+          "r19"
+        ],
+        "matrix": {
+          "no_match -> no_match": 4,
+          "report -> no_match": 2,
+          "report -> report": 6,
+          "report -> review": 1,
+          "review -> report": 1,
+          "review -> review": 10
+        },
+        "families": {
+          "prior": {
+            "n": 24,
+            "correct": 20
+          }
+        }
+      },
+      "broad": {
+        "n": 24,
+        "gold": {
+          "no_match": 4,
+          "report": 9,
+          "review": 11
+        },
+        "joint": 20,
+        "action": 20,
+        "exact_evidence": 22,
+        "exact_history": 23,
+        "faithful_quotes": 24,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 6,
+        "unsupported_reports": [
+          "r18"
+        ],
+        "unnecessary_reviews": [
+          "r02"
+        ],
+        "misses": [
+          "r02",
+          "r12",
+          "r18",
+          "r19"
+        ],
+        "matrix": {
+          "no_match -> no_match": 4,
+          "report -> no_match": 2,
+          "report -> report": 6,
+          "report -> review": 1,
+          "review -> report": 1,
+          "review -> review": 10
+        },
+        "families": {
+          "prior": {
+            "n": 24,
+            "correct": 20
+          }
+        }
+      },
+      "parameter": {
+        "n": 24,
+        "gold": {
+          "no_match": 4,
+          "report": 9,
+          "review": 11
+        },
+        "joint": 18,
+        "action": 18,
+        "exact_evidence": 22,
+        "exact_history": 23,
+        "faithful_quotes": 24,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 3,
+        "unsupported_reports": [],
+        "unnecessary_reviews": [
+          "r01",
+          "r02",
+          "r08",
+          "r21"
+        ],
+        "misses": [
+          "r01",
+          "r02",
+          "r08",
+          "r12",
+          "r19",
+          "r21"
+        ],
+        "matrix": {
+          "no_match -> no_match": 4,
+          "report -> no_match": 2,
+          "report -> report": 3,
+          "report -> review": 4,
+          "review -> review": 11
+        },
+        "families": {
+          "prior": {
+            "n": 24,
+            "correct": 18
+          }
+        }
+      },
+      "veto": {
+        "n": 24,
+        "gold": {
+          "no_match": 4,
+          "report": 9,
+          "review": 11
+        },
+        "joint": 21,
+        "action": 21,
+        "exact_evidence": 22,
+        "exact_history": 23,
+        "faithful_quotes": 24,
+        "all_reported_lines_faithful": true,
+        "supported_reports": 6,
+        "unsupported_reports": [],
+        "unnecessary_reviews": [
+          "r02"
+        ],
+        "misses": [
+          "r02",
+          "r12",
+          "r19"
+        ],
+        "matrix": {
+          "no_match -> no_match": 4,
+          "report -> no_match": 2,
+          "report -> report": 6,
+          "report -> review": 1,
+          "review -> review": 11
+        },
+        "families": {
+          "prior": {
+            "n": 24,
+            "correct": 21
+          }
+        }
+      }
+    }
+  },
+  "pairs": {
+    "new_transfer": {
+      "v2": {
+        "gained": [
+          "transfer-b-02",
+          "transfer-b-04",
+          "transfer-b-06",
+          "transfer-b-07",
+          "transfer-b-08"
+        ],
+        "lost": []
+      },
+      "broad": {
+        "gained": [
+          "transfer-b-02",
+          "transfer-b-04",
+          "transfer-b-06",
+          "transfer-b-08",
+          "transfer-b-14",
+          "transfer-b-22"
+        ],
+        "lost": []
+      },
+      "parameter": {
+        "gained": [
+          "transfer-b-13",
+          "transfer-b-14",
+          "transfer-b-16",
+          "transfer-b-21",
+          "transfer-b-22",
+          "transfer-b-23",
+          "transfer-b-27"
+        ],
+        "lost": [
+          "transfer-b-03",
+          "transfer-b-05",
+          "transfer-b-09",
+          "transfer-b-12"
+        ]
+      }
+    },
+    "first_challenge_after_design": {
+      "v2": {
+        "gained": [
+          "p-8c6c",
+          "p-d0fa",
+          "p-a1a0",
+          "p-a85f",
+          "p-b9f6",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "lost": [
+          "p-c27d",
+          "p-a8da"
+        ]
+      },
+      "broad": {
+        "gained": [
+          "p-8c6c",
+          "p-dbb0",
+          "p-a1a0",
+          "p-3bed",
+          "p-c9d3",
+          "p-a85f",
+          "p-b9f6",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "lost": [
+          "p-c27d",
+          "p-258c",
+          "p-a8da"
+        ]
+      },
+      "parameter": {
+        "gained": [
+          "p-330c",
+          "p-bd55",
+          "p-d0fa",
+          "p-54cb",
+          "p-b9f6",
+          "p-d768",
+          "p-41cf",
+          "p-d325",
+          "p-fac2"
+        ],
+        "lost": [
+          "p-e63f",
+          "p-258c",
+          "p-5ff2"
+        ]
+      }
+    },
+    "historical": {
+      "v2": {
+        "gained": [
+          "r18"
+        ],
+        "lost": []
+      },
+      "broad": {
+        "gained": [
+          "r18"
+        ],
+        "lost": []
+      },
+      "parameter": {
+        "gained": [
+          "r01",
+          "r08",
+          "r21"
+        ],
+        "lost": []
+      }
+    }
+  },
+  "packages": {
+    "v2": {
+      "runtime_sha256": "4f5b1bac0903b097b63dbd16541e3b787d5e724e49e84e3331fdd4a2dc1b175f",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 175789,
+      "package_sha256": "b829ee91b250f15a5b9a1ff1577bec7f483376745845b63be28eb4f84987a3aa"
+    },
+    "broad": {
+      "runtime_sha256": "5468480b5e8824570ecba576e6432bf342cc16d3db83eb192fa54ccdf40021c5",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 176320,
+      "package_sha256": "6d74d1f5d110c7edfd3526d0ef57a16fec0ec18b46a2c29cbb7a119397ec6419"
+    },
+    "parameter": {
+      "runtime_sha256": "e5a1765bfc829a0004a61d67a029ff3863445bccac51445fc3a66231bfbaae0f",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 181174,
+      "package_sha256": "8039d1d11b67100eb746dc9554240ad7add009d410d49380c4e719c2481aee84"
+    },
+    "veto": {
+      "runtime_sha256": "fb2edb1838d208373aa3bb832c2f1a1bc64aa8088675465e045175719a36c073",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 182222,
+      "package_sha256": "ba264a829cc700df385a649317df0130568e7186ec25c8508b8125838e7c8b5f"
+    }
+  },
+  "source_package_parity": true,
+  "project_hashes_unchanged": true
+}

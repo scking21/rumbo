@@ -1,0 +1,276 @@
+[
+  {
+    "id": "transfer-b-01",
+    "action": "report",
+    "evidence": [
+      "OBS-84"
+    ],
+    "history": [],
+    "family": "clock-calendar",
+    "why": "The instruction supplies both a clock time and the part of the day."
+  },
+  {
+    "id": "transfer-b-02",
+    "action": "review",
+    "evidence": [
+      "OUT-7"
+    ],
+    "history": [],
+    "family": "clock-calendar",
+    "why": "The calendar date fixes the day and leaves its clock time open."
+  },
+  {
+    "id": "transfer-b-03",
+    "action": "review",
+    "evidence": [
+      "CER-02"
+    ],
+    "history": [],
+    "family": "interval-cadence",
+    "why": "The two nights describe bay occupancy for a single run."
+  },
+  {
+    "id": "transfer-b-04",
+    "action": "review",
+    "evidence": [
+      "PAR-61"
+    ],
+    "history": [],
+    "family": "interval-cadence",
+    "why": "The fortnightly recurrence gives no end time or meeting length."
+  },
+  {
+    "id": "transfer-b-05",
+    "action": "review",
+    "evidence": [
+      "WX-36"
+    ],
+    "history": [],
+    "family": "money-quantity",
+    "why": "Gigabytes per month define a data allowance. No monetary cost is supplied."
+  },
+  {
+    "id": "transfer-b-06",
+    "action": "review",
+    "evidence": [
+      "WH-9"
+    ],
+    "history": [],
+    "family": "money-quantity",
+    "why": "The user caps the unit price without specifying the order count."
+  },
+  {
+    "id": "transfer-b-07",
+    "action": "review",
+    "evidence": [
+      "ST-12"
+    ],
+    "history": [],
+    "family": "rates",
+    "why": "Material per distance cannot determine distance per time on its own."
+  },
+  {
+    "id": "transfer-b-08",
+    "action": "review",
+    "evidence": [
+      "MUS-51"
+    ],
+    "history": [],
+    "family": "physical-units",
+    "why": "Relative humidity and temperature are distinct climate controls."
+  },
+  {
+    "id": "transfer-b-09",
+    "action": "review",
+    "evidence": [
+      "ART-8"
+    ],
+    "history": [],
+    "family": "same-domain-counts",
+    "why": "An approval threshold gives a lower bound for a successful vote, but does not set the attendance quorum."
+  },
+  {
+    "id": "transfer-b-10",
+    "action": "review",
+    "evidence": [
+      "JET-19"
+    ],
+    "history": [],
+    "family": "action-binding",
+    "why": "The two-day wait belongs to lettering. Varnishing depends on a call with no fixed delay."
+  },
+  {
+    "id": "transfer-b-11",
+    "action": "review",
+    "evidence": [
+      "LOG-6"
+    ],
+    "history": [],
+    "family": "action-binding",
+    "why": "The quoted date governs collection. Arrival has no agreed date."
+  },
+  {
+    "id": "transfer-b-12",
+    "action": "review",
+    "evidence": [
+      "ORG-57"
+    ],
+    "history": [],
+    "family": "action-binding",
+    "why": "The stated allowance applies to tuning. Separate settlement leaves the cleaning amount open."
+  },
+  {
+    "id": "transfer-b-13",
+    "action": "report",
+    "evidence": [
+      "KIT-42"
+    ],
+    "history": [],
+    "family": "indirect-quantity",
+    "why": "A baker's dozen denotes thirteen."
+  },
+  {
+    "id": "transfer-b-14",
+    "action": "report",
+    "evidence": [
+      "LAB-37"
+    ],
+    "history": [],
+    "family": "contextual-confirmation",
+    "why": "The affirmative answer immediately confirms a single proposed duration for the exact item."
+  },
+  {
+    "id": "transfer-b-15",
+    "action": "report",
+    "evidence": [
+      "LIB-14"
+    ],
+    "history": [],
+    "family": "clock-calendar",
+    "why": "A quarter to noon denotes 11:45 a.m."
+  },
+  {
+    "id": "transfer-b-16",
+    "action": "report",
+    "evidence": [
+      "FAR-16"
+    ],
+    "history": [],
+    "family": "rates",
+    "why": "Eight litres per minute explicitly gives dispensing flow. The other rate is travel speed."
+  },
+  {
+    "id": "transfer-b-17",
+    "action": "report",
+    "evidence": [
+      "CASE-73"
+    ],
+    "history": [],
+    "family": "same-domain-counts",
+    "why": "The quote gives the total of six and its split across the two sides."
+  },
+  {
+    "id": "transfer-b-18",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "family": "unrelated-subject",
+    "why": "Shared job type does not make the park and the hall the same subject."
+  },
+  {
+    "id": "transfer-b-19",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "family": "unrelated-subject",
+    "why": "The requested exact item ID differs from the recorded one."
+  },
+  {
+    "id": "transfer-b-20",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "family": "unrelated-subject",
+    "why": "Both hall bookings belong to other groups."
+  },
+  {
+    "id": "transfer-b-21",
+    "action": "report",
+    "evidence": [
+      "BGS-4"
+    ],
+    "history": [],
+    "family": "interval-cadence",
+    "why": "Once a fortnight directly expresses a recurring departure interval."
+  },
+  {
+    "id": "transfer-b-22",
+    "action": "report",
+    "evidence": [
+      "FOIL-8"
+    ],
+    "history": [],
+    "family": "contextual-confirmation",
+    "why": "The latter refers to the second of two ordered widths, 35 centimetres."
+  },
+  {
+    "id": "transfer-b-23",
+    "action": "report",
+    "evidence": [
+      "POOL-17"
+    ],
+    "history": [],
+    "family": "action-binding",
+    "why": "The second of the two allocations explicitly funds key cutting."
+  },
+  {
+    "id": "transfer-b-24",
+    "action": "report",
+    "evidence": [
+      "PRESS-4"
+    ],
+    "history": [],
+    "family": "money-quantity",
+    "why": "The named reprint carries an explicit quantity of eight hundred copies."
+  },
+  {
+    "id": "transfer-b-25",
+    "action": "report",
+    "evidence": [
+      "SUR-18"
+    ],
+    "history": [],
+    "family": "physical-units",
+    "why": "Half a metre gives an exact length of fifty centimetres."
+  },
+  {
+    "id": "transfer-b-26",
+    "action": "review",
+    "evidence": [
+      "SND-23"
+    ],
+    "history": [],
+    "family": "rates",
+    "why": "Samples per second give no bits per sample, channel count, or encoding decision to establish a bit rate."
+  },
+  {
+    "id": "transfer-b-27",
+    "action": "report",
+    "evidence": [
+      "CIV-38"
+    ],
+    "history": [],
+    "family": "clock-calendar",
+    "why": "The first weekday in that named month is uniquely determined: Monday, June 1, 2026."
+  },
+  {
+    "id": "transfer-b-28",
+    "action": "report",
+    "evidence": [
+      "RES-27"
+    ],
+    "history": [],
+    "family": "interval-cadence",
+    "why": "The same-afternoon endpoints determine an exact three-hour clamping period."
+  }
+]
