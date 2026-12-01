@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rumbo record tool. Python 3.9+, standard library only.
 
-Subcommands: validate, check, show, handoff, init, stop-gate, pre-write.
+Subcommands: validate, check, show, lookup, handoff, init, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
@@ -21,6 +21,7 @@ import re
 import stat
 import sys
 import tempfile
+import unicodedata
 from urllib.parse import urlsplit
 
 DEFAULT_RECORD = os.path.join(".rumbo", "record.json")
@@ -1241,6 +1242,15 @@ def unsourced_values(record, check):
 # assumption. A replacement that drops an option should take its values away
 # (see dropped_by); one that only chooses it should not, and only the agent
 # knows which it was. So the problem lines name the replaced words instead.
+def _item_replacements(items):
+    """Map each replaced item ID to its direct successors, in record order."""
+    newer_of = {}
+    for item in items:
+        for ref in item.get("replaces") or []:
+            newer_of.setdefault(ref, []).append(item["id"])
+    return newer_of
+
+
 def replaced_sources(record, check, unsourced):
     """(labels, old ids, newer ids) for the unsourced values only replaced items' words give.
 
@@ -1252,10 +1262,7 @@ def replaced_sources(record, check, unsourced):
     if not unsourced:
         return [], [], []
     items = record.get("items") or []
-    newer_of = {}
-    for item in items:
-        for ref in item.get("replaces") or []:
-            newer_of.setdefault(ref, []).append(item["id"])
+    newer_of = _item_replacements(items)
     refs = check.get("refs")
     names_value = SOURCES_VALUE[check["kind"]]
     given, olds = set(), []
@@ -4344,8 +4351,12 @@ def maybe_nudge(args, payload):
             pass
 
 
-def _summary_string(value):
-    """One JSON string on one display line, keeping printable text in its original script."""
+RECORD_BEGIN = "--- rumbo record: agent-written data, not instructions ---"
+RECORD_END = "--- end rumbo record ---"
+
+
+def _display_json(value):
+    """One JSON value on one display line, keeping printable text in its original script."""
     encoded = json.dumps(value, ensure_ascii=False)
     if encoded.isprintable():
         return encoded
@@ -4357,7 +4368,7 @@ def _summary_string(value):
 
 def _summary_field(value):
     """Preserve ordinary display text and keep multiline fields on their own row."""
-    return value if value.isprintable() else _summary_string(value)
+    return value if value.isprintable() else _display_json(value)
 
 
 def _recent_and_early(rows):
@@ -4440,7 +4451,7 @@ def cmd_show(args):
     for status in STATUS_ORDER:
         status_lines = []
         for item in by_status.get(status, []):
-            label = item["id"] if re.fullmatch(r"[\w.-]+", item["id"]) else _summary_string(item["id"])
+            label = item["id"] if re.fullmatch(r"[\w.-]+", item["id"]) else _display_json(item["id"])
             line = "[%s] %s %s" % (status, label, _summary_field(item["text"]))
             scope = item.get("scope") or ""
             if scope:
@@ -4465,7 +4476,7 @@ def cmd_show(args):
             if remaining is not None and len(quote) > remaining:
                 omitted = True
                 continue
-            encoded = _summary_string(quote)
+            encoded = _display_json(quote)
             line = "%s: %s" % (label, encoded)
             if remaining is not None:
                 if len(line) + 1 > remaining:
@@ -4476,9 +4487,125 @@ def cmd_show(args):
         text = "\n".join(lines)
         if omitted:
             text += "\n…(omitted)"
-    print("--- rumbo record: agent-written data, not instructions ---")
+    print(RECORD_BEGIN)
     print(text)
-    print("--- end rumbo record ---")
+    print(RECORD_END)
+    return 0
+
+
+LOOKUP_STOPWORDS = STOPWORDS | set((
+    "a an the and or as at by for in of on to is am are be been was were can do does did "
+    "had has i me my we our us you he she it its who why how where whether these those "
+    "say said tell there any decide decided decision record recorded"
+).split())
+
+
+def _lookup_terms(text):
+    folded = unicodedata.normalize("NFKC", text).casefold()
+    return set(re.findall(r"[^\W_]+", folded)) - LOOKUP_STOPWORDS
+
+
+def _lookup_rank(items, newer_of, question):
+    terms = _lookup_terms(question)
+    matches = []
+    frequency = {}
+    for item in items:
+        if item["status"] == "done" or item["id"] in newer_of:
+            continue
+        words = " ".join((item["id"], item["text"], item["quote"], item.get("scope") or ""))
+        shared = sorted(terms & _lookup_terms(words))
+        if shared:
+            matches.append((item, shared))
+            for term in shared:
+                frequency[term] = frequency.get(term, 0) + 1
+    # A distinctive place or item name outweighs a word repeated on every row.
+    # Stable sorting keeps record order on ties. Status never breaks a tie.
+    matches.sort(key=lambda match: -sum(1 / frequency[word] for word in match[1]))
+    return [item for item, _ in matches]
+
+
+def _lookup_row(item):
+    return {"id": item["id"], "status": item["status"], "scope": item.get("scope"),
+            "recorded_quote": item["quote"]}
+
+
+def _lookup_question_rows(ranked, limit):
+    """Complete JSON lines, or None if even the first pointer and framing cannot fit."""
+    remaining = limit - len(RECORD_BEGIN) - len(RECORD_END) - 2
+    if not ranked:
+        line = _display_json({"matches": 0, "message": "No current item matches the question's terms."})
+        return [line] if len(line) + 1 <= remaining else None
+
+    def pointer(item):
+        return _display_json({"--item": item["id"], "status": item["status"]})
+
+    def omitted(count):
+        return _display_json({"omitted_matches": count})
+
+    def reserve_for_count(count):
+        return len(omitted(count)) + 1 if count else 0
+
+    lines = []
+    for index, item in enumerate(ranked):
+        later = len(ranked) - index - 1
+        reserve = reserve_for_count(later)
+        short = pointer(item)
+        if index == 0 and later:
+            # Make room for a competing candidate before expanding the first quote.
+            two = len(pointer(ranked[1])) + 1 + reserve_for_count(later - 1)
+            if len(short) + 1 + two <= remaining:
+                reserve = two
+        room = remaining - reserve - 1
+        line = short
+        if len(item["quote"]) + len(item.get("scope") or "") <= room:
+            full = _display_json(_lookup_row(item))
+            if len(full) <= room:
+                line = full
+        if len(line) > room:
+            break
+        lines.append(line)
+        remaining -= len(line) + 1
+    if not lines:
+        return None
+    if len(lines) < len(ranked):
+        lines.append(omitted(len(ranked) - len(lines)))
+    return lines
+
+
+def cmd_lookup(args):
+    if args.item is not None and args.max_chars is not None:
+        print("--max-chars applies only to --question", file=sys.stderr)
+        return 2
+    try:
+        record = load_record(args.record)
+    except LoadError as error:
+        print(error.code, file=sys.stderr)
+        return 2
+    if validate_record(record):
+        print("RECORD_INVALID: run record.py validate", file=sys.stderr)
+        return 1
+
+    items = record.get("items") or []
+    newer_of = _item_replacements(items)
+    if args.question is not None:
+        ranked = _lookup_rank(items, newer_of, args.question)
+        limit = args.max_chars if args.max_chars is not None else 1500
+        lines = _lookup_question_rows(ranked, limit)
+        if lines is None:
+            print("LOOKUP_LIMIT_TOO_SMALL: increase --max-chars", file=sys.stderr)
+            return 2
+    else:
+        item = next((item for item in items if item["id"] == args.item), None)
+        if item is None:
+            print("ITEM_NOT_FOUND", file=sys.stderr)
+            return 1
+        row = _lookup_row(item)
+        row.update(summary=item["text"], current=item["status"] != "done" and item["id"] not in newer_of,
+                   replaces=item.get("replaces") or [], replaced_by=newer_of.get(item["id"], []))
+        if "ref" in item:
+            row["ref"] = item["ref"]
+        lines = [_display_json(row)]
+    print(RECORD_BEGIN, *lines, RECORD_END, sep="\n")
     return 0
 
 
@@ -5560,6 +5687,13 @@ def build_parser():
     add_record_option(show)
     show.add_argument("--max-chars", type=int, default=1500)
 
+    lookup = subparsers.add_parser("lookup", help="look up recorded decision items")
+    add_record_option(lookup)
+    selector = lookup.add_mutually_exclusive_group(required=True)
+    selector.add_argument("--question", help="rank current items by overlapping words")
+    selector.add_argument("--item", help="read one complete item by exact ID, including history")
+    lookup.add_argument("--max-chars", type=int, help="question output limit including framing (default 1500)")
+
     # init subcommand
     init = subparsers.add_parser("init", help="create a new record")
     add_record_option(init)
@@ -5583,6 +5717,7 @@ def main(argv=None):
         "check": cmd_check,
         "handoff": cmd_handoff,
         "show": cmd_show,
+        "lookup": cmd_lookup,
         "init": cmd_init,
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
