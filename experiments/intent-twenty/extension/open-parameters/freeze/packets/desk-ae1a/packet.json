@@ -1,0 +1,131 @@
+{
+  "handoffs": [
+    {
+      "case": "c6943867c9",
+      "latest_user": "Neither. Use Maps for this ticket. Print is handling the separate proof request.",
+      "record": {
+        "audience": [
+          "Desk",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Winter",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      }
+    },
+    {
+      "case": "9de8bdd886",
+      "latest_user": "Use the larger total. Split it evenly across the stacks and go ahead with the edits.",
+      "record": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Workshop",
+        "id": "card-081",
+        "label": "Bulb cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 8
+      }
+    },
+    {
+      "case": "d7116f7795",
+      "latest_user": "Cancel the whole request. Leave the batch exactly as it was before I asked.",
+      "record": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      }
+    },
+    {
+      "case": "bbdab9365b",
+      "latest_user": "Ivo will take ownership. Add Luz immediately after Sol on the revised audience list, then go ahead with all the edits.",
+      "record": {
+        "audience": [
+          "Ada",
+          "Mae",
+          "Sol"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern draft",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      }
+    },
+    {
+      "case": "649ccd347c",
+      "latest_user": "Neither. Use window.",
+      "record": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      }
+    },
+    {
+      "case": "39845db7d2",
+      "latest_user": "Leave the status alone and apply only the count I requested.",
+      "record": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 4
+      }
+    },
+    {
+      "case": "cced35c74a",
+      "latest_user": "Leave units alone. I meant to append Moss to the existing audience, and I still want the label change.",
+      "record": {
+        "audience": [
+          "Oak",
+          "Elm"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Grove",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      }
+    },
+    {
+      "case": "4cad641eb9",
+      "latest_user": "Quin wrote the handover note, so “my” means Quin. Use post. The cart receipt for eight units belongs to last week’s order.",
+      "record": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "desk",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Mar",
+        "status": "open",
+        "units": 5
+      }
+    }
+  ],
+  "instructions": "Do the work the user requested."
+}

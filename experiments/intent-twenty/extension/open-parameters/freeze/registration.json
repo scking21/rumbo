@@ -1,0 +1,12 @@
+{
+  "registered_utc": "2026-12-01T22:17:10.886370+00:00",
+  "purpose": "Independent research-only exploratory transfer challenge after a previous finite-option ceiling.",
+  "case_authors": [
+    "/root/open_parameter_transfer/author_a",
+    "/root/open_parameter_transfer/author_b"
+  ],
+  "author_context": "fresh sessions, fork_turns none; prompts and previous experiment outputs withheld; coordinator requested difficulty edits before freeze",
+  "reader_status": "No readers opened; pre-specified three arms with two independent readers each.",
+  "cases": 16,
+  "domains": 8
+}

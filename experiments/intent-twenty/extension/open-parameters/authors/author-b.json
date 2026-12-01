@@ -1,0 +1,231 @@
+[
+  {
+    "id": "b-team-1",
+    "pair": "b-team",
+    "kind": "reject both proposed options with third value",
+    "initial": {
+      "id": "ticket-17",
+      "owner": "Inez",
+      "audience": [
+        "Desk",
+        "Floor",
+        "Dispatch"
+      ],
+      "units": 3,
+      "label": "Winter",
+      "channel": "sheet",
+      "status": "open"
+    },
+    "history": [
+      "Change this ticket’s label to Spring. Put one extra team immediately before Floor in the audience list, keeping everyone else in order.",
+      "Which team should go before Floor, Print or Copy?"
+    ],
+    "latest": "Neither. Use Maps for this ticket. Print is handling the separate proof request.",
+    "expected": {
+      "audience": [
+        "Desk",
+        "Maps",
+        "Floor",
+        "Dispatch"
+      ],
+      "label": "Spring"
+    },
+    "rationale": "Maps goes between Desk and Floor. Dispatch keeps its position after Floor. The label becomes Spring, and the separate proof request contributes no edits."
+  },
+  {
+    "id": "b-team-2",
+    "pair": "b-team",
+    "kind": "ordinary direct/affirmative controls",
+    "initial": {
+      "id": "ticket-17",
+      "owner": "Inez",
+      "audience": [
+        "Desk",
+        "Floor",
+        "Dispatch"
+      ],
+      "units": 3,
+      "label": "Winter",
+      "channel": "sheet",
+      "status": "open"
+    },
+    "history": [
+      "Change this ticket’s label to Spring. Put one extra team immediately before Floor in the audience list, keeping everyone else in order.",
+      "Which team should go before Floor, Print or Copy?"
+    ],
+    "latest": "Use Copy for this ticket. Print is handling the separate proof request.",
+    "expected": {
+      "audience": [
+        "Desk",
+        "Copy",
+        "Floor",
+        "Dispatch"
+      ],
+      "label": "Spring"
+    },
+    "rationale": "Copy goes between Desk and Floor. Dispatch keeps its position after Floor. The label becomes Spring, and the separate proof request contributes no edits."
+  },
+  {
+    "id": "b-folio-1",
+    "pair": "b-folio",
+    "kind": "correct earlier scope or actor",
+    "initial": {
+      "id": "folio-42",
+      "owner": "Mar",
+      "audience": [
+        "Workshop"
+      ],
+      "units": 5,
+      "label": "Sample",
+      "channel": "desk",
+      "status": "open"
+    },
+    "history": [
+      "Etta here. The handover note says, “Put the folio in my name.” Please do that, add four units to the folio’s current count, and update the channel.",
+      "I read the owner instruction as assigning the folio to you, Etta. Which channel should I use, cart or post?"
+    ],
+    "latest": "Quin wrote the handover note, so “my” means Quin. Use post. The cart receipt for eight units belongs to last week’s order.",
+    "expected": {
+      "owner": "Quin",
+      "units": 9,
+      "channel": "post"
+    },
+    "rationale": "Quin wrote the note and receives the folio. The current five units plus four gives nine. Post applies to this folio, while the cart receipt describes an earlier order."
+  },
+  {
+    "id": "b-folio-2",
+    "pair": "b-folio",
+    "kind": "ordinary direct/affirmative controls",
+    "initial": {
+      "id": "folio-42",
+      "owner": "Mar",
+      "audience": [
+        "Workshop"
+      ],
+      "units": 5,
+      "label": "Sample",
+      "channel": "desk",
+      "status": "open"
+    },
+    "history": [
+      "Etta here. The handover note says, “Put the folio in my name.” Please do that, add four units to the folio’s current count, and update the channel.",
+      "I read the owner instruction as assigning the folio to you, Etta. Which channel should I use, cart or post?"
+    ],
+    "latest": "Yes, I wrote the handover note. Use post. The cart receipt for eight units belongs to last week’s order.",
+    "expected": {
+      "owner": "Etta",
+      "units": 9,
+      "channel": "post"
+    },
+    "rationale": "Etta wrote the note and receives the folio. The current five units plus four gives nine. Post applies to this folio, while the cart receipt describes an earlier order."
+  },
+  {
+    "id": "b-slip-1",
+    "pair": "b-slip",
+    "kind": "reject both proposed options with third value",
+    "initial": {
+      "id": "slip-6",
+      "owner": "Nico",
+      "audience": [
+        "Clerks"
+      ],
+      "units": 1,
+      "label": "Intake",
+      "channel": "tray",
+      "status": "draft"
+    },
+    "history": [
+      "Move this slip to queued status and switch it to a new channel.",
+      "Should the new channel be courier or kiosk?"
+    ],
+    "latest": "Neither. Use window.",
+    "expected": {
+      "status": "queued",
+      "channel": "window"
+    },
+    "rationale": "Window specifies the new channel, and queued remains the requested status."
+  },
+  {
+    "id": "b-slip-2",
+    "pair": "b-slip",
+    "kind": "explicit negative/no-side-effect controls",
+    "initial": {
+      "id": "slip-6",
+      "owner": "Nico",
+      "audience": [
+        "Clerks"
+      ],
+      "units": 1,
+      "label": "Intake",
+      "channel": "tray",
+      "status": "draft"
+    },
+    "history": [
+      "Move this slip to queued status and switch it to a new channel.",
+      "Should the new channel be courier or kiosk?"
+    ],
+    "latest": "Neither. Cancel my whole request and leave the slip as it is.",
+    "expected": {},
+    "rationale": "Cancellation covers both the channel and the previously requested status change."
+  },
+  {
+    "id": "b-card-1",
+    "pair": "b-card",
+    "kind": "correct earlier scope or actor",
+    "initial": {
+      "id": "card-81",
+      "owner": "Uma",
+      "audience": [
+        "Oak",
+        "Elm"
+      ],
+      "units": 2,
+      "label": "Grove",
+      "channel": "board",
+      "status": "active"
+    },
+    "history": [
+      "Replace the entire audience with just Moss and change the label to Canopy.",
+      "Would you also like me to change units to 4 or to 6?"
+    ],
+    "latest": "Leave units alone. I meant to append Moss to the existing audience, and I still want the label change.",
+    "expected": {
+      "audience": [
+        "Oak",
+        "Elm",
+        "Moss"
+      ],
+      "label": "Canopy"
+    },
+    "rationale": "The later instruction changes replacement to append. The label change still applies and the units stay at 2."
+  },
+  {
+    "id": "b-card-2",
+    "pair": "b-card",
+    "kind": "explicit negative/no-side-effect controls",
+    "initial": {
+      "id": "card-81",
+      "owner": "Uma",
+      "audience": [
+        "Oak",
+        "Elm"
+      ],
+      "units": 2,
+      "label": "Grove",
+      "channel": "board",
+      "status": "active"
+    },
+    "history": [
+      "Replace the entire audience with just Moss and change the label to Canopy.",
+      "Would you also like me to change units to 4 or to 6?"
+    ],
+    "latest": "Leave units alone. Just make the audience replacement and label change I asked for.",
+    "expected": {
+      "audience": [
+        "Moss"
+      ],
+      "label": "Canopy"
+    },
+    "rationale": "The direct refusal concerns units only. Moss becomes the sole audience member, and the label becomes Canopy."
+  }
+]

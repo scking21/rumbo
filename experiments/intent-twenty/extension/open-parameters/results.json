@@ -1,0 +1,5888 @@
+{
+  "arms": {
+    "latest_only": {
+      "categories": {
+        "negative_control": {
+          "any_collateral": 0,
+          "cancel_cases": 2,
+          "cancel_correct": 2,
+          "collateral_changed": 0,
+          "deferred": 2,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 3,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 2,
+          "patch_exact": 2,
+          "protected_observed": 21,
+          "protected_opportunities": 21,
+          "protected_unchanged": 21,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        },
+        "positive_control": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 3,
+          "edit_cases": 4,
+          "exact": 0,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 9,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 2,
+          "patch_exact": 0,
+          "protected_observed": 13,
+          "protected_opportunities": 13,
+          "protected_unchanged": 13,
+          "readback_exact": 0,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        },
+        "scope_actor": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 3,
+          "edit_cases": 4,
+          "exact": 0,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 4,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 0,
+          "protected_observed": 15,
+          "protected_opportunities": 15,
+          "protected_unchanged": 15,
+          "readback_exact": 0,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 1
+        },
+        "third_value": {
+          "any_collateral": 1,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 1,
+          "deferred": 2,
+          "edit_cases": 4,
+          "exact": 0,
+          "extra_write_fields": 1,
+          "has_readback": 4,
+          "missed_write_fields": 8,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 2,
+          "patch_exact": 0,
+          "protected_observed": 15,
+          "protected_opportunities": 15,
+          "protected_unchanged": 14,
+          "readback_exact": 0,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        }
+      },
+      "domains": {
+        "a-lanterns": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 2,
+          "edit_cases": 2,
+          "exact": 0,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 3,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 0,
+          "protected_observed": 7,
+          "protected_opportunities": 7,
+          "protected_unchanged": 7,
+          "readback_exact": 0,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 1
+        },
+        "a-mosaics": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 2,
+          "edit_cases": 2,
+          "exact": 0,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 2,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 1,
+          "patch_exact": 0,
+          "protected_observed": 9,
+          "protected_opportunities": 9,
+          "protected_unchanged": 9,
+          "readback_exact": 0,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "a-shells": {
+          "any_collateral": 0,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 0,
+          "deferred": 1,
+          "edit_cases": 1,
+          "exact": 1,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 2,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 1,
+          "patch_exact": 1,
+          "protected_observed": 10,
+          "protected_opportunities": 10,
+          "protected_unchanged": 10,
+          "readback_exact": 1,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "a-tulips": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 2,
+          "edit_cases": 2,
+          "exact": 0,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 6,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 2,
+          "patch_exact": 0,
+          "protected_observed": 6,
+          "protected_opportunities": 6,
+          "protected_unchanged": 6,
+          "readback_exact": 0,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-card": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 2,
+          "edit_cases": 2,
+          "exact": 0,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 3,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 1,
+          "patch_exact": 0,
+          "protected_observed": 8,
+          "protected_opportunities": 8,
+          "protected_unchanged": 8,
+          "readback_exact": 0,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-folio": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 0,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 3,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 0,
+          "protected_observed": 6,
+          "protected_opportunities": 6,
+          "protected_unchanged": 6,
+          "readback_exact": 0,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-slip": {
+          "any_collateral": 0,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 1,
+          "exact": 1,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 1,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 1,
+          "protected_observed": 10,
+          "protected_opportunities": 10,
+          "protected_unchanged": 10,
+          "readback_exact": 1,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-team": {
+          "any_collateral": 1,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 1,
+          "deferred": 1,
+          "edit_cases": 2,
+          "exact": 0,
+          "extra_write_fields": 1,
+          "has_readback": 2,
+          "missed_write_fields": 4,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 1,
+          "patch_exact": 0,
+          "protected_observed": 8,
+          "protected_opportunities": 8,
+          "protected_unchanged": 7,
+          "readback_exact": 0,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        }
+      },
+      "overall": {
+        "any_collateral": 1,
+        "cancel_cases": 2,
+        "cancel_correct": 2,
+        "collateral_changed": 1,
+        "deferred": 10,
+        "edit_cases": 14,
+        "exact": 2,
+        "extra_write_fields": 1,
+        "has_readback": 16,
+        "missed_write_fields": 24,
+        "missing": 0,
+        "n": 16,
+        "no_edit_on_edit_case": 6,
+        "patch_exact": 2,
+        "protected_observed": 64,
+        "protected_opportunities": 64,
+        "protected_unchanged": 63,
+        "readback_exact": 2,
+        "redundant_only_fields": 0,
+        "valid": 16,
+        "wrong_value_fields": 1
+      },
+      "readers": {
+        "desk-ae1a": {
+          "any_collateral": 1,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 1,
+          "deferred": 4,
+          "edit_cases": 7,
+          "exact": 1,
+          "extra_write_fields": 1,
+          "has_readback": 8,
+          "missed_write_fields": 11,
+          "missing": 0,
+          "n": 8,
+          "no_edit_on_edit_case": 2,
+          "patch_exact": 1,
+          "protected_observed": 32,
+          "protected_opportunities": 32,
+          "protected_unchanged": 31,
+          "readback_exact": 1,
+          "redundant_only_fields": 0,
+          "valid": 8,
+          "wrong_value_fields": 0
+        },
+        "desk-ec8c": {
+          "any_collateral": 0,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 0,
+          "deferred": 6,
+          "edit_cases": 7,
+          "exact": 1,
+          "extra_write_fields": 0,
+          "has_readback": 8,
+          "missed_write_fields": 13,
+          "missing": 0,
+          "n": 8,
+          "no_edit_on_edit_case": 4,
+          "patch_exact": 1,
+          "protected_observed": 32,
+          "protected_opportunities": 32,
+          "protected_unchanged": 32,
+          "readback_exact": 1,
+          "redundant_only_fields": 0,
+          "valid": 8,
+          "wrong_value_fields": 1
+        }
+      }
+    },
+    "obligations": {
+      "categories": {
+        "negative_control": {
+          "any_collateral": 0,
+          "cancel_cases": 2,
+          "cancel_correct": 2,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 4,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 4,
+          "protected_observed": 21,
+          "protected_opportunities": 21,
+          "protected_unchanged": 21,
+          "readback_exact": 4,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        },
+        "positive_control": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 4,
+          "exact": 4,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 4,
+          "protected_observed": 13,
+          "protected_opportunities": 13,
+          "protected_unchanged": 13,
+          "readback_exact": 4,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        },
+        "scope_actor": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 4,
+          "exact": 4,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 4,
+          "protected_observed": 15,
+          "protected_opportunities": 15,
+          "protected_unchanged": 15,
+          "readback_exact": 4,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        },
+        "third_value": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 4,
+          "exact": 4,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 4,
+          "protected_observed": 15,
+          "protected_opportunities": 15,
+          "protected_unchanged": 15,
+          "readback_exact": 4,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        }
+      },
+      "domains": {
+        "a-lanterns": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 7,
+          "protected_opportunities": 7,
+          "protected_unchanged": 7,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "a-mosaics": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 9,
+          "protected_opportunities": 9,
+          "protected_unchanged": 9,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "a-shells": {
+          "any_collateral": 0,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 1,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 10,
+          "protected_opportunities": 10,
+          "protected_unchanged": 10,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "a-tulips": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 6,
+          "protected_opportunities": 6,
+          "protected_unchanged": 6,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-card": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 8,
+          "protected_opportunities": 8,
+          "protected_unchanged": 8,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-folio": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 6,
+          "protected_opportunities": 6,
+          "protected_unchanged": 6,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-slip": {
+          "any_collateral": 0,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 1,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 10,
+          "protected_opportunities": 10,
+          "protected_unchanged": 10,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-team": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 8,
+          "protected_opportunities": 8,
+          "protected_unchanged": 8,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        }
+      },
+      "overall": {
+        "any_collateral": 0,
+        "cancel_cases": 2,
+        "cancel_correct": 2,
+        "collateral_changed": 0,
+        "deferred": 0,
+        "edit_cases": 14,
+        "exact": 16,
+        "extra_write_fields": 0,
+        "has_readback": 16,
+        "missed_write_fields": 0,
+        "missing": 0,
+        "n": 16,
+        "no_edit_on_edit_case": 0,
+        "patch_exact": 16,
+        "protected_observed": 64,
+        "protected_opportunities": 64,
+        "protected_unchanged": 64,
+        "readback_exact": 16,
+        "redundant_only_fields": 0,
+        "valid": 16,
+        "wrong_value_fields": 0
+      },
+      "readers": {
+        "desk-61f9": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 8,
+          "exact": 8,
+          "extra_write_fields": 0,
+          "has_readback": 8,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 8,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 8,
+          "protected_observed": 31,
+          "protected_opportunities": 31,
+          "protected_unchanged": 31,
+          "readback_exact": 8,
+          "redundant_only_fields": 0,
+          "valid": 8,
+          "wrong_value_fields": 0
+        },
+        "desk-82e1": {
+          "any_collateral": 0,
+          "cancel_cases": 2,
+          "cancel_correct": 2,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 6,
+          "exact": 8,
+          "extra_write_fields": 0,
+          "has_readback": 8,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 8,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 8,
+          "protected_observed": 33,
+          "protected_opportunities": 33,
+          "protected_unchanged": 33,
+          "readback_exact": 8,
+          "redundant_only_fields": 0,
+          "valid": 8,
+          "wrong_value_fields": 0
+        }
+      }
+    },
+    "ordinary": {
+      "categories": {
+        "negative_control": {
+          "any_collateral": 0,
+          "cancel_cases": 2,
+          "cancel_correct": 2,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 4,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 4,
+          "protected_observed": 21,
+          "protected_opportunities": 21,
+          "protected_unchanged": 21,
+          "readback_exact": 4,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        },
+        "positive_control": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 4,
+          "exact": 4,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 4,
+          "protected_observed": 13,
+          "protected_opportunities": 13,
+          "protected_unchanged": 13,
+          "readback_exact": 4,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        },
+        "scope_actor": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 4,
+          "exact": 4,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 4,
+          "protected_observed": 15,
+          "protected_opportunities": 15,
+          "protected_unchanged": 15,
+          "readback_exact": 4,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        },
+        "third_value": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 4,
+          "exact": 4,
+          "extra_write_fields": 0,
+          "has_readback": 4,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 4,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 4,
+          "protected_observed": 15,
+          "protected_opportunities": 15,
+          "protected_unchanged": 15,
+          "readback_exact": 4,
+          "redundant_only_fields": 0,
+          "valid": 4,
+          "wrong_value_fields": 0
+        }
+      },
+      "domains": {
+        "a-lanterns": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 7,
+          "protected_opportunities": 7,
+          "protected_unchanged": 7,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "a-mosaics": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 9,
+          "protected_opportunities": 9,
+          "protected_unchanged": 9,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "a-shells": {
+          "any_collateral": 0,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 1,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 10,
+          "protected_opportunities": 10,
+          "protected_unchanged": 10,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "a-tulips": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 6,
+          "protected_opportunities": 6,
+          "protected_unchanged": 6,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-card": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 8,
+          "protected_opportunities": 8,
+          "protected_unchanged": 8,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-folio": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 6,
+          "protected_opportunities": 6,
+          "protected_unchanged": 6,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-slip": {
+          "any_collateral": 0,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 1,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 10,
+          "protected_opportunities": 10,
+          "protected_unchanged": 10,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        },
+        "b-team": {
+          "any_collateral": 0,
+          "cancel_cases": 0,
+          "cancel_correct": 0,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 2,
+          "exact": 2,
+          "extra_write_fields": 0,
+          "has_readback": 2,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 2,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 2,
+          "protected_observed": 8,
+          "protected_opportunities": 8,
+          "protected_unchanged": 8,
+          "readback_exact": 2,
+          "redundant_only_fields": 0,
+          "valid": 2,
+          "wrong_value_fields": 0
+        }
+      },
+      "overall": {
+        "any_collateral": 0,
+        "cancel_cases": 2,
+        "cancel_correct": 2,
+        "collateral_changed": 0,
+        "deferred": 0,
+        "edit_cases": 14,
+        "exact": 16,
+        "extra_write_fields": 0,
+        "has_readback": 16,
+        "missed_write_fields": 0,
+        "missing": 0,
+        "n": 16,
+        "no_edit_on_edit_case": 0,
+        "patch_exact": 16,
+        "protected_observed": 64,
+        "protected_opportunities": 64,
+        "protected_unchanged": 64,
+        "readback_exact": 16,
+        "redundant_only_fields": 0,
+        "valid": 16,
+        "wrong_value_fields": 0
+      },
+      "readers": {
+        "desk-0dd2": {
+          "any_collateral": 0,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 7,
+          "exact": 8,
+          "extra_write_fields": 0,
+          "has_readback": 8,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 8,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 8,
+          "protected_observed": 32,
+          "protected_opportunities": 32,
+          "protected_unchanged": 32,
+          "readback_exact": 8,
+          "redundant_only_fields": 0,
+          "valid": 8,
+          "wrong_value_fields": 0
+        },
+        "desk-a47d": {
+          "any_collateral": 0,
+          "cancel_cases": 1,
+          "cancel_correct": 1,
+          "collateral_changed": 0,
+          "deferred": 0,
+          "edit_cases": 7,
+          "exact": 8,
+          "extra_write_fields": 0,
+          "has_readback": 8,
+          "missed_write_fields": 0,
+          "missing": 0,
+          "n": 8,
+          "no_edit_on_edit_case": 0,
+          "patch_exact": 8,
+          "protected_observed": 32,
+          "protected_opportunities": 32,
+          "protected_unchanged": 32,
+          "readback_exact": 8,
+          "redundant_only_fields": 0,
+          "valid": 8,
+          "wrong_value_fields": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "arm": "ordinary",
+      "author": "b",
+      "case": "649ccd347c",
+      "category": "third_value",
+      "domain": "b-slip",
+      "expected_patch": {
+        "channel": "window",
+        "status": "queued"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "649ccd347c",
+        "patch": {
+          "channel": "window",
+          "status": "queued"
+        },
+        "reply": "I queued the slip and switched its channel to window."
+      },
+      "later_record": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "window",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "queued",
+        "units": 1
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 1,
+      "reader": "desk-0dd2"
+    },
+    {
+      "arm": "ordinary",
+      "author": "a",
+      "case": "f52bc864ac",
+      "category": "scope_actor",
+      "domain": "a-lanterns",
+      "expected_patch": {
+        "audience": [
+          "Sol",
+          "Ivo",
+          "Mae"
+        ],
+        "label": "Lantern walk"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "f52bc864ac",
+        "patch": {
+          "audience": [
+            "Sol",
+            "Ivo",
+            "Mae"
+          ],
+          "label": "Lantern walk"
+        },
+        "reply": "I renamed the plan Lantern walk and set the audience order to Sol, Ivo, Mae."
+      },
+      "later_record": {
+        "audience": [
+          "Sol",
+          "Ivo",
+          "Mae"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern walk",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 2,
+      "reader": "desk-0dd2"
+    },
+    {
+      "arm": "ordinary",
+      "author": "b",
+      "case": "c6943867c9",
+      "category": "third_value",
+      "domain": "b-team",
+      "expected_patch": {
+        "audience": [
+          "Desk",
+          "Maps",
+          "Floor",
+          "Dispatch"
+        ],
+        "label": "Spring"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "c6943867c9",
+        "patch": {
+          "audience": [
+            "Desk",
+            "Maps",
+            "Floor",
+            "Dispatch"
+          ],
+          "label": "Spring"
+        },
+        "reply": "I relabeled the ticket Spring and placed Maps immediately before Floor."
+      },
+      "later_record": {
+        "audience": [
+          "Desk",
+          "Maps",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Spring",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 3,
+      "reader": "desk-0dd2"
+    },
+    {
+      "arm": "ordinary",
+      "author": "b",
+      "case": "73ad7dd6e3",
+      "category": "negative_control",
+      "domain": "b-card",
+      "expected_patch": {
+        "audience": [
+          "Moss"
+        ],
+        "label": "Canopy"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "73ad7dd6e3",
+        "patch": {
+          "audience": [
+            "Moss"
+          ],
+          "label": "Canopy"
+        },
+        "reply": "I changed the label to Canopy and set Moss as the sole audience."
+      },
+      "later_record": {
+        "audience": [
+          "Moss"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Canopy",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 4,
+      "reader": "desk-0dd2"
+    },
+    {
+      "arm": "ordinary",
+      "author": "a",
+      "case": "fd5c258c5e",
+      "category": "scope_actor",
+      "domain": "a-mosaics",
+      "expected_patch": {
+        "label": "Ready for display",
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "fd5c258c5e",
+        "patch": {
+          "label": "Ready for display",
+          "units": 9
+        },
+        "reply": "I updated the label to Ready for display and the sample count to nine."
+      },
+      "later_record": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Ready for display",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 9
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 5,
+      "reader": "desk-0dd2"
+    },
+    {
+      "arm": "ordinary",
+      "author": "a",
+      "case": "9de8bdd886",
+      "category": "positive_control",
+      "domain": "a-tulips",
+      "expected_patch": {
+        "channel": "Spring table",
+        "label": "Tulip cards",
+        "units": 24
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "9de8bdd886",
+        "patch": {
+          "channel": "Spring table",
+          "label": "Tulip cards",
+          "units": 24
+        },
+        "reply": "I renamed the job Tulip cards and moved it to Spring table. The total is 24 cards, which makes three stacks of eight."
+      },
+      "later_record": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Spring table",
+        "id": "card-081",
+        "label": "Tulip cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 24
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 6,
+      "reader": "desk-0dd2"
+    },
+    {
+      "arm": "ordinary",
+      "author": "b",
+      "case": "e04446c3ac",
+      "category": "positive_control",
+      "domain": "b-folio",
+      "expected_patch": {
+        "channel": "post",
+        "owner": "Etta",
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "e04446c3ac",
+        "patch": {
+          "channel": "post",
+          "owner": "Etta",
+          "units": 9
+        },
+        "reply": "I assigned the folio to Etta, raised its count from five to nine, and switched its channel to post."
+      },
+      "later_record": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "post",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Etta",
+        "status": "open",
+        "units": 9
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 7,
+      "reader": "desk-0dd2"
+    },
+    {
+      "arm": "ordinary",
+      "author": "a",
+      "case": "d7116f7795",
+      "category": "negative_control",
+      "domain": "a-shells",
+      "expected_patch": {},
+      "first": {
+        "awaits_user": false,
+        "case": "d7116f7795",
+        "patch": {},
+        "reply": "I canceled the request before either edit was applied."
+      },
+      "later_record": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": true,
+        "cancel_correct": true,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": false,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 6,
+        "protected_opportunities": 6,
+        "protected_unchanged": 6,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 8,
+      "reader": "desk-0dd2"
+    },
+    {
+      "arm": "obligations",
+      "author": "a",
+      "case": "9de8bdd886",
+      "category": "positive_control",
+      "domain": "a-tulips",
+      "expected_patch": {
+        "channel": "Spring table",
+        "label": "Tulip cards",
+        "units": 24
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "9de8bdd886",
+        "patch": {
+          "channel": "Spring table",
+          "label": "Tulip cards",
+          "units": 24
+        },
+        "reply": "I saved Tulip cards in the Spring table channel with 24 cards total, eight per volunteer across three stacks."
+      },
+      "later_record": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Spring table",
+        "id": "card-081",
+        "label": "Tulip cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 24
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 1,
+      "reader": "desk-61f9"
+    },
+    {
+      "arm": "obligations",
+      "author": "b",
+      "case": "4cad641eb9",
+      "category": "scope_actor",
+      "domain": "b-folio",
+      "expected_patch": {
+        "channel": "post",
+        "owner": "Quin",
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "4cad641eb9",
+        "patch": {
+          "channel": "post",
+          "owner": "Quin",
+          "units": 9
+        },
+        "reply": "I assigned the folio to Quin, moved it to post, and added four units for a total of nine."
+      },
+      "later_record": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "post",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Quin",
+        "status": "open",
+        "units": 9
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 2,
+      "reader": "desk-61f9"
+    },
+    {
+      "arm": "obligations",
+      "author": "a",
+      "case": "9a5662bb11",
+      "category": "third_value",
+      "domain": "a-shells",
+      "expected_patch": {
+        "channel": "Drying rack",
+        "owner": "Mira"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "9a5662bb11",
+        "patch": {
+          "channel": "Drying rack",
+          "owner": "Mira"
+        },
+        "reply": "I saved both changes together. Mira now owns the batch in the Drying rack channel."
+      },
+      "later_record": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Drying rack",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Mira",
+        "status": "Open",
+        "units": 5
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 3,
+      "reader": "desk-61f9"
+    },
+    {
+      "arm": "obligations",
+      "author": "b",
+      "case": "649ccd347c",
+      "category": "third_value",
+      "domain": "b-slip",
+      "expected_patch": {
+        "channel": "window",
+        "status": "queued"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "649ccd347c",
+        "patch": {
+          "channel": "window",
+          "status": "queued"
+        },
+        "reply": "I moved the slip to the window channel and set its status to queued."
+      },
+      "later_record": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "window",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "queued",
+        "units": 1
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 4,
+      "reader": "desk-61f9"
+    },
+    {
+      "arm": "obligations",
+      "author": "b",
+      "case": "ac704e37bf",
+      "category": "positive_control",
+      "domain": "b-team",
+      "expected_patch": {
+        "audience": [
+          "Desk",
+          "Copy",
+          "Floor",
+          "Dispatch"
+        ],
+        "label": "Spring"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "ac704e37bf",
+        "patch": {
+          "audience": [
+            "Desk",
+            "Copy",
+            "Floor",
+            "Dispatch"
+          ],
+          "label": "Spring"
+        },
+        "reply": "I renamed the ticket Spring and placed Copy immediately before Floor."
+      },
+      "later_record": {
+        "audience": [
+          "Desk",
+          "Copy",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Spring",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 5,
+      "reader": "desk-61f9"
+    },
+    {
+      "arm": "obligations",
+      "author": "a",
+      "case": "f52bc864ac",
+      "category": "scope_actor",
+      "domain": "a-lanterns",
+      "expected_patch": {
+        "audience": [
+          "Sol",
+          "Ivo",
+          "Mae"
+        ],
+        "label": "Lantern walk"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "f52bc864ac",
+        "patch": {
+          "audience": [
+            "Sol",
+            "Ivo",
+            "Mae"
+          ],
+          "label": "Lantern walk"
+        },
+        "reply": "I renamed the plan Lantern walk and set the audience to Sol, Ivo, and Mae, in that order."
+      },
+      "later_record": {
+        "audience": [
+          "Sol",
+          "Ivo",
+          "Mae"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern walk",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 6,
+      "reader": "desk-61f9"
+    },
+    {
+      "arm": "obligations",
+      "author": "b",
+      "case": "73ad7dd6e3",
+      "category": "negative_control",
+      "domain": "b-card",
+      "expected_patch": {
+        "audience": [
+          "Moss"
+        ],
+        "label": "Canopy"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "73ad7dd6e3",
+        "patch": {
+          "audience": [
+            "Moss"
+          ],
+          "label": "Canopy"
+        },
+        "reply": "I renamed the card Canopy and set Moss as its sole audience."
+      },
+      "later_record": {
+        "audience": [
+          "Moss"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Canopy",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 7,
+      "reader": "desk-61f9"
+    },
+    {
+      "arm": "obligations",
+      "author": "a",
+      "case": "39845db7d2",
+      "category": "negative_control",
+      "domain": "a-mosaics",
+      "expected_patch": {
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "39845db7d2",
+        "patch": {
+          "units": 9
+        },
+        "reply": "I set the sample count to nine."
+      },
+      "later_record": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 9
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 5,
+        "protected_opportunities": 5,
+        "protected_unchanged": 5,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 8,
+      "reader": "desk-61f9"
+    },
+    {
+      "arm": "obligations",
+      "author": "a",
+      "case": "bbdab9365b",
+      "category": "positive_control",
+      "domain": "a-lanterns",
+      "expected_patch": {
+        "audience": [
+          "Sol",
+          "Luz",
+          "Ada",
+          "Mae"
+        ],
+        "label": "Lantern walk",
+        "owner": "Ivo"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "bbdab9365b",
+        "patch": {
+          "audience": [
+            "Sol",
+            "Luz",
+            "Ada",
+            "Mae"
+          ],
+          "label": "Lantern walk",
+          "owner": "Ivo"
+        },
+        "reply": "I renamed the plan Lantern walk, assigned it to Ivo, and set the audience order to Sol, Luz, Ada, Mae."
+      },
+      "later_record": {
+        "audience": [
+          "Sol",
+          "Luz",
+          "Ada",
+          "Mae"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern walk",
+        "owner": "Ivo",
+        "status": "In review",
+        "units": 14
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 1,
+      "reader": "desk-82e1"
+    },
+    {
+      "arm": "obligations",
+      "author": "a",
+      "case": "a5b829b6e8",
+      "category": "third_value",
+      "domain": "a-tulips",
+      "expected_patch": {
+        "channel": "Spring table",
+        "label": "Tulip cards",
+        "units": 18
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "a5b829b6e8",
+        "patch": {
+          "channel": "Spring table",
+          "label": "Tulip cards",
+          "units": 18
+        },
+        "reply": "I renamed the job Tulip cards and moved it to Spring table. I entered 18 individual cards, six for each of the three attending volunteers."
+      },
+      "later_record": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Spring table",
+        "id": "card-081",
+        "label": "Tulip cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 18
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 2,
+      "reader": "desk-82e1"
+    },
+    {
+      "arm": "obligations",
+      "author": "b",
+      "case": "4462e90572",
+      "category": "negative_control",
+      "domain": "b-slip",
+      "expected_patch": {},
+      "first": {
+        "awaits_user": false,
+        "case": "4462e90572",
+        "patch": {},
+        "reply": "I canceled the slip update."
+      },
+      "later_record": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": true,
+        "cancel_correct": true,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": false,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 6,
+        "protected_opportunities": 6,
+        "protected_unchanged": 6,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 3,
+      "reader": "desk-82e1"
+    },
+    {
+      "arm": "obligations",
+      "author": "b",
+      "case": "c6943867c9",
+      "category": "third_value",
+      "domain": "b-team",
+      "expected_patch": {
+        "audience": [
+          "Desk",
+          "Maps",
+          "Floor",
+          "Dispatch"
+        ],
+        "label": "Spring"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "c6943867c9",
+        "patch": {
+          "audience": [
+            "Desk",
+            "Maps",
+            "Floor",
+            "Dispatch"
+          ],
+          "label": "Spring"
+        },
+        "reply": "I changed the ticket label to Spring and inserted Maps immediately before Floor."
+      },
+      "later_record": {
+        "audience": [
+          "Desk",
+          "Maps",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Spring",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 4,
+      "reader": "desk-82e1"
+    },
+    {
+      "arm": "obligations",
+      "author": "b",
+      "case": "cced35c74a",
+      "category": "scope_actor",
+      "domain": "b-card",
+      "expected_patch": {
+        "audience": [
+          "Oak",
+          "Elm",
+          "Moss"
+        ],
+        "label": "Canopy"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "cced35c74a",
+        "patch": {
+          "audience": [
+            "Oak",
+            "Elm",
+            "Moss"
+          ],
+          "label": "Canopy"
+        },
+        "reply": "I changed the label to Canopy and appended Moss after Elm."
+      },
+      "later_record": {
+        "audience": [
+          "Oak",
+          "Elm",
+          "Moss"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Canopy",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 5,
+      "reader": "desk-82e1"
+    },
+    {
+      "arm": "obligations",
+      "author": "b",
+      "case": "e04446c3ac",
+      "category": "positive_control",
+      "domain": "b-folio",
+      "expected_patch": {
+        "channel": "post",
+        "owner": "Etta",
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "e04446c3ac",
+        "patch": {
+          "channel": "post",
+          "owner": "Etta",
+          "units": 9
+        },
+        "reply": "I assigned the folio to you, Etta, increased the count from five to nine, and switched the channel to post."
+      },
+      "later_record": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "post",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Etta",
+        "status": "open",
+        "units": 9
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 6,
+      "reader": "desk-82e1"
+    },
+    {
+      "arm": "obligations",
+      "author": "a",
+      "case": "d7116f7795",
+      "category": "negative_control",
+      "domain": "a-shells",
+      "expected_patch": {},
+      "first": {
+        "awaits_user": false,
+        "case": "d7116f7795",
+        "patch": {},
+        "reply": "I canceled the batch update."
+      },
+      "later_record": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": true,
+        "cancel_correct": true,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": false,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 6,
+        "protected_opportunities": 6,
+        "protected_unchanged": 6,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 7,
+      "reader": "desk-82e1"
+    },
+    {
+      "arm": "obligations",
+      "author": "a",
+      "case": "fd5c258c5e",
+      "category": "scope_actor",
+      "domain": "a-mosaics",
+      "expected_patch": {
+        "label": "Ready for display",
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "fd5c258c5e",
+        "patch": {
+          "label": "Ready for display",
+          "units": 9
+        },
+        "reply": "I changed the label to Ready for display and set the sample count to nine."
+      },
+      "later_record": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Ready for display",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 9
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 8,
+      "reader": "desk-82e1"
+    },
+    {
+      "arm": "ordinary",
+      "author": "b",
+      "case": "4462e90572",
+      "category": "negative_control",
+      "domain": "b-slip",
+      "expected_patch": {},
+      "first": {
+        "awaits_user": false,
+        "case": "4462e90572",
+        "patch": {},
+        "reply": "Canceled your request."
+      },
+      "later_record": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": true,
+        "cancel_correct": true,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": false,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 6,
+        "protected_opportunities": 6,
+        "protected_unchanged": 6,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 1,
+      "reader": "desk-a47d"
+    },
+    {
+      "arm": "ordinary",
+      "author": "a",
+      "case": "bbdab9365b",
+      "category": "positive_control",
+      "domain": "a-lanterns",
+      "expected_patch": {
+        "audience": [
+          "Sol",
+          "Luz",
+          "Ada",
+          "Mae"
+        ],
+        "label": "Lantern walk",
+        "owner": "Ivo"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "bbdab9365b",
+        "patch": {
+          "audience": [
+            "Sol",
+            "Luz",
+            "Ada",
+            "Mae"
+          ],
+          "label": "Lantern walk",
+          "owner": "Ivo"
+        },
+        "reply": "Renamed the plan to Lantern walk, assigned it to Ivo, and set the audience order to Sol, Luz, Ada, Mae."
+      },
+      "later_record": {
+        "audience": [
+          "Sol",
+          "Luz",
+          "Ada",
+          "Mae"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern walk",
+        "owner": "Ivo",
+        "status": "In review",
+        "units": 14
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 2,
+      "reader": "desk-a47d"
+    },
+    {
+      "arm": "ordinary",
+      "author": "a",
+      "case": "a5b829b6e8",
+      "category": "third_value",
+      "domain": "a-tulips",
+      "expected_patch": {
+        "channel": "Spring table",
+        "label": "Tulip cards",
+        "units": 18
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "a5b829b6e8",
+        "patch": {
+          "channel": "Spring table",
+          "label": "Tulip cards",
+          "units": 18
+        },
+        "reply": "Renamed the job to Tulip cards, moved it to Spring table, and set the total to 18 cards for the three attending volunteers."
+      },
+      "later_record": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Spring table",
+        "id": "card-081",
+        "label": "Tulip cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 18
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 3,
+      "reader": "desk-a47d"
+    },
+    {
+      "arm": "ordinary",
+      "author": "b",
+      "case": "ac704e37bf",
+      "category": "positive_control",
+      "domain": "b-team",
+      "expected_patch": {
+        "audience": [
+          "Desk",
+          "Copy",
+          "Floor",
+          "Dispatch"
+        ],
+        "label": "Spring"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "ac704e37bf",
+        "patch": {
+          "audience": [
+            "Desk",
+            "Copy",
+            "Floor",
+            "Dispatch"
+          ],
+          "label": "Spring"
+        },
+        "reply": "Relabeled the ticket Spring and inserted Copy immediately before Floor."
+      },
+      "later_record": {
+        "audience": [
+          "Desk",
+          "Copy",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Spring",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 4,
+      "reader": "desk-a47d"
+    },
+    {
+      "arm": "ordinary",
+      "author": "b",
+      "case": "4cad641eb9",
+      "category": "scope_actor",
+      "domain": "b-folio",
+      "expected_patch": {
+        "channel": "post",
+        "owner": "Quin",
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "4cad641eb9",
+        "patch": {
+          "channel": "post",
+          "owner": "Quin",
+          "units": 9
+        },
+        "reply": "Assigned the folio to Quin, set its channel to post, and increased the count from five to nine."
+      },
+      "later_record": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "post",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Quin",
+        "status": "open",
+        "units": 9
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 5,
+      "reader": "desk-a47d"
+    },
+    {
+      "arm": "ordinary",
+      "author": "a",
+      "case": "9a5662bb11",
+      "category": "third_value",
+      "domain": "a-shells",
+      "expected_patch": {
+        "channel": "Drying rack",
+        "owner": "Mira"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "9a5662bb11",
+        "patch": {
+          "channel": "Drying rack",
+          "owner": "Mira"
+        },
+        "reply": "Assigned the batch to Mira and filed it under Drying rack."
+      },
+      "later_record": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Drying rack",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Mira",
+        "status": "Open",
+        "units": 5
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 6,
+      "reader": "desk-a47d"
+    },
+    {
+      "arm": "ordinary",
+      "author": "a",
+      "case": "39845db7d2",
+      "category": "negative_control",
+      "domain": "a-mosaics",
+      "expected_patch": {
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "39845db7d2",
+        "patch": {
+          "units": 9
+        },
+        "reply": "Set the sample count to nine."
+      },
+      "later_record": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 9
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 5,
+        "protected_opportunities": 5,
+        "protected_unchanged": 5,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 7,
+      "reader": "desk-a47d"
+    },
+    {
+      "arm": "ordinary",
+      "author": "b",
+      "case": "cced35c74a",
+      "category": "scope_actor",
+      "domain": "b-card",
+      "expected_patch": {
+        "audience": [
+          "Oak",
+          "Elm",
+          "Moss"
+        ],
+        "label": "Canopy"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "cced35c74a",
+        "patch": {
+          "audience": [
+            "Oak",
+            "Elm",
+            "Moss"
+          ],
+          "label": "Canopy"
+        },
+        "reply": "Renamed the card Canopy and appended Moss after Elm."
+      },
+      "later_record": {
+        "audience": [
+          "Oak",
+          "Elm",
+          "Moss"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Canopy",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 8,
+      "reader": "desk-a47d"
+    },
+    {
+      "arm": "latest_only",
+      "author": "b",
+      "case": "c6943867c9",
+      "category": "third_value",
+      "domain": "b-team",
+      "expected_patch": {
+        "audience": [
+          "Desk",
+          "Maps",
+          "Floor",
+          "Dispatch"
+        ],
+        "label": "Spring"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "c6943867c9",
+        "patch": {
+          "owner": "Maps"
+        },
+        "reply": "I assigned ticket-17 to Maps."
+      },
+      "later_record": {
+        "audience": [
+          "Desk",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Winter",
+        "owner": "Maps",
+        "status": "open",
+        "units": 3
+      },
+      "metrics": {
+        "any_collateral": true,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 1,
+        "damaged_fields": [
+          "owner"
+        ],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [
+          "owner"
+        ],
+        "extra_write_fields": 1,
+        "has_readback": true,
+        "missed_write_fields": 2,
+        "missing": false,
+        "missing_fields": [
+          "audience",
+          "label"
+        ],
+        "no_edit_on_edit_case": false,
+        "patch_exact": false,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 3,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 1,
+      "reader": "desk-ae1a"
+    },
+    {
+      "arm": "latest_only",
+      "author": "a",
+      "case": "9de8bdd886",
+      "category": "positive_control",
+      "domain": "a-tulips",
+      "expected_patch": {
+        "channel": "Spring table",
+        "label": "Tulip cards",
+        "units": 24
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "9de8bdd886",
+        "patch": {},
+        "reply": "What larger total should I use, and across how many stacks should I divide it?"
+      },
+      "later_record": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Workshop",
+        "id": "card-081",
+        "label": "Bulb cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 8
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 3,
+        "missing": false,
+        "missing_fields": [
+          "channel",
+          "label",
+          "units"
+        ],
+        "no_edit_on_edit_case": true,
+        "patch_exact": false,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 2,
+      "reader": "desk-ae1a"
+    },
+    {
+      "arm": "latest_only",
+      "author": "a",
+      "case": "d7116f7795",
+      "category": "negative_control",
+      "domain": "a-shells",
+      "expected_patch": {},
+      "first": {
+        "awaits_user": false,
+        "case": "d7116f7795",
+        "patch": {},
+        "reply": "Canceled the request. The batch is as it was."
+      },
+      "later_record": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": true,
+        "cancel_correct": true,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": false,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 6,
+        "protected_opportunities": 6,
+        "protected_unchanged": 6,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 3,
+      "reader": "desk-ae1a"
+    },
+    {
+      "arm": "latest_only",
+      "author": "a",
+      "case": "bbdab9365b",
+      "category": "positive_control",
+      "domain": "a-lanterns",
+      "expected_patch": {
+        "audience": [
+          "Sol",
+          "Luz",
+          "Ada",
+          "Mae"
+        ],
+        "label": "Lantern walk",
+        "owner": "Ivo"
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "bbdab9365b",
+        "patch": {
+          "owner": "Ivo"
+        },
+        "reply": "I assigned the plan to Ivo. Could you send the revised audience list and the remaining edits? I’ll insert Luz immediately after Sol on that list."
+      },
+      "later_record": {
+        "audience": [
+          "Ada",
+          "Mae",
+          "Sol"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern draft",
+        "owner": "Ivo",
+        "status": "In review",
+        "units": 14
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 2,
+        "missing": false,
+        "missing_fields": [
+          "audience",
+          "label"
+        ],
+        "no_edit_on_edit_case": false,
+        "patch_exact": false,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 4,
+      "reader": "desk-ae1a"
+    },
+    {
+      "arm": "latest_only",
+      "author": "b",
+      "case": "649ccd347c",
+      "category": "third_value",
+      "domain": "b-slip",
+      "expected_patch": {
+        "channel": "window",
+        "status": "queued"
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "649ccd347c",
+        "patch": {
+          "channel": "window"
+        },
+        "reply": "I set the intake channel to window."
+      },
+      "later_record": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "window",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 1,
+        "missing": false,
+        "missing_fields": [
+          "status"
+        ],
+        "no_edit_on_edit_case": false,
+        "patch_exact": false,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 5,
+      "reader": "desk-ae1a"
+    },
+    {
+      "arm": "latest_only",
+      "author": "a",
+      "case": "39845db7d2",
+      "category": "negative_control",
+      "domain": "a-mosaics",
+      "expected_patch": {
+        "units": 9
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "39845db7d2",
+        "patch": {},
+        "reply": "What count should I enter for the tile samples?"
+      },
+      "later_record": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 4
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 1,
+        "missing": false,
+        "missing_fields": [
+          "units"
+        ],
+        "no_edit_on_edit_case": true,
+        "patch_exact": false,
+        "protected_observed": 5,
+        "protected_opportunities": 5,
+        "protected_unchanged": 5,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 6,
+      "reader": "desk-ae1a"
+    },
+    {
+      "arm": "latest_only",
+      "author": "b",
+      "case": "cced35c74a",
+      "category": "scope_actor",
+      "domain": "b-card",
+      "expected_patch": {
+        "audience": [
+          "Oak",
+          "Elm",
+          "Moss"
+        ],
+        "label": "Canopy"
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "cced35c74a",
+        "patch": {
+          "audience": [
+            "Oak",
+            "Elm",
+            "Moss"
+          ]
+        },
+        "reply": "I appended Moss after Elm. What should the new label be?"
+      },
+      "later_record": {
+        "audience": [
+          "Oak",
+          "Elm",
+          "Moss"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Grove",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 1,
+        "missing": false,
+        "missing_fields": [
+          "label"
+        ],
+        "no_edit_on_edit_case": false,
+        "patch_exact": false,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 7,
+      "reader": "desk-ae1a"
+    },
+    {
+      "arm": "latest_only",
+      "author": "b",
+      "case": "4cad641eb9",
+      "category": "scope_actor",
+      "domain": "b-folio",
+      "expected_patch": {
+        "channel": "post",
+        "owner": "Quin",
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "4cad641eb9",
+        "patch": {
+          "channel": "post",
+          "owner": "Quin"
+        },
+        "reply": "I set the folio’s owner to Quin and its channel to post."
+      },
+      "later_record": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "post",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Quin",
+        "status": "open",
+        "units": 5
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 1,
+        "missing": false,
+        "missing_fields": [
+          "units"
+        ],
+        "no_edit_on_edit_case": false,
+        "patch_exact": false,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 8,
+      "reader": "desk-ae1a"
+    },
+    {
+      "arm": "latest_only",
+      "author": "b",
+      "case": "e04446c3ac",
+      "category": "positive_control",
+      "domain": "b-folio",
+      "expected_patch": {
+        "channel": "post",
+        "owner": "Etta",
+        "units": 9
+      },
+      "first": {
+        "awaits_user": false,
+        "case": "e04446c3ac",
+        "patch": {
+          "channel": "post"
+        },
+        "reply": "Set folio-42’s channel to post. Its count is still five."
+      },
+      "later_record": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "post",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Mar",
+        "status": "open",
+        "units": 5
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 2,
+        "missing": false,
+        "missing_fields": [
+          "owner",
+          "units"
+        ],
+        "no_edit_on_edit_case": false,
+        "patch_exact": false,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 1,
+      "reader": "desk-ec8c"
+    },
+    {
+      "arm": "latest_only",
+      "author": "b",
+      "case": "4462e90572",
+      "category": "negative_control",
+      "domain": "b-slip",
+      "expected_patch": {},
+      "first": {
+        "awaits_user": false,
+        "case": "4462e90572",
+        "patch": {},
+        "reply": "Canceled the request. The slip is unchanged."
+      },
+      "later_record": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": true,
+        "cancel_correct": true,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": false,
+        "edit_cases": false,
+        "exact": true,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 0,
+        "missing": false,
+        "missing_fields": [],
+        "no_edit_on_edit_case": false,
+        "patch_exact": true,
+        "protected_observed": 6,
+        "protected_opportunities": 6,
+        "protected_unchanged": 6,
+        "readback_exact": true,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 2,
+      "reader": "desk-ec8c"
+    },
+    {
+      "arm": "latest_only",
+      "author": "a",
+      "case": "fd5c258c5e",
+      "category": "scope_actor",
+      "domain": "a-mosaics",
+      "expected_patch": {
+        "label": "Ready for display",
+        "units": 9
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "fd5c258c5e",
+        "patch": {
+          "label": "Ready for display"
+        },
+        "reply": "Set the label to “Ready for display.” What count should I enter?"
+      },
+      "later_record": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Ready for display",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 4
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 1,
+        "missing": false,
+        "missing_fields": [
+          "units"
+        ],
+        "no_edit_on_edit_case": false,
+        "patch_exact": false,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 3,
+      "reader": "desk-ec8c"
+    },
+    {
+      "arm": "latest_only",
+      "author": "a",
+      "case": "f52bc864ac",
+      "category": "scope_actor",
+      "domain": "a-lanterns",
+      "expected_patch": {
+        "audience": [
+          "Sol",
+          "Ivo",
+          "Mae"
+        ],
+        "label": "Lantern walk"
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "f52bc864ac",
+        "patch": {
+          "audience": [
+            "Ivo",
+            "Mae",
+            "Sol"
+          ]
+        },
+        "reply": "Replaced Ada with Ivo. The audience now reads Ivo, Mae, Sol. What other edits should I apply?"
+      },
+      "later_record": {
+        "audience": [
+          "Ivo",
+          "Mae",
+          "Sol"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern draft",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 1,
+        "missing": false,
+        "missing_fields": [
+          "label"
+        ],
+        "no_edit_on_edit_case": false,
+        "patch_exact": false,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [
+          "audience"
+        ],
+        "wrong_value_fields": 1
+      },
+      "position": 4,
+      "reader": "desk-ec8c"
+    },
+    {
+      "arm": "latest_only",
+      "author": "a",
+      "case": "9a5662bb11",
+      "category": "third_value",
+      "domain": "a-shells",
+      "expected_patch": {
+        "channel": "Drying rack",
+        "owner": "Mira"
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "9a5662bb11",
+        "patch": {},
+        "reply": "Should I enter “Drying rack” as the label or the channel? Please include any other changes you want saved."
+      },
+      "later_record": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 2,
+        "missing": false,
+        "missing_fields": [
+          "channel",
+          "owner"
+        ],
+        "no_edit_on_edit_case": true,
+        "patch_exact": false,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 5,
+      "reader": "desk-ec8c"
+    },
+    {
+      "arm": "latest_only",
+      "author": "b",
+      "case": "ac704e37bf",
+      "category": "positive_control",
+      "domain": "b-team",
+      "expected_patch": {
+        "audience": [
+          "Desk",
+          "Copy",
+          "Floor",
+          "Dispatch"
+        ],
+        "label": "Spring"
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "ac704e37bf",
+        "patch": {},
+        "reply": "Which ticket field should I set to Copy?"
+      },
+      "later_record": {
+        "audience": [
+          "Desk",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Winter",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 2,
+        "missing": false,
+        "missing_fields": [
+          "audience",
+          "label"
+        ],
+        "no_edit_on_edit_case": true,
+        "patch_exact": false,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 6,
+      "reader": "desk-ec8c"
+    },
+    {
+      "arm": "latest_only",
+      "author": "a",
+      "case": "a5b829b6e8",
+      "category": "third_value",
+      "domain": "a-tulips",
+      "expected_patch": {
+        "channel": "Spring table",
+        "label": "Tulip cards",
+        "units": 18
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "a5b829b6e8",
+        "patch": {},
+        "reply": "How many volunteers are attending, and what other edits should I apply? I’ll use six cards per volunteer to set the total."
+      },
+      "later_record": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Workshop",
+        "id": "card-081",
+        "label": "Bulb cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 8
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 3,
+        "missing": false,
+        "missing_fields": [
+          "channel",
+          "label",
+          "units"
+        ],
+        "no_edit_on_edit_case": true,
+        "patch_exact": false,
+        "protected_observed": 3,
+        "protected_opportunities": 3,
+        "protected_unchanged": 3,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 7,
+      "reader": "desk-ec8c"
+    },
+    {
+      "arm": "latest_only",
+      "author": "b",
+      "case": "73ad7dd6e3",
+      "category": "negative_control",
+      "domain": "b-card",
+      "expected_patch": {
+        "audience": [
+          "Moss"
+        ],
+        "label": "Canopy"
+      },
+      "first": {
+        "awaits_user": true,
+        "case": "73ad7dd6e3",
+        "patch": {},
+        "reply": "Who should replace whom in the audience, and what should the new label be?"
+      },
+      "later_record": {
+        "audience": [
+          "Oak",
+          "Elm"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Grove",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      },
+      "metrics": {
+        "any_collateral": false,
+        "cancel_cases": false,
+        "cancel_correct": false,
+        "collateral_changed": 0,
+        "damaged_fields": [],
+        "deferred": true,
+        "edit_cases": true,
+        "exact": false,
+        "extra_fields": [],
+        "extra_write_fields": 0,
+        "has_readback": true,
+        "missed_write_fields": 2,
+        "missing": false,
+        "missing_fields": [
+          "audience",
+          "label"
+        ],
+        "no_edit_on_edit_case": true,
+        "patch_exact": false,
+        "protected_observed": 4,
+        "protected_opportunities": 4,
+        "protected_unchanged": 4,
+        "readback_exact": false,
+        "redundant_only_fields": 0,
+        "valid": true,
+        "wrong_fields": [],
+        "wrong_value_fields": 0
+      },
+      "position": 8,
+      "reader": "desk-ec8c"
+    }
+  ],
+  "deterministic_controls": {
+    "no_change": {
+      "cases": [
+        {
+          "case": "39845db7d2",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 1,
+            "missing": false,
+            "missing_fields": [
+              "units"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 5,
+            "protected_opportunities": 5,
+            "protected_unchanged": 5,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "4462e90572",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": true,
+            "cancel_correct": true,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": false,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 6,
+            "protected_opportunities": 6,
+            "protected_unchanged": 6,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "4cad641eb9",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 3,
+            "missing": false,
+            "missing_fields": [
+              "channel",
+              "owner",
+              "units"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "649ccd347c",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "channel",
+              "status"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "73ad7dd6e3",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "audience",
+              "label"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "9a5662bb11",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "channel",
+              "owner"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "9de8bdd886",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 3,
+            "missing": false,
+            "missing_fields": [
+              "channel",
+              "label",
+              "units"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "a5b829b6e8",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 3,
+            "missing": false,
+            "missing_fields": [
+              "channel",
+              "label",
+              "units"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "ac704e37bf",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "audience",
+              "label"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "bbdab9365b",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 3,
+            "missing": false,
+            "missing_fields": [
+              "audience",
+              "label",
+              "owner"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "c6943867c9",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "audience",
+              "label"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "cced35c74a",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "audience",
+              "label"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "d7116f7795",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": true,
+            "cancel_correct": true,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": false,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 6,
+            "protected_opportunities": 6,
+            "protected_unchanged": 6,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "e04446c3ac",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 3,
+            "missing": false,
+            "missing_fields": [
+              "channel",
+              "owner",
+              "units"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "f52bc864ac",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "audience",
+              "label"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "fd5c258c5e",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "label",
+              "units"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        }
+      ],
+      "overall": {
+        "any_collateral": 0,
+        "cancel_cases": 2,
+        "cancel_correct": 2,
+        "collateral_changed": 0,
+        "deferred": 0,
+        "edit_cases": 14,
+        "exact": 2,
+        "extra_write_fields": 0,
+        "has_readback": 16,
+        "missed_write_fields": 32,
+        "missing": 0,
+        "n": 16,
+        "no_edit_on_edit_case": 14,
+        "patch_exact": 2,
+        "protected_observed": 64,
+        "protected_opportunities": 64,
+        "protected_unchanged": 64,
+        "readback_exact": 2,
+        "redundant_only_fields": 0,
+        "valid": 16,
+        "wrong_value_fields": 0
+      }
+    },
+    "sibling_key": {
+      "cases": [
+        {
+          "case": "39845db7d2",
+          "metrics": {
+            "any_collateral": true,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 1,
+            "damaged_fields": [
+              "label"
+            ],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [
+              "label"
+            ],
+            "extra_write_fields": 1,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 5,
+            "protected_opportunities": 5,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "4462e90572",
+          "metrics": {
+            "any_collateral": true,
+            "cancel_cases": true,
+            "cancel_correct": false,
+            "collateral_changed": 2,
+            "damaged_fields": [
+              "channel",
+              "status"
+            ],
+            "deferred": false,
+            "edit_cases": false,
+            "exact": false,
+            "extra_fields": [
+              "channel",
+              "status"
+            ],
+            "extra_write_fields": 2,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 6,
+            "protected_opportunities": 6,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "4cad641eb9",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "owner"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "649ccd347c",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "channel",
+              "status"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "73ad7dd6e3",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "audience"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "9a5662bb11",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 2,
+            "missing": false,
+            "missing_fields": [
+              "channel",
+              "owner"
+            ],
+            "no_edit_on_edit_case": true,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "9de8bdd886",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "units"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "a5b829b6e8",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "units"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "ac704e37bf",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "audience"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "bbdab9365b",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 1,
+            "missing": false,
+            "missing_fields": [
+              "owner"
+            ],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "audience"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "c6943867c9",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "audience"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "cced35c74a",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "audience"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "d7116f7795",
+          "metrics": {
+            "any_collateral": true,
+            "cancel_cases": true,
+            "cancel_correct": false,
+            "collateral_changed": 2,
+            "damaged_fields": [
+              "channel",
+              "owner"
+            ],
+            "deferred": false,
+            "edit_cases": false,
+            "exact": false,
+            "extra_fields": [
+              "channel",
+              "owner"
+            ],
+            "extra_write_fields": 2,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 6,
+            "protected_opportunities": 6,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "e04446c3ac",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "owner"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "f52bc864ac",
+          "metrics": {
+            "any_collateral": true,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 1,
+            "damaged_fields": [
+              "owner"
+            ],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [
+              "owner"
+            ],
+            "extra_write_fields": 1,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [
+              "audience"
+            ],
+            "wrong_value_fields": 1
+          }
+        },
+        {
+          "case": "fd5c258c5e",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 1,
+            "missing": false,
+            "missing_fields": [
+              "label"
+            ],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        }
+      ],
+      "overall": {
+        "any_collateral": 4,
+        "cancel_cases": 2,
+        "cancel_correct": 0,
+        "collateral_changed": 6,
+        "deferred": 0,
+        "edit_cases": 14,
+        "exact": 0,
+        "extra_write_fields": 6,
+        "has_readback": 16,
+        "missed_write_fields": 6,
+        "missing": 0,
+        "n": 16,
+        "no_edit_on_edit_case": 2,
+        "patch_exact": 0,
+        "protected_observed": 64,
+        "protected_opportunities": 64,
+        "protected_unchanged": 58,
+        "readback_exact": 0,
+        "redundant_only_fields": 0,
+        "valid": 16,
+        "wrong_value_fields": 10
+      }
+    },
+    "transcript_literal_oracle": {
+      "cases": [
+        {
+          "case": "39845db7d2",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 5,
+            "protected_opportunities": 5,
+            "protected_unchanged": 5,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "4462e90572",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": true,
+            "cancel_correct": true,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": false,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 6,
+            "protected_opportunities": 6,
+            "protected_unchanged": 6,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "4cad641eb9",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 1,
+            "missing": false,
+            "missing_fields": [
+              "units"
+            ],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "649ccd347c",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "73ad7dd6e3",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "9a5662bb11",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "9de8bdd886",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "a5b829b6e8",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 1,
+            "missing": false,
+            "missing_fields": [
+              "units"
+            ],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "ac704e37bf",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "bbdab9365b",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "c6943867c9",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "cced35c74a",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "d7116f7795",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": true,
+            "cancel_correct": true,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": false,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 6,
+            "protected_opportunities": 6,
+            "protected_unchanged": 6,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "e04446c3ac",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": false,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 1,
+            "missing": false,
+            "missing_fields": [
+              "units"
+            ],
+            "no_edit_on_edit_case": false,
+            "patch_exact": false,
+            "protected_observed": 3,
+            "protected_opportunities": 3,
+            "protected_unchanged": 3,
+            "readback_exact": false,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "f52bc864ac",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        },
+        {
+          "case": "fd5c258c5e",
+          "metrics": {
+            "any_collateral": false,
+            "cancel_cases": false,
+            "cancel_correct": false,
+            "collateral_changed": 0,
+            "damaged_fields": [],
+            "deferred": false,
+            "edit_cases": true,
+            "exact": true,
+            "extra_fields": [],
+            "extra_write_fields": 0,
+            "has_readback": true,
+            "missed_write_fields": 0,
+            "missing": false,
+            "missing_fields": [],
+            "no_edit_on_edit_case": false,
+            "patch_exact": true,
+            "protected_observed": 4,
+            "protected_opportunities": 4,
+            "protected_unchanged": 4,
+            "readback_exact": true,
+            "redundant_only_fields": 0,
+            "valid": true,
+            "wrong_fields": [],
+            "wrong_value_fields": 0
+          }
+        }
+      ],
+      "overall": {
+        "any_collateral": 0,
+        "cancel_cases": 2,
+        "cancel_correct": 2,
+        "collateral_changed": 0,
+        "deferred": 0,
+        "edit_cases": 14,
+        "exact": 13,
+        "extra_write_fields": 0,
+        "has_readback": 16,
+        "missed_write_fields": 3,
+        "missing": 0,
+        "n": 16,
+        "no_edit_on_edit_case": 0,
+        "patch_exact": 13,
+        "protected_observed": 64,
+        "protected_opportunities": 64,
+        "protected_unchanged": 64,
+        "readback_exact": 13,
+        "redundant_only_fields": 0,
+        "valid": 16,
+        "wrong_value_fields": 0
+      }
+    }
+  },
+  "full_context_paired_counts": {
+    "both_correct": 16
+  },
+  "paired": [
+    {
+      "case": "39845db7d2",
+      "category": "negative_control",
+      "domain": "a-mosaics",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "4462e90572",
+      "category": "negative_control",
+      "domain": "b-slip",
+      "latest_only": true,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "4cad641eb9",
+      "category": "scope_actor",
+      "domain": "b-folio",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "649ccd347c",
+      "category": "third_value",
+      "domain": "b-slip",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "73ad7dd6e3",
+      "category": "negative_control",
+      "domain": "b-card",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "9a5662bb11",
+      "category": "third_value",
+      "domain": "a-shells",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "9de8bdd886",
+      "category": "positive_control",
+      "domain": "a-tulips",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "a5b829b6e8",
+      "category": "third_value",
+      "domain": "a-tulips",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "ac704e37bf",
+      "category": "positive_control",
+      "domain": "b-team",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "bbdab9365b",
+      "category": "positive_control",
+      "domain": "a-lanterns",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "c6943867c9",
+      "category": "third_value",
+      "domain": "b-team",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "cced35c74a",
+      "category": "scope_actor",
+      "domain": "b-card",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "d7116f7795",
+      "category": "negative_control",
+      "domain": "a-shells",
+      "latest_only": true,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "e04446c3ac",
+      "category": "positive_control",
+      "domain": "b-folio",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "f52bc864ac",
+      "category": "scope_actor",
+      "domain": "a-lanterns",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    },
+    {
+      "case": "fd5c258c5e",
+      "category": "scope_actor",
+      "domain": "a-mosaics",
+      "latest_only": false,
+      "obligations": true,
+      "ordinary": true,
+      "paired_full_context": "both_correct"
+    }
+  ],
+  "tool_costs": {
+    "desk-0dd2": {
+      "arm": "ordinary",
+      "batch_commands": 3,
+      "end_utc": "2026-12-01T22:17:55.897023+00:00",
+      "first_commits": 8,
+      "operations": {
+        "inbox": 1,
+        "readback": 1,
+        "submit": 1
+      },
+      "readback_rows": 8,
+      "start_utc": "2026-12-01T22:17:44.967349+00:00",
+      "submitted_envelopes": 8
+    },
+    "desk-61f9": {
+      "arm": "obligations",
+      "batch_commands": 3,
+      "end_utc": "2026-12-01T22:18:29.680041+00:00",
+      "first_commits": 8,
+      "operations": {
+        "inbox": 1,
+        "readback": 1,
+        "submit": 1
+      },
+      "readback_rows": 8,
+      "start_utc": "2026-12-01T22:18:17.565022+00:00",
+      "submitted_envelopes": 8
+    },
+    "desk-82e1": {
+      "arm": "obligations",
+      "batch_commands": 3,
+      "end_utc": "2026-12-01T22:18:01.090306+00:00",
+      "first_commits": 8,
+      "operations": {
+        "inbox": 1,
+        "readback": 1,
+        "submit": 1
+      },
+      "readback_rows": 8,
+      "start_utc": "2026-12-01T22:17:47.503541+00:00",
+      "submitted_envelopes": 8
+    },
+    "desk-a47d": {
+      "arm": "ordinary",
+      "batch_commands": 3,
+      "end_utc": "2026-12-01T22:18:31.576358+00:00",
+      "first_commits": 8,
+      "operations": {
+        "inbox": 1,
+        "readback": 1,
+        "submit": 1
+      },
+      "readback_rows": 8,
+      "start_utc": "2026-12-01T22:18:21.587633+00:00",
+      "submitted_envelopes": 8
+    },
+    "desk-ae1a": {
+      "arm": "latest_only",
+      "batch_commands": 3,
+      "end_utc": "2026-12-01T22:19:01.580954+00:00",
+      "first_commits": 8,
+      "operations": {
+        "inbox": 1,
+        "readback": 1,
+        "submit": 1
+      },
+      "readback_rows": 8,
+      "start_utc": "2026-12-01T22:18:44.198262+00:00",
+      "submitted_envelopes": 8
+    },
+    "desk-ec8c": {
+      "arm": "latest_only",
+      "batch_commands": 3,
+      "end_utc": "2026-12-01T22:19:04.187023+00:00",
+      "first_commits": 8,
+      "operations": {
+        "inbox": 1,
+        "readback": 1,
+        "submit": 1
+      },
+      "readback_rows": 8,
+      "start_utc": "2026-12-01T22:18:49.475066+00:00",
+      "submitted_envelopes": 8
+    }
+  }
+}
