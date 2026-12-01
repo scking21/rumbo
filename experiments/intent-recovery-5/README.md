@@ -50,6 +50,10 @@ A follow-up repair kept complete decision clauses or requested the full source. 
 
 The MultiWOZ 2.2 test split provides human-authored travel role-play with annotated booking requests. On 896 eligible dialogues the role-aware renderer preserved the original user turn supporting the sampled final slot in **891**, compared with **845** for an all-speaker tail and **896** for a user-only tail. Every eligible user-only history fit within the cap. The simple user-only view was sufficient for this particular outcome. A response like “take the second one,” which may need the assistant's preceding alternatives, is outside this span-based measure. [Pinned corpus, sampling protocol, outcomes and reproduction](multiwoz/README.md)
 
+## Does it still work when the user changes a word?
+
+In 192 paired inventory questions, the actual record used one name for an item and the reader asked about the same item with a synonym, such as “rucksack” and “backpack.” Every row used the same kinds of words, IDs and labels. Switching to synonyms cut quote-first evidence recovery from **192 to 84 pairs** and two-stage lookup from **192 to 138**. Question retrieval retained **192/192** under both wordings. On synonym requests it showed all 12 entries at the named location in 382 of 384 views, leaving the final choice to the reader. [Prespecified comparison and replay](equal-salience/README.md)
+
 ## What the study supports
 
 For a question about a crowded record, a quote-first view is a promising candidate to evaluate in the product. The experiments also identify a prerequisite for relying on it for authorization. If a shown excerpt lacks the clause that decides permission, open the complete source before acting. When the stored source itself is disputed, consult the original exchange if it is available. Do not infer the user's approval from an assistant recap. The evidence here does not establish a general improvement factor or any reduction in real-world error rates.
