@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import subprocess
 
 HERE = Path(__file__).resolve().parent
 GROUPS = ("assent", "history", "scope")
@@ -51,6 +52,17 @@ def packet():
         inputs.append(dict(token=token, turns=turns, question=case["question"], options=options))
         key[token] = (case, order)
     return inputs, key
+
+
+def write_guides(directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    revision = "3527980530ce6a4f0750e93e2a010b12a23646fa"
+    main = subprocess.check_output(
+        ["git", "show", f"{revision}:rumbo/skills/commitments/SKILL.md"], cwd=HERE
+    ).decode("utf-8")
+    (directory / "existing.md").write_text(main, encoding="utf-8")
+    extra = (HERE / "reconcile.md").read_text(encoding="utf-8")
+    (directory / "reconcile.md").write_text(main.rstrip() + "\n\n" + extra, encoding="utf-8")
 
 
 def score(key, answers):
@@ -100,12 +112,14 @@ def summarize():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--packet", type=Path, help="write the masked inputs without keys")
-    parser.add_argument("--verify", action="store_true", help="check each published judgment and count")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--guides", type=Path, help="write the baseline and extended guides")
+    modes.add_argument("--packet", type=Path, help="write the masked inputs without keys")
+    modes.add_argument("--verify", action="store_true", help="check each published judgment and count")
     args = parser.parse_args()
-    if args.packet is not None:
-        if args.verify:
-            parser.error("select one operation")
+    if args.guides is not None:
+        write_guides(args.guides)
+    elif args.packet is not None:
         dump(args.packet, packet()[0])
     elif args.verify:
         if summarize() != read(HERE / "results.json"):
