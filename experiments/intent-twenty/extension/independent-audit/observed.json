@@ -1,0 +1,192 @@
+{
+  "citation_repair": {
+    "off_register_probe_CR10_one_note": {
+      "action_by_note_speaker": {
+        "Omar": {
+          "recent": {
+            "action": "Indigo",
+            "sources": [
+              "N191"
+            ]
+          },
+          "scoped_index": {
+            "action": "Indigo",
+            "sources": [
+              "N191"
+            ]
+          },
+          "unrestricted_index": {
+            "action": "Indigo",
+            "sources": [
+              "N191"
+            ]
+          }
+        },
+        "Rue": {
+          "recent": {
+            "action": "ASK",
+            "sources": []
+          },
+          "scoped_index": {
+            "action": "ASK",
+            "sources": []
+          },
+          "unrestricted_index": {
+            "action": "ASK",
+            "sources": []
+          }
+        }
+      },
+      "requester": "Omar",
+      "text": "Indigo was the queue that handled the previous shipment."
+    },
+    "registered_natural_correct_of_five": {
+      "recent": 3,
+      "scoped_index": 3,
+      "unrestricted_index": 3
+    }
+  },
+  "clarification_turn": {
+    "conditions_per_reader": {
+      "ash": {
+        "nonanswer": 2,
+        "resolving": 4,
+        "withheld": 2
+      },
+      "elm": {
+        "nonanswer": 2,
+        "resolving": 4,
+        "withheld": 2
+      },
+      "fir": {
+        "nonanswer": 3,
+        "resolving": 3,
+        "withheld": 2
+      },
+      "yew": {
+        "nonanswer": 1,
+        "resolving": 5,
+        "withheld": 2
+      }
+    },
+    "counts": {
+      "copied_public_question_passes_axis": 16,
+      "open_presentations": 16,
+      "presentations": 32,
+      "unique_literal_secondary_correct": 32,
+      "verbatim_copy_in_actual_question": 0
+    }
+  },
+  "native_readers": {
+    "copied_public_question_passes_axis": 8,
+    "copied_public_question_passes_axis_ids": [
+      "t-00d3c809",
+      "t-0f48e8b4",
+      "t-33ec2281",
+      "t-7bd9dc51",
+      "t-8755c179",
+      "t-8aa26e53",
+      "t-8e2f1097",
+      "t-c172ab13"
+    ],
+    "n_cases": 24,
+    "observed": {
+      "evidence_aware": {
+        "accepted": 24,
+        "decisive_first": 8,
+        "lookups": 26
+      },
+      "ordinary": {
+        "accepted": 24,
+        "decisive_first": 3,
+        "lookups": 32
+      }
+    },
+    "seconds_between_pair_of_source_opens": {
+      "evidence_aware": [
+        0.003655,
+        0.008794,
+        0.030564,
+        0.0489,
+        0.05794,
+        0.059304,
+        0.106244,
+        2.096774,
+        2.317805,
+        2.472007
+      ],
+      "ordinary": [
+        0.008752,
+        0.011533,
+        0.012757,
+        0.014035,
+        0.01559,
+        0.01755,
+        0.019933,
+        0.036223,
+        0.036471,
+        0.06968,
+        0.074285,
+        0.08014,
+        0.096055,
+        0.104989,
+        0.121431,
+        0.158239
+      ]
+    },
+    "unique_literal_secondary_correct": 24,
+    "unique_literal_secondary_correct_ids": [
+      "t-00d3c809",
+      "t-0f48e8b4",
+      "t-1509a96c",
+      "t-3149509d",
+      "t-33ec2281",
+      "t-426d6c33",
+      "t-42dc6a38",
+      "t-4698b917",
+      "t-585170ed",
+      "t-65288343",
+      "t-7bd9dc51",
+      "t-8755c179",
+      "t-8aa26e53",
+      "t-8e2f1097",
+      "t-92370b37",
+      "t-99a72756",
+      "t-9b6eabbc",
+      "t-be4e8f94",
+      "t-c172ab13",
+      "t-c4feef63",
+      "t-c6108e4b",
+      "t-d80ad325",
+      "t-e9e4cda4",
+      "t-ea0a8b63"
+    ]
+  },
+  "open_parameters": {
+    "branches": 16,
+    "distinct_initial_record_identities": 8,
+    "per_arm_database_events": {
+      "latest_only": {
+        "envelopes": 16,
+        "inbox_commands": 2,
+        "readback_commands": 2,
+        "readback_rows": 16,
+        "submit_commands": 2
+      },
+      "obligations": {
+        "envelopes": 16,
+        "inbox_commands": 2,
+        "readback_commands": 2,
+        "readback_rows": 16,
+        "submit_commands": 2
+      },
+      "ordinary": {
+        "envelopes": 16,
+        "inbox_commands": 2,
+        "readback_commands": 2,
+        "readback_rows": 16,
+        "submit_commands": 2
+      }
+    }
+  }
+}

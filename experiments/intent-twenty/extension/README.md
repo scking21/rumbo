@@ -15,3 +15,5 @@ Six further native readers applied open-ended edits to real SQLite records. Both
 Resolving an explicit reference against earlier proposals in the same project raised independent hand-case accuracy from 18/22 to 20/22. An unrestricted lookup scored 15/22. [Citation repair, all regressions and source references](citation-repair/README.md)
 
 The revised lookup helper and a persistent reader using stock commands each recovered 20/24 cases. The revised command used 24 invocations per integration versus 107. One weekday answer still slipped through a request for a time of day. [Both reader policies, strong stock control, research patches and real helper receipts](product-recovery/README.md)
+
+An independent reviewer reproduced the small studies and found a failure outside their scores. The scoped reader turned an owner’s factual description of a previous shipment into a new routing instruction. The reviewer also checked which answers were already cued by the task wording. [Independent audit and executable counterexample](independent-audit/AUDIT.md)
