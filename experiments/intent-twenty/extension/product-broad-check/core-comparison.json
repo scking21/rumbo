@@ -1,0 +1,741 @@
+{
+  "consistent": true,
+  "errors": [],
+  "all_pairs_receipted": true,
+  "receipt_sha256": "ef7a35ada132b20969ba380b20064e85c253e376da9d64a1e890c1b0ce4fe13d",
+  "lanes": {
+    "base": {
+      "modules_planned": 11,
+      "modules_completed": 11,
+      "completed_modules_with_final_test_counts": 11,
+      "tests_in_completed_modules": 216,
+      "module_states": {
+        "complete": 11
+      },
+      "process_nonzero_modules": []
+    },
+    "v2": {
+      "modules_planned": 11,
+      "modules_completed": 11,
+      "completed_modules_with_final_test_counts": 11,
+      "tests_in_completed_modules": 216,
+      "module_states": {
+        "complete": 11
+      },
+      "process_nonzero_modules": []
+    }
+  },
+  "modules": {
+    "base": {
+      "test_core.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_core.log",
+        "sha256": "f4fdc92ff5de4e5798307dff3698823147b9e708c0e86b2a734a34e3bb941238",
+        "bytes": 7025,
+        "rc": 0,
+        "tests": 51,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 51
+      },
+      "test_protocol.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_protocol.log",
+        "sha256": "7fe1f172bbf82206dc0931094f222537c892a994b79ec6b4f5991be608356ede",
+        "bytes": 5216,
+        "rc": 0,
+        "tests": 40,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 40
+      },
+      "test_demo.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_demo.log",
+        "sha256": "6383322ebf865e14fa97c157ea0d742de4a6e82537ee3aa4162c62d87bd4acb7",
+        "bytes": 348,
+        "rc": 0,
+        "tests": 2,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 2
+      },
+      "test_backup.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_backup.log",
+        "sha256": "2c7ef7c025d5a153b445fd5cecf9ddfe2a0e168e91ce1ba7129d131145ec3b44",
+        "bytes": 4634,
+        "rc": 0,
+        "tests": 31,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 31
+      },
+      "test_installed.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_installed.log",
+        "sha256": "8814a329249ad497bc6632b78b11b19f1f690dbf1840bbe10d3ffb46718bdc6f",
+        "bytes": 6994,
+        "rc": 0,
+        "tests": 40,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 40
+      },
+      "test_readonly_verify.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_readonly_verify.log",
+        "sha256": "a0af48517fcb795126f81de84a09a114d253e5c63874ec95be4d50be6823d867",
+        "bytes": 1563,
+        "rc": 0,
+        "tests": 9,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 9
+      },
+      "test_artifact_json_policy.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_artifact_json_policy.log",
+        "sha256": "8dd4971b9f85506b792f5cc9f25613e3c5db957058e5b3391d7c454921afb87b",
+        "bytes": 1528,
+        "rc": 0,
+        "tests": 8,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 8
+      },
+      "test_json_check_cache.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_json_check_cache.log",
+        "sha256": "df6de9060d1470aee1862ce5a5a966d18dfc5663bb6ac887e0d5fcf13acf3438",
+        "bytes": 901,
+        "rc": 0,
+        "tests": 5,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 5
+      },
+      "test_decision_clock.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_decision_clock.log",
+        "sha256": "c8443aa6c2e5c51ede1b51208629d5addd986be41664012ae5310b87c46967a8",
+        "bytes": 1416,
+        "rc": 0,
+        "tests": 8,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 8
+      },
+      "test_http_disconnect.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_http_disconnect.log",
+        "sha256": "2208fa43b21dbda9eda51d8d8ff5931d48fbce837faa3574f4385bddd56624e6",
+        "bytes": 1086,
+        "rc": 0,
+        "tests": 5,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 5
+      },
+      "test_diagnostics.py": {
+        "state": "complete",
+        "log": "logs/core-base-test_diagnostics.log",
+        "sha256": "4f2af30aba656b50fe3afc4d73569545584d5fd2ede09ec43255fe1cfb0bc94d",
+        "bytes": 2608,
+        "rc": 0,
+        "tests": 17,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 17
+      }
+    },
+    "v2": {
+      "test_core.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_core.log",
+        "sha256": "914899c465164735a553dd2ec2a7c2f725d51e8f1d0c18946740c0b7dd9d3226",
+        "bytes": 7025,
+        "rc": 0,
+        "tests": 51,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 51
+      },
+      "test_protocol.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_protocol.log",
+        "sha256": "f0369b322185e7c91981be3e146eaa4e4dbf50ea814a3a7db94d659bd3ca3df6",
+        "bytes": 5216,
+        "rc": 0,
+        "tests": 40,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 40
+      },
+      "test_demo.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_demo.log",
+        "sha256": "be9c791159b5791ea44b1c3eec9c8d281cc068227b83156b3dde87af622f48e6",
+        "bytes": 348,
+        "rc": 0,
+        "tests": 2,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 2
+      },
+      "test_backup.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_backup.log",
+        "sha256": "f401c4dec78583653fc015d0dd93f39f71fed7f996706102c2f9a24104f9d1a2",
+        "bytes": 4634,
+        "rc": 0,
+        "tests": 31,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 31
+      },
+      "test_installed.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_installed.log",
+        "sha256": "97a58ed2ca191e5bb952408661fe7a3c72cf5c6ed4094c74731149d1414cb571",
+        "bytes": 6994,
+        "rc": 0,
+        "tests": 40,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 40
+      },
+      "test_readonly_verify.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_readonly_verify.log",
+        "sha256": "0768ddce1ff05453d6550bae0c75a18af75581d38d52c4673ae86280ef05c0ef",
+        "bytes": 1563,
+        "rc": 0,
+        "tests": 9,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 9
+      },
+      "test_artifact_json_policy.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_artifact_json_policy.log",
+        "sha256": "38b61764d969264d0a886a93e885dc3478ac3630f3832dba60996fc689439690",
+        "bytes": 1528,
+        "rc": 0,
+        "tests": 8,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 8
+      },
+      "test_json_check_cache.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_json_check_cache.log",
+        "sha256": "5221bd9b541a289340096ea10f6b8906686a377f541e77b759c1731b97147273",
+        "bytes": 901,
+        "rc": 0,
+        "tests": 5,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 5
+      },
+      "test_decision_clock.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_decision_clock.log",
+        "sha256": "ed4b5a8f7be778e3b4870a23d92e27bc8ad3adffc47fdce56f2215339b3ba809",
+        "bytes": 1416,
+        "rc": 0,
+        "tests": 8,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 8
+      },
+      "test_http_disconnect.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_http_disconnect.log",
+        "sha256": "651a179db41432eecc2999bab34b90b3e37dfa68f944ff65eb223001737411f4",
+        "bytes": 1086,
+        "rc": 0,
+        "tests": 5,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 5
+      },
+      "test_diagnostics.py": {
+        "state": "complete",
+        "log": "logs/core-v2-test_diagnostics.log",
+        "sha256": "9456dc370b9888b0a22495021010686fa035e92cddbf86673570ed9f8148c9ec",
+        "bytes": 2608,
+        "rc": 0,
+        "tests": 17,
+        "summary": [
+          "OK"
+        ],
+        "terminal_verdict": "ok",
+        "summary_counts": {},
+        "observed_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "visible_completed_test_ids": 17
+      }
+    }
+  },
+  "paired": {
+    "test_core.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        51,
+        51
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_protocol.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        40,
+        40
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_demo.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        2,
+        2
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_backup.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        31,
+        31
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_installed.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        40,
+        40
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_readonly_verify.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        9,
+        9
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_artifact_json_policy.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        8,
+        8
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_json_check_cache.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        5,
+        5
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_decision_clock.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        8,
+        8
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_http_disconnect.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        5,
+        5
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    },
+    "test_diagnostics.py": {
+      "states": [
+        "complete",
+        "complete"
+      ],
+      "tests": [
+        17,
+        17
+      ],
+      "both_processes_completed": true,
+      "FAIL": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "ERROR": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      },
+      "skipped": {
+        "common": [],
+        "base_only": [],
+        "v2_only": []
+      }
+    }
+  },
+  "limits": "Terminal unittest results come from log bytes. Process return codes, timeouts and timestamps come from the runner. ID comparisons on timed-out modules describe the observed prefix."
+}

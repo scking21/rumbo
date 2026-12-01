@@ -1,0 +1,84 @@
+[
+  {
+    "side": "base",
+    "suite": "compile",
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/base",
+    "command": [
+      "nice",
+      "-n",
+      "8",
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "-m",
+      "compileall",
+      "-q",
+      "rumbo",
+      "scripts"
+    ],
+    "start": "2026-12-01T22:40:10.615+00:00",
+    "end": "2026-12-01T22:40:17.853+00:00",
+    "wall_seconds": 7.238,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "side": "base",
+    "suite": "whitespace",
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/base",
+    "command": [
+      "nice",
+      "-n",
+      "8",
+      "git",
+      "diff",
+      "--check"
+    ],
+    "start": "2026-12-01T22:40:17.853+00:00",
+    "end": "2026-12-01T22:40:17.923+00:00",
+    "wall_seconds": 0.07,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "side": "v2",
+    "suite": "compile",
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+    "command": [
+      "nice",
+      "-n",
+      "8",
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "-m",
+      "compileall",
+      "-q",
+      "rumbo",
+      "scripts"
+    ],
+    "start": "2026-12-01T22:40:17.923+00:00",
+    "end": "2026-12-01T22:40:21.973+00:00",
+    "wall_seconds": 4.049,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "side": "v2",
+    "suite": "whitespace",
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+    "command": [
+      "nice",
+      "-n",
+      "8",
+      "git",
+      "diff",
+      "--check"
+    ],
+    "start": "2026-12-01T22:40:21.973+00:00",
+    "end": "2026-12-01T22:40:22.028+00:00",
+    "wall_seconds": 0.055,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

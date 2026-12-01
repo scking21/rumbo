@@ -1,0 +1,57 @@
+{
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "patch_sha256": "b0c00759599406daf16d2b0148496ad50e516d3545aaf51d83d0e5f5fc1119a8",
+  "upstream_url": "https://github.com/scking21/rumbo",
+  "local_base_checkout": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/base",
+  "local_v2_checkout": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+  "git": "git version 2.56.1",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "executable": "/workspace/scratch/rumbo-integration/venv/bin/python",
+  "node": "v24.22.3",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "installed": {
+    "playwright": "1.62.0",
+    "authlib": "1.8.0",
+    "requests": "2.34.2",
+    "jsonschema": "4.26.0",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0",
+    "pyjwt": "2.15.1",
+    "cryptography": "50.0.0"
+  },
+  "ci_prerequisites": "Existing offline venv with system site-packages and system Chromium was used; CI pins setuptools 84.0.0, locally 84.2.1. Chromium is Debian system binary rather than downloaded Playwright browser.",
+  "ci_reference": ".github/workflows/verify.yml full-verification",
+  "selection": "strict local full suite with five or more browser tests, preserved Claude tests, offline installed wheel, compile, whitespace. No deploy/ci_smoke.py, external npm/site workflow, OS or Python matrix, or registry installs.",
+  "start_mode": "two isolated checkout lanes concurrently, nice +6; each suite subprocess launched in a fresh process group; at cutoff terminated along with children",
+  "env_overrides": {
+    "RUMBO_BROWSER_TESTS": "1",
+    "RUMBO_BROWSER_EXECUTABLE": "/usr/bin/chromium",
+    "RUMBO_SCREENSHOT_DIR": "outside checkout, distinct per lane",
+    "PIP_NO_INDEX": "1",
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "NO_PROXY": "127.0.0.1,localhost,::1",
+    "no_proxy": "127.0.0.1,localhost,::1",
+    "PYTHONPATH": "unset"
+  },
+  "available_cpu_affinity": 5,
+  "cgroup_cpu_max": "400000 100000",
+  "sha256": {
+    "base": {
+      "openai-plugin/rumbo/scripts/commitments.py": "996832a50d66fc1557a29448119139e5108ba1b49d6452cb18979164a13e3feb",
+      "rumbo/scripts/record.py": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529"
+    },
+    "v2": {
+      "openai-plugin/rumbo/scripts/commitments.py": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "rumbo/scripts/record.py": "4f5b1bac0903b097b63dbd16541e3b787d5e724e49e84e3331fdd4a2dc1b175f"
+    }
+  },
+  "base_tracked_clean": true,
+  "candidate_only_expected_paths": [
+    "openai-plugin/rumbo/scripts/commitments.py",
+    "rumbo/scripts/record.py"
+  ],
+  "revision_scope": "the lookup patch adds three parser options to the Codex CLI and optional focused lookup to the canonical runtime",
+  "supplementary_core": "The complete 11-file CI core-python39 filename selection was run separately on this host Python 3.12.14, one nice +8 lane alternating checkouts. Per-module maximum wall 85s, overall seven minutes. This is not a Python 3.9 compatibility observation."
+}

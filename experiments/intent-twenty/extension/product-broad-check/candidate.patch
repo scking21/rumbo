@@ -1,0 +1,279 @@
+--- a/rumbo/scripts/record.py
++++ b/rumbo/scripts/record.py
+@@ -4625,6 +4625,241 @@
+     return lines
+ 
+ 
++def _focus_terms(text):
++    return set(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", text).casefold())) - LOOKUP_STOPWORDS
++
++
++def _scope_label(value):
++    return " ".join(unicodedata.normalize("NFKC", value or "").casefold().split())
++
++
++def _read_source_turns(path):
++    """Read an explicitly supplied JSONL export. Never discover a session."""
++    if path is None:
++        return []
++    turns = []
++    with open(path, "rb") as source:
++        remaining = 8 * 1024 * 1024
++        for number, raw in enumerate(iter(lambda: source.readline(remaining + 1), b""), 1):
++            remaining -= len(raw)
++            if remaining < 0:
++                raise ValueError("source export exceeds 8 MiB")
++            if not raw.strip():
++                continue
++            turn = _loads(raw.decode("utf-8"))
++            if not isinstance(turn, dict) or turn.get("role") not in ("user", "assistant", "system", "tool"):
++                raise ValueError("invalid role at source line %d" % number)
++            if not isinstance(turn.get("content"), str):
++                raise ValueError("invalid content at source line %d" % number)
++            if turn["role"] == "user":
++                turns.append((number, turn["content"]))
++    return turns
++
++
++def _comparison_terms(words):
++    """Light plural normalization for retrieval only. A partial hit never authorizes reporting."""
++    normalized = set()
++    for word in words:
++        if len(word) > 4 and word.endswith("ies"):
++            word = word[:-3] + "y"
++        elif len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
++            word = word[:-1]
++        normalized.add(word)
++    return normalized
++
++
++def _reachable(starts, edges):
++    seen = set(starts)
++    pending = list(starts)
++    while pending:
++        for key in edges.get(pending.pop(), ()):
++            if key not in seen:
++                seen.add(key)
++                pending.append(key)
++    return seen
++
++
++def _focused_heads(items, focus):
++    by_id = {item["id"]: item for item in items}
++    terms = _focus_terms(focus)
++    partial = False
++    if focus in by_id:
++        seeds = [focus]
++    else:
++        fields = {item["id"]: (_focus_terms(item["text"]), _focus_terms(item["quote"])) for item in items}
++        seeds = [key for key, pair in fields.items() if terms and any(terms <= field for field in pair)]
++        if not seeds and terms:
++            target = _comparison_terms(terms)
++            # Require two shared words for partial matches. One-word near names stay separate.
++            seeds = [key for key, pair in fields.items()
++                     if any(len(target & _comparison_terms(field)) >= max(2, (3 * len(target) + 4) // 5)
++                            for field in pair)]
++            partial = bool(seeds)
++
++    newer = _item_replacements(items)
++    older = {key: item.get("replaces") or [] for key, item in by_id.items()}
++    # A current matching leaf can have a competing sibling under a retired label.
++    # Start at its ancestors and walk forward so every live branch gets a scope check.
++    relevant = _reachable(_reachable(seeds, older), newer)
++    heads = [dict(item, _partial_subject=partial) for item in items if item["id"] in relevant
++             and item["id"] not in newer and item["status"] != "done"]
++    incoming = {key: sum(parent in relevant for parent in older.get(key, ())) for key in relevant}
++    ready = [key for key in relevant if incoming[key] == 0]
++    visited = 0
++    while ready:
++        key = ready.pop()
++        visited += 1
++        for child in newer.get(key, ()):
++            incoming[child] -= 1
++            if incoming[child] == 0:
++                ready.append(child)
++    return heads, visited < len(relevant)
++
++
++def _review_history(selected, by_id):
++    wanted = {item["id"] for item in selected}
++    pending = list(wanted)
++    history = {}
++    while pending:
++        child = pending.pop()
++        for parent in by_id[child].get("replaces") or []:
++            history.setdefault(parent, set()).add(child)
++            if parent not in wanted:
++                wanted.add(parent)
++                pending.append(parent)
++    return [{"id": key, "replaced_by": sorted(history[key])} for key in by_id if key in history]
++
++
++_REVIEW_OPEN = re.compile(
++    r"\b(?:undecided|unconfirmed|unspecified|tentative|perhaps|maybe|might|tbd|"
++    r"not (?:yet )?(?:decided|chosen|settled|confirmed|finalized)|"
++    r"(?:haven['’]t|have not) (?:yet )?(?:chosen|decided)|(?:still|remains?) open)\b",
++    re.IGNORECASE)
++_REVIEW_BARE = re.compile(
++    r"(?:yes|no|sure|ok(?:ay)?|approved|fine|agreed|go ahead|do (?:it|that)|"
++    r"sounds good|that works|let['’]s do (?:it|that))(?:[\s,.!]+|$)", re.IGNORECASE)
++
++
++_TIME_QUESTION = re.compile(r"(?:^\s*when\b|\b(?:by when|what time|which (?:day|date)|what (?:day|date))\b)", re.I)
++_TIME_WORD = re.compile(
++    r"\b(?:\d{1,2}:\d{2}|\d{1,2}\s*[ap]m|\d{4}-\d{1,2}-\d{1,2}|today|tonight|tomorrow|yesterday|noon|midnight|morning|evening|"
++    r"january|february|march|april|in may|may [0-9]{1,2}|june|july|august|september|october|november|december|"
++    r"monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|month|year|daily|weekly|monthly|"
++    r"after|before|once|until|upon|when|immediately|now|never)\b", re.I)
++_AMOUNT_QUESTION = re.compile(r"\b(?:how (?:many|much)|what (?:quantity|price|cost|budget))\b", re.I)
++_AMOUNT_WORD = re.compile(
++    r"\d|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
++    r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|"
++    r"seventy|eighty|ninety|hundred|thousand|all|none|both|half|dozen|every|unlimited)\b", re.I)
++_ADJACENT_CORRECTION = re.compile(
++    r"^\s*(?:actually\b|correction\b|on second thought|change that|make that|I meant|no,|instead\b|"
++    r"never ?mind|scratch that|cancel that|hold off|wait\b|"
++    r"no[, ]+use|change of plan|don't do (?:that|it)|do not do (?:that|it))\b", re.I)
++
++
++def _missing_requested_detail(question, quote):
++    return ((_TIME_QUESTION.search(question) and not _TIME_WORD.search(quote))
++            or (_AMOUNT_QUESTION.search(question) and not _AMOUNT_WORD.search(quote)))
++
++
++def _focused_result(items, heads, cycle, focus, scope, turns, objective, question):
++    by_id = {item["id"]: item for item in items}
++    requested_scope = _scope_label(scope)
++    selected = [item for item in heads if not requested_scope or not _scope_label(item.get("scope"))
++                or _scope_label(item.get("scope")) == requested_scope]
++    reasons = []
++    if any(item.get("_partial_subject") for item in selected):
++        reasons.append("partial_subject_match")
++    if cycle:
++        reasons.append("cyclic_replacement")
++    if any(requested_scope and not _scope_label(item.get("scope")) for item in selected):
++        reasons.append("scope_unrecorded")
++    if not requested_scope and len({_scope_label(item.get("scope")) for item in selected}) > 1:
++        reasons.append("multiple_scopes")
++    if len(selected) > 1:
++        reasons.append("multiple_current_items")
++    evidence = []
++    user_lines = {}
++    for number, content in turns:
++        user_lines.setdefault(content, []).append(number)
++    terms = _focus_terms(focus)
++    for item in selected:
++        quote = item["quote"]
++        row = _lookup_row(item)
++        row["user_lines"] = user_lines.get(quote, [])
++        evidence.append(row)
++        if not row["user_lines"]:
++            reasons.append("whole_user_turn_unverified")
++        if item["status"] not in {"authorized", "commitment", "rejected"}:
++            reasons.append("open_record_status")
++        if _missing_requested_detail(question, quote):
++            reasons.append("requested_detail_not_located")
++        if (focus != item["id"] and not item.get("replaces") and terms
++                and not (terms & _focus_terms(quote))):
++            reasons.append("topic_only_in_summary")
++        if _REVIEW_OPEN.search(quote) or not _REVIEW_BARE.sub("", quote).strip(" ,.?!"):
++            reasons.append("wording_needs_context")
++
++    # A matching unindexed user turn may change the result or supply a missing decision.
++    known = {item["quote"] for item in items} | {objective["quote"]}
++    outside = []
++    selected_quotes = {item["quote"] for item in selected}
++    last_selected_line = max((line for row in evidence for line in row["user_lines"]), default=0)
++    previous = None
++    for number, content in turns:
++        content_terms = _focus_terms(content)
++        named_subject = bool(terms and terms <= content_terms)
++        correction = bool(_ADJACENT_CORRECTION.search(content)
++                          and (previous in selected_quotes or terms & content_terms))
++        if number > last_selected_line and content not in known and (named_subject or correction):
++            outside.append({"line": number, "quote": content})
++        previous = content
++    if outside:
++        reasons.append("matching_user_turn_outside_record")
++    if not selected and not reasons:
++        reasons.append("different_scope" if heads else "no_current_match")
++        action = "no_match"
++    else:
++        action = "review" if reasons else "report"
++    return {"action": action, "reasons": list(dict.fromkeys(reasons)), "evidence": evidence,
++            "history": _review_history(selected, by_id), "outside_record": outside}
++
++
++def _print_focused_lookup(args, record):
++    if args.question is None or not args.focus.strip() or (
++            not _focus_terms(args.focus) and not any(item["id"] == args.focus for item in record.get("items") or [])):
++        print("FOCUS_REQUIRES_QUESTION_AND_SUBJECT", file=sys.stderr)
++        return 2
++    if args.scope is not None and not _scope_label(args.scope):
++        print("SCOPE_MUST_BE_NONEMPTY", file=sys.stderr)
++        return 2
++    try:
++        turns = _read_source_turns(args.source_turns)
++    except (OSError, ValueError) as error:
++        print("SOURCE_TURNS_UNREADABLE: %s" % error, file=sys.stderr)
++        return 2
++    items = record.get("items") or []
++    heads, cycle = _focused_heads(items, args.focus)
++    result = _focused_result(items, heads, cycle, args.focus, args.scope, turns, record["objective"], args.question)
++    limit = args.max_chars if args.max_chars is not None else 1500
++    def display(data):
++        return "\n".join((RECORD_BEGIN, _display_json(data), RECORD_END, ""))
++    view = display(result)
++    if len(view) > limit:
++        # Never truncate a quote or quietly omit a competing branch.
++        for row in result["evidence"]:
++            del row["recorded_quote"]
++            row["--item"] = row["id"]
++        for turn in result["outside_record"]:
++            del turn["quote"]
++        view = display(result)
++    if len(view) > limit:
++        print("LOOKUP_LIMIT_TOO_SMALL: increase --max-chars", file=sys.stderr)
++        return 2
++    print(view, end="")
++    return 0
++
++
+ def cmd_lookup(args):
+     if args.item is not None and args.max_chars is not None:
+         print("--max-chars applies only to --question", file=sys.stderr)
+@@ -4637,6 +4872,12 @@
+     if validate_record(record):
+         print("RECORD_INVALID: run record.py validate", file=sys.stderr)
+         return 1
++
++    if getattr(args, "focus", None) is not None:
++        return _print_focused_lookup(args, record)
++    if getattr(args, "scope", None) is not None or getattr(args, "source_turns", None) is not None:
++        print("SCOPE_AND_SOURCE_TURNS_REQUIRE_FOCUS", file=sys.stderr)
++        return 2
+ 
+     items = record.get("items") or []
+     newer_of = _item_replacements(items)
+@@ -5745,6 +5986,9 @@
+     selector = lookup.add_mutually_exclusive_group(required=True)
+     selector.add_argument("--question", help="rank current items by wording; follow replacements for a former name or ID")
+     selector.add_argument("--item", help="read one complete item by exact ID, including history")
++    lookup.add_argument("--focus", help="Require these subject words in a record item, or follow an exact item ID")
++    lookup.add_argument("--scope", help="Match this project scope label in a focused lookup")
++    lookup.add_argument("--source-turns", help="Explicit role/content JSONL export for whole user-turn matches")
+     lookup.add_argument("--max-chars", type=int, help="question output limit including framing (default 1500)")
+ 
+     # init subcommand
+--- a/openai-plugin/rumbo/scripts/commitments.py
++++ b/openai-plugin/rumbo/scripts/commitments.py
+@@ -22,6 +22,9 @@
+             source = sub.add_mutually_exclusive_group(required=True)
+             source.add_argument('--question', help='Find candidate items for this question')
+             source.add_argument('--item', help='Read the full stored wording for this item ID')
++            sub.add_argument("--focus", help="Require these subject words in a record item, or follow an exact item ID")
++            sub.add_argument("--scope", help="Match this project scope label in a focused lookup")
++            sub.add_argument("--source-turns", help="Explicit role/content JSONL export for whole user-turn matches")
+             sub.add_argument('--max-chars', type=int, help='Limit the candidate view for --question')
+         elif name == 'handoff':
+             sub.add_argument('--root', required=True, help='Explicit authorized project root')
