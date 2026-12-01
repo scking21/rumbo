@@ -163,7 +163,7 @@ again with them in view: fix the plan only as the user agrees, or say the
 problem plainly in what you write, and present each undecided item as open. The
 same lines do not hold a write again. In a planning session with no record, the
 first write is held once so you can start the record before the plan. After a
-context compaction the record is shown again; trust it over the compacted summary.
+context compaction, compare each decision you report with its recorded quote and any later correction. Preserve limits such as “for the pilot only.” If text and quote disagree, check the original exchange when available. If the compact view omits evidence, read the full item before relying on its paraphrase.
 
 In what you write, only `commitment` items are decided. Present a `draft`,
 `preference`, `authorized`, `uncertain` or `deferred` item as open, a proposal

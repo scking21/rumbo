@@ -23,7 +23,7 @@ If a row requires an existing numeric or date check to pass, list its IDs in `re
 
 ## Check bounded units
 
-Run `validate --record PATH` after an authorized record edit. Run `check --record PATH` before using a plan, schedule or budget in an answer, and `show --record PATH --max-chars 3000` to recover context after a break. Use the same absolute helper prefix for each command.
+Run `validate --record PATH` after an authorized record edit. Run `check --record PATH` before using a plan, schedule or budget in an answer, and `show --record PATH --max-chars 3000` to recover context after a break. When reporting a decision, compare the summary with its recorded quote and any later user correction. A refusal rules out the named option within its stated scope. Report a remaining candidate as chosen only when the user selects it. Read the full item if its quote was omitted. Use the same absolute helper prefix for each command.
 
 Supported deterministic checks include `fits_window` (explicit `end_next_day: true` for an overnight window), `before` with real dates, and `within_budget` with exact decimal amounts or `unit * quantity`. Populate a check only when its values, units and quote references are supported. Inspect the validator's diagnostics rather than inventing schema fields. Tests of numeric consistency are not independent proof of the underlying facts or a complete natural-language interpretation.
 
