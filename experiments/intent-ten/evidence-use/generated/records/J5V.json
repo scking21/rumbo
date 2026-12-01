@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Theatre seating diagram",
+    "quote": "Theatre seating diagram"
+  },
+  "items": [
+    {
+      "id": "S63D",
+      "status": "authorized",
+      "text": "A diagram for the visiting director is available. Both levels have marked and unmarked diagrams.",
+      "quote": "For the visiting director's binder, use the unmarked balcony diagram. File the marked copy and the stalls diagrams.",
+      "scope": "Visiting director's binder"
+    }
+  ],
+  "checks": []
+}

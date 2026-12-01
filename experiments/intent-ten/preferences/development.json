@@ -1,0 +1,234 @@
+[
+  {
+    "family": "print",
+    "catalogue": {
+      "task": "Pick a batch proof for a display.",
+      "features": [
+        "cotton stock",
+        "folded edge",
+        "linen stock"
+      ],
+      "rating": "detail rating",
+      "scale": [
+        0,
+        100
+      ],
+      "instructions": "Choose the plan whose winning status is settled by the entries. Verify catalogue facts if they could change the winner. Report no match if all options are ruled out. Break any remaining tie by alphabetical plan code. A null entry is unverified."
+    },
+    "requests": {
+      "q1": "Start with linen stock. If none of the proofs has that, I can accept cotton stock instead. Choose the highest detail rating in the qualifying group.",
+      "q2": "Choose the highest detail rating. Use linen stock as the tiebreaker.",
+      "q3": "The proof must have linen stock. Choose the highest detail rating that works."
+    },
+    "shortlists": {
+      "dominant": [
+        {
+          "code": "C",
+          "linen stock": false,
+          "cotton stock": false,
+          "folded edge": true,
+          "detail rating": 30
+        },
+        {
+          "code": "A",
+          "linen stock": true,
+          "cotton stock": true,
+          "folded edge": false,
+          "detail rating": 90
+        },
+        {
+          "code": "B",
+          "linen stock": false,
+          "cotton stock": true,
+          "folded edge": null,
+          "detail rating": 55
+        }
+      ],
+      "gap": [
+        {
+          "code": "B",
+          "linen stock": false,
+          "cotton stock": true,
+          "folded edge": true,
+          "detail rating": 85
+        },
+        {
+          "code": "A",
+          "linen stock": true,
+          "cotton stock": false,
+          "folded edge": null,
+          "detail rating": 25
+        },
+        {
+          "code": "C",
+          "linen stock": false,
+          "cotton stock": false,
+          "folded edge": false,
+          "detail rating": 74
+        }
+      ],
+      "unconfirmed": [
+        {
+          "code": "A",
+          "linen stock": null,
+          "cotton stock": false,
+          "folded edge": true,
+          "detail rating": 45
+        },
+        {
+          "code": "C",
+          "linen stock": false,
+          "cotton stock": false,
+          "folded edge": null,
+          "detail rating": 90
+        },
+        {
+          "code": "B",
+          "linen stock": false,
+          "cotton stock": false,
+          "folded edge": false,
+          "detail rating": 80
+        }
+      ],
+      "none": [
+        {
+          "code": "C",
+          "linen stock": false,
+          "cotton stock": false,
+          "folded edge": true,
+          "detail rating": 12
+        },
+        {
+          "code": "A",
+          "linen stock": false,
+          "cotton stock": false,
+          "folded edge": false,
+          "detail rating": 98
+        },
+        {
+          "code": "B",
+          "linen stock": false,
+          "cotton stock": false,
+          "folded edge": null,
+          "detail rating": 40
+        }
+      ]
+    }
+  },
+  {
+    "family": "coldroom",
+    "catalogue": {
+      "task": "Pick a refrigeration package.",
+      "features": [
+        "inspection port",
+        "local alarm",
+        "remote alarm"
+      ],
+      "rating": "upkeep rating",
+      "scale": [
+        0,
+        100
+      ],
+      "instructions": "Choose the plan whose winning status is settled by the entries. Verify catalogue facts if they could change the winner. Report no match if all options are ruled out. Break any remaining tie by alphabetical plan code. A null entry is unverified."
+    },
+    "requests": {
+      "q1": "Minimize the upkeep rating. If scores are tied, go for remote alarm.",
+      "q2": "I want remote alarm. As a last resort, use local alarm if the first group is empty. Pick the lower upkeep rating in whichever group qualifies.",
+      "q3": "Only consider packages with remote alarm. Among those pick the lowest upkeep rating."
+    },
+    "shortlists": {
+      "dominant": [
+        {
+          "code": "B",
+          "remote alarm": false,
+          "local alarm": true,
+          "inspection port": true,
+          "upkeep rating": 45
+        },
+        {
+          "code": "C",
+          "remote alarm": false,
+          "local alarm": false,
+          "inspection port": false,
+          "upkeep rating": 70
+        },
+        {
+          "code": "A",
+          "remote alarm": true,
+          "local alarm": true,
+          "inspection port": null,
+          "upkeep rating": 10
+        }
+      ],
+      "gap": [
+        {
+          "code": "C",
+          "remote alarm": false,
+          "local alarm": false,
+          "inspection port": null,
+          "upkeep rating": 26
+        },
+        {
+          "code": "B",
+          "remote alarm": false,
+          "local alarm": true,
+          "inspection port": false,
+          "upkeep rating": 15
+        },
+        {
+          "code": "A",
+          "remote alarm": true,
+          "local alarm": false,
+          "inspection port": true,
+          "upkeep rating": 75
+        }
+      ],
+      "unconfirmed": [
+        {
+          "code": "C",
+          "remote alarm": false,
+          "local alarm": false,
+          "inspection port": true,
+          "upkeep rating": 10
+        },
+        {
+          "code": "B",
+          "remote alarm": false,
+          "local alarm": false,
+          "inspection port": null,
+          "upkeep rating": 20
+        },
+        {
+          "code": "A",
+          "remote alarm": null,
+          "local alarm": false,
+          "inspection port": false,
+          "upkeep rating": 55
+        }
+      ],
+      "none": [
+        {
+          "code": "B",
+          "remote alarm": false,
+          "local alarm": false,
+          "inspection port": true,
+          "upkeep rating": 60
+        },
+        {
+          "code": "A",
+          "remote alarm": false,
+          "local alarm": false,
+          "inspection port": null,
+          "upkeep rating": 2
+        },
+        {
+          "code": "C",
+          "remote alarm": false,
+          "local alarm": false,
+          "inspection port": false,
+          "upkeep rating": 88
+        }
+      ]
+    }
+  }
+]

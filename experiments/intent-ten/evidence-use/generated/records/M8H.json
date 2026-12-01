@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Garden volunteer timetable",
+    "quote": "Garden volunteer timetable"
+  },
+  "items": [
+    {
+      "id": "R35N",
+      "status": "authorized",
+      "text": "The timetable for the north entrance has been approved. Both the main and relief rosters have early and late shifts.",
+      "quote": "Pin the late shift from the relief roster on the north entrance board. All other shifts stay in the office.",
+      "scope": "North entrance noticeboard"
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,224 @@
+{
+  "intents": {
+    "venue": {
+      "q1": [
+        "exception",
+        "step-free entrance",
+        "staffed lift",
+        "low"
+      ],
+      "q2": [
+        "tie",
+        "step-free entrance",
+        null,
+        "low"
+      ],
+      "q3": [
+        "must",
+        "step-free entrance",
+        null,
+        "low"
+      ]
+    },
+    "archive": {
+      "q1": [
+        "tie",
+        "local export",
+        null,
+        "high"
+      ],
+      "q2": [
+        "exception",
+        "local export",
+        "escrow copy",
+        "high"
+      ],
+      "q3": [
+        "must",
+        "local export",
+        null,
+        "high"
+      ]
+    },
+    "festival": {
+      "q1": [
+        "exception",
+        "live captions",
+        "printed transcript",
+        "high"
+      ],
+      "q2": [
+        "tie",
+        "live captions",
+        null,
+        "high"
+      ],
+      "q3": [
+        "must",
+        "live captions",
+        null,
+        "high"
+      ]
+    },
+    "intake": {
+      "q1": [
+        "tie",
+        "offline entry",
+        null,
+        "low"
+      ],
+      "q2": [
+        "exception",
+        "offline entry",
+        "paper intake",
+        "low"
+      ],
+      "q3": [
+        "must",
+        "offline entry",
+        null,
+        "low"
+      ]
+    },
+    "binding": {
+      "q1": [
+        "exception",
+        "sewn binding",
+        "replaceable pages",
+        "high"
+      ],
+      "q2": [
+        "tie",
+        "sewn binding",
+        null,
+        "high"
+      ],
+      "q3": [
+        "must",
+        "sewn binding",
+        null,
+        "high"
+      ]
+    },
+    "exhibition": {
+      "q1": [
+        "must",
+        "reusable crate",
+        null,
+        "low"
+      ],
+      "q2": [
+        "exception",
+        "reusable crate",
+        "return scheme",
+        "low"
+      ],
+      "q3": [
+        "tie",
+        "reusable crate",
+        null,
+        "low"
+      ]
+    }
+  },
+  "decisions": {
+    "r01": {
+      "must": "B",
+      "tie": "A",
+      "exception": "B"
+    },
+    "r02": {
+      "must": "NO_MATCH",
+      "tie": "A",
+      "exception": "C"
+    },
+    "r03": {
+      "must": "NO_MATCH",
+      "tie": "B",
+      "exception": "VERIFY"
+    },
+    "r04": {
+      "must": "VERIFY",
+      "tie": "C",
+      "exception": "VERIFY"
+    },
+    "r05": {
+      "must": "A",
+      "tie": "C",
+      "exception": "A"
+    },
+    "r06": {
+      "must": "VERIFY",
+      "tie": "C",
+      "exception": "VERIFY"
+    },
+    "r07": {
+      "must": "B",
+      "tie": "B",
+      "exception": "B"
+    },
+    "r08": {
+      "must": "VERIFY",
+      "tie": "VERIFY",
+      "exception": "VERIFY"
+    },
+    "r09": {
+      "must": "A",
+      "tie": "A",
+      "exception": "A"
+    },
+    "r10": {
+      "must": "NO_MATCH",
+      "tie": "B",
+      "exception": "NO_MATCH"
+    },
+    "r11": {
+      "must": "VERIFY",
+      "tie": "C",
+      "exception": "VERIFY"
+    },
+    "r12": {
+      "must": "NO_MATCH",
+      "tie": "B",
+      "exception": "VERIFY"
+    },
+    "r13": {
+      "must": "VERIFY",
+      "tie": "C",
+      "exception": "A"
+    },
+    "r14": {
+      "must": "VERIFY",
+      "tie": "C",
+      "exception": "VERIFY"
+    },
+    "r15": {
+      "must": "NO_MATCH",
+      "tie": "C",
+      "exception": "A"
+    },
+    "r16": {
+      "must": "B",
+      "tie": "A",
+      "exception": "B"
+    }
+  },
+  "layout_reasons": {
+    "r01": "B is the only primary. A has the best score and lacks both features.",
+    "r02": "No primary. A wins on score. Among approved substitutes, C outranks B.",
+    "r03": "No primary. B wins on score. Only A might supply a substitute.",
+    "r04": "A is a primary but B would outrank it if B qualified. C has the best score.",
+    "r05": "A is a primary. The only other possible primary is worse. C has the best score.",
+    "r06": "B might be the sole primary. Without B, A is the best substitute. C wins on score.",
+    "r07": "A and B tie on score. B's primary feature wins the tie as well as the two stronger instructions.",
+    "r08": "A's missing primary flag decides the tie against B: A precedes B alphabetically.",
+    "r09": "A is a primary and cannot lose to equally scoring B, whatever its missing fields.",
+    "r10": "Nobody supplies either feature. B has the best score.",
+    "r11": "A might qualify as primary. B might qualify as substitute if A does not. C has the best score.",
+    "r12": "No primary. B wins on score. Knowing B's substitute status is necessary to choose between B and A.",
+    "r13": "A may or may not be a primary, but it beats every other qualifying substitute whenever there is no primary. C wins on score.",
+    "r14": "Either uncertain primary could be the sole route. C wins on score.",
+    "r15": "No primary. Two substitutes share the same score and A has the earlier code. C has the highest score.",
+    "r16": "B is the best confirmed primary. Unknown substitute flags cannot matter. A is first by score."
+  }
+}
