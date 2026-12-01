@@ -34,6 +34,10 @@ Both notes kept both full-release dates open. Neither reader asked the user to d
 - In a 350-character view, changing a space to a newline in a Japanese quote caused the whole quote to disappear. The encoder now escapes the newline and preserves the surrounding Japanese characters. Regression cases also cover U+0085, U+2028 and unpaired surrogates. Complete displayed quotes decode back to their recorded strings.
 - An item with ID `(objective)` could appear under the same quote label as the objective. The objective now has its own label. Multiline item IDs, paraphrases and scopes are rendered on one display row.
 
+## What happens when current decisions exceed the display limit?
+
+On twelve held-out crowded records, readers recovered 2/12 decisions with the initial PR revision and 8/12 with the final ordering. All four misses on the final renderer concerned middle rows, including one decision visible before the change. With explicit access to the full record, a separate reader recovered those four decisions. [Matched comparisons, recovery trial and replay inputs](crowded-handoffs.md)
+
 ## Continuous generated testing
 
 Each seed constructs a new decision history. The runner knows the latest revision of each generated topic independently of the replacement links consumed by Rumbo. It invokes the real CLI three times per case: a full view, a limited view, and a repeat of the limited view. Checks cover current status and scope, budget conflicts, evidence attribution, Unicode round trips, consistency across repeated reads, and the character bound. Wide histories contain 25–80 topics. No model calls are needed to reproduce these checks. [Runner](../../scripts/intent_handoff_soak.py)
