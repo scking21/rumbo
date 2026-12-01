@@ -1,0 +1,27 @@
+{
+  "branch_base": "3527980530ce6a4f0750e93e2a010b12a23646fa",
+  "fixture_commit": "0f57370",
+  "method_commit": "361d29d",
+  "context_probe_commit": "b9daaa3",
+  "task_sha256": "b52c6ea85598fc8d1c53ea87798021a2166ce400fadab8ccf1eac4afbff41996",
+  "masked_packet_sha256": "8f9cbb7ffc26a694cb34877a877f576b7c6670dcabfbccb5bde468aef382a684",
+  "guide_sha256": {
+    "existing": "4f6bc612a7a488e8f2449a8f95dd4cbf8263e5bb2472d5093cf60b7c308a9527",
+    "reconcile": "ddb316cddf9381fac3e666193a4e8e1bed1946b83a01b810bb9758b7b7efc493"
+  },
+  "revision_instruction_sha256": "1aee94a9398217f360808a9faebe4604096641d638089a1e9a7aa72c52229387",
+  "fixtures_sha256": {
+    "assent.json": "5e408c71a3c025cde3f2738dee98c6a42888151bf8a6749d1264d029aa522d36",
+    "history.json": "f7ad828ae37ed7e868723060aa12595d7ea4df20996fc235264cb358df839964",
+    "scope.json": "4855fa7138ef70b1d6ecb707b127e83ea3cfd6d12a688eda676743ffe4fadd10"
+  },
+  "roles": {
+    "revision_scope": "Wrote scope, read assent without choices, graded scope, context reader 1",
+    "revision_assent": "Wrote assent, read history without choices, graded assent, context reader 2",
+    "revision_history": "Wrote history, read scope without choices, graded history, context reader 0",
+    "revision_method": "Wrote the experimental instruction before seeing any fixture",
+    "revision_audit": "Audited the actions, authority boundaries and citation keys before scoring",
+    "revision_reader_one": "Read all 15 masked cases with the extended guide",
+    "revision_reader_two": "Read all 15 masked cases with the existing guide"
+  }
+}
