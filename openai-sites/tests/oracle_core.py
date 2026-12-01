@@ -493,18 +493,25 @@ class Engine:
         return {t['id']: t['status'] for t in state['tasks'] if t['id'] in task['dependencies']}
 
     @staticmethod
-    def review_basis(task, state):
+    def review_agreement_digest(state):
+        agreement = dict(project=state['project_id'], contract=state['contract_revision'],
+                         original_request=state['original_request'], goal=state['goal'],
+                         constraints=state['constraints'], owner=state['decision_owner'],
+                         demo=state['demo'], revision_scope=state.get('revision_scope', 'contract'))
+        return hashlib.sha256(canonical(agreement).encode()).hexdigest()
+
+    @staticmethod
+    def review_basis(task, state, *, agreement_digest=None):
         """Bind the inspected task, its current evidence and the owner's decision."""
+        if agreement_digest is None:
+            agreement_digest = Engine.review_agreement_digest(state)
         decisions = task['decisions']
         anchor = decisions[-1] if decisions else None
         if anchor and anchor['outcome'] == 'accepted':
             equivalent = Engine._equivalent_acceptances(task, state)
             anchor = next((item for item in decisions if item['id'] in equivalent), anchor)
         # Event numbers are local to one history. Include the actual reviewed records.
-        basis = dict(project=state['project_id'], contract=state['contract_revision'],
-                     original_request=state['original_request'], goal=state['goal'],
-                     constraints=state['constraints'], owner=state['decision_owner'],
-                     demo=state['demo'], revision_scope=state.get('revision_scope', 'contract'),
+        basis = dict(agreement_sha256=agreement_digest,
                      task={key: task[key] for key in ('id', 'title', 'dependencies', 'acceptance')},
                      artifact=task['artifact'], status=task['status'], stale_reason=task['stale_reason'],
                      dependencies=Engine._review_dependencies(task, state),
