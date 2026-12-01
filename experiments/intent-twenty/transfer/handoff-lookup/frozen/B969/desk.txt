@@ -1,0 +1,7 @@
+Work order B969 | Costume stockroom
+Handle the reservation for the final fitting rail. Issue return slips for all sets with a completed return.
+Set | curtain time | garments | return
+C68 | 19:00 | 12 | completed
+C27 | 18:00 | 7 | waiting
+C45 | 18:00 | 4 | completed
+C83 | 20:00 | 3 | waiting

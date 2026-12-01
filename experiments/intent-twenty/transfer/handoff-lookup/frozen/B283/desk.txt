@@ -1,0 +1,7 @@
+Work order B283 | Community radio
+Return the instruction for the one remaining live slot. Release a sound-check sheet for each guest whose line check is clear.
+Guest | editorial score | booking request received | line check
+G74 | 91 | 10:18 | waiting
+G31 | 91 | 10:44 | clear
+G58 | 83 | 09:02 | clear
+G92 | 78 | 08:55 | waiting

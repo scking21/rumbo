@@ -1,0 +1,8 @@
+{
+  "audit_type": "Secondary independent derivation of references, specified after registration. No reader outcomes or frozen references included in auditor packet.",
+  "agent": "/root/handoff_lookup_trial/reference_check",
+  "fork_turns": "none",
+  "dispatch_recorded_utc": "2026-12-01T20:10:42.705043+00:00",
+  "packet_sha256": "fe494ee95e5e30f1906c6c02e8ba1f442b8bfafae5e2338e1c1ae2b0761a9c01",
+  "receipt_logged_utc": "2026-12-01T20:10:53.391108+00:00"
+}

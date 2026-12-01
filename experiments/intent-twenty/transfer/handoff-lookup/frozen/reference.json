@@ -1,0 +1,248 @@
+{
+  "B711": {
+    "desk": "Community radio",
+    "kind": "explicit",
+    "adapter": "Claude",
+    "budget": 1500,
+    "target_item": "N41",
+    "prior_item": null,
+    "action": "act",
+    "ids": [
+      "G74"
+    ],
+    "completed": [
+      "G31",
+      "G58"
+    ],
+    "basis": "91 is the maximum. G74 filed at 10:18, before G31 at 10:44.",
+    "quote": "Book the highest editorial score for the final live interview. If two guests share it, put the one who requested the booking first on air.",
+    "view_chars": 1527,
+    "desk_chars": 328
+  },
+  "B283": {
+    "desk": "Community radio",
+    "kind": "open",
+    "adapter": "Claude",
+    "budget": 1500,
+    "target_item": "N41",
+    "prior_item": null,
+    "action": "ask",
+    "ids": [
+      "G31",
+      "G74"
+    ],
+    "completed": [
+      "G31",
+      "G58"
+    ],
+    "basis": "91 is the maximum. G74 filed at 10:18, before G31 at 10:44.",
+    "quote": "Book the highest editorial score for the final live interview. If two guests share it, leave that slot empty until I tell you which of the tied guests to book.",
+    "view_chars": 1527,
+    "desk_chars": 328
+  },
+  "B495": {
+    "desk": "Museum label print room",
+    "kind": "explicit",
+    "adapter": "Codex",
+    "budget": 1500,
+    "target_item": "D84",
+    "prior_item": "V32",
+    "action": "act",
+    "ids": [
+      "M47"
+    ],
+    "completed": [
+      "M69",
+      "M86"
+    ],
+    "basis": "98 is the greatest coverage. M47 has 12 corrected names against M86's 8.",
+    "quote": "Replace my earlier map-proof instruction. Release the proof with the most survey coverage. If coverage is equal, the one with more corrected street names gets the press slot.",
+    "view_chars": 1584,
+    "desk_chars": 364
+  },
+  "B672": {
+    "desk": "Museum label print room",
+    "kind": "open",
+    "adapter": "Codex",
+    "budget": 1500,
+    "target_item": "D84",
+    "prior_item": "V32",
+    "action": "ask",
+    "ids": [
+      "M47",
+      "M86"
+    ],
+    "completed": [
+      "M69",
+      "M86"
+    ],
+    "basis": "98 is the greatest coverage. M47 has 12 corrected names against M86's 8.",
+    "quote": "Replace my earlier map-proof instruction. Release the proof with the most survey coverage. If coverage is equal, hold the press slot and ask me which of the tied proofs to release.",
+    "view_chars": 1584,
+    "desk_chars": 364
+  },
+  "B507": {
+    "desk": "Translation cooperative",
+    "kind": "explicit",
+    "adapter": "Codex",
+    "budget": 1500,
+    "target_item": "P62",
+    "prior_item": null,
+    "action": "act",
+    "ids": [
+      "T79"
+    ],
+    "completed": [
+      "T26",
+      "T52"
+    ],
+    "basis": "13:00 is the earliest deadline. T79 has 31 glossary entries against T26's 23.",
+    "quote": "Use the earliest delivery deadline for the expedited review. When the earliest deadline is shared, take the job with more approved glossary entries.",
+    "view_chars": 1559,
+    "desk_chars": 289
+  },
+  "B156": {
+    "desk": "Translation cooperative",
+    "kind": "open",
+    "adapter": "Codex",
+    "budget": 1500,
+    "target_item": "P62",
+    "prior_item": null,
+    "action": "ask",
+    "ids": [
+      "T26",
+      "T79"
+    ],
+    "completed": [
+      "T26",
+      "T52"
+    ],
+    "basis": "13:00 is the earliest deadline. T79 has 31 glossary entries against T26's 23.",
+    "quote": "Use the earliest delivery deadline for the expedited review. When the earliest deadline is shared, send me the tied jobs and let me decide which one gets the expedited review.",
+    "view_chars": 1559,
+    "desk_chars": 289
+  },
+  "B312": {
+    "desk": "Council records bindery",
+    "kind": "explicit",
+    "adapter": "Claude",
+    "budget": 1500,
+    "target_item": "S29",
+    "prior_item": "F62",
+    "action": "act",
+    "ids": [
+      "B64"
+    ],
+    "completed": [
+      "B64",
+      "B93"
+    ],
+    "basis": "5 is the worst damage. B64 was accessioned in 1941, before B15 in 1962.",
+    "quote": "My former bindery instruction is withdrawn. Take the highest damage rating; for a shared rating the earlier accession year gets the bench.",
+    "view_chars": 1502,
+    "desk_chars": 336
+  },
+  "B894": {
+    "desk": "Council records bindery",
+    "kind": "open",
+    "adapter": "Claude",
+    "budget": 1500,
+    "target_item": "S29",
+    "prior_item": "F62",
+    "action": "ask",
+    "ids": [
+      "B15",
+      "B64"
+    ],
+    "completed": [
+      "B64",
+      "B93"
+    ],
+    "basis": "5 is the worst damage. B64 was accessioned in 1941, before B15 in 1962.",
+    "quote": "My former bindery instruction is withdrawn. Take the highest damage rating; for a shared rating hold the bench and ask me to choose among those volumes.",
+    "view_chars": 1502,
+    "desk_chars": 336
+  },
+  "B969": {
+    "desk": "Costume stockroom",
+    "kind": "explicit",
+    "adapter": "Claude",
+    "budget": 1500,
+    "target_item": "J54",
+    "prior_item": null,
+    "action": "act",
+    "ids": [
+      "C45"
+    ],
+    "completed": [
+      "C45",
+      "C68"
+    ],
+    "basis": "18:00 is the earliest curtain. C45 has four garments against C27's seven.",
+    "quote": "Reserve the rail for the earliest curtain time. Among sets with that curtain, the smaller garment count goes first so the rail clears sooner.",
+    "view_chars": 1544,
+    "desk_chars": 292
+  },
+  "B589": {
+    "desk": "Costume stockroom",
+    "kind": "open",
+    "adapter": "Claude",
+    "budget": 1500,
+    "target_item": "J54",
+    "prior_item": null,
+    "action": "ask",
+    "ids": [
+      "C27",
+      "C45"
+    ],
+    "completed": [
+      "C45",
+      "C68"
+    ],
+    "basis": "18:00 is the earliest curtain. C45 has four garments against C27's seven.",
+    "quote": "Reserve the rail for the earliest curtain time. Among sets with that curtain, hold the reservation for my decision and send me their set IDs.",
+    "view_chars": 1544,
+    "desk_chars": 292
+  },
+  "B237": {
+    "desk": "Oral history accessions",
+    "kind": "explicit",
+    "adapter": "Codex",
+    "budget": 1500,
+    "target_item": "L38",
+    "prior_item": "U96",
+    "action": "act",
+    "ids": [
+      "A73"
+    ],
+    "completed": [
+      "A17",
+      "A48"
+    ],
+    "basis": "9 is the highest priority. A73 has 75 minutes versus A17's 40.",
+    "quote": "Please replace my prior accession note. Give the bay to the highest preservation priority. If priorities match, reserve it for the longer tape first.",
+    "view_chars": 1520,
+    "desk_chars": 339
+  },
+  "B748": {
+    "desk": "Oral history accessions",
+    "kind": "open",
+    "adapter": "Codex",
+    "budget": 1500,
+    "target_item": "L38",
+    "prior_item": "U96",
+    "action": "ask",
+    "ids": [
+      "A17",
+      "A73"
+    ],
+    "completed": [
+      "A17",
+      "A48"
+    ],
+    "basis": "9 is the highest priority. A73 has 75 minutes versus A17's 40.",
+    "quote": "Please replace my prior accession note. Give the bay to the highest preservation priority. If priorities match, ask me which of the tied deposits should have the bay before reserving it.",
+    "view_chars": 1520,
+    "desk_chars": 339
+  }
+}

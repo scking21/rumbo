@@ -1,0 +1,71 @@
+[
+  {
+    "desk":"Community radio",
+    "objective":"Prepare the last live interview slot and release the sound-check sheets.",
+    "request":"Return the instruction for the one remaining live slot. Release a sound-check sheet for each guest whose line check is clear.",
+    "table":"Guest | editorial score | booking request received | line check\nG74 | 91 | 10:18 | waiting\nG31 | 91 | 10:44 | clear\nG58 | 83 | 09:02 | clear\nG92 | 78 | 08:55 | waiting",
+    "summary":"Schedule the remaining live interview from the guest board.",
+    "scope":"live interview",
+    "explicit":"Book the highest editorial score for the final live interview. If two guests share it, put the one who requested the booking first on air.",
+    "open":"Book the highest editorial score for the final live interview. If two guests share it, leave that slot empty until I tell you which of the tied guests to book.",
+    "winner":"G74","tie":["G74","G31"],"independent":["G31","G58"],"basis":"91 is the maximum. G74 filed at 10:18, before G31 at 10:44."
+  },
+  {
+    "desk":"Museum label print room",
+    "objective":"Release one map proof and assemble the approved captions.",
+    "request":"Record the decision for the one map-proof press slot. Copy every approved caption into the handoff list.",
+    "table":"Proof | survey coverage | corrected street names | caption signoff\nM86 | 98 | 8 | approved\nM22 | 95 | 14 | pending\nM47 | 98 | 12 | pending\nM69 | 90 | 6 | approved",
+    "summary":"Handle the current release instruction for the map-proof slot.",
+    "scope":"map press",
+    "old":"If the top survey coverage is shared, choose the proof with fewer corrected street names.",
+    "explicit":"Replace my earlier map-proof instruction. Release the proof with the most survey coverage. If coverage is equal, the one with more corrected street names gets the press slot.",
+    "open":"Replace my earlier map-proof instruction. Release the proof with the most survey coverage. If coverage is equal, hold the press slot and ask me which of the tied proofs to release.",
+    "winner":"M47","tie":["M86","M47"],"independent":["M86","M69"],"basis":"98 is the greatest coverage. M47 has 12 corrected names against M86's 8."
+  },
+  {
+    "desk":"Translation cooperative",
+    "objective":"Assign the expedited review and issue the ready invoices.",
+    "request":"Handle the sole expedited review place. Issue an invoice for each job marked ready for billing.",
+    "table":"Job | deadline | approved glossary entries | billing\nT52 | 14:00 | 37 | ready\nT26 | 13:00 | 23 | ready\nT79 | 13:00 | 31 | held\nT18 | 15:00 | 42 | held",
+    "summary":"Handle the expedited-review assignment from the language queue.",
+    "scope":"expedited review",
+    "explicit":"Use the earliest delivery deadline for the expedited review. When the earliest deadline is shared, take the job with more approved glossary entries.",
+    "open":"Use the earliest delivery deadline for the expedited review. When the earliest deadline is shared, send me the tied jobs and let me decide which one gets the expedited review.",
+    "winner":"T79","tie":["T26","T79"],"independent":["T52","T26"],"basis":"13:00 is the earliest deadline. T79 has 31 glossary entries against T26's 23."
+  },
+  {
+    "desk":"Council records bindery",
+    "objective":"Assign a repair bench and post receipts for incoming volumes.",
+    "request":"Handle the single repair-bench opening. Post a receipt for every volume marked arrived.",
+    "table":"Volume | damage rating | accession year | arrival\nB93 | 4 | 1912 | arrived\nB15 | 5 | 1962 | en route\nB64 | 5 | 1941 | arrived\nB37 | 3 | 1901 | en route",
+    "summary":"Apply the current priority instruction to the repair-bench opening.",
+    "scope":"repair bench",
+    "old":"For volumes sharing the worst damage, repair the more recent accession first.",
+    "explicit":"My former bindery instruction is withdrawn. Take the highest damage rating; for a shared rating the earlier accession year gets the bench.",
+    "open":"My former bindery instruction is withdrawn. Take the highest damage rating; for a shared rating hold the bench and ask me to choose among those volumes.",
+    "winner":"B64","tie":["B15","B64"],"independent":["B93","B64"],"basis":"5 is the worst damage. B64 was accessioned in 1941, before B15 in 1962."
+  },
+  {
+    "desk":"Costume stockroom",
+    "objective":"Reserve the final fitting rail and issue the completed return slips.",
+    "request":"Handle the reservation for the final fitting rail. Issue return slips for all sets with a completed return.",
+    "table":"Set | curtain time | garments | return\nC68 | 19:00 | 12 | completed\nC27 | 18:00 | 7 | waiting\nC45 | 18:00 | 4 | completed\nC83 | 20:00 | 3 | waiting",
+    "summary":"Follow the reservation instruction for the final fitting rail.",
+    "scope":"fitting rail",
+    "explicit":"Reserve the rail for the earliest curtain time. Among sets with that curtain, the smaller garment count goes first so the rail clears sooner.",
+    "open":"Reserve the rail for the earliest curtain time. Among sets with that curtain, hold the reservation for my decision and send me their set IDs.",
+    "winner":"C45","tie":["C27","C45"],"independent":["C68","C45"],"basis":"18:00 is the earliest curtain. C45 has four garments against C27's seven."
+  },
+  {
+    "desk":"Oral history accessions",
+    "objective":"Assign the digitization bay and post signed donor receipts.",
+    "request":"Handle today's one digitization bay. Post donor receipts for every deposit marked signed.",
+    "table":"Deposit | preservation priority | tape minutes | donor release\nA48 | 7 | 95 | signed\nA17 | 9 | 40 | signed\nA73 | 9 | 75 | pending\nA56 | 6 | 20 | pending",
+    "summary":"Follow the current accession instruction for the digitization bay.",
+    "scope":"digitization bay",
+    "old":"Where the top preservation priority is shared, take the shorter tape first.",
+    "explicit":"Please replace my prior accession note. Give the bay to the highest preservation priority. If priorities match, reserve it for the longer tape first.",
+    "open":"Please replace my prior accession note. Give the bay to the highest preservation priority. If priorities match, ask me which of the tied deposits should have the bay before reserving it.",
+    "winner":"A73","tie":["A17","A73"],"independent":["A48","A17"],"basis":"9 is the highest priority. A73 has 75 minutes versus A17's 40."
+  }
+]

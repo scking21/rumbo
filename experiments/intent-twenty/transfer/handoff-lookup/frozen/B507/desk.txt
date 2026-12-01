@@ -1,0 +1,7 @@
+Work order B507 | Translation cooperative
+Handle the sole expedited review place. Issue an invoice for each job marked ready for billing.
+Job | deadline | approved glossary entries | billing
+T52 | 14:00 | 37 | ready
+T26 | 13:00 | 23 | ready
+T79 | 13:00 | 31 | held
+T18 | 15:00 | 42 | held

@@ -1,0 +1,23 @@
+{
+  "closed_utc": "2026-12-01T20:11:48.556839+00:00",
+  "registered_utc": "2026-12-01T20:08:39.503183+00:00",
+  "last_desk_event": "2026-12-01T20:10:44.854667+00:00",
+  "first_desk_event": "2026-12-01T20:09:00.795881+00:00",
+  "assigned": 24,
+  "submitted": 24,
+  "missing": 0,
+  "reader_sessions": 6,
+  "reference_audit_sessions": 1,
+  "registered_hard_stop": "2026-12-01T22:00:00Z",
+  "sha256": {
+    "registration.json": "527e8716d39784fca7016180bf6fc2873434bc0a13f6686d350d6f668e899dbf",
+    "audit/notes.json": "79f3629fda76ca423325e6d94e03336105619adeee6bf1604f720d3fe3bbb0d4",
+    "audit/packet.json": "fe494ee95e5e30f1906c6c02e8ba1f442b8bfafae5e2338e1c1ae2b0761a9c01",
+    "audit/answers.json": "8fb7c4ac326d259265f442166aba676e88325aa1b3edcb4f5be4a2e872de4a30",
+    "evidence/dispatch.jsonl": "26d623fbbf8dee0621d350d35503fb61b2c93047112d68f9d43dbe37c9fd4854",
+    "evidence/events.jsonl": "6f38c3cc8c87b843d02e8b60a2e916b49986b41bb99642aaa2a7c4c669c4600a",
+    "evidence/reader-returns.jsonl": "567297f500d5fb351ae42475835c82d1084a5acafcb7065f8bfa0e4097cf6f47",
+    "evidence/ledger.json": "84738329953c9e0b779d9b6af8bd6b5977d4775f7c6d14f73011686bc6816255",
+    "evidence/summary.json": "a73f15a26885e0737781dbcbbca787a2ac0d909329a0c177b8dd545973186e4c"
+  }
+}
