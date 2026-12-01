@@ -56,7 +56,8 @@ def summarize(path, dest, minimum_hours):
           "One structural pass means the two render calls returned text inside the cap, preserved their inputs, and, for source-only reversals, applicable record-only controls returned identical outputs.",
           "", "A pair earns evidence credit when the two views differ and each contains its own correct reference value. "
           "The references are generated identifiers. This score cannot show that a renderer assigned the correct speaker, preserved every condition, or led a model to the right action. "
-          "The human-language reader experiments measure that different outcome.",
+          "Target identifiers start with V, distractors start with D, and the retired-alias prompts and targets share the words current reference. A successful match need not involve following a replacement link. "
+          "The human-language reader experiments directly assess recovery of the decision.",
           "", "| Pair type | Method | Pairs | Passed structural checks | Distinguished with both values | Identical views | Mean ms per two renders¹ |",
           "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
     for key,m in sorted(sums.items()):
@@ -70,7 +71,7 @@ def summarize(path, dest, minimum_hours):
     if failures:
         text+=["## Structural failures","",f"First replayable failures: {json.dumps(failures[:5])}",""]
     dest.write_text("\n".join(text))
-    return dict(seeds=expected_first-START_SEED, batches=batches,credited_seconds=credited,errors=len(failures),
+    return dict(seeds=expected_first-START_SEED, batches=batches,credited_seconds=credited,cpu_seconds=cpu,wall_seconds=wall,errors=len(failures),
                 renders_attempted=2*sum(m['pairs'] for m in sums.values()))
 
 

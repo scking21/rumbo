@@ -177,7 +177,7 @@ def main():
                     outputs_identical=outputs[0]==outputs[1],permitted_output=outputs[0],withheld_output=outputs[1],
                     permitted=obs[0],withheld=obs[1]))
     with (args.out / "aggregates.csv").open("w",newline="") as handle:
-        writer=csv.writer(handle)
+        writer=csv.writer(handle, lineterminator="\n")
         writer.writerow(("method","limit","dimension","group",*METRICS))
         for key,counts in sorted(agg.items()):
             writer.writerow((*key,*(counts[k] for k in METRICS)))
