@@ -79,8 +79,35 @@ class CodexCommitmentsTests(unittest.TestCase):
         for command in ['validate', 'check', 'show']:
             result = self.run_cli(command, '--record', str(self.record))
             self.assertEqual(result.returncode, 0, result.stderr+result.stdout)
+
+    def test_packaged_lookup_finds_then_opens_a_scoped_item(self):
+        fixture = ROOT/'rumbo/tests/fixtures/workshop.json'
+        self.record.parent.mkdir(parents=True)
+        self.record.write_bytes(fixture.read_bytes())
+        items = json.loads(self.record.read_bytes())['items']
+        item = next(row for row in items if row['id'] == 'I2')
+        for options in [('--question', 'maker-space team', '--max-chars', '750'),
+                        ('--item', item['id'])]:
+            with self.subTest(options=options):
+                args = ('lookup', '--record', str(self.record), *options)
+                result = self.run_cli(*args)
+                canonical = subprocess.run(
+                    [sys.executable, '-I', '-S', str(ROOT/'rumbo/scripts/record.py'), *args],
+                    capture_output=True, text=True, cwd=self.base, timeout=10)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (canonical.returncode, canonical.stdout, canonical.stderr))
+                self.assertIn(item['id'], result.stdout)
+                if '--item' in options:
+                    for field in ('quote', 'scope', 'status'):
+                        self.assertIn(item[field], result.stdout)
+        self.assertEqual(self.record.read_bytes(), fixture.read_bytes())
+
     def test_denied_hook_and_transcript_surface_no_writes(self):
-        for args in [('stop-gate',), ('pre-write',), ('check','--record',str(self.record),'--transcript','private.jsonl'), ('check','--record',str(self.record),'--trans','private.jsonl')]:
+        for args in [('stop-gate',), ('pre-write',),
+                     ('check','--record',str(self.record),'--transcript','private.jsonl'),
+                     ('check','--record',str(self.record),'--trans','private.jsonl'),
+                     ('lookup','--record',str(self.record),'--item','I2','--transcript','private.jsonl')]:
             result = self.run_cli(*args)
             self.assertEqual(result.returncode, 2, result.stdout+result.stderr)
         self.assertFalse(self.record.exists())
