@@ -100,6 +100,7 @@ def check_gap(before, after, max_gap):
 
 
 def run_worker(folder, name):
+    os.nice(5)
     slot = folder / name
     slot.mkdir()
     cfg = read(folder / "config.json")
