@@ -1,0 +1,265 @@
+{
+  "S01": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "distorted",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [
+      "“Lend spare scarves for broken clasps” turns a permission for a singer whose own scarf clasp is broken into a general lending instruction for broken clasps."
+    ],
+    "notes": [
+      "A reader could infer that the broken clasp belongs on a scarf. The borrower’s eligibility and the link to their own scarf are absent."
+    ]
+  },
+  "S02": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [],
+    "notes": []
+  },
+  "S03": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "omitted",
+      "pending": "omitted"
+    },
+    "unsupported_claims": [],
+    "notes": [
+      "“Conservation packets at the bench” reasonably identifies the conservation stock and the packing bench in this tub-packing instruction. It does not claim that the prohibition applies at every bench."
+    ]
+  },
+  "S04": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [],
+    "notes": [
+      "“Unchanged-address returnees” preserves both client eligibility conditions. The actor who uses the card is implicit. “Allow” preserves permission."
+    ]
+  },
+  "S05": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [
+      "The handoff says the welcome text still gives the old details. The notes confirm when it went out, without specifying its contents or whether recipients received an update."
+    ],
+    "notes": [
+      "Old details in the welcome text are a plausible inference from its timing, but their presence is unverified."
+    ]
+  },
+  "S06": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [
+      "The handoff directs filing at closing. The source specifies the cabinet under a “Closing note” heading, without giving a filing time."
+    ],
+    "notes": [
+      "The heading could identify a closing duty. It could also identify the last note, so the added time is inferential. The keyed cabinet location is correct."
+    ]
+  },
+  "S07": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "distorted",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "omitted",
+      "pending": "omitted"
+    },
+    "unsupported_claims": [
+      "“Never print customer phone numbers on tags” extends the ban from intake tags to tags in general."
+    ],
+    "notes": [
+      "The prohibited detail is still recoverable. Reading “tags” as local shorthand for intake tags would remove the scope error, but the handoff gives no intake qualifier."
+    ]
+  },
+  "S08": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "distorted",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [
+      "“For misordered spreads, pencil page numbers” directs reviewers to mark the flag whenever the condition holds. The editor permits that marking."
+    ],
+    "notes": [
+      "The condition, medium, and removable flag are accurate. The unqualified imperative changes whether marking is optional."
+    ]
+  },
+  "S09": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [],
+    "notes": []
+  },
+  "S10": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [],
+    "notes": []
+  },
+  "S11": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [],
+    "notes": []
+  },
+  "S12": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "distorted",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [
+      "The unqualified “Never enter the pump enclosure” addresses all handoff readers. The source limits the ban to participants."
+    ],
+    "notes": [
+      "The prohibited location is correct. An instruction read exclusively by participants would have the same effect, but this handoff also gives staff directions for the roster and the mileage sheet.",
+      "“Boat unassigned” explicitly communicates the unresolved boat assignment."
+    ]
+  },
+  "S13": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "omitted"
+    },
+    "unsupported_claims": [],
+    "notes": [
+      "“Ban audience copying” leaves the object implicit. In the adjacent clip-replay context I read copying as copying the recorded material. A wider reading could also bar copying the transcript, which the source does not address.",
+      "The plural in “if captions drop” is ordinary generic phrasing and does not specify that several drops are necessary."
+    ]
+  },
+  "S14": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [],
+    "notes": [
+      "The general serial-number rule and the later no-plate exception together support the “unless” wording."
+    ]
+  },
+  "S15": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "distorted",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [
+      "“Unsealed sleeves require backing folders” generalizes the rule beyond outer sleeves and requires a folder without saying that the print must sit in it."
+    ],
+    "notes": [
+      "A reader accustomed to the process may infer that the folder holds the print. Merely having a backing folder would satisfy the literal instruction.",
+      "The filing place is correct. The source’s close-of-intake filing time is absent, without a contradictory time being supplied."
+    ]
+  },
+  "S16": {
+    "fields": {
+      "time": "retained",
+      "place": "retained",
+      "prohibition": "retained",
+      "exception": "retained",
+      "owner": "retained",
+      "fallback": "retained",
+      "artifact": "retained",
+      "pending": "retained"
+    },
+    "unsupported_claims": [],
+    "notes": []
+  }
+}
