@@ -1,0 +1,167 @@
+{
+  "anchor_sha256": "70e89d87893f8cc29d5a3e5a16e30d72fb93f1a66aa6ea047b0167ec9cf2a824",
+  "github_comment_id": 7328365171,
+  "lanes": [
+    {
+      "batch": 45,
+      "first_seed": 200100000400224,
+      "lane": "01_units",
+      "prefix_batches": 345,
+      "result_sha256": "d9630dc2b619c0bd4a840ba2a797dbdc7a6ebd6bccfd219061495a80df297f88",
+      "trials": 9048
+    },
+    {
+      "batch": 53,
+      "first_seed": 200200000267912,
+      "lane": "02_topk",
+      "prefix_batches": 345,
+      "result_sha256": "39c03e9f49e15598d22cc94eb7711579f0e17eb3bbb0dbc4e626684ce00c095d",
+      "trials": 4672
+    },
+    {
+      "batch": 63,
+      "first_seed": 200300000244064,
+      "lane": "03_search",
+      "prefix_batches": 345,
+      "result_sha256": "723a957f656f70a7796388c775780583b35cb1e340ca531beeb5d07fc554532a",
+      "trials": 4224
+    },
+    {
+      "batch": 168,
+      "first_seed": 200400000387296,
+      "lane": "04_alignment",
+      "prefix_batches": 345,
+      "result_sha256": "7dd87c68304e5e7a0cb50995b3102505f1342898efba53af32577195057d4f1b",
+      "trials": 3160
+    },
+    {
+      "batch": 169,
+      "first_seed": 200500000465728,
+      "lane": "05_offers",
+      "prefix_batches": 345,
+      "result_sha256": "c6b22471297255f912fe9de75fc0065c0026bbde716b1455e473812e50c9d16c",
+      "trials": 4088
+    },
+    {
+      "batch": 225,
+      "first_seed": 200600000757056,
+      "lane": "06_frequency",
+      "prefix_batches": 345,
+      "result_sha256": "884581513ad3a397eb27bdb3d231ae932818dbbb264dd27b15eaeb2048d3d718",
+      "trials": 3248
+    },
+    {
+      "batch": 191,
+      "first_seed": 200700000882280,
+      "lane": "07_dependencies",
+      "prefix_batches": 345,
+      "result_sha256": "b8721e7183bc21f256382457989e3601542e36a09f8564fb7d93a5c22099784d",
+      "trials": 4872
+    },
+    {
+      "batch": 93,
+      "first_seed": 200800000402408,
+      "lane": "08_rounding",
+      "prefix_batches": 345,
+      "result_sha256": "72e5b82006e824f6609f86e8bd5a7b450918ff55834bae5438fbab008613521c",
+      "trials": 2088
+    },
+    {
+      "batch": 116,
+      "first_seed": 200900000221280,
+      "lane": "09_catalog_codes",
+      "prefix_batches": 344,
+      "result_sha256": "68b83a2b267478f17d2ab9cbb07c6ec87c49d1118195b61c214a8c1173d3e8e4",
+      "trials": 1200
+    },
+    {
+      "batch": 105,
+      "first_seed": 201000000576464,
+      "lane": "10_index",
+      "prefix_batches": 345,
+      "result_sha256": "6cf6666f0e3fc423a3a0dc501aec13f0e7d058158a786d8e9cba799e0746804a",
+      "trials": 3728
+    },
+    {
+      "batch": 95,
+      "first_seed": 201100000379152,
+      "lane": "11_budget",
+      "prefix_batches": 345,
+      "result_sha256": "f0cda7fa345bde5891381c71f49ee69059f1b1c212d50e45f504b895a94673ef",
+      "trials": 1808
+    },
+    {
+      "batch": 189,
+      "first_seed": 201200000484840,
+      "lane": "12_redaction",
+      "prefix_batches": 345,
+      "result_sha256": "69c1ba340b6273812346a2f3eb3adffa747f2df420feaa1f50fa3be0783cde76",
+      "trials": 3592
+    },
+    {
+      "batch": 29,
+      "first_seed": 201300000220712,
+      "lane": "13_conditions",
+      "prefix_batches": 345,
+      "result_sha256": "8b67ca13890d21119a20c4a7607e163d5a2c49240c692470b3596707725f7cf2",
+      "trials": 7520
+    },
+    {
+      "batch": 57,
+      "first_seed": 201400000208768,
+      "lane": "14_allocation",
+      "prefix_batches": 345,
+      "result_sha256": "89659f2c887541103b1bb160229a7dea5a0a68f5a3613865a7e1542411385266",
+      "trials": 3400
+    },
+    {
+      "batch": 106,
+      "first_seed": 201500000416608,
+      "lane": "15_csv",
+      "prefix_batches": 345,
+      "result_sha256": "df66fb49f9f4ac676a7649fa60748d21afa7cd16edc3fb4181d8173c2199c4a2",
+      "trials": 2936
+    },
+    {
+      "batch": 284,
+      "first_seed": 201600001429536,
+      "lane": "16_asof",
+      "prefix_batches": 345,
+      "result_sha256": "9a4b4888270ac676ab099745b68f591a2c800c556f4dead6010108525f2a001c",
+      "trials": 4656
+    },
+    {
+      "batch": 166,
+      "first_seed": 201700000908776,
+      "lane": "17_tradeoff",
+      "prefix_batches": 345,
+      "result_sha256": "09b2c5b562c66ab7e0ec6129905bb2cbd59732d00c14730f37fa42c00a84e957",
+      "trials": 5352
+    },
+    {
+      "batch": 280,
+      "first_seed": 201800001189664,
+      "lane": "18_versions",
+      "prefix_batches": 345,
+      "result_sha256": "69c7863404a215fcd0c07e879090c66b3459de394d8609a49a83abb90fb4c803",
+      "trials": 6664
+    },
+    {
+      "batch": 56,
+      "first_seed": 201900000296592,
+      "lane": "19_facets",
+      "prefix_batches": 345,
+      "result_sha256": "afb58ca0037f19a2851b1bfd0d99295466e73980249a920a3cdfd3152282bfb6",
+      "trials": 4608
+    },
+    {
+      "batch": 280,
+      "first_seed": 202000002434352,
+      "lane": "20_changes",
+      "prefix_batches": 345,
+      "result_sha256": "f67a900e74439eb1a4737d704a4dfc8e720309dd46bc648035a01684ecb5a598",
+      "trials": 8280
+    }
+  ],
+  "sampled_cases": 89144
+}
