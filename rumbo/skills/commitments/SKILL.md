@@ -17,6 +17,7 @@ miss a scheduling conflict. The record is a memory aid, nothing more.
 - `check` — validate, then print `PASS`/`FAIL` per check, `REPLACED` for a check a newer one replaces, and `DROPPED` for one a decision dropped; exit 1 if any check fails or is unsourced.
 - `handoff --root "<absolute project root>"` — emit the exact record SHA-256, target, every requested outcome and current bound-artifact observations; `CONTINUE` or `BOUNDED` exits 1, `COMPLETE` exits 0. For the standard project record, `HANDOFF_PROJECT_MISMATCH` exits 2. Recover both paths from the intended project and retry. Add `--reviewed-record-sha256 DIGEST` to hand off only the record you reviewed: if its bytes changed since, `HANDOFF_RECORD_CHANGED` exits 2.
 - `show [--max-chars N]` — compact summary; silent when no record exists.
+- `lookup --question TEXT` finds candidate items for a question. Ask “What replaced Osprey?” or include an old item ID to follow recorded replacements to current items. `lookup --item ID` opens that item's own stored wording, status and scope.
 - `stop-gate` — read the Stop hook input on stdin; block up to three times per session while checks or provenance remain unresolved. A failing or unsourced check that your reply already states (see Stopping) does not block. If the problems are unchanged when you stop again right after a block, the stop passes; at a later turn's stop, unchanged problems get a one-line status block.
 - Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 
@@ -163,7 +164,13 @@ again with them in view: fix the plan only as the user agrees, or say the
 problem plainly in what you write, and present each undecided item as open. The
 same lines do not hold a write again. In a planning session with no record, the
 first write is held once so you can start the record before the plan. After a
-context compaction the record is shown again; trust it over the compacted summary.
+context compaction, use `show` to resume. Check each decision you report against
+its recorded quote, status, scope and any later correction. If a crowded handoff
+hides the relevant wording, try `lookup --record PATH --question 'What did the user say about the workshop team?'`
+with your question. Open a candidate by ID with `lookup --record PATH --item ID`
+when you need the full item. If the stored quote is disputed, compare it with
+the original user turns when supplied. Continue unrelated work while the
+decision remains open.
 
 In what you write, only `commitment` items are decided. Present a `draft`,
 `preference`, `authorized`, `uncertain` or `deferred` item as open, a proposal
@@ -218,8 +225,7 @@ clause ("We don't have a venue yet, so let's book the library" does not verify
 
 ## Authority boundary
 
-The record never creates permission the user did not give. A summary field in
-the record is not evidence of what the user said — the verbatim quote is.
+Authority comes from what the user said in context. Lookup reads only the saved record.
 
 ## Repeated handoffs and corrected files
 

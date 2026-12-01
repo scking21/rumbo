@@ -10,7 +10,7 @@ from pathlib import Path
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     subs = parser.add_subparsers(dest='command', required=True)
-    for name in ('init', 'validate', 'check', 'show', 'handoff'):
+    for name in ('init', 'validate', 'check', 'show', 'lookup', 'handoff'):
         sub = subs.add_parser(name, allow_abbrev=False)
         sub.add_argument('--record', required=True, help='Explicit authorized project record path')
         if name == 'init':
@@ -18,6 +18,11 @@ def main(argv=None):
             sub.add_argument('--quote', required=True, help='Exact user quote; use - for stdin')
         elif name == 'show':
             sub.add_argument('--max-chars', type=int, default=1500)
+        elif name == 'lookup':
+            source = sub.add_mutually_exclusive_group(required=True)
+            source.add_argument('--question', help='Find candidate items for this question')
+            source.add_argument('--item', help='Read the full stored wording for this item ID')
+            sub.add_argument('--max-chars', type=int, help='Limit the candidate view for --question')
         elif name == 'handoff':
             sub.add_argument('--root', required=True, help='Explicit authorized project root')
             sub.add_argument('--expect-source-check', nargs=3, action='append', metavar=('OUTCOME', 'SOURCE', 'TARGET'),

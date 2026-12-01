@@ -1,0 +1,793 @@
+{
+  "by_quartile": {
+    "1": {
+      "active": {
+        "location_quote_histogram": {
+          "named": {
+            "5": 4,
+            "6": 20,
+            "7": 50,
+            "8": 22
+          },
+          "synonym": {
+            "6": 2,
+            "7": 22,
+            "10": 72
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 46,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 92
+        },
+        "synonym_only": 0
+      },
+      "baseline": {
+        "location_quote_histogram": {
+          "named": {
+            "3": 20,
+            "4": 32,
+            "5": 24,
+            "6": 16,
+            "7": 4
+          },
+          "synonym": {
+            "3": 20,
+            "4": 32,
+            "5": 24,
+            "6": 16,
+            "7": 4
+          }
+        },
+        "named": {
+          "identical": 16,
+          "pair": 24,
+          "pair_excludes_rival": 18,
+          "side_hits": 48,
+          "sides_with_evidence_excluding_rival": 36
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 16,
+          "pair": 24,
+          "pair_excludes_rival": 18,
+          "side_hits": 48,
+          "sides_with_evidence_excluding_rival": 36
+        },
+        "synonym_only": 0
+      },
+      "coverage": {
+        "location_quote_histogram": {
+          "named": {
+            "3": 16,
+            "4": 80
+          },
+          "synonym": {
+            "3": 16,
+            "4": 80
+          }
+        },
+        "named": {
+          "identical": 22,
+          "pair": 15,
+          "pair_excludes_rival": 11,
+          "side_hits": 30,
+          "sides_with_evidence_excluding_rival": 22
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 22,
+          "pair": 15,
+          "pair_excludes_rival": 11,
+          "side_hits": 30,
+          "sides_with_evidence_excluding_rival": 22
+        },
+        "synonym_only": 0
+      },
+      "provenance": {
+        "location_quote_histogram": {
+          "named": {
+            "3": 24,
+            "4": 24,
+            "11": 48
+          },
+          "synonym": {
+            "5": 96
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 36,
+        "synonym": {
+          "identical": 27,
+          "pair": 12,
+          "pair_excludes_rival": 11,
+          "side_hits": 24,
+          "sides_with_evidence_excluding_rival": 22
+        },
+        "synonym_only": 0
+      },
+      "query": {
+        "location_quote_histogram": {
+          "named": {
+            "7": 4,
+            "8": 28,
+            "10": 64
+          },
+          "synonym": {
+            "12": 96
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 44,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 88
+        },
+        "synonym_only": 0
+      }
+    },
+    "2": {
+      "active": {
+        "location_quote_histogram": {
+          "named": {
+            "5": 8,
+            "6": 16,
+            "7": 48,
+            "8": 24
+          },
+          "synonym": {
+            "7": 38,
+            "10": 58
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 6,
+        "synonym": {
+          "identical": 5,
+          "pair": 42,
+          "pair_excludes_rival": 35,
+          "side_hits": 84,
+          "sides_with_evidence_excluding_rival": 70
+        },
+        "synonym_only": 0
+      },
+      "baseline": {
+        "location_quote_histogram": {
+          "named": {
+            "1": 4,
+            "2": 10,
+            "3": 28,
+            "4": 14,
+            "5": 22,
+            "6": 10,
+            "7": 8
+          },
+          "synonym": {
+            "1": 4,
+            "2": 10,
+            "3": 28,
+            "4": 14,
+            "5": 22,
+            "6": 10,
+            "7": 8
+          }
+        },
+        "named": {
+          "identical": 27,
+          "pair": 2,
+          "pair_excludes_rival": 2,
+          "side_hits": 4,
+          "sides_with_evidence_excluding_rival": 4
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 27,
+          "pair": 2,
+          "pair_excludes_rival": 2,
+          "side_hits": 4,
+          "sides_with_evidence_excluding_rival": 4
+        },
+        "synonym_only": 0
+      },
+      "coverage": {
+        "location_quote_histogram": {
+          "named": {
+            "3": 26,
+            "4": 70
+          },
+          "synonym": {
+            "3": 26,
+            "4": 70
+          }
+        },
+        "named": {
+          "identical": 18,
+          "pair": 12,
+          "pair_excludes_rival": 9,
+          "side_hits": 24,
+          "sides_with_evidence_excluding_rival": 18
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 18,
+          "pair": 12,
+          "pair_excludes_rival": 9,
+          "side_hits": 24,
+          "sides_with_evidence_excluding_rival": 18
+        },
+        "synonym_only": 0
+      },
+      "provenance": {
+        "location_quote_histogram": {
+          "named": {
+            "3": 24,
+            "4": 24,
+            "11": 48
+          },
+          "synonym": {
+            "5": 96
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 36,
+        "synonym": {
+          "identical": 28,
+          "pair": 12,
+          "pair_excludes_rival": 6,
+          "side_hits": 24,
+          "sides_with_evidence_excluding_rival": 12
+        },
+        "synonym_only": 0
+      },
+      "query": {
+        "location_quote_histogram": {
+          "named": {
+            "7": 14,
+            "8": 30,
+            "9": 4,
+            "10": 48
+          },
+          "synonym": {
+            "12": 96
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 44,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 88
+        },
+        "synonym_only": 0
+      }
+    },
+    "3": {
+      "active": {
+        "location_quote_histogram": {
+          "named": {
+            "5": 12,
+            "6": 12,
+            "7": 48,
+            "8": 24
+          },
+          "synonym": {
+            "6": 6,
+            "7": 28,
+            "10": 62
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 18,
+        "synonym": {
+          "identical": 16,
+          "pair": 30,
+          "pair_excludes_rival": 22,
+          "side_hits": 60,
+          "sides_with_evidence_excluding_rival": 44
+        },
+        "synonym_only": 0
+      },
+      "baseline": {
+        "location_quote_histogram": {
+          "named": {
+            "1": 4,
+            "2": 10,
+            "3": 18,
+            "4": 24,
+            "5": 20,
+            "6": 18,
+            "7": 2
+          },
+          "synonym": {
+            "1": 4,
+            "2": 10,
+            "3": 18,
+            "4": 24,
+            "5": 20,
+            "6": 18,
+            "7": 2
+          }
+        },
+        "named": {
+          "identical": 29,
+          "pair": 3,
+          "pair_excludes_rival": 1,
+          "side_hits": 6,
+          "sides_with_evidence_excluding_rival": 2
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 29,
+          "pair": 3,
+          "pair_excludes_rival": 1,
+          "side_hits": 6,
+          "sides_with_evidence_excluding_rival": 2
+        },
+        "synonym_only": 0
+      },
+      "coverage": {
+        "location_quote_histogram": {
+          "named": {
+            "3": 24,
+            "4": 72
+          },
+          "synonym": {
+            "3": 24,
+            "4": 72
+          }
+        },
+        "named": {
+          "identical": 17,
+          "pair": 15,
+          "pair_excludes_rival": 14,
+          "side_hits": 30,
+          "sides_with_evidence_excluding_rival": 28
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 17,
+          "pair": 15,
+          "pair_excludes_rival": 14,
+          "side_hits": 30,
+          "sides_with_evidence_excluding_rival": 28
+        },
+        "synonym_only": 0
+      },
+      "provenance": {
+        "location_quote_histogram": {
+          "named": {
+            "3": 24,
+            "4": 24,
+            "11": 48
+          },
+          "synonym": {
+            "5": 96
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 30,
+        "synonym": {
+          "identical": 22,
+          "pair": 18,
+          "pair_excludes_rival": 9,
+          "side_hits": 36,
+          "sides_with_evidence_excluding_rival": 18
+        },
+        "synonym_only": 0
+      },
+      "query": {
+        "location_quote_histogram": {
+          "named": {
+            "7": 8,
+            "8": 24,
+            "10": 64
+          },
+          "synonym": {
+            "11": 2,
+            "12": 94
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 39,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 78
+        },
+        "synonym_only": 0
+      }
+    },
+    "4": {
+      "active": {
+        "location_quote_histogram": {
+          "named": {
+            "5": 18,
+            "6": 6,
+            "7": 48,
+            "8": 24
+          },
+          "synonym": {
+            "7": 40,
+            "10": 56
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 30,
+        "synonym": {
+          "identical": 29,
+          "pair": 18,
+          "pair_excludes_rival": 13,
+          "side_hits": 36,
+          "sides_with_evidence_excluding_rival": 26
+        },
+        "synonym_only": 0
+      },
+      "baseline": {
+        "location_quote_histogram": {
+          "named": {
+            "1": 2,
+            "2": 2,
+            "3": 16,
+            "4": 26,
+            "5": 28,
+            "6": 16,
+            "7": 4,
+            "8": 2
+          },
+          "synonym": {
+            "1": 2,
+            "2": 2,
+            "3": 16,
+            "4": 26,
+            "5": 28,
+            "6": 16,
+            "7": 4,
+            "8": 2
+          }
+        },
+        "named": {
+          "identical": 11,
+          "pair": 30,
+          "pair_excludes_rival": 17,
+          "side_hits": 60,
+          "sides_with_evidence_excluding_rival": 34
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 11,
+          "pair": 30,
+          "pair_excludes_rival": 17,
+          "side_hits": 60,
+          "sides_with_evidence_excluding_rival": 34
+        },
+        "synonym_only": 0
+      },
+      "coverage": {
+        "location_quote_histogram": {
+          "named": {
+            "3": 12,
+            "4": 84
+          },
+          "synonym": {
+            "3": 12,
+            "4": 84
+          }
+        },
+        "named": {
+          "identical": 18,
+          "pair": 17,
+          "pair_excludes_rival": 14,
+          "side_hits": 34,
+          "sides_with_evidence_excluding_rival": 28
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 18,
+          "pair": 17,
+          "pair_excludes_rival": 14,
+          "side_hits": 34,
+          "sides_with_evidence_excluding_rival": 28
+        },
+        "synonym_only": 0
+      },
+      "provenance": {
+        "location_quote_histogram": {
+          "named": {
+            "3": 24,
+            "4": 24,
+            "11": 48
+          },
+          "synonym": {
+            "5": 96
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 6,
+        "synonym": {
+          "identical": 3,
+          "pair": 42,
+          "pair_excludes_rival": 31,
+          "side_hits": 84,
+          "sides_with_evidence_excluding_rival": 62
+        },
+        "synonym_only": 0
+      },
+      "query": {
+        "location_quote_histogram": {
+          "named": {
+            "7": 14,
+            "8": 32,
+            "9": 2,
+            "10": 48
+          },
+          "synonym": {
+            "12": 96
+          }
+        },
+        "named": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 0,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 0
+        },
+        "named_only": 0,
+        "synonym": {
+          "identical": 0,
+          "pair": 48,
+          "pair_excludes_rival": 43,
+          "side_hits": 96,
+          "sides_with_evidence_excluding_rival": 86
+        },
+        "synonym_only": 0
+      }
+    }
+  },
+  "hashes": {
+    "active.py": "4a3fa086d24f7455fd93ce875342d2a2f1f4ee54f22a37855da06a00ba1e278a",
+    "coverage.py": "d8407b876a225fd7bc4850d075bdcd351028b7268b359f27e9e4992c3f5356dc",
+    "experiment.py": "e8e85dcef8b024b69abc44adc46ccf192e6d76c030415cb70e8b753677c983c4",
+    "provenance.py": "e8667f760d0797620ef5ff58e2fcd5c37c23a2a2f326ff0e7a253d0a7c8af501",
+    "query.py": "e01773db68105ef19f51cead72d94259963d10a57289464d546f69adb084cdae",
+    "record.py": "f9c09ed8faa1b4657fef85a790ed95adda01c1664ece260542d5fa2ed8142f9a"
+  },
+  "limit": 1500,
+  "pairs": 192,
+  "totals": {
+    "active": {
+      "location_quote_histogram": {
+        "named": {
+          "5": 42,
+          "6": 54,
+          "7": 194,
+          "8": 94
+        },
+        "synonym": {
+          "6": 8,
+          "7": 128,
+          "10": 248
+        }
+      },
+      "named": {
+        "identical": 0,
+        "pair": 192,
+        "pair_excludes_rival": 0,
+        "side_hits": 384,
+        "sides_with_evidence_excluding_rival": 0
+      },
+      "named_only": 54,
+      "synonym": {
+        "identical": 50,
+        "pair": 138,
+        "pair_excludes_rival": 116,
+        "side_hits": 276,
+        "sides_with_evidence_excluding_rival": 232
+      },
+      "synonym_only": 0
+    },
+    "baseline": {
+      "location_quote_histogram": {
+        "named": {
+          "1": 10,
+          "2": 22,
+          "3": 82,
+          "4": 96,
+          "5": 94,
+          "6": 60,
+          "7": 18,
+          "8": 2
+        },
+        "synonym": {
+          "1": 10,
+          "2": 22,
+          "3": 82,
+          "4": 96,
+          "5": 94,
+          "6": 60,
+          "7": 18,
+          "8": 2
+        }
+      },
+      "named": {
+        "identical": 83,
+        "pair": 59,
+        "pair_excludes_rival": 38,
+        "side_hits": 118,
+        "sides_with_evidence_excluding_rival": 76
+      },
+      "named_only": 0,
+      "synonym": {
+        "identical": 83,
+        "pair": 59,
+        "pair_excludes_rival": 38,
+        "side_hits": 118,
+        "sides_with_evidence_excluding_rival": 76
+      },
+      "synonym_only": 0
+    },
+    "coverage": {
+      "location_quote_histogram": {
+        "named": {
+          "3": 78,
+          "4": 306
+        },
+        "synonym": {
+          "3": 78,
+          "4": 306
+        }
+      },
+      "named": {
+        "identical": 75,
+        "pair": 59,
+        "pair_excludes_rival": 48,
+        "side_hits": 118,
+        "sides_with_evidence_excluding_rival": 96
+      },
+      "named_only": 0,
+      "synonym": {
+        "identical": 75,
+        "pair": 59,
+        "pair_excludes_rival": 48,
+        "side_hits": 118,
+        "sides_with_evidence_excluding_rival": 96
+      },
+      "synonym_only": 0
+    },
+    "provenance": {
+      "location_quote_histogram": {
+        "named": {
+          "3": 96,
+          "4": 96,
+          "11": 192
+        },
+        "synonym": {
+          "5": 384
+        }
+      },
+      "named": {
+        "identical": 0,
+        "pair": 192,
+        "pair_excludes_rival": 0,
+        "side_hits": 384,
+        "sides_with_evidence_excluding_rival": 0
+      },
+      "named_only": 108,
+      "synonym": {
+        "identical": 80,
+        "pair": 84,
+        "pair_excludes_rival": 57,
+        "side_hits": 168,
+        "sides_with_evidence_excluding_rival": 114
+      },
+      "synonym_only": 0
+    },
+    "query": {
+      "location_quote_histogram": {
+        "named": {
+          "7": 40,
+          "8": 114,
+          "9": 6,
+          "10": 224
+        },
+        "synonym": {
+          "11": 2,
+          "12": 382
+        }
+      },
+      "named": {
+        "identical": 0,
+        "pair": 192,
+        "pair_excludes_rival": 0,
+        "side_hits": 384,
+        "sides_with_evidence_excluding_rival": 0
+      },
+      "named_only": 0,
+      "synonym": {
+        "identical": 0,
+        "pair": 192,
+        "pair_excludes_rival": 170,
+        "side_hits": 384,
+        "sides_with_evidence_excluding_rival": 340
+      },
+      "synonym_only": 0
+    }
+  },
+  "views": 3840
+}

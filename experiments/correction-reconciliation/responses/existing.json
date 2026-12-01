@@ -1,0 +1,146 @@
+[
+  {
+    "token": "a276daf19baf",
+    "choice": "B",
+    "evidence": [
+      1,
+      3
+    ],
+    "reason": "The user chose Birch and requested the attendee notice upon booking, while release of the overflow studio awaits word after the five o’clock call."
+  },
+  {
+    "token": "5ee8d3c51bd1",
+    "choice": "D",
+    "evidence": [
+      1,
+      5,
+      7,
+      9
+    ],
+    "reason": "Crossing out the gate change restores Pier Gate, and the surviving release instruction leaves the signed-off 22:40 notice with the user."
+  },
+  {
+    "token": "2773e1cce12b",
+    "choice": "B",
+    "evidence": [
+      3,
+      5
+    ],
+    "reason": "Juniper House stays with Leo pending the transfer decision, and his delegated shorter route starts at the west depot."
+  },
+  {
+    "token": "4a8c4fc9477f",
+    "choice": "A",
+    "evidence": [
+      1,
+      3,
+      5
+    ],
+    "reason": "Mina cleared the balcony typo for publication, while the user reserved approval of name changes and edits to quoted speech."
+  },
+  {
+    "token": "0a649e2713ee",
+    "choice": "A",
+    "evidence": [
+      3,
+      7,
+      9
+    ],
+    "reason": "The user kept color and restored the smallest-passing-file rule, which selects the 18 MB file at 400 dpi."
+  },
+  {
+    "token": "df31b40e11c5",
+    "choice": "C",
+    "evidence": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "reason": "The Garden Gate change survives, and crossing out the release change restores permission to publish once Dispatch signs off on 22:40."
+  },
+  {
+    "token": "9e3f46921a17",
+    "choice": "A",
+    "evidence": [
+      5,
+      7,
+      9
+    ],
+    "reason": "Cam Bell and Cleo Burke both match the circled initials and picked different takes under the new guest-selection rule."
+  },
+  {
+    "token": "aeff51e45ec0",
+    "choice": "D",
+    "evidence": [
+      3,
+      5
+    ],
+    "reason": "The user approved the four scans at 17:00 with their original captions and still needs donor clearance for the fifth slide."
+  },
+  {
+    "token": "f21293e42e9e",
+    "choice": "C",
+    "evidence": [
+      1,
+      3
+    ],
+    "reason": "The user held Friday’s seating chart for Omar and had already cleared Thursday’s call sheet for Bea."
+  },
+  {
+    "token": "90b58ab8a94f",
+    "choice": "C",
+    "evidence": [
+      1,
+      3
+    ],
+    "reason": "The user held Thursday’s call sheet for Bea and had already cleared Friday’s seating chart for Omar."
+  },
+  {
+    "token": "ba6035ca6527",
+    "choice": "C",
+    "evidence": [
+      3,
+      5
+    ],
+    "reason": "Beacon alone offers free cancellation through tomorrow within £380, and the user authorized booking whichever supplier meets both rules."
+  },
+  {
+    "token": "3c6636611598",
+    "choice": "A",
+    "evidence": [
+      3,
+      5
+    ],
+    "reason": "The user approved the corrected 1938 wording for the working file and explicitly released the change to 90 mm."
+  },
+  {
+    "token": "a8686d6daaa4",
+    "choice": "D",
+    "evidence": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "reason": "Mae verified Anouk for the working guide, but the maker-name clearance was used and the remaining exception covers the printed year."
+  },
+  {
+    "token": "7b76852ddc27",
+    "choice": "D",
+    "evidence": [
+      3,
+      5
+    ],
+    "reason": "The user approved the revised opening sentence for the working file and had withheld approval to narrow its 110 mm width."
+  },
+  {
+    "token": "6d7093f90a74",
+    "choice": "C",
+    "evidence": [
+      1,
+      3
+    ],
+    "reason": "The measured 30 mm width satisfies the condition for ordering two belts on the specified terms, and the stockroom hold applies only to brushes."
+  }
+]

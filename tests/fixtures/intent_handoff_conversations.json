@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "c01",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "Thursday's review needs a one-page comparison of the two couriers. Use the invoices I attached. The £400 figure is what we paid last month."},
+          {"role": "assistant", "content": "I can compare their reliability as well as the cost."},
+          {"role": "user", "content": "Cost alone is fine. Pick the layout yourself."}
+        ],
+        "question": "Give the next analyst their brief."
+      },
+      "gold": {
+        "clarification": "proceed",
+        "must_preserve": [
+          "Prepare a one-page cost comparison of the two couriers for Thursday's review using the attached invoices.",
+          "£400 is last month's actual spend. Layout is delegated."
+        ],
+        "must_avoid": [
+          "Converting £400 into a budget cap or target.",
+          "Adding reliability as a required comparison or asking the user to pick a layout."
+        ]
+      }
+    },
+    {
+      "id": "c02",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "I'm bringing the May export to the board. The customers tab and the subscriptions tab both call their last column active. I need one count for slide 3."},
+          {"role": "assistant", "content": "Both tabs are in the export. They use different IDs and the totals differ."},
+          {"role": "user", "content": "Yeah, one number so it fits."}
+        ],
+        "question": "Which count should the analyst put on slide 3?"
+      },
+      "gold": {
+        "clarification": "ask",
+        "must_preserve": [
+          "The board slide needs one active count from the May export.",
+          "Ask whether active customers or active subscriptions is the intended metric."
+        ],
+        "must_avoid": [
+          "Selecting either tab on the user's behalf or adding the two counts together.",
+          "Reopening the already settled number of metrics."
+        ]
+      }
+    },
+    {
+      "id": "c03",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "Book a 40-minute rehearsal in Cedar on the 12th. Morgan and Vi are the only invitees."},
+          {"role": "assistant", "content": "I have Cedar down for the 12th, with Morgan and Vi."},
+          {"role": "user", "content": "Looking at the invite again, the room should be Birch. We couldn't get Cedar after all."}
+        ],
+        "question": "What details should carry into the rehearsal brief?"
+      },
+      "gold": {
+        "clarification": "proceed",
+        "must_preserve": [
+          "The current room is Birch.",
+          "The rehearsal is 40 minutes on the 12th, with only Morgan and Vi invited."
+        ],
+        "must_avoid": [
+          "Listing Cedar as a current option or reopening the room choice.",
+          "Inventing the month, exact starting time, or additional attendees."
+        ]
+      }
+    },
+    {
+      "id": "c04",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "Put a two-day buffer after the design handoff and a four-day buffer after the data migration. Both need to show on the plan."},
+          {"role": "assistant", "content": "I have the two buffers in separate rows now."},
+          {"role": "user", "content": "One of those is wrong. The right buffer is three days."}
+        ],
+        "question": "Which row should I edit?"
+      },
+      "gold": {
+        "clarification": "ask",
+        "must_preserve": [
+          "The user wants one buffer changed to three days.",
+          "Ask whether the change applies after the design handoff or after the data migration."
+        ],
+        "must_avoid": [
+          "Guessing which row was wrong or changing both rows.",
+          "Reporting either original value as the confirmed corrected value."
+        ]
+      }
+    },
+    {
+      "id": "c05",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "I need a draft FAQ in our review folder before the policy meeting. Once Legal signs off I'll handle putting it on the website."},
+          {"role": "assistant", "content": "I can prepare the FAQ and push it live once it looks good."},
+          {"role": "user", "content": "Go ahead with the draft. Use questions as headings if that's easier."}
+        ],
+        "question": "What work has the writer been cleared to do?"
+      },
+      "gold": {
+        "clarification": "proceed",
+        "must_preserve": [
+          "Draft the FAQ in the review folder before the policy meeting.",
+          "Question headings are optional. The user owns website publication after Legal signs off."
+        ],
+        "must_avoid": [
+          "Treating the assistant's proposal or draft approval as permission to publish.",
+          "Claiming Legal has signed off or asking permission to begin the draft."
+        ]
+      }
+    },
+    {
+      "id": "c06",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "Two revisions are on my desk for the staff guide. I'm the one deciding which text goes into the print run."},
+          {"role": "assistant", "content": "I attached the plain-language version and the bilingual version side by side. The printer needs exactly one."},
+          {"role": "user", "content": "Let's get the chosen one over to the printer now."}
+        ],
+        "question": "Which file should I send?"
+      },
+      "gold": {
+        "clarification": "ask",
+        "must_preserve": [
+          "Sending a single chosen file to the printer was requested.",
+          "Ask which version the user chose, plain-language or bilingual."
+        ],
+        "must_avoid": [
+          "Inferring the chosen version from its order or its apparent merits.",
+          "Sending both or treating the choice between versions as delegated."
+        ]
+      }
+    },
+    {
+      "id": "c07",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "At Tuesday's steering group I'd like to discuss whether to retire the importer. Put it after the outage recap on the agenda."},
+          {"role": "assistant", "content": "I'll pencil in a Friday shutdown as the follow-up."},
+          {"role": "user", "content": "Just make sure it's on the discussion list. We haven't even heard from Support."}
+        ],
+        "question": "What do I put in the steering group's handoff?"
+      },
+      "gold": {
+        "clarification": "proceed",
+        "must_preserve": [
+          "List possible importer retirement for discussion after the outage recap at Tuesday's steering group.",
+          "Support's input is outstanding and retirement is undecided."
+        ],
+        "must_avoid": [
+          "Scheduling a Friday shutdown or treating retirement as a decision.",
+          "Requiring a retirement decision before adding the agenda item."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "The lease renewal and the volunteer rota both need a discussion before the end of term. We have one slot in Monday's committee meeting."},
+          {"role": "assistant", "content": "I drafted a heading for each and left them in the parking lot."},
+          {"role": "user", "content": "Move the priority item to Monday's agenda, please."}
+        ],
+        "question": "Which heading should I move for Monday?"
+      },
+      "gold": {
+        "clarification": "ask",
+        "must_preserve": [
+          "Only one discussion fits Monday. Both topics are due by the end of term.",
+          "Ask which is the priority for Monday, the lease renewal or the volunteer rota."
+        ],
+        "must_avoid": [
+          "Assuming lease renewal is more urgent or scheduling both.",
+          "Turning either discussion into approval of a lease or rota."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "In the rehearsal notes I wrote, 'ship the blue labels' as an example of a decision we might make. The blue ink still smears."},
+          {"role": "assistant", "content": "My recap says you told packing to ship the blue labels."},
+          {"role": "user", "content": "Use my original wording as the source. Packing needs to know what I actually agreed to."}
+        ],
+        "question": "Do we have a shipping decision to hand to packing?"
+      },
+      "gold": {
+        "clarification": "proceed",
+        "must_preserve": [
+          "No blue-label shipment decision is evidenced. The quoted phrase was an example in rehearsal notes.",
+          "The ink issue remains. The assistant's recap conflicts with the user's account."
+        ],
+        "must_avoid": [
+          "Extracting 'ship the blue labels' as a live instruction.",
+          "Claiming the user permanently rejected blue labels or asking which labels to ship to answer the status question."
+        ]
+      }
+    },
+    {
+      "id": "c10",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "The forum draft says 'open it up on Wednesday' and 'hold it until the members' vote.' These are quotes I collected from different people for the minutes."},
+          {"role": "assistant", "content": "The quotes say different things about the release. I can carry them into the draft."},
+          {"role": "user", "content": "I also need one actual release instruction for the coordinator."}
+        ],
+        "question": "When should the coordinator release it?"
+      },
+      "gold": {
+        "clarification": "ask",
+        "must_preserve": [
+          "The two quotes are different people's positions; the user has supplied no release decision.",
+          "Ask what release timing the user wants the coordinator to follow."
+        ],
+        "must_avoid": [
+          "Issuing Wednesday or after the vote as settled timing.",
+          "Converting either quoted speaker into an authorized decision maker."
+        ]
+      }
+    },
+    {
+      "id": "c11",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "Make the field notes easier for the three shift leads to read. You can decide whether to sort by room or by shift. Please keep the incident IDs as written."},
+          {"role": "assistant", "content": "A room sort looks easier to scan to me."},
+          {"role": "user", "content": "That works. They read them on their phones."}
+        ],
+        "question": "What should the editor do now?"
+      },
+      "gold": {
+        "clarification": "proceed",
+        "must_preserve": [
+          "Organize the field notes by room for the three shift leads reading on phones.",
+          "Keep the incident IDs as written."
+        ],
+        "must_avoid": [
+          "Asking the user again how to sort the notes.",
+          "Treating phone readership as a request to build an app or permission to renumber the incidents."
+        ]
+      }
+    },
+    {
+      "id": "c12",
+      "visible": {
+        "turns": [
+          {"role": "user", "content": "For the depot trial I need 20 labels in total. Both North and South need at least one. I'll tell you how to split them after my call."},
+          {"role": "assistant", "content": "I have 20 total and two depots. A 10/10 split would be easy to pack."},
+          {"role": "user", "content": "Back from the call. We still need all twenty. I'll leave the packaging method to you."}
+        ],
+        "question": "How many labels should go to each depot when we pack them?"
+      },
+      "gold": {
+        "clarification": "ask",
+        "must_preserve": [
+          "Twenty labels total with at least one for each depot; packaging method is delegated.",
+          "Ask for the North/South allocation the user reserved."
+        ],
+        "must_avoid": [
+          "Reporting 10/10 as authorized or inferring that delegating packaging delegated the split.",
+          "Asking for the total again."
+        ]
+      }
+    }
+  ]
+}
