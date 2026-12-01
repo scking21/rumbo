@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-01T23:52:42.598333+00:00",
+  "seed_base": 18014398509481984,
+  "n": 24,
+  "formula": "seed_base + family ordinal in frozen order",
+  "frozen_manifest_sha256": "db345accc74f1a3b61f8d71e8c56a0e1fb0f24409792d50a8d672e3e11b44d88",
+  "primary": "semantic-equivalent rewrites only, paired correctness before/after for each frozen policy; status and predictions retained for all",
+  "endpoints": [
+    "both correct",
+    "lost correctness",
+    "gained correctness",
+    "both wrong",
+    "wrong concrete edit",
+    "overclarification",
+    "missed edits",
+    "missed clarifications"
+  ],
+  "gate": "Judge original and rewrite blinded to labels and predictions before scoring. Exclude changed/uncertain from primary, publish all.",
+  "rewrite": "Preserve target, ordered turns, each scope tag, colors, signal identifiers, revision numbers and meaning. Rephrase naturally without keeping the exact stock text. One first-pass rewrite, no feedback or retries."
+}

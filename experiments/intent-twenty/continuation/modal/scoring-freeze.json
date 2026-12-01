@@ -1,0 +1,10 @@
+{
+  "frozen_utc": "2026-12-01T23:53:16.872177+00:00",
+  "known_gold_fields_accessed": false,
+  "receipts_present_uninspected": 2,
+  "sha256": {
+    "fetch_source.py": "f97202cb2a9ad88a325930ae8fda7d61e45a9558a2d384d7722d6888ff048a9b",
+    "seal.py": "29c0499ee58488aca932e66780e225971f137b1e9ecbcf222de159df4fab45eb",
+    "replay.py": "1eedc1f04c13d25522e358dd3836d74c3247ad4ca0f87f9a18a2e384e12e0cba"
+  }
+}

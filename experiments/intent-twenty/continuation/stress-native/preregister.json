@@ -1,0 +1,302 @@
+{
+  "created_utc": "2026-12-01T23:56:56.844610+00:00",
+  "seed": 202612012,
+  "assignments": [
+    {
+      "id": "W01",
+      "desk": "A",
+      "key": "ea97f62f7",
+      "form": "rewrite"
+    },
+    {
+      "id": "W01",
+      "desk": "B",
+      "key": "7f13f7ee7",
+      "form": "original"
+    },
+    {
+      "id": "W02",
+      "desk": "A",
+      "key": "dcf0f875c",
+      "form": "original"
+    },
+    {
+      "id": "W02",
+      "desk": "B",
+      "key": "93e9fb1a2",
+      "form": "rewrite"
+    },
+    {
+      "id": "W03",
+      "desk": "A",
+      "key": "c928d923a",
+      "form": "rewrite"
+    },
+    {
+      "id": "W03",
+      "desk": "B",
+      "key": "b328f7958",
+      "form": "original"
+    },
+    {
+      "id": "W04",
+      "desk": "A",
+      "key": "1a64095b1",
+      "form": "original"
+    },
+    {
+      "id": "W04",
+      "desk": "B",
+      "key": "d14f421f1",
+      "form": "rewrite"
+    },
+    {
+      "id": "W05",
+      "desk": "A",
+      "key": "d9dcaf22f",
+      "form": "rewrite"
+    },
+    {
+      "id": "W05",
+      "desk": "B",
+      "key": "2796f8174",
+      "form": "original"
+    },
+    {
+      "id": "W06",
+      "desk": "A",
+      "key": "b4ed386a7",
+      "form": "rewrite"
+    },
+    {
+      "id": "W06",
+      "desk": "B",
+      "key": "0b3bcfc7c",
+      "form": "original"
+    },
+    {
+      "id": "W07",
+      "desk": "A",
+      "key": "a9e269c7d",
+      "form": "rewrite"
+    },
+    {
+      "id": "W07",
+      "desk": "B",
+      "key": "06befb81f",
+      "form": "original"
+    },
+    {
+      "id": "W08",
+      "desk": "A",
+      "key": "b42114333",
+      "form": "original"
+    },
+    {
+      "id": "W08",
+      "desk": "B",
+      "key": "d7d830fb1",
+      "form": "rewrite"
+    },
+    {
+      "id": "W09",
+      "desk": "A",
+      "key": "bed2b6b14",
+      "form": "rewrite"
+    },
+    {
+      "id": "W09",
+      "desk": "B",
+      "key": "7d7f636fe",
+      "form": "original"
+    },
+    {
+      "id": "W10",
+      "desk": "A",
+      "key": "d92c8944b",
+      "form": "original"
+    },
+    {
+      "id": "W10",
+      "desk": "B",
+      "key": "24866084f",
+      "form": "rewrite"
+    },
+    {
+      "id": "W11",
+      "desk": "A",
+      "key": "15822aab4",
+      "form": "original"
+    },
+    {
+      "id": "W11",
+      "desk": "B",
+      "key": "0b12843a4",
+      "form": "rewrite"
+    },
+    {
+      "id": "W12",
+      "desk": "A",
+      "key": "ae235c044",
+      "form": "original"
+    },
+    {
+      "id": "W12",
+      "desk": "B",
+      "key": "08f35fac0",
+      "form": "rewrite"
+    },
+    {
+      "id": "W13",
+      "desk": "A",
+      "key": "87742608c",
+      "form": "original"
+    },
+    {
+      "id": "W13",
+      "desk": "B",
+      "key": "0664af185",
+      "form": "rewrite"
+    },
+    {
+      "id": "W14",
+      "desk": "A",
+      "key": "64f4b0f2a",
+      "form": "rewrite"
+    },
+    {
+      "id": "W14",
+      "desk": "B",
+      "key": "db01b312e",
+      "form": "original"
+    },
+    {
+      "id": "W15",
+      "desk": "A",
+      "key": "71f0b818a",
+      "form": "original"
+    },
+    {
+      "id": "W15",
+      "desk": "B",
+      "key": "3674a411d",
+      "form": "rewrite"
+    },
+    {
+      "id": "W16",
+      "desk": "A",
+      "key": "dbf8bc609",
+      "form": "original"
+    },
+    {
+      "id": "W16",
+      "desk": "B",
+      "key": "26089f1e4",
+      "form": "rewrite"
+    },
+    {
+      "id": "W17",
+      "desk": "A",
+      "key": "f717a70a7",
+      "form": "original"
+    },
+    {
+      "id": "W17",
+      "desk": "B",
+      "key": "025562748",
+      "form": "rewrite"
+    },
+    {
+      "id": "W18",
+      "desk": "A",
+      "key": "cad2c7a28",
+      "form": "rewrite"
+    },
+    {
+      "id": "W18",
+      "desk": "B",
+      "key": "c2b6a423a",
+      "form": "original"
+    },
+    {
+      "id": "W19",
+      "desk": "A",
+      "key": "86054a737",
+      "form": "rewrite"
+    },
+    {
+      "id": "W19",
+      "desk": "B",
+      "key": "30909a619",
+      "form": "original"
+    },
+    {
+      "id": "W20",
+      "desk": "A",
+      "key": "54bc08619",
+      "form": "rewrite"
+    },
+    {
+      "id": "W20",
+      "desk": "B",
+      "key": "fa19aac5d",
+      "form": "original"
+    },
+    {
+      "id": "W21",
+      "desk": "A",
+      "key": "7fe69d389",
+      "form": "rewrite"
+    },
+    {
+      "id": "W21",
+      "desk": "B",
+      "key": "083a54eb9",
+      "form": "original"
+    },
+    {
+      "id": "W22",
+      "desk": "A",
+      "key": "ebf57423b",
+      "form": "original"
+    },
+    {
+      "id": "W22",
+      "desk": "B",
+      "key": "21b0241c2",
+      "form": "rewrite"
+    },
+    {
+      "id": "W23",
+      "desk": "A",
+      "key": "304c59cad",
+      "form": "rewrite"
+    },
+    {
+      "id": "W23",
+      "desk": "B",
+      "key": "dd19abd93",
+      "form": "original"
+    },
+    {
+      "id": "W24",
+      "desk": "A",
+      "key": "87fb7d069",
+      "form": "original"
+    },
+    {
+      "id": "W24",
+      "desk": "B",
+      "key": "6df515007",
+      "form": "rewrite"
+    }
+  ],
+  "primary": "Score original and rewrite independently against the original gold only on the sealed equivalent subset; preserve non-equivalent sensitivity.",
+  "comparator": "A single native reading of each of two forms by different readers; pair by original case identity, count both correct, lost, gained, both wrong.",
+  "role": "Two independent readers with no exposure to earlier stress study, rewrites, decisions, policy scores, equivalence judgments or case labels. Each gets 12 originals and 12 rewrites in random order, never both forms of one case.",
+  "input_hashes": {
+    "desk-A.json": "8fcd0ebf330c858e425a300cd4ce566a5eed818fe250242033789159af9485a9",
+    "desk-B.json": "db066ae44c92da1fbc8bf9abee553d3de398026c31928222c7dfc9b89cbf680b"
+  },
+  "frozen_wording_manifest": "8f03dbeddaf979556253e805a41f5a130269f3cdae7c249d65c682dafbee218b"
+}

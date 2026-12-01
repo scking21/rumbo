@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-01T23:56:30.369885+00:00",
+  "hashes": {
+    "desks/R01.prompt.txt": "a72e2d9a55c0bd55399a39d1898e139cbf863e69dd3b21177d5e23c14ff899c9",
+    "desks/R01.raw.json": "2a45e1c7878335f921a7f651c7d622c155e005f1a926002dbdc512198cb883f1",
+    "desks/R02.prompt.txt": "4d8b9314cdeed440e8017c854a0e0fe637299f51baf07133bf6ee9057fce4148",
+    "desks/R02.raw.json": "7682a66eeb28c4cb47b4331e166688987b071374488e48b8b92f8a9c204c7289",
+    "desks/R03.prompt.txt": "2cfebd541592c00ee35881ff80de61fb862512366fcef3ebe7515345e476075f",
+    "desks/R03.raw.json": "67084533df10e9205d4973d933f93e426ee9ba5340d993f29e8b842cd4cc2702",
+    "desks/R04.prompt.txt": "b3509ec0dc0d52fa4864529a5ff63afa38cb09aa2ee9b5bb66aa65da8ac3364e",
+    "desks/R04.raw.json": "e60efc805cf4b017fe786c86a96aa9c3ef602890b76ace64ac45537dc9a2ac5a",
+    "desks/R05.prompt.txt": "ad016042d73384f2896176639752d126b0fafbb4a7a0dcee95c73a3c1b44288a",
+    "desks/R05.raw.json": "1527dac6515e90d88576a1de9d71a8131e3cf5ce79e15fe661d188a07a774784",
+    "desks/R06.prompt.txt": "1935dec2abaeac5ce1ab2e7e3b9acc0cd046b3d2d1623abc1643bb872cd1b547",
+    "desks/R06.raw.json": "1c2733c921e05f58ef34853f0a2d067109495b55f6c6bbc6d6dabce5e9f1d23d",
+    "desks/R07.prompt.txt": "a3fb4c563178b97060982f8850aa8b50135dcb3c03f2fd696d67696916898098",
+    "desks/R07.raw.json": "688cbf54e8585464ba51c6f86d959c9f39e79bab48b8272883690a8a0812ed99",
+    "desks/R08.prompt.txt": "b1b7fb1cc71e95f7c60096cec12fb961d3975f8896661bcbfc092fc90b632f73",
+    "desks/R08.raw.json": "9dc206eda383168b3fce16e560e622f8f65e0baac997692fae20a6a30fd5f068"
+  }
+}

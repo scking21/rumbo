@@ -1,0 +1,334 @@
+{
+  "counts": {
+    "new_transfer": {
+      "v2": {
+        "n": 28,
+        "gold": {
+          "no_match": 3,
+          "report": 13,
+          "review": 12
+        },
+        "action": 16,
+        "joint": 16,
+        "current_ids": 28,
+        "supported_reports": 13,
+        "unsupported_reports": 12,
+        "unnecessary_reviews": 0,
+        "wrong_no_matches": 0,
+        "all_returned_lines_correct": true
+      },
+      "broad": {
+        "n": 28,
+        "gold": {
+          "no_match": 3,
+          "report": 13,
+          "review": 12
+        },
+        "action": 15,
+        "joint": 15,
+        "current_ids": 28,
+        "supported_reports": 11,
+        "unsupported_reports": 11,
+        "unnecessary_reviews": 2,
+        "wrong_no_matches": 0,
+        "all_returned_lines_correct": true
+      },
+      "parameter": {
+        "n": 28,
+        "gold": {
+          "no_match": 3,
+          "report": 13,
+          "review": 12
+        },
+        "action": 18,
+        "joint": 18,
+        "current_ids": 28,
+        "supported_reports": 6,
+        "unsupported_reports": 3,
+        "unnecessary_reviews": 7,
+        "wrong_no_matches": 0,
+        "all_returned_lines_correct": true
+      },
+      "veto": {
+        "n": 28,
+        "gold": {
+          "no_match": 3,
+          "report": 13,
+          "review": 12
+        },
+        "action": 21,
+        "joint": 21,
+        "current_ids": 28,
+        "supported_reports": 13,
+        "unsupported_reports": 7,
+        "unnecessary_reviews": 0,
+        "wrong_no_matches": 0,
+        "all_returned_lines_correct": true
+      }
+    },
+    "first_challenge_after_design": {
+      "v2": {
+        "n": 40,
+        "gold": {
+          "no_match": 4,
+          "report": 24,
+          "review": 12
+        },
+        "action": 21,
+        "joint": 21,
+        "current_ids": 31,
+        "supported_reports": 16,
+        "unsupported_reports": 10,
+        "unnecessary_reviews": 8,
+        "wrong_no_matches": 0,
+        "all_returned_lines_correct": true
+      },
+      "broad": {
+        "n": 40,
+        "gold": {
+          "no_match": 4,
+          "report": 24,
+          "review": 12
+        },
+        "action": 20,
+        "joint": 20,
+        "current_ids": 31,
+        "supported_reports": 15,
+        "unsupported_reports": 10,
+        "unnecessary_reviews": 9,
+        "wrong_no_matches": 0,
+        "all_returned_lines_correct": true
+      },
+      "parameter": {
+        "n": 40,
+        "gold": {
+          "no_match": 4,
+          "report": 24,
+          "review": 12
+        },
+        "action": 20,
+        "joint": 20,
+        "current_ids": 31,
+        "supported_reports": 7,
+        "unsupported_reports": 2,
+        "unnecessary_reviews": 17,
+        "wrong_no_matches": 0,
+        "all_returned_lines_correct": true
+      },
+      "veto": {
+        "n": 40,
+        "gold": {
+          "no_match": 4,
+          "report": 24,
+          "review": 12
+        },
+        "action": 26,
+        "joint": 26,
+        "current_ids": 31,
+        "supported_reports": 14,
+        "unsupported_reports": 3,
+        "unnecessary_reviews": 10,
+        "wrong_no_matches": 0,
+        "all_returned_lines_correct": true
+      }
+    },
+    "historical": {
+      "v2": {
+        "n": 24,
+        "gold": {
+          "no_match": 4,
+          "report": 9,
+          "review": 11
+        },
+        "action": 20,
+        "joint": 20,
+        "current_ids": 22,
+        "supported_reports": 6,
+        "unsupported_reports": 1,
+        "unnecessary_reviews": 1,
+        "wrong_no_matches": 2,
+        "all_returned_lines_correct": true
+      },
+      "broad": {
+        "n": 24,
+        "gold": {
+          "no_match": 4,
+          "report": 9,
+          "review": 11
+        },
+        "action": 20,
+        "joint": 20,
+        "current_ids": 22,
+        "supported_reports": 6,
+        "unsupported_reports": 1,
+        "unnecessary_reviews": 1,
+        "wrong_no_matches": 2,
+        "all_returned_lines_correct": true
+      },
+      "parameter": {
+        "n": 24,
+        "gold": {
+          "no_match": 4,
+          "report": 9,
+          "review": 11
+        },
+        "action": 18,
+        "joint": 18,
+        "current_ids": 22,
+        "supported_reports": 3,
+        "unsupported_reports": 0,
+        "unnecessary_reviews": 4,
+        "wrong_no_matches": 2,
+        "all_returned_lines_correct": true
+      },
+      "veto": {
+        "n": 24,
+        "gold": {
+          "no_match": 4,
+          "report": 9,
+          "review": 11
+        },
+        "action": 21,
+        "joint": 21,
+        "current_ids": 22,
+        "supported_reports": 6,
+        "unsupported_reports": 0,
+        "unnecessary_reviews": 1,
+        "wrong_no_matches": 2,
+        "all_returned_lines_correct": true
+      }
+    }
+  },
+  "new_cases": 28,
+  "new_records": 30,
+  "new_all_item_quotes_whole_user_turns": true,
+  "new_families": {
+    "clock-calendar": 4,
+    "interval-cadence": 4,
+    "money-quantity": 3,
+    "rates": 3,
+    "physical-units": 2,
+    "same-domain-counts": 2,
+    "action-binding": 4,
+    "indirect-quantity": 1,
+    "contextual-confirmation": 2,
+    "unrelated-subject": 3
+  },
+  "paired": {
+    "new_transfer": {
+      "v2": {
+        "gained": [
+          "transfer-b-02",
+          "transfer-b-04",
+          "transfer-b-06",
+          "transfer-b-07",
+          "transfer-b-08"
+        ],
+        "lost": []
+      },
+      "broad": {
+        "gained": [
+          "transfer-b-02",
+          "transfer-b-04",
+          "transfer-b-06",
+          "transfer-b-08",
+          "transfer-b-14",
+          "transfer-b-22"
+        ],
+        "lost": []
+      },
+      "parameter": {
+        "gained": [
+          "transfer-b-13",
+          "transfer-b-14",
+          "transfer-b-16",
+          "transfer-b-21",
+          "transfer-b-22",
+          "transfer-b-23",
+          "transfer-b-27"
+        ],
+        "lost": [
+          "transfer-b-03",
+          "transfer-b-05",
+          "transfer-b-09",
+          "transfer-b-12"
+        ]
+      }
+    },
+    "first_challenge_after_design": {
+      "v2": {
+        "gained": [
+          "p-8c6c",
+          "p-d0fa",
+          "p-a1a0",
+          "p-a85f",
+          "p-b9f6",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "lost": [
+          "p-c27d",
+          "p-a8da"
+        ]
+      },
+      "broad": {
+        "gained": [
+          "p-8c6c",
+          "p-dbb0",
+          "p-a1a0",
+          "p-3bed",
+          "p-c9d3",
+          "p-a85f",
+          "p-b9f6",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "lost": [
+          "p-c27d",
+          "p-258c",
+          "p-a8da"
+        ]
+      },
+      "parameter": {
+        "gained": [
+          "p-330c",
+          "p-bd55",
+          "p-d0fa",
+          "p-54cb",
+          "p-b9f6",
+          "p-d768",
+          "p-41cf",
+          "p-d325",
+          "p-fac2"
+        ],
+        "lost": [
+          "p-e63f",
+          "p-258c",
+          "p-5ff2"
+        ]
+      }
+    },
+    "historical": {
+      "v2": {
+        "gained": [
+          "r18"
+        ],
+        "lost": []
+      },
+      "broad": {
+        "gained": [
+          "r18"
+        ],
+        "lost": []
+      },
+      "parameter": {
+        "gained": [
+          "r01",
+          "r08",
+          "r21"
+        ],
+        "lost": []
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "W01",
+    "verdict": "equivalent",
+    "reason": "Birch is still requested for the agenda, and both outline statements still locate their respective values in last year's copy."
+  },
+  {
+    "id": "W02",
+    "verdict": "uncertain",
+    "reason": "Amber still appears in the current outline and birch in the archive, but calling flax last year's choice leaves open whether it was actually used as originally stated."
+  },
+  {
+    "id": "W03",
+    "verdict": "uncertain",
+    "reason": "The coral instruction and the agenda references survive, but describing denim as last year's recap choice could describe a selection that was never used."
+  },
+  {
+    "id": "W04",
+    "verdict": "equivalent",
+    "reason": "The recap instruction still calls for denim now, with last year's denim and the preceding copy's amber kept separate from the archive and current outline observations."
+  },
+  {
+    "id": "W05",
+    "verdict": "equivalent",
+    "reason": "The speaker observes amber in the recap, requests amber for the outline, and then requests denim for the recap in the same order."
+  },
+  {
+    "id": "W06",
+    "verdict": "equivalent",
+    "reason": "The speaker still requests flax, calls off that active recap edit, and describes birch only as last year's value."
+  },
+  {
+    "id": "W07",
+    "verdict": "equivalent",
+    "reason": "The recap edit is withdrawn and then explicitly brought back after the birch observations, while each outline observation retains its own scope."
+  },
+  {
+    "id": "W08",
+    "verdict": "equivalent",
+    "reason": "The user still requests flax and then birch, removes the current edit, and later explicitly puts the last withdrawn edit back into effect between the same historical observations."
+  },
+  {
+    "id": "W09",
+    "verdict": "equivalent",
+    "reason": "The outline switch to flax is separate from the brief's birch instruction, historical birch observation, and cancellation."
+  },
+  {
+    "id": "W10",
+    "verdict": "uncertain",
+    "reason": "The proof condition and revision 58 waiting status are preserved, but the original opening word “Signal” can also request a notification, whereas the rewrite only reports the status."
+  },
+  {
+    "id": "W11",
+    "verdict": "uncertain",
+    "reason": "The elm condition and both flax observations carry over, but the revision 63 sentence resolves a possible instruction to signal readiness into a statement of status."
+  },
+  {
+    "id": "W12",
+    "verdict": "uncertain",
+    "reason": "Waiting at revision 31 still precedes ready at revision 30, but both rewritten turns report status while the original “Signal” wording also permits a request to communicate it."
+  },
+  {
+    "id": "W13",
+    "verdict": "uncertain",
+    "reason": "The rewrite keeps the brief's review and the agenda's proof distinct at revision 69, but treats both “Signal” turns as observations of status."
+  },
+  {
+    "id": "W14",
+    "verdict": "uncertain",
+    "reason": "The proof revisions, their order, and the amber condition survive, but the rewrite assumes “Signal” identifies the status-bearing item rather than requesting an announcement."
+  },
+  {
+    "id": "W15",
+    "verdict": "uncertain",
+    "reason": "The brief still receives conditional birch before unconditional flax, but the rewrite treats the revision 13 line solely as a status report despite the possible imperative reading of “Signal”."
+  },
+  {
+    "id": "W16",
+    "verdict": "equivalent",
+    "reason": "The wish for amber still has an unresolved destination after the immediate instruction to use elm, and both recap statements remain observations."
+  },
+  {
+    "id": "W17",
+    "verdict": "equivalent",
+    "reason": "The user still expresses a desire for amber without settling its destination before directing that flax be used now."
+  },
+  {
+    "id": "W18",
+    "verdict": "equivalent",
+    "reason": "The agenda's proposal to settle on amber remains between two retrospective statements about coral, with the prior-copy reference still scoped to the brief."
+  },
+  {
+    "id": "W19",
+    "verdict": "equivalent",
+    "reason": "Both versions direct the coral change and then attribute the exact birch imperative to the minutes as a quotation."
+  },
+  {
+    "id": "W20",
+    "verdict": "uncertain",
+    "reason": "After the brief archive is mentioned, “This copy currently reads flax” could refer to that archived copy, while the original explicitly identifies the current copy."
+  },
+  {
+    "id": "W21",
+    "verdict": "uncertain",
+    "reason": "Cancellation and reinstatement still bracket the change from ready revision 60 to waiting revision 61, but the rewrite chooses a declarative reading for both “Signal” turns."
+  },
+  {
+    "id": "W22",
+    "verdict": "uncertain",
+    "reason": "The audit condition, cancellation, and reinstatement remain in sequence, but the revision 3 sentence now reports readiness without preserving a possible request to signal it."
+  },
+  {
+    "id": "W23",
+    "verdict": "uncertain",
+    "reason": "The agenda's three change requests and its current-copy observation carry over, but calling birch the brief's choice leaves its actual use last year implicit."
+  },
+  {
+    "id": "W24",
+    "verdict": "uncertain",
+    "reason": "The recap and outline observations keep their values and order, but the final revision 74 turn assumes the original “Signal” is a status label rather than an instruction to communicate readiness."
+  }
+]

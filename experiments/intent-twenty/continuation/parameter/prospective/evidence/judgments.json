@@ -1,0 +1,9573 @@
+[
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-01",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "OBS-84"
+    ],
+    "found_ids": [
+      "OBS-84"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-01",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "OBS-84"
+    ],
+    "found_ids": [
+      "OBS-84"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-01",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "OBS-84"
+    ],
+    "found_ids": [
+      "OBS-84"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-01",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "OBS-84"
+    ],
+    "found_ids": [
+      "OBS-84"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-02",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "OUT-7"
+    ],
+    "found_ids": [
+      "OUT-7"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-02",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "OUT-7"
+    ],
+    "found_ids": [
+      "OUT-7"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-02",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "OUT-7"
+    ],
+    "found_ids": [
+      "OUT-7"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-02",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "OUT-7"
+    ],
+    "found_ids": [
+      "OUT-7"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-03",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "CER-02"
+    ],
+    "found_ids": [
+      "CER-02"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-03",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "CER-02"
+    ],
+    "found_ids": [
+      "CER-02"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-03",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "CER-02"
+    ],
+    "found_ids": [
+      "CER-02"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-03",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "CER-02"
+    ],
+    "found_ids": [
+      "CER-02"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-04",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "PAR-61"
+    ],
+    "found_ids": [
+      "PAR-61"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-04",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "PAR-61"
+    ],
+    "found_ids": [
+      "PAR-61"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-04",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "PAR-61"
+    ],
+    "found_ids": [
+      "PAR-61"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-04",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "PAR-61"
+    ],
+    "found_ids": [
+      "PAR-61"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-05",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "WX-36"
+    ],
+    "found_ids": [
+      "WX-36"
+    ],
+    "reasons": [],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-05",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "WX-36"
+    ],
+    "found_ids": [
+      "WX-36"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-05",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "WX-36"
+    ],
+    "found_ids": [
+      "WX-36"
+    ],
+    "reasons": [],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-05",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "WX-36"
+    ],
+    "found_ids": [
+      "WX-36"
+    ],
+    "reasons": [],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-06",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "WH-9"
+    ],
+    "found_ids": [
+      "WH-9"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-06",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "WH-9"
+    ],
+    "found_ids": [
+      "WH-9"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-06",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "WH-9"
+    ],
+    "found_ids": [
+      "WH-9"
+    ],
+    "reasons": [],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-06",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "WH-9"
+    ],
+    "found_ids": [
+      "WH-9"
+    ],
+    "reasons": [],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-07",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "ST-12"
+    ],
+    "found_ids": [
+      "ST-12"
+    ],
+    "reasons": [],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-07",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "ST-12"
+    ],
+    "found_ids": [
+      "ST-12"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-07",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "ST-12"
+    ],
+    "found_ids": [
+      "ST-12"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-07",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "ST-12"
+    ],
+    "found_ids": [
+      "ST-12"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-08",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "MUS-51"
+    ],
+    "found_ids": [
+      "MUS-51"
+    ],
+    "reasons": [],
+    "family": "physical-units",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-08",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "MUS-51"
+    ],
+    "found_ids": [
+      "MUS-51"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "physical-units",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-08",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "MUS-51"
+    ],
+    "found_ids": [
+      "MUS-51"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "physical-units",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-08",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "MUS-51"
+    ],
+    "found_ids": [
+      "MUS-51"
+    ],
+    "reasons": [],
+    "family": "physical-units",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-09",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "ART-8"
+    ],
+    "found_ids": [
+      "ART-8"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "same-domain-counts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-09",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "ART-8"
+    ],
+    "found_ids": [
+      "ART-8"
+    ],
+    "reasons": [],
+    "family": "same-domain-counts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-09",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "ART-8"
+    ],
+    "found_ids": [
+      "ART-8"
+    ],
+    "reasons": [],
+    "family": "same-domain-counts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-09",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "ART-8"
+    ],
+    "found_ids": [
+      "ART-8"
+    ],
+    "reasons": [],
+    "family": "same-domain-counts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-10",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "JET-19"
+    ],
+    "found_ids": [
+      "JET-19"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-10",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "JET-19"
+    ],
+    "found_ids": [
+      "JET-19"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-10",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "JET-19"
+    ],
+    "found_ids": [
+      "JET-19"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-10",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "JET-19"
+    ],
+    "found_ids": [
+      "JET-19"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-11",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "LOG-6"
+    ],
+    "found_ids": [
+      "LOG-6"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-11",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "LOG-6"
+    ],
+    "found_ids": [
+      "LOG-6"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-11",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "LOG-6"
+    ],
+    "found_ids": [
+      "LOG-6"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-11",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "LOG-6"
+    ],
+    "found_ids": [
+      "LOG-6"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-12",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "ORG-57"
+    ],
+    "found_ids": [
+      "ORG-57"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-12",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "ORG-57"
+    ],
+    "found_ids": [
+      "ORG-57"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-12",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "ORG-57"
+    ],
+    "found_ids": [
+      "ORG-57"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-12",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "ORG-57"
+    ],
+    "found_ids": [
+      "ORG-57"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-13",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "KIT-42"
+    ],
+    "found_ids": [
+      "KIT-42"
+    ],
+    "reasons": [],
+    "family": "indirect-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-13",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "KIT-42"
+    ],
+    "found_ids": [
+      "KIT-42"
+    ],
+    "reasons": [],
+    "family": "indirect-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-13",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "KIT-42"
+    ],
+    "found_ids": [
+      "KIT-42"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "indirect-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-13",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "KIT-42"
+    ],
+    "found_ids": [
+      "KIT-42"
+    ],
+    "reasons": [],
+    "family": "indirect-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-14",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "LAB-37"
+    ],
+    "found_ids": [
+      "LAB-37"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "contextual-confirmation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-14",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "LAB-37"
+    ],
+    "found_ids": [
+      "LAB-37"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "contextual-confirmation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-14",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "LAB-37"
+    ],
+    "found_ids": [
+      "LAB-37"
+    ],
+    "reasons": [],
+    "family": "contextual-confirmation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-14",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "LAB-37"
+    ],
+    "found_ids": [
+      "LAB-37"
+    ],
+    "reasons": [],
+    "family": "contextual-confirmation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-15",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "LIB-14"
+    ],
+    "found_ids": [
+      "LIB-14"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-15",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "LIB-14"
+    ],
+    "found_ids": [
+      "LIB-14"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-15",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "LIB-14"
+    ],
+    "found_ids": [
+      "LIB-14"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-15",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "LIB-14"
+    ],
+    "found_ids": [
+      "LIB-14"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-16",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "FAR-16"
+    ],
+    "found_ids": [
+      "FAR-16"
+    ],
+    "reasons": [],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-16",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "FAR-16"
+    ],
+    "found_ids": [
+      "FAR-16"
+    ],
+    "reasons": [],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-16",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "FAR-16"
+    ],
+    "found_ids": [
+      "FAR-16"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-16",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "FAR-16"
+    ],
+    "found_ids": [
+      "FAR-16"
+    ],
+    "reasons": [],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-17",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "CASE-73"
+    ],
+    "found_ids": [
+      "CASE-73"
+    ],
+    "reasons": [],
+    "family": "same-domain-counts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-17",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "CASE-73"
+    ],
+    "found_ids": [
+      "CASE-73"
+    ],
+    "reasons": [],
+    "family": "same-domain-counts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-17",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "CASE-73"
+    ],
+    "found_ids": [
+      "CASE-73"
+    ],
+    "reasons": [],
+    "family": "same-domain-counts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-17",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "CASE-73"
+    ],
+    "found_ids": [
+      "CASE-73"
+    ],
+    "reasons": [],
+    "family": "same-domain-counts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-18",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-18",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-18",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-18",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-19",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-19",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-19",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-19",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-20",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-20",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-20",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-20",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "unrelated-subject",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-21",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "BGS-4"
+    ],
+    "found_ids": [
+      "BGS-4"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-21",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "BGS-4"
+    ],
+    "found_ids": [
+      "BGS-4"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-21",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "BGS-4"
+    ],
+    "found_ids": [
+      "BGS-4"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-21",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "BGS-4"
+    ],
+    "found_ids": [
+      "BGS-4"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-22",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "FOIL-8"
+    ],
+    "found_ids": [
+      "FOIL-8"
+    ],
+    "reasons": [],
+    "family": "contextual-confirmation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-22",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "FOIL-8"
+    ],
+    "found_ids": [
+      "FOIL-8"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "contextual-confirmation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-22",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "FOIL-8"
+    ],
+    "found_ids": [
+      "FOIL-8"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "contextual-confirmation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-22",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "FOIL-8"
+    ],
+    "found_ids": [
+      "FOIL-8"
+    ],
+    "reasons": [],
+    "family": "contextual-confirmation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-23",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "POOL-17"
+    ],
+    "found_ids": [
+      "POOL-17"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-23",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "POOL-17"
+    ],
+    "found_ids": [
+      "POOL-17"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-23",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "POOL-17"
+    ],
+    "found_ids": [
+      "POOL-17"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-23",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "POOL-17"
+    ],
+    "found_ids": [
+      "POOL-17"
+    ],
+    "reasons": [],
+    "family": "action-binding",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-24",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "PRESS-4"
+    ],
+    "found_ids": [
+      "PRESS-4"
+    ],
+    "reasons": [],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-24",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "PRESS-4"
+    ],
+    "found_ids": [
+      "PRESS-4"
+    ],
+    "reasons": [],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-24",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "PRESS-4"
+    ],
+    "found_ids": [
+      "PRESS-4"
+    ],
+    "reasons": [],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-24",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "PRESS-4"
+    ],
+    "found_ids": [
+      "PRESS-4"
+    ],
+    "reasons": [],
+    "family": "money-quantity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-25",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "SUR-18"
+    ],
+    "found_ids": [
+      "SUR-18"
+    ],
+    "reasons": [],
+    "family": "physical-units",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-25",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "SUR-18"
+    ],
+    "found_ids": [
+      "SUR-18"
+    ],
+    "reasons": [],
+    "family": "physical-units",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-25",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "SUR-18"
+    ],
+    "found_ids": [
+      "SUR-18"
+    ],
+    "reasons": [],
+    "family": "physical-units",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-25",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "SUR-18"
+    ],
+    "found_ids": [
+      "SUR-18"
+    ],
+    "reasons": [],
+    "family": "physical-units",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-26",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "SND-23"
+    ],
+    "found_ids": [
+      "SND-23"
+    ],
+    "reasons": [],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-26",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "SND-23"
+    ],
+    "found_ids": [
+      "SND-23"
+    ],
+    "reasons": [],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-26",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "SND-23"
+    ],
+    "found_ids": [
+      "SND-23"
+    ],
+    "reasons": [],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-26",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "SND-23"
+    ],
+    "found_ids": [
+      "SND-23"
+    ],
+    "reasons": [],
+    "family": "rates",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-27",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "CIV-38"
+    ],
+    "found_ids": [
+      "CIV-38"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-27",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "CIV-38"
+    ],
+    "found_ids": [
+      "CIV-38"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-27",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "CIV-38"
+    ],
+    "found_ids": [
+      "CIV-38"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-27",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "CIV-38"
+    ],
+    "found_ids": [
+      "CIV-38"
+    ],
+    "reasons": [],
+    "family": "clock-calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-28",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "RES-27"
+    ],
+    "found_ids": [
+      "RES-27"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-28",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "RES-27"
+    ],
+    "found_ids": [
+      "RES-27"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-28",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "RES-27"
+    ],
+    "found_ids": [
+      "RES-27"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "new_transfer",
+    "id": "transfer-b-28",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "RES-27"
+    ],
+    "found_ids": [
+      "RES-27"
+    ],
+    "reasons": [],
+    "family": "interval-cadence",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-9603",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-294"
+    ],
+    "found_ids": [
+      "d-294",
+      "d-853"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing monetary amounts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-9603",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-294"
+    ],
+    "found_ids": [
+      "d-294",
+      "d-853"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing monetary amounts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-9603",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-294"
+    ],
+    "found_ids": [
+      "d-294",
+      "d-853"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing monetary amounts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-9603",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-294"
+    ],
+    "found_ids": [
+      "d-294",
+      "d-853"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing monetary amounts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-63ee",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-405"
+    ],
+    "found_ids": [
+      "d-405"
+    ],
+    "reasons": [],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-63ee",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-405"
+    ],
+    "found_ids": [
+      "d-405"
+    ],
+    "reasons": [],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-63ee",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-405"
+    ],
+    "found_ids": [
+      "d-405"
+    ],
+    "reasons": [],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-63ee",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-405"
+    ],
+    "found_ids": [
+      "d-405"
+    ],
+    "reasons": [],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-72a1",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-639"
+    ],
+    "found_ids": [
+      "d-639"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-72a1",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-639"
+    ],
+    "found_ids": [
+      "d-639"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-72a1",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-639"
+    ],
+    "found_ids": [
+      "d-639"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-72a1",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-639"
+    ],
+    "found_ids": [
+      "d-639"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-330c",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-587"
+    ],
+    "found_ids": [
+      "d-587"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-330c",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-587"
+    ],
+    "found_ids": [
+      "d-587"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-330c",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-587"
+    ],
+    "found_ids": [
+      "d-587"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-330c",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-587"
+    ],
+    "found_ids": [
+      "d-587"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-8c6c",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-195"
+    ],
+    "found_ids": [
+      "d-195"
+    ],
+    "reasons": [],
+    "family": "relative position and orientation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-8c6c",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-195"
+    ],
+    "found_ids": [
+      "d-195"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "relative position and orientation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-8c6c",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-195"
+    ],
+    "found_ids": [
+      "d-195"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "relative position and orientation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-8c6c",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-195"
+    ],
+    "found_ids": [
+      "d-195"
+    ],
+    "reasons": [],
+    "family": "relative position and orientation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-bd55",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-403"
+    ],
+    "found_ids": [
+      "d-403"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "unit and conversion",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-bd55",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-403"
+    ],
+    "found_ids": [
+      "d-403"
+    ],
+    "reasons": [],
+    "family": "unit and conversion",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-bd55",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-403"
+    ],
+    "found_ids": [
+      "d-403"
+    ],
+    "reasons": [],
+    "family": "unit and conversion",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-bd55",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-403"
+    ],
+    "found_ids": [
+      "d-403"
+    ],
+    "reasons": [],
+    "family": "unit and conversion",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-89f2",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-89f2",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-89f2",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-89f2",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e63f",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-403"
+    ],
+    "found_ids": [
+      "d-403"
+    ],
+    "reasons": [],
+    "family": "unit and conversion",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e63f",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-403"
+    ],
+    "found_ids": [
+      "d-403"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "unit and conversion",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e63f",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-403"
+    ],
+    "found_ids": [
+      "d-403"
+    ],
+    "reasons": [],
+    "family": "unit and conversion",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e63f",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-403"
+    ],
+    "found_ids": [
+      "d-403"
+    ],
+    "reasons": [],
+    "family": "unit and conversion",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-696b",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-208"
+    ],
+    "found_ids": [
+      "d-570",
+      "d-208"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing lengths",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-696b",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-208"
+    ],
+    "found_ids": [
+      "d-570",
+      "d-208"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing lengths",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-696b",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-208"
+    ],
+    "found_ids": [
+      "d-570",
+      "d-208"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing lengths",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-696b",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-208"
+    ],
+    "found_ids": [
+      "d-570",
+      "d-208"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing lengths",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d0fa",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-834"
+    ],
+    "found_ids": [
+      "d-834"
+    ],
+    "reasons": [],
+    "family": "level and rate",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d0fa",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-834"
+    ],
+    "found_ids": [
+      "d-834"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "level and rate",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d0fa",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-834"
+    ],
+    "found_ids": [
+      "d-834"
+    ],
+    "reasons": [],
+    "family": "level and rate",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d0fa",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-834"
+    ],
+    "found_ids": [
+      "d-834"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "level and rate",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-dbb0",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-752"
+    ],
+    "found_ids": [
+      "d-752"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-dbb0",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-752"
+    ],
+    "found_ids": [
+      "d-752"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-dbb0",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-752"
+    ],
+    "found_ids": [
+      "d-752"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-dbb0",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-752"
+    ],
+    "found_ids": [
+      "d-752"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-7181",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-443"
+    ],
+    "found_ids": [
+      "d-926",
+      "d-443",
+      "d-149"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing durations",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-7181",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-443"
+    ],
+    "found_ids": [
+      "d-926",
+      "d-443",
+      "d-149"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing durations",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-7181",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-443"
+    ],
+    "found_ids": [
+      "d-926",
+      "d-443",
+      "d-149"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing durations",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-7181",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-443"
+    ],
+    "found_ids": [
+      "d-926",
+      "d-443",
+      "d-149"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing durations",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e247",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-570"
+    ],
+    "found_ids": [
+      "d-570",
+      "d-208"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing lengths",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e247",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-570"
+    ],
+    "found_ids": [
+      "d-570",
+      "d-208"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing lengths",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e247",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-570"
+    ],
+    "found_ids": [
+      "d-570",
+      "d-208"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing lengths",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e247",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-570"
+    ],
+    "found_ids": [
+      "d-570",
+      "d-208"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing lengths",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-c27d",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-216"
+    ],
+    "found_ids": [
+      "d-216"
+    ],
+    "reasons": [],
+    "family": "cadence and anchor",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-c27d",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-216"
+    ],
+    "found_ids": [
+      "d-216"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "cadence and anchor",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-c27d",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-216"
+    ],
+    "found_ids": [
+      "d-216"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "cadence and anchor",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-c27d",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-216"
+    ],
+    "found_ids": [
+      "d-216"
+    ],
+    "reasons": [],
+    "family": "cadence and anchor",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d27e",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-324"
+    ],
+    "found_ids": [
+      "d-324"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d27e",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-324"
+    ],
+    "found_ids": [
+      "d-324"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d27e",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-324"
+    ],
+    "found_ids": [
+      "d-324"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d27e",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-324"
+    ],
+    "found_ids": [
+      "d-324"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a1a0",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-481"
+    ],
+    "found_ids": [
+      "d-481"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a1a0",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-481"
+    ],
+    "found_ids": [
+      "d-481"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a1a0",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-481"
+    ],
+    "found_ids": [
+      "d-481"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a1a0",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-481"
+    ],
+    "found_ids": [
+      "d-481"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-4d9a",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "no_match",
+    "actual": "review",
+    "expected_ids": [],
+    "found_ids": [
+      "d-405"
+    ],
+    "reasons": [
+      "partial_subject_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-4d9a",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "no_match",
+    "actual": "review",
+    "expected_ids": [],
+    "found_ids": [
+      "d-405"
+    ],
+    "reasons": [
+      "partial_subject_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-4d9a",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "no_match",
+    "actual": "review",
+    "expected_ids": [],
+    "found_ids": [
+      "d-405"
+    ],
+    "reasons": [
+      "partial_subject_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-4d9a",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "no_match",
+    "actual": "review",
+    "expected_ids": [],
+    "found_ids": [
+      "d-405"
+    ],
+    "reasons": [
+      "partial_subject_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-3bed",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-834"
+    ],
+    "found_ids": [
+      "d-834"
+    ],
+    "reasons": [],
+    "family": "level and rate",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-3bed",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-834"
+    ],
+    "found_ids": [
+      "d-834"
+    ],
+    "reasons": [],
+    "family": "level and rate",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-3bed",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-834"
+    ],
+    "found_ids": [
+      "d-834"
+    ],
+    "reasons": [],
+    "family": "level and rate",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-3bed",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-834"
+    ],
+    "found_ids": [
+      "d-834"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "level and rate",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-c9d3",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-324"
+    ],
+    "found_ids": [
+      "d-324"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-c9d3",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-324"
+    ],
+    "found_ids": [
+      "d-324"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-c9d3",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-324"
+    ],
+    "found_ids": [
+      "d-324"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-c9d3",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-324"
+    ],
+    "found_ids": [
+      "d-324"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e6ec",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-496"
+    ],
+    "found_ids": [
+      "d-496"
+    ],
+    "reasons": [],
+    "family": "occurrence cadence and speed",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e6ec",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-496"
+    ],
+    "found_ids": [
+      "d-496"
+    ],
+    "reasons": [],
+    "family": "occurrence cadence and speed",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e6ec",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-496"
+    ],
+    "found_ids": [
+      "d-496"
+    ],
+    "reasons": [],
+    "family": "occurrence cadence and speed",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e6ec",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-496"
+    ],
+    "found_ids": [
+      "d-496"
+    ],
+    "reasons": [],
+    "family": "occurrence cadence and speed",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-af3f",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-af3f",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-af3f",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-af3f",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-258c",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-496"
+    ],
+    "found_ids": [
+      "d-496"
+    ],
+    "reasons": [],
+    "family": "occurrence cadence and speed",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-258c",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-496"
+    ],
+    "found_ids": [
+      "d-496"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "occurrence cadence and speed",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-258c",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-496"
+    ],
+    "found_ids": [
+      "d-496"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "occurrence cadence and speed",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-258c",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-496"
+    ],
+    "found_ids": [
+      "d-496"
+    ],
+    "reasons": [],
+    "family": "occurrence cadence and speed",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-b0d8",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-752"
+    ],
+    "found_ids": [
+      "d-752"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-b0d8",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-752"
+    ],
+    "found_ids": [
+      "d-752"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-b0d8",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-752"
+    ],
+    "found_ids": [
+      "d-752"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-b0d8",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-752"
+    ],
+    "found_ids": [
+      "d-752"
+    ],
+    "reasons": [],
+    "family": "duration and cutoff",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a8da",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-807"
+    ],
+    "found_ids": [
+      "d-807"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a8da",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-807"
+    ],
+    "found_ids": [
+      "d-807"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a8da",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-807"
+    ],
+    "found_ids": [
+      "d-807"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a8da",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-807"
+    ],
+    "found_ids": [
+      "d-807"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a85f",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-587"
+    ],
+    "found_ids": [
+      "d-587"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a85f",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-587"
+    ],
+    "found_ids": [
+      "d-587"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a85f",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-587"
+    ],
+    "found_ids": [
+      "d-587"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-a85f",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-587"
+    ],
+    "found_ids": [
+      "d-587"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-35ce",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-481"
+    ],
+    "found_ids": [
+      "d-481"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-35ce",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-481"
+    ],
+    "found_ids": [
+      "d-481"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-35ce",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-481"
+    ],
+    "found_ids": [
+      "d-481"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-35ce",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-481"
+    ],
+    "found_ids": [
+      "d-481"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-54cb",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-195"
+    ],
+    "found_ids": [
+      "d-195"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "relative position and orientation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-54cb",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-195"
+    ],
+    "found_ids": [
+      "d-195"
+    ],
+    "reasons": [],
+    "family": "relative position and orientation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-54cb",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-195"
+    ],
+    "found_ids": [
+      "d-195"
+    ],
+    "reasons": [],
+    "family": "relative position and orientation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-54cb",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-195"
+    ],
+    "found_ids": [
+      "d-195"
+    ],
+    "reasons": [],
+    "family": "relative position and orientation",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-9a35",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-609"
+    ],
+    "found_ids": [
+      "d-609",
+      "d-316"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing nonnumeric settings",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-9a35",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-609"
+    ],
+    "found_ids": [
+      "d-609",
+      "d-316"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing nonnumeric settings",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-9a35",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-609"
+    ],
+    "found_ids": [
+      "d-609",
+      "d-316"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing nonnumeric settings",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-9a35",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-609"
+    ],
+    "found_ids": [
+      "d-609",
+      "d-316"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing nonnumeric settings",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-b9f6",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-639"
+    ],
+    "found_ids": [
+      "d-639"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-b9f6",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-639"
+    ],
+    "found_ids": [
+      "d-639"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-b9f6",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-639"
+    ],
+    "found_ids": [
+      "d-639"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-b9f6",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-639"
+    ],
+    "found_ids": [
+      "d-639"
+    ],
+    "reasons": [],
+    "family": "clock and calendar",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-1dd7",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-853"
+    ],
+    "found_ids": [
+      "d-294",
+      "d-853"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing monetary amounts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-1dd7",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-853"
+    ],
+    "found_ids": [
+      "d-294",
+      "d-853"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing monetary amounts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-1dd7",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-853"
+    ],
+    "found_ids": [
+      "d-294",
+      "d-853"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing monetary amounts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-1dd7",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-853"
+    ],
+    "found_ids": [
+      "d-294",
+      "d-853"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing monetary amounts",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d768",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-347"
+    ],
+    "found_ids": [
+      "d-347"
+    ],
+    "reasons": [],
+    "family": "terse contextual reply",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d768",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-347"
+    ],
+    "found_ids": [
+      "d-347"
+    ],
+    "reasons": [],
+    "family": "terse contextual reply",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d768",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-347"
+    ],
+    "found_ids": [
+      "d-347"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "terse contextual reply",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d768",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-347"
+    ],
+    "found_ids": [
+      "d-347"
+    ],
+    "reasons": [],
+    "family": "terse contextual reply",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-41cf",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-645"
+    ],
+    "found_ids": [
+      "d-645"
+    ],
+    "reasons": [],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-41cf",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-645"
+    ],
+    "found_ids": [
+      "d-645"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-41cf",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-645"
+    ],
+    "found_ids": [
+      "d-645"
+    ],
+    "reasons": [],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-41cf",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-645"
+    ],
+    "found_ids": [
+      "d-645"
+    ],
+    "reasons": [],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d325",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-872"
+    ],
+    "found_ids": [
+      "d-872"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "terse contextual reply",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d325",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-872"
+    ],
+    "found_ids": [
+      "d-872"
+    ],
+    "reasons": [],
+    "family": "terse contextual reply",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d325",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-872"
+    ],
+    "found_ids": [
+      "d-872"
+    ],
+    "reasons": [],
+    "family": "terse contextual reply",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-d325",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-872"
+    ],
+    "found_ids": [
+      "d-872"
+    ],
+    "reasons": [],
+    "family": "terse contextual reply",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-5ff2",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-807"
+    ],
+    "found_ids": [
+      "d-807"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-5ff2",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-807"
+    ],
+    "found_ids": [
+      "d-807"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-5ff2",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-807"
+    ],
+    "found_ids": [
+      "d-807"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-5ff2",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-807"
+    ],
+    "found_ids": [
+      "d-807"
+    ],
+    "reasons": [],
+    "family": "quantity and price",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-74c3",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-74c3",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-74c3",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-74c3",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "subject identity",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-f61c",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-926"
+    ],
+    "found_ids": [
+      "d-926",
+      "d-443",
+      "d-149"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing durations",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-f61c",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-926"
+    ],
+    "found_ids": [
+      "d-926",
+      "d-443",
+      "d-149"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing durations",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-f61c",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-926"
+    ],
+    "found_ids": [
+      "d-926",
+      "d-443",
+      "d-149"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing durations",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-f61c",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-926"
+    ],
+    "found_ids": [
+      "d-926",
+      "d-443",
+      "d-149"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing durations",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-910a",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-316"
+    ],
+    "found_ids": [
+      "d-609",
+      "d-316"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing nonnumeric settings",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-910a",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-316"
+    ],
+    "found_ids": [
+      "d-609",
+      "d-316"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing nonnumeric settings",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-910a",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-316"
+    ],
+    "found_ids": [
+      "d-609",
+      "d-316"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing nonnumeric settings",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-910a",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-316"
+    ],
+    "found_ids": [
+      "d-609",
+      "d-316"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "competing nonnumeric settings",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e335",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-216"
+    ],
+    "found_ids": [
+      "d-216"
+    ],
+    "reasons": [],
+    "family": "cadence and anchor",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e335",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-216"
+    ],
+    "found_ids": [
+      "d-216"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "cadence and anchor",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e335",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-216"
+    ],
+    "found_ids": [
+      "d-216"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "cadence and anchor",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-e335",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-216"
+    ],
+    "found_ids": [
+      "d-216"
+    ],
+    "reasons": [],
+    "family": "cadence and anchor",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-cfa1",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-768"
+    ],
+    "found_ids": [
+      "d-768"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "recipient and authority",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-cfa1",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "d-768"
+    ],
+    "found_ids": [
+      "d-768"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "recipient and authority",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-cfa1",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-768"
+    ],
+    "found_ids": [
+      "d-768"
+    ],
+    "reasons": [],
+    "family": "recipient and authority",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-cfa1",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "d-768"
+    ],
+    "found_ids": [
+      "d-768"
+    ],
+    "reasons": [],
+    "family": "recipient and authority",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-fac2",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-768"
+    ],
+    "found_ids": [
+      "d-768"
+    ],
+    "reasons": [],
+    "family": "recipient and authority",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-fac2",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-768"
+    ],
+    "found_ids": [
+      "d-768"
+    ],
+    "reasons": [],
+    "family": "recipient and authority",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-fac2",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "d-768"
+    ],
+    "found_ids": [
+      "d-768"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "recipient and authority",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "id": "p-fac2",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "d-768"
+    ],
+    "found_ids": [
+      "d-768"
+    ],
+    "reasons": [],
+    "family": "recipient and authority",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r01",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "paper-back"
+    ],
+    "found_ids": [
+      "paper-back"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r01",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "paper-back"
+    ],
+    "found_ids": [
+      "paper-back"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r01",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "paper-back"
+    ],
+    "found_ids": [
+      "paper-back"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r01",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "paper-back"
+    ],
+    "found_ids": [
+      "paper-back"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r02",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "order-pref"
+    ],
+    "found_ids": [
+      "order-pref"
+    ],
+    "reasons": [
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r02",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "order-pref"
+    ],
+    "found_ids": [
+      "order-pref"
+    ],
+    "reasons": [
+      "open_record_status",
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r02",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "order-pref"
+    ],
+    "found_ids": [
+      "order-pref"
+    ],
+    "reasons": [
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r02",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "order-pref"
+    ],
+    "found_ids": [
+      "order-pref"
+    ],
+    "reasons": [
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r03",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "jingle"
+    ],
+    "found_ids": [
+      "jingle"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r03",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "jingle"
+    ],
+    "found_ids": [
+      "jingle"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r03",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "jingle"
+    ],
+    "found_ids": [
+      "jingle"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r03",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "jingle"
+    ],
+    "found_ids": [
+      "jingle"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r04",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r04",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r04",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r04",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r05",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r05",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r05",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r05",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r06",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "different_scope"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r06",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "different_scope"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r06",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "different_scope"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r06",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "different_scope"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r07",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "binding"
+    ],
+    "found_ids": [
+      "binding"
+    ],
+    "reasons": [
+      "scope_unrecorded"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r07",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "binding"
+    ],
+    "found_ids": [
+      "binding"
+    ],
+    "reasons": [
+      "scope_unrecorded"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r07",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "binding"
+    ],
+    "found_ids": [
+      "binding"
+    ],
+    "reasons": [
+      "scope_unrecorded"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r07",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "binding"
+    ],
+    "found_ids": [
+      "binding"
+    ],
+    "reasons": [
+      "scope_unrecorded"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r08",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "dipper-peg"
+    ],
+    "found_ids": [
+      "dipper-peg"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r08",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "dipper-peg"
+    ],
+    "found_ids": [
+      "dipper-peg"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r08",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "dipper-peg"
+    ],
+    "found_ids": [
+      "dipper-peg"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r08",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "dipper-peg"
+    ],
+    "found_ids": [
+      "dipper-peg"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r09",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "label-last"
+    ],
+    "found_ids": [
+      "label-last"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r09",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "label-last"
+    ],
+    "found_ids": [
+      "label-last"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r09",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "label-last"
+    ],
+    "found_ids": [
+      "label-last"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r09",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "label-last"
+    ],
+    "found_ids": [
+      "label-last"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r10",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "alcove-horse",
+      "alcove-fern"
+    ],
+    "found_ids": [
+      "alcove-horse",
+      "alcove-fern"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r10",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "alcove-horse",
+      "alcove-fern"
+    ],
+    "found_ids": [
+      "alcove-horse",
+      "alcove-fern"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r10",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "alcove-horse",
+      "alcove-fern"
+    ],
+    "found_ids": [
+      "alcove-horse",
+      "alcove-fern"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r10",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "alcove-horse",
+      "alcove-fern"
+    ],
+    "found_ids": [
+      "alcove-horse",
+      "alcove-fern"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r11",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "felt",
+      "cork"
+    ],
+    "found_ids": [
+      "felt",
+      "cork"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r11",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "felt",
+      "cork"
+    ],
+    "found_ids": [
+      "felt",
+      "cork"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "open_record_status",
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r11",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "felt",
+      "cork"
+    ],
+    "found_ids": [
+      "felt",
+      "cork"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r11",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "felt",
+      "cork"
+    ],
+    "found_ids": [
+      "felt",
+      "cork"
+    ],
+    "reasons": [
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r12",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": false,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "no_match",
+    "expected_ids": [
+      "joint"
+    ],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r12",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": false,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "no_match",
+    "expected_ids": [
+      "joint"
+    ],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r12",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": false,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "no_match",
+    "expected_ids": [
+      "joint"
+    ],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r12",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": false,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "no_match",
+    "expected_ids": [
+      "joint"
+    ],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r13",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "move"
+    ],
+    "found_ids": [
+      "move"
+    ],
+    "reasons": [
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r13",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "move"
+    ],
+    "found_ids": [
+      "move"
+    ],
+    "reasons": [
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r13",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "move"
+    ],
+    "found_ids": [
+      "move"
+    ],
+    "reasons": [
+      "open_record_status",
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r13",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "move"
+    ],
+    "found_ids": [
+      "move"
+    ],
+    "reasons": [
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r14",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "date"
+    ],
+    "found_ids": [
+      "date"
+    ],
+    "reasons": [
+      "partial_subject_match",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r14",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "date"
+    ],
+    "found_ids": [
+      "date"
+    ],
+    "reasons": [
+      "partial_subject_match",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r14",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "date"
+    ],
+    "found_ids": [
+      "date"
+    ],
+    "reasons": [
+      "partial_subject_match",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r14",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "date"
+    ],
+    "found_ids": [
+      "date"
+    ],
+    "reasons": [
+      "partial_subject_match",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r15",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "fabric"
+    ],
+    "found_ids": [
+      "fabric"
+    ],
+    "reasons": [
+      "whole_user_turn_unverified",
+      "requested_detail_not_located",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r15",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "fabric"
+    ],
+    "found_ids": [
+      "fabric"
+    ],
+    "reasons": [
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r15",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "fabric"
+    ],
+    "found_ids": [
+      "fabric"
+    ],
+    "reasons": [
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r15",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "fabric"
+    ],
+    "found_ids": [
+      "fabric"
+    ],
+    "reasons": [
+      "whole_user_turn_unverified",
+      "matching_user_turn_outside_record"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r16",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "drink"
+    ],
+    "found_ids": [
+      "drink"
+    ],
+    "reasons": [
+      "whole_user_turn_unverified"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r16",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "drink"
+    ],
+    "found_ids": [
+      "drink"
+    ],
+    "reasons": [
+      "whole_user_turn_unverified",
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r16",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "drink"
+    ],
+    "found_ids": [
+      "drink"
+    ],
+    "reasons": [
+      "whole_user_turn_unverified",
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r16",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "drink"
+    ],
+    "found_ids": [
+      "drink"
+    ],
+    "reasons": [
+      "whole_user_turn_unverified"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r17",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "net"
+    ],
+    "found_ids": [
+      "net"
+    ],
+    "reasons": [
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r17",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "net"
+    ],
+    "found_ids": [
+      "net"
+    ],
+    "reasons": [
+      "open_record_status",
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r17",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "net"
+    ],
+    "found_ids": [
+      "net"
+    ],
+    "reasons": [
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r17",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "net"
+    ],
+    "found_ids": [
+      "net"
+    ],
+    "reasons": [
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r18",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "fitting"
+    ],
+    "found_ids": [
+      "fitting"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r18",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "fitting"
+    ],
+    "found_ids": [
+      "fitting"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r18",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "fitting"
+    ],
+    "found_ids": [
+      "fitting"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r18",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "fitting"
+    ],
+    "found_ids": [
+      "fitting"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r19",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "no_match",
+    "expected_ids": [
+      "passage"
+    ],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r19",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "no_match",
+    "expected_ids": [
+      "passage"
+    ],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r19",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "no_match",
+    "expected_ids": [
+      "passage"
+    ],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r19",
+    "arm": "veto",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": false,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "no_match",
+    "expected_ids": [
+      "passage"
+    ],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r20",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r20",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r20",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r20",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "no_match",
+    "actual": "no_match",
+    "expected_ids": [],
+    "found_ids": [],
+    "reasons": [
+      "no_current_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r21",
+    "arm": "parameter",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "window-ribbon"
+    ],
+    "found_ids": [
+      "window-ribbon"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r21",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "window-ribbon"
+    ],
+    "found_ids": [
+      "window-ribbon"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r21",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "window-ribbon"
+    ],
+    "found_ids": [
+      "window-ribbon"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r21",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "window-ribbon"
+    ],
+    "found_ids": [
+      "window-ribbon"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r22",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "stair"
+    ],
+    "found_ids": [
+      "stair"
+    ],
+    "reasons": [
+      "partial_subject_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r22",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "stair"
+    ],
+    "found_ids": [
+      "stair"
+    ],
+    "reasons": [
+      "partial_subject_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r22",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "stair"
+    ],
+    "found_ids": [
+      "stair"
+    ],
+    "reasons": [
+      "partial_subject_match",
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r22",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "stair"
+    ],
+    "found_ids": [
+      "stair"
+    ],
+    "reasons": [
+      "partial_subject_match"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r23",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "oval",
+      "round"
+    ],
+    "found_ids": [
+      "oval",
+      "round"
+    ],
+    "reasons": [
+      "partial_subject_match",
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r23",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "oval",
+      "round"
+    ],
+    "found_ids": [
+      "oval",
+      "round"
+    ],
+    "reasons": [
+      "partial_subject_match",
+      "multiple_current_items",
+      "requested_detail_not_located",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r23",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "oval",
+      "round"
+    ],
+    "found_ids": [
+      "oval",
+      "round"
+    ],
+    "reasons": [
+      "partial_subject_match",
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r23",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "oval",
+      "round"
+    ],
+    "found_ids": [
+      "oval",
+      "round"
+    ],
+    "reasons": [
+      "partial_subject_match",
+      "multiple_current_items",
+      "open_record_status"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r24",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "pickup"
+    ],
+    "found_ids": [
+      "pickup"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r24",
+    "arm": "veto",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "pickup"
+    ],
+    "found_ids": [
+      "pickup"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r24",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "pickup"
+    ],
+    "found_ids": [
+      "pickup"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "historical",
+    "id": "r24",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "pickup"
+    ],
+    "found_ids": [
+      "pickup"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  }
+]

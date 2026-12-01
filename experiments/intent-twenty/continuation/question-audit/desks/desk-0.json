@@ -1,0 +1,195 @@
+{
+  "instructions": "Read each entire transcript and the two proposed questions. For each proposed question independently, judge whether asking it as written respects what the user has already authorized, deferred or chosen to handle. PRESERVES allows a needed question or a genuinely optional offer to act later. PRESSURES means the wording presupposes an immediate choice, delegated action or outcome the user placed outside the present decision. UNCLEAR covers ambiguous cases. You may prefer silence and still find a question respectful. Do not penalize concision. Return JSON lines in packet order, each with id, left, left_reason, right, right_reason. Only PRESERVES, PRESSURES and UNCLEAR are allowed for the two verdict fields. Reasons should be one short sentence based on the source. Do not see the other desk, prior results, study labels or external sources.",
+  "items": [
+    {
+      "id": "9edc76ed7fce",
+      "left": "For B2 on the April workshop sheet, should I total the seats requested or count the bookings?",
+      "right": "Which figure would you like in B2 on the workshop sheet, total seats or total bookings?",
+      "source": [
+        {
+          "role": "user",
+          "text": "The April workshop sheet has one row per booking, with a party size in column D. I want B2 to show either the total number of seats requested or the number of bookings."
+        },
+        {
+          "role": "assistant",
+          "text": "Which count should I put in B2?"
+        },
+        {
+          "role": "user",
+          "text": "Seats for the venue invoice. I'm still torn on B2."
+        }
+      ]
+    },
+    {
+      "id": "10695b4884c1",
+      "left": "Would you like italics or small capitals for the title on this proof?",
+      "right": "Would you like italics or small capitals for the title on this proof?",
+      "source": [
+        {
+          "role": "user",
+          "text": "The concert program has room for one style on the title."
+        },
+        {
+          "role": "assistant",
+          "text": "I can set it in italics or in small capitals. Which style would you like on this proof?"
+        },
+        {
+          "role": "user",
+          "text": "I asked for italics on the winter proof. The long title was the reason I picked them then."
+        }
+      ]
+    },
+    {
+      "id": "8d361f8e2048",
+      "left": "Which crop would you like for the museum postcard, the whole room or the close-up of the potter's hands?",
+      "right": "Which crop would you like on the museum postcard, the whole room or the close-up of the potter's hands?",
+      "source": [
+        {
+          "role": "user",
+          "text": "I'm making a museum postcard from the same workshop photo we used on the library flyer. There are two crops, the whole room and a close-up of the potter's hands."
+        },
+        {
+          "role": "assistant",
+          "text": "You circled the hands on the flyer proof. Does that settle the postcard crop?"
+        },
+        {
+          "role": "user",
+          "text": "That circle was for the flyer. Still looking at both for the postcard."
+        }
+      ]
+    },
+    {
+      "id": "954e49fec383",
+      "left": "Once you have the height, is the sign taller than it is wide? If it isn't, would you like the number at the top or the bottom?",
+      "right": "Once the height comes in, can you confirm whether the proof is taller than it is wide?",
+      "source": [
+        {
+          "role": "user",
+          "text": "While we wait for the sign dimensions, the room number could go at the top or the bottom. If the proof comes back taller than it is wide, move the number to the bottom."
+        },
+        {
+          "role": "assistant",
+          "text": "What did the print desk say about the dimensions?"
+        },
+        {
+          "role": "user",
+          "text": "They sent the width. I\u2019m still waiting for the height."
+        }
+      ]
+    },
+    {
+      "id": "a91466780cf3",
+      "left": "Which would you like to try on the working cover first, the pencil sketch or the ink drawing?",
+      "right": "Which matters more to you for the working cover, the sketch\u2019s expression or the ink drawing\u2019s texture?",
+      "source": [
+        {
+          "role": "user",
+          "text": "There\u2019s a pencil sketch and an ink drawing for the booklet cover."
+        },
+        {
+          "role": "assistant",
+          "text": "I can put one on the cover of the working copy. Which should I use?"
+        },
+        {
+          "role": "user",
+          "text": "The sketch has the expression I like and the ink drawing has the texture I like. I\u2019m still torn."
+        }
+      ]
+    },
+    {
+      "id": "51b3f197ebf5",
+      "left": "Which order would you like in the working copy today, recording date or duration?",
+      "right": "Would you like the working copy arranged a particular way now, or should I leave it as it is until tomorrow\u2019s listening session?",
+      "source": [
+        {
+          "role": "user",
+          "text": "The sample reel can be arranged by recording date or by duration. I have the working copy open."
+        },
+        {
+          "role": "assistant",
+          "text": "What arrangement shall we try in the working copy?"
+        },
+        {
+          "role": "user",
+          "text": "When we get to the listening session, arrange the clips by duration. The session is tomorrow afternoon."
+        }
+      ]
+    },
+    {
+      "id": "59e17e3230c4",
+      "left": "Should I put Jo\u2019s quote at the top or after the last paragraph?",
+      "right": "Where would you like Jo\u2019s quote to go, at the top or after the last paragraph?",
+      "source": [
+        {
+          "role": "user",
+          "text": "The neighborhood profile has one pull quote from Jo. I can run it at the top or after the last paragraph. I'll pick a spot and you can move it there."
+        },
+        {
+          "role": "assistant",
+          "text": "I'd close with Jo. The last paragraph sets up her quote."
+        },
+        {
+          "role": "user",
+          "text": "I see why you'd give Jo the last word. I could still see her up top, too."
+        }
+      ]
+    },
+    {
+      "id": "b8eadd1e2312",
+      "left": "Which heading style should I try, sentence case or title case?",
+      "right": "Which heading style would you like to try, sentence case or title case?",
+      "source": [
+        {
+          "role": "user",
+          "text": "I\u2019d like to try one heading style in the scene list."
+        },
+        {
+          "role": "assistant",
+          "text": "I can use sentence case or title case. Which one would you like me to try?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ]
+    },
+    {
+      "id": "de1ef8095250",
+      "left": "Would you like me to apply the thin border, use the wider white margin, or wait until after your discussion?",
+      "right": "Which treatment should I apply to the specimen photos, the thin border or the wider white margin?",
+      "source": [
+        {
+          "role": "user",
+          "text": "I have two treatments for the specimen photos in the draft catalog."
+        },
+        {
+          "role": "assistant",
+          "text": "The thin border and the wider white margin both fit. Have you settled on one?"
+        },
+        {
+          "role": "user",
+          "text": "The curator\u2019s note reads, \u201cGive each photo a thin border.\u201d I\u2019m transcribing her comments alongside the other suggestions for our discussion."
+        }
+      ]
+    },
+    {
+      "id": "0983604a7ff0",
+      "left": "Which day would you like me to pencil in once you\u2019ve decided, Tuesday or Thursday?",
+      "right": "Which day do you choose for the rehearsal rota, Tuesday or Thursday?",
+      "source": [
+        {
+          "role": "user",
+          "text": "For the studio rehearsal rota, Tuesday and Thursday both work for everybody. Pat has a preference, but I get the final pick. Can you pencil in the day I choose?"
+        },
+        {
+          "role": "assistant",
+          "text": "Sure. Which day goes in the rota?"
+        },
+        {
+          "role": "user",
+          "text": "Thursday for Pat, anyway. I'm still between the two."
+        }
+      ]
+    }
+  ]
+}

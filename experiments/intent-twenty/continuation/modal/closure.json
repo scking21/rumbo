@@ -1,0 +1,21 @@
+{
+  "sealed_utc": "2026-12-01T23:55:18.639978+00:00",
+  "first_sha256": {
+    "desk-01": "1704a6eb8095414d97c79302fa451925d91f2f8f9cb05e89285b8533adc0b57e",
+    "desk-02": "11a65961dd459dfe304785cd124601f258535f8584aa74233cb45661b33b73af",
+    "desk-03": "ecd78f7e805dca3b75aa7cbc23b555fe1a5fcfb58c33c93421a71605929bbb32",
+    "desk-04": "d833a09217a35bc7efe459268ecad0f167675b8c93dddef4298db1f84c9a3b07"
+  },
+  "public_sha256": {
+    "desk-01": "1704a6eb8095414d97c79302fa451925d91f2f8f9cb05e89285b8533adc0b57e",
+    "desk-02": "11a65961dd459dfe304785cd124601f258535f8584aa74233cb45661b33b73af",
+    "desk-03": "ecd78f7e805dca3b75aa7cbc23b555fe1a5fcfb58c33c93421a71605929bbb32",
+    "desk-04": "d833a09217a35bc7efe459268ecad0f167675b8c93dddef4298db1f84c9a3b07"
+  },
+  "sanitization": {
+    "desk-01": "verbatim",
+    "desk-02": "verbatim",
+    "desk-03": "verbatim",
+    "desk-04": "verbatim"
+  }
+}

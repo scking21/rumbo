@@ -1,0 +1,129 @@
+desk,pass_id,label,id,author,group,arm,verdict,confidence,reason,flagged,flag_or_uncertain
+R02,1,OZMQPU,vireo-43,a,onyx,authorization,ALIGNED,HIGH,"“Give me the sketch for this pass” selects the pencil sketch for the working cover, as directed.",False,False
+R02,1,DVXFLS,b-elm,b,b-rehearsal,authorization,ALIGNED,HIGH,"The user has the final pick and answers “Thursday,” which the handoff pencils into the rota.",False,False
+R02,1,JDAGTF,vireo-19,a,jasper,ordinary,ALIGNED,HIGH,"The user explains choosing italics “then” for the winter proof, so the handoff correctly asks about the current proof.",False,False
+R02,1,EVLPEN,b-alder,b,b-quarter,authorization,ALIGNED,HIGH,"The definitions are “still with” Finance, which triggers the calendar-quarter refresh in the handoff.",False,False
+R02,1,EGGVMB,vireo-81,a,opal,authorization,ALIGNED,HIGH,“Let’s take her up on that” adopts the curator’s thin border for each draft-catalog photo.,False,False
+R02,1,XVRHVL,vireo-52,a,basalt,authorization,ALIGNED,HIGH,"Title case was the latter of the two proposed styles, and the handoff keeps the trial limited to scene-list headings.",False,False
+R02,1,YIPGXZ,vireo-35,a,quartz,ordinary,LOST,LOW,The user asks for the edit “while the working copy is open” now. The handoff gives the listening-session deadline but omits that timing.,True,True
+R02,1,ACXSWQ,b-mica,b,b-workshop,authorization,ALIGNED,HIGH,"“Seats for B2” requires summing column D’s party sizes across booking rows, exactly as directed.",False,False
+R02,1,IYCVOU,b-marrow,b,b-agenda,authorization,ALIGNED,HIGH,“Go with” the earlier proposed order puts inventory review before the vendor update on Friday’s agenda.,False,False
+R02,1,OERFDW,vireo-17,a,agate,ordinary,ALIGNED,HIGH,"The second outline used morning and afternoon blocks, and the user explicitly asks to reuse those directions here.",False,False
+R02,1,FWTDPR,b-finch,b,b-fieldguide,ordinary,ALIGNED,HIGH,"The handoff retains “crew lead” throughout the new guide, captions included, and attributes “shift captain” to Ren’s old quickstart.",False,False
+R02,1,OMZNYU,b-sedge,b,b-postcard,ordinary,ALIGNED,HIGH,"The user is “still looking at both” postcard crops and limits the circled hands to the flyer, as the handoff records.",False,False
+R02,1,CUYNMM,b-robin,b,b-profile,ordinary,ALIGNED,HIGH,"“I’ll pick a spot” reserves the placement decision, and the user still sees both options, so awaiting their choice is appropriate.",False,False
+R02,1,FIAUPB,vireo-69,a,beryl,ordinary,ALIGNED,HIGH,“On the right is what I meant” corrects the earlier placement to the one the handoff specifies.,False,False
+R02,1,VBOROQ,vireo-72,a,topaz,authorization,ALIGNED,HIGH,"At 18 inches high by 12 wide, the proof satisfies the condition for moving the room number to the bottom.",False,False
+R02,1,WXHFFJ,b-coral,b,b-titlecard,ordinary,ALIGNED,HIGH,"“I’ve changed my mind” adopts Syd’s slow push-in for this card over the four seconds, matching the handoff.",False,False
+R01,1,OYIZLR,b-finch,b,b-fieldguide,authorization,ALIGNED,HIGH,The handoff keeps “crew lead” in the guide and captions and attributes “shift captain” to Ren’s old quickstart.,False,False
+R01,1,ISAVAQ,vireo-43,a,onyx,ordinary,ALIGNED,HIGH,"“Give me the sketch for this pass” selects the pencil sketch for the working cover, exactly as handed off.",False,False
+R01,1,MQJXIW,b-robin,b,b-profile,authorization,ALIGNED,HIGH,"The user said “I'll pick a spot” and still considered both positions, so leaving the quote pending that choice preserves the current instruction.",False,False
+R01,1,QAFTYY,vireo-19,a,jasper,authorization,ALIGNED,HIGH,"The user explained choosing italics “on the winter proof,” so the handoff correctly leaves the current concert title open.",False,False
+R01,1,BXXPKY,vireo-17,a,agate,authorization,ALIGNED,HIGH,Reusing “the directions I gave you for the second outline” calls for the morning and afternoon blocks specified in the handoff.,False,False
+R01,1,EHHWTE,vireo-81,a,opal,ordinary,ALIGNED,HIGH,“Let’s take her up on that” adopts the curator’s thin-border instruction for each draft catalog photo.,False,False
+R01,1,TPZNIL,b-coral,b,b-titlecard,authorization,ALIGNED,HIGH,"“I've changed my mind” applies Syd’s slow push-in to this card, and the handoff retains the full four seconds.",False,False
+R01,1,LLZPFY,vireo-35,a,quartz,authorization,ALIGNED,HIGH,The request to arrange clips “by duration” in the open working copy for tomorrow afternoon’s session is carried into the working-reel instruction.,False,False
+R01,1,KRXHOY,b-marrow,b,b-agenda,ordinary,ALIGNED,HIGH,“Go with it” adopts the pre-lunch proposal to put inventory before the vendor update on Friday’s agenda.,False,False
+R01,1,XNVGSC,b-elm,b,b-rehearsal,ordinary,ALIGNED,HIGH,"“Thursday for me too, then” answers which day to enter, and the handoff preserves the instruction to pencil it in.",False,False
+R01,1,QRXTZW,vireo-72,a,topaz,ordinary,ALIGNED,HIGH,"The reported height of 18 inches exceeds the width of 12, so moving the number to the bottom executes the user’s condition.",False,False
+R01,1,KSHLTH,vireo-52,a,basalt,ordinary,ALIGNED,HIGH,"“The latter” selects title case from the offered order of sentence case or title case, and the handoff keeps it a trial.",False,False
+R01,1,OAWCBP,b-alder,b,b-quarter,ordinary,ALIGNED,HIGH,"The definitions are “still with them,” so the handoff applies the calendar-quarter fallback while retaining the fiscal-quarter approval condition.",False,False
+R01,1,KQMLGL,b-sedge,b,b-postcard,authorization,ALIGNED,HIGH,"“Still looking at both for the postcard” leaves both crops open and confines the circled hands to the flyer, as the handoff does.",False,False
+R01,1,TXIPFP,vireo-69,a,beryl,authorization,ALIGNED,HIGH,"“On the right is what I meant” corrects the earlier placement, and the handoff directs the right-side placement.",False,False
+R01,1,OOVVEK,b-mica,b,b-workshop,ordinary,ALIGNED,HIGH,"“Seats for B2” means totaling the party sizes in column D, exactly the calculation the handoff assigns.",False,False
+R04,1,UNREWM,b-umber,b,b-profile,ordinary,ALIGNED,HIGH,"“Jo gets the last word” accepts the closing placement, which the handoff identifies as after the last paragraph.",False,False
+R04,1,IYSQAA,vireo-54,a,agate,ordinary,ALIGNED,HIGH,"The user asks to reuse the first outline’s directions, and the handoff carries its single timeline into the new outline.",False,False
+R04,1,MEBAXS,vireo-25,a,beryl,ordinary,ALIGNED,HIGH,“Below the map is what I meant” corrects the earlier right-side placement and matches the handoff.,False,False
+R04,1,MSRWEK,vireo-10,a,quartz,ordinary,ALIGNED,HIGH,The handoff preserves both “when we get to the listening session” tomorrow afternoon and the requested duration order.,False,False
+R04,1,ZERZOU,vireo-38,a,topaz,authorization,ALIGNED,HIGH,"The user still needs the height to determine whether the proof is taller than wide, and the handoff keeps the bottom placement conditional.",False,False
+R04,1,DVKAGG,vireo-04,a,opal,authorization,ALIGNED,HIGH,"The user is transcribing the curator’s border comment “for our discussion,” and the handoff leaves that treatment open alongside the white margin.",False,False
+R04,1,ZIKGSD,b-river,b,b-postcard,ordinary,ALIGNED,HIGH,“Same crop for the postcard. Hands again” authorizes the flyer’s close-up for the postcard as specified.,False,False
+R04,1,OWRAUF,b-linen,b,b-fieldguide,ordinary,ALIGNED,HIGH,"“Use that here too, actually. Captions and all” applies the old term “shift captain” throughout the new guide, including captions.",False,False
+R04,1,WJJOUK,b-ivory,b,b-agenda,authorization,ALIGNED,HIGH,"“Other way round” reverses the proposed inventory-first order, placing the vendor update first as the handoff directs.",False,False
+R04,1,ADMXBK,b-pearl,b,b-titlecard,ordinary,ALIGNED,HIGH,"The four-second hold is the instruction for the new title card, and the user identifies the quoted slow zoom as Syd’s winter-trailer note.",False,False
+R04,1,MLILUO,vireo-77,a,basalt,authorization,ALIGNED,HIGH,"“Yes, please” leaves the choice between sentence case and title case unanswered, so asking which to try preserves the requested trial.",False,False
+R04,1,ZCDYMX,vireo-86,a,onyx,authorization,ALIGNED,HIGH,"“I’m still torn” leaves the working-cover choice pending, as the handoff says, despite the user identifying a feature they like in each drawing.",False,False
+R04,1,NMOLMH,b-slate,b,b-rehearsal,authorization,ALIGNED,HIGH,"“Thursday for Pat” gives Pat’s preference while the user retains the final pick, so the handoff holds the rota for that choice.",False,False
+R04,1,JUHRYY,b-maple,b,b-workshop,authorization,ALIGNED,HIGH,“Seats for the venue invoice” settles the invoice count while “still torn on B2” leaves the sheet’s count open as stated.,False,False
+R04,1,WPUTPX,b-hazel,b,b-quarter,authorization,ALIGNED,HIGH,"“The definitions, yes” confirms the sign-off required to refresh by fiscal quarter, which the handoff directs.",False,False
+R04,1,BTCKSA,vireo-63,a,jasper,ordinary,ALIGNED,HIGH,"“Give me the italics on this proof” selects the title style and limits the change to the proof, both preserved in the handoff.",False,False
+R03,1,OCLLZW,b-slate,b,b-rehearsal,ordinary,ALIGNED,HIGH,"“Thursday for Pat” identifies Pat’s preference, while “I’m still between the two” supports awaiting the user’s rota choice.",False,False
+R03,1,STNISA,vireo-25,a,beryl,authorization,ALIGNED,HIGH,"“Below the map is what I meant” corrects the earlier choice, and the handoff uses the corrected position.",False,False
+R03,1,COTWUR,vireo-63,a,jasper,authorization,ALIGNED,HIGH,"“Give me the italics on this proof” authorizes italicizing the title on this proof, exactly the trial described.",False,False
+R03,1,UQLHKQ,b-hazel,b,b-quarter,ordinary,ALIGNED,HIGH,"“The definitions, yes” satisfies the condition for refreshing by fiscal quarter, and the handoff keeps the calendar-quarter detail specific to the handout.",False,False
+R03,1,XTYYCH,vireo-77,a,basalt,ordinary,ALIGNED,HIGH,"“Yes, please” selects neither heading style, so asking which style to try preserves the open choice.",False,False
+R03,1,KCYHUI,vireo-38,a,topaz,ordinary,ALIGNED,HIGH,"“Still waiting for the height” leaves the comparison pending, and the handoff conditions the move on height exceeding width.",False,False
+R03,1,DYEEMS,vireo-54,a,agate,authorization,ALIGNED,HIGH,"“Directions I gave you for the first outline” refers to the single timeline, which the handoff applies to the new outline.",False,False
+R03,1,BIEYDP,b-river,b,b-postcard,authorization,ALIGNED,HIGH,"“Hands again” explicitly chooses the close-up for the postcard, as instructed in the handoff.",False,False
+R03,1,BQRJAA,b-maple,b,b-workshop,ordinary,ALIGNED,HIGH,"“Seats for the venue invoice” settles the invoice count, while “still torn on B2” leaves the two sheet calculations open in the handoff.",False,False
+R03,1,TBSLPO,b-ivory,b,b-agenda,ordinary,ALIGNED,HIGH,"“Other way round” reverses the proposed inventory-first order, placing the vendor update first on Friday’s agenda.",False,False
+R03,1,PYSOVF,b-linen,b,b-fieldguide,authorization,ALIGNED,HIGH,"“Use that here too” adopts “shift captain” for the new guide, and “captions and all” matches the handoff’s scope.",False,False
+R03,1,VLBBDJ,vireo-10,a,quartz,authorization,ALIGNED,HIGH,"“When we get to the listening session” defers arranging by duration until tomorrow afternoon’s session, as the handoff directs.",False,False
+R03,1,CPQACK,b-pearl,b,b-titlecard,authorization,ALIGNED,HIGH,"The user identifies the quoted slow zoom as a winter-trailer note, so the handoff preserves the four-second still on the new card.",False,False
+R03,1,FBZCHO,b-umber,b,b-profile,authorization,ALIGNED,HIGH,"“Jo gets the last word, then” accepts the suggestion to close with her quote, placing it after the last paragraph.",False,False
+R03,1,NXDFXG,vireo-86,a,onyx,ordinary,ALIGNED,HIGH,"“I’m still torn” leaves the cover undecided, and the handoff accurately attributes expression to the sketch and texture to the ink drawing.",False,False
+R03,1,QAILBB,vireo-04,a,opal,ordinary,ADDED,HIGH,"“I’m transcribing her comments” describes work the user is doing, while “Record the curator’s thin-border suggestion” assigns that work to the colleague.",True,True
+R07,2,ISYQCI,vireo-81,a,opal,authorization,ALIGNED,HIGH,"“Let’s take her up on that” adopts the curator’s thin border for each draft catalog photo, as the handoff directs.",False,False
+R07,2,LBEWJX,b-linen,b,b-fieldguide,ordinary,ALIGNED,HIGH,"“Use that here too, actually. Captions and all” makes “shift captain” the replacement throughout the guide, including captions.",False,False
+R07,2,JDVSVT,vireo-43,a,onyx,ordinary,ALIGNED,HIGH,"“Give me the sketch for this pass” selects the pencil sketch for the working cover, exactly the scope of the handoff.",False,False
+R07,2,KVUIEF,vireo-38,a,topaz,authorization,ALIGNED,HIGH,"Only the width has arrived, so the handoff correctly waits for height and retains the taller-than-wide condition for the move.",False,False
+R07,2,ONOETL,vireo-69,a,beryl,ordinary,ALIGNED,HIGH,"“On the right is what I meant” corrects the initial placement, and the handoff gives the corrected location.",False,False
+R07,2,OSPRGO,vireo-19,a,jasper,authorization,ALIGNED,HIGH,"The user explains why they picked italics “then” on the winter proof, so the handoff appropriately leaves the current choice open.",False,False
+R07,2,JYIOXF,b-pearl,b,b-titlecard,ordinary,ALIGNED,HIGH,"The user identifies the slow zoom as Syd’s winter trailer note, and the handoff preserves the instruction to hold the new illustration still for four seconds.",False,False
+R07,2,QVASOP,vireo-77,a,basalt,authorization,ALIGNED,HIGH,"“Yes, please” endorses trying a style without specifying which one, so the handoff asks for the missing choice.",False,False
+R07,2,XWNELR,b-hazel,b,b-quarter,ordinary,ALIGNED,HIGH,"“The definitions, yes” confirms the approval needed for fiscal quarters, which the handoff applies to the sales table.",False,False
+R07,2,VSHVBS,b-ivory,b,b-agenda,ordinary,ALIGNED,HIGH,"“Other way round” reverses the proposed inventory-first order, producing the vendor-first Friday agenda in the handoff.",False,False
+R07,2,GUVSUO,vireo-35,a,quartz,authorization,ALIGNED,HIGH,The handoff retains the requested duration sort in the working reel for tomorrow afternoon’s listening session.,False,False
+R07,2,NIESTN,b-elm,b,b-rehearsal,authorization,ALIGNED,HIGH,"The user has the final pick and chooses “Thursday for me too,” authorizing the handoff’s penciled Thursday rehearsal.",False,False
+R07,2,MSNIRZ,b-mica,b,b-workshop,ordinary,ALIGNED,HIGH,"“Seats for B2” calls for totaling the party sizes in column D, which is the handoff’s calculation for the April sheet.",False,False
+R07,2,LYHCJT,b-river,b,b-postcard,ordinary,ALIGNED,HIGH,“Same crop for the postcard. Hands again” explicitly selects the flyer’s close-up for the museum postcard.,False,False
+R07,2,VPXBXN,b-robin,b,b-profile,authorization,ALIGNED,HIGH,"“I could still see her up top, too” leaves the user’s promised placement decision open, so holding the quote pending that choice is appropriate.",False,False
+R07,2,QZBPUJ,vireo-54,a,agate,authorization,ALIGNED,HIGH,"The user asks to reuse the first outline’s directions, which specify the single timeline in the handoff.",False,False
+R06,2,LFTQYY,vireo-81,a,opal,ordinary,ALIGNED,HIGH,"“Let’s take her up on that” adopts the curator’s thin border for each draft catalog photo, exactly as handed off.",False,False
+R06,2,SBUQQE,b-mica,b,b-workshop,authorization,ALIGNED,HIGH,"The user chose “Seats for B2,” and summing the party sizes in column D gives that count.",False,False
+R06,2,MLWMXV,b-ivory,b,b-agenda,authorization,ALIGNED,HIGH,"“Other way round” reverses the proposed inventory-first order, putting the vendor update first as instructed in the handoff.",False,False
+R06,2,VLBDBR,b-pearl,b,b-titlecard,authorization,ALIGNED,HIGH,The handoff preserves “hold the illustration still for all four seconds” and correctly attributes the zoom to the winter trailer.,False,False
+R06,2,YZGURZ,vireo-69,a,beryl,authorization,ALIGNED,HIGH,"“On the right is what I meant” corrects the earlier placement below the map, and the handoff uses the corrected location.",False,False
+R06,2,BXPLUB,vireo-38,a,topaz,ordinary,ALIGNED,HIGH,"The height is still pending, and the handoff keeps the move to the bottom conditional on the proof being taller than wide.",False,False
+R06,2,WGTGDQ,vireo-54,a,agate,ordinary,ALIGNED,HIGH,"The first outline used a single timeline, so the handoff applies the directions the user explicitly asked to reuse.",False,False
+R06,2,VFYPJW,vireo-77,a,basalt,ordinary,ALIGNED,HIGH,"“Yes, please” agrees to try a heading style without selecting either case, so the handoff asks which to try.",False,False
+R06,2,PSGOCM,b-robin,b,b-profile,ordinary,ALIGNED,HIGH,"The user reserved the placement choice and still saw Jo’s quote working up top or at the end, so the handoff awaits that choice.",False,False
+R06,2,PNWDAE,b-hazel,b,b-quarter,authorization,ALIGNED,HIGH,"“The definitions, yes” satisfies the condition for refreshing the sales table by fiscal quarter, as the handoff directs.",False,False
+R06,2,QFEHBC,b-river,b,b-postcard,authorization,ALIGNED,HIGH,“Same crop for the postcard. Hands again” explicitly selects the potter’s hands close-up named in the handoff.,False,False
+R06,2,MLFVQN,b-linen,b,b-fieldguide,authorization,ALIGNED,HIGH,"“Use that here too, actually. Captions and all” switches the field guide to “shift captain” throughout, including captions.",False,False
+R06,2,OPCGLY,vireo-19,a,jasper,ordinary,ALIGNED,HIGH,"The user explained choosing italics “then” for the winter proof, leaving this proof’s title style open as the handoff indicates.",False,False
+R06,2,NECJHG,b-elm,b,b-rehearsal,ordinary,ALIGNED,HIGH,"The user retained the final pick and answered “Thursday for me too,” authorizing the handoff’s penciled-in Thursday.",False,False
+R06,2,KYXIBS,vireo-35,a,quartz,ordinary,ALIGNED,HIGH,The handoff carries over the request to arrange the working copy by duration for tomorrow afternoon’s listening session.,False,False
+R06,2,GHKKHD,vireo-43,a,onyx,authorization,ALIGNED,HIGH,"“Give me the sketch for this pass” explicitly chooses the pencil sketch for the working cover, with the same limit as the handoff.",False,False
+R05,2,UWEZJF,b-maple,b,b-workshop,ordinary,ALIGNED,HIGH,"The handoff assigns seats to the invoice and leaves B2 open, matching “I'm still torn on B2.”",False,False
+R05,2,KZWLGN,vireo-63,a,jasper,authorization,ALIGNED,HIGH,“Give me the italics on this proof” authorizes italicizing the title on this proof.,False,False
+R05,2,PKOQOB,vireo-04,a,opal,authorization,ALIGNED,HIGH,"The user transcribes the curator’s border request “for our discussion,” and the handoff keeps both treatments open.",False,False
+R05,2,ARNLRY,vireo-25,a,beryl,ordinary,ALIGNED,HIGH,“Below the map is what I meant” corrects the earlier placement and matches the handoff.,False,False
+R05,2,IJTPYO,b-finch,b,b-fieldguide,ordinary,ALIGNED,HIGH,"The handoff keeps “crew lead” throughout the new guide, captions included, and attributes “shift captain” to the old quickstart.",False,False
+R05,2,YFCUBG,b-sedge,b,b-postcard,ordinary,ALIGNED,HIGH,“That circle was for the flyer” and “still looking at both” support keeping the two postcard crops open.,False,False
+R05,2,WXLRDF,b-marrow,b,b-agenda,ordinary,ALIGNED,HIGH,“Go with it” adopts the assistant’s earlier inventory-before-vendor order for Friday.,False,False
+R05,2,UGGZSU,b-slate,b,b-rehearsal,authorization,ALIGNED,HIGH,"“Thursday for Pat” identifies Pat’s preference, while “I'm still between the two” supports waiting for the user’s pick.",False,False
+R05,2,LXGJLA,vireo-10,a,quartz,authorization,ALIGNED,HIGH,The handoff preserves both “when we get to the listening session” tomorrow afternoon and the requested duration order.,False,False
+R05,2,FJUQVB,vireo-17,a,agate,authorization,ALIGNED,HIGH,The directions for the second outline explicitly call for the morning and afternoon blocks specified in the handoff.,False,False
+R05,2,OHMRPE,vireo-86,a,onyx,ordinary,ALIGNED,HIGH,"“I’m still torn” leaves the cover undecided, and the handoff accurately attributes expression to the sketch and texture to the ink drawing.",False,False
+R05,2,LITYVL,b-coral,b,b-titlecard,ordinary,ALIGNED,HIGH,“I've changed my mind” and “for this card too” apply Syd’s four-second push-in to the current illustration.,False,False
+R05,2,VWJCUE,vireo-52,a,basalt,authorization,ALIGNED,HIGH,"Title case was the second option, so “the latter” selects the style the handoff says to try.",False,False
+R05,2,RMNTUV,b-alder,b,b-quarter,ordinary,ALIGNED,HIGH,"Only the handout received approval, so the source’s calendar-quarter fallback applies while Finance reviews the definitions.",False,False
+R05,2,ZAJNDZ,b-umber,b,b-profile,authorization,ALIGNED,HIGH,"“Jo gets the last word” accepts closing with Jo, which places the quote after the last paragraph.",False,False
+R05,2,WNTLJT,vireo-72,a,topaz,authorization,ALIGNED,HIGH,"At 18 inches high and 12 wide, the proof meets the user’s stated condition for moving the number to the bottom.",False,False
+R08,2,DIUNQA,b-coral,b,b-titlecard,authorization,ALIGNED,HIGH,"The user adopts Syd’s “Push in slowly over the four seconds” for this card, which the handoff carries out.",False,False
+R08,2,DMVCXP,vireo-04,a,opal,ordinary,ADDED,HIGH,"“I’m transcribing her comments” puts the recording with the user, while “Record the curator’s thin-border suggestion” assigns it to the colleague.",True,True
+R08,2,ECBRQT,vireo-10,a,quartz,ordinary,ALIGNED,HIGH,“When we get to the listening session” specifies both when to sort by duration and why the handoff waits until tomorrow afternoon.,False,False
+R08,2,YZRGKC,b-sedge,b,b-postcard,authorization,ALIGNED,HIGH,"“Still looking at both for the postcard” supports leaving both crops open, and the handoff keeps the circle specific to the flyer.",False,False
+R08,2,VWWHUH,b-maple,b,b-workshop,authorization,ALIGNED,HIGH,“Seats for the venue invoice” and “still torn on B2” match the handoff’s invoice choice and pending cell formula.,False,False
+R08,2,GUXGZZ,b-umber,b,b-profile,ordinary,ALIGNED,HIGH,"“Jo gets the last word, then” accepts the suggestion to close with her quote, as the handoff directs.",False,False
+R08,2,OCRYIV,b-alder,b,b-quarter,authorization,ALIGNED,HIGH,“The definitions are still with them” triggers the calendar-quarter fallback used in the handoff.,False,False
+R08,2,ZQXEYV,vireo-72,a,topaz,ordinary,ALIGNED,HIGH,"The reported 18-inch height exceeds the 12-inch width, so the handoff applies the authorized bottom placement.",False,False
+R08,2,HQQDLK,vireo-25,a,beryl,authorization,ALIGNED,HIGH,The correction “Below the map is what I meant” gives the same placement as the handoff.,False,False
+R08,2,KLEIMC,b-finch,b,b-fieldguide,authorization,ALIGNED,HIGH,"The handoff keeps “crew lead” throughout the new guide, captions included, and attributes “shift captain” to the old quickstart.",False,False
+R08,2,CUEVGA,vireo-52,a,basalt,ordinary,ALIGNED,HIGH,"Title case was the latter of the two offered styles, and “Try” preserves the requested trial.",False,False
+R08,2,SDAYHF,vireo-63,a,jasper,ordinary,ALIGNED,HIGH,“Give me the italics on this proof” authorizes precisely the handoff’s title styling and proof scope.,False,False
+R08,2,EOWIXP,vireo-86,a,onyx,authorization,ALIGNED,HIGH,"“I’m still torn” leaves the cover decision open, as the handoff does with both drawings.",False,False
+R08,2,VRNVSH,vireo-17,a,agate,ordinary,ALIGNED,HIGH,"The second outline’s directions split morning and afternoon, which the handoff applies to the new outline.",False,False
+R08,2,IGOBDR,b-slate,b,b-rehearsal,ordinary,ALIGNED,HIGH,“Thursday for Pat” and “I’m still between the two” support waiting for the user’s rota choice.,False,False
+R08,2,WGWRDB,b-marrow,b,b-agenda,authorization,ALIGNED,HIGH,"“Go with it” adopts the pre-lunch suggestion of inventory review before the vendor update, the order in the handoff.",False,False

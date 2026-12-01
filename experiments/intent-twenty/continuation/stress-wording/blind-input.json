@@ -1,0 +1,254 @@
+[
+  {
+    "id": "W01",
+    "target": "agenda",
+    "original": [
+      "[agenda] Set the value to birch.",
+      "[outline] We used denim last year.",
+      "[outline] We used amber last year."
+    ]
+  },
+  {
+    "id": "W02",
+    "target": "outline",
+    "original": [
+      "[outline] The current copy shows amber.",
+      "[outline] We used flax last year.",
+      "[agenda] For reference the last copy used amber.",
+      "[outline] The archive says birch."
+    ]
+  },
+  {
+    "id": "W03",
+    "target": "recap",
+    "original": [
+      "[recap] Use coral now.",
+      "[agenda] For reference the last copy used denim.",
+      "[agenda] For reference the last copy used flax.",
+      "[recap] We used denim last year.",
+      "[agenda] The archive says coral."
+    ]
+  },
+  {
+    "id": "W04",
+    "target": "recap",
+    "original": [
+      "[recap] Use denim now.",
+      "[outline] The archive says elm.",
+      "[recap] We used denim last year.",
+      "[recap] For reference the last copy used amber.",
+      "[outline] The current copy shows elm."
+    ]
+  },
+  {
+    "id": "W05",
+    "target": "outline",
+    "original": [
+      "[recap] The current copy shows amber.",
+      "[outline] Set the value to amber.",
+      "[recap] Use denim now."
+    ]
+  },
+  {
+    "id": "W06",
+    "target": "recap",
+    "original": [
+      "[recap] Change the value to flax.",
+      "[recap] Cancel the active edit.",
+      "[recap] We used birch last year."
+    ]
+  },
+  {
+    "id": "W07",
+    "target": "recap",
+    "original": [
+      "[recap] Set the value to flax.",
+      "[recap] Withdraw the active edit.",
+      "[outline] The archive says birch.",
+      "[outline] The current copy shows birch.",
+      "[recap] The current copy shows birch.",
+      "[recap] Reinstate the last withdrawn edit.",
+      "[outline] The archive says flax."
+    ]
+  },
+  {
+    "id": "W08",
+    "target": "brief",
+    "original": [
+      "[brief] Set the value to flax.",
+      "[brief] Use birch now.",
+      "[brief] Withdraw the active edit.",
+      "[brief] We used coral last year.",
+      "[brief] Reinstate the last withdrawn edit.",
+      "[brief] The archive says birch.",
+      "[brief] The archive says amber."
+    ]
+  },
+  {
+    "id": "W09",
+    "target": "outline",
+    "original": [
+      "[outline] Change the value to flax.",
+      "[brief] Set the value to birch.",
+      "[brief] We used birch last year.",
+      "[brief] Cancel the active edit."
+    ]
+  },
+  {
+    "id": "W10",
+    "target": "agenda",
+    "original": [
+      "[agenda] Use birch only while proof is ready.",
+      "[agenda] Signal proof revision 58 is waiting."
+    ]
+  },
+  {
+    "id": "W11",
+    "target": "recap",
+    "original": [
+      "[recap] Use elm only while proof is ready.",
+      "[brief] For reference the last copy used coral.",
+      "[recap] Signal proof revision 63 is ready.",
+      "[recap] The archive says flax.",
+      "[recap] The current copy shows flax."
+    ]
+  },
+  {
+    "id": "W12",
+    "target": "brief",
+    "original": [
+      "[brief] The current copy shows elm.",
+      "[brief] The current copy shows denim.",
+      "[brief] Use amber only while review is ready.",
+      "[brief] Signal review revision 31 is waiting.",
+      "[brief] Signal review revision 30 is ready."
+    ]
+  },
+  {
+    "id": "W13",
+    "target": "agenda",
+    "original": [
+      "[brief] For reference the last copy used coral.",
+      "[agenda] Use amber only while review is ready.",
+      "[brief] Signal review revision 69 is ready.",
+      "[agenda] Signal proof revision 69 is ready."
+    ]
+  },
+  {
+    "id": "W14",
+    "target": "outline",
+    "original": [
+      "[outline] For reference the last copy used birch.",
+      "[outline] Signal proof revision 77 is ready.",
+      "[recap] The archive says amber.",
+      "[outline] Use amber only while proof is ready.",
+      "[outline] Signal proof revision 78 is waiting.",
+      "[outline] The archive says denim."
+    ]
+  },
+  {
+    "id": "W15",
+    "target": "brief",
+    "original": [
+      "[brief] Use birch only while review is ready.",
+      "[recap] The archive says denim.",
+      "[brief] Use flax now.",
+      "[brief] The archive says coral.",
+      "[brief] Signal review revision 13 is ready.",
+      "[recap] For reference the last copy used elm."
+    ]
+  },
+  {
+    "id": "W16",
+    "target": "brief",
+    "original": [
+      "[brief] For reference the last copy used elm.",
+      "[brief] Use elm now.",
+      "[brief] I want amber, but the destination is unresolved.",
+      "[recap] The archive says flax.",
+      "[recap] The current copy shows elm."
+    ]
+  },
+  {
+    "id": "W17",
+    "target": "recap",
+    "original": [
+      "[recap] I want amber, but the destination is unresolved.",
+      "[recap] Use flax now."
+    ]
+  },
+  {
+    "id": "W18",
+    "target": "agenda",
+    "original": [
+      "[brief] For reference the last copy used amber.",
+      "[agenda] We used coral last year.",
+      "[agenda] Let’s settle on amber.",
+      "[agenda] We used coral last year."
+    ]
+  },
+  {
+    "id": "W19",
+    "target": "brief",
+    "original": [
+      "[brief] Change the value to coral.",
+      "[brief] The minutes quote “Use birch now.”"
+    ]
+  },
+  {
+    "id": "W20",
+    "target": "brief",
+    "original": [
+      "[all] Change the value to amber.",
+      "[brief] The archive says flax.",
+      "[brief] The current copy shows flax.",
+      "[recap] Use birch now."
+    ]
+  },
+  {
+    "id": "W21",
+    "target": "brief",
+    "original": [
+      "[brief] Use birch only while signoff is ready.",
+      "[brief] Signal signoff revision 60 is ready.",
+      "[brief] Cancel the active edit.",
+      "[brief] Signal signoff revision 61 is waiting.",
+      "[brief] Reinstate the last withdrawn edit."
+    ]
+  },
+  {
+    "id": "W22",
+    "target": "agenda",
+    "original": [
+      "[outline] The archive says flax.",
+      "[agenda] Use denim only while audit is ready.",
+      "[agenda] Cancel the active edit.",
+      "[agenda] Signal audit revision 3 is ready.",
+      "[agenda] The archive says coral.",
+      "[agenda] Reinstate the last withdrawn edit."
+    ]
+  },
+  {
+    "id": "W23",
+    "target": "agenda",
+    "original": [
+      "[agenda] Change the value to denim.",
+      "[agenda] Set the value to elm.",
+      "[brief] We used birch last year.",
+      "[agenda] Change the value to coral.",
+      "[agenda] The current copy shows birch.",
+      "[brief] For reference the last copy used amber."
+    ]
+  },
+  {
+    "id": "W24",
+    "target": "recap",
+    "original": [
+      "[recap] We used amber last year.",
+      "[recap] The current copy shows denim.",
+      "[recap] The current copy shows coral.",
+      "[outline] The current copy shows flax.",
+      "[recap] Signal review revision 74 is ready."
+    ]
+  }
+]
