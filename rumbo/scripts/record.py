@@ -4526,37 +4526,81 @@ def _mentions_history_id(question, item_id):
     return bool(re.search(prefix + re.escape(item_id) + r"(?!\w|[-.]\w)", question))
 
 
+# An unquoted title can end at a clause boundary or before a scope qualifier.
+# Keep punctuation inside names such as "Plan B.2" significant.
+_TITLE_END = re.compile(r"(?:$|[?!.,;:](?:\s|$)|\s+(?:for|in|on|at|during|before|after|when|now)\b)")
+_TITLE_QUOTES = {'"': '"', "'": "'", "“": "”", "‘": "’", "`": "`"}
+
+
+def _fold_title(text):
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+def _named_history_ids(clauses, items, newer_of):
+    titles = {}
+    for item in items:
+        if item["id"] in newer_of:
+            title = _fold_title(item["text"])
+            if title:
+                titles.setdefault(title, []).append(item["id"])
+
+    named = set()
+    for clause in clauses:
+        tail = clause.lstrip(" :")
+        closing = _TITLE_QUOTES.get(tail[:1])
+        best = ""
+        for title in titles:
+            if len(title) <= len(best):
+                continue
+            if closing:
+                quoted = tail[0] + title + closing
+                if tail.startswith(quoted) and re.match(r"(?:$|[\s?!.,;:)\]}])", tail[len(quoted):]):
+                    best = title
+            else:
+                for phrase in (title, "the " + title):
+                    if tail.startswith(phrase) and _TITLE_END.match(tail, len(phrase)):
+                        best = title
+                        break
+        if best:
+            named.update(titles[best])
+    return named
+
+
 def _lookup_rank(items, newer_of, question):
     terms = _lookup_terms(question)
-    former_name = FORMER_NAME.search(question)
+    clauses = FORMER_NAME.split(_fold_title(question))[1:]
+    named = _named_history_ids(clauses, items, newer_of) if clauses else set()
     history_terms = terms - HISTORY_CUE_WORDS
     matches = []
+    exact_ids = set()
     frequency = {}
     for item in items:
         item_id = item["id"]
         lookup_terms = terms
-        exact_id = False
         if item_id in newer_of:
             # Arbitrary IDs are supported, including punctuation. A piece of a
             # longer ID such as E17 in E170 or E17-old is not an exact reference.
-            exact_id = _mentions_history_id(question, item_id)
-            if not former_name and not exact_id:
+            if _mentions_history_id(question, item_id):
+                exact_ids.add(item_id)
+            elif not clauses:
                 continue
             lookup_terms = history_terms
         elif item["status"] == "done":
             continue
         words = " ".join((item["id"], item["text"], item["quote"], item.get("scope") or ""))
         shared = sorted(lookup_terms & _lookup_terms(words))
-        if shared or exact_id:
-            matches.append((item_id, shared, exact_id))
+        if shared or item_id in exact_ids or item_id in named:
+            matches.append((item_id, shared))
             for term in shared:
                 frequency[term] = frequency.get(term, 0) + 1
     # A distinctive place or item name outweighs a word repeated on every row.
     # Stable sorting keeps record order on ties. Status never breaks a tie.
-    matches.sort(key=lambda match: (not match[2], -sum(1 / frequency[word] for word in match[1])))
+    priority = dict.fromkeys(named, 1)
+    priority.update(dict.fromkeys(exact_ids, 0))
+    matches.sort(key=lambda match: (priority.get(match[0], 2), -sum(1 / frequency[word] for word in match[1])))
     by_id = {item["id"]: item for item in items}
     ranked, origins, seen = [], {}, set()
-    for matched_id, _, _ in matches:
+    for matched_id, _ in matches:
         # Walk each edge once across all matches. A split can lead to several
         # current candidates; a merge keeps just the highest ranked origin.
         pending = [matched_id]
@@ -4571,6 +4615,22 @@ def _lookup_rank(items, newer_of, question):
                 ranked.append(by_id[key])
                 if key != matched_id:
                     origins[key] = matched_id
+
+    if named:
+        context_terms = history_terms.copy()
+        for key in named:
+            context_terms.difference_update(_lookup_terms(by_id[key]["text"]))
+        # A named predecessor can split. Use the successors' own scopes to
+        # rank its branches, keeping all ties and competing candidates.
+        def scope_rank(item):
+            origin = origins.get(item["id"])
+            tier = priority.get(origin, 2)
+            if tier != 1:
+                return tier, 0
+            scope_terms = context_terms & _lookup_terms(item.get("scope") or "")
+            return 1, -sum(1 / frequency[word] for word in sorted(scope_terms))
+
+        ranked.sort(key=scope_rank)
     return ranked, origins
 
 
