@@ -60,6 +60,8 @@ For a question about a crowded record, a quote-first view is a promising candida
 
 The five agents also served as readers in the first trial. In the hard trial the case author stepped out and the coordinator read one blinded packet. Assignments were counterbalanced. Readers saw a case once per trial, without version labels, scoring keys or the other views. Familiar output formats and answer options could cue a response. There was one reading per arm per case. Exact evidence snapshots and rationales are supplied so others can challenge the scores. The tests use English-dominant synthetic cases and one sampled public domain. The sustained tests use deterministic renderers; the generated cases are not model judgments. [Design](PROTOCOL.md) · [OpenAI, Anthropic and Google research behind the tests](RESEARCH.md) · [Earlier research and sources](../../docs/INTENT-HANDOFF.md)
 
+The [6:16 a.m. Central checkpoint](results/checkpoint-0616.json) fixes the SHA-256 of the first 6,554 timestamped batches while the second run was still underway. After downloading the final log, verify that prefix from this directory with `gzip -dc results/batches.jsonl.gz | head -n 6554 | sha256sum`.
+
 ## Reproduce a comparison
 
 Run these commands from this directory with Python 3.12 and the standard library.
