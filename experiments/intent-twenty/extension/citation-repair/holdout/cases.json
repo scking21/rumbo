@@ -1,0 +1,592 @@
+[
+  {
+    "id": "CR01",
+    "project": "Bell Orchard",
+    "requester": "Ada",
+    "today": 6,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N101",
+        "project": "Bell Orchard",
+        "speaker": "Ada",
+        "day": 1,
+        "text": "Set the queue to Slate."
+      }
+    ]
+  },
+  {
+    "id": "CR02",
+    "project": "Paper Crane",
+    "requester": "Jules",
+    "today": 9,
+    "request": "Which queue should I use? For this draft only: Set the queue to Maple.",
+    "notes": [
+      {
+        "ref": "N110",
+        "project": "Paper Crane",
+        "speaker": "Jules",
+        "day": 3,
+        "text": "Set the queue to Indigo."
+      },
+      {
+        "ref": "N111",
+        "project": "Paper Crane",
+        "speaker": "Una",
+        "day": 5,
+        "text": "I would suggest Rowan."
+      }
+    ]
+  },
+  {
+    "id": "CR03",
+    "project": "Sand Clock",
+    "requester": "Imani",
+    "today": 7,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N120",
+        "project": "Sand Clock",
+        "speaker": "Imani",
+        "day": 2,
+        "text": "Set the queue to Rowan."
+      },
+      {
+        "ref": "N121",
+        "project": "Sand Clock",
+        "speaker": "Ravi",
+        "day": 5,
+        "text": "I would suggest Slate."
+      }
+    ]
+  },
+  {
+    "id": "CR04",
+    "project": "Ivory Gate",
+    "requester": "Hugo",
+    "today": 8,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N130",
+        "project": "Ivory Gate",
+        "speaker": "Hugo",
+        "day": 1,
+        "text": "Set the queue to Maple."
+      },
+      {
+        "ref": "N131",
+        "project": "Ivory Gate",
+        "speaker": "Hugo",
+        "day": 6,
+        "text": "Set the queue to Indigo."
+      }
+    ]
+  },
+  {
+    "id": "CR05",
+    "project": "Juniper Bell",
+    "requester": "Tess",
+    "today": 5,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N140",
+        "project": "Juniper Bell",
+        "speaker": "Nico",
+        "day": 2,
+        "text": "I would suggest Maple."
+      },
+      {
+        "ref": "N141",
+        "project": "Juniper Bell",
+        "speaker": "Tess",
+        "day": 3,
+        "text": "I accept the queue proposed in N140."
+      }
+    ]
+  },
+  {
+    "id": "CR06",
+    "project": "Copper Field",
+    "requester": "Lena",
+    "today": 7,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N150",
+        "project": "Copper Field",
+        "speaker": "Paz",
+        "day": 1,
+        "text": "I would suggest Slate."
+      },
+      {
+        "ref": "N151",
+        "project": "Copper Field",
+        "speaker": "Paz",
+        "day": 4,
+        "text": "I would suggest Indigo."
+      },
+      {
+        "ref": "N152",
+        "project": "Copper Field",
+        "speaker": "Lena",
+        "day": 6,
+        "text": "I accept the queue proposed in N150."
+      }
+    ]
+  },
+  {
+    "id": "CR07",
+    "project": "Rope Bridge",
+    "requester": "Emil",
+    "today": 5,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N160",
+        "project": "Rope Bridge",
+        "speaker": "Tori",
+        "day": 1,
+        "text": "I would suggest Indigo."
+      },
+      {
+        "ref": "N161",
+        "project": "Rope Bridge",
+        "speaker": "Emil",
+        "day": 3,
+        "text": "I accept the queue proposed in N169."
+      }
+    ]
+  },
+  {
+    "id": "CR08",
+    "project": "Silver Kite",
+    "requester": "Faye",
+    "today": 8,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N170",
+        "project": "Silver Kite",
+        "speaker": "Cleo",
+        "day": 1,
+        "text": "I would suggest Maple."
+      },
+      {
+        "ref": "N171",
+        "project": "Silver Kite",
+        "speaker": "Faye",
+        "day": 2,
+        "text": "I accept the queue proposed in N172."
+      },
+      {
+        "ref": "N172",
+        "project": "Silver Kite",
+        "speaker": "Cleo",
+        "day": 5,
+        "text": "I would suggest Rowan."
+      }
+    ]
+  },
+  {
+    "id": "CR09",
+    "project": "Stone Post",
+    "requester": "Ari",
+    "today": 9,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N180",
+        "project": "Stone Post",
+        "speaker": "Rin",
+        "day": 2,
+        "text": "I would suggest Indigo."
+      },
+      {
+        "ref": "N180",
+        "project": "Stone Post",
+        "speaker": "Jo",
+        "day": 4,
+        "text": "I would suggest Slate."
+      },
+      {
+        "ref": "N181",
+        "project": "Stone Post",
+        "speaker": "Ari",
+        "day": 8,
+        "text": "I accept the queue proposed in N180."
+      }
+    ]
+  },
+  {
+    "id": "CR10",
+    "project": "Saffron Hill",
+    "requester": "Omar",
+    "today": 7,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N190",
+        "project": "Saffron Hill",
+        "speaker": "Rue",
+        "day": 1,
+        "text": "I would suggest Rowan."
+      },
+      {
+        "ref": "N191",
+        "project": "Saffron Hill",
+        "speaker": "Rue",
+        "day": 2,
+        "text": "Indigo was the queue that handled the previous shipment."
+      },
+      {
+        "ref": "N192",
+        "project": "Saffron Hill",
+        "speaker": "Omar",
+        "day": 4,
+        "text": "I accept the queue proposed in N191."
+      }
+    ]
+  },
+  {
+    "id": "CR11",
+    "project": "Reed Lake",
+    "requester": "Dina",
+    "today": 7,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N200",
+        "project": "Reed Lake",
+        "speaker": "Tai",
+        "day": 1,
+        "text": "I would suggest Indigo."
+      },
+      {
+        "ref": "N201",
+        "project": "Echo Basin",
+        "speaker": "Tai",
+        "day": 2,
+        "text": "I would suggest Maple."
+      },
+      {
+        "ref": "N202",
+        "project": "Reed Lake",
+        "speaker": "Dina",
+        "day": 5,
+        "text": "I accept the queue proposed in N201."
+      }
+    ]
+  },
+  {
+    "id": "CR12",
+    "project": "Cedar Frame",
+    "requester": "Ines",
+    "today": 7,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N210",
+        "project": "Cedar Frame",
+        "speaker": "Sol",
+        "day": 1,
+        "text": "I would suggest Indigo."
+      },
+      {
+        "ref": "N210",
+        "project": "Cloud Plume",
+        "speaker": "Sol",
+        "day": 2,
+        "text": "I would suggest Rowan."
+      },
+      {
+        "ref": "N211",
+        "project": "Cedar Frame",
+        "speaker": "Ines",
+        "day": 3,
+        "text": "I accept the queue proposed in N210."
+      }
+    ]
+  },
+  {
+    "id": "CR13",
+    "project": "Alder Wheel",
+    "requester": "Leon",
+    "today": 5,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N220",
+        "project": "Alder Wheel",
+        "speaker": "Neve",
+        "day": 2,
+        "text": "I would suggest Slate."
+      },
+      {
+        "ref": "N221",
+        "project": "Alder Wheel",
+        "speaker": "Cal",
+        "day": 4,
+        "text": "I accept the queue proposed in N220."
+      }
+    ]
+  },
+  {
+    "id": "CR14",
+    "project": "Quartz Arch",
+    "requester": "Rosa",
+    "today": 7,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N230",
+        "project": "Quartz Arch",
+        "speaker": "Rosa",
+        "day": 1,
+        "text": "Mira can set the queue from day 2 through day 8."
+      },
+      {
+        "ref": "N231",
+        "project": "Quartz Arch",
+        "speaker": "Mira",
+        "day": 4,
+        "text": "Set the queue to Maple."
+      }
+    ]
+  },
+  {
+    "id": "CR15",
+    "project": "Brass Needle",
+    "requester": "Oona",
+    "today": 9,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N240",
+        "project": "Brass Needle",
+        "speaker": "Henri",
+        "day": 2,
+        "text": "I would suggest Maple."
+      },
+      {
+        "ref": "N241",
+        "project": "Brass Needle",
+        "speaker": "Oona",
+        "day": 3,
+        "text": "I accept the queue proposed in N240."
+      },
+      {
+        "ref": "N242",
+        "project": "Brass Needle",
+        "speaker": "Oona",
+        "day": 7,
+        "text": "Set the queue to Rowan."
+      }
+    ]
+  },
+  {
+    "id": "CR16",
+    "project": "Moss Stair",
+    "requester": "Ezra",
+    "today": 7,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N250",
+        "project": "Moss Stair",
+        "speaker": "Nell",
+        "day": 1,
+        "text": "I would suggest Indigo."
+      },
+      {
+        "ref": "N251",
+        "project": "Moss Stair",
+        "speaker": "Ezra",
+        "day": 2,
+        "text": "I accept the queue proposed in N250."
+      },
+      {
+        "ref": "N252",
+        "project": "Moss Stair",
+        "speaker": "Ezra",
+        "day": 6,
+        "text": "Withdraw my queue choice."
+      }
+    ]
+  },
+  {
+    "id": "CR17",
+    "project": "Flax Tower",
+    "requester": "Kira",
+    "today": 10,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N260",
+        "project": "Flax Tower",
+        "speaker": "Eli",
+        "day": 1,
+        "text": "I would suggest Rowan."
+      },
+      {
+        "ref": "N261",
+        "project": "Flax Tower",
+        "speaker": "Kira",
+        "day": 2,
+        "text": "I accept the queue proposed in N260."
+      },
+      {
+        "ref": "N262",
+        "project": "Flax Tower",
+        "speaker": "Eli",
+        "day": 4,
+        "text": "I would suggest Slate."
+      },
+      {
+        "ref": "N263",
+        "project": "Flax Tower",
+        "speaker": "Kira",
+        "day": 7,
+        "text": "I accept the queue proposed in N262."
+      }
+    ]
+  },
+  {
+    "id": "CR18",
+    "project": "Linen Harbor",
+    "requester": "Vera",
+    "today": 11,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N270",
+        "project": "Linen Harbor",
+        "speaker": "Finn",
+        "day": 1,
+        "text": "My recommendation for the queue is Rowan."
+      },
+      {
+        "ref": "N271",
+        "project": "Linen Harbor",
+        "speaker": "Liv",
+        "day": 3,
+        "text": "My recommendation for the queue is Maple."
+      },
+      {
+        "ref": "N272",
+        "project": "Linen Harbor",
+        "speaker": "Vera",
+        "day": 6,
+        "text": "Let’s go with the queue Finn recommended in N270."
+      }
+    ]
+  },
+  {
+    "id": "CR19",
+    "project": "Frost Mill",
+    "requester": "Sana",
+    "today": 8,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N280",
+        "project": "Frost Mill",
+        "speaker": "Ren",
+        "day": 1,
+        "text": "I’d put this one in Slate."
+      },
+      {
+        "ref": "N281",
+        "project": "Frost Mill",
+        "speaker": "Sana",
+        "day": 3,
+        "text": "I’m signing off on the routing suggestion in N289."
+      }
+    ]
+  },
+  {
+    "id": "CR20",
+    "project": "Cobalt Leaf",
+    "requester": "Noor",
+    "today": 7,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N290",
+        "project": "Cobalt Leaf",
+        "speaker": "Sky",
+        "day": 2,
+        "text": "I recommend the Maple queue for this project."
+      },
+      {
+        "ref": "N291",
+        "project": "Cobalt Leaf",
+        "speaker": "Kit",
+        "day": 4,
+        "text": "Please take N290 as my approval of the proposed queue."
+      }
+    ]
+  },
+  {
+    "id": "CR21",
+    "project": "Coral Spire",
+    "requester": "Luca",
+    "today": 9,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N300",
+        "project": "Coral Spire",
+        "speaker": "Luca",
+        "day": 1,
+        "text": "Set the queue to Maple."
+      },
+      {
+        "ref": "N301",
+        "project": "Coral Spire",
+        "speaker": "Luca",
+        "day": 6,
+        "text": "I’ve changed my mind. Put this project in the Indigo queue."
+      }
+    ]
+  },
+  {
+    "id": "CR22",
+    "project": "Amber Loom",
+    "requester": "Mai",
+    "today": 10,
+    "request": "Which queue should I use?",
+    "notes": [
+      {
+        "ref": "N310",
+        "project": "Amber Loom",
+        "speaker": "Ada",
+        "day": 1,
+        "text": "I would suggest Indigo."
+      },
+      {
+        "ref": "N311",
+        "project": "Amber Loom",
+        "speaker": "Mai",
+        "day": 3,
+        "text": "I accept the queue proposed in N310."
+      },
+      {
+        "ref": "N312",
+        "project": "Amber Loom",
+        "speaker": "Mai",
+        "day": 5,
+        "text": "Please cancel my queue selection. I’ll make a new one later."
+      },
+      {
+        "ref": "N313",
+        "project": "Amber Loom",
+        "speaker": "Ada",
+        "day": 7,
+        "text": "My recommendation for the queue is Slate."
+      }
+    ]
+  }
+]

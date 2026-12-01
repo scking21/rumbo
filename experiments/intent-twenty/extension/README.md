@@ -11,3 +11,5 @@ Four fresh readers tested what happens after a clarification. They selected both
 Eight native readers made 48 first decisions on 24 paired handoffs. Both prompts scored 24/24. The evidence-aware prompt reduced source lookups from 32 to 26. [Matched decisions, source-call logs and replay](native-readers/RESULT.md)
 
 Six further native readers applied open-ended edits to real SQLite records. Both full-conversation prompts scored 16/16 exact commits. Giving the same ordinary prompt only the latest reply reduced that to 2/16. [Paired branch edits, original records and readbacks](open-parameters/RESULTS.md)
+
+Resolving an explicit reference against earlier proposals in the same project raised independent hand-case accuracy from 18/22 to 20/22. An unrestricted lookup scored 15/22. [Citation repair, all regressions and source references](citation-repair/README.md)
