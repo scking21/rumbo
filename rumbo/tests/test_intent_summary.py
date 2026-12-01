@@ -105,6 +105,18 @@ class IntentSummaryTests(unittest.TestCase):
         self.assertLess(full.index("[commitment] 0 Keep plan number 00."), full.index(expected[1]))
         self.assertLess(full.index(expected[1]), full.index(expected[2]))
 
+    def test_crowded_summary_preserves_the_first_and_latest_choices_in_one_status(self):
+        items = [{"id": "I%d" % n, "status": "commitment", "text": "Keep decision %d" % n,
+                  "scope": "preview only", "quote": "Keep it for the preview."} for n in range(8)]
+        expected = ["Objective: Pick a venue",
+                    "[commitment] I7 Keep decision 7 (scope: preview only)",
+                    "[commitment] I0 Keep decision 0 (scope: preview only)",
+                    "[commitment] I6 Keep decision 6 (scope: preview only)",
+                    "[commitment] I1 Keep decision 1 (scope: preview only)"]
+        limit = len("\n".join(expected))
+        shown = "\n".join(self.show(items, limit))
+        self.assertEqual(shown, "\n".join(expected) + "…(truncated)")
+
     def test_crowded_summary_skips_an_oversize_item_with_a_trailing_scope(self):
         items = [
             {"id": "old", "text": "Notify the chair", "quote": "Tell the chair.", "status": "commitment"},

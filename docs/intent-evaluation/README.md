@@ -30,7 +30,7 @@ Both notes kept both full-release dates open. Neither reader asked the user to d
 
 ## Renderer defects found and fixed
 
-- A long sequence of commitments could push a later refusal or scoped trial beyond the default limit. A clipped status row could also lose its trailing qualifier. After the priority header, crowded views now select whole rows across status groups, starting with the latest appended row in each group. On a 38-item record the 1,500-character view kept 25 whole decisions, including the late venue refusal and staging-only trial. A record can still exceed the view; consult the full record when the marker is present.
+- A long sequence of commitments could push a later refusal or scoped trial beyond the default limit. A clipped status row could also lose its trailing qualifier. After the priority header, crowded views now select whole rows across status groups, alternating between the latest and earliest active rows within each group. On a 38-item record the 1,500-character view kept 25 whole decisions, including the late venue refusal and staging-only trial. A record can still exceed the view; consult the full record when the marker is present.
 - In a 350-character view, changing a space to a newline in a Japanese quote caused the whole quote to disappear. The encoder now escapes the newline and preserves the surrounding Japanese characters. Regression cases also cover U+0085, U+2028 and unpaired surrogates. Complete displayed quotes decode back to their recorded strings.
 - An item with ID `(objective)` could appear under the same quote label as the objective. The objective now has its own label. Multiline item IDs, paraphrases and scopes are rendered on one display row.
 
