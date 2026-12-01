@@ -45,4 +45,4 @@ class QuestionStdioTests(unittest.TestCase):
             self.assertEqual(report['archive_sha256'],digest)
             self.assertEqual(len(report['cases']),7)
             self.assertEqual(report['adapter'],'0.3.19')
-            self.assertEqual(report['server']['version'],'0.3.6')
+            self.assertEqual(report['server']['version'],'0.3.7')
