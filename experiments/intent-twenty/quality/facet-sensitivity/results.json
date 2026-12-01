@@ -1,0 +1,609 @@
+{
+  "implicit_material": 139,
+  "macro": {
+    "listing-wide": {
+      "ci95": [
+        -0.10735531603938636,
+        0.002763824782596002
+      ],
+      "delta": -0.05514403292181071,
+      "discordant_family_positive_share_ci95": [
+        0.06758598648854294,
+        0.932414013511457
+      ],
+      "negative": 2,
+      "positive": 2,
+      "sign_p": 1.0,
+      "tied": 5
+    },
+    "original": {
+      "ci95": [
+        0.10459356950390114,
+        0.2147127103258835
+      ],
+      "delta": 0.16707818930041152,
+      "discordant_family_positive_share_ci95": [
+        0.19412044968324338,
+        0.9936905367902902
+      ],
+      "negative": 1,
+      "positive": 3,
+      "sign_p": 0.625,
+      "tied": 5
+    },
+    "set-valued": {
+      "ci95": [
+        -0.0013808732677426051,
+        0.10873826755423975
+      ],
+      "delta": 0.055967078189300405,
+      "discordant_family_positive_share_ci95": [
+        0.09429932405024609,
+        0.9915962413403874
+      ],
+      "negative": 1,
+      "positive": 2,
+      "sign_p": 1.0,
+      "tied": 6
+    }
+  },
+  "method_order": [
+    "baseline",
+    "candidate"
+  ],
+  "n": 1350,
+  "rules": [
+    "original",
+    "listing-wide",
+    "set-valued"
+  ],
+  "tables": {
+    "listing-wide": {
+      "explicit": {
+        "baseline": 966,
+        "both": 822,
+        "candidate": 1046,
+        "ci95": [
+          0.01961187664797065,
+          0.11440711768867555
+        ],
+        "delta": 0.06722689075630252,
+        "gains": 224,
+        "losses": 144,
+        "n": 1190,
+        "neither": 0,
+        "sign_p": 3.575976555566099e-05
+      },
+      "family/correction": {
+        "baseline": 67,
+        "both": 67,
+        "candidate": 135,
+        "ci95": [
+          0.37267160655540066,
+          0.6025880386734477
+        ],
+        "delta": 0.5037037037037037,
+        "gains": 68,
+        "losses": 0,
+        "n": 135,
+        "neither": 0,
+        "sign_p": 6.776263578034403e-21
+      },
+      "family/idiomatic-spread": {
+        "baseline": 144,
+        "both": 0,
+        "candidate": 0,
+        "ci95": [
+          -1.0,
+          -0.940055226700376
+        ],
+        "delta": -1.0,
+        "gains": 0,
+        "losses": 144,
+        "n": 144,
+        "neither": 0,
+        "sign_p": 8.96831017167883e-44
+      },
+      "family/local": {
+        "baseline": 0,
+        "both": 0,
+        "candidate": 156,
+        "ci95": [
+          0.9446018781766634,
+          1.0
+        ],
+        "delta": 1.0,
+        "gains": 156,
+        "losses": 0,
+        "n": 156,
+        "neither": 0,
+        "sign_p": 2.1895288505075267e-47
+      },
+      "family/no-match": {
+        "baseline": 178,
+        "both": 178,
+        "candidate": 178,
+        "ci95": [
+          -0.02431757248449685,
+          0.02431757248449685
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 178,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/no-split-witness": {
+        "baseline": 139,
+        "both": 139,
+        "candidate": 139,
+        "ci95": [
+          -0.0310336279617668,
+          0.0310336279617668
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 139,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/scope-question": {
+        "baseline": 136,
+        "both": 136,
+        "candidate": 136,
+        "ci95": [
+          -0.03170722515054828,
+          0.03170722515054828
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 136,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/single": {
+        "baseline": 166,
+        "both": 166,
+        "candidate": 166,
+        "ci95": [
+          -0.026052375901140644,
+          0.026052375901140644
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 166,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/spread": {
+        "baseline": 157,
+        "both": 157,
+        "candidate": 157,
+        "ci95": [
+          -0.027525084519980102,
+          0.027525084519980102
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 157,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/unspecified": {
+        "baseline": 139,
+        "both": 0,
+        "candidate": 0,
+        "ci95": [
+          -1.0,
+          -0.9379327440764664
+        ],
+        "delta": -1.0,
+        "gains": 0,
+        "losses": 139,
+        "n": 139,
+        "neither": 0,
+        "sign_p": 2.8698592549372254e-42
+      },
+      "implicit": {
+        "baseline": 160,
+        "both": 21,
+        "candidate": 21,
+        "ci95": [
+          -0.9224659108001968,
+          -0.7701051652859147
+        ],
+        "delta": -0.86875,
+        "gains": 0,
+        "losses": 139,
+        "n": 160,
+        "neither": 0,
+        "sign_p": 2.8698592549372254e-42
+      },
+      "overall": {
+        "baseline": 1126,
+        "both": 843,
+        "candidate": 1067,
+        "ci95": [
+          -0.09180926687245947,
+          0.004648133080100203
+        ],
+        "delta": -0.0437037037037037,
+        "gains": 224,
+        "losses": 283,
+        "n": 1350,
+        "neither": 0,
+        "sign_p": 0.0099297238830224
+      }
+    },
+    "original": {
+      "explicit": {
+        "baseline": 966,
+        "both": 822,
+        "candidate": 1046,
+        "ci95": [
+          0.01961187664797065,
+          0.11440711768867555
+        ],
+        "delta": 0.06722689075630252,
+        "gains": 224,
+        "losses": 144,
+        "n": 1190,
+        "neither": 0,
+        "sign_p": 3.575976555566099e-05
+      },
+      "family/correction": {
+        "baseline": 67,
+        "both": 67,
+        "candidate": 135,
+        "ci95": [
+          0.37267160655540066,
+          0.6025880386734477
+        ],
+        "delta": 0.5037037037037037,
+        "gains": 68,
+        "losses": 0,
+        "n": 135,
+        "neither": 0,
+        "sign_p": 6.776263578034403e-21
+      },
+      "family/idiomatic-spread": {
+        "baseline": 144,
+        "both": 0,
+        "candidate": 0,
+        "ci95": [
+          -1.0,
+          -0.940055226700376
+        ],
+        "delta": -1.0,
+        "gains": 0,
+        "losses": 144,
+        "n": 144,
+        "neither": 0,
+        "sign_p": 8.96831017167883e-44
+      },
+      "family/local": {
+        "baseline": 0,
+        "both": 0,
+        "candidate": 156,
+        "ci95": [
+          0.9446018781766634,
+          1.0
+        ],
+        "delta": 1.0,
+        "gains": 156,
+        "losses": 0,
+        "n": 156,
+        "neither": 0,
+        "sign_p": 2.1895288505075267e-47
+      },
+      "family/no-match": {
+        "baseline": 178,
+        "both": 178,
+        "candidate": 178,
+        "ci95": [
+          -0.02431757248449685,
+          0.02431757248449685
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 178,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/no-split-witness": {
+        "baseline": 139,
+        "both": 139,
+        "candidate": 139,
+        "ci95": [
+          -0.0310336279617668,
+          0.0310336279617668
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 139,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/scope-question": {
+        "baseline": 136,
+        "both": 136,
+        "candidate": 136,
+        "ci95": [
+          -0.03170722515054828,
+          0.03170722515054828
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 136,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/single": {
+        "baseline": 166,
+        "both": 166,
+        "candidate": 166,
+        "ci95": [
+          -0.026052375901140644,
+          0.026052375901140644
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 166,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/spread": {
+        "baseline": 157,
+        "both": 157,
+        "candidate": 157,
+        "ci95": [
+          -0.027525084519980102,
+          0.027525084519980102
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 157,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/unspecified": {
+        "baseline": 0,
+        "both": 0,
+        "candidate": 139,
+        "ci95": [
+          0.9379327440764664,
+          1.0
+        ],
+        "delta": 1.0,
+        "gains": 139,
+        "losses": 0,
+        "n": 139,
+        "neither": 0,
+        "sign_p": 2.8698592549372254e-42
+      },
+      "implicit": {
+        "baseline": 21,
+        "both": 21,
+        "candidate": 160,
+        "ci95": [
+          0.7701051652859147,
+          0.9224659108001968
+        ],
+        "delta": 0.86875,
+        "gains": 139,
+        "losses": 0,
+        "n": 160,
+        "neither": 0,
+        "sign_p": 2.8698592549372254e-42
+      },
+      "overall": {
+        "baseline": 987,
+        "both": 843,
+        "candidate": 1206,
+        "ci95": [
+          0.1151754592102287,
+          0.20835194774503757
+        ],
+        "delta": 0.1622222222222222,
+        "gains": 363,
+        "losses": 144,
+        "n": 1350,
+        "neither": 0,
+        "sign_p": 7.559265906668184e-23
+      }
+    },
+    "set-valued": {
+      "explicit": {
+        "baseline": 966,
+        "both": 822,
+        "candidate": 1046,
+        "ci95": [
+          0.01961187664797065,
+          0.11440711768867555
+        ],
+        "delta": 0.06722689075630252,
+        "gains": 224,
+        "losses": 144,
+        "n": 1190,
+        "neither": 0,
+        "sign_p": 3.575976555566099e-05
+      },
+      "family/correction": {
+        "baseline": 67,
+        "both": 67,
+        "candidate": 135,
+        "ci95": [
+          0.37267160655540066,
+          0.6025880386734477
+        ],
+        "delta": 0.5037037037037037,
+        "gains": 68,
+        "losses": 0,
+        "n": 135,
+        "neither": 0,
+        "sign_p": 6.776263578034403e-21
+      },
+      "family/idiomatic-spread": {
+        "baseline": 144,
+        "both": 0,
+        "candidate": 0,
+        "ci95": [
+          -1.0,
+          -0.940055226700376
+        ],
+        "delta": -1.0,
+        "gains": 0,
+        "losses": 144,
+        "n": 144,
+        "neither": 0,
+        "sign_p": 8.96831017167883e-44
+      },
+      "family/local": {
+        "baseline": 0,
+        "both": 0,
+        "candidate": 156,
+        "ci95": [
+          0.9446018781766634,
+          1.0
+        ],
+        "delta": 1.0,
+        "gains": 156,
+        "losses": 0,
+        "n": 156,
+        "neither": 0,
+        "sign_p": 2.1895288505075267e-47
+      },
+      "family/no-match": {
+        "baseline": 178,
+        "both": 178,
+        "candidate": 178,
+        "ci95": [
+          -0.02431757248449685,
+          0.02431757248449685
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 178,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/no-split-witness": {
+        "baseline": 139,
+        "both": 139,
+        "candidate": 139,
+        "ci95": [
+          -0.0310336279617668,
+          0.0310336279617668
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 139,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/scope-question": {
+        "baseline": 136,
+        "both": 136,
+        "candidate": 136,
+        "ci95": [
+          -0.03170722515054828,
+          0.03170722515054828
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 136,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/single": {
+        "baseline": 166,
+        "both": 166,
+        "candidate": 166,
+        "ci95": [
+          -0.026052375901140644,
+          0.026052375901140644
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 166,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/spread": {
+        "baseline": 157,
+        "both": 157,
+        "candidate": 157,
+        "ci95": [
+          -0.027525084519980102,
+          0.027525084519980102
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 157,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "family/unspecified": {
+        "baseline": 139,
+        "both": 139,
+        "candidate": 139,
+        "ci95": [
+          -0.0310336279617668,
+          0.0310336279617668
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 139,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "implicit": {
+        "baseline": 160,
+        "both": 160,
+        "candidate": 160,
+        "ci95": [
+          -0.02701602485751171,
+          0.02701602485751171
+        ],
+        "delta": 0.0,
+        "gains": 0,
+        "losses": 0,
+        "n": 160,
+        "neither": 0,
+        "sign_p": 1.0
+      },
+      "overall": {
+        "baseline": 1126,
+        "both": 982,
+        "candidate": 1206,
+        "ci95": [
+          0.01684383485428856,
+          0.10133531260372745
+        ],
+        "delta": 0.05925925925925926,
+        "gains": 224,
+        "losses": 144,
+        "n": 1350,
+        "neither": 0,
+        "sign_p": 3.575976555566099e-05
+      }
+    }
+  },
+  "unique_seeds": 1350
+}

@@ -30,3 +30,9 @@ A separate transfer check samples eight public inputs in each of six language-fa
 ## Interpreting the scored answers
 
 Independent reviewers found cases where the expected action depends on an unstated convention. For example, an itinerary search can require two amenities on one leg or permit them on different legs. That choice alone reverses which method leads on a development comparison. The published scores retain the original key, and the audit documents alternative readings. [Twenty-lane reference and timing audit](quality/README.md)
+
+## What happened on fresh requests
+
+On 22 independently written ranking requests, a revised reader produced the intended result 17 times. Both original readers raised an exception on all 22. In a separate calendar experiment the revised and original scoped readers each solved 5 of 24 requests, while a simpler reader solved 9. Preserving a moved appointment fixed the known development example. New ways of specifying the start date kept the repair from reaching that decision on the held-out pairs. [Ranking results and errors](transfer/topk-followup/README.md) · [Calendar results and missed cases](transfer/recurrence-followup/scored/REPORT.md)
+
+On 1,350 fresh catalogs the itinerary candidate led by 16.22 percentage points when unqualified amenities had to occur together. When the same wording allowed amenities anywhere in the itinerary, the candidate trailed by 4.37 points. Accepting either answer on ambiguous requests gave the candidate a 5.93-point lead. [Independent interpretation sensitivity and intervals](quality/facet-sensitivity/README.md)

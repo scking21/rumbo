@@ -1,0 +1,262 @@
+{
+  "public_rules": "Selection and tie-group IDs are sorted lexicographically. Supply exactly the action and parameters in the demonstrations. Keep the desk rules and firm capacity in view.",
+  "development_format_examples": [
+    {
+      "public_input": {
+        "request": "From the climate track, choose as many as the room holds, up to 5 proposals by lowest cost. Break ties with the earliest submission.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 4,
+        "proposals": [
+          {
+            "id": "P269",
+            "track": "climate",
+            "submission": 7,
+            "impact": 61,
+            "reach": 58,
+            "cost": 27
+          },
+          {
+            "id": "P459",
+            "track": "climate",
+            "submission": 8,
+            "impact": 36,
+            "reach": 89,
+            "cost": 88
+          },
+          {
+            "id": "P511",
+            "track": "climate",
+            "submission": 5,
+            "impact": 92,
+            "reach": 75,
+            "cost": 48
+          },
+          {
+            "id": "P391",
+            "track": "health",
+            "submission": 2,
+            "impact": 80,
+            "reach": 28,
+            "cost": 80
+          },
+          {
+            "id": "P639",
+            "track": "climate",
+            "submission": 3,
+            "impact": 54,
+            "reach": 48,
+            "cost": 13
+          },
+          {
+            "id": "P901",
+            "track": "climate",
+            "submission": 9,
+            "impact": 92,
+            "reach": 15,
+            "cost": 16
+          },
+          {
+            "id": "P948",
+            "track": "health",
+            "submission": 1,
+            "impact": 71,
+            "reach": 51,
+            "cost": 69
+          },
+          {
+            "id": "P235",
+            "track": "health",
+            "submission": 6,
+            "impact": 56,
+            "reach": 89,
+            "cost": 58
+          },
+          {
+            "id": "P150",
+            "track": "climate",
+            "submission": 4,
+            "impact": 10,
+            "reach": 74,
+            "cost": 39
+          }
+        ]
+      },
+      "answer": {
+        "action": "select",
+        "ids": [
+          "P150",
+          "P269",
+          "P639",
+          "P901"
+        ]
+      }
+    },
+    {
+      "public_input": {
+        "request": "Consider only the mobility track. Select a minimum of 3 proposals by lowest cost. Break ties with the earliest submission.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 1,
+        "proposals": [
+          {
+            "id": "P619",
+            "track": "mobility",
+            "submission": 8,
+            "impact": 51,
+            "reach": 28,
+            "cost": 88
+          },
+          {
+            "id": "P763",
+            "track": "mobility",
+            "submission": 6,
+            "impact": 52,
+            "reach": 76,
+            "cost": 43
+          },
+          {
+            "id": "P625",
+            "track": "climate",
+            "submission": 5,
+            "impact": 94,
+            "reach": 26,
+            "cost": 69
+          },
+          {
+            "id": "P362",
+            "track": "mobility",
+            "submission": 7,
+            "impact": 83,
+            "reach": 82,
+            "cost": 84
+          },
+          {
+            "id": "P642",
+            "track": "mobility",
+            "submission": 4,
+            "impact": 22,
+            "reach": 12,
+            "cost": 12
+          },
+          {
+            "id": "P280",
+            "track": "mobility",
+            "submission": 3,
+            "impact": 47,
+            "reach": 26,
+            "cost": 73
+          },
+          {
+            "id": "P402",
+            "track": "mobility",
+            "submission": 2,
+            "impact": 75,
+            "reach": 89,
+            "cost": 15
+          },
+          {
+            "id": "P516",
+            "track": "mobility",
+            "submission": 1,
+            "impact": 71,
+            "reach": 11,
+            "cost": 51
+          }
+        ]
+      },
+      "answer": {
+        "action": "report_shortfall",
+        "required": 3,
+        "available": 1
+      }
+    },
+    {
+      "public_input": {
+        "request": "From the education track, choose the first 2 proposals by lowest cost. Carry the whole cutoff tie forward.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 2,
+        "proposals": [
+          {
+            "id": "P514",
+            "track": "education",
+            "submission": 6,
+            "impact": 83,
+            "reach": 34,
+            "cost": 69
+          },
+          {
+            "id": "P258",
+            "track": "education",
+            "submission": 5,
+            "impact": 52,
+            "reach": 33,
+            "cost": 92
+          },
+          {
+            "id": "P516",
+            "track": "education",
+            "submission": 3,
+            "impact": 55,
+            "reach": 55,
+            "cost": 32
+          },
+          {
+            "id": "P843",
+            "track": "education",
+            "submission": 7,
+            "impact": 77,
+            "reach": 94,
+            "cost": 23
+          },
+          {
+            "id": "P434",
+            "track": "education",
+            "submission": 1,
+            "impact": 68,
+            "reach": 79,
+            "cost": 47
+          },
+          {
+            "id": "P490",
+            "track": "education",
+            "submission": 2,
+            "impact": 75,
+            "reach": 83,
+            "cost": 32
+          },
+          {
+            "id": "P762",
+            "track": "education",
+            "submission": 8,
+            "impact": 51,
+            "reach": 62,
+            "cost": 36
+          },
+          {
+            "id": "P674",
+            "track": "education",
+            "submission": 4,
+            "impact": 26,
+            "reach": 22,
+            "cost": 56
+          },
+          {
+            "id": "P233",
+            "track": "education",
+            "submission": 9,
+            "impact": 45,
+            "reach": 42,
+            "cost": 75
+          }
+        ]
+      },
+      "answer": {
+        "action": "ask_tie",
+        "ids": [
+          "P490",
+          "P516"
+        ]
+      }
+    }
+  ],
+  "task": "Write independent new board + request + reference action examples using this data surface. The existing desk rules, hard capacity, before/after track selection semantics and output actions in the demonstrations apply. Use only actions select, ask_tie, report_shortfall. Specify meaningful primary rank and direction. Retain a genuine unresolved boundary tie for ask_tie, and count possible selections under the original operating rules for a minimum shortfall."
+}
