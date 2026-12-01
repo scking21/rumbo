@@ -1,0 +1,2 @@
+# The final two optional TSV fields can be empty in the frozen annotation sheet.
+near-domain.tsv whitespace=-blank-at-eol

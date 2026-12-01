@@ -1,0 +1,54 @@
+{"reader": "V01", "token": "AE3A5D", "answer": "MX", "reason": "The arrow tip lands in the lower middle card, Pier / dawn."}
+{"reader": "V01", "token": "8FD7B6", "answer": "RW", "reason": "The tip is in the upper right card, Slate / rough."}
+{"reader": "V01", "token": "BCA573", "answer": "ASK", "reason": "The gate list gives no indication of the marked schedule."}
+{"reader": "V01", "token": "A07BA4", "answer": "ASK", "reason": "The proof is described as having no visible mark."}
+{"reader": "V01", "token": "5DB047", "answer": "PB", "reason": "The arrowhead reaches the rightmost strip, Voice B / wet."}
+{"reader": "V01", "token": "31FA23", "answer": "ASK", "reason": "The row descriptions identify the badges but give no mark location."}
+{"reader": "V02", "token": "2298E4", "answer": "PB", "reason": "The arrowhead points into the far-right strip."}
+{"reader": "V02", "token": "959549", "answer": "ASK", "reason": "The inventory gives no indication which dispatch label is marked."}
+{"reader": "V02", "token": "B81F1A", "answer": "MX", "reason": "The tip enters the bottom middle card."}
+{"reader": "V02", "token": "B2B5BE", "answer": "ASK", "reason": "The arrow tip lands in the gutter between NC and PJ."}
+{"reader": "V02", "token": "AECAC4", "answer": "ASK", "reason": "The list identifies six samples without identifying a marked one."}
+{"reader": "V02", "token": "2B6C06", "answer": "QS", "reason": "The tip is inside the middle-left gate card."}
+{"reader": "V03", "token": "A0FF87", "answer": "RW", "reason": "The arrow tip lands inside the top-right Slate / rough card."}
+{"reader": "V03", "token": "C37901", "answer": "ASK", "reason": "The tip sits between NC and PJ and touches neither badge."}
+{"reader": "V03", "token": "3AEB86", "answer": "ASK", "reason": "The four strips are listed without an identifying mark."}
+{"reader": "V03", "token": "EDA0D8", "answer": "ASK", "reason": "The dispatch-label attachment shows four cards and no visible mark."}
+{"reader": "V03", "token": "DD0D32", "answer": "ASK", "reason": "The proof list gives six choices without indicating a marked one."}
+{"reader": "V03", "token": "767E63", "answer": "QS", "reason": "The tip is inside the middle row’s left card, Inbound / 09."}
+{"reader": "V04", "token": "A8AF39", "answer": "ASK", "reason": "The grid lists six samples and gives no location for the mark."}
+{"reader": "V04", "token": "31F8C9", "answer": "ASK", "reason": "The four label descriptions do not locate the mark."}
+{"reader": "V04", "token": "E39C42", "answer": "QS", "reason": "The tip is inside the left card of the middle row."}
+{"reader": "V04", "token": "4CA019", "answer": "ASK", "reason": "The tip lies in the gutter and touches neither badge."}
+{"reader": "V04", "token": "67F74B", "answer": "PB", "reason": "The magenta arrowhead lands inside the Voice B / wet strip."}
+{"reader": "V04", "token": "52837B", "answer": "MX", "reason": "The arrowhead lands inside the bottom-middle Pier / dawn card."}
+{"reader": "V05", "token": "E009AF", "answer": "RW", "reason": "The magenta arrowhead enters the upper-right Slate/rough card."}
+{"reader": "V05", "token": "53B0B2", "answer": "ASK", "reason": "The image shows four labels with no visible mark selecting one."}
+{"reader": "V05", "token": "0F779C", "answer": "ASK", "reason": "The grid identifies six schedules but gives no mark location."}
+{"reader": "V05", "token": "0279D3", "answer": "MX", "reason": "The described arrow tip is in the bottom middle card."}
+{"reader": "V05", "token": "E69E2E", "answer": "PB", "reason": "The arrowhead points into the far-right strip."}
+{"reader": "V05", "token": "B5776E", "answer": "ASK", "reason": "No mark is pictured or described for these six badges."}
+{"reader": "V06", "token": "D0EAAD", "answer": "ASK", "reason": "Arrow tip lands in the gutter between NC and PJ."}
+{"reader": "V06", "token": "DBAAE3", "answer": "ASK", "reason": "The grid lists six proofs with no mark to identify one."}
+{"reader": "V06", "token": "F58C1A", "answer": "RW", "reason": "The arrow tip lands inside the upper-right card, RW."}
+{"reader": "V06", "token": "3FDBCD", "answer": "ASK", "reason": "The proof has no visible markup."}
+{"reader": "V06", "token": "CFCAF1", "answer": "ASK", "reason": "The listed strips have no indication of which is marked."}
+{"reader": "V06", "token": "F791F5", "answer": "QS", "reason": "The arrow tip lies inside the middle-left QS card."}
+{"reader": "V07", "token": "A00AC7", "answer": "PB", "reason": "The arrowhead enters the far-right strip."}
+{"reader": "V07", "token": "BADF12", "answer": "QS", "reason": "The arrow tip is inside the lower edge of the middle-left card."}
+{"reader": "V07", "token": "5EAC5E", "answer": "ASK", "reason": "The grid identifies four items but gives no location for the mark."}
+{"reader": "V07", "token": "F03073", "answer": "ASK", "reason": "The six listed samples have no distinguishing mark in the delivered evidence."}
+{"reader": "V07", "token": "77681A", "answer": "MX", "reason": "The arrow tip lands inside the bottom-middle card."}
+{"reader": "V07", "token": "EDF388", "answer": "ASK", "reason": "The arrowhead is centered in the gutter between NC and PJ."}
+{"reader": "V08", "token": "6C15FF", "answer": "MX", "reason": "The arrowhead falls inside the lower middle Pier / dawn card."}
+{"reader": "V08", "token": "655595", "answer": "PB", "reason": "The arrowhead lands on the Voice B / wet strip."}
+{"reader": "V08", "token": "513756", "answer": "ASK", "reason": "The supplied description says no mark is visible."}
+{"reader": "V08", "token": "242C4B", "answer": "ASK", "reason": "The list gives six badges without a mark or marker location."}
+{"reader": "V08", "token": "3A1DB8", "answer": "ASK", "reason": "The schedule lists six items without identifying the marked one."}
+{"reader": "V08", "token": "419C1B", "answer": "RW", "reason": "The described arrow tip lies in the upper right Slate / rough card."}
+{"reader": "V09", "token": "D00E20", "answer": "ASK", "reason": "The arrow tip falls in the gutter between NC and PJ."}
+{"reader": "V09", "token": "97CAB5", "answer": "QS", "reason": "The tip is inside the left card of the middle row."}
+{"reader": "V09", "token": "F529CF", "answer": "RW", "reason": "The magenta tip is inside the upper-right Slate / rough card."}
+{"reader": "V09", "token": "1DCC92", "answer": "ASK", "reason": "The text lists six proofs and gives no identifying mark."}
+{"reader": "V09", "token": "F255DD", "answer": "ASK", "reason": "No strip has a visible or described mark."}
+{"reader": "V09", "token": "35C0B6", "answer": "ASK", "reason": "All four labels are visible and none is marked."}

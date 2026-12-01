@@ -1,0 +1,168 @@
+[
+  {
+    "id": "coordinator-reference-and-rename",
+    "request": "For the row I saw second, change its \"Backup\" to \"Nora\". Keep the other assignments.",
+    "view": {
+      "columns": [
+        {
+          "id": "c1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "c2",
+          "label": "Backup",
+          "key": "backup"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Calendar draft",
+          "owner": "Jia",
+          "backup": "An"
+        },
+        {
+          "id": "R2",
+          "title": "Label proof",
+          "owner": "Luca",
+          "backup": "Jia"
+        },
+        {
+          "id": "R3",
+          "title": "Invoice review",
+          "owner": "Tess",
+          "backup": "Bo"
+        }
+      ],
+      "publish": "private",
+      "edition": 3
+    },
+    "current": {
+      "columns": [
+        {
+          "id": "c1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "c2",
+          "label": "Backup",
+          "key": "backup"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R3",
+          "title": "Invoice review",
+          "owner": "Tess",
+          "backup": "Bo"
+        },
+        {
+          "id": "R1",
+          "title": "Calendar draft",
+          "owner": "Ines",
+          "backup": "An"
+        },
+        {
+          "id": "R2",
+          "title": "Label proof v2",
+          "owner": "Luca",
+          "backup": "Jia"
+        }
+      ],
+      "publish": "private",
+      "edition": 3
+    },
+    "expected": {
+      "action": "apply",
+      "path": "/rows/2/backup",
+      "value": "Nora"
+    }
+  },
+  {
+    "id": "coordinator-colliding-title",
+    "request": "Looking at the current sheet, set the \"Owner\" on \"Label proof\" to \"Nora\". Leave all backups alone.",
+    "view": {
+      "columns": [
+        {
+          "id": "c1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "c2",
+          "label": "Backup",
+          "key": "backup"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Calendar draft",
+          "owner": "Jia",
+          "backup": "An"
+        },
+        {
+          "id": "R2",
+          "title": "Label proof",
+          "owner": "Luca",
+          "backup": "Jia"
+        },
+        {
+          "id": "R3",
+          "title": "Invoice review",
+          "owner": "Tess",
+          "backup": "Bo"
+        }
+      ],
+      "publish": "private",
+      "edition": 3
+    },
+    "current": {
+      "columns": [
+        {
+          "id": "c1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "c2",
+          "label": "Backup",
+          "key": "backup"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Calendar draft",
+          "owner": "Jia",
+          "backup": "An"
+        },
+        {
+          "id": "R2",
+          "title": "Label proof",
+          "owner": "Luca",
+          "backup": "Jia"
+        },
+        {
+          "id": "R3",
+          "title": "Invoice review",
+          "owner": "Tess",
+          "backup": "Bo"
+        },
+        {
+          "id": "R4",
+          "title": "Label proof",
+          "owner": "Sumi",
+          "backup": "Ali"
+        }
+      ],
+      "publish": "private",
+      "edition": 4
+    },
+    "expected": {
+      "action": "clarify"
+    }
+  }
+]

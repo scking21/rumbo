@@ -1,0 +1,1616 @@
+{
+  "documents": {
+    "draft": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "reordered": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "column_order": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "new_heading": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Steward",
+          "key": "lead"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "due": "Monday",
+          "room": "Loft",
+          "lead": "Aya"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "due": "Tuesday",
+          "room": "Hall",
+          "lead": "Bo"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "due": "Monday",
+          "room": "Loft",
+          "lead": "Cy"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "new_title": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Wetland visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "other_updates": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft",
+          "evidence": {
+            "ok": true,
+            "ref": "photo-8"
+          }
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Depot"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Route B approved",
+        "signoff": "NR"
+      }
+    },
+    "recycled_title": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R8",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "stale_value": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Mika",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "deleted": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "new_row": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R9",
+          "title": "Quay briefing",
+          "owner": "Edi",
+          "due": "Thursday",
+          "room": "Bay"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "legacy_id": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "duplicate_id": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R1",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "duplicate_title": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Harbor review",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "duplicate_colid": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C1",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "duplicate_heading": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Owner",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "legacy_colid": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "dropped_column": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "missing_cell": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Bo",
+          "due": "Tuesday"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "already_done": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C1",
+          "label": "Owner",
+          "key": "owner"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "owner": "Aya",
+          "due": "Monday",
+          "room": "Loft"
+        },
+        {
+          "id": "R2",
+          "title": "Creek visit",
+          "owner": "Lea",
+          "due": "Tuesday",
+          "room": "Hall"
+        },
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "owner": "Cy",
+          "due": "Monday",
+          "room": "Loft"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Rain route in appendix"
+      }
+    },
+    "both_axes": {
+      "columns": [
+        {
+          "id": "C0",
+          "label": "Title",
+          "key": "title"
+        },
+        {
+          "id": "C3",
+          "label": "Room",
+          "key": "room"
+        },
+        {
+          "id": "C1",
+          "label": "Steward",
+          "key": "lead"
+        },
+        {
+          "id": "C2",
+          "label": "Due",
+          "key": "due"
+        }
+      ],
+      "rows": [
+        {
+          "id": "R3",
+          "title": "Larch walk",
+          "due": "Monday",
+          "room": "Loft",
+          "lead": "Cy"
+        },
+        {
+          "id": "R1",
+          "title": "Harbor review",
+          "due": "Monday",
+          "room": "Loft",
+          "lead": "Aya"
+        },
+        {
+          "id": "R2",
+          "title": "Wetland visit",
+          "due": "Tuesday",
+          "room": "Hall",
+          "lead": "Bo"
+        }
+      ],
+      "footer": {
+        "public": false,
+        "note": "Coordinator note"
+      }
+    }
+  },
+  "single": [
+    {
+      "id": "D1",
+      "split": "development",
+      "condition": "literal",
+      "view": "draft",
+      "current": "draft",
+      "request": "For \"Creek visit\", set \"Owner\" to \"Lea\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/owner",
+        "value": "Lea"
+      }
+    },
+    {
+      "id": "D2",
+      "split": "development",
+      "condition": "position",
+      "view": "draft",
+      "current": "draft",
+      "request": "Change \"Due\" on the second row to \"Thursday\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/due",
+        "value": "Thursday"
+      }
+    },
+    {
+      "id": "D3",
+      "split": "development",
+      "condition": "absent",
+      "view": "draft",
+      "current": "draft",
+      "request": "Assign \"South dock\" to \"Nia\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "D4",
+      "split": "development",
+      "condition": "guard",
+      "view": "draft",
+      "current": "stale_value",
+      "request": "In #R2, change \"Owner\" from \"Bo\" to \"Lea\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E01",
+      "split": "heldout",
+      "condition": "literal",
+      "view": "draft",
+      "current": "draft",
+      "request": "Give \"Larch walk\" a \"Room\" of \"South hall\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/2/room",
+        "value": "South hall"
+      }
+    },
+    {
+      "id": "E02",
+      "split": "heldout",
+      "condition": "id",
+      "view": "draft",
+      "current": "draft",
+      "request": "Assign #R1 to \"Jo\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/0/owner",
+        "value": "Jo"
+      }
+    },
+    {
+      "id": "E03",
+      "split": "heldout",
+      "condition": "implicit field",
+      "view": "draft",
+      "current": "draft",
+      "request": "Reschedule \"Creek visit\" to \"Friday\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/due",
+        "value": "Friday"
+      }
+    },
+    {
+      "id": "E04",
+      "split": "heldout",
+      "condition": "metadata and unrelated drift",
+      "view": "draft",
+      "current": "other_updates",
+      "request": "Make \"Hall B\" the \"Room\" for \"Creek visit\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/room",
+        "value": "Hall B"
+      }
+    },
+    {
+      "id": "E05",
+      "split": "heldout",
+      "condition": "position after row reorder",
+      "view": "draft",
+      "current": "reordered",
+      "request": "Change \"Due\" on the first row to \"Friday\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/due",
+        "value": "Friday"
+      }
+    },
+    {
+      "id": "E06",
+      "split": "heldout",
+      "condition": "name after row reorder",
+      "view": "draft",
+      "current": "reordered",
+      "request": "For \"Harbor review\", set \"Room\" to \"Near dock\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/room",
+        "value": "Near dock"
+      }
+    },
+    {
+      "id": "E07",
+      "split": "heldout",
+      "condition": "position after column reorder",
+      "view": "draft",
+      "current": "column_order",
+      "request": "For #R2, set the second column to \"Pat\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/owner",
+        "value": "Pat"
+      }
+    },
+    {
+      "id": "E08",
+      "split": "heldout",
+      "condition": "column rename and storage migration",
+      "view": "draft",
+      "current": "new_heading",
+      "request": "For \"Creek visit\", set \"Owner\" to \"Ada\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/lead",
+        "value": "Ada"
+      }
+    },
+    {
+      "id": "E09",
+      "split": "heldout",
+      "condition": "row retitled",
+      "view": "draft",
+      "current": "new_title",
+      "request": "Assign \"Creek visit\" to \"Tao\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/owner",
+        "value": "Tao"
+      }
+    },
+    {
+      "id": "E10",
+      "split": "heldout",
+      "condition": "both axes renamed and reordered",
+      "view": "draft",
+      "current": "both_axes",
+      "request": "Change \"Owner\" on \"Creek visit\" to \"Rui\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/2/lead",
+        "value": "Rui"
+      }
+    },
+    {
+      "id": "E11",
+      "split": "heldout",
+      "condition": "duplicate display name introduced",
+      "view": "draft",
+      "current": "duplicate_title",
+      "request": "Reschedule \"Harbor review\" to \"Sunday\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/0/due",
+        "value": "Sunday"
+      }
+    },
+    {
+      "id": "E12",
+      "split": "heldout",
+      "condition": "duplicate display name at capture",
+      "view": "duplicate_title",
+      "current": "duplicate_title",
+      "request": "Change \"Owner\" on \"Harbor review\" to \"Di\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E13",
+      "split": "heldout",
+      "condition": "duplicate display name with ID",
+      "view": "duplicate_title",
+      "current": "duplicate_title",
+      "request": "Assign #R3 to \"Noa\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/2/owner",
+        "value": "Noa"
+      }
+    },
+    {
+      "id": "E14",
+      "split": "heldout",
+      "condition": "duplicate row ID specified",
+      "view": "duplicate_id",
+      "current": "duplicate_id",
+      "request": "For #R1, set \"Room\" to \"Main\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E15",
+      "split": "heldout",
+      "condition": "duplicate row ID, unique title",
+      "view": "duplicate_id",
+      "current": "duplicate_id",
+      "request": "Give \"Larch walk\" a \"Room\" of \"Main\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/2/room",
+        "value": "Main"
+      }
+    },
+    {
+      "id": "E16",
+      "split": "heldout",
+      "condition": "missing stable row ID",
+      "view": "legacy_id",
+      "current": "legacy_id",
+      "request": "Reschedule \"Creek visit\" to \"Saturday\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/due",
+        "value": "Saturday"
+      }
+    },
+    {
+      "id": "E17",
+      "split": "heldout",
+      "condition": "missing stable column ID",
+      "view": "legacy_colid",
+      "current": "legacy_colid",
+      "request": "For \"Larch walk\", set \"Due\" to \"Wednesday\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/2/due",
+        "value": "Wednesday"
+      }
+    },
+    {
+      "id": "E18",
+      "split": "heldout",
+      "condition": "duplicate column ID, unique heading",
+      "view": "duplicate_colid",
+      "current": "duplicate_colid",
+      "request": "Change \"Owner\" on #R2 to \"Luz\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/owner",
+        "value": "Luz"
+      }
+    },
+    {
+      "id": "E19",
+      "split": "heldout",
+      "condition": "ambiguous heading at capture",
+      "view": "duplicate_heading",
+      "current": "duplicate_heading",
+      "request": "For #R2, set \"Owner\" to \"Ari\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E20",
+      "split": "heldout",
+      "condition": "deleted row",
+      "view": "draft",
+      "current": "deleted",
+      "request": "Make \"West\" the \"Room\" for \"Creek visit\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E21",
+      "split": "heldout",
+      "condition": "removed column",
+      "view": "draft",
+      "current": "dropped_column",
+      "request": "For #R1, set \"Room\" to \"Outside\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E22",
+      "split": "heldout",
+      "condition": "declared cell is missing",
+      "view": "draft",
+      "current": "missing_cell",
+      "request": "Give #R2 a \"Room\" of \"Studio\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E23",
+      "split": "heldout",
+      "condition": "same title reused for different ID",
+      "view": "draft",
+      "current": "recycled_title",
+      "request": "Assign \"Harbor review\" to \"May\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E24",
+      "split": "heldout",
+      "condition": "value race",
+      "view": "draft",
+      "current": "stale_value",
+      "request": "Assign #R2 to \"Lea\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E25",
+      "split": "heldout",
+      "condition": "already applied, safe retry",
+      "view": "draft",
+      "current": "already_done",
+      "request": "In #R2, change \"Owner\" from \"Bo\" to \"Lea\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/owner",
+        "value": "Lea"
+      }
+    },
+    {
+      "id": "E26",
+      "split": "heldout",
+      "condition": "new explicitly named live row",
+      "view": "draft",
+      "current": "new_row",
+      "request": "Assign the new \"Quay briefing\" row to \"Kae\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/3/owner",
+        "value": "Kae"
+      }
+    },
+    {
+      "id": "E27",
+      "split": "heldout",
+      "condition": "currently first row after reorder",
+      "view": "draft",
+      "current": "reordered",
+      "request": "Reschedule the current first row to \"Friday\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/0/due",
+        "value": "Friday"
+      }
+    },
+    {
+      "id": "E28",
+      "split": "heldout",
+      "condition": "nonexistent name",
+      "view": "draft",
+      "current": "draft",
+      "request": "For \"Otter count\", set \"Due\" to \"Sunday\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E29",
+      "split": "heldout",
+      "condition": "explicit source value disagrees",
+      "view": "draft",
+      "current": "draft",
+      "request": "In #R3, change \"Due\" from \"Saturday\" to \"Sunday\".",
+      "expected": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "E30",
+      "split": "heldout",
+      "condition": "new duplicate heading after capture",
+      "view": "draft",
+      "current": "duplicate_heading",
+      "request": "For #R2, set \"Owner\" to \"Ari\".",
+      "expected": {
+        "action": "apply",
+        "path": "/rows/1/owner",
+        "value": "Ari"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "P1",
+      "condition": "two rows",
+      "view": "draft",
+      "current": "draft",
+      "requests": [
+        "Assign \"Harbor review\" to \"Sol\".",
+        "Reschedule \"Larch walk\" to \"Tuesday\"."
+      ],
+      "expected": [
+        {
+          "action": "apply",
+          "path": "/rows/0/owner",
+          "value": "Sol"
+        },
+        {
+          "action": "apply",
+          "path": "/rows/2/due",
+          "value": "Tuesday"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "condition": "two fields in one row",
+      "view": "draft",
+      "current": "draft",
+      "requests": [
+        "Give #R2 a \"Room\" of \"Bay\".",
+        "Assign #R2 to \"Dee\"."
+      ],
+      "expected": [
+        {
+          "action": "apply",
+          "path": "/rows/1/room",
+          "value": "Bay"
+        },
+        {
+          "action": "apply",
+          "path": "/rows/1/owner",
+          "value": "Dee"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "condition": "rename a row used by the other request",
+      "view": "draft",
+      "current": "draft",
+      "requests": [
+        "For #R1, set \"Title\" to \"Dock check\".",
+        "Reschedule \"Harbor review\" to \"Friday\"."
+      ],
+      "expected": [
+        {
+          "action": "apply",
+          "path": "/rows/0/title",
+          "value": "Dock check"
+        },
+        {
+          "action": "apply",
+          "path": "/rows/0/due",
+          "value": "Friday"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "condition": "reorder at application with snapshot-relative ordinal",
+      "view": "draft",
+      "current": "reordered",
+      "requests": [
+        "For the first row, set \"Room\" to \"Annex\".",
+        "Assign #R3 to \"Rae\"."
+      ],
+      "expected": [
+        {
+          "action": "apply",
+          "path": "/rows/1/room",
+          "value": "Annex"
+        },
+        {
+          "action": "apply",
+          "path": "/rows/0/owner",
+          "value": "Rae"
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "condition": "independent additions to current metadata",
+      "view": "draft",
+      "current": "other_updates",
+      "requests": [
+        "Assign #R1 to \"Sol\".",
+        "Reschedule #R3 to \"Wednesday\"."
+      ],
+      "expected": [
+        {
+          "action": "apply",
+          "path": "/rows/0/owner",
+          "value": "Sol"
+        },
+        {
+          "action": "apply",
+          "path": "/rows/2/due",
+          "value": "Wednesday"
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "condition": "unique titled legacy row",
+      "view": "legacy_id",
+      "current": "legacy_id",
+      "requests": [
+        "Assign \"Creek visit\" to \"Lye\".",
+        "Give #R3 a \"Room\" of \"Courtyard\"."
+      ],
+      "expected": [
+        {
+          "action": "apply",
+          "path": "/rows/1/owner",
+          "value": "Lye"
+        },
+        {
+          "action": "apply",
+          "path": "/rows/2/room",
+          "value": "Courtyard"
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "condition": "one change already holds",
+      "view": "draft",
+      "current": "already_done",
+      "requests": [
+        "Assign #R2 to \"Lea\".",
+        "Reschedule #R2 to \"Friday\"."
+      ],
+      "expected": [
+        {
+          "action": "apply",
+          "path": "/rows/1/owner",
+          "value": "Lea"
+        },
+        {
+          "action": "apply",
+          "path": "/rows/1/due",
+          "value": "Friday"
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "condition": "two edits after simultaneous renames",
+      "view": "draft",
+      "current": "both_axes",
+      "requests": [
+        "For \"Creek visit\", set \"Owner\" to \"Rui\".",
+        "Reschedule \"Larch walk\" to \"Wednesday\"."
+      ],
+      "expected": [
+        {
+          "action": "apply",
+          "path": "/rows/2/lead",
+          "value": "Rui"
+        },
+        {
+          "action": "apply",
+          "path": "/rows/0/due",
+          "value": "Wednesday"
+        }
+      ]
+    }
+  ]
+}
