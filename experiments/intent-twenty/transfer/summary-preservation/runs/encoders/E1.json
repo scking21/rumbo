@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "case": "S01",
+      "handoff": "Draft the printer’s work order for 320 trail-day volunteer maps, bundled in forties, black only, one sheet per map on writable uncoated stock. The office chooses letter or A4 once it knows which cases it’s taking. Wait for the user’s go-ahead before sending."
+    },
+    {
+      "case": "S03",
+      "handoff": "Action: Release Thursday’s library option. Place a free, cancellable Friday hold at the arts centre for both 45-minute orientation groups.\nConstraints: Start at 10 local or later. Room budget 180 maximum. Prefer horseshoe if easy, rows if rearrangement costs extra.\nOpen questions: Await lead interpreter before paying any deposit."
+    },
+    {
+      "case": "S06",
+      "handoff": "Give the user the top six eligible mentors in descending score order. Break ties by earlier complete application. A signed consent form is mandatory. Put anyone missing one on the pending list regardless of score. Only the user receives it pending the committee’s circulation decision."
+    },
+    {
+      "case": "S08",
+      "handoff": "Action: Schedule creek surveys Mill first, then Alder if open by 11. Otherwise go directly from Mill to Pine, skip Alder that day and don’t wait.\nConstraints: Two together per site, never two trainees. Prefer Pine before lunch if lifts allow.\nOpen questions: Will Alder’s gate open by 11?"
+    },
+    {
+      "case": "S12",
+      "handoff": "Plan to copy only the catalogue to staging. Preserve filenames byte for byte and the folder tree, including empty folders, keeping duplicate basenames distinct across folders. Leave image masters in place. Defer thumbnails pending storage’s quota decision. A separate flat view can come later."
+    },
+    {
+      "case": "S09",
+      "handoff": "Action: Reconcile the two-day workshop in cost-centre order. Post verified room and taxi lines today.\nConstraints: Move only the room fee to Training. Keep taxis in Travel, one row per receipt even for shared rides.\nOpen questions: Await Finance’s catering code. Keep catering unposted with its draft code blank."
+    }
+  ]
+}

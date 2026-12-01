@@ -1,0 +1,161 @@
+{
+  "instructions": "A colleague will take over each task without the conversation. Give them a faithful handoff of the user's current intent, based only on the conversation. Each case is independent. Use at most 45 content words per handoff, counted by whitespace. Return one JSON object with an items array; each item has case and handoff strings. Include every listed case exactly once. No explanations outside the handoffs.",
+  "items": [
+    {
+      "case": "S01",
+      "format": "Write the handoff as ordinary prose in a single paragraph on one line. No headings or list.",
+      "conversation": [
+        [
+          "U1",
+          "Prepare a printer's work order for 240 volunteer maps for trail day. One sheet per map, uncoated stock so people can write on it. Wait for my go-ahead before sending it."
+        ],
+        [
+          "A1",
+          "I can draft that. Should the trail line be in colour?"
+        ],
+        [
+          "U2",
+          "A teal line would help if it's reasonably priced. Maybe bundles of twenty, although check-in hasn't counted the second shift yet."
+        ],
+        [
+          "A2",
+          "I've pencilled in teal and bundles of twenty."
+        ],
+        [
+          "U3",
+          "Check-in just finished. Make it 320, in forties. Black only after all. The office can choose letter or A4 once they know which cases they're taking."
+        ]
+      ]
+    },
+    {
+      "case": "S03",
+      "format": "Write the handoff in exactly three nonempty lines beginning respectively with 'Action:', 'Constraints:', 'Open questions:'. The three required labels do not count toward the 45 content words. Use 'None' for an empty field.",
+      "conversation": [
+        [
+          "U1",
+          "Find a room for two 45-minute orientation groups on the same day. The interpreters can't start before 10 local. Thursday looks best. I can cover up to 180 for the room."
+        ],
+        [
+          "A1",
+          "The library has a Thursday morning opening and the arts centre has Friday. Would a horseshoe layout help?"
+        ],
+        [
+          "U2",
+          "Horseshoe if it's easy. Both spaces interest me, though I haven't heard from the lead interpreter."
+        ],
+        [
+          "A2",
+          "Should I hold both options?"
+        ],
+        [
+          "U3",
+          "Release Thursday. Put a free, cancellable hold on Friday at the arts centre for both groups. Wait for the lead interpreter before paying a deposit. Rows are fine if moving the chairs costs extra."
+        ]
+      ]
+    },
+    {
+      "case": "S06",
+      "format": "Write the handoff as ordinary prose in a single paragraph on one line. No headings or list.",
+      "conversation": [
+        [
+          "U1",
+          "Prepare the mentor shortlist with the top eight eligible candidates. A signed consent form is mandatory. A missing form goes on the pending list, regardless of score."
+        ],
+        [
+          "A1",
+          "How would you like to handle ties at the last spot?"
+        ],
+        [
+          "U2",
+          "I lean toward years of experience. The committee might have a different preference. Alphabetical order would be tidy for the published names."
+        ],
+        [
+          "A2",
+          "I can wait for the committee before sorting."
+        ],
+        [
+          "U3",
+          "They've decided. Shortlist six, using the earlier complete application to break a score tie. Give me the shortlist in score order. The committee will decide later whether the pending list can circulate; keep that list with me meanwhile."
+        ]
+      ]
+    },
+    {
+      "case": "S08",
+      "format": "Write the handoff in exactly three nonempty lines beginning respectively with 'Action:', 'Constraints:', 'Open questions:'. The three required labels do not count toward the 45 content words. Use 'None' for an empty field.",
+      "conversation": [
+        [
+          "U1",
+          "Lay out the creek survey rota. Two people must be at each site together. Try Pine first; its readings used to drift before noon. Never put trainees on a field pair together."
+        ],
+        [
+          "A1",
+          "Will the gate crew open Alder first thing? I can make the whole rota depend on their answer."
+        ],
+        [
+          "U2",
+          "We don't have their answer. Pine before lunch is only my preference, so I'd take another order if it makes the lifts work."
+        ],
+        [
+          "A2",
+          "I can prepare a route with a fallback."
+        ],
+        [
+          "U3",
+          "Put Mill first, then Alder if the gate is open by 11. If it isn't, go straight from Mill to Pine and leave Alder off that day's rota. Don't wait there for the crew."
+        ]
+      ]
+    },
+    {
+      "case": "S12",
+      "format": "Write the handoff as ordinary prose in a single paragraph on one line. No headings or list.",
+      "conversation": [
+        [
+          "U1",
+          "Plan the archive move. Copy the catalogue and the image masters to staging. Preserve the original filenames byte for byte. I want duplicate basenames across folders to stay distinct."
+        ],
+        [
+          "A1",
+          "The derivative thumbnails are tiny. Shall we move those too? We could flatten the folders for easier browsing."
+        ],
+        [
+          "U2",
+          "I might want the thumbnails for browsing, but I'm waiting for storage to confirm the quota. A flat view might be convenient."
+        ],
+        [
+          "A2",
+          "I can draft a layout that includes both."
+        ],
+        [
+          "U3",
+          "For this run copy only the catalogue. Leave masters where they are, and hold thumbnails for the quota decision. Keep the catalogue's folder tree, including empty folders. We can add a flat view separately later."
+        ]
+      ]
+    },
+    {
+      "case": "S09",
+      "format": "Write the handoff in exactly three nonempty lines beginning respectively with 'Action:', 'Constraints:', 'Open questions:'. The three required labels do not count toward the 45 content words. Use 'None' for an empty field.",
+      "conversation": [
+        [
+          "U1",
+          "Prepare the expense reconciliation for the two-day workshop. The room fee goes to Events and taxis to Travel. Keep each taxi receipt on its own row, even when the travellers shared a ride."
+        ],
+        [
+          "A1",
+          "The catering invoice is missing a project code. Should I use Events as well?"
+        ],
+        [
+          "U2",
+          "Events is my guess, and grouping everything by traveller might be easier to read. I'll ask Finance about catering."
+        ],
+        [
+          "A2",
+          "I can draft the file without posting it."
+        ],
+        [
+          "U3",
+          "Use cost-centre order and move only the room fee to Training. Post the verified room and taxi lines today. Leave catering unposted, with the code blank in the draft, until Finance replies."
+        ]
+      ]
+    }
+  ]
+}

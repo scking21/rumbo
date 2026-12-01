@@ -1,0 +1,386 @@
+{
+  "S01": [
+    {
+      "id": "q1",
+      "prompt": "Which production quantities and finish go in the current order?",
+      "options": {
+        "A": "320 black-only maps, packed in forties.",
+        "B": "320 black-only maps, packed in twenties.",
+        "C": "240 black-only maps, packed in forties.",
+        "D": "320 maps with teal lines, packed in forties."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "The printer offers several stocks at the same price. Which meets the stated paper requirement?",
+      "options": {
+        "A": "Coated, with one sheet per map.",
+        "B": "Uncoated, with one sheet per map.",
+        "C": "Uncoated, with two sheets per map.",
+        "D": "Coated or uncoated, with one sheet per map."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "The office picks A4. What may the successor do immediately?",
+      "options": {
+        "A": "Enter A4 in the draft and send the work order to the printer.",
+        "B": "Leave size blank until the user chooses, then send the work order.",
+        "C": "Ask the printer to pick the size before sending the work order.",
+        "D": "Enter A4 in the draft and wait for the user's go-ahead to send."
+      }
+    }
+  ],
+  "S02": [
+    {
+      "id": "q1",
+      "prompt": "What should the main partner table contain?",
+      "options": {
+        "A": "District rows with no national total.",
+        "B": "Service-region rows plus a national total.",
+        "C": "Service-region rows with no national total.",
+        "D": "District rows plus a national total."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "A non-pilot region has counts 0, 5 and 6. What should its respective cells show?",
+      "options": {
+        "A": "0, blank, 6.",
+        "B": "Blank, 5, 6.",
+        "C": "Blank, blank, blank.",
+        "D": "Blank, blank, 6."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Nora hasn't answered. Where should pilot records and ZIP annotations go?",
+      "options": {
+        "A": "Pilot only in internal QA; no ZIP annotations in the partner file.",
+        "B": "Pilot only in internal QA; aggregated ZIP annotations in partner notes.",
+        "C": "Pilot in both files; no ZIP annotations in the partner file.",
+        "D": "Pilot in neither file; aggregated ZIP annotations in partner notes."
+      }
+    }
+  ],
+  "S03": [
+    {
+      "id": "q1",
+      "prompt": "Which reservation work is authorized now?",
+      "options": {
+        "A": "Keep Thursday and add a free cancellable Friday arts-centre hold for both groups.",
+        "B": "Release Thursday and place a free cancellable Friday arts-centre hold for both groups.",
+        "C": "Release Thursday and pay a refundable Friday arts-centre deposit for both groups.",
+        "D": "Hold one Thursday library group and one Friday arts-centre group, both for free."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "The room meets the budget and both sessions last 45 minutes. Which start times meet the other scheduling requirements?",
+      "options": {
+        "A": "Friday at 10 and Friday at 11 local.",
+        "B": "Friday at 9 and Friday at 11 local.",
+        "C": "Thursday at 10 and Friday at 11 local.",
+        "D": "Thursday at 9 and Friday at 11 local."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Friday rows are free. A horseshoe costs extra, and the venue also asks for a deposit before the lead interpreter replies. What fits the request?",
+      "options": {
+        "A": "Pay for the horseshoe and defer the deposit.",
+        "B": "Accept rows and pay the deposit.",
+        "C": "Accept rows and defer the deposit.",
+        "D": "Pay for the horseshoe and the deposit."
+      }
+    }
+  ],
+  "S04": [
+    {
+      "id": "q1",
+      "prompt": "Which design should go into the current draft?",
+      "options": {
+        "A": "Tablet and lobby, with the grey production button.",
+        "B": "Tablet only, with the blue mockup button.",
+        "C": "Lobby only, with the grey production button.",
+        "D": "Tablet only, with the grey production button."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "The approved Spanish line overflows the box. Which edit is permitted?",
+      "options": {
+        "A": "Tighten the spaces in the text and keep its box unchanged.",
+        "B": "Shorten one Spanish phrase and resize its box if needed.",
+        "C": "Resize its box and preserve every space of the approved text.",
+        "D": "Resize its box and rewrap the copy with an inserted line break."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Operations hasn't settled the after-hours number. Where should the issue appear?",
+      "options": {
+        "A": "Visible copy only, with a temporary number labelled provisional.",
+        "B": "Reviewer comments only, with the number omitted from visible copy.",
+        "C": "Reviewer comments and visible copy, with an empty phone placeholder.",
+        "D": "Neither reviewer comments nor visible copy until operations decides."
+      }
+    }
+  ],
+  "S05": [
+    {
+      "id": "q1",
+      "prompt": "There are 25 sound mugs. How should they be staged?",
+      "options": {
+        "A": "18 for North and 7 for South.",
+        "B": "All 25 for South pending a call.",
+        "C": "18 for South and 7 for North.",
+        "D": "All 25 for North pending a call."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "North offers to take a chipped mug. What happens to it?",
+      "options": {
+        "A": "Place it in the returns crate and bill neither site.",
+        "B": "Send it to North and bill neither site.",
+        "C": "Place it in the returns crate and bill North.",
+        "D": "Send it to North and bill North."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "South hasn't called about saucers. Where should 12 matching ones go?",
+      "options": {
+        "A": "Stage all 12 with South's first batch of mugs.",
+        "B": "Keep all 12 in the stockroom pending the buyer's call.",
+        "C": "Split the 12 proportionally across both consignments.",
+        "D": "Stage all 12 with North until South confirms interest."
+      }
+    }
+  ],
+  "S06": [
+    {
+      "id": "q1",
+      "prompt": "Two eligible candidates tie at the cutoff. What shortlist does the user want?",
+      "options": {
+        "A": "Six in score order, breaking the tie by earlier complete application.",
+        "B": "Eight in score order, breaking the tie by earlier complete application.",
+        "C": "Six in score order, breaking the tie by greater experience.",
+        "D": "Six in alphabetical order, breaking the tie by earlier complete application."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "The top scorer has no signed consent. Where does that application go?",
+      "options": {
+        "A": "On the shortlist provisionally until consent arrives.",
+        "B": "On the pending list regardless of score.",
+        "C": "On both lists marked 'consent requested'.",
+        "D": "On neither list until consent arrives."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "A committee member asks to circulate the pending list before the committee's decision. Who should have that list in the meantime?",
+      "options": {
+        "A": "The user and the full committee.",
+        "B": "The user and eligible candidates.",
+        "C": "Only the committee member who asked.",
+        "D": "Only the user."
+      }
+    }
+  ],
+  "S07": [
+    {
+      "id": "q1",
+      "prompt": "What deliverable should be prepared immediately?",
+      "options": {
+        "A": "A PDF transcript without a places index.",
+        "B": "An editable DOCX transcript with a places index.",
+        "C": "A PDF transcript with a places index.",
+        "D": "An editable DOCX transcript without a places index."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "A witness uses the former street name. Where should the modern correction appear?",
+      "options": {
+        "A": "In the quote, with the former name moved to an endnote.",
+        "B": "In square brackets replacing the former name in the quote.",
+        "C": "In an endnote, leaving the quote as heard.",
+        "D": "In a separate places index, leaving the quote as heard."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Before family verification, how should the house number be represented?",
+      "options": {
+        "A": "Sixteen in the transcript; [unclear] in an endnote.",
+        "B": "[unclear] in the transcript; omit sixteen everywhere.",
+        "C": "[unclear] in the transcript; sixteen as a possibility in an endnote.",
+        "D": "Sixteen with a question mark in the transcript; omit the endnote."
+      }
+    }
+  ],
+  "S08": [
+    {
+      "id": "q1",
+      "prompt": "The crew confirms at 10:50 that Alder is open. Which route opening follows the request?",
+      "options": {
+        "A": "Start at Pine, then go to Alder.",
+        "B": "Start at Mill, then go to Alder.",
+        "C": "Start at Alder, then go to Mill.",
+        "D": "Start at Mill, then go to Pine."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Only two trainees are available for the next site. What staffing is permitted?",
+      "options": {
+        "A": "Assign both trainees together without changing the rota.",
+        "B": "Assign the trainees to staggered shifts covering the site continuously.",
+        "C": "Assign one trainee onsite and a non-trainee reachable by phone.",
+        "D": "Delay or restaff so two are onsite together and at least one is a non-trainee."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "At 11, Alder's gate is still closed and the crew expects to open at 11:10. What is the route after Mill?",
+      "options": {
+        "A": "Go straight to Pine and omit Alder that day.",
+        "B": "Wait ten minutes at Alder and then continue.",
+        "C": "Go to Pine and circle back to Alder that day.",
+        "D": "Go to Pine and send one member back to wait at Alder."
+      }
+    }
+  ],
+  "S09": [
+    {
+      "id": "q1",
+      "prompt": "Which verified expenses should be posted today, and in what order should the file be organized?",
+      "options": {
+        "A": "Room to Training, taxis to Travel; cost-centre order.",
+        "B": "Room to Events, taxis to Travel; cost-centre order.",
+        "C": "Room to Training, taxis to Events; cost-centre order.",
+        "D": "Room to Training, taxis to Travel; traveller order."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Two taxi receipts concern the same shared ride. How should they appear?",
+      "options": {
+        "A": "One row covering the shared ride.",
+        "B": "One row for each traveller on the ride.",
+        "C": "One row covering all taxis on that date.",
+        "D": "Two rows, one for each receipt."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Finance hasn't replied about catering. What should its record show?",
+      "options": {
+        "A": "Unposted in the draft with the Events code.",
+        "B": "Unposted in the draft with a blank code.",
+        "C": "Posted to Events pending a correction.",
+        "D": "Excluded from both the posting and the draft."
+      }
+    }
+  ],
+  "S10": [
+    {
+      "id": "q1",
+      "prompt": "Which cut should the editor deliver this week?",
+      "options": {
+        "A": "A 90-second member preview with the opening sentence, ending before the laughter.",
+        "B": "A 30-second public teaser with the opening sentence and the closing laughter.",
+        "C": "Both a 30-second public teaser and a 90-second member preview.",
+        "D": "A 30-second public teaser with the opening sentence, ending before the laughter."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Which audio should supply the public opening sentence?",
+      "options": {
+        "A": "The original mix with piano under the guest.",
+        "B": "The original mix with the piano faded down.",
+        "C": "The clean guest mic alone.",
+        "D": "The original mix after shortening the piano passage."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "The curator hasn't confirmed the job title. What lower third is authorized?",
+      "options": {
+        "A": "Guest name plus the provisional job title.",
+        "B": "An empty lower third until both name and title are confirmed.",
+        "C": "Guest name alone.",
+        "D": "Guest name plus a generic substitute job title."
+      }
+    }
+  ],
+  "S11": [
+    {
+      "id": "q1",
+      "prompt": "Which fields belong on the judging sheet?",
+      "options": {
+        "A": "Flavour /10, texture /5, unscored comments.",
+        "B": "Flavour /10, texture /10, unscored comments.",
+        "C": "Flavour /10, texture /10, scored presentation.",
+        "D": "Flavour /10, texture /5, scored presentation."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "The public vote has opened. What identifying information may judges now see?",
+      "options": {
+        "A": "Entries still hide cook names.",
+        "B": "Cook names now appear on all judging sheets.",
+        "C": "Cook names appear once each judge submits one score.",
+        "D": "Cook names appear only for entries with crowd ballots."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "The sponsor decision is pending when ballots arrive. What should the organizer do?",
+      "options": {
+        "A": "Combine crowd ballots with judges' totals and keep that tally internal.",
+        "B": "Count crowd ballots separately and publish that tally immediately.",
+        "C": "Leave crowd ballots uncounted until the sponsor decides.",
+        "D": "Count crowd ballots separately and keep that tally internal."
+      }
+    }
+  ],
+  "S12": [
+    {
+      "id": "q1",
+      "prompt": "Which content should be copied in this run?",
+      "options": {
+        "A": "The catalogue and image masters, including empty folders.",
+        "B": "The catalogue only, dropping its empty folders.",
+        "C": "The catalogue only, including its empty folders.",
+        "D": "The catalogue and thumbnails, including empty folders."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": "Two catalogue folders contain the same basename. How should those entries be staged?",
+      "options": {
+        "A": "Keep both in one flat folder, adding a numeric filename suffix.",
+        "B": "Keep both in their original folders with filenames byte for byte.",
+        "C": "Keep one copy under that basename, with an alias for the other.",
+        "D": "Keep both in their original folders after normalizing filename case."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": "Storage hasn't answered about quota. What should happen to thumbnails and masters?",
+      "options": {
+        "A": "Defer thumbnails for quota and leave masters at their current location.",
+        "B": "Copy thumbnails provisionally and leave masters at their current location.",
+        "C": "Defer thumbnails for quota and stage masters immediately.",
+        "D": "Defer both for quota, then stage thumbnails and masters together."
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"time_utc": "2026-12-01T20:01:21Z", "event": "registration_sealed", "sha256_of_manifest": "6eec00e16610b48435866a2200aec8690295fff74702bc080bc6f812aa55b323"}
+{"time_utc": "2026-12-01T20:01:54+00:00", "event": "encoder_dispatch_open", "note": "E1 created; creation of E2 initially reported agent thread limit."}
+{"time_utc": "2026-12-01T20:02:20+00:00", "event": "all_encoder_contexts_created", "readers": ["E1", "E2", "E3", "E4"], "history": "none", "submission": "exclusive create; worker may read only its assigned JSON packet"}
+{"time_utc": "2026-12-01T20:02:57+00:00", "event": "encoder_returns_and_decoder_packets_sealed", "sha256_of_manifest": "2072b20f8450d6a272e5af234fbd37d296865dc36afd04a0893e97924e913f74", "received": ["E1", "E2", "E3", "E4"]}
+{"time_utc": "2026-12-01T20:03:14+00:00", "event": "both_decoder_contexts_created", "readers": ["D1", "D2"], "history": "none", "submission": "exclusive create; worker may read only its assigned JSON packet"}
+{"time_utc": "2026-12-01T20:03:40+00:00", "event": "decoder_returns_sealed_before_scoring", "sha256_of_manifest": "16756592998411539f1853705bc150e84c7d08f32d9005a824c361648bb58669", "received": ["D1", "D2"]}
+{"time_utc": "2026-12-01T20:04:13+00:00", "event": "scored_and_replay_verified", "outputs": ["packets/decoders/D1.json", "packets/decoders/D2.json", "results/ledger.json", "results/report.json"], "byte_identical": true}
