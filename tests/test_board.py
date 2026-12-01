@@ -399,6 +399,7 @@ class BoardBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.get_by_role('button', name=re.compile(r'^(Accept|Approve|Reject|Authorize)$')).count(), 0)
 
     def test_actual_engine_http_board_and_live_artifact_change(self):
+        from rumbo.core import Engine
         from rumbo.demo import create_demo
         from rumbo.server import create_server
         with tempfile.TemporaryDirectory() as folder:
@@ -441,6 +442,24 @@ class BoardBrowserTests(unittest.TestCase):
                     destination.mkdir(parents=True, exist_ok=True)
                     self.page.screenshot(path=str(destination / 'actual-engine-board.png'), full_page=True)
 
+                owner = Engine(root, 'demo-owner', 'human')
+                basis = dict(task_id='export', contract_revision=1, artifact_revision=1)
+                owner.execute('decide', dict(basis, outcome='rejected', reason='Hold for the corrected sample.'))
+                refresh = self.page.get_by_role('button', name='Refresh', exact=True)
+                refresh.click()
+                cards = self.page.locator('.decision .surface')
+                expect(cards.first).to_contain_text('Hold for the corrected sample.')
+                expect(cards.first).to_contain_text('Current decision')
+                expect(cards.nth(1)).to_contain_text('Superseded decision')
+                expect(self.page.locator('.decision')).not_to_contain_text('a new owner decision is needed')
+
+                owner.execute('decide', dict(basis, outcome='accepted', reason='Reviewed the correction note.'))
+                refresh.click()
+                expect(cards.first).to_contain_text('Reviewed the correction note.')
+                expect(cards.first).to_contain_text('Current decision')
+                expect(cards.nth(1)).to_contain_text('Superseded decision')
+                expect(cards.nth(1)).to_contain_text('Hold for the corrected sample.')
+
                 # Change the real backing artifact, then use the ordinary board
                 # refresh path. No browser state or API response is mocked here.
                 (root / 'sample.csv').write_text('Artifact changed after acceptance.\n', encoding='utf-8')
@@ -448,7 +467,8 @@ class BoardBrowserTests(unittest.TestCase):
                 expect(self.page.locator('#task-detail .status')).to_have_attribute('data-status', 'stale')
                 self.assertEqual(self.page.locator('#accepted-count').inner_text(), '0')
                 self.assertIn('Artifact bytes changed', self.page.locator('#task-detail').inner_text())
-                self.assertIn('Not current acceptance', self.page.locator('#task-detail').inner_text())
+                expect(cards.first).to_contain_text('Not current acceptance')
+                expect(self.page.locator('.decision')).not_to_contain_text('Current decision')
             finally:
                 server.shutdown()
                 server.server_close()

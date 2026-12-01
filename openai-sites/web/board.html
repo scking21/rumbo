@@ -157,6 +157,7 @@ h3+.surface,.explanation+.surface{border-top:0;padding-top:0}
 const $ = id => document.getElementById(id);
 const labels = {unclaimed:'Unclaimed', claimed:'Claimed', blocked:'Blocked', produced:'Produced', checks_passed:'Checks passed', accepted:'Accepted', rejected:'Rejected', stale:'Stale'};
 const attention = new Set(['blocked','rejected','stale']);
+const decisionStatuses = new Map([['accept','accepted'], ['accepted','accepted'], ['reject','rejected'], ['rejected','rejected']]);
 const embedded = window.parent !== window;
 const pending = new Map();
 let hasProjectSelector = false;
@@ -346,12 +347,24 @@ function renderDetail() {
     frag.append(group);
   }
   const decisions = section('Human decision','decision');
-  if (!array(task.decisions).length) decisions.append(element('p','Awaiting ' + text(state.decision_owner),'surface'));
-  for (const record of array(task.decisions)) {
+  const history = array(task.decisions).slice().reverse();
+  const latest = history.find(record => !historical(record,task));
+  if (!latest) {
+    const message = history.length ? 'No owner decision for the current revision.' : 'Awaiting ' + text(state.decision_owner);
+    decisions.append(element('p',message,'surface'));
+  }
+  // Lead with the latest matching decision and keep the remaining history newest first.
+  const ordered = latest ? [latest, ...history.filter(record => record !== latest)] : history;
+  for (const record of ordered) {
     const old = historical(record,task), card = element('div',null,'surface' + (old ? ' historical' : ''));
+    const decisionStatus = decisionStatuses.get(record.outcome);
     if (old) card.append(element('p','Historical decision · does not apply to the current revision','historical-note'));
-    else if (record !== array(task.decisions).filter(d => !historical(d,task)).at(-1)) card.append(element('p','Superseded decision · a later decision exists','historical-note'));
-    if (!old && ['accepted','accept'].includes(record.outcome) && task.status !== 'accepted') card.append(element('p','Not current acceptance · evidence or dependency state changed; a new owner decision is needed.','historical-note'));
+    else if (record !== latest) card.append(element('p','Superseded decision · a later decision exists','historical-note'));
+    else if (decisionStatus && task.status === decisionStatus) card.append(element('p','Current decision','metadata'));
+    else if (decisionStatus) {
+      const label = decisionStatus === 'accepted' ? 'Not current acceptance' : 'Not current rejection';
+      card.append(element('p',label + ' · Task status is ' + (labels[task.status] || 'unknown') + '.','historical-note'));
+    }
     card.append(element('p',text(record.outcome) + ' · ' + text(record.actor),'evidence-title'));
     card.append(element('p',record.reason,'evidence-note'));
     card.append(element('p','Artifact r' + text(record.artifact_revision) + ' · contract r' + text(record.contract_revision) + ' · ' + date(record.at),'metadata'));
