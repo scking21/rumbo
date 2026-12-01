@@ -1,0 +1,9 @@
+# Recurring schedule holdout
+
+The packet contains 24 English requests for one schedule, selected to distinguish a move of a single occurrence from a change to subsequent dates. The requests and gold answers were hand-authored using civil calendar dates and the public lane description. The surface schema was supplied separately. The author did not inspect reader code, predictions, generator examples or other evaluation sessions. Matched requests intentionally reuse dates and wording. The 24 records therefore do not represent 24 independent samples of user traffic.
+
+Both window endpoints are included. An explicit starting date is the first occurrence. A fortnight is fourteen days and four weeks is twenty-eight days. A move removes the original due date and puts the occurrence on the replacement date. A one-off move preserves the other originally scheduled dates. A restart measures subsequent intervals from the new date and keeps occurrences preceding the moved slot. Apply any move before filtering dates to the window. A completion date alone cannot establish an alternating schedule's phase.
+
+Gold answers contain a chronologically ordered list when the request fixes the dates inside the window. Clarification is required when multiple interpretations consistent with the evidence give different answers inside the window. The three deliberate clarification cases are rec-14, rec-15 and rec-23. Case rec-24 deliberately leaves a future detail unresolved while making the requested dates determinate. Each row includes its own rationale.
+
+The primary matched one-off/restart pairs are rec-01/02, rec-03/04 and rec-05/06. Other cases exercise edits across window boundaries, known and missing phase evidence, skips and counts, cutoffs, calendar months and leap-year arithmetic. Case IDs and rationales are evaluation metadata. A reader should receive only the case object.

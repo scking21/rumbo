@@ -1,0 +1,192 @@
+{
+  "exact_by_family": {
+    "filter_first": {
+      "items": 3,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 2
+    },
+    "maximum_available": {
+      "items": 2,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 2
+    },
+    "maximum_capacity": {
+      "items": 1,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 1
+    },
+    "minimum_met": {
+      "items": 2,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 2
+    },
+    "minimum_shortfall": {
+      "items": 3,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 3
+    },
+    "rank_first": {
+      "items": 4,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 2
+    },
+    "tie_capacity": {
+      "items": 1,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 0
+    },
+    "tie_control": {
+      "items": 2,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 1
+    },
+    "tie_expand": {
+      "items": 1,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 1
+    },
+    "tie_resolved": {
+      "items": 1,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 1
+    },
+    "tie_unresolved": {
+      "items": 2,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 2
+    }
+  },
+  "exact_by_reference_action": {
+    "ask_tie": {
+      "items": 3,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 2
+    },
+    "report_shortfall": {
+      "items": 3,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 3
+    },
+    "select": {
+      "items": 16,
+      "original_baseline": 0,
+      "original_candidate": 0,
+      "repair": 12
+    }
+  },
+  "items": 22,
+  "methods": {
+    "original_baseline": {
+      "exact": 0,
+      "exceptions": {
+        "AttributeError": 16,
+        "TypeError": 6
+      },
+      "incorrect_action": 0,
+      "miss_items": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "original_candidate": {
+      "exact": 0,
+      "exceptions": {
+        "AttributeError": 16,
+        "TypeError": 6
+      },
+      "incorrect_action": 0,
+      "miss_items": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "repair": {
+      "exact": 17,
+      "exceptions": {
+        "UnparsedRequest": 2
+      },
+      "incorrect_action": 3,
+      "miss_items": [
+        11,
+        13,
+        15,
+        20,
+        21
+      ]
+    }
+  },
+  "paired": {
+    "original_baseline vs original_candidate": {
+      "both_exact": 0,
+      "first_only": 0,
+      "neither_exact": 22,
+      "second_only": 0
+    },
+    "original_baseline vs repair": {
+      "both_exact": 0,
+      "first_only": 0,
+      "neither_exact": 5,
+      "second_only": 17
+    },
+    "original_candidate vs repair": {
+      "both_exact": 0,
+      "first_only": 0,
+      "neither_exact": 5,
+      "second_only": 17
+    }
+  },
+  "reference_agreement": 22
+}
