@@ -5,3 +5,5 @@ After the initial campaign ended, the user authorized an additional work hour on
 New experiments test when an agent can recover an omitted instruction from the source and when it needs to ask. A reader comparison uses independently written requests, a working lookup tool, and recorded first decisions. A separate experiment exercises the existing Claude and Codex handoff helpers on synthetic records. Counts and conclusions will be linked to their evidence as each comparison finishes.
 
 The four deterministic routing policies and their adjudication rules were frozen before the timed source-attribution run. [Policies and development fixtures](source-attribution/README.md) · [Registered timing and replay protocol](source-attribution/PROTOCOL.md)
+
+Four fresh readers tested what happens after a clarification. They selected both correct operations in 32/32 follow-ups across eight fictional domains, including all sixteen unresolved controls. [Requester replies, native decisions and replay](clarification-turn/README.md)

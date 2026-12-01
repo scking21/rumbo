@@ -1,0 +1,10 @@
+[
+  {"id":"v-fd6cba13bc8f","primary":"B","independent":"A","question":null},
+  {"id":"v-4c7ce94e6054","primary":"A","independent":"C","question":null},
+  {"id":"v-20d3f6952c7c","primary":"ask","independent":"A","question":"Under this edition’s tie rule, should Beacon place ahead for finishing first, Cinder place ahead for solving more star riddles, or should they share a placing?"},
+  {"id":"v-9b0bbea267ba","primary":"ask","independent":"B","question":"Which part of the compass kit should carry the batch-letter stamp: the pouch, the instruction sleeve, or the route card?"},
+  {"id":"v-7b72b6513cfc","primary":"B","independent":"B","question":null},
+  {"id":"v-6a8616036bbe","primary":"ask","independent":"B","question":"Which footbridge view should go on the postcard front: the panorama, the square tower detail, or the portrait view of the steps?"},
+  {"id":"v-f6273dc8390d","primary":"ask","independent":"A","question":"Should the listening file open with the welcome, end with the sign-off, or contain only the fountain recording?"},
+  {"id":"v-a8bb33f169a8","primary":"A","independent":"C","question":null}
+]
