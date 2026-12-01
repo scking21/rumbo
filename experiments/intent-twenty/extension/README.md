@@ -34,3 +34,13 @@ Google's *Learning to Clarify* studies choosing a dialogue action and using a us
 At 4:48 p.m. the thirty-three million paired trials already committed were anchored to all twenty ledger chains. GitHub's subsequently assigned comment ID selected twenty more batches containing 89,144 trials. All regenerated digests matched. [Independent replay selection and results](checkpoint-challenge/README.md) · [4:48 GitHub timestamp](https://github.com/scking21/rumbo/pull/84#issuecomment-7328365171)
 
 [Completed source-attribution comparison, full block ledger and replay](source-attribution/RESULTS.md)
+
+## Timed replication result
+
+The twenty frozen experiments recorded **41,090,256 paired trials in 8,337 batches** on the new seed ranges. Their common execution interval was **3,348.110 seconds**, with at least **3,334.079 credited seconds per worker**. The earlier campaign has its own ledger and observation window. [Extension timing, raw compressed ledgers and independent replays](timed/README.md)
+
+The common first-to-last span includes checkpoint gaps. After accounting for missing credit across every worker, at least 3,121.693 wall seconds had credited batches on all twenty. The workers used 3.187 total process CPU hours. [Timing calculation](timing-figure/activity.metrics.json)
+
+![Verified deterministic work and checkpoint gaps for twenty lanes](timing-figure/activity.png)
+
+The sign of the accuracy change matched between the two seed ranges on 20/20 experiments. [Paired changes and the weakest case family in every experiment](replication-comparison/RESULTS.md)
