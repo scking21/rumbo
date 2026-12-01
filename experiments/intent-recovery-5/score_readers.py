@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def read(path):
@@ -62,9 +63,52 @@ def score(packets, target):
     return counts
 
 
-if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("packets",type=Path)
-    p.add_argument("result_prefix",type=Path)
-    a=p.parse_args()
-    print(json.dumps(score(a.packets,a.result_prefix),sort_keys=True,indent=2))
+def verify_published():
+    from fixtures.hard_cases import build_cases as hard_cases
+    from reader_packets import packets
+
+    results = Path(__file__).resolve().parent / "results"
+    summaries = {}
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        for name in ("reader-verdicts", "hard-verdicts"):
+            directory = work / name
+            if name == "hard-verdicts":
+                packets(directory, hard_cases(), prefix="hard")
+            else:
+                packets(directory)
+            published = read(results / f"{name}.json")
+            for reader in range(5):
+                answers = [
+                    {k: row[k] for k in ("token", "choice", "reason")}
+                    for row in published if row["reader"] == reader
+                ]
+                (directory / f"answers-{reader}.json").write_text(json.dumps(answers))
+            prefix = directory / "replay"
+            summaries[name] = score(directory, prefix)
+            if read(prefix.with_suffix(".json")) != published:
+                raise ValueError(f"answers, assignments, or scoring differ in {name}")
+            suffix = ".views.jsonl.gz"
+            with gzip.open(prefix.with_suffix(suffix), "rb") as actual:
+                with gzip.open(results / (name + suffix), "rb") as expected:
+                    if actual.read() != expected.read():
+                        raise ValueError(f"regenerated views differ in {name}")
+    return summaries
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packets", type=Path, nargs="?")
+    parser.add_argument("result_prefix", type=Path, nargs="?")
+    parser.add_argument("--verify-published", action="store_true",
+                        help="regenerate both trials and check the archived views and verdicts")
+    args = parser.parse_args()
+    if args.verify_published:
+        if args.packets or args.result_prefix:
+            parser.error("--verify-published takes no paths")
+        counts = verify_published()
+    else:
+        if not (args.packets and args.result_prefix):
+            parser.error("supply the reader packet directory and output prefix")
+        counts = score(args.packets, args.result_prefix)
+    print(json.dumps(counts, sort_keys=True, indent=2))

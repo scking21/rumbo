@@ -60,6 +60,7 @@ Run these commands from this directory with Python 3.12 and the standard library
 
 ```sh
 python try_view.py ../../rumbo/tests/fixtures/workshop.json --arm query --question "Which time is approved?"
+python score_readers.py --verify-published
 python reader_packets.py /tmp/rumbo-reader-packets
 python reader_packets.py --hard /tmp/rumbo-hard-packets
 python soak.py --seed 2026120100 --count 20
