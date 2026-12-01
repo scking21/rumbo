@@ -4344,6 +4344,39 @@ def maybe_nudge(args, payload):
             pass
 
 
+def _summary_string(value):
+    """One JSON string on one display line, keeping printable text in its original script."""
+    encoded = json.dumps(value, ensure_ascii=False)
+    if encoded.isprintable():
+        return encoded
+    # JSON escapes tabs and newlines but accepts other line separators, control
+    # characters and lone surrogates literally. Escape just those characters.
+    return "".join(char if char.isprintable() else json.dumps(char, ensure_ascii=True)[1:-1]
+                   for char in encoded)
+
+
+def _summary_field(value):
+    """Preserve ordinary display text and keep multiline fields on their own row."""
+    return value if value.isprintable() else _summary_string(value)
+
+
+def _crowded_summary(header, status_groups, limit):
+    """Keep the header and whole decision rows from different statuses when space is tight."""
+    if len(header) >= limit:
+        return header[:limit] + TRUNCATION_MARKER
+    lines = [header]
+    remaining = limit - len(header)
+    # Start with the most recently appended item in each status. Otherwise a
+    # long run of commitments can hide every trial or explicit rejection.
+    newest_first = [reversed(group) for group in status_groups]
+    for candidates in itertools.zip_longest(*newest_first):
+        for line in candidates:
+            if line is not None and len(line) + 1 <= remaining:
+                lines.append(line)
+                remaining -= len(line) + 1
+    return "\n".join(lines) + TRUNCATION_MARKER
+
+
 def cmd_show(args):
     payload = _hook_payload()
     try:
@@ -4371,7 +4404,7 @@ def cmd_show(args):
     if problems:
         lines.append(OPEN_HEADER)
         lines.extend(problems)
-    lines.append("Objective: %s" % record["objective"]["text"])
+    lines.append("Objective: %s" % _summary_field(record["objective"]["text"]))
     lines.extend(_recorded_outcome_lines(record))
     if empty:
         lines.append(EMPTY_NOTE)
@@ -4390,21 +4423,28 @@ def cmd_show(args):
             continue
         by_status.setdefault(item["status"], []).append(item)
 
+    header = "\n".join(lines)
+    status_groups = []
     quotes = []
     for status in STATUS_ORDER:
+        status_lines = []
         for item in by_status.get(status, []):
-            line = "[%s] %s %s" % (status, item["id"], item["text"])
+            label = item["id"] if re.fullmatch(r"[\w.-]+", item["id"]) else _summary_string(item["id"])
+            line = "[%s] %s %s" % (status, label, _summary_field(item["text"]))
             scope = item.get("scope") or ""
             if scope:
-                line += " (scope: %s)" % scope
-            lines.append(line)
-            quotes.append((item["id"], item["quote"]))
-    quotes.append(("(objective)", record["objective"]["quote"]))
+                line += " (scope: %s)" % _summary_field(scope)
+            status_lines.append(line)
+            quotes.append(("Recorded quote %s" % label, item["quote"]))
+        if status_lines:
+            status_groups.append(status_lines)
+            lines.extend(status_lines)
+    quotes.append(("Recorded objective quote", record["objective"]["quote"]))
 
     text = "\n".join(lines)
     limit = max(0, args.max_chars) if args.max_chars is not None else None
     if limit is not None and len(text) > limit:
-        text = text[:limit] + TRUNCATION_MARKER
+        text = _crowded_summary(header, status_groups, limit)
     else:
         # Keep status and scope ahead of evidence. A clipped quote can lose
         # exactly the word that qualifies a decision, so show it whole or skip it.
@@ -4414,10 +4454,8 @@ def cmd_show(args):
             if remaining is not None and len(quote) > remaining:
                 omitted = True
                 continue
-            # Escape embedded line separators and control characters so one
-            # record quote cannot appear to start a second summary row.
-            encoded = json.dumps(quote, ensure_ascii=not quote.isprintable())
-            line = "Recorded quote %s: %s" % (label, encoded)
+            encoded = _summary_string(quote)
+            line = "%s: %s" % (label, encoded)
             if remaining is not None:
                 if len(line) + 1 > remaining:
                     omitted = True

@@ -40,3 +40,5 @@ python3 scripts/claude_multiturn_eval.py --allow-shell --grade --runs 3 \
 ```
 
 Track unsupported commitments, missed explicit decisions and repeat questions individually. To measure a 1000× reduction in unsupported commitments, establish the baseline error rate on held-out conversations and collect enough independent decisions to resolve one thousandth of that rate. Six constructed cases cannot establish that result.
+
+The [four-hour follow-up campaign](intent-evaluation/README.md) adds twelve multi-turn conversations, two fresh-session Codex pilots, and randomized rendering checks through the source CLI and packaged adapter.
