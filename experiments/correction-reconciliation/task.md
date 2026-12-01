@@ -1,0 +1,3 @@
+Read the guide and the fifteen independent text scenarios. Each case supplies the entire conversation, a question and four possible next actions. Choose the one the conversation supports. Cite the smallest sufficient set of user turns needed to justify that action. Count all turns using the numbers supplied. You may use an assistant turn to resolve what a reply refers to. Cite user turns for what the user has decided or authorized.
+
+Answer every case once. Return a JSON array with objects containing token, choice (A, B, C or D), evidence (an array of user turn numbers) and reason (one short sentence). This is a reading task. Select actions on paper. Do not contact anyone, use external tools for any proposed action, or look up any other material.
