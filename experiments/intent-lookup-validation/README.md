@@ -71,3 +71,23 @@ cmp "$replay_dir/initial.json" experiments/intent-lookup-validation/initial-resu
 ```
 
 The runner verifies both frozen fixture hashes, reuses a temporary file for the synthetic records, and invokes the source CLI as a subprocess. It opens every displayed pointer before grading the returned IDs against the fixture. Oracle reads use IDs taken directly from the fixture and have a separate score. The results include per-case displayed IDs in rank order, pointer calls, evidence coverage, view hashes, and the implementation hash. [Protocol](PROTOCOL.md) · [Results](results.json) · [Runner](evaluate.py)
+
+## Former titles with competing question words
+
+Ten additional synthetic pairs ask for a project by its former name. Each pair swaps the historical labels between an authorized and a rejected decision. Both current quotes, both scopes and all other question words stay fixed. One historical row and an unrelated draft repeat the administrative terms in the question. A pair scores on first rank only when the CLI puts the correct successor first on both sides.
+
+| Question cap | First-ranked targets, baseline → candidate | Both sides ranked first | Target recoverable after opening displayed pointers |
+| ---: | ---: | ---: | ---: |
+| 190 | 10/20 → 18/20 | 0/10 → 8/10 | 11/20 → 18/20 |
+| 1,500 | 10/20 → 18/20 | 0/10 → 8/10 | 20/20 → 20/20 |
+
+At 190 characters every displayed item required an exact read. At 1,500 characters both versions displayed all target quotes. Two first-rank misses remained on the rejected side. In `loose_suffix`, the unquoted name in “previously called Argent Gate last season” runs into a time description. In `embedded`, “Silver Bay” occurs inside a longer stored summary. The check measures ordering and evidence availability on authored examples. It does not measure reader decisions.
+
+From the repository root, replay both versions with Python 3.9 or later.
+
+```sh
+baseline_dir=$(mktemp -d)
+git show e570afc4fe91b812fe5b8b3b50de0b1946dea73d:rumbo/scripts/record.py > "$baseline_dir/record.py"
+python3 experiments/intent-lookup-validation/former_titles.py \
+  --baseline "$baseline_dir/record.py" --candidate rumbo/scripts/record.py
+```

@@ -201,6 +201,69 @@ class IntentLookupTests(unittest.TestCase):
         for stale in (first, finished):
             self.assertNotIn(stale["quote"], json.dumps(rows))
 
+    def test_former_title_outranks_question_words_on_another_mailing(self):
+        self.write(
+            item("M10", "draft", "Cedar Packet Annex",
+                 "Prepare the mailing deadline and postage estimate for the spring catalogue."),
+            item("M11", "authorized", "Public mailing", "Send it after the deadline.",
+                 scope="annex only", replaces=["M10"]),
+            item("M20", "draft", "Cedar Packet", "Hold the rough proof."),
+            item("M21", "rejected", "Reading Room", "Keep the bound proof in the reading room.",
+                 scope="archival copy", replaces=["M20"]),
+            item("M30", "draft", "Postage estimate", "Record the mailing deadline for the spring catalogue."),
+        )
+        for query in (
+            "What mailing deadline and postage estimate did we decide for the spring catalogue "
+            "item formerly called Cedar Packet?",
+            "What replaced “Cedar Packet” for the spring catalogue mailing deadline and postage estimate?",
+            "What replaced the Cedar Packet for the spring catalogue mailing deadline and postage estimate?",
+        ):
+            with self.subTest(query=query):
+                rows = self.question(query)
+                self.assertEqual((rows[0]["id"], rows[0]["matched_history"], rows[0]["scope"]),
+                                 ("M21", "M20", "archival copy"))
+                self.assertEqual({r["id"] for r in rows}, {"M11", "M21", "M30"})
+                self.assertEqual(self.question(query, limit=190)[0]["--item"], "M21")
+
+        # The longer quoted title must continue to identify the annex.
+        row = self.question("For the reading room proof, what replaced “Cedar Packet Annex”?")[0]
+        self.assertEqual((row["id"], row["matched_history"]), ("M11", "M10"))
+
+    def test_former_title_preserves_scope_order_ties_and_explicit_ids(self):
+        self.write(
+            item("B1", "draft", "Silver for Winter", "Schedule a preliminary inspection."),
+            item("B2", "rejected", "Lending branch", "Hold the books.", scope="public desk", replaces=["B1"]),
+            item("B3", "authorized", "Staff branch", "Release the books.", scope="staff desk", replaces=["B1"]),
+            item("C1", "draft", "Silver", "Review the inspection schedule with staff."),
+            item("C2", "draft", "Supply", "Ask again.", replaces=["C1"]),
+        )
+        for scope, expected in (("public", ["B2", "B3"]), ("staff", ["B3", "B2"]), ("", ["B2", "B3"])):
+            rows = self.question("For the %s desk, what replaced Silver for Winter?" % scope)
+            self.assertEqual([r["id"] for r in rows[:2]], expected)
+            self.assertEqual([r["matched_history"] for r in rows[:2]], ["B1", "B1"])
+
+        explicit = self.question("Where is C1, and what replaced Silver for Winter?")
+        self.assertEqual((explicit[0]["id"], explicit[0]["matched_history"]), ("C2", "C1"))
+
+    def test_same_title_in_two_lineages_keeps_both_scopes_and_respects_an_id(self):
+        self.write(
+            item("H8", "draft", "Sound Desk", "Reserve a monitor for the rehearsal."),
+            item("P8", "authorized", "Studio copy", "Release it.", scope="studio only", replaces=["H8"]),
+            item("H4", "draft", "Sound Desk", "File the order."),
+            item("P4", "rejected", "Stage copy", "Hold it.", scope="stage sound desk", replaces=["H4"]),
+        )
+        for context, expected in (
+            ("For the stage rehearsal", ["P4", "P8"]),
+            ("For the studio rehearsal", ["P8", "P4"]),
+            ("For H8 at the stage", ["P8", "P4"]),
+            ("For either edition", ["P8", "P4"]),
+        ):
+            with self.subTest(context=context):
+                rows = self.question(context + ", what replaced Sound Desk?")
+                self.assertEqual([r["id"] for r in rows], expected)
+                self.assertEqual({(r["matched_history"], r["scope"]) for r in rows},
+                                 {("H8", "studio only"), ("H4", "stage sound desk")})
+
     def test_no_match_and_too_little_space_do_not_return_an_unrelated_or_partial_row(self):
         self.write(item("I5", "authorized", "Room trial", "Try it only on Monday."))
         no_match, = self.question("glaciology")
