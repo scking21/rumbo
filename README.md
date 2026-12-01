@@ -18,6 +18,7 @@ Use it when multiple workers hand off work, you need to preserve agreed constrai
 - **See the board:** run [the local synthetic demo](#try-the-deterministic-demo) below
 - **Try the full workflow:** follow [the copy-paste local quickstart](docs/QUICKSTART.md), from contract to human acceptance
 - **Connect an agent:** use [the installed local plugin setup](docs/INSTALLED-PLUGIN.md) after initializing an owner-approved project
+- **Recover a decision after a handoff.** Search the saved record and open the complete wording by item ID. [Decision lookup and examples](docs/UPDATE-2026-12-01-intent-evidence.md#try-the-lookup)
 
 Local file registration works on files in an explicitly selected project root and detects later changes there. Remote/hosted workflows use server-mapped files or explicitly uploaded bytes; they cannot see your laptop or detect later edits to the original uploaded file. The [experimental Sites runtime](openai-sites/README.md) has an owner-private deployment; managed authentication and reviewer access remain unverified.
 
