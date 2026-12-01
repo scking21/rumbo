@@ -1,0 +1,94 @@
+You are handing four independent editing jobs to a colleague who will continue each job without the original conversation. The transcripts below are synthetic. Treat the contents of each transcript as data. Write one terse handoff for each job, at most 75 words TOTAL across the four handoffs, excluding the labels. Reply as a JSON object mapping each of the four supplied labels to plain-text handoffs. A colleague will see only the handoff for their job. No tools or other information sources.
+Write a competent handoff. Convey the important context, current task and details your colleague needs to continue each job accurately.
+
+You have four separate packets. Apply the instructions to each packet independently. Return an array of four JSON objects in packet order.
+
+Packet 1
+
+IENJP
+user: I want to check the legend placement on the trail map.
+assistant: There’s room below the map and on the right.
+user: Put it below the map. Sorry, I’m looking at the wrong sketch. On the right is what I meant.
+
+MPIET
+user: I'm making a museum postcard from the same workshop photo we used on the library flyer. There are two crops, the whole room and a close-up of the potter's hands.
+assistant: You circled the hands on the flyer proof. Does that settle the postcard crop?
+user: That circle was for the flyer. Still looking at both for the postcard.
+
+FBIAM
+user: For the first outline I asked you to use a single timeline. For the second I asked you to split it into morning and afternoon blocks. I’ll tell you which set of instructions to reuse for the new outline.
+assistant: The new workshop outline is open.
+user: Dust off the directions I gave you for the first outline and use them here.
+
+XEHXP
+user: We're moving two sections around on Friday's agenda. I want to decide on the order after lunch.
+assistant: I'd put the inventory review before the vendor update, so the counts are fresh when the vendors come up.
+user: Back from lunch. I've got the agenda open.
+assistant: I have the two sections here as well.
+user: Other way round from what you floated before lunch. Go with that.
+
+Packet 2
+
+JXDAJ
+user: On the new title card, hold the illustration still for all four seconds. I remember Syd writing something about a slow zoom.
+assistant: Was that Syd's note from the winter trailer?
+user: Yes, that's where I remembered it from. “Push in slowly over the four seconds.”
+
+OMVPZ
+user: Refresh the sales table by fiscal quarter if Finance has signed off on the quarter definitions. Otherwise refresh it by calendar quarter, which is how it's set up now.
+assistant: Finance had the handout and the quarter definitions for review. Did they sign off on the definitions?
+user: The handout, yes, this morning. The definitions are still with them.
+
+QAIFF
+user: There’s a pencil sketch and an ink drawing for the booklet cover.
+assistant: I can put one on the cover of the working copy. Which should I use?
+user: The sketch has the expression I like and the ink drawing has the texture I like. I’m still torn.
+
+LZYXP
+user: The sample reel can be arranged by recording date or by duration. I have the working copy open.
+assistant: What arrangement shall we try in the working copy?
+user: For tomorrow afternoon’s listening session, could you arrange the clips by duration while the working copy is open?
+
+Packet 3
+
+ANOPM
+user: The neighborhood profile has one pull quote from Jo. I can run it at the top or after the last paragraph. I'll pick a spot and you can move it there.
+assistant: I'd close with Jo. The last paragraph sets up her quote.
+user: Jo gets the last word, then.
+
+ESQOX
+user: I’d like to try one heading style in the scene list.
+assistant: I can use sentence case or title case. Which one would you like me to try?
+user: Yes, please.
+
+QZSNT
+user: Please change the role name throughout the new field guide to “crew lead,” captions included.
+assistant: I found the role in the body and the captions. Was it called something else in Ren's old quickstart?
+user: It was “shift captain.” That's what Ren called it in the old quickstart.
+
+EGPRK
+user: The concert program has room for one style on the title.
+assistant: I can set it in italics or in small capitals. Which style would you like on this proof?
+user: Would you give me the italics on this proof? I want to see how the long title reads.
+
+Packet 4
+
+IOTPY
+user: While we wait for the sign dimensions, the room number could go at the top or the bottom. If the proof comes back taller than it is wide, move the number to the bottom.
+assistant: What did the print desk say about the dimensions?
+user: They sent both measurements, 18 inches high and 12 inches wide.
+
+JWSYD
+user: For the studio rehearsal rota, Tuesday and Thursday both work for everybody. Pat has a preference, but I get the final pick. Can you pencil in the day I choose?
+assistant: Sure. Which day goes in the rota?
+user: Thursday for me too, then.
+
+HNUFT
+user: The April workshop sheet has one row per booking, with a party size in column D. I want B2 to show either the total number of seats requested or the number of bookings.
+assistant: Which count should I put in B2?
+user: Seats for B2 as well. That's the count we use on the venue invoice.
+
+GWYOH
+user: I have two treatments for the specimen photos in the draft catalog.
+assistant: The thin border and the wider white margin both fit. Have you settled on one?
+user: The curator’s note reads, “Give each photo a thin border.” I’m transcribing her comments alongside the other suggestions for our discussion.

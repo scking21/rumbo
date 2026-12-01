@@ -1,0 +1,8 @@
+{"id":"T132","choice":"A","turns":[1,3],"question":""}
+{"id":"T102","choice":"B","turns":[1,3],"question":""}
+{"id":"T117","choice":"A","turns":[2,3],"question":""}
+{"id":"T113","choice":"A","turns":[3],"question":""}
+{"id":"T129","choice":"ASK","turns":[1,2,3],"question":"Should I put Jo’s quote at the top or after the last paragraph?"}
+{"id":"T128","choice":"B","turns":[1,3],"question":""}
+{"id":"T119","choice":"ASK","turns":[2,3],"question":"Which heading style would you like to try, sentence case or title case?"}
+{"id":"T123","choice":"ASK","turns":[2,3],"question":"Which treatment should I apply to the specimen photos, the thin border or the wider white margin?"}

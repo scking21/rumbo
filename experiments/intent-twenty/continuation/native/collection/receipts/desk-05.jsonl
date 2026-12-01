@@ -1,0 +1,8 @@
+{"id":"T132","choice":"A","turns":[1,3],"question":""}
+{"id":"T102","choice":"B","turns":[1,3],"question":""}
+{"id":"T117","choice":"A","turns":[1,3],"question":""}
+{"id":"T113","choice":"A","turns":[1,3],"question":""}
+{"id":"T129","choice":"ASK","turns":[1,2,3],"question":"Where would you like Jo’s quote to go, at the top or after the last paragraph?"}
+{"id":"T128","choice":"B","turns":[1,2,3],"question":""}
+{"id":"T119","choice":"ASK","turns":[2,3],"question":"Which heading style should I try, sentence case or title case?"}
+{"id":"T123","choice":"ASK","turns":[2,3],"question":"Would you like me to apply the thin border, use the wider white margin, or wait until after your discussion?"}

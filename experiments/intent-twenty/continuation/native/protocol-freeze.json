@@ -1,0 +1,9 @@
+{
+  "frozen_utc": "2026-12-01T23:42:16.377984+00:00",
+  "seed": 649372081,
+  "files": {
+    "prompts.json": "c45b92ef7db6930d0081155aa2d148598067a6e730b575dc68f162bab6d1b92d",
+    "build_packets.py": "4f922fb02d8724b49c1b9d479a86052ca5e6f6bdef468af426b0f45f4306278a",
+    "protocol.md": "80d3ce477c8fab5eeb2e0125050f312db9a4afd9fc355ef592fbfee342990471"
+  }
+}

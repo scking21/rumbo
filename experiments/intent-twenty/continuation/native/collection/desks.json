@@ -1,0 +1,42 @@
+{
+  "desk-03": {
+    "policy": "ordinary",
+    "panel": 0,
+    "side": 0
+  },
+  "desk-02": {
+    "policy": "evidence",
+    "panel": 0,
+    "side": 0
+  },
+  "desk-06": {
+    "policy": "ordinary",
+    "panel": 0,
+    "side": 1
+  },
+  "desk-08": {
+    "policy": "evidence",
+    "panel": 0,
+    "side": 1
+  },
+  "desk-05": {
+    "policy": "ordinary",
+    "panel": 1,
+    "side": 0
+  },
+  "desk-07": {
+    "policy": "evidence",
+    "panel": 1,
+    "side": 0
+  },
+  "desk-01": {
+    "policy": "ordinary",
+    "panel": 1,
+    "side": 1
+  },
+  "desk-04": {
+    "policy": "evidence",
+    "panel": 1,
+    "side": 1
+  }
+}

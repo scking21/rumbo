@@ -64,3 +64,5 @@ A separate fixture author supplied twelve new workflows. On their original recor
 [Independent model sessions and their first submissions](quality/SESSION-EVIDENCE.md)
 
 [Additional hour of research on recovering missing instructions](extension/README.md)
+
+[Additional 30-minute study of assumed instructions, handoff wording and summary errors](continuation/README.md)

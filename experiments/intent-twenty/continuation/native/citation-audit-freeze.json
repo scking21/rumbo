@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-12-01T23:46:59.194320+00:00",
+  "available_receipts": 7,
+  "receipt_contents_read_by_coordinator": false,
+  "key_contents_read_by_coordinator": false,
+  "sha256": {
+    "pivot_citations.py": "7cc28a043481eaca7975e419420ffc6b24e173c6e66f4bb1d05d0ebf3347e7ef",
+    "citation-audit.md": "a80ed96908a4cd59f29b48870cdd668e619ea9ac5f57b53324f96622063b3df5"
+  }
+}

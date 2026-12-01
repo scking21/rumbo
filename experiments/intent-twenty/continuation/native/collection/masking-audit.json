@@ -1,0 +1,122 @@
+{
+  "recorded_utc": "2026-12-01T23:44:26.661354+00:00",
+  "records": 64,
+  "cases": 32,
+  "families": 16,
+  "packets": {
+    "desk-01": {
+      "origins": {
+        "a": 4,
+        "b": 4
+      },
+      "distinct_families": 8,
+      "options_reversed": 4,
+      "first_half_origins": {
+        "a": 2,
+        "b": 2
+      }
+    },
+    "desk-02": {
+      "origins": {
+        "b": 4,
+        "a": 4
+      },
+      "distinct_families": 8,
+      "options_reversed": 4,
+      "first_half_origins": {
+        "b": 2,
+        "a": 2
+      }
+    },
+    "desk-03": {
+      "origins": {
+        "b": 4,
+        "a": 4
+      },
+      "distinct_families": 8,
+      "options_reversed": 4,
+      "first_half_origins": {
+        "b": 2,
+        "a": 2
+      }
+    },
+    "desk-04": {
+      "origins": {
+        "a": 4,
+        "b": 4
+      },
+      "distinct_families": 8,
+      "options_reversed": 4,
+      "first_half_origins": {
+        "a": 2,
+        "b": 2
+      }
+    },
+    "desk-05": {
+      "origins": {
+        "b": 4,
+        "a": 4
+      },
+      "distinct_families": 8,
+      "options_reversed": 4,
+      "first_half_origins": {
+        "b": 2,
+        "a": 2
+      }
+    },
+    "desk-06": {
+      "origins": {
+        "b": 4,
+        "a": 4
+      },
+      "distinct_families": 8,
+      "options_reversed": 4,
+      "first_half_origins": {
+        "b": 2,
+        "a": 2
+      }
+    },
+    "desk-07": {
+      "origins": {
+        "b": 4,
+        "a": 4
+      },
+      "distinct_families": 8,
+      "options_reversed": 4,
+      "first_half_origins": {
+        "b": 2,
+        "a": 2
+      }
+    },
+    "desk-08": {
+      "origins": {
+        "b": 4,
+        "a": 4
+      },
+      "distinct_families": 8,
+      "options_reversed": 4,
+      "first_half_origins": {
+        "b": 2,
+        "a": 2
+      }
+    }
+  },
+  "paired_identity_checked": [
+    [
+      "desk-03",
+      "desk-02"
+    ],
+    [
+      "desk-06",
+      "desk-08"
+    ],
+    [
+      "desk-05",
+      "desk-07"
+    ],
+    [
+      "desk-01",
+      "desk-04"
+    ]
+  ]
+}
