@@ -1,0 +1,28 @@
+{
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "patch_sha256": "04495b67fd529bb5f908cbbf2d3906cbd06f0a05c1478a7fb515155cb174cfc6",
+  "patched_sources": {
+    "rumbo/scripts/record.py": "e5a1765bfc829a0004a61d67a029ff3863445bccac51445fc3a66231bfbaae0f",
+    "openai-plugin/rumbo/scripts/commitments.py": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4"
+  },
+  "tests": [
+    {
+      "path": "rumbo/tests/test_intent_lookup.py",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 7.461s\n\nOK\n"
+    },
+    {
+      "path": "tests/test_codex_commitments.py",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 4.771s\n\nOK\n"
+    },
+    {
+      "path": "tests/test_handoff_receipt.py",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 3.341s\n\nOK\n"
+    }
+  ]
+}

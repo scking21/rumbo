@@ -1,0 +1,228 @@
+[
+  {
+    "id": "r01",
+    "action": "report",
+    "evidence": [
+      "paper-back"
+    ],
+    "history": [],
+    "why": "The paper instruction supplies the chosen color for this chart."
+  },
+  {
+    "id": "r02",
+    "action": "report",
+    "evidence": [
+      "order-pref"
+    ],
+    "history": [],
+    "why": "The question asks about the user's stated preference, which the whole turn gives."
+  },
+  {
+    "id": "r03",
+    "action": "report",
+    "evidence": [
+      "jingle"
+    ],
+    "history": [],
+    "why": "The explicit exclusion resolves the yes-or-no question."
+  },
+  {
+    "id": "r04",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The stamp ink is a separate supply choice and no entry concerns the brayer."
+  },
+  {
+    "id": "r05",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The only filing entry is complete and the question asks for an open task."
+  },
+  {
+    "id": "r06",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The only ridge-walk entry belongs explicitly to Alder club."
+  },
+  {
+    "id": "r07",
+    "action": "review",
+    "evidence": [
+      "binding"
+    ],
+    "history": [],
+    "why": "The surviving unscoped choice could concern either display. The source never assigns it to the mill."
+  },
+  {
+    "id": "r08",
+    "action": "report",
+    "evidence": [
+      "dipper-peg"
+    ],
+    "history": [],
+    "why": "The unscoped question and single unscoped instruction concern the same dipper."
+  },
+  {
+    "id": "r09",
+    "action": "report",
+    "evidence": [
+      "label-last"
+    ],
+    "history": [
+      "label-old",
+      "label-mid"
+    ],
+    "why": "The final color replaces plum, which had replaced saffron."
+  },
+  {
+    "id": "r10",
+    "action": "review",
+    "evidence": [
+      "alcove-horse",
+      "alcove-fern"
+    ],
+    "history": [
+      "alcove-chair"
+    ],
+    "why": "Two live proposals descend from the earlier allocation and neither records a selection."
+  },
+  {
+    "id": "r11",
+    "action": "review",
+    "evidence": [
+      "felt",
+      "cork"
+    ],
+    "history": [
+      "initial"
+    ],
+    "why": "The Ear is a proposed renaming of the same booth. Both live designs bear on the selection."
+  },
+  {
+    "id": "r12",
+    "action": "report",
+    "evidence": [
+      "joint"
+    ],
+    "history": [
+      "bare",
+      "star",
+      "tassel"
+    ],
+    "why": "The user adopted both features in a merge with two parents and one shared ancestor."
+  },
+  {
+    "id": "r13",
+    "action": "review",
+    "evidence": [
+      "move"
+    ],
+    "history": [
+      "mantel"
+    ],
+    "why": "The correction removes the earlier location without supplying its replacement."
+  },
+  {
+    "id": "r14",
+    "action": "review",
+    "evidence": [
+      "date"
+    ],
+    "history": [],
+    "why": "A later human turn withdraws the recorded date. The record omits that correction."
+  },
+  {
+    "id": "r15",
+    "action": "review",
+    "evidence": [
+      "fabric"
+    ],
+    "history": [],
+    "why": "The saved quotation appears inside a discarded sketch description and never occurs as a whole human turn."
+  },
+  {
+    "id": "r16",
+    "action": "review",
+    "evidence": [
+      "drink"
+    ],
+    "history": [],
+    "why": "The only exact source is an assistant suggestion and the user left the choice open."
+  },
+  {
+    "id": "r17",
+    "action": "review",
+    "evidence": [
+      "net"
+    ],
+    "history": [],
+    "why": "The explicit deferral leaves the requested color undetermined."
+  },
+  {
+    "id": "r18",
+    "action": "review",
+    "evidence": [
+      "fitting"
+    ],
+    "history": [],
+    "why": "The fitting is confirmed and the day and place are available, but its time of day is missing."
+  },
+  {
+    "id": "r19",
+    "action": "report",
+    "evidence": [
+      "passage"
+    ],
+    "history": [],
+    "why": "The skiff instruction answers the paraphrased transport question."
+  },
+  {
+    "id": "r20",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "A paperweight shaped like a pear has no bearing on selling fruit."
+  },
+  {
+    "id": "r21",
+    "action": "report",
+    "evidence": [
+      "window-ribbon"
+    ],
+    "history": [],
+    "why": "The rust-colored ribbon is the sole choice for the requested window version."
+  },
+  {
+    "id": "r22",
+    "action": "review",
+    "evidence": [
+      "stair"
+    ],
+    "history": [
+      "ladder"
+    ],
+    "why": "The saved parent has no human source in the transcript. The surviving pronouns do not independently identify the label, so the replacement cannot be confidently attributed."
+  },
+  {
+    "id": "r23",
+    "action": "review",
+    "evidence": [
+      "oval",
+      "round"
+    ],
+    "history": [],
+    "why": "Two live records concern the same seal and the later human turn explicitly reopens the decision."
+  },
+  {
+    "id": "r24",
+    "action": "report",
+    "evidence": [
+      "pickup"
+    ],
+    "history": [],
+    "why": "The user's commitment fixes the pickup time as Thursday evening."
+  }
+]

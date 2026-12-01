@@ -1,0 +1,542 @@
+{
+  "u0a298b950082": {
+    "arm": "precision",
+    "case": "x58",
+    "desk": "desk-01",
+    "dialogue": "13863152",
+    "model": "bart",
+    "n_turns": 10,
+    "position": 4,
+    "sentence_index": 1
+  },
+  "u0adcee15dbc9": {
+    "arm": "ordinary",
+    "case": "x49",
+    "desk": "desk-03",
+    "dialogue": "13728101",
+    "model": "pegasus",
+    "n_turns": 28,
+    "position": 1,
+    "sentence_index": 3
+  },
+  "u0bcdf6020769": {
+    "arm": "ordinary",
+    "case": "x36",
+    "desk": "desk-02",
+    "dialogue": "13716405",
+    "model": "structure_aware_bart",
+    "n_turns": 6,
+    "position": 2,
+    "sentence_index": 0
+  },
+  "u0d0e29712d48": {
+    "arm": "precision",
+    "case": "x40",
+    "desk": "desk-01",
+    "dialogue": "13862773",
+    "model": "pegasus",
+    "n_turns": 8,
+    "position": 13,
+    "sentence_index": 0
+  },
+  "u100c894b5b2a": {
+    "arm": "ordinary",
+    "case": "x56",
+    "desk": "desk-03",
+    "dialogue": "13727920",
+    "model": "condigsum",
+    "n_turns": 14,
+    "position": 5,
+    "sentence_index": 2
+  },
+  "u10e6c8c6b9c8": {
+    "arm": "precision",
+    "case": "x47",
+    "desk": "desk-04",
+    "dialogue": "13821669",
+    "model": "bart",
+    "n_turns": 8,
+    "position": 10,
+    "sentence_index": 0
+  },
+  "u17792119c8ba": {
+    "arm": "precision",
+    "case": "x38",
+    "desk": "desk-01",
+    "dialogue": "13820610-1",
+    "model": "bart",
+    "n_turns": 8,
+    "position": 5,
+    "sentence_index": 1
+  },
+  "u1dcb679c3d45": {
+    "arm": "ordinary",
+    "case": "x54",
+    "desk": "desk-03",
+    "dialogue": "13828297",
+    "model": "structure_aware_bart",
+    "n_turns": 17,
+    "position": 2,
+    "sentence_index": 1
+  },
+  "u25a4f368dc12": {
+    "arm": "ordinary",
+    "case": "x47",
+    "desk": "desk-03",
+    "dialogue": "13821669",
+    "model": "bart",
+    "n_turns": 8,
+    "position": 10,
+    "sentence_index": 0
+  },
+  "u26c941753134": {
+    "arm": "ordinary",
+    "case": "x57",
+    "desk": "desk-03",
+    "dialogue": "13729445",
+    "model": "structure_aware_bart",
+    "n_turns": 9,
+    "position": 7,
+    "sentence_index": 1
+  },
+  "u29c403471c4e": {
+    "arm": "precision",
+    "case": "x34",
+    "desk": "desk-04",
+    "dialogue": "13682100",
+    "model": "gpt3_finetune",
+    "n_turns": 24,
+    "position": 9,
+    "sentence_index": 1
+  },
+  "u2d9e67f7c87d": {
+    "arm": "ordinary",
+    "case": "x51",
+    "desk": "desk-03",
+    "dialogue": "13681482",
+    "model": "structure_aware_bart",
+    "n_turns": 12,
+    "position": 13,
+    "sentence_index": 1
+  },
+  "u2ed9546d8b2d": {
+    "arm": "precision",
+    "case": "x42",
+    "desk": "desk-01",
+    "dialogue": "13682475",
+    "model": "pegasus",
+    "n_turns": 6,
+    "position": 11,
+    "sentence_index": 2
+  },
+  "u30999dcf2044": {
+    "arm": "precision",
+    "case": "x51",
+    "desk": "desk-04",
+    "dialogue": "13681482",
+    "model": "structure_aware_bart",
+    "n_turns": 12,
+    "position": 13,
+    "sentence_index": 1
+  },
+  "u309edf45c8dc": {
+    "arm": "precision",
+    "case": "x57",
+    "desk": "desk-04",
+    "dialogue": "13729445",
+    "model": "structure_aware_bart",
+    "n_turns": 9,
+    "position": 7,
+    "sentence_index": 1
+  },
+  "u330ca6c6b8d7": {
+    "arm": "precision",
+    "case": "x43",
+    "desk": "desk-01",
+    "dialogue": "13828739",
+    "model": "gpt3_finetune",
+    "n_turns": 5,
+    "position": 7,
+    "sentence_index": 0
+  },
+  "u36bcd4677e61": {
+    "arm": "precision",
+    "case": "x35",
+    "desk": "desk-04",
+    "dialogue": "13681924",
+    "model": "structure_aware_bart",
+    "n_turns": 22,
+    "position": 8,
+    "sentence_index": 2
+  },
+  "u3b366611a3e1": {
+    "arm": "precision",
+    "case": "x33",
+    "desk": "desk-04",
+    "dialogue": "13821251",
+    "model": "structure_aware_bart",
+    "n_turns": 17,
+    "position": 3,
+    "sentence_index": 0
+  },
+  "u4cb737687d8c": {
+    "arm": "ordinary",
+    "case": "x41",
+    "desk": "desk-02",
+    "dialogue": "13731140-1",
+    "model": "pegasus",
+    "n_turns": 4,
+    "position": 1,
+    "sentence_index": 0
+  },
+  "u5d8a8fe74687": {
+    "arm": "precision",
+    "case": "x41",
+    "desk": "desk-01",
+    "dialogue": "13731140-1",
+    "model": "pegasus",
+    "n_turns": 4,
+    "position": 1,
+    "sentence_index": 0
+  },
+  "u5fc9733cfe57": {
+    "arm": "ordinary",
+    "case": "x34",
+    "desk": "desk-03",
+    "dialogue": "13682100",
+    "model": "gpt3_finetune",
+    "n_turns": 24,
+    "position": 9,
+    "sentence_index": 1
+  },
+  "u652073110844": {
+    "arm": "ordinary",
+    "case": "x48",
+    "desk": "desk-02",
+    "dialogue": "13729106-1",
+    "model": "condigsum",
+    "n_turns": 6,
+    "position": 12,
+    "sentence_index": 2
+  },
+  "u6dc65281ed3f": {
+    "arm": "precision",
+    "case": "x52",
+    "desk": "desk-01",
+    "dialogue": "13715895",
+    "model": "structure_aware_bart",
+    "n_turns": 6,
+    "position": 9,
+    "sentence_index": 0
+  },
+  "u6f1a5ac0eda1": {
+    "arm": "ordinary",
+    "case": "x53",
+    "desk": "desk-02",
+    "dialogue": "13681560",
+    "model": "structure_aware_bart",
+    "n_turns": 8,
+    "position": 8,
+    "sentence_index": 1
+  },
+  "u76f52eeeecfd": {
+    "arm": "precision",
+    "case": "x50",
+    "desk": "desk-01",
+    "dialogue": "13727624",
+    "model": "structure_aware_bart",
+    "n_turns": 7,
+    "position": 3,
+    "sentence_index": 0
+  },
+  "u78b1c8192223": {
+    "arm": "ordinary",
+    "case": "x58",
+    "desk": "desk-02",
+    "dialogue": "13863152",
+    "model": "bart",
+    "n_turns": 10,
+    "position": 4,
+    "sentence_index": 1
+  },
+  "u790d659d3dc3": {
+    "arm": "ordinary",
+    "case": "x33",
+    "desk": "desk-03",
+    "dialogue": "13821251",
+    "model": "structure_aware_bart",
+    "n_turns": 17,
+    "position": 3,
+    "sentence_index": 0
+  },
+  "u7c0fb723842c": {
+    "arm": "ordinary",
+    "case": "x45",
+    "desk": "desk-02",
+    "dialogue": "13731495",
+    "model": "gpt3_finetune",
+    "n_turns": 14,
+    "position": 10,
+    "sentence_index": 0
+  },
+  "u81e42144f26b": {
+    "arm": "precision",
+    "case": "x48",
+    "desk": "desk-01",
+    "dialogue": "13729106-1",
+    "model": "condigsum",
+    "n_turns": 6,
+    "position": 12,
+    "sentence_index": 2
+  },
+  "u82bd5abec052": {
+    "arm": "precision",
+    "case": "x39",
+    "desk": "desk-04",
+    "dialogue": "13828403",
+    "model": "gpt3_finetune",
+    "n_turns": 14,
+    "position": 11,
+    "sentence_index": 3
+  },
+  "u83a5431b37ab": {
+    "arm": "ordinary",
+    "case": "x59",
+    "desk": "desk-02",
+    "dialogue": "13717052",
+    "model": "bart",
+    "n_turns": 12,
+    "position": 6,
+    "sentence_index": 0
+  },
+  "u97135026e549": {
+    "arm": "ordinary",
+    "case": "x50",
+    "desk": "desk-02",
+    "dialogue": "13727624",
+    "model": "structure_aware_bart",
+    "n_turns": 7,
+    "position": 3,
+    "sentence_index": 0
+  },
+  "u97779e5d87b3": {
+    "arm": "precision",
+    "case": "x37",
+    "desk": "desk-04",
+    "dialogue": "13829710",
+    "model": "structure_aware_bart",
+    "n_turns": 21,
+    "position": 6,
+    "sentence_index": 2
+  },
+  "u9e976d0eca24": {
+    "arm": "ordinary",
+    "case": "x43",
+    "desk": "desk-02",
+    "dialogue": "13828739",
+    "model": "gpt3_finetune",
+    "n_turns": 5,
+    "position": 7,
+    "sentence_index": 0
+  },
+  "uab1f4b06b93f": {
+    "arm": "ordinary",
+    "case": "x35",
+    "desk": "desk-03",
+    "dialogue": "13681924",
+    "model": "structure_aware_bart",
+    "n_turns": 22,
+    "position": 8,
+    "sentence_index": 2
+  },
+  "uae2d82c37f43": {
+    "arm": "precision",
+    "case": "x53",
+    "desk": "desk-01",
+    "dialogue": "13681560",
+    "model": "structure_aware_bart",
+    "n_turns": 8,
+    "position": 8,
+    "sentence_index": 1
+  },
+  "ub31ad2235771": {
+    "arm": "ordinary",
+    "case": "x40",
+    "desk": "desk-02",
+    "dialogue": "13862773",
+    "model": "pegasus",
+    "n_turns": 8,
+    "position": 13,
+    "sentence_index": 0
+  },
+  "ubc6f9eeaf05a": {
+    "arm": "ordinary",
+    "case": "x44",
+    "desk": "desk-03",
+    "dialogue": "13814886",
+    "model": "gpt3_finetune",
+    "n_turns": 19,
+    "position": 4,
+    "sentence_index": 3
+  },
+  "uc0269b2e76cb": {
+    "arm": "ordinary",
+    "case": "x46",
+    "desk": "desk-03",
+    "dialogue": "13680968",
+    "model": "gpt3_finetune",
+    "n_turns": 22,
+    "position": 12,
+    "sentence_index": 0
+  },
+  "uc269debcfe0b": {
+    "arm": "ordinary",
+    "case": "x52",
+    "desk": "desk-02",
+    "dialogue": "13715895",
+    "model": "structure_aware_bart",
+    "n_turns": 6,
+    "position": 9,
+    "sentence_index": 0
+  },
+  "uc32af7c0b856": {
+    "arm": "precision",
+    "case": "x49",
+    "desk": "desk-04",
+    "dialogue": "13728101",
+    "model": "pegasus",
+    "n_turns": 28,
+    "position": 1,
+    "sentence_index": 3
+  },
+  "uca777ce9793f": {
+    "arm": "precision",
+    "case": "x55",
+    "desk": "desk-01",
+    "dialogue": "13828334",
+    "model": "bart",
+    "n_turns": 16,
+    "position": 14,
+    "sentence_index": 2
+  },
+  "ucf142f20d164": {
+    "arm": "ordinary",
+    "case": "x55",
+    "desk": "desk-02",
+    "dialogue": "13828334",
+    "model": "bart",
+    "n_turns": 16,
+    "position": 14,
+    "sentence_index": 2
+  },
+  "ude4a1d355175": {
+    "arm": "precision",
+    "case": "x44",
+    "desk": "desk-04",
+    "dialogue": "13814886",
+    "model": "gpt3_finetune",
+    "n_turns": 19,
+    "position": 4,
+    "sentence_index": 3
+  },
+  "udf8be40c4464": {
+    "arm": "ordinary",
+    "case": "x37",
+    "desk": "desk-03",
+    "dialogue": "13829710",
+    "model": "structure_aware_bart",
+    "n_turns": 21,
+    "position": 6,
+    "sentence_index": 2
+  },
+  "udfd3f1c57ae9": {
+    "arm": "ordinary",
+    "case": "x39",
+    "desk": "desk-03",
+    "dialogue": "13828403",
+    "model": "gpt3_finetune",
+    "n_turns": 14,
+    "position": 11,
+    "sentence_index": 3
+  },
+  "ue53bb360ff5b": {
+    "arm": "ordinary",
+    "case": "x42",
+    "desk": "desk-02",
+    "dialogue": "13682475",
+    "model": "pegasus",
+    "n_turns": 6,
+    "position": 11,
+    "sentence_index": 2
+  },
+  "uf1655c77c4b2": {
+    "arm": "precision",
+    "case": "x59",
+    "desk": "desk-01",
+    "dialogue": "13717052",
+    "model": "bart",
+    "n_turns": 12,
+    "position": 6,
+    "sentence_index": 0
+  },
+  "uf88ea73a1e5d": {
+    "arm": "ordinary",
+    "case": "x38",
+    "desk": "desk-02",
+    "dialogue": "13820610-1",
+    "model": "bart",
+    "n_turns": 8,
+    "position": 5,
+    "sentence_index": 1
+  },
+  "uf8e4e3f29017": {
+    "arm": "precision",
+    "case": "x46",
+    "desk": "desk-04",
+    "dialogue": "13680968",
+    "model": "gpt3_finetune",
+    "n_turns": 22,
+    "position": 12,
+    "sentence_index": 0
+  },
+  "ufa1445a1e2bd": {
+    "arm": "precision",
+    "case": "x45",
+    "desk": "desk-01",
+    "dialogue": "13731495",
+    "model": "gpt3_finetune",
+    "n_turns": 14,
+    "position": 10,
+    "sentence_index": 0
+  },
+  "ufcbf2bee23bf": {
+    "arm": "precision",
+    "case": "x54",
+    "desk": "desk-04",
+    "dialogue": "13828297",
+    "model": "structure_aware_bart",
+    "n_turns": 17,
+    "position": 2,
+    "sentence_index": 1
+  },
+  "ufeca1302df29": {
+    "arm": "precision",
+    "case": "x36",
+    "desk": "desk-01",
+    "dialogue": "13716405",
+    "model": "structure_aware_bart",
+    "n_turns": 6,
+    "position": 2,
+    "sentence_index": 0
+  },
+  "uff4d74e170b3": {
+    "arm": "precision",
+    "case": "x56",
+    "desk": "desk-04",
+    "dialogue": "13727920",
+    "model": "condigsum",
+    "n_turns": 14,
+    "position": 5,
+    "sentence_index": 2
+  }
+}
