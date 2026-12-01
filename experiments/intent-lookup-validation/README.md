@@ -87,7 +87,7 @@ From the repository root, replay both versions with Python 3.9 or later.
 
 ```sh
 baseline_dir=$(mktemp -d)
-git show e570afc4fe91b812fe5b8b3b50de0b1946dea73d:rumbo/scripts/record.py > "$baseline_dir/record.py"
+git show 33e4da4068c4a71cf58c879240cd188bbf48e7ea:rumbo/scripts/record.py > "$baseline_dir/record.py"
 python3 experiments/intent-lookup-validation/former_titles.py \
   --baseline "$baseline_dir/record.py" --candidate rumbo/scripts/record.py
 ```
