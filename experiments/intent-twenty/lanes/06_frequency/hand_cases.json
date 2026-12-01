@@ -1,0 +1,271 @@
+[
+  {
+    "family": "fortnight_leap",
+    "case": {
+      "request": "Due dates every two weeks, anchored on 2024-02-15.",
+      "window": [
+        "2024-02-15",
+        "2024-03-15"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-15",
+        "2024-02-29",
+        "2024-03-14"
+      ]
+    }
+  },
+  {
+    "family": "four_week_clock",
+    "case": {
+      "request": "Read the ledger every four weeks starting on 2024-01-31.",
+      "window": [
+        "2024-02-01",
+        "2024-04-01"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-28",
+        "2024-03-27"
+      ]
+    }
+  },
+  {
+    "family": "month_clock",
+    "case": {
+      "request": "Read the ledger on day 31 of each month. Use month end in a shorter month.",
+      "window": [
+        "2024-02-01",
+        "2024-04-01"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-29",
+        "2024-03-31"
+      ]
+    }
+  },
+  {
+    "family": "missing_month_day",
+    "case": {
+      "request": "Archive on day 31 of each month and omit months without that date.",
+      "window": [
+        "2023-12-30",
+        "2024-04-01"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2023-12-31",
+        "2024-01-31",
+        "2024-03-31"
+      ]
+    }
+  },
+  {
+    "family": "history_with_noise",
+    "case": {
+      "request": "Send on alternating Thursdays.",
+      "window": [
+        "2024-02-01",
+        "2024-02-29"
+      ],
+      "history": [
+        {
+          "type": "due",
+          "date": "2024-01-18"
+        },
+        {
+          "type": "completed",
+          "date": "2024-01-24"
+        }
+      ]
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-01",
+        "2024-02-15",
+        "2024-02-29"
+      ]
+    }
+  },
+  {
+    "family": "unknown_phase",
+    "case": {
+      "request": "Send on alternating Thursdays.",
+      "window": [
+        "2024-02-01",
+        "2024-02-29"
+      ],
+      "history": [
+        {
+          "type": "completed",
+          "date": "2024-01-18"
+        }
+      ]
+    },
+    "gold": {
+      "action": "clarify"
+    }
+  },
+  {
+    "family": "exception_before_anchor",
+    "case": {
+      "request": "Skip 2024-02-15. Repeat fortnightly starting on 2024-02-01; through 2024-02-29 inclusive.",
+      "window": [
+        "2024-02-01",
+        "2024-03-31"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-01",
+        "2024-02-29"
+      ]
+    }
+  },
+  {
+    "family": "count_after_skip",
+    "case": {
+      "request": "List only the first 2 remaining dates in this window; every two weeks, starting on 2024-02-01; skip 2024-02-01.",
+      "window": [
+        "2024-02-01",
+        "2024-04-01"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-15",
+        "2024-02-29"
+      ]
+    }
+  },
+  {
+    "family": "phase_reset",
+    "case": {
+      "request": "Repeat fortnightly anchored on 2024-02-01; move 2024-02-15 to 2024-02-20 and restart the cycle there.",
+      "window": [
+        "2024-02-01",
+        "2024-03-15"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-01",
+        "2024-02-20",
+        "2024-03-05"
+      ]
+    }
+  },
+  {
+    "family": "exclusive",
+    "case": {
+      "request": "Stop before 2024-03-14. Repeat every two weeks starting on 2024-02-01.",
+      "window": [
+        "2024-02-01",
+        "2024-03-14"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-01",
+        "2024-02-15",
+        "2024-02-29"
+      ]
+    }
+  },
+  {
+    "family": "penultimate_workday",
+    "case": {
+      "request": "On the second to last working day of each month; working days are Monday to Friday, including holidays.",
+      "window": [
+        "2024-02-01",
+        "2024-03-31"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-28",
+        "2024-03-28"
+      ]
+    }
+  },
+  {
+    "family": "fourth_friday",
+    "case": {
+      "request": "Inventory on the fourth Friday of each month.",
+      "window": [
+        "2024-02-01",
+        "2024-03-31"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-23",
+        "2024-03-22"
+      ]
+    }
+  },
+  {
+    "family": "last_tuesday",
+    "case": {
+      "request": "Inspect on the last Tuesday of each month.",
+      "window": [
+        "2024-02-01",
+        "2024-03-31"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-27",
+        "2024-03-26"
+      ]
+    }
+  },
+  {
+    "family": "one_off_shift",
+    "case": {
+      "request": "Repeat fortnightly starting on 2024-02-01; move 2024-02-15 to 2024-02-20 for that occurrence only.",
+      "window": [
+        "2024-02-01",
+        "2024-03-15"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-01",
+        "2024-02-20",
+        "2024-02-29",
+        "2024-03-14"
+      ]
+    }
+  }
+]

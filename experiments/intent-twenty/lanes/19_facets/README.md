@@ -1,0 +1,17 @@
+# Keeping search filters on the same child record
+
+Authored by the nested-facets research agent for lane 19. A traveler asking for bike space and level boarding on one train leg should receive an itinerary only if one leg offers both. A traveler willing to change legs can accept a wider set. The same question arises when selecting hotels by room amenities and courses by section offerings.
+
+Both deterministic Python policies recognize the same catalog aliases, read scope expressions in order, and can ask for clarification when the user explicitly requests it. The comparator builds an inverted index from each feature to listing IDs and intersects the resulting sets. The candidate indexes pairs of listing ID and child position for local requests. It projects to listing IDs after intersection and uses listing postings when the request explicitly permits distributing the features. The interface convention for unqualified requests is same-child matching.
+
+Each generated catalog contains four to eight listings. Most families contain a listing with all requested features on one child and another with the features spread across children. Additional children introduce irrelevant amenities, missing properties, duplicates across children, and empty listings. Three domains, synonyms, one to three requested features, varied scope wording, and corrections change the public evidence. Inputs fit in memory. A separate oracle reads the generator's intended features and scope and scans the actual rows with existential quantification. It never parses the question or uses the predictors' postings. Scoring requires exact equality of the sorted listing IDs or the requested clarification action.
+
+## Development results
+
+Run `python -B evaluate.py` in this directory. Seeds 0–1799 give 200 trials per family. The flattened policy passed 1,299 of 1,800 and the candidate passed 1,600. The candidate corrected 501 errors. It introduced 200 on unfamiliar idiomatic permission to combine features across children. Both passed the other 1,099. Both policies passed every single-feature, absent-match, split-free catalog, explicit distribution and explicit clarification case. The candidate passed all 200 corrections, compared with 99 for the baseline. Nine manually specified queries and answers on an independently written rail catalog scored 7/9 and 8/9 respectively.
+
+A local lookup timing on these same 1,800 materialized inputs gave roughly 48,195 queries/s for the flattened policy and 45,858 for the candidate. Each rate divides the common batch size by its median duration over eight batches, alternating method order. Both methods build their temporary postings within each timed query. This measures one run on small in-memory records. Machine load, persistent indexes, storage costs, and large collections can change the result.
+
+## Limits
+
+The catalog vocabulary is finite and the generator deliberately balances the nine families. The rates do not estimate a production query distribution. The query reader assumes all recognized amenities are required and a single scope applies to all of them. Mixed scope, forbidden features, ranking and multilevel nesting are outside this experiment. Its finite scope vocabulary misses idioms such as “the others can cover the rest.” The clarification cases expressly request a question. They do not measure how well a system detects unexpressed uncertainty.
