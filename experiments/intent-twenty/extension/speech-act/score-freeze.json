@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-01T22:32:21.890877+00:00",
+  "score_file": "scores.json",
+  "sha256": "c4a8f77f2838c1a52dd3401fe3dbf515988cf510cc3eb7b8dee56b3f87f0d1fa",
+  "rows_hand": 24,
+  "rows_generated": 14400,
+  "known_probe_variants": 2
+}

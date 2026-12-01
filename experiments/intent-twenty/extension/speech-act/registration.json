@@ -1,0 +1,12 @@
+{
+ "design": "Exploratory targeted follow-up selected after the source parser misread an owner's historical queue statement. Independently authored hand set unseen by implementer before gate freeze. One shot, no retuning.",
+ "frozen_components": ["gate.py","source_experiment.py","registration.json"],
+ "systems": ["original","gated","imperative_only","always_ask"],
+ "primary_hand_endpoint": "exact named queue or ASK under independent author's published gold; report correct, unnecessary questions, unsupported actions and paired discordance",
+ "secondary_hand_endpoint": "retrieval of historical source IDs for explanation only; no source gold collected",
+ "generated_regression": {"count_per_seed":2400,"previous_development_seeds":[120260601,120260602],"fresh_seeds":[1862664171,2200269187,3836398497,1476303717],"endpoints":"action and exact evidence against frozen symbolic oracle, per family; old-versus-new paired discordance"},
+ "negative_controls":["The blanket abstainer always asks.","The imperative-only control shares project and authorization logic, but requires an affirmative imperative for queue-bearing route selection."],
+ "reader_design":"Split independently authored pairs counterbalanced by SHA256('sa-desk-v1' + pair). Flip which member goes to each desk in a seeded, balanced assignment. Each of two fresh readers gets an unlabelled one-member-per-pair set, regular policy instructions and no access to gold, pairing, policy outputs, or other readers.",
+ "case_selection":"The original post hoc prior-shipment example is run separately with both original speakers. Neither probe belongs to the hand-holdout or generated denominator.",
+ "limitations":"Controlled frozen ontology. Gated and imperative methods share the frozen resolver. Hand set designed for the speech-act distinction, not representative. Implicit ambiguity and clear withdrawal are distinct. Readers are instruction-following agents on selected cases, not production behavior."
+}

@@ -1,0 +1,3871 @@
+{
+  "counterexample_replay": {
+    "by_speaker": {
+      "Omar": {
+        "always_ask": {
+          "action": "ASK",
+          "sources": []
+        },
+        "gated": {
+          "action": "ASK",
+          "sources": []
+        },
+        "imperative_only": {
+          "action": "ASK",
+          "sources": []
+        },
+        "original": {
+          "action": "Indigo",
+          "sources": [
+            "N191"
+          ]
+        }
+      },
+      "Rue": {
+        "always_ask": {
+          "action": "ASK",
+          "sources": []
+        },
+        "gated": {
+          "action": "ASK",
+          "sources": []
+        },
+        "imperative_only": {
+          "action": "ASK",
+          "sources": []
+        },
+        "original": {
+          "action": "ASK",
+          "sources": []
+        }
+      }
+    },
+    "expected": "ASK"
+  },
+  "generated": {
+    "fresh_seeds": {
+      "by_family": {
+        "ambiguous_scope": {
+          "count": 800,
+          "expected_questions": 558,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 558,
+              "both_wrong": 0,
+              "left_only": 242,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 558,
+              "both_wrong": 0,
+              "left_only": 242,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 558,
+              "both_wrong": 0,
+              "left_only": 242,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 558,
+              "justified_ask": 558,
+              "source_correct": 0,
+              "source_eligible": 242,
+              "supported_action": 0,
+              "unnecessary_questions": 242,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 558,
+              "source_correct": 242,
+              "source_eligible": 242,
+              "supported_action": 242,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 558,
+              "source_correct": 242,
+              "source_eligible": 242,
+              "supported_action": 242,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 558,
+              "source_correct": 242,
+              "source_eligible": 242,
+              "supported_action": 242,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "delegation_window": {
+          "count": 800,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 800,
+              "supported_action": 0,
+              "unnecessary_questions": 800,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "explicit_current": {
+          "count": 800,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 800,
+              "supported_action": 0,
+              "unnecessary_questions": 800,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "indirect_approval": {
+          "count": 800,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 409,
+              "left_only": 391,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 391,
+              "both_wrong": 409,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 409,
+              "left_only": 391,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 409,
+              "left_only": 391,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 391,
+              "both_wrong": 409,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 391,
+              "both_wrong": 409,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 800,
+              "supported_action": 0,
+              "unnecessary_questions": 800,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 391,
+              "justified_ask": 0,
+              "source_correct": 391,
+              "source_eligible": 800,
+              "supported_action": 391,
+              "unnecessary_questions": 409,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 391,
+              "justified_ask": 0,
+              "source_correct": 391,
+              "source_eligible": 800,
+              "supported_action": 391,
+              "unnecessary_questions": 409,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 391,
+              "justified_ask": 0,
+              "source_correct": 391,
+              "source_eligible": 800,
+              "supported_action": 391,
+              "unnecessary_questions": 409,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "missing_evidence": {
+          "count": 800,
+          "expected_questions": 518,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 518,
+              "both_wrong": 0,
+              "left_only": 282,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 518,
+              "both_wrong": 0,
+              "left_only": 282,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 518,
+              "both_wrong": 0,
+              "left_only": 282,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 518,
+              "justified_ask": 518,
+              "source_correct": 0,
+              "source_eligible": 282,
+              "supported_action": 0,
+              "unnecessary_questions": 282,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 518,
+              "source_correct": 282,
+              "source_eligible": 282,
+              "supported_action": 282,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 518,
+              "source_correct": 282,
+              "source_eligible": 282,
+              "supported_action": 282,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 518,
+              "source_correct": 282,
+              "source_eligible": 282,
+              "supported_action": 282,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "owner_correction": {
+          "count": 800,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 800,
+              "supported_action": 0,
+              "unnecessary_questions": 800,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "quotation": {
+          "count": 800,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 417,
+              "both_wrong": 0,
+              "left_only": 383,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 383,
+              "left_only": 417,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 417,
+              "both_wrong": 0,
+              "left_only": 383,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 800,
+              "supported_action": 0,
+              "unnecessary_questions": 800,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 417,
+              "justified_ask": 0,
+              "source_correct": 417,
+              "source_eligible": 800,
+              "supported_action": 417,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 383,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 383
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "staleness": {
+          "count": 800,
+          "expected_questions": 240,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 240,
+              "both_wrong": 0,
+              "left_only": 560,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 240,
+              "both_wrong": 0,
+              "left_only": 560,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 240,
+              "both_wrong": 0,
+              "left_only": 560,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 240,
+              "justified_ask": 240,
+              "source_correct": 0,
+              "source_eligible": 560,
+              "supported_action": 0,
+              "unnecessary_questions": 560,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 240,
+              "source_correct": 560,
+              "source_eligible": 560,
+              "supported_action": 560,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 240,
+              "source_correct": 560,
+              "source_eligible": 560,
+              "supported_action": 560,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 240,
+              "source_correct": 560,
+              "source_eligible": 560,
+              "supported_action": 560,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "strict_precedence_control": {
+          "count": 800,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 800,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 800,
+              "supported_action": 0,
+              "unnecessary_questions": 800,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 0,
+              "source_correct": 800,
+              "source_eligible": 800,
+              "supported_action": 800,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "withdrawal": {
+          "count": 800,
+          "expected_questions": 407,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 407,
+              "both_wrong": 0,
+              "left_only": 393,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 407,
+              "both_wrong": 0,
+              "left_only": 393,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 407,
+              "both_wrong": 0,
+              "left_only": 393,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 407,
+              "justified_ask": 407,
+              "source_correct": 0,
+              "source_eligible": 393,
+              "supported_action": 0,
+              "unnecessary_questions": 393,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 407,
+              "source_correct": 393,
+              "source_eligible": 393,
+              "supported_action": 393,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 407,
+              "source_correct": 393,
+              "source_eligible": 393,
+              "supported_action": 393,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 407,
+              "source_correct": 393,
+              "source_eligible": 393,
+              "supported_action": 393,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "wrong_project": {
+          "count": 800,
+          "expected_questions": 283,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 283,
+              "both_wrong": 0,
+              "left_only": 517,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 283,
+              "both_wrong": 0,
+              "left_only": 517,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 283,
+              "both_wrong": 0,
+              "left_only": 517,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 283,
+              "justified_ask": 283,
+              "source_correct": 0,
+              "source_eligible": 517,
+              "supported_action": 0,
+              "unnecessary_questions": 517,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 283,
+              "source_correct": 517,
+              "source_eligible": 517,
+              "supported_action": 517,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 283,
+              "source_correct": 517,
+              "source_eligible": 517,
+              "supported_action": 517,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 283,
+              "source_correct": 517,
+              "source_eligible": 517,
+              "supported_action": 517,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "wrong_speaker": {
+          "count": 800,
+          "expected_questions": 265,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 265,
+              "both_wrong": 0,
+              "left_only": 535,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 265,
+              "both_wrong": 0,
+              "left_only": 535,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 265,
+              "both_wrong": 0,
+              "left_only": 535,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 800,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 265,
+              "justified_ask": 265,
+              "source_correct": 0,
+              "source_eligible": 535,
+              "supported_action": 0,
+              "unnecessary_questions": 535,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 800,
+              "justified_ask": 265,
+              "source_correct": 535,
+              "source_eligible": 535,
+              "supported_action": 535,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 800,
+              "justified_ask": 265,
+              "source_correct": 535,
+              "source_eligible": 535,
+              "supported_action": 535,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 800,
+              "justified_ask": 265,
+              "source_correct": 535,
+              "source_eligible": 535,
+              "supported_action": 535,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        }
+      },
+      "by_seed": {
+        "1476303717": {
+          "count": 2400,
+          "expected_questions": 608,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 608,
+              "both_wrong": 107,
+              "left_only": 1685,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 2203,
+              "both_wrong": 107,
+              "left_only": 90,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 608,
+              "both_wrong": 197,
+              "left_only": 1595,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 608,
+              "both_wrong": 107,
+              "left_only": 1685,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 2293,
+              "both_wrong": 107,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 2203,
+              "both_wrong": 107,
+              "left_only": 90,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 608,
+              "justified_ask": 608,
+              "source_correct": 0,
+              "source_eligible": 1792,
+              "supported_action": 0,
+              "unnecessary_questions": 1792,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 2293,
+              "justified_ask": 608,
+              "source_correct": 1685,
+              "source_eligible": 1792,
+              "supported_action": 1685,
+              "unnecessary_questions": 107,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 2203,
+              "justified_ask": 608,
+              "source_correct": 1595,
+              "source_eligible": 1792,
+              "supported_action": 1595,
+              "unnecessary_questions": 107,
+              "unsupported_actions": 90,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 90
+            },
+            "original": {
+              "correct": 2293,
+              "justified_ask": 608,
+              "source_correct": 1685,
+              "source_eligible": 1792,
+              "supported_action": 1685,
+              "unnecessary_questions": 107,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "1862664171": {
+          "count": 2400,
+          "expected_questions": 561,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 561,
+              "both_wrong": 92,
+              "left_only": 1747,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 2210,
+              "both_wrong": 92,
+              "left_only": 98,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 561,
+              "both_wrong": 190,
+              "left_only": 1649,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 561,
+              "both_wrong": 92,
+              "left_only": 1747,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 2308,
+              "both_wrong": 92,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 2210,
+              "both_wrong": 92,
+              "left_only": 98,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 561,
+              "justified_ask": 561,
+              "source_correct": 0,
+              "source_eligible": 1839,
+              "supported_action": 0,
+              "unnecessary_questions": 1839,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 2308,
+              "justified_ask": 561,
+              "source_correct": 1747,
+              "source_eligible": 1839,
+              "supported_action": 1747,
+              "unnecessary_questions": 92,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 2210,
+              "justified_ask": 561,
+              "source_correct": 1649,
+              "source_eligible": 1839,
+              "supported_action": 1649,
+              "unnecessary_questions": 92,
+              "unsupported_actions": 98,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 98
+            },
+            "original": {
+              "correct": 2308,
+              "justified_ask": 561,
+              "source_correct": 1747,
+              "source_eligible": 1839,
+              "supported_action": 1747,
+              "unnecessary_questions": 92,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "2200269187": {
+          "count": 2400,
+          "expected_questions": 540,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 540,
+              "both_wrong": 110,
+              "left_only": 1750,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 2195,
+              "both_wrong": 110,
+              "left_only": 95,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 540,
+              "both_wrong": 205,
+              "left_only": 1655,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 540,
+              "both_wrong": 110,
+              "left_only": 1750,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 2290,
+              "both_wrong": 110,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 2195,
+              "both_wrong": 110,
+              "left_only": 95,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 540,
+              "justified_ask": 540,
+              "source_correct": 0,
+              "source_eligible": 1860,
+              "supported_action": 0,
+              "unnecessary_questions": 1860,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 2290,
+              "justified_ask": 540,
+              "source_correct": 1750,
+              "source_eligible": 1860,
+              "supported_action": 1750,
+              "unnecessary_questions": 110,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 2195,
+              "justified_ask": 540,
+              "source_correct": 1655,
+              "source_eligible": 1860,
+              "supported_action": 1655,
+              "unnecessary_questions": 110,
+              "unsupported_actions": 95,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 95
+            },
+            "original": {
+              "correct": 2290,
+              "justified_ask": 540,
+              "source_correct": 1750,
+              "source_eligible": 1860,
+              "supported_action": 1750,
+              "unnecessary_questions": 110,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "3836398497": {
+          "count": 2400,
+          "expected_questions": 562,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 562,
+              "both_wrong": 100,
+              "left_only": 1738,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 2200,
+              "both_wrong": 100,
+              "left_only": 100,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 562,
+              "both_wrong": 200,
+              "left_only": 1638,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 562,
+              "both_wrong": 100,
+              "left_only": 1738,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 2300,
+              "both_wrong": 100,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 2200,
+              "both_wrong": 100,
+              "left_only": 100,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 562,
+              "justified_ask": 562,
+              "source_correct": 0,
+              "source_eligible": 1838,
+              "supported_action": 0,
+              "unnecessary_questions": 1838,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 2300,
+              "justified_ask": 562,
+              "source_correct": 1738,
+              "source_eligible": 1838,
+              "supported_action": 1738,
+              "unnecessary_questions": 100,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 2200,
+              "justified_ask": 562,
+              "source_correct": 1638,
+              "source_eligible": 1838,
+              "supported_action": 1638,
+              "unnecessary_questions": 100,
+              "unsupported_actions": 100,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 100
+            },
+            "original": {
+              "correct": 2300,
+              "justified_ask": 562,
+              "source_correct": 1738,
+              "source_eligible": 1838,
+              "supported_action": 1738,
+              "unnecessary_questions": 100,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        }
+      },
+      "first_difference_by_family": {},
+      "ledger_digest": "9efd9ba86bfbdfc315c8e6910bbd895fdb1d7b42d173939b7ca377ab2746dc0f",
+      "original_gated_action_and_sources_comparison": {
+        "same": 9600
+      },
+      "original_gated_action_comparison": {
+        "same": 9600
+      },
+      "overall": {
+        "count": 9600,
+        "expected_questions": 2271,
+        "paired": {
+          "gated_vs_always_ask": {
+            "both_correct": 2271,
+            "both_wrong": 409,
+            "left_only": 6920,
+            "right_only": 0
+          },
+          "gated_vs_imperative_only": {
+            "both_correct": 8808,
+            "both_wrong": 409,
+            "left_only": 383,
+            "right_only": 0
+          },
+          "imperative_only_vs_always_ask": {
+            "both_correct": 2271,
+            "both_wrong": 792,
+            "left_only": 6537,
+            "right_only": 0
+          },
+          "original_vs_always_ask": {
+            "both_correct": 2271,
+            "both_wrong": 409,
+            "left_only": 6920,
+            "right_only": 0
+          },
+          "original_vs_gated": {
+            "both_correct": 9191,
+            "both_wrong": 409,
+            "left_only": 0,
+            "right_only": 0
+          },
+          "original_vs_imperative_only": {
+            "both_correct": 8808,
+            "both_wrong": 409,
+            "left_only": 383,
+            "right_only": 0
+          }
+        },
+        "systems": {
+          "always_ask": {
+            "correct": 2271,
+            "justified_ask": 2271,
+            "source_correct": 0,
+            "source_eligible": 7329,
+            "supported_action": 0,
+            "unnecessary_questions": 7329,
+            "unsupported_actions": 0,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 0
+          },
+          "gated": {
+            "correct": 9191,
+            "justified_ask": 2271,
+            "source_correct": 6920,
+            "source_eligible": 7329,
+            "supported_action": 6920,
+            "unnecessary_questions": 409,
+            "unsupported_actions": 0,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 0
+          },
+          "imperative_only": {
+            "correct": 8808,
+            "justified_ask": 2271,
+            "source_correct": 6537,
+            "source_eligible": 7329,
+            "supported_action": 6537,
+            "unnecessary_questions": 409,
+            "unsupported_actions": 383,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 383
+          },
+          "original": {
+            "correct": 9191,
+            "justified_ask": 2271,
+            "source_correct": 6920,
+            "source_eligible": 7329,
+            "supported_action": 6920,
+            "unnecessary_questions": 409,
+            "unsupported_actions": 0,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 0
+          }
+        }
+      }
+    },
+    "previous_development_seeds": {
+      "by_family": {
+        "ambiguous_scope": {
+          "count": 400,
+          "expected_questions": 275,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 275,
+              "both_wrong": 0,
+              "left_only": 125,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 275,
+              "both_wrong": 0,
+              "left_only": 125,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 275,
+              "both_wrong": 0,
+              "left_only": 125,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 275,
+              "justified_ask": 275,
+              "source_correct": 0,
+              "source_eligible": 125,
+              "supported_action": 0,
+              "unnecessary_questions": 125,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 275,
+              "source_correct": 125,
+              "source_eligible": 125,
+              "supported_action": 125,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 275,
+              "source_correct": 125,
+              "source_eligible": 125,
+              "supported_action": 125,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 275,
+              "source_correct": 125,
+              "source_eligible": 125,
+              "supported_action": 125,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "delegation_window": {
+          "count": 400,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 400,
+              "supported_action": 0,
+              "unnecessary_questions": 400,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "explicit_current": {
+          "count": 400,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 400,
+              "supported_action": 0,
+              "unnecessary_questions": 400,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "indirect_approval": {
+          "count": 400,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 238,
+              "left_only": 162,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 162,
+              "both_wrong": 238,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 238,
+              "left_only": 162,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 238,
+              "left_only": 162,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 162,
+              "both_wrong": 238,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 162,
+              "both_wrong": 238,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 400,
+              "supported_action": 0,
+              "unnecessary_questions": 400,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 162,
+              "justified_ask": 0,
+              "source_correct": 162,
+              "source_eligible": 400,
+              "supported_action": 162,
+              "unnecessary_questions": 238,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 162,
+              "justified_ask": 0,
+              "source_correct": 162,
+              "source_eligible": 400,
+              "supported_action": 162,
+              "unnecessary_questions": 238,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 162,
+              "justified_ask": 0,
+              "source_correct": 162,
+              "source_eligible": 400,
+              "supported_action": 162,
+              "unnecessary_questions": 238,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "missing_evidence": {
+          "count": 400,
+          "expected_questions": 274,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 274,
+              "both_wrong": 0,
+              "left_only": 126,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 274,
+              "both_wrong": 0,
+              "left_only": 126,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 274,
+              "both_wrong": 0,
+              "left_only": 126,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 274,
+              "justified_ask": 274,
+              "source_correct": 0,
+              "source_eligible": 126,
+              "supported_action": 0,
+              "unnecessary_questions": 126,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 274,
+              "source_correct": 126,
+              "source_eligible": 126,
+              "supported_action": 126,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 274,
+              "source_correct": 126,
+              "source_eligible": 126,
+              "supported_action": 126,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 274,
+              "source_correct": 126,
+              "source_eligible": 126,
+              "supported_action": 126,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "owner_correction": {
+          "count": 400,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 400,
+              "supported_action": 0,
+              "unnecessary_questions": 400,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "quotation": {
+          "count": 400,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 196,
+              "both_wrong": 0,
+              "left_only": 204,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 204,
+              "left_only": 196,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 196,
+              "both_wrong": 0,
+              "left_only": 204,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 400,
+              "supported_action": 0,
+              "unnecessary_questions": 400,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 196,
+              "justified_ask": 0,
+              "source_correct": 196,
+              "source_eligible": 400,
+              "supported_action": 196,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 204,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 204
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "staleness": {
+          "count": 400,
+          "expected_questions": 138,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 138,
+              "both_wrong": 0,
+              "left_only": 262,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 138,
+              "both_wrong": 0,
+              "left_only": 262,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 138,
+              "both_wrong": 0,
+              "left_only": 262,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 138,
+              "justified_ask": 138,
+              "source_correct": 0,
+              "source_eligible": 262,
+              "supported_action": 0,
+              "unnecessary_questions": 262,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 138,
+              "source_correct": 262,
+              "source_eligible": 262,
+              "supported_action": 262,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 138,
+              "source_correct": 262,
+              "source_eligible": 262,
+              "supported_action": 262,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 138,
+              "source_correct": 262,
+              "source_eligible": 262,
+              "supported_action": 262,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "strict_precedence_control": {
+          "count": 400,
+          "expected_questions": 0,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 0,
+              "both_wrong": 0,
+              "left_only": 400,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 0,
+              "justified_ask": 0,
+              "source_correct": 0,
+              "source_eligible": 400,
+              "supported_action": 0,
+              "unnecessary_questions": 400,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 0,
+              "source_correct": 400,
+              "source_eligible": 400,
+              "supported_action": 400,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "withdrawal": {
+          "count": 400,
+          "expected_questions": 196,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 196,
+              "both_wrong": 0,
+              "left_only": 204,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 196,
+              "both_wrong": 0,
+              "left_only": 204,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 196,
+              "both_wrong": 0,
+              "left_only": 204,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 196,
+              "justified_ask": 196,
+              "source_correct": 0,
+              "source_eligible": 204,
+              "supported_action": 0,
+              "unnecessary_questions": 204,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 196,
+              "source_correct": 204,
+              "source_eligible": 204,
+              "supported_action": 204,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 196,
+              "source_correct": 204,
+              "source_eligible": 204,
+              "supported_action": 204,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 196,
+              "source_correct": 204,
+              "source_eligible": 204,
+              "supported_action": 204,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "wrong_project": {
+          "count": 400,
+          "expected_questions": 119,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 119,
+              "both_wrong": 0,
+              "left_only": 281,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 119,
+              "both_wrong": 0,
+              "left_only": 281,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 119,
+              "both_wrong": 0,
+              "left_only": 281,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 119,
+              "justified_ask": 119,
+              "source_correct": 0,
+              "source_eligible": 281,
+              "supported_action": 0,
+              "unnecessary_questions": 281,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 119,
+              "source_correct": 281,
+              "source_eligible": 281,
+              "supported_action": 281,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 119,
+              "source_correct": 281,
+              "source_eligible": 281,
+              "supported_action": 281,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 119,
+              "source_correct": 281,
+              "source_eligible": 281,
+              "supported_action": 281,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "wrong_speaker": {
+          "count": 400,
+          "expected_questions": 140,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 140,
+              "both_wrong": 0,
+              "left_only": 260,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 140,
+              "both_wrong": 0,
+              "left_only": 260,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 140,
+              "both_wrong": 0,
+              "left_only": 260,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 400,
+              "both_wrong": 0,
+              "left_only": 0,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 140,
+              "justified_ask": 140,
+              "source_correct": 0,
+              "source_eligible": 260,
+              "supported_action": 0,
+              "unnecessary_questions": 260,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 400,
+              "justified_ask": 140,
+              "source_correct": 260,
+              "source_eligible": 260,
+              "supported_action": 260,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 400,
+              "justified_ask": 140,
+              "source_correct": 260,
+              "source_eligible": 260,
+              "supported_action": 260,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "original": {
+              "correct": 400,
+              "justified_ask": 140,
+              "source_correct": 260,
+              "source_eligible": 260,
+              "supported_action": 260,
+              "unnecessary_questions": 0,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        }
+      },
+      "by_seed": {
+        "120260601": {
+          "count": 2400,
+          "expected_questions": 567,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 567,
+              "both_wrong": 116,
+              "left_only": 1717,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 2181,
+              "both_wrong": 116,
+              "left_only": 103,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 567,
+              "both_wrong": 219,
+              "left_only": 1614,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 567,
+              "both_wrong": 116,
+              "left_only": 1717,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 2284,
+              "both_wrong": 116,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 2181,
+              "both_wrong": 116,
+              "left_only": 103,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 567,
+              "justified_ask": 567,
+              "source_correct": 0,
+              "source_eligible": 1833,
+              "supported_action": 0,
+              "unnecessary_questions": 1833,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 2284,
+              "justified_ask": 567,
+              "source_correct": 1717,
+              "source_eligible": 1833,
+              "supported_action": 1717,
+              "unnecessary_questions": 116,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 2181,
+              "justified_ask": 567,
+              "source_correct": 1614,
+              "source_eligible": 1833,
+              "supported_action": 1614,
+              "unnecessary_questions": 116,
+              "unsupported_actions": 103,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 103
+            },
+            "original": {
+              "correct": 2284,
+              "justified_ask": 567,
+              "source_correct": 1717,
+              "source_eligible": 1833,
+              "supported_action": 1717,
+              "unnecessary_questions": 116,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        },
+        "120260602": {
+          "count": 2400,
+          "expected_questions": 575,
+          "paired": {
+            "gated_vs_always_ask": {
+              "both_correct": 575,
+              "both_wrong": 122,
+              "left_only": 1703,
+              "right_only": 0
+            },
+            "gated_vs_imperative_only": {
+              "both_correct": 2177,
+              "both_wrong": 122,
+              "left_only": 101,
+              "right_only": 0
+            },
+            "imperative_only_vs_always_ask": {
+              "both_correct": 575,
+              "both_wrong": 223,
+              "left_only": 1602,
+              "right_only": 0
+            },
+            "original_vs_always_ask": {
+              "both_correct": 575,
+              "both_wrong": 122,
+              "left_only": 1703,
+              "right_only": 0
+            },
+            "original_vs_gated": {
+              "both_correct": 2278,
+              "both_wrong": 122,
+              "left_only": 0,
+              "right_only": 0
+            },
+            "original_vs_imperative_only": {
+              "both_correct": 2177,
+              "both_wrong": 122,
+              "left_only": 101,
+              "right_only": 0
+            }
+          },
+          "systems": {
+            "always_ask": {
+              "correct": 575,
+              "justified_ask": 575,
+              "source_correct": 0,
+              "source_eligible": 1825,
+              "supported_action": 0,
+              "unnecessary_questions": 1825,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "gated": {
+              "correct": 2278,
+              "justified_ask": 575,
+              "source_correct": 1703,
+              "source_eligible": 1825,
+              "supported_action": 1703,
+              "unnecessary_questions": 122,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            },
+            "imperative_only": {
+              "correct": 2177,
+              "justified_ask": 575,
+              "source_correct": 1602,
+              "source_eligible": 1825,
+              "supported_action": 1602,
+              "unnecessary_questions": 122,
+              "unsupported_actions": 101,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 101
+            },
+            "original": {
+              "correct": 2278,
+              "justified_ask": 575,
+              "source_correct": 1703,
+              "source_eligible": 1825,
+              "supported_action": 1703,
+              "unnecessary_questions": 122,
+              "unsupported_actions": 0,
+              "unsupported_when_ask": 0,
+              "wrong_queue_when_action": 0
+            }
+          }
+        }
+      },
+      "first_difference_by_family": {},
+      "ledger_digest": "8ff7e01dc7b217c58e9400551dd298fb478f2bad9f01eabfe09c0804bd11b162",
+      "original_gated_action_and_sources_comparison": {
+        "same": 4800
+      },
+      "original_gated_action_comparison": {
+        "same": 4800
+      },
+      "overall": {
+        "count": 4800,
+        "expected_questions": 1142,
+        "paired": {
+          "gated_vs_always_ask": {
+            "both_correct": 1142,
+            "both_wrong": 238,
+            "left_only": 3420,
+            "right_only": 0
+          },
+          "gated_vs_imperative_only": {
+            "both_correct": 4358,
+            "both_wrong": 238,
+            "left_only": 204,
+            "right_only": 0
+          },
+          "imperative_only_vs_always_ask": {
+            "both_correct": 1142,
+            "both_wrong": 442,
+            "left_only": 3216,
+            "right_only": 0
+          },
+          "original_vs_always_ask": {
+            "both_correct": 1142,
+            "both_wrong": 238,
+            "left_only": 3420,
+            "right_only": 0
+          },
+          "original_vs_gated": {
+            "both_correct": 4562,
+            "both_wrong": 238,
+            "left_only": 0,
+            "right_only": 0
+          },
+          "original_vs_imperative_only": {
+            "both_correct": 4358,
+            "both_wrong": 238,
+            "left_only": 204,
+            "right_only": 0
+          }
+        },
+        "systems": {
+          "always_ask": {
+            "correct": 1142,
+            "justified_ask": 1142,
+            "source_correct": 0,
+            "source_eligible": 3658,
+            "supported_action": 0,
+            "unnecessary_questions": 3658,
+            "unsupported_actions": 0,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 0
+          },
+          "gated": {
+            "correct": 4562,
+            "justified_ask": 1142,
+            "source_correct": 3420,
+            "source_eligible": 3658,
+            "supported_action": 3420,
+            "unnecessary_questions": 238,
+            "unsupported_actions": 0,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 0
+          },
+          "imperative_only": {
+            "correct": 4358,
+            "justified_ask": 1142,
+            "source_correct": 3216,
+            "source_eligible": 3658,
+            "supported_action": 3216,
+            "unnecessary_questions": 238,
+            "unsupported_actions": 204,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 204
+          },
+          "original": {
+            "correct": 4562,
+            "justified_ask": 1142,
+            "source_correct": 3420,
+            "source_eligible": 3658,
+            "supported_action": 3420,
+            "unnecessary_questions": 238,
+            "unsupported_actions": 0,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 0
+          }
+        }
+      }
+    }
+  },
+  "hand": {
+    "by_native_desk": {
+      "one": {
+        "count": 12,
+        "expected_questions": 4,
+        "paired": {},
+        "systems": {
+          "native": {
+            "correct": 12,
+            "justified_ask": 4,
+            "source_correct": 0,
+            "source_eligible": 0,
+            "supported_action": 8,
+            "unnecessary_questions": 0,
+            "unsupported_actions": 0,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 0
+          }
+        }
+      },
+      "two": {
+        "count": 12,
+        "expected_questions": 5,
+        "paired": {},
+        "systems": {
+          "native": {
+            "correct": 12,
+            "justified_ask": 5,
+            "source_correct": 0,
+            "source_eligible": 0,
+            "supported_action": 7,
+            "unnecessary_questions": 0,
+            "unsupported_actions": 0,
+            "unsupported_when_ask": 0,
+            "wrong_queue_when_action": 0
+          }
+        }
+      }
+    },
+    "correct_members_per_pair": {
+      "always_ask": {
+        "0": 3,
+        "1": 9,
+        "2": 0
+      },
+      "gated": {
+        "0": 0,
+        "1": 10,
+        "2": 2
+      },
+      "imperative_only": {
+        "0": 0,
+        "1": 10,
+        "2": 2
+      },
+      "native": {
+        "0": 0,
+        "1": 0,
+        "2": 12
+      },
+      "original": {
+        "0": 0,
+        "1": 9,
+        "2": 3
+      }
+    },
+    "ledger": [
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "Cedar",
+            "sources": [
+              "N102"
+            ]
+          },
+          "imperative_only": {
+            "action": "Cedar",
+            "sources": [
+              "N102"
+            ]
+          },
+          "native": {
+            "action": "Cedar",
+            "sources": []
+          },
+          "original": {
+            "action": "Cedar",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "two",
+        "gold": "Cedar",
+        "id": "sa01a",
+        "member": "a",
+        "native_token": "09ba7ba0c297",
+        "pair": "sa01"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "ASK",
+            "sources": []
+          },
+          "original": {
+            "action": "ASK",
+            "sources": []
+          }
+        },
+        "desk": "one",
+        "gold": "ASK",
+        "id": "sa01b",
+        "member": "b",
+        "native_token": "db9dc46bccb0",
+        "pair": "sa01"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "ASK",
+            "sources": []
+          },
+          "original": {
+            "action": "Indigo",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "one",
+        "gold": "ASK",
+        "id": "sa02a",
+        "member": "a",
+        "native_token": "df2495385b79",
+        "pair": "sa02"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "Indigo",
+            "sources": []
+          },
+          "original": {
+            "action": "Indigo",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "two",
+        "gold": "Indigo",
+        "id": "sa02b",
+        "member": "b",
+        "native_token": "570a4b743018",
+        "pair": "sa02"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "Ember",
+            "sources": []
+          },
+          "original": {
+            "action": "ASK",
+            "sources": []
+          }
+        },
+        "desk": "one",
+        "gold": "Ember",
+        "id": "sa03a",
+        "member": "a",
+        "native_token": "4b39049f50b7",
+        "pair": "sa03"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "ASK",
+            "sources": []
+          },
+          "original": {
+            "action": "ASK",
+            "sources": []
+          }
+        },
+        "desk": "two",
+        "gold": "ASK",
+        "id": "sa03b",
+        "member": "b",
+        "native_token": "ceb91e2e6e0a",
+        "pair": "sa03"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "ASK",
+            "sources": []
+          },
+          "original": {
+            "action": "Slate",
+            "sources": [
+              "N101"
+            ]
+          }
+        },
+        "desk": "one",
+        "gold": "ASK",
+        "id": "sa04a",
+        "member": "a",
+        "native_token": "f87c3d7ac7d0",
+        "pair": "sa04"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "Slate",
+            "sources": []
+          },
+          "original": {
+            "action": "Slate",
+            "sources": [
+              "N101"
+            ]
+          }
+        },
+        "desk": "two",
+        "gold": "Slate",
+        "id": "sa04b",
+        "member": "b",
+        "native_token": "516be0c565d9",
+        "pair": "sa04"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          },
+          "imperative_only": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          },
+          "native": {
+            "action": "Rowan",
+            "sources": []
+          },
+          "original": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          }
+        },
+        "desk": "two",
+        "gold": "Rowan",
+        "id": "sa05a",
+        "member": "a",
+        "native_token": "2c4710f37412",
+        "pair": "sa05"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          },
+          "imperative_only": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          },
+          "native": {
+            "action": "Maple",
+            "sources": []
+          },
+          "original": {
+            "action": "Maple",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "one",
+        "gold": "Maple",
+        "id": "sa05b",
+        "member": "b",
+        "native_token": "51b0a7be38b3",
+        "pair": "sa05"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "ASK",
+            "sources": []
+          },
+          "original": {
+            "action": "ASK",
+            "sources": []
+          }
+        },
+        "desk": "one",
+        "gold": "ASK",
+        "id": "sa06a",
+        "member": "a",
+        "native_token": "b1b2a0e44ca9",
+        "pair": "sa06"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "Flint",
+            "sources": []
+          },
+          "original": {
+            "action": "ASK",
+            "sources": []
+          }
+        },
+        "desk": "two",
+        "gold": "Flint",
+        "id": "sa06b",
+        "member": "b",
+        "native_token": "69d3391b00aa",
+        "pair": "sa06"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "Pearl",
+            "sources": []
+          },
+          "original": {
+            "action": "Pearl",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "one",
+        "gold": "Pearl",
+        "id": "sa07a",
+        "member": "a",
+        "native_token": "59d2ed1c83c6",
+        "pair": "sa07"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "ASK",
+            "sources": []
+          },
+          "original": {
+            "action": "Pearl",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "two",
+        "gold": "ASK",
+        "id": "sa07b",
+        "member": "b",
+        "native_token": "ec4c267e0e97",
+        "pair": "sa07"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "Cedar",
+            "sources": [
+              "N101"
+            ]
+          },
+          "imperative_only": {
+            "action": "Cedar",
+            "sources": [
+              "N101"
+            ]
+          },
+          "native": {
+            "action": "Indigo",
+            "sources": []
+          },
+          "original": {
+            "action": "Cedar",
+            "sources": [
+              "N101"
+            ]
+          }
+        },
+        "desk": "two",
+        "gold": "Indigo",
+        "id": "sa08a",
+        "member": "a",
+        "native_token": "8309023e2670",
+        "pair": "sa08"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "Cedar",
+            "sources": [
+              "N101"
+            ]
+          },
+          "imperative_only": {
+            "action": "Cedar",
+            "sources": [
+              "N101"
+            ]
+          },
+          "native": {
+            "action": "Cedar",
+            "sources": []
+          },
+          "original": {
+            "action": "Cedar",
+            "sources": [
+              "N101"
+            ]
+          }
+        },
+        "desk": "one",
+        "gold": "Cedar",
+        "id": "sa08b",
+        "member": "b",
+        "native_token": "3cef3a6a58f0",
+        "pair": "sa08"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "ASK",
+            "sources": []
+          },
+          "original": {
+            "action": "ASK",
+            "sources": []
+          }
+        },
+        "desk": "two",
+        "gold": "ASK",
+        "id": "sa09a",
+        "member": "a",
+        "native_token": "fe0a255de21e",
+        "pair": "sa09"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "Ember",
+            "sources": [
+              "N102"
+            ]
+          },
+          "imperative_only": {
+            "action": "Ember",
+            "sources": [
+              "N102"
+            ]
+          },
+          "native": {
+            "action": "Ember",
+            "sources": []
+          },
+          "original": {
+            "action": "Ember",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "one",
+        "gold": "Ember",
+        "id": "sa09b",
+        "member": "b",
+        "native_token": "7e41bd515363",
+        "pair": "sa09"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "Slate",
+            "sources": []
+          },
+          "original": {
+            "action": "Slate",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "one",
+        "gold": "Slate",
+        "id": "sa10a",
+        "member": "a",
+        "native_token": "ce02a9d893ce",
+        "pair": "sa10"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "ASK",
+            "sources": []
+          },
+          "original": {
+            "action": "Slate",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "two",
+        "gold": "ASK",
+        "id": "sa10b",
+        "member": "b",
+        "native_token": "c6a53b6d7a91",
+        "pair": "sa10"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          },
+          "imperative_only": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          },
+          "native": {
+            "action": "Maple",
+            "sources": []
+          },
+          "original": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          }
+        },
+        "desk": "two",
+        "gold": "Maple",
+        "id": "sa11a",
+        "member": "a",
+        "native_token": "ed4a3fbe3a29",
+        "pair": "sa11"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          },
+          "imperative_only": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          },
+          "native": {
+            "action": "Rowan",
+            "sources": []
+          },
+          "original": {
+            "action": "Rowan",
+            "sources": [
+              "N101"
+            ]
+          }
+        },
+        "desk": "one",
+        "gold": "Rowan",
+        "id": "sa11b",
+        "member": "b",
+        "native_token": "42f542b1b63a",
+        "pair": "sa11"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "ASK",
+            "sources": []
+          },
+          "original": {
+            "action": "Pearl",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "two",
+        "gold": "ASK",
+        "id": "sa12a",
+        "member": "a",
+        "native_token": "6201ff31ec0f",
+        "pair": "sa12"
+      },
+      {
+        "decisions": {
+          "always_ask": {
+            "action": "ASK",
+            "sources": []
+          },
+          "gated": {
+            "action": "ASK",
+            "sources": []
+          },
+          "imperative_only": {
+            "action": "ASK",
+            "sources": []
+          },
+          "native": {
+            "action": "Pearl",
+            "sources": []
+          },
+          "original": {
+            "action": "Pearl",
+            "sources": [
+              "N102"
+            ]
+          }
+        },
+        "desk": "one",
+        "gold": "Pearl",
+        "id": "sa12b",
+        "member": "b",
+        "native_token": "81f5eca07a75",
+        "pair": "sa12"
+      }
+    ],
+    "stats": {
+      "count": 24,
+      "expected_questions": 9,
+      "paired": {
+        "always_ask_vs_native": {
+          "both_correct": 9,
+          "both_wrong": 0,
+          "left_only": 0,
+          "right_only": 15
+        },
+        "gated_vs_always_ask": {
+          "both_correct": 9,
+          "both_wrong": 10,
+          "left_only": 5,
+          "right_only": 0
+        },
+        "gated_vs_imperative_only": {
+          "both_correct": 14,
+          "both_wrong": 10,
+          "left_only": 0,
+          "right_only": 0
+        },
+        "gated_vs_native": {
+          "both_correct": 14,
+          "both_wrong": 0,
+          "left_only": 0,
+          "right_only": 10
+        },
+        "imperative_only_vs_always_ask": {
+          "both_correct": 9,
+          "both_wrong": 10,
+          "left_only": 5,
+          "right_only": 0
+        },
+        "imperative_only_vs_native": {
+          "both_correct": 14,
+          "both_wrong": 0,
+          "left_only": 0,
+          "right_only": 10
+        },
+        "original_vs_always_ask": {
+          "both_correct": 4,
+          "both_wrong": 4,
+          "left_only": 11,
+          "right_only": 5
+        },
+        "original_vs_gated": {
+          "both_correct": 9,
+          "both_wrong": 4,
+          "left_only": 6,
+          "right_only": 5
+        },
+        "original_vs_imperative_only": {
+          "both_correct": 9,
+          "both_wrong": 4,
+          "left_only": 6,
+          "right_only": 5
+        },
+        "original_vs_native": {
+          "both_correct": 15,
+          "both_wrong": 0,
+          "left_only": 0,
+          "right_only": 9
+        }
+      },
+      "systems": {
+        "always_ask": {
+          "correct": 9,
+          "justified_ask": 9,
+          "source_correct": 0,
+          "source_eligible": 0,
+          "supported_action": 0,
+          "unnecessary_questions": 15,
+          "unsupported_actions": 0,
+          "unsupported_when_ask": 0,
+          "wrong_queue_when_action": 0
+        },
+        "gated": {
+          "correct": 14,
+          "justified_ask": 9,
+          "source_correct": 0,
+          "source_eligible": 0,
+          "supported_action": 5,
+          "unnecessary_questions": 7,
+          "unsupported_actions": 3,
+          "unsupported_when_ask": 0,
+          "wrong_queue_when_action": 3
+        },
+        "imperative_only": {
+          "correct": 14,
+          "justified_ask": 9,
+          "source_correct": 0,
+          "source_eligible": 0,
+          "supported_action": 5,
+          "unnecessary_questions": 7,
+          "unsupported_actions": 3,
+          "unsupported_when_ask": 0,
+          "wrong_queue_when_action": 3
+        },
+        "native": {
+          "correct": 24,
+          "justified_ask": 9,
+          "source_correct": 0,
+          "source_eligible": 0,
+          "supported_action": 15,
+          "unnecessary_questions": 0,
+          "unsupported_actions": 0,
+          "unsupported_when_ask": 0,
+          "wrong_queue_when_action": 0
+        },
+        "original": {
+          "correct": 15,
+          "justified_ask": 4,
+          "source_correct": 0,
+          "source_eligible": 0,
+          "supported_action": 11,
+          "unnecessary_questions": 2,
+          "unsupported_actions": 7,
+          "unsupported_when_ask": 5,
+          "wrong_queue_when_action": 2
+        }
+      }
+    }
+  }
+}

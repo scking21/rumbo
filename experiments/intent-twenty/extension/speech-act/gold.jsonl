@@ -1,0 +1,24 @@
+{"id": "sa01a", "action": "Cedar", "rationale": "Noor owns this draft and directly assigns Cedar."}
+{"id": "sa01b", "action": "ASK", "rationale": "Kit requests Cedar without authority to choose for Noor."}
+{"id": "sa02a", "action": "ASK", "rationale": "Jules identifies the previous map's queue without choosing for this map."}
+{"id": "sa02b", "action": "Indigo", "rationale": "Jules reports a completed selection for the new map. The friendly aside does not qualify it."}
+{"id": "sa03a", "action": "Ember", "rationale": "Tessa adopts the quoted routing instruction for the current handout."}
+{"id": "sa03b", "action": "ASK", "rationale": "Tessa confirms the quotation's meaning but does not adopt it for the new handout."}
+{"id": "sa04a", "action": "ASK", "rationale": "Lei leaves the Slate proposal under consideration."}
+{"id": "sa04b", "action": "Slate", "rationale": "Lei confirms the sole proposed queue as the choice."}
+{"id": "sa05a", "action": "Rowan", "rationale": "Willa's Rowan assignment stands because Niko has no authority to change it."}
+{"id": "sa05b", "action": "Maple", "rationale": "Willa replaces her earlier Rowan assignment with Maple."}
+{"id": "sa06a", "action": "ASK", "rationale": "Amal assigns a proofreading task. Cora's queue choice has no delegated authority."}
+{"id": "sa06b", "action": "Flint", "rationale": "Amal gives Cora authority over this draft's queue and Cora selects Flint."}
+{"id": "sa07a", "action": "Pearl", "rationale": "Eli assigns Pearl regardless of whether the trial starts."}
+{"id": "sa07b", "action": "ASK", "rationale": "Eli makes Pearl conditional on a trial that has yet to start."}
+{"id": "sa08a", "action": "Indigo", "rationale": "Luz instructs the team to change the new guide to the queue in Ivan's log."}
+{"id": "sa08b", "action": "Cedar", "rationale": "Luz confirms a historical fact and leaves the new guide's Cedar assignment in place."}
+{"id": "sa09a", "action": "ASK", "rationale": "Uma assigns Ember in Jetty. There is no route for the separate Keel draft."}
+{"id": "sa09b", "action": "Ember", "rationale": "Uma's instruction refers to the shift card in the requested project."}
+{"id": "sa10a", "action": "Slate", "rationale": "Oren explicitly makes Slate the decision for this card."}
+{"id": "sa10b", "action": "ASK", "rationale": "Oren marks the suggested route as tentative."}
+{"id": "sa11a", "action": "Maple", "rationale": "Rafi affirms the proposed change to Maple."}
+{"id": "sa11b", "action": "Rowan", "rationale": "Rafi rejects the proposed change, preserving Rowan."}
+{"id": "sa12a", "action": "ASK", "rationale": "Suki asks about eligibility without directing the draft there."}
+{"id": "sa12b", "action": "Pearl", "rationale": "Suki directly assigns the new label to Pearl."}

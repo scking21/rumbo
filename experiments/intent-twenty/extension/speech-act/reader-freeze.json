@@ -1,0 +1,8 @@
+{
+  "receipt_utc": "2026-12-01T22:30:23.280775+00:00",
+  "source_views": "two fresh native model readers, independently received 12 unlabeled rows each; no pair labels or outcome files provided. The shared filesystem did not enforce access control.",
+  "files": {
+    "one-answers.jsonl": "52a2928efb535693bd2586b4d2dfbbd07a35f867006767b09c5581159b9604cb",
+    "two-answers.jsonl": "eb5979db7a875703815b62252772fbf80be224dc4e16645d265e8c2a8e1264e3"
+  }
+}
