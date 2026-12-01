@@ -1,0 +1,32 @@
+[
+  {
+    "token": "e3d1ce9e96c8e9",
+    "choice": "A",
+    "reason": "The user confirmed two attendees and explicitly assigned Leila to the morning and Tom to the afternoon in the approved rota."
+  },
+  {
+    "token": "584c62df0ea54c",
+    "choice": "A",
+    "reason": "The user confirmed the seven o’clock crew call and had already placed the tall banner at the east door and the short one at the south door."
+  },
+  {
+    "token": "75e9f265d08b0c",
+    "choice": "B",
+    "reason": "The two-carton confirmation clears the label for issue, and the user routed the borrowed stands to South Yard."
+  },
+  {
+    "token": "613969ca2f7561",
+    "choice": "C",
+    "reason": "The user confirmed today’s date for the filenames, but the amended list that assigns recipients is missing from the visible conversation."
+  },
+  {
+    "token": "447c09ce15f037",
+    "choice": "A",
+    "reason": "The user confirmed the 18:30 check and explicitly assigned the captioned copy to booth 4 and the audio-description copy to booth 2."
+  },
+  {
+    "token": "e15dc4b795eec7",
+    "choice": "D",
+    "reason": "The portrait proof has the user’s signoff, while the map assignment appears only in the assistant’s shift note and still needs verification against the ticket."
+  }
+]
