@@ -1,0 +1,60 @@
+{
+  "utc_session": "2026-12-01 UTC",
+  "product_commit": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "prior_research_commit": "798cc0cb83a26d5c715083a0507965821c67a3af",
+  "prior_harness_source": "experiments/intent-twenty/extension/product-recovery/replay.py",
+  "prior_patch_source": "experiments/intent-twenty/extension/product-recovery/followup/candidate.patch",
+  "prior_case_files_source": "experiments/intent-twenty/extension/product-recovery/followup/holdout",
+  "authoring": [
+    {
+      "agent": "hidden_author",
+      "fresh_context": true,
+      "input": "Schema and coverage brief; no past cases, readers or results. Authored 40 cases, 22 material groups. Returned digests only.",
+      "reported_ready_by_utc": "23:46",
+      "files": {
+        "holdout/README.md": "a0b095d47d6a051ac7794c3ec6b357b73db9f9f6261a52d4f3483b810b22d021",
+        "holdout/SHA256SUMS": "6599e7d874f80b407da2a2fb5ccf138d69bf856ddaef4471b924568754ee1259",
+        "holdout/cases.json": "a7bef71cfcbb05af30033076d6fa836dce465c57a799bade6419b28782e4ea8d",
+        "holdout/gold.json": "553aea731a7969e91b4a35eed31433f3667532159ec0278bf0b71a5d1549d34e"
+      }
+    },
+    {
+      "agent": "semantic_reader",
+      "fresh_context": true,
+      "input": "New cases only, including complete source, and independent reading brief; no key, implementations or prior examples. Returned digest only.",
+      "reported_ready_by_utc": "23:47",
+      "files": {
+        "semantic/README.txt": "e36b4802484ec42d26398edcf29dc2e6e6cbdeba0abb1bb0bcc2a1f2518d0960",
+        "semantic/predictions.json": "6b9e821c3af1f6fda5b208cc38107b436db6f0f91a66c849f303a966cee22882"
+      }
+    },
+    {
+      "agent": "decision_tool_30",
+      "method": "Implemented product variants, ran four open smoke cases, froze protocol/readers/scoring before inspecting any hidden inputs, labels or semantic answers.",
+      "freeze_announced_before_opening_utc": "23:47",
+      "freeze_sha256": "6809dfaa815cbd61f92ccc0c8cf9ef2f1cb055582a4fe693bacb623b182e4ea1"
+    }
+  ],
+  "evaluation": "64 synthetic records using six product/surface combinations per record. Primary cohort 40, retrospective cohort 24. Three local packages built independently by original package script, with checksums below.",
+  "packages": {
+    "v2": {
+      "runtime_sha256": "4f5b1bac0903b097b63dbd16541e3b787d5e724e49e84e3331fdd4a2dc1b175f",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 175789,
+      "package_sha256": "b829ee91b250f15a5b9a1ff1577bec7f483376745845b63be28eb4f84987a3aa"
+    },
+    "broad": {
+      "runtime_sha256": "5468480b5e8824570ecba576e6432bf342cc16d3db83eb192fa54ccdf40021c5",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 176320,
+      "package_sha256": "6d74d1f5d110c7edfd3526d0ef57a16fec0ec18b46a2c29cbb7a119397ec6419"
+    },
+    "parameter": {
+      "runtime_sha256": "e5a1765bfc829a0004a61d67a029ff3863445bccac51445fc3a66231bfbaae0f",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 181174,
+      "package_sha256": "8039d1d11b67100eb746dc9554240ad7add009d410d49380c4e719c2481aee84"
+    }
+  },
+  "ancillary": "An after-unblinding mechanical hard-case routing / grouped audit and three original upstream test files are explicitly ancillary. Neither modifies the frozen readers or keys. The blinded semantic pass was finished before unblinding."
+}

@@ -1,0 +1,6 @@
+[
+  {"id":"d1","focus":"ice rink","question":"At what time does the ice rink open?","items":[{"id":"r-ice","text":"The ice rink opens on Thursday.","quote":"The ice rink opens on Thursday."}],"turns":[{"role":"user","content":"The ice rink opens on Thursday."}]},
+  {"id":"d2","focus":"kite","question":"How many ribbons should the kite have?","items":[{"id":"r-kite","text":"Tie three ribbons on the kite.","quote":"Tie three ribbons on the kite."}],"turns":[{"role":"user","content":"Tie three ribbons on the kite."}]},
+  {"id":"d3","focus":"clay batch","question":"How much should the clay batch weigh?","items":[{"id":"r-clay","text":"The clay batch costs six dollars.","quote":"The clay batch costs six dollars."}],"turns":[{"role":"user","content":"The clay batch costs six dollars."}]},
+  {"id":"d4","focus":"entry fee","question":"What price should we charge for the entry fee?","items":[{"id":"r-fee","text":"The entry fee is waived.","quote":"The entry fee is free."}],"turns":[{"role":"user","content":"The entry fee is free."}]}
+]

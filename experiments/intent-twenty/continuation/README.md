@@ -23,3 +23,9 @@ OpenAI's summarization evaluation separates alignment to the source from coverag
 Anthropic describes retaining unresolved issues during context compaction. We test that concern by withholding the successor's action menu when the handoff writer summarizes several open jobs under one word limit. [Anthropic, Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 
 Google's TRUE evaluation compares factual consistency judgments against human annotations at the individual-example level. We report paired judgments and the specific errors that change when a reader gets more context. The external labels come from Zhu and colleagues' DiaSumFact dataset. [Google Research, TRUE](https://research.google/pubs/true-re-evaluating-factual-consistency-evaluation/) · [DiaSumFact](https://aclanthology.org/2023.acl-long.377/)
+
+## Looking up the wrong parameter
+
+On 40 independently authored queries, a check for the requested parameter cut unsupported direct reports from 10 to 2. It also sent nine previously correct direct answers to review. Joint accuracy moved from 21/40 to 20/40. A source-aware reader matched all 40 semantic keys, including eight cases where the expected quote was a sentence inside a longer human turn. Requiring a whole-turn match reduced its score to 32/40. Both shipped lookup entry points produced identical packets across the research variants. [Lookup comparison and full replay](parameter/README.md)
+
+On the separate 32 editing cases, reopening the source whenever a handoff reader wanted to ask consulted ten original conversations. All ten questions were already warranted. Reopening changed no decisions. This simulation uses first responses from separate readers. [Reread costs and per-case decisions](reopen/RESULTS.md)

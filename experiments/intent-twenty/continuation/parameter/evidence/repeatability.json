@@ -1,0 +1,7 @@
+{
+  "same_complete_packets": 384,
+  "canonical_packet_sha256": "4133e2be4d892d89eff4d65cfafd598901ecb8c67c03b6c8d59df2041e8ee624",
+  "same_three_package_fingerprints": true,
+  "same_judgments_and_summary": true,
+  "timing_fields_excluded": true
+}

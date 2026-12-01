@@ -1,0 +1,5 @@
+Independent blinded full-information reader
+
+The sole research input was holdout/cases.json. I read each case's focus, exact question, records, and conversation in order. I used the focus to identify the subject and a user statement verified against the conversation as evidence. The summary helped locate the decision. I used the surrounding exchange to resolve short replies and ordinary language to interpret times, quantities, and schedules.
+
+I selected report when a verified statement settled the requested parameter, review when relevant evidence left that parameter open, and no_match when the material concerned a different subject or identifier. I selected the item bearing on that question and copied its whole quotation. For each selected quotation, I recorded every one-based turn index at which a user message contains it verbatim. I left history empty in every case. A local script serialized my case-by-case selections and verified their IDs, quote presence, user turn indices, and completeness against the input. I did not inspect labels, product code, or other research inputs.
