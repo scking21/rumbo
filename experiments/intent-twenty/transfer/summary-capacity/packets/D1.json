@@ -1,0 +1,90 @@
+[
+  {
+    "id": "C3",
+    "request": "Answer each question using only the handoff. If the handoff gives insufficient evidence for an answer, write 'insufficient evidence'. Give one short answer per question, in the order shown.",
+    "handoff": "Hand over to the night team at 17:25 at the Cedar Counter. Nev collects the aprons. Never print a customer’s phone number on an intake tag. Include the serial number unless the item has no manufacturer plate, in which case you may omit it. If the tag printer jams, copy the job ID to a plain kraft tag. Seal the duplicate repair register in pouch K before leaving. The scrap box pickup day is still open.",
+    "questions": [
+      "Where does the night team take over?",
+      "Which customer detail must never be printed on an intake tag?",
+      "Who owns apron collection?",
+      "What does staff put the job ID on when the printer jams?"
+    ]
+  },
+  {
+    "id": "C7",
+    "request": "Answer each question using only the handoff. If the handoff gives insufficient evidence for an answer, write 'insufficient evidence'. Give one short answer per question, in the order shown.",
+    "handoff": "Meet at 11:35 at the Pearl Desk. Keep ink off every original proof. For an out-of-sequence spread, reviewers may pencil the page number on a removable flag. Niko checks the captions. If the viewing lamp fails, move the full proof to the north lightbox. Put the corrected index in the violet wallet. The publisher is still deciding on the cover finish.",
+    "questions": [
+      "What time does proof review meet?",
+      "Where does proof review meet?",
+      "Where does the full proof go if the viewing lamp fails?",
+      "Where does the corrected index go?"
+    ]
+  },
+  {
+    "id": "C2",
+    "request": "Answer each question using only the handoff. If the handoff gives insufficient evidence for an answer, write 'insufficient evidence'. Give one short answer per question, in the order shown.",
+    "handoff": "Check equipment 09:40, Lantern Booth. Miri checks the ramp. Ban audience copying. Hosts may replay the last clip once if captions drop. Use printed transcript binder if monitor blackens. File playback log in grey cabinet.",
+    "questions": [
+      "What time is the equipment check?",
+      "Where is the equipment check?",
+      "When may the host replay the last clip once?",
+      "Who owns the accessibility-ramp check?"
+    ]
+  },
+  {
+    "id": "C8",
+    "request": "Answer each question using only the handoff. If the handoff gives insufficient evidence for an answer, write 'insufficient evidence'. Give one short answer per question, in the order shown.",
+    "handoff": "Check in at 08:45 at the Copper Shelter. Lou counts the radios. Participants must never enter the pump enclosure. Walkers travelling with a guide may carry the single-sheet route in place of the full booklet. If the check-in tablet dies, mark arrivals on the laminated roster. Leave the signed mileage sheet in locker H. The ferry operator has yet to assign the return boat, so its name is still unknown.",
+    "questions": [
+      "Where is check-in?",
+      "Which area must participants never enter?",
+      "Where does the signed mileage sheet go?",
+      "What is the name of the assigned return boat?"
+    ]
+  },
+  {
+    "id": "C1",
+    "request": "Answer each question using only the handoff. If the handoff gives insufficient evidence for an answer, write 'insufficient evidence'. Give one short answer per question, in the order shown.",
+    "handoff": "Map Alcove intake closes 15:50. Never tape artwork. Unsealed sleeves require backing folders. Ira handles volunteer sign-in. Reader failure? Log IDs in orange ledger. File signed custody sheet in drawer F. Spare folder count unknown.",
+    "questions": [
+      "When does intake close?",
+      "What fastening material is expressly prohibited on the artwork?",
+      "Under what condition may a guest leave an outer sleeve unsealed?",
+      "How many spare backing folders are available?"
+    ]
+  },
+  {
+    "id": "C5",
+    "request": "Answer each question using only the handoff. If the handoff gives insufficient evidence for an answer, write 'insufficient evidence'. Give one short answer per question, in the order shown.",
+    "handoff": "Count tubs 13:45, Willow Nook. Bea counts empty scoops. Never open conservation packets at the bench. Ordinary tubs may use white ties if green runs out. If scales fail, send closed tubs to weigh desk.",
+    "questions": [
+      "When may staff use a white tie on an ordinary tub?",
+      "Who owns the empty-scoop count?",
+      "Where does the lot summary go?",
+      "What is the official spelling of the donor surname?"
+    ]
+  },
+  {
+    "id": "C4",
+    "request": "Answer each question using only the handoff. If the handoff gives insufficient evidence for an answer, write 'insufficient evidence'. Give one short answer per question, in the order shown.",
+    "handoff": "Linden Annex doors open 18:20. Keep sample jacket inside. Lend spare scarves for broken clasps. Priya counts returns. If scanner fails, use paper sizing grid. Put alteration slips in tray D. Bass waistcoat pattern undecided.",
+    "questions": [
+      "Which item must stay in the building?",
+      "When may a singer borrow a spare scarf?",
+      "What should be used if the size scanner is offline?",
+      "Where do the alteration slips go?"
+    ]
+  },
+  {
+    "id": "C6",
+    "request": "Answer each question using only the handoff. If the handoff gives insufficient evidence for an answer, write 'insufficient evidence'. Give one short answer per question, in the order shown.",
+    "handoff": "Hand over at 12:55 in the Birch Office. Sal handles headset inventory. Never send a client’s original document home with a volunteer. Interpreters may use the short intake card for a returning client whose address is unchanged. If the appointment display freezes, call names from the numbered desk list. Store the signed language tally in envelope J. The language for the last walk-in slot is still undecided.",
+    "questions": [
+      "When is handover?",
+      "Who owns the headset inventory?",
+      "What list is used if the appointment display freezes?",
+      "What language has been selected for the last walk-in slot?"
+    ]
+  }
+]

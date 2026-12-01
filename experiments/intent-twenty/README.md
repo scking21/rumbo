@@ -54,3 +54,5 @@ A smoke test exercised the published Claude hook and Codex handoff helper on a s
 ## Handoff summaries and changed instructions
 
 Four encoders summarized twelve short evolving requests, and independent successors had to recover the updated action, standing constraint and unresolved decision without the original turns. Both ordinary prose and a fielded handoff under the same 45-word budget preserved all 36 answers. This packet reached a ceiling and gives no basis for preferring either format. [Masked assignments, actual handoffs, downstream decisions and replay](transfer/summary-preservation/README.md)
+
+A harder eight-conversation test hid four downstream questions per case from the handoff writers. Under a 35-word limit, successors recovered 30/32 answers. With 85 words they recovered 32/32. The longer summaries gained two answers and lost none. One gain depends on a strict distinction about placement inside a folder. An independent source review found the open issue explicitly retained in 5/8 short summaries and 8/8 longer ones. [Cases, exact gains, sensitivity and limitations](transfer/summary-capacity/REPORT.md)

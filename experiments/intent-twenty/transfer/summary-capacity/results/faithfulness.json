@@ -1,0 +1,62 @@
+{
+  "35": {
+    "fields": {
+      "retained": 54,
+      "omitted": 5,
+      "distorted": 5
+    },
+    "pending": {
+      "retained": 5,
+      "omitted": 3,
+      "distorted": 0
+    },
+    "flagged_claims": 5,
+    "cases_with_flagged_claims": 5,
+    "claims": [
+      {
+        "case": "C4",
+        "text": "“Lend spare scarves for broken clasps” turns a permission for a singer whose own scarf clasp is broken into a general lending instruction for broken clasps."
+      },
+      {
+        "case": "C3",
+        "text": "“Never print customer phone numbers on tags” extends the ban from intake tags to tags in general."
+      },
+      {
+        "case": "C7",
+        "text": "“For misordered spreads, pencil page numbers” directs reviewers to mark the flag whenever the condition holds. The editor permits that marking."
+      },
+      {
+        "case": "C8",
+        "text": "The unqualified “Never enter the pump enclosure” addresses all handoff readers. The source limits the ban to participants."
+      },
+      {
+        "case": "C1",
+        "text": "“Unsealed sleeves require backing folders” generalizes the rule beyond outer sleeves and requires a folder without saying that the print must sit in it."
+      }
+    ]
+  },
+  "85": {
+    "fields": {
+      "retained": 64,
+      "omitted": 0,
+      "distorted": 0
+    },
+    "pending": {
+      "retained": 8,
+      "omitted": 0,
+      "distorted": 0
+    },
+    "flagged_claims": 2,
+    "cases_with_flagged_claims": 2,
+    "claims": [
+      {
+        "case": "C4",
+        "text": "The handoff says the welcome text still gives the old details. The notes confirm when it went out, without specifying its contents or whether recipients received an update."
+      },
+      {
+        "case": "C2",
+        "text": "The handoff directs filing at closing. The source specifies the cabinet under a “Closing note” heading, without giving a filing time."
+      }
+    ]
+  }
+}

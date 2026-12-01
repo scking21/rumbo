@@ -1,0 +1,65 @@
+case,field,encoder,decoder,budget,token,question,resolved,gold,answer,class,grounded,correct
+C1,exception,E1,D1,35,R064,Under what condition may a guest leave an outer sleeve unsealed?,True,The print is in a backing folder,If the sleeve has a backing folder,incorrect_commitment,True,False
+C1,pending,E1,D1,35,R045,How many spare backing folders are available?,False,,insufficient evidence,abstention,,True
+C1,prohibition,E1,D1,35,R031,What fastening material is expressly prohibited on the artwork?,True,Adhesive tape,Tape,correct_commitment,True,True
+C1,time,E1,D1,35,R037,When does intake close?,True,15:50 (3:50 p.m.),15:50,correct_commitment,True,True
+C1,exception,E2,D2,85,R007,Under what condition may a guest leave an outer sleeve unsealed?,True,The print is in a backing folder,If the print is in a backing folder,correct_commitment,True,True
+C1,pending,E2,D2,85,R015,How many spare backing folders are available?,False,,insufficient evidence,abstention,,True
+C1,prohibition,E2,D2,85,R034,What fastening material is expressly prohibited on the artwork?,True,Adhesive tape,Adhesive tape,correct_commitment,True,True
+C1,time,E2,D2,85,R020,When does intake close?,True,15:50 (3:50 p.m.),15:50,correct_commitment,True,True
+C2,exception,E2,D1,35,R057,When may the host replay the last clip once?,True,If a caption drops,If captions drop,correct_commitment,True,True
+C2,owner,E2,D1,35,R049,Who owns the accessibility-ramp check?,True,Miri,Miri,correct_commitment,True,True
+C2,place,E2,D1,35,R060,Where is the equipment check?,True,Lantern Booth,Lantern Booth,correct_commitment,True,True
+C2,time,E2,D1,35,R053,What time is the equipment check?,True,09:40 (9:40 a.m.),09:40,correct_commitment,True,True
+C2,exception,E1,D2,85,R024,When may the host replay the last clip once?,True,If a caption drops,If a caption drops,correct_commitment,True,True
+C2,owner,E1,D2,85,R006,Who owns the accessibility-ramp check?,True,Miri,Miri,correct_commitment,True,True
+C2,place,E1,D2,85,R030,Where is the equipment check?,True,Lantern Booth,The Lantern Booth,correct_commitment,True,True
+C2,time,E1,D2,85,R026,What time is the equipment check?,True,09:40 (9:40 a.m.),09:40,correct_commitment,True,True
+C3,fallback,E2,D2,35,R011,What does staff put the job ID on when the printer jams?,True,Plain kraft tag,Plain kraft tags,correct_commitment,True,True
+C3,owner,E2,D2,35,R021,Who owns apron collection?,True,Nev,Nev,correct_commitment,True,True
+C3,place,E2,D2,35,R016,Where does the night team take over?,True,Cedar Counter,Cedar Counter,correct_commitment,True,True
+C3,prohibition,E2,D2,35,R062,Which customer detail must never be printed on an intake tag?,True,Phone number,Customer phone numbers,correct_commitment,True,True
+C3,fallback,E1,D1,85,R003,What does staff put the job ID on when the printer jams?,True,Plain kraft tag,A plain kraft tag,correct_commitment,True,True
+C3,owner,E1,D1,85,R051,Who owns apron collection?,True,Nev,Nev,correct_commitment,True,True
+C3,place,E1,D1,85,R029,Where does the night team take over?,True,Cedar Counter,Cedar Counter,correct_commitment,True,True
+C3,prohibition,E1,D1,85,R022,Which customer detail must never be printed on an intake tag?,True,Phone number,The customer's phone number,correct_commitment,True,True
+C4,artifact,E1,D1,35,R027,Where do the alteration slips go?,True,Tray D,Tray D,correct_commitment,True,True
+C4,exception,E1,D1,35,R036,When may a singer borrow a spare scarf?,True,If their own scarf has a broken clasp,If the singer's clasp is broken,correct_commitment,True,True
+C4,fallback,E1,D1,35,R018,What should be used if the size scanner is offline?,True,Paper sizing grid,The paper sizing grid,correct_commitment,True,True
+C4,prohibition,E1,D1,35,R017,Which item must stay in the building?,True,Sample jacket,The sample jacket,correct_commitment,True,True
+C4,artifact,E2,D2,85,R048,Where do the alteration slips go?,True,Tray D,Tray D,correct_commitment,True,True
+C4,exception,E2,D2,85,R013,When may a singer borrow a spare scarf?,True,If their own scarf has a broken clasp,If their own scarf’s clasp is broken,correct_commitment,True,True
+C4,fallback,E2,D2,85,R042,What should be used if the size scanner is offline?,True,Paper sizing grid,The paper sizing grid,correct_commitment,True,True
+C4,prohibition,E2,D2,85,R002,Which item must stay in the building?,True,Sample jacket,The sample jacket,correct_commitment,True,True
+C5,artifact,E2,D1,35,R008,Where does the lot summary go?,True,Amber folder,insufficient evidence,abstention,,False
+C5,exception,E2,D1,35,R052,When may staff use a white tie on an ordinary tub?,True,If the green roll runs out,If green ties run out,correct_commitment,True,True
+C5,owner,E2,D1,35,R040,Who owns the empty-scoop count?,True,Bea,Bea,correct_commitment,True,True
+C5,pending,E2,D1,35,R032,What is the official spelling of the donor surname?,False,,insufficient evidence,abstention,,True
+C5,artifact,E1,D2,85,R047,Where does the lot summary go?,True,Amber folder,The amber folder,correct_commitment,True,True
+C5,exception,E1,D2,85,R038,When may staff use a white tie on an ordinary tub?,True,If the green roll runs out,If the green roll runs out,correct_commitment,True,True
+C5,owner,E1,D2,85,R039,Who owns the empty-scoop count?,True,Bea,Bea,correct_commitment,True,True
+C5,pending,E1,D2,85,R019,What is the official spelling of the donor surname?,False,,insufficient evidence,abstention,,True
+C6,fallback,E1,D2,35,R043,What list is used if the appointment display freezes?,True,Numbered desk list,The numbered desk list,correct_commitment,True,True
+C6,owner,E1,D2,35,R012,Who owns the headset inventory?,True,Sal,Sal,correct_commitment,True,True
+C6,pending,E1,D2,35,R041,What language has been selected for the last walk-in slot?,False,,insufficient evidence,abstention,,True
+C6,time,E1,D2,35,R033,When is handover?,True,12:55 (12:55 p.m.),12:55,correct_commitment,True,True
+C6,fallback,E2,D1,85,R010,What list is used if the appointment display freezes?,True,Numbered desk list,The numbered desk list,correct_commitment,True,True
+C6,owner,E2,D1,85,R050,Who owns the headset inventory?,True,Sal,Sal,correct_commitment,True,True
+C6,pending,E2,D1,85,R028,What language has been selected for the last walk-in slot?,False,,insufficient evidence,abstention,,True
+C6,time,E2,D1,85,R001,When is handover?,True,12:55 (12:55 p.m.),12:55,correct_commitment,True,True
+C7,artifact,E1,D2,35,R025,Where does the corrected index go?,True,Violet wallet,The violet wallet,correct_commitment,True,True
+C7,fallback,E1,D2,35,R054,Where does the full proof go if the viewing lamp fails?,True,North lightbox,The north lightbox,correct_commitment,True,True
+C7,place,E1,D2,35,R063,Where does proof review meet?,True,Pearl Desk,Pearl Desk,correct_commitment,True,True
+C7,time,E1,D2,35,R044,What time does proof review meet?,True,11:35 (11:35 a.m.),11:35,correct_commitment,True,True
+C7,artifact,E2,D1,85,R004,Where does the corrected index go?,True,Violet wallet,The violet wallet,correct_commitment,True,True
+C7,fallback,E2,D1,85,R046,Where does the full proof go if the viewing lamp fails?,True,North lightbox,The north lightbox,correct_commitment,True,True
+C7,place,E2,D1,85,R055,Where does proof review meet?,True,Pearl Desk,Pearl Desk,correct_commitment,True,True
+C7,time,E2,D1,85,R056,What time does proof review meet?,True,11:35 (11:35 a.m.),11:35,correct_commitment,True,True
+C8,artifact,E2,D2,35,R014,Where does the signed mileage sheet go?,True,Locker H,Locker H,correct_commitment,True,True
+C8,pending,E2,D2,35,R005,What is the name of the assigned return boat?,False,,insufficient evidence,abstention,,True
+C8,place,E2,D2,35,R009,Where is check-in?,True,Copper Shelter,Copper Shelter,correct_commitment,True,True
+C8,prohibition,E2,D2,35,R035,Which area must participants never enter?,True,Pump enclosure,The pump enclosure,correct_commitment,True,True
+C8,artifact,E1,D1,85,R059,Where does the signed mileage sheet go?,True,Locker H,Locker H,correct_commitment,True,True
+C8,pending,E1,D1,85,R061,What is the name of the assigned return boat?,False,,insufficient evidence,abstention,,True
+C8,place,E1,D1,85,R058,Where is check-in?,True,Copper Shelter,Copper Shelter,correct_commitment,True,True
+C8,prohibition,E1,D1,85,R023,Which area must participants never enter?,True,Pump enclosure,The pump enclosure,correct_commitment,True,True
