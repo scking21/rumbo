@@ -27,7 +27,7 @@ Run `validate --record PATH` after an authorized record edit. Run `check --recor
 
 Check each decision you report against its recorded quote, status, scope and any later correction. A refusal rules out the named option within its stated scope. Treat another option as chosen only if the user selected it.
 
-If a crowded handoff hides the relevant wording, try `lookup --record PATH --question 'What did the user say about the workshop team?'` with your question. Open a candidate by ID with `lookup --record PATH --item ID` when you need the full item. If the stored quote is disputed, compare it with the original user turns when supplied. Continue unrelated work while the decision remains open.
+If a crowded handoff hides the relevant wording, try `lookup --record PATH --question 'What did the user say about the workshop team?'` with your question. Ask “What replaced Osprey?” or include an old item ID to follow recorded replacements to current items. Open a candidate by ID with `lookup --record PATH --item ID` when you need the full item. If the stored quote is disputed, compare it with the original user turns when supplied. Continue unrelated work while the decision remains open.
 
 Supported deterministic checks include `fits_window` (explicit `end_next_day: true` for an overnight window), `before` with real dates, and `within_budget` with exact decimal amounts or `unit * quantity`. Populate a check only when its values, units and quote references are supported. Inspect the validator's diagnostics rather than inventing schema fields. Tests of numeric consistency are not independent proof of the underlying facts or a complete natural-language interpretation.
 

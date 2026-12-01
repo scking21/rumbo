@@ -4498,6 +4498,14 @@ LOOKUP_STOPWORDS = STOPWORDS | set((
     "had has i me my we our us you he she it its who why how where whether these those "
     "say said tell there any decide decided decision record recorded"
 ).split())
+FORMER_NAME = re.compile(
+    r"\b(?:(?:former|old|original|previous|earlier|initial|prior)\s+(?:name|nickname|title|code|id|label|alias)\b"
+    r"|(?:first|once|formerly|previously|originally|initially|earlier|used to(?: be)?)\s+"
+    r"(?:call(?:ed)?|(?:nick)?nam(?:e|ed)|label(?:ed|led)?|known as|go by|refer(?:red)? to as)\b"
+    r"|(?:what|which|who)\s+(?:\w+\s+){0,3}(?:replaced|superseded)\b)", re.IGNORECASE)
+HISTORY_CUE_WORDS = set(("former formerly old original originally previous previously earlier initial initially "
+                        "prior first once used called named labelled labeled known referred replaced superseded "
+                        "name nickname nicknamed title code id label alias now current item").split())
 
 
 def _lookup_terms(text):
@@ -4505,23 +4513,65 @@ def _lookup_terms(text):
     return set(re.findall(r"[^\W_]+", folded)) - LOOKUP_STOPWORDS
 
 
+def _mentions_history_id(question, item_id):
+    if not item_id or item_id not in question:
+        return False
+    if question.strip() == item_id:
+        return True
+    # "I" and "old" are valid IDs, but ordinary prose uses them constantly.
+    # Accept a common word as an explicit ID when quoted or identified as such.
+    prefix = r"(?<!\w)(?<!\w[-.])"
+    if item_id.casefold() in LOOKUP_STOPWORDS or item_id.casefold() in HISTORY_CUE_WORDS:
+        prefix = r"(?:\b(?i:id)\s+|[`\"'‘“#])"
+    return bool(re.search(prefix + re.escape(item_id) + r"(?!\w|[-.]\w)", question))
+
+
 def _lookup_rank(items, newer_of, question):
     terms = _lookup_terms(question)
+    former_name = FORMER_NAME.search(question)
+    history_terms = terms - HISTORY_CUE_WORDS
     matches = []
     frequency = {}
     for item in items:
-        if item["status"] == "done" or item["id"] in newer_of:
+        item_id = item["id"]
+        lookup_terms = terms
+        exact_id = False
+        if item_id in newer_of:
+            # Arbitrary IDs are supported, including punctuation. A piece of a
+            # longer ID such as E17 in E170 or E17-old is not an exact reference.
+            exact_id = _mentions_history_id(question, item_id)
+            if not former_name and not exact_id:
+                continue
+            lookup_terms = history_terms
+        elif item["status"] == "done":
             continue
         words = " ".join((item["id"], item["text"], item["quote"], item.get("scope") or ""))
-        shared = sorted(terms & _lookup_terms(words))
-        if shared:
-            matches.append((item, shared))
+        shared = sorted(lookup_terms & _lookup_terms(words))
+        if shared or exact_id:
+            matches.append((item_id, shared, exact_id))
             for term in shared:
                 frequency[term] = frequency.get(term, 0) + 1
     # A distinctive place or item name outweighs a word repeated on every row.
     # Stable sorting keeps record order on ties. Status never breaks a tie.
-    matches.sort(key=lambda match: -sum(1 / frequency[word] for word in match[1]))
-    return [item for item, _ in matches]
+    matches.sort(key=lambda match: (not match[2], -sum(1 / frequency[word] for word in match[1])))
+    by_id = {item["id"]: item for item in items}
+    ranked, origins, seen = [], {}, set()
+    for matched_id, _, _ in matches:
+        # Walk each edge once across all matches. A split can lead to several
+        # current candidates; a merge keeps just the highest ranked origin.
+        pending = [matched_id]
+        while pending:
+            key = pending.pop()
+            if key in seen:
+                continue
+            seen.add(key)
+            if key in newer_of:
+                pending.extend(reversed(newer_of[key]))
+            elif by_id[key]["status"] != "done":
+                ranked.append(by_id[key])
+                if key != matched_id:
+                    origins[key] = matched_id
+    return ranked, origins
 
 
 def _lookup_row(item):
@@ -4529,7 +4579,7 @@ def _lookup_row(item):
             "recorded_quote": item["quote"]}
 
 
-def _lookup_question_rows(ranked, limit):
+def _lookup_question_rows(ranked, origins, limit):
     """Complete JSON lines, or None if even the first pointer and framing cannot fit."""
     remaining = limit - len(RECORD_BEGIN) - len(RECORD_END) - 2
     if not ranked:
@@ -4558,7 +4608,10 @@ def _lookup_question_rows(ranked, limit):
         room = remaining - reserve - 1
         line = short
         if len(item["quote"]) + len(item.get("scope") or "") <= room:
-            full = _display_json(_lookup_row(item))
+            row = _lookup_row(item)
+            if item["id"] in origins:
+                row["matched_history"] = origins[item["id"]]
+            full = _display_json(row)
             if len(full) <= room:
                 line = full
         if len(line) > room:
@@ -4588,9 +4641,9 @@ def cmd_lookup(args):
     items = record.get("items") or []
     newer_of = _item_replacements(items)
     if args.question is not None:
-        ranked = _lookup_rank(items, newer_of, args.question)
+        ranked, origins = _lookup_rank(items, newer_of, args.question)
         limit = args.max_chars if args.max_chars is not None else 1500
-        lines = _lookup_question_rows(ranked, limit)
+        lines = _lookup_question_rows(ranked, origins, limit)
         if lines is None:
             print("LOOKUP_LIMIT_TOO_SMALL: increase --max-chars", file=sys.stderr)
             return 2
@@ -5690,7 +5743,7 @@ def build_parser():
     lookup = subparsers.add_parser("lookup", help="look up recorded decision items")
     add_record_option(lookup)
     selector = lookup.add_mutually_exclusive_group(required=True)
-    selector.add_argument("--question", help="rank current items by overlapping words")
+    selector.add_argument("--question", help="rank current items by wording; follow replacements for a former name or ID")
     selector.add_argument("--item", help="read one complete item by exact ID, including history")
     lookup.add_argument("--max-chars", type=int, help="question output limit including framing (default 1500)")
 

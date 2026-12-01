@@ -17,7 +17,7 @@ miss a scheduling conflict. The record is a memory aid, nothing more.
 - `check` — validate, then print `PASS`/`FAIL` per check, `REPLACED` for a check a newer one replaces, and `DROPPED` for one a decision dropped; exit 1 if any check fails or is unsourced.
 - `handoff --root "<absolute project root>"` — emit the exact record SHA-256, target, every requested outcome and current bound-artifact observations; `CONTINUE` or `BOUNDED` exits 1, `COMPLETE` exits 0. For the standard project record, `HANDOFF_PROJECT_MISMATCH` exits 2. Recover both paths from the intended project and retry. Add `--reviewed-record-sha256 DIGEST` to hand off only the record you reviewed: if its bytes changed since, `HANDOFF_RECORD_CHANGED` exits 2.
 - `show [--max-chars N]` — compact summary; silent when no record exists.
-- `lookup --question TEXT` finds candidate items for a question. `lookup --item ID` opens one item's full stored wording, status and scope.
+- `lookup --question TEXT` finds candidate items for a question. Ask “What replaced Osprey?” or include an old item ID to follow recorded replacements to current items. `lookup --item ID` opens that item's own stored wording, status and scope.
 - `stop-gate` — read the Stop hook input on stdin; block up to three times per session while checks or provenance remain unresolved. A failing or unsourced check that your reply already states (see Stopping) does not block. If the problems are unchanged when you stop again right after a block, the stop passes; at a later turn's stop, unchanged problems get a one-line status block.
 - Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 
