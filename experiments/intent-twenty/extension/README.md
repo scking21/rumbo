@@ -17,3 +17,5 @@ Resolving an explicit reference against earlier proposals in the same project ra
 The revised lookup helper and a persistent reader using stock commands each recovered 20/24 cases. The revised command used 24 invocations per integration versus 107. One weekday answer still slipped through a request for a time of day. [Both reader policies, strong stock control, research patches and real helper receipts](product-recovery/README.md)
 
 An independent reviewer reproduced the small studies and found a failure outside their scores. The scoped reader turned an owner’s factual description of a previous shipment into a new routing instruction. The reviewer also checked which answers were already cued by the task wording. [Independent audit and executable counterexample](independent-audit/AUDIT.md)
+
+The 4:28 p.m. Central checkpoint verified 17,452,552 paired executions in 3,915 batches. [Visual proof of elapsed work and per-worker gaps](timing-figure/README.md)
