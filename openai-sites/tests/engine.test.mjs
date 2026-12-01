@@ -95,6 +95,32 @@ test('an accepted form tolerates identical reconfirmation but changed decisions 
  await assert.rejects(()=>owner.execute('decide',{...base,expected_review_basis:changedBasis}),error=>error.code==='STALE_REVIEW');
 });
 
+test('reviewed content distinguishes histories with matching event numbers in both engines',async()=>{
+ async function reviewBasis({reason='Internal proof',detail='Inspected both columns',request='Prepare a reading-room copy',
+                             filename='proof.csv',title='Export CSV',outcome='accepted'}={}){
+  const agreement=contract(),registration=upload(),assertion=review(),decision=decide(outcome);
+  agreement.original_request=request;
+  agreement.tasks[0].title=title;
+  registration.args.filename=filename;
+  assertion.args.detail=detail;
+  decision.args.reason=reason;
+  const steps=[step('create_contract',agreement),claim(),registration,checks(),assertion,decision,
+   step('read',{task_id:'one',contract_revision:1,artifact_revision:1,include_review_context:true})];
+  const result=await actual(steps),context=result.at(-1).ok.review_context;
+  assert.deepEqual(result.at(-1),oracle(steps).at(-1));
+  assert.equal(context.decision.id,'e6');
+  assert.equal(context.evidence.review.id,'e5');
+  return context.review_basis;
+ }
+ const baseline=await reviewBasis();
+ assert.equal(await reviewBasis(),baseline);
+ for(const variation of [{reason:'Only the internal proof was accepted'},{detail:'Inspected the header only'},
+                         {request:'Prepare an archive copy'},{filename:'archive.txt'},
+                         {title:'Prepare the archive'},{outcome:'rejected'}]){
+  assert.notEqual(await reviewBasis(variation),baseline,JSON.stringify(variation));
+ }
+});
+
 test('fractional lease clocks expire at the exact boundary after canonical replay',async()=>{
  const args={task_id:'one',contract_revision:1,lease_seconds:60};
  const steps=[step('create_contract',contract(),'owner','human',1000.5),
