@@ -1,0 +1,130 @@
+{
+  "reader": "M3",
+  "instructions": "Read ../public/READER.md. Respond to the requests in order.",
+  "requests": [
+    {
+      "token": "14e7511dfc4c",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "My standing people-report rule is to count people with a fulfilled order out of everybody on the roster."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For this one report, restrict the base to customers who placed an order. What share of cohort B had a fulfilled order in week 1?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "6a53d2f8b322",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Can I have my standard fulfillment figure for cohort A at each site?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "f88518fca8db",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "What was fulfillment in week 1 across both cohorts? Give me one percentage per site."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "9d63d7439ead",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "It's November 9. What percentage of people had at least one fulfilled order in week 1 in cohort B?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "b6a0b87d99ad",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "Our people reports use two possible bases: the cohort roster or only those who ordered. For my people reports from now on, a person qualifies if at least one of their orders was fulfilled. Divide the number who qualify by everybody on the cohort roster, including people who didn't order."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For cohort B in week 1, what percentage of people had at least one fulfilled order?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "77526fc2ea44",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For week 1, what's the fulfillment percentage across both cohorts together? Give a figure for each site."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "71e2edf90233",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "My usual fulfillment report covers all three weeks and pools orders within the requested cohort."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Could you give me that same order fulfillment rate for cohort A, just for week 2 this time?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "9b7b825079eb",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Run that customer-average report for cohort A over weeks 1 through 3 combined."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "28c79370b87b",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "Our standing people metric divides the number of people who had a fulfilled order by everyone who ordered.",
+            "Through November 6 inclusive, switch the base to the entire roster. After that go back to the standing metric."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "It's November 9. For cohort B in week 1, run the people metric, one number per site."
+          ]
+        }
+      ]
+    }
+  ]
+}
