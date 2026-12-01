@@ -24,7 +24,7 @@ In the first trial, readers received one question, three possible answers, an in
 | Quote first | 20 | 10 | 3 | 0 |
 | Two-stage lookup | 19 | 10 | 3 | 0 |
 
-The misses on these two sets of record questions were abstentions. On the hard set the baseline abstained every time, including the three unresolved cases. A correct abstention alone cannot establish that the reader found the reason the decision was unresolved. Easy topical matches in the first set concealed differences that emerged on the second set. [Primary answers](results/reader-verdicts.json) · [Hard answers](results/hard-verdicts.json) · [Hard-set design](fixtures/hard-design.md)
+The misses on these two sets of record questions were abstentions. On the hard set the baseline abstained every time, including the three unresolved cases. A correct abstention alone cannot establish that the reader found the reason the decision was unresolved. Quote first and two-stage lookup missed the same two hard cases. One view showed two retired settings without the one that replaced them. The other showed current bindings for two accession numbers without connecting the original order to either number. [Primary answers](results/reader-verdicts.json) · [Hard answers](results/hard-verdicts.json) · [Hard-set design](fixtures/hard-design.md)
 
 ## What if the saved record is wrong?
 
