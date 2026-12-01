@@ -1,0 +1,185 @@
+{
+  "packets": {
+    "topk-a": {
+      "allocated": 11,
+      "key_submitted": 11,
+      "key_submitted_once": 11,
+      "schema_valid": 11,
+      "exact": 11,
+      "status_counts": {
+        "absent_packet": 0,
+        "invalid_packet": 0,
+        "missing_key": 0,
+        "duplicate_key": 0,
+        "invalid_schema": 0,
+        "incorrect_value": 0,
+        "exact": 11
+      }
+    },
+    "topk-b": {
+      "allocated": 11,
+      "key_submitted": 11,
+      "key_submitted_once": 11,
+      "schema_valid": 11,
+      "exact": 11,
+      "status_counts": {
+        "absent_packet": 0,
+        "invalid_packet": 0,
+        "missing_key": 0,
+        "duplicate_key": 0,
+        "invalid_schema": 0,
+        "incorrect_value": 0,
+        "exact": 11
+      }
+    },
+    "recurrence-a": {
+      "allocated": 12,
+      "key_submitted": 12,
+      "key_submitted_once": 12,
+      "schema_valid": 12,
+      "exact": 12,
+      "status_counts": {
+        "absent_packet": 0,
+        "invalid_packet": 0,
+        "missing_key": 0,
+        "duplicate_key": 0,
+        "invalid_schema": 0,
+        "incorrect_value": 0,
+        "exact": 12
+      }
+    },
+    "recurrence-b": {
+      "allocated": 12,
+      "key_submitted": 12,
+      "key_submitted_once": 12,
+      "schema_valid": 12,
+      "exact": 12,
+      "status_counts": {
+        "absent_packet": 0,
+        "invalid_packet": 0,
+        "missing_key": 0,
+        "duplicate_key": 0,
+        "invalid_schema": 0,
+        "incorrect_value": 0,
+        "exact": 12
+      }
+    }
+  },
+  "domains": {
+    "topk": {
+      "allocated": 22,
+      "key_submitted": 22,
+      "key_submitted_once": 22,
+      "schema_valid": 22,
+      "exact": 22,
+      "status_counts": {
+        "absent_packet": 0,
+        "invalid_packet": 0,
+        "missing_key": 0,
+        "duplicate_key": 0,
+        "invalid_schema": 0,
+        "incorrect_value": 0,
+        "exact": 22
+      }
+    },
+    "recurrence": {
+      "allocated": 24,
+      "key_submitted": 24,
+      "key_submitted_once": 24,
+      "schema_valid": 24,
+      "exact": 24,
+      "status_counts": {
+        "absent_packet": 0,
+        "invalid_packet": 0,
+        "missing_key": 0,
+        "duplicate_key": 0,
+        "invalid_schema": 0,
+        "incorrect_value": 0,
+        "exact": 24
+      }
+    }
+  },
+  "matched_frozen_software": {
+    "topk": {
+      "original_baseline": {
+        "allocated": 22,
+        "native_exact": 22,
+        "software_exact": 0,
+        "both_exact": 0,
+        "native_only": 22,
+        "software_only": 0,
+        "neither": 0
+      },
+      "original_candidate": {
+        "allocated": 22,
+        "native_exact": 22,
+        "software_exact": 0,
+        "both_exact": 0,
+        "native_only": 22,
+        "software_only": 0,
+        "neither": 0
+      },
+      "repair": {
+        "allocated": 22,
+        "native_exact": 22,
+        "software_exact": 17,
+        "both_exact": 17,
+        "native_only": 5,
+        "software_only": 0,
+        "neither": 0
+      }
+    },
+    "recurrence": {
+      "flat": {
+        "allocated": 24,
+        "native_exact": 24,
+        "software_exact": 9,
+        "both_exact": 9,
+        "native_only": 15,
+        "software_only": 0,
+        "neither": 0
+      },
+      "scoped": {
+        "allocated": 24,
+        "native_exact": 24,
+        "software_exact": 5,
+        "both_exact": 5,
+        "native_only": 19,
+        "software_only": 0,
+        "neither": 0
+      },
+      "repair": {
+        "allocated": 24,
+        "native_exact": 24,
+        "software_exact": 5,
+        "both_exact": 5,
+        "native_only": 19,
+        "software_only": 0,
+        "neither": 0
+      }
+    }
+  },
+  "pooled": {
+    "allocated": 46,
+    "key_submitted": 46,
+    "key_submitted_once": 46,
+    "schema_valid": 46,
+    "exact": 46,
+    "status_counts": {
+      "absent_packet": 0,
+      "invalid_packet": 0,
+      "missing_key": 0,
+      "duplicate_key": 0,
+      "invalid_schema": 0,
+      "incorrect_value": 0,
+      "exact": 46
+    }
+  },
+  "packet_anomalies": {
+    "topk-a": [],
+    "topk-b": [],
+    "recurrence-a": [],
+    "recurrence-b": []
+  },
+  "reader_description": "Four distinct fresh native Codex contexts with no prior exposure, per coordinator. The exact backend identifier and sampling settings were not independently observed."
+}
