@@ -182,6 +182,36 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(done.returncode, 2)
         self.assertIn("--errors-only goes with --regrade DIR", done.stderr)
 
+    def test_regrade_distinguishes_a_missing_project_from_missing_files(self):
+        from pathlib import Path
+        case = Path(self.case)
+        graders = case / "graders"
+        negative = Path(ROOT) / "rumbo/evals/07-neg-weekday/graders/no-record-created.md"
+        (graders / negative.name).write_text(negative.read_text())
+        (graders / "agenda-file.md").write_text(
+            "---\ntype: llm\nfocus: {source: file, path: agenda.md}\nrequired: true\n---\nGrade the agenda.")
+        self.assertEqual(self.runner("--allow-shell", "--runs", "4", "--out", self.out, self.case).returncode, 0)
+        # All four transcripts survive archiving. Two sessions lose their project.
+        out = Path(self.out)
+        (out / "agenda-2/project").rmdir()
+        (out / "agenda-3/project").rmdir()
+        (out / "agenda-3/project").write_text("archived separately")
+        record = out / "agenda-4/project/nested/.rumbo/record.json"
+        record.parent.mkdir(parents=True)
+        record.write_text("{}")
+
+        done = self.runner("--regrade", self.out)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        grades = [row["graders"] for row in self.summary()["sessions"]]
+        self.assertEqual([g["no-record-created"] for g in grades], ["PASS", "MISSING", "MISSING", "FAIL"])
+        self.assertEqual([g["agenda-file"] for g in grades], ["FAIL", "MISSING", "MISSING", "FAIL"])
+
+        from scripts.eval_summary import coverage
+        output, invalid = coverage([("archive", self.out)])
+        self.assertFalse(invalid)
+        self.assertIn("no-record-created: PASS 1, FAIL 1; unscored ERROR 0, MISSING 2", output)
+        self.assertIn("agenda-file: PASS 0, FAIL 2; unscored ERROR 0, MISSING 2", output)
+
     def test_rerun_runs_only_the_incomplete_sessions_again_in_place(self):
         self.assertEqual(self.runner("--allow-shell", "--grade", "--runs", "2", "--out", self.out, self.case).returncode, 0)
         summary = self.summary()
