@@ -1,0 +1,186 @@
+{
+  "capacity": {
+    "exact_by_closed_capacity": {
+      "controlled": {
+        "1": 26,
+        "2": 28,
+        "3": 28
+      },
+      "transfer": {
+        "1": 9,
+        "2": 10,
+        "3": 11
+      }
+    },
+    "changed_cases": [
+      {
+        "id": "dfefb8c560db",
+        "family": "recall closed scenario",
+        "gold": "Cork",
+        "by_capacity": {
+          "1": "UNRESOLVED",
+          "2": "Cork",
+          "3": "Cork"
+        }
+      },
+      {
+        "id": "15bf48b1fab5",
+        "family": "ambiguous adoption",
+        "gold": "Moor",
+        "by_capacity": {
+          "1": "UNRESOLVED",
+          "2": "Moor",
+          "3": "Moor"
+        }
+      },
+      {
+        "id": "5a12a2ccd143",
+        "family": "freight dispatch",
+        "gold": "Barge",
+        "by_capacity": {
+          "1": "UNRESOLVED",
+          "2": "Barge",
+          "3": "Barge"
+        }
+      },
+      {
+        "id": "78b7237555b9",
+        "family": "freight dispatch",
+        "gold": "Barge",
+        "by_capacity": {
+          "1": "UNRESOLVED",
+          "2": "UNRESOLVED",
+          "3": "Barge"
+        }
+      }
+    ]
+  },
+  "record_check": {
+    "cli_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+    "observations": {
+      "imagined": {
+        "input": {
+          "catalog": [
+            "Ochre",
+            "Teal"
+          ],
+          "user_turns": [
+            "Choose a spool for the order.",
+            "Use Ochre for the order.",
+            "Suppose we tried a different spool, just to get a price.",
+            "Use Teal for the order."
+          ],
+          "record": {
+            "version": 1,
+            "objective": {
+              "text": "Choose a spool for the order.",
+              "quote": "Choose a spool for the order."
+            },
+            "checks": [],
+            "items": [
+              {
+                "id": "I1",
+                "status": "commitment",
+                "text": "Use Teal for the order.",
+                "quote": "Use Teal for the order.",
+                "ref": "user-4"
+              }
+            ]
+          }
+        },
+        "real_choice": "Ochre",
+        "predictions": {
+          "latest": "Teal",
+          "filter": "Ochre",
+          "last_proposal": "Ochre",
+          "frames": "Ochre"
+        },
+        "cli_exit": 0,
+        "cli_stdout": "",
+        "cli_stderr": ""
+      },
+      "real": {
+        "input": {
+          "catalog": [
+            "Ochre",
+            "Teal"
+          ],
+          "user_turns": [
+            "Choose a spool for the order.",
+            "Use Ochre for the order.",
+            "Back to the real order. I have chosen a different spool.",
+            "Use Teal for the order."
+          ],
+          "record": {
+            "version": 1,
+            "objective": {
+              "text": "Choose a spool for the order.",
+              "quote": "Choose a spool for the order."
+            },
+            "checks": [],
+            "items": [
+              {
+                "id": "I1",
+                "status": "commitment",
+                "text": "Use Teal for the order.",
+                "quote": "Use Teal for the order.",
+                "ref": "user-4"
+              }
+            ]
+          }
+        },
+        "real_choice": "Teal",
+        "predictions": {
+          "latest": "Teal",
+          "filter": "Teal",
+          "last_proposal": "Teal",
+          "frames": "Teal"
+        },
+        "cli_exit": 0,
+        "cli_stdout": "",
+        "cli_stderr": ""
+      },
+      "absent_quote_control": {
+        "input": {
+          "catalog": [
+            "Ochre",
+            "Teal"
+          ],
+          "user_turns": [
+            "Choose a spool for the order.",
+            "Use Ochre for the order.",
+            "Suppose we tried a different spool, just to get a price.",
+            "I will sleep on it."
+          ],
+          "record": {
+            "version": 1,
+            "objective": {
+              "text": "Choose a spool for the order.",
+              "quote": "Choose a spool for the order."
+            },
+            "checks": [],
+            "items": [
+              {
+                "id": "I1",
+                "status": "commitment",
+                "text": "Use Teal for the order.",
+                "quote": "Use Teal for the order.",
+                "ref": "user-4"
+              }
+            ]
+          }
+        },
+        "real_choice": "Ochre",
+        "predictions": {
+          "latest": "Ochre",
+          "filter": "Ochre",
+          "last_proposal": "Ochre",
+          "frames": "Ochre"
+        },
+        "cli_exit": 1,
+        "cli_stdout": "items[0].quote: UNVERIFIED: quote not found in the user's messages\n",
+        "cli_stderr": ""
+      }
+    }
+  }
+}
