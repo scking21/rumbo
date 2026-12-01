@@ -13,9 +13,13 @@ When the missing information was available, keeping the actual conversation made
 | Read the exact proposal the owner cited | On 22 independently authored cases the most-recent-proposal rule scored 18, unrestricted ID lookup scored 15, and scoped ID lookup scored 20. The scoped reader missed a natural-language acceptance and a cancellation. [Policy, exact inputs and error traces](citation-repair/README.md) |
 | Require evidence that a queue mention actually gives an instruction | A stricter rule fixed the original past-shipment error. Across 24 new cases, unsupported actions fell from seven to three and unnecessary questions rose from two to seven. Exact accuracy fell from 15/24 to 14/24. [Matched cases, costs and regressions](speech-act/README.md) |
 
+Across the five native-reader comparisons, 28 fresh reader sessions returned 280 scored first records. These include paired conditions, counterfactual replies and the repeated Qulac panel. The independent units are the cases or topics listed above. [Session and record counts by study](native-panel-totals.json)
+
 The independent reviewer found that all 24 secondary answers in the first handoff study already appeared verbatim in their handoffs. Repeating the displayed question would have passed its lexical test on all eight unresolved cases. The source logs establish local reads. Several can occur within one model tool turn. These details limit claims about independently generating a clarification or saving user time. [Independent methods audit and executable checks](independent-audit/AUDIT.md)
 
 One failure involved the owner's statement that Indigo handled a previous shipment. The rule treated this as permission to route the current draft to Indigo. A follow-up gate caught this example, then missed ordinary language authorizing a current choice. Two blinded native readers interpreted the 24 follow-up cases correctly. The simple gate and an imperative-only control made identical decisions. [Role-change counterexample](independent-audit/AUDIT.md) · [Complete follow-up scores](speech-act/README.md)
+
+The pinned base revision and the proposed helper patch each passed the same finite 216-test core selection. The full strict runs timed out at 248 visible completions each. Both partial adapter runs recorded the same two timing failures under shared host load. [Commands, individual failures, wall limits and paired regression logs](product-broad-check/README.md)
 
 ## Timing and proof
 
