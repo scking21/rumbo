@@ -1,0 +1,5 @@
+# Independent coverage of the measured interval
+
+At roughly 5:55 p.m. Central a GitHub comment on the existing research draft will record the last complete hash-chain tip, trial count and measured time seen when the checkpoint is captured. The subsequent GitHub-assigned comment ID selects twelve extra batches across the completed study. Split N complete batches into twelve half-open strata using floor(i*N/12) and floor((i+1)*N/12). For stratum i calculate SHA-256 of the UTF-8 string `rumbo-halfhour-v1/{comment_id}/{i}`, interpret the full digest as an unsigned big-endian integer, and reduce modulo the stratum width to choose an offset. Replay the selected seeds against the frozen implementations and compare the uncompressed byte digest and preserved result bytes. No replay time counts toward measured execution.
+
+The first four fixed checks remain part of the original frozen protocol. The twelve additional samples cover the beginning, middle and end of the workload. The GitHub comment ID is an externally assigned identifier, and provides no guarantee of random independence.
