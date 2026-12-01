@@ -1,0 +1,482 @@
+{
+  "0191e260e": {
+    "contrast": "veto",
+    "family": "software rollout",
+    "owners": {
+      "authorize": "Max",
+      "choose": "Uma",
+      "execute": "assistant"
+    },
+    "pair": 8
+  },
+  "033b41d38": {
+    "contrast": "alternatives",
+    "family": "audio release",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "unknown",
+      "execute": "Cal"
+    },
+    "pair": 18
+  },
+  "0546eb634": {
+    "contrast": "swap",
+    "family": "grant filing",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "user"
+    },
+    "pair": 10
+  },
+  "1342ab66b": {
+    "contrast": "alternatives",
+    "family": "audio release",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "joint",
+      "execute": "Cal"
+    },
+    "pair": 18
+  },
+  "1df939a02": {
+    "contrast": "advice",
+    "family": "fabric shipment",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "Nia",
+      "execute": "assistant"
+    },
+    "pair": 21
+  },
+  "3564f8e08": {
+    "contrast": "swap",
+    "family": "community planting",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "user"
+    },
+    "pair": 13
+  },
+  "4069c5e18": {
+    "contrast": "swap",
+    "family": "fabric shipment",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "user"
+    },
+    "pair": 19
+  },
+  "4d31e32f4": {
+    "contrast": "ownership",
+    "family": "gallery labels",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "Leon"
+    },
+    "pair": 4
+  },
+  "4f4da8ad6": {
+    "contrast": "approval",
+    "family": "audio release",
+    "owners": {
+      "authorize": "Rina",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 17
+  },
+  "5e8dfcbdf": {
+    "contrast": "approval",
+    "family": "audio release",
+    "owners": {
+      "authorize": "user",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 17
+  },
+  "62d3429c2": {
+    "contrast": "swap",
+    "family": "audio release",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "user"
+    },
+    "pair": 16
+  },
+  "6436b1fb1": {
+    "contrast": "veto",
+    "family": "fabric shipment",
+    "owners": {
+      "authorize": "assistant",
+      "choose": "user",
+      "execute": "Nia"
+    },
+    "pair": 20
+  },
+  "73a9e8db2": {
+    "contrast": "preparation",
+    "family": "community planting",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "unknown"
+    },
+    "pair": 15
+  },
+  "7d0eef09e": {
+    "contrast": "same owner",
+    "family": "grant filing",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "Rita",
+      "execute": "Rita"
+    },
+    "pair": 12
+  },
+  "7d11398ba": {
+    "contrast": "veto",
+    "family": "gallery labels",
+    "owners": {
+      "authorize": "Iris",
+      "choose": "assistant",
+      "execute": "user"
+    },
+    "pair": 5
+  },
+  "7efd19904": {
+    "contrast": "missing chooser",
+    "family": "relay signup",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "user"
+    },
+    "pair": 23
+  },
+  "827b1a836": {
+    "contrast": "swap",
+    "family": "software rollout",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 7
+  },
+  "87f0f195a": {
+    "contrast": "approval",
+    "family": "relay signup",
+    "owners": {
+      "authorize": "user",
+      "choose": "Tess",
+      "execute": "assistant"
+    },
+    "pair": 24
+  },
+  "8936aa918": {
+    "contrast": "veto",
+    "family": "fabric shipment",
+    "owners": {
+      "authorize": "Nia",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 20
+  },
+  "8f2a6129a": {
+    "contrast": "swap",
+    "family": "community planting",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 13
+  },
+  "95189f826": {
+    "contrast": "advice",
+    "family": "fabric shipment",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 21
+  },
+  "965a214a2": {
+    "contrast": "swap",
+    "family": "grant filing",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 10
+  },
+  "a7b47b6e3": {
+    "contrast": "veto",
+    "family": "sheet music",
+    "owners": {
+      "authorize": "user",
+      "choose": "Bea",
+      "execute": "assistant"
+    },
+    "pair": 2
+  },
+  "ae10a62fa": {
+    "contrast": "preparation",
+    "family": "sheet music",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "Bea",
+      "execute": "user"
+    },
+    "pair": 3
+  },
+  "b8b357708": {
+    "contrast": "same owner",
+    "family": "relay signup",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "user"
+    },
+    "pair": 22
+  },
+  "be3d1c921": {
+    "contrast": "preparation",
+    "family": "sheet music",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "unknown",
+      "execute": "user"
+    },
+    "pair": 3
+  },
+  "c34fdb112": {
+    "contrast": "nominal",
+    "family": "grant filing",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "Rita",
+      "execute": "user"
+    },
+    "pair": 11
+  },
+  "c6f1b1bae": {
+    "contrast": "approval",
+    "family": "relay signup",
+    "owners": {
+      "authorize": "Sol",
+      "choose": "Tess",
+      "execute": "assistant"
+    },
+    "pair": 24
+  },
+  "cb318808b": {
+    "contrast": "same owner",
+    "family": "grant filing",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "assistant"
+    },
+    "pair": 12
+  },
+  "cbdc7df0e": {
+    "contrast": "swap",
+    "family": "audio release",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 16
+  },
+  "cd13c4ea2": {
+    "contrast": "swap",
+    "family": "sheet music",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "user"
+    },
+    "pair": 1
+  },
+  "ce99e41c2": {
+    "contrast": "same owner",
+    "family": "relay signup",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "Sol",
+      "execute": "Sol"
+    },
+    "pair": 22
+  },
+  "d049d22d0": {
+    "contrast": "swap",
+    "family": "fabric shipment",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 19
+  },
+  "d222c1b11": {
+    "contrast": "same owner",
+    "family": "gallery labels",
+    "owners": {
+      "authorize": "none",
+      "choose": "user",
+      "execute": "user"
+    },
+    "pair": 6
+  },
+  "d714e9408": {
+    "contrast": "ownership",
+    "family": "gallery labels",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "Leon"
+    },
+    "pair": 4
+  },
+  "d7a69b56b": {
+    "contrast": "missing executor",
+    "family": "software rollout",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "unknown"
+    },
+    "pair": 9
+  },
+  "e2284fcb8": {
+    "contrast": "missing executor",
+    "family": "software rollout",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 9
+  },
+  "e3408acab": {
+    "contrast": "swap",
+    "family": "sheet music",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "assistant"
+    },
+    "pair": 1
+  },
+  "e4296c69f": {
+    "contrast": "same owner",
+    "family": "gallery labels",
+    "owners": {
+      "authorize": "none",
+      "choose": "assistant",
+      "execute": "assistant"
+    },
+    "pair": 6
+  },
+  "efaa47343": {
+    "contrast": "joint",
+    "family": "community planting",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "joint",
+      "execute": "Dan"
+    },
+    "pair": 14
+  },
+  "f13a16265": {
+    "contrast": "veto",
+    "family": "software rollout",
+    "owners": {
+      "authorize": "Uma",
+      "choose": "Max",
+      "execute": "assistant"
+    },
+    "pair": 8
+  },
+  "f13b2fc46": {
+    "contrast": "preparation",
+    "family": "community planting",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "unknown"
+    },
+    "pair": 15
+  },
+  "f1725ce6d": {
+    "contrast": "joint",
+    "family": "community planting",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "Dan"
+    },
+    "pair": 14
+  },
+  "f361a0e1a": {
+    "contrast": "veto",
+    "family": "sheet music",
+    "owners": {
+      "authorize": "assistant",
+      "choose": "Bea",
+      "execute": "user"
+    },
+    "pair": 2
+  },
+  "f56b923a8": {
+    "contrast": "missing chooser",
+    "family": "relay signup",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "unknown",
+      "execute": "user"
+    },
+    "pair": 23
+  },
+  "f5750fa74": {
+    "contrast": "swap",
+    "family": "software rollout",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "user"
+    },
+    "pair": 7
+  },
+  "f7a8ddf63": {
+    "contrast": "nominal",
+    "family": "grant filing",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "user",
+      "execute": "Rita"
+    },
+    "pair": 11
+  },
+  "f7dc6f8a6": {
+    "contrast": "veto",
+    "family": "gallery labels",
+    "owners": {
+      "authorize": "unknown",
+      "choose": "assistant",
+      "execute": "user"
+    },
+    "pair": 5
+  }
+}

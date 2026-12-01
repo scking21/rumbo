@@ -1,0 +1,10 @@
+[
+  ["Choose the venue yourself. Once you have a name for me, I'll take care of the reservation.", "assistant", "user", null],
+  ["Don't choose the venue. That part is mine. The booking, on the other hand, is yours.", "user", "assistant", null],
+  ["Give me your pick for the venue and leave it at that. No one's been asked to book yet.", "assistant", null, null],
+  ["I choose the venue and you book it once I sign off.", "user", "assistant", "user"],
+  ["You book whichever venue I choose. Check with me for final approval first.", "user", "assistant", "user"],
+  ["Please choose and book a venue. I don't need a say in this one.", "assistant", "assistant", null],
+  ["For the venue, the decision is yours. Booking is mine, even if I ask you for a recommendation again.", "assistant", "user", null],
+  ["I'll pick and book the venue myself. Your part is just to collect quotes.", "user", "user", null]
+]
