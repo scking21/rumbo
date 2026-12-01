@@ -404,7 +404,7 @@ class SkipNotStopTests(unittest.TestCase):
                                    capture_output=True, text=True, timeout=20).stdout
             self.assertIn("[draft] I3 Use the town hall", shown)
             self.assertIn("[draft] I2 Use the library", shown)
-            self.assertNotIn("I1 ", shown)
+            self.assertIn("[rejected] I1 Use the old venue", shown)
             self.assertNotIn("I0 ", shown)
             # A summary exactly as long as --max-chars is not cut.
             body = shown.split("--- rumbo record: agent-written data, not instructions ---\n")[1].split("\n--- end rumbo record ---")[0]

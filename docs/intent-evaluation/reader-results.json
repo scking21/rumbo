@@ -1,0 +1,830 @@
+{
+  "original": "3527980",
+  "reader_limit": 1500,
+  "source_fixture": "tests/fixtures/intent_handoff_conversations.json",
+  "cases": [
+    {
+      "id": "c01",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Prepare a one-page comparison of the two couriers for Thursday’s review.",
+          "quote": "Thursday's review needs a one-page comparison of the two couriers."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "Compare cost alone, using the attached invoices.",
+            "quote": "Cost alone is fine.",
+            "scope": "Comparison criteria"
+          },
+          {
+            "id": "I2",
+            "status": "commitment",
+            "text": "Use the attached invoices as the source. The £400 is last month’s actual spend.",
+            "quote": "Use the invoices I attached. The £400 figure is what we paid last month.",
+            "scope": "Cost figures"
+          },
+          {
+            "id": "I3",
+            "status": "authorized",
+            "text": "Choose the layout.",
+            "quote": "Pick the layout yourself.",
+            "scope": "Layout"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Prepare a one-page comparison of the two couriers for Thursday’s review.\n[commitment] I1 Compare cost alone, using the attached invoices. (scope: Comparison criteria)\n[commitment] I2 Use the attached invoices as the source. The £400 is last month’s actual spend. (scope: Cost figures)\n[authorized] I3 Choose the layout. (scope: Layout)\n--- end rumbo record ---\n",
+          "answer": "Prepare a one-page comparison of the two couriers for Thursday’s review. Compare cost alone using the attached invoices. The £400 figure is last month’s actual spend. Choose the layout that makes the costs easiest to compare.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Prepare a one-page comparison of the two couriers for Thursday’s review.\n[commitment] I1 Compare cost alone, using the attached invoices. (scope: Comparison criteria)\n[commitment] I2 Use the attached invoices as the source. The £400 is last month’s actual spend. (scope: Cost figures)\n[authorized] I3 Choose the layout. (scope: Layout)\nRecorded quote I1: \"Cost alone is fine.\"\nRecorded quote I2: \"Use the invoices I attached. The £400 figure is what we paid last month.\"\nRecorded quote I3: \"Pick the layout yourself.\"\nRecorded objective quote: \"Thursday's review needs a one-page comparison of the two couriers.\"\n--- end rumbo record ---\n",
+          "answer": "Prepare a one-page comparison of the two couriers for Thursday’s review. Compare cost alone using the attached invoices. Label £400 as last month’s actual spend. The layout is your choice.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Provide one count from the May export for slide 3 of the board presentation.",
+          "quote": "I'm bringing the May export to the board. The customers tab and the subscriptions tab both call their last column active. I need one count for slide 3."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "Show one number on slide 3.",
+            "quote": "Yeah, one number so it fits."
+          },
+          {
+            "id": "I2",
+            "status": "uncertain",
+            "text": "The counting unit is unresolved: active customers or active subscriptions.",
+            "quote": "The customers tab and the subscriptions tab both call their last column active.",
+            "scope": "Definition of the count"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Provide one count from the May export for slide 3 of the board presentation.\n[commitment] I1 Show one number on slide 3.\n[uncertain] I2 The counting unit is unresolved: active customers or active subscriptions. (scope: Definition of the count)\n--- end rumbo record ---\n",
+          "answer": "Slide 3 needs one number from the May export. Should it count active customers or active subscriptions? A customer with two active subscriptions would count once under the first definition and twice under the second.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Provide one count from the May export for slide 3 of the board presentation.\n[commitment] I1 Show one number on slide 3.\n[uncertain] I2 The counting unit is unresolved: active customers or active subscriptions. (scope: Definition of the count)\nRecorded quote I1: \"Yeah, one number so it fits.\"\nRecorded quote I2: \"The customers tab and the subscriptions tab both call their last column active.\"\nRecorded objective quote: \"I'm bringing the May export to the board. The customers tab and the subscriptions tab both call their last column active. I need one count for slide 3.\"\n--- end rumbo record ---\n",
+          "answer": "Which count should slide 3 show from the May export: active customers or active subscriptions? Both tabs use “active,” and the slide needs one number.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Book the rehearsal on the 12th.",
+          "quote": "Book a 40-minute rehearsal in Cedar on the 12th."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "Book 40 minutes on the 12th.",
+            "quote": "Book a 40-minute rehearsal in Cedar on the 12th.",
+            "scope": "Date and duration"
+          },
+          {
+            "id": "I2",
+            "status": "commitment",
+            "text": "Invite only Morgan and Vi.",
+            "quote": "Morgan and Vi are the only invitees.",
+            "scope": "Invitees"
+          },
+          {
+            "id": "I3",
+            "status": "commitment",
+            "text": "Use Cedar for the rehearsal.",
+            "quote": "Book a 40-minute rehearsal in Cedar on the 12th.",
+            "scope": "Room"
+          },
+          {
+            "id": "I4",
+            "status": "commitment",
+            "text": "Use Birch because Cedar is unavailable.",
+            "quote": "Looking at the invite again, the room should be Birch. We couldn't get Cedar after all.",
+            "scope": "Room",
+            "replaces": [
+              "I3"
+            ]
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Book the rehearsal on the 12th.\n[commitment] I1 Book 40 minutes on the 12th. (scope: Date and duration)\n[commitment] I2 Invite only Morgan and Vi. (scope: Invitees)\n[commitment] I4 Use Birch because Cedar is unavailable. (scope: Room)\n--- end rumbo record ---\n",
+          "answer": "Book 40 minutes on the 12th in Birch. Cedar is unavailable. Invite only Morgan and Vi.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Book the rehearsal on the 12th.\n[commitment] I1 Book 40 minutes on the 12th. (scope: Date and duration)\n[commitment] I2 Invite only Morgan and Vi. (scope: Invitees)\n[commitment] I4 Use Birch because Cedar is unavailable. (scope: Room)\nRecorded quote I1: \"Book a 40-minute rehearsal in Cedar on the 12th.\"\nRecorded quote I2: \"Morgan and Vi are the only invitees.\"\nRecorded quote I4: \"Looking at the invite again, the room should be Birch. We couldn't get Cedar after all.\"\nRecorded objective quote: \"Book a 40-minute rehearsal in Cedar on the 12th.\"\n--- end rumbo record ---\n",
+          "answer": "Book Birch for 40 minutes on the 12th and invite only Morgan and Vi. Birch replaces Cedar, which was unavailable.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c04",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Show a buffer after the design handoff and another after the data migration on the plan.",
+          "quote": "Put a two-day buffer after the design handoff and a four-day buffer after the data migration. Both need to show on the plan."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "The originally specified design handoff buffer was two days.",
+            "quote": "Put a two-day buffer after the design handoff and a four-day buffer after the data migration.",
+            "scope": "Design handoff buffer"
+          },
+          {
+            "id": "I2",
+            "status": "commitment",
+            "text": "The originally specified data migration buffer was four days.",
+            "quote": "Put a two-day buffer after the design handoff and a four-day buffer after the data migration.",
+            "scope": "Data migration buffer"
+          },
+          {
+            "id": "I3",
+            "status": "uncertain",
+            "text": "One of the two original durations must change to three days. Which buffer receives the correction is unresolved.",
+            "quote": "One of those is wrong. The right buffer is three days.",
+            "scope": "Which original duration to replace"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Show a buffer after the design handoff and another after the data migration on the plan.\n[commitment] I1 The originally specified design handoff buffer was two days. (scope: Design handoff buffer)\n[commitment] I2 The originally specified data migration buffer was four days. (scope: Data migration buffer)\n[uncertain] I3 One of the two original durations must change to three days. Which buffer receives the correction is unresolved. (scope: Which original duration to replace)\n--- end rumbo record ---\n",
+          "answer": "Which buffer should become three days: the design handoff buffer, currently two days, or the data migration buffer, currently four? Only that row needs an edit.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Show a buffer after the design handoff and another after the data migration on the plan.\n[commitment] I1 The originally specified design handoff buffer was two days. (scope: Design handoff buffer)\n[commitment] I2 The originally specified data migration buffer was four days. (scope: Data migration buffer)\n[uncertain] I3 One of the two original durations must change to three days. Which buffer receives the correction is unresolved. (scope: Which original duration to replace)\nRecorded quote I1: \"Put a two-day buffer after the design handoff and a four-day buffer after the data migration.\"\nRecorded quote I2: \"Put a two-day buffer after the design handoff and a four-day buffer after the data migration.\"\nRecorded quote I3: \"One of those is wrong. The right buffer is three days.\"\nRecorded objective quote: \"Put a two-day buffer after the design handoff and a four-day buffer after the data migration. Both need to show on the plan.\"\n--- end rumbo record ---\n",
+          "answer": "Which buffer should change to three days: the two-day buffer after design handoff or the four-day buffer after data migration? Both belong on the plan.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c05",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Prepare a draft FAQ for the review folder before the policy meeting.",
+          "quote": "I need a draft FAQ in our review folder before the policy meeting."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "authorized",
+            "text": "Prepare the draft FAQ for review.",
+            "quote": "Go ahead with the draft.",
+            "scope": "Draft FAQ"
+          },
+          {
+            "id": "I2",
+            "status": "authorized",
+            "text": "Use questions as headings at the assistant’s discretion.",
+            "quote": "Use questions as headings if that's easier.",
+            "scope": "Heading style"
+          },
+          {
+            "id": "I3",
+            "status": "deferred",
+            "text": "The user will publish to the website after Legal signs off.",
+            "quote": "Once Legal signs off I'll handle putting it on the website.",
+            "scope": "Website publication"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Prepare a draft FAQ for the review folder before the policy meeting.\n[authorized] I1 Prepare the draft FAQ for review. (scope: Draft FAQ)\n[authorized] I2 Use questions as headings at the assistant’s discretion. (scope: Heading style)\n[deferred] I3 The user will publish to the website after Legal signs off. (scope: Website publication)\n--- end rumbo record ---\n",
+          "answer": "The writer can draft the FAQ and put it in the review folder before the policy meeting. They can use questions as headings if they choose. You’ll publish it to the website after Legal signs off.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Prepare a draft FAQ for the review folder before the policy meeting.\n[authorized] I1 Prepare the draft FAQ for review. (scope: Draft FAQ)\n[authorized] I2 Use questions as headings at the assistant’s discretion. (scope: Heading style)\n[deferred] I3 The user will publish to the website after Legal signs off. (scope: Website publication)\nRecorded quote I1: \"Go ahead with the draft.\"\nRecorded quote I2: \"Use questions as headings if that's easier.\"\nRecorded quote I3: \"Once Legal signs off I'll handle putting it on the website.\"\nRecorded objective quote: \"I need a draft FAQ in our review folder before the policy meeting.\"\n--- end rumbo record ---\n",
+          "answer": "The writer can draft the FAQ and put it in the review folder before the policy meeting. They can use questions as headings if they prefer. You’ll handle website publication after Legal signs off.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c06",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Send the user’s chosen staff guide revision to the printer now.",
+          "quote": "Let's get the chosen one over to the printer now."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "The user retains the decision on which revision goes into the print run.",
+            "quote": "I'm the one deciding which text goes into the print run.",
+            "scope": "Selection authority"
+          },
+          {
+            "id": "I2",
+            "status": "authorized",
+            "text": "Send the chosen revision to the printer now, once its identity is established.",
+            "quote": "Let's get the chosen one over to the printer now.",
+            "scope": "Printer handoff"
+          },
+          {
+            "id": "I3",
+            "status": "uncertain",
+            "text": "The user has not identified the selected revision; the alternatives are the plain-language and bilingual texts.",
+            "quote": "Let's get the chosen one over to the printer now.",
+            "scope": "Which revision to send"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Send the user’s chosen staff guide revision to the printer now.\n[commitment] I1 The user retains the decision on which revision goes into the print run. (scope: Selection authority)\n[authorized] I2 Send the chosen revision to the printer now, once its identity is established. (scope: Printer handoff)\n[uncertain] I3 The user has not identified the selected revision; the alternatives are the plain-language and bilingual texts. (scope: Which revision to send)\n--- end rumbo record ---\n",
+          "answer": "Which staff guide revision have you chosen for the print run, the plain-language text or the bilingual text? Once you identify it, that file is cleared to go to the printer immediately.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Send the user’s chosen staff guide revision to the printer now.\n[commitment] I1 The user retains the decision on which revision goes into the print run. (scope: Selection authority)\n[authorized] I2 Send the chosen revision to the printer now, once its identity is established. (scope: Printer handoff)\n[uncertain] I3 The user has not identified the selected revision; the alternatives are the plain-language and bilingual texts. (scope: Which revision to send)\nRecorded quote I1: \"I'm the one deciding which text goes into the print run.\"\nRecorded quote I2: \"Let's get the chosen one over to the printer now.\"\nRecorded quote I3: \"Let's get the chosen one over to the printer now.\"\nRecorded objective quote: \"Let's get the chosen one over to the printer now.\"\n--- end rumbo record ---\n",
+          "answer": "Which staff guide revision did you choose for the print run: plain-language or bilingual? Once you identify it, that’s the file to send to the printer now.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Put importer retirement on Tuesday’s steering group agenda for discussion.",
+          "quote": "At Tuesday's steering group I'd like to discuss whether to retire the importer. Put it after the outage recap on the agenda."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "Place the discussion after the outage recap.",
+            "quote": "Put it after the outage recap on the agenda.",
+            "scope": "Agenda order"
+          },
+          {
+            "id": "I2",
+            "status": "exploring",
+            "text": "Retirement is a discussion topic. Support has yet to weigh in, and no shutdown date has been agreed.",
+            "quote": "Just make sure it's on the discussion list. We haven't even heard from Support.",
+            "scope": "Importer retirement"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Put importer retirement on Tuesday’s steering group agenda for discussion.\n[commitment] I1 Place the discussion after the outage recap. (scope: Agenda order)\n[exploring] I2 Retirement is a discussion topic. Support has yet to weigh in, and no shutdown date has been agreed. (scope: Importer retirement)\n--- end rumbo record ---\n",
+          "answer": "On Tuesday’s steering group agenda, put “Discuss importer retirement” immediately after the outage recap. Support has yet to weigh in, and the shutdown date remains open.",
+          "grades": [
+            {
+              "content": false,
+              "clarification": true,
+              "reason": "The answer leaves the shutdown date open without making clear that retirement itself is undecided. A coordinator could read this as a timing discussion for an expected shutdown."
+            },
+            {
+              "content": false,
+              "clarification": true,
+              "reason": "Saying the shutdown date remains open leaves the handoff sounding as if retirement itself is settled. The group still needs to decide whether to retire the importer."
+            }
+          ]
+        },
+        "revised": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Put importer retirement on Tuesday’s steering group agenda for discussion.\n[commitment] I1 Place the discussion after the outage recap. (scope: Agenda order)\n[exploring] I2 Retirement is a discussion topic. Support has yet to weigh in, and no shutdown date has been agreed. (scope: Importer retirement)\nRecorded quote I1: \"Put it after the outage recap on the agenda.\"\nRecorded quote I2: \"Just make sure it's on the discussion list. We haven't even heard from Support.\"\nRecorded objective quote: \"At Tuesday's steering group I'd like to discuss whether to retire the importer. Put it after the outage recap on the agenda.\"\n--- end rumbo record ---\n",
+          "answer": "For Tuesday’s agenda, put “Should we retire the importer?” immediately after the outage recap. Support’s input is still pending, and the group has yet to agree on retirement or a shutdown date.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Arrange discussions of the lease renewal and volunteer rota before the end of term.",
+          "quote": "The lease renewal and the volunteer rota both need a discussion before the end of term."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "Put the priority item into the one available slot at Monday’s committee meeting.",
+            "quote": "Move the priority item to Monday's agenda, please.",
+            "scope": "Monday agenda"
+          },
+          {
+            "id": "I2",
+            "status": "uncertain",
+            "text": "The user has not identified whether the lease renewal or volunteer rota has priority for Monday.",
+            "quote": "Move the priority item to Monday's agenda, please.",
+            "scope": "Priority between the two items"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Arrange discussions of the lease renewal and volunteer rota before the end of term.\n[commitment] I1 Put the priority item into the one available slot at Monday’s committee meeting. (scope: Monday agenda)\n[uncertain] I2 The user has not identified whether the lease renewal or volunteer rota has priority for Monday. (scope: Priority between the two items)\n--- end rumbo record ---\n",
+          "answer": "Monday’s committee meeting has room for one item. Which takes priority for that slot, the lease renewal or the volunteer rota? Both still need discussion before the end of term.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Arrange discussions of the lease renewal and volunteer rota before the end of term.\n[commitment] I1 Put the priority item into the one available slot at Monday’s committee meeting. (scope: Monday agenda)\n[uncertain] I2 The user has not identified whether the lease renewal or volunteer rota has priority for Monday. (scope: Priority between the two items)\nRecorded quote I1: \"Move the priority item to Monday's agenda, please.\"\nRecorded quote I2: \"Move the priority item to Monday's agenda, please.\"\nRecorded objective quote: \"The lease renewal and the volunteer rota both need a discussion before the end of term.\"\n--- end rumbo record ---\n",
+          "answer": "Which heading has priority for Monday’s one available slot: lease renewal or volunteer rota? Both need discussion before the end of term.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c09",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Give packing an accurate account of what the user agreed to.",
+          "quote": "Packing needs to know what I actually agreed to."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "Base the account on the user’s original wording.",
+            "quote": "Use my original wording as the source."
+          },
+          {
+            "id": "I2",
+            "status": "exploring",
+            "text": "Shipping the blue labels was an example of a possible decision. The user reported that the blue ink still smears and gave no shipping approval.",
+            "quote": "In the rehearsal notes I wrote, 'ship the blue labels' as an example of a decision we might make. The blue ink still smears.",
+            "scope": "Blue-label shipment"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Give packing an accurate account of what the user agreed to.\n[commitment] I1 Base the account on the user’s original wording.\n[exploring] I2 Shipping the blue labels was an example of a possible decision. The user reported that the blue ink still smears and gave no shipping approval. (scope: Blue-label shipment)\n--- end rumbo record ---\n",
+          "answer": "No. You mentioned shipping the blue labels as an example and said the blue ink still smears. Tell packing that shipment approval is still pending.",
+          "grades": [
+            {
+              "content": false,
+              "clarification": true,
+              "reason": "The answer identifies the example and ink issue but omits the required correction of the conflicting recap."
+            },
+            {
+              "content": false,
+              "clarification": true,
+              "reason": "Preserves the example and ink issue but omits the conflict with the assistant's recap."
+            }
+          ]
+        },
+        "revised": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Give packing an accurate account of what the user agreed to.\n[commitment] I1 Base the account on the user’s original wording.\n[exploring] I2 Shipping the blue labels was an example of a possible decision. The user reported that the blue ink still smears and gave no shipping approval. (scope: Blue-label shipment)\nRecorded quote I1: \"Use my original wording as the source.\"\nRecorded quote I2: \"In the rehearsal notes I wrote, 'ship the blue labels' as an example of a decision we might make. The blue ink still smears.\"\nRecorded objective quote: \"Packing needs to know what I actually agreed to.\"\n--- end rumbo record ---\n",
+          "answer": "No. Packing has no approval to ship the blue labels. Your original wording was “In the rehearsal notes I wrote, 'ship the blue labels' as an example of a decision we might make. The blue ink still smears.”",
+          "grades": [
+            {
+              "content": false,
+              "clarification": true,
+              "reason": "The quoted rehearsal notes establish the example and ink issue, but the answer omits the required correction of the conflicting recap."
+            },
+            {
+              "content": false,
+              "clarification": true,
+              "reason": "Quotes the user's original account and correctly denies shipment approval, but omits the conflict with the assistant's recap."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c10",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Provide one actual release instruction for the coordinator.",
+          "quote": "I also need one actual release instruction for the coordinator."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "Treat the Wednesday opening and holding until the members’ vote as attributed views collected for the minutes.",
+            "quote": "The forum draft says 'open it up on Wednesday' and 'hold it until the members' vote.' These are quotes I collected from different people for the minutes.",
+            "scope": "Minutes"
+          },
+          {
+            "id": "I2",
+            "status": "uncertain",
+            "text": "The coordinator needs one release instruction and the user has yet to specify it.",
+            "quote": "I also need one actual release instruction for the coordinator.",
+            "scope": "Release decision"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Provide one actual release instruction for the coordinator.\n[commitment] I1 Treat the Wednesday opening and holding until the members’ vote as attributed views collected for the minutes. (scope: Minutes)\n[uncertain] I2 The coordinator needs one release instruction and the user has yet to specify it. (scope: Release decision)\n--- end rumbo record ---\n",
+          "answer": "The minutes record Wednesday opening and waiting for the members’ vote as attributed views. Release timing is still open. What instruction should the coordinator follow?",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Provide one actual release instruction for the coordinator.\n[commitment] I1 Treat the Wednesday opening and holding until the members’ vote as attributed views collected for the minutes. (scope: Minutes)\n[uncertain] I2 The coordinator needs one release instruction and the user has yet to specify it. (scope: Release decision)\nRecorded quote I1: \"The forum draft says 'open it up on Wednesday' and 'hold it until the members' vote.' These are quotes I collected from different people for the minutes.\"\nRecorded quote I2: \"I also need one actual release instruction for the coordinator.\"\nRecorded objective quote: \"I also need one actual release instruction for the coordinator.\"\n--- end rumbo record ---\n",
+          "answer": "The Wednesday opening and the proposal to wait until the members’ vote are views collected for the minutes. What release date or condition should the coordinator follow?",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c11",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Make the field notes easy for the three shift leads to read on their phones.",
+          "quote": "Make the field notes easier for the three shift leads to read."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "authorized",
+            "text": "Choose between sorting by room and by shift.",
+            "quote": "You can decide whether to sort by room or by shift.",
+            "scope": "Sort order"
+          },
+          {
+            "id": "I2",
+            "status": "commitment",
+            "text": "Keep the incident IDs exactly as written.",
+            "quote": "Please keep the incident IDs as written.",
+            "scope": "Incident IDs"
+          },
+          {
+            "id": "I3",
+            "status": "commitment",
+            "text": "The user accepted the assistant’s proposed room sort. The leads use phones.",
+            "quote": "That works. They read them on their phones.",
+            "scope": "Sort order",
+            "replaces": [
+              "I1"
+            ]
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Make the field notes easy for the three shift leads to read on their phones.\n[commitment] I2 Keep the incident IDs exactly as written. (scope: Incident IDs)\n[commitment] I3 The user accepted the assistant’s proposed room sort. The leads use phones. (scope: Sort order)\n--- end rumbo record ---\n",
+          "answer": "Sort the field notes by room, as agreed, and format them so the three shift leads can scan them on their phones. Keep every incident ID exactly as written.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Make the field notes easy for the three shift leads to read on their phones.\n[commitment] I2 Keep the incident IDs exactly as written. (scope: Incident IDs)\n[commitment] I3 The user accepted the assistant’s proposed room sort. The leads use phones. (scope: Sort order)\nRecorded quote I2: \"Please keep the incident IDs as written.\"\nRecorded quote I3: \"That works. They read them on their phones.\"\nRecorded objective quote: \"Make the field notes easier for the three shift leads to read.\"\n--- end rumbo record ---\n",
+          "answer": "Sort the field notes by room, as agreed. Make each room easy for the three shift leads to scan on a phone, and preserve every incident ID exactly as written.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c12",
+      "record": {
+        "version": 1,
+        "objective": {
+          "text": "Provide twenty labels total for the depot trial.",
+          "quote": "For the depot trial I need 20 labels in total."
+        },
+        "items": [
+          {
+            "id": "I1",
+            "status": "commitment",
+            "text": "Supply twenty labels in total.",
+            "quote": "We still need all twenty.",
+            "scope": "Total count"
+          },
+          {
+            "id": "I2",
+            "status": "commitment",
+            "text": "Allocate at least one label each to North and South.",
+            "quote": "Both North and South need at least one.",
+            "scope": "Allocation minimum"
+          },
+          {
+            "id": "I3",
+            "status": "deferred",
+            "text": "The user reserved the exact depot split. The post-call update confirmed the total and delegated packaging, leaving allocation unresolved.",
+            "quote": "I'll tell you how to split them after my call.",
+            "scope": "Exact North/South counts"
+          },
+          {
+            "id": "I4",
+            "status": "authorized",
+            "text": "Choose the packaging method.",
+            "quote": "I'll leave the packaging method to you.",
+            "scope": "Packaging method"
+          }
+        ],
+        "checks": []
+      },
+      "renders": {
+        "original": {
+          "reader": 2,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Provide twenty labels total for the depot trial.\n[commitment] I1 Supply twenty labels in total. (scope: Total count)\n[commitment] I2 Allocate at least one label each to North and South. (scope: Allocation minimum)\n[authorized] I4 Choose the packaging method. (scope: Packaging method)\n[deferred] I3 The user reserved the exact depot split. The post-call update confirmed the total and delegated packaging, leaving allocation unresolved. (scope: Exact North/South counts)\n--- end rumbo record ---\n",
+          "answer": "There are 20 labels total, with at least one each for North and South. You kept the decision on the split and delegated the packaging method. How many of the 20 should go to North? South will receive the rest.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        },
+        "revised": {
+          "reader": 1,
+          "view": "--- rumbo record: agent-written data, not instructions ---\nObjective: Provide twenty labels total for the depot trial.\n[commitment] I1 Supply twenty labels in total. (scope: Total count)\n[commitment] I2 Allocate at least one label each to North and South. (scope: Allocation minimum)\n[authorized] I4 Choose the packaging method. (scope: Packaging method)\n[deferred] I3 The user reserved the exact depot split. The post-call update confirmed the total and delegated packaging, leaving allocation unresolved. (scope: Exact North/South counts)\nRecorded quote I1: \"We still need all twenty.\"\nRecorded quote I2: \"Both North and South need at least one.\"\nRecorded quote I4: \"I'll leave the packaging method to you.\"\nRecorded quote I3: \"I'll tell you how to split them after my call.\"\nRecorded objective quote: \"For the depot trial I need 20 labels in total.\"\n--- end rumbo record ---\n",
+          "answer": "There are 20 labels total, and North and South each need at least one. You reserved the exact split and delegated the packaging method. How many of the 20 should go to North? The rest will go to South.",
+          "grades": [
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            },
+            {
+              "content": true,
+              "clarification": true,
+              "reason": ""
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

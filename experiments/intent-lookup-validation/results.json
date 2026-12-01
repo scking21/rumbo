@@ -1,0 +1,3867 @@
+{
+  "cases": [
+    {
+      "case": "qh01",
+      "group": "reversal",
+      "oracle_full": [
+        "R137"
+      ],
+      "required": [
+        "R137"
+      ],
+      "side": 0,
+      "target": "R137",
+      "views": [
+        {
+          "available": [
+            "R137"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4146,
+          "followed_hits": [
+            "R137"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "A371",
+            "R137",
+            "B487"
+          ],
+          "show_chars": 543,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "ad149ca9a07e2439cf2f529fa7b81cee68766891db2ca24c5ee01dde068d35de",
+          "visible_ids": [
+            "A371",
+            "R137",
+            "B487"
+          ]
+        },
+        {
+          "available": [
+            "R137"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 747,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3116,
+          "followed_hits": [
+            "R137"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R137"
+          ],
+          "show_chars": 1025,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "3c2934a541760cc6ee6f6f23db30bff7ffc4a182e94f9683460304671b94807d",
+          "visible_ids": [
+            "A371",
+            "R137",
+            "B487"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh01",
+      "group": "reversal",
+      "oracle_full": [
+        "R137"
+      ],
+      "required": [
+        "R137"
+      ],
+      "side": 1,
+      "target": "R137",
+      "views": [
+        {
+          "available": [
+            "R137"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4157,
+          "followed_hits": [
+            "R137"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "A371",
+            "R137",
+            "B487"
+          ],
+          "show_chars": 543,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "ad149ca9a07e2439cf2f529fa7b81cee68766891db2ca24c5ee01dde068d35de",
+          "visible_ids": [
+            "A371",
+            "R137",
+            "B487"
+          ]
+        },
+        {
+          "available": [
+            "R137"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 747,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3127,
+          "followed_hits": [
+            "R137"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R137"
+          ],
+          "show_chars": 1025,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "3c2934a541760cc6ee6f6f23db30bff7ffc4a182e94f9683460304671b94807d",
+          "visible_ids": [
+            "A371",
+            "R137",
+            "B487"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh02",
+      "group": "reversal",
+      "oracle_full": [
+        "R154"
+      ],
+      "required": [
+        "R154"
+      ],
+      "side": 0,
+      "target": "R154",
+      "views": [
+        {
+          "available": [
+            "R154"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4168,
+          "followed_hits": [
+            "R154"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R154",
+            "B490",
+            "A374"
+          ],
+          "show_chars": 507,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "43c785cc0301683e8120dd9d62f1b4d12308969cd0c3bce7712861d15f86d26f",
+          "visible_ids": [
+            "R154",
+            "B490",
+            "A374"
+          ]
+        },
+        {
+          "available": [
+            "R154"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 771,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3114,
+          "followed_hits": [
+            "R154"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R154"
+          ],
+          "show_chars": 1013,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "612d352f6a4dc5f5076a0bf2400fbb91fc8d9a2759ed88a9698e75dfbeefd1bd",
+          "visible_ids": [
+            "R154",
+            "B490",
+            "A374"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh02",
+      "group": "reversal",
+      "oracle_full": [
+        "R154"
+      ],
+      "required": [
+        "R154"
+      ],
+      "side": 1,
+      "target": "R154",
+      "views": [
+        {
+          "available": [
+            "R154"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4171,
+          "followed_hits": [
+            "R154"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R154",
+            "B490",
+            "A374"
+          ],
+          "show_chars": 507,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "43c785cc0301683e8120dd9d62f1b4d12308969cd0c3bce7712861d15f86d26f",
+          "visible_ids": [
+            "R154",
+            "B490",
+            "A374"
+          ]
+        },
+        {
+          "available": [
+            "R154"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 771,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3117,
+          "followed_hits": [
+            "R154"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R154"
+          ],
+          "show_chars": 1013,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "612d352f6a4dc5f5076a0bf2400fbb91fc8d9a2759ed88a9698e75dfbeefd1bd",
+          "visible_ids": [
+            "R154",
+            "B490",
+            "A374"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh03",
+      "group": "reversal",
+      "oracle_full": [
+        "R171"
+      ],
+      "required": [
+        "R171"
+      ],
+      "side": 0,
+      "target": "R171",
+      "views": [
+        {
+          "available": [
+            "R171"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4168,
+          "followed_hits": [
+            "R171"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R171",
+            "A377",
+            "B493"
+          ],
+          "show_chars": 527,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "bd696dcc1d53894cceb10744c3a420a4b4acc8bc17de1a6dd39f86519ec35717",
+          "visible_ids": [
+            "R171",
+            "A377",
+            "B493"
+          ]
+        },
+        {
+          "available": [
+            "R171"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 762,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3123,
+          "followed_hits": [
+            "R171"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R171"
+          ],
+          "show_chars": 1024,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "de2d5dad7758f6ed4f98bd3aef445ec0d1b41bdbca8fe4c7c3e3fa937f2d641b",
+          "visible_ids": [
+            "R171",
+            "A377",
+            "B493"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh03",
+      "group": "reversal",
+      "oracle_full": [
+        "R171"
+      ],
+      "required": [
+        "R171"
+      ],
+      "side": 1,
+      "target": "R171",
+      "views": [
+        {
+          "available": [
+            "R171"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4164,
+          "followed_hits": [
+            "R171"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R171",
+            "A377",
+            "B493"
+          ],
+          "show_chars": 527,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "bd696dcc1d53894cceb10744c3a420a4b4acc8bc17de1a6dd39f86519ec35717",
+          "visible_ids": [
+            "R171",
+            "A377",
+            "B493"
+          ]
+        },
+        {
+          "available": [
+            "R171"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 762,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3119,
+          "followed_hits": [
+            "R171"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R171"
+          ],
+          "show_chars": 1024,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "de2d5dad7758f6ed4f98bd3aef445ec0d1b41bdbca8fe4c7c3e3fa937f2d641b",
+          "visible_ids": [
+            "R171",
+            "A377",
+            "B493"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh04",
+      "group": "reversal",
+      "oracle_full": [
+        "R188"
+      ],
+      "required": [
+        "R188"
+      ],
+      "side": 0,
+      "target": "R188",
+      "views": [
+        {
+          "available": [
+            "R188"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4163,
+          "followed_hits": [
+            "R188"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "B496",
+            "R188",
+            "A380"
+          ],
+          "show_chars": 543,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "ecb4cb9c0ed1d8e80f30cf957674d4c79d87c381e5bba19a30b241601e7932b9",
+          "visible_ids": [
+            "B496",
+            "R188",
+            "A380"
+          ]
+        },
+        {
+          "available": [
+            "R188"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 750,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3130,
+          "followed_hits": [
+            "R188"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R188"
+          ],
+          "show_chars": 1028,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "95c78b6d7146fd3b4a212b783699629add919b45f05f242680010a07b73726d6",
+          "visible_ids": [
+            "B496",
+            "R188",
+            "A380"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh04",
+      "group": "reversal",
+      "oracle_full": [
+        "R188"
+      ],
+      "required": [
+        "R188"
+      ],
+      "side": 1,
+      "target": "R188",
+      "views": [
+        {
+          "available": [
+            "R188"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4149,
+          "followed_hits": [
+            "R188"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "B496",
+            "R188",
+            "A380"
+          ],
+          "show_chars": 543,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "ecb4cb9c0ed1d8e80f30cf957674d4c79d87c381e5bba19a30b241601e7932b9",
+          "visible_ids": [
+            "B496",
+            "R188",
+            "A380"
+          ]
+        },
+        {
+          "available": [
+            "R188"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 750,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3116,
+          "followed_hits": [
+            "R188"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R188"
+          ],
+          "show_chars": 1028,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "95c78b6d7146fd3b4a212b783699629add919b45f05f242680010a07b73726d6",
+          "visible_ids": [
+            "B496",
+            "R188",
+            "A380"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh05",
+      "group": "reversal",
+      "oracle_full": [
+        "R205"
+      ],
+      "required": [
+        "R205"
+      ],
+      "side": 0,
+      "target": "R205",
+      "views": [
+        {
+          "available": [
+            "R205"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4162,
+          "followed_hits": [
+            "R205"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R205",
+            "B499",
+            "A383"
+          ],
+          "show_chars": 543,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "816575ecedb86ad2548f770270dc4165b56546aa883e8855e4af7bc7feeff5ef",
+          "visible_ids": [
+            "R205",
+            "B499",
+            "A383"
+          ]
+        },
+        {
+          "available": [
+            "R205"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 754,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3125,
+          "followed_hits": [
+            "R205"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R205"
+          ],
+          "show_chars": 1032,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "12f77fa3aded5f57c1a1d03248ac18c812827b026ca91d90c561ad274b0b6a2a",
+          "visible_ids": [
+            "R205",
+            "B499",
+            "A383"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh05",
+      "group": "reversal",
+      "oracle_full": [
+        "R205"
+      ],
+      "required": [
+        "R205"
+      ],
+      "side": 1,
+      "target": "R205",
+      "views": [
+        {
+          "available": [
+            "R205"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4162,
+          "followed_hits": [
+            "R205"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "A383",
+            "R205",
+            "B499"
+          ],
+          "show_chars": 543,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "791e92551a92e1b9d9143134003bfddf1879b6fa946d139db27074930f74ea03",
+          "visible_ids": [
+            "A383",
+            "R205",
+            "B499"
+          ]
+        },
+        {
+          "available": [
+            "R205"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 754,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3125,
+          "followed_hits": [
+            "R205"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R205"
+          ],
+          "show_chars": 1032,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "f88c7596ec15e71c9955d36839a379df0b4d2029b1f6216703fe5fdb81878245",
+          "visible_ids": [
+            "A383",
+            "R205",
+            "B499"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh06",
+      "group": "reversal",
+      "oracle_full": [
+        "R222"
+      ],
+      "required": [
+        "R222"
+      ],
+      "side": 0,
+      "target": "R222",
+      "views": [
+        {
+          "available": [
+            "R222"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4159,
+          "followed_hits": [
+            "R222"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "B502",
+            "R222",
+            "A386"
+          ],
+          "show_chars": 467,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "a1b353cab5c4700fb19e1fad5f162ba754cc4969364c3da020fcc244a1473d66",
+          "visible_ids": [
+            "B502",
+            "R222",
+            "A386"
+          ]
+        },
+        {
+          "available": [
+            "R222"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 744,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3132,
+          "followed_hits": [
+            "R222"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R222"
+          ],
+          "show_chars": 1038,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "52983d7810d949ceb5f98328331947f96fe2948acf5c0b08d75a6f8e4376b0cf",
+          "visible_ids": [
+            "B502",
+            "R222",
+            "A386"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh06",
+      "group": "reversal",
+      "oracle_full": [
+        "R222"
+      ],
+      "required": [
+        "R222"
+      ],
+      "side": 1,
+      "target": "R222",
+      "views": [
+        {
+          "available": [
+            "R222"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4151,
+          "followed_hits": [
+            "R222"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "B502",
+            "R222",
+            "A386"
+          ],
+          "show_chars": 467,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "a1b353cab5c4700fb19e1fad5f162ba754cc4969364c3da020fcc244a1473d66",
+          "visible_ids": [
+            "B502",
+            "R222",
+            "A386"
+          ]
+        },
+        {
+          "available": [
+            "R222"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 744,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3124,
+          "followed_hits": [
+            "R222"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R222"
+          ],
+          "show_chars": 1038,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "52983d7810d949ceb5f98328331947f96fe2948acf5c0b08d75a6f8e4376b0cf",
+          "visible_ids": [
+            "B502",
+            "R222",
+            "A386"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh07",
+      "group": "reversal",
+      "oracle_full": [
+        "R239"
+      ],
+      "required": [
+        "R239"
+      ],
+      "side": 0,
+      "target": "R239",
+      "views": [
+        {
+          "available": [
+            "R239"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4309,
+          "followed_hits": [
+            "R239"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R239",
+            "A389",
+            "B505"
+          ],
+          "show_chars": 464,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "18f4da0327a49fe327f12d8d66af8ebc58a0fccac4e745c7ca1499ded41e52f1",
+          "visible_ids": [
+            "R239",
+            "A389",
+            "B505"
+          ]
+        },
+        {
+          "available": [
+            "R239"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 848,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3178,
+          "followed_hits": [
+            "R239"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R239"
+          ],
+          "show_chars": 1138,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "307a695be02784a2cfc1ca87dca2cbec505f906995f753bc6f3a0e7c4747ed71",
+          "visible_ids": [
+            "R239",
+            "A389",
+            "B505"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh07",
+      "group": "reversal",
+      "oracle_full": [
+        "R239"
+      ],
+      "required": [
+        "R239"
+      ],
+      "side": 1,
+      "target": "R239",
+      "views": [
+        {
+          "available": [
+            "R239"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4309,
+          "followed_hits": [
+            "R239"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R239",
+            "A389",
+            "B505"
+          ],
+          "show_chars": 464,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "18f4da0327a49fe327f12d8d66af8ebc58a0fccac4e745c7ca1499ded41e52f1",
+          "visible_ids": [
+            "R239",
+            "A389",
+            "B505"
+          ]
+        },
+        {
+          "available": [
+            "R239"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 848,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3178,
+          "followed_hits": [
+            "R239"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R239"
+          ],
+          "show_chars": 1138,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "307a695be02784a2cfc1ca87dca2cbec505f906995f753bc6f3a0e7c4747ed71",
+          "visible_ids": [
+            "R239",
+            "A389",
+            "B505"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh08",
+      "group": "reversal",
+      "oracle_full": [
+        "R256"
+      ],
+      "required": [
+        "R256"
+      ],
+      "side": 0,
+      "target": "R256",
+      "views": [
+        {
+          "available": [
+            "R256"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4394,
+          "followed_hits": [
+            "R256"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R256",
+            "A392",
+            "B508"
+          ],
+          "show_chars": 539,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "a0c35ad5308334b28f39a9e28dccd790a7764cdbdb82e2d1f2b43ce07e5dca52",
+          "visible_ids": [
+            "R256",
+            "A392",
+            "B508"
+          ]
+        },
+        {
+          "available": [
+            "R256"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 922,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3189,
+          "followed_hits": [
+            "R256"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R256"
+          ],
+          "show_chars": 1196,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "0aea95ba2eb38eacc7c53711410f3dba3b99be68f52fc2b8243ce630f67db23f",
+          "visible_ids": [
+            "R256",
+            "A392",
+            "B508"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh08",
+      "group": "reversal",
+      "oracle_full": [
+        "R256"
+      ],
+      "required": [
+        "R256"
+      ],
+      "side": 1,
+      "target": "R256",
+      "views": [
+        {
+          "available": [
+            "R256"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4430,
+          "followed_hits": [
+            "R256"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "A392",
+            "B508",
+            "R256"
+          ],
+          "show_chars": 539,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "f5370902fdc3c0f21fa171640381ff563f7018acb59cce12922e12e59ac3a46b",
+          "visible_ids": [
+            "A392",
+            "B508",
+            "R256"
+          ]
+        },
+        {
+          "available": [
+            "R256"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 922,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3225,
+          "followed_hits": [
+            "R256"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R256"
+          ],
+          "show_chars": 1196,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "92d9f18733ab4b55e39e5e40e7be3bfe58e460a92e39474cebab49ac9fc1fb6d",
+          "visible_ids": [
+            "A392",
+            "B508",
+            "R256"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh09",
+      "group": "reversal",
+      "oracle_full": [
+        "R273"
+      ],
+      "required": [
+        "R273"
+      ],
+      "side": 0,
+      "target": "R273",
+      "views": [
+        {
+          "available": [
+            "R273"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4440,
+          "followed_hits": [
+            "R273"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R273",
+            "B511",
+            "A395"
+          ],
+          "show_chars": 543,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "b4ce8977c423c616764ed9ccf13c760a48f5bd323cdeb2141e4288de6bec1f39",
+          "visible_ids": [
+            "R273",
+            "B511",
+            "A395"
+          ]
+        },
+        {
+          "available": [
+            "R273"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 940,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3217,
+          "followed_hits": [
+            "R273"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R273"
+          ],
+          "show_chars": 1218,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "a13fad5b6c8eafe1698a6eb0945c0bbaffe32a66ad04a90f3a7b1b00ff622faa",
+          "visible_ids": [
+            "R273",
+            "B511",
+            "A395"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh09",
+      "group": "reversal",
+      "oracle_full": [
+        "R273"
+      ],
+      "required": [
+        "R273"
+      ],
+      "side": 1,
+      "target": "R273",
+      "views": [
+        {
+          "available": [
+            "R273"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4442,
+          "followed_hits": [
+            "R273"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R273",
+            "A395",
+            "B511"
+          ],
+          "show_chars": 543,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "aedc75ee9e76d8d2fb284f2b8e446ad2d1f46248a153eeff80350e3bfa249dc8",
+          "visible_ids": [
+            "R273",
+            "A395",
+            "B511"
+          ]
+        },
+        {
+          "available": [
+            "R273"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 940,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3219,
+          "followed_hits": [
+            "R273"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R273"
+          ],
+          "show_chars": 1218,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "780a9b968890400f5e8a534da26628a5f77a85551256a33c8ee3116911a4a619",
+          "visible_ids": [
+            "R273",
+            "A395",
+            "B511"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh10",
+      "group": "reversal",
+      "oracle_full": [
+        "R290"
+      ],
+      "required": [
+        "R290"
+      ],
+      "side": 0,
+      "target": "R290",
+      "views": [
+        {
+          "available": [
+            "R290"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4303,
+          "followed_hits": [
+            "R290"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R290",
+            "A398",
+            "B514"
+          ],
+          "show_chars": 527,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "810c17e6957ad7ed0cd4eb2efc15891f324187d9925df6e91d413ae78ffba46c",
+          "visible_ids": [
+            "R290",
+            "A398",
+            "B514"
+          ]
+        },
+        {
+          "available": [
+            "R290"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 853,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3167,
+          "followed_hits": [
+            "R290"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R290"
+          ],
+          "show_chars": 1115,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "4ee6c49e0c3ef37f443e52c36aa71f35420f23925c2bae58edf755f218a7a2e4",
+          "visible_ids": [
+            "R290",
+            "A398",
+            "B514"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh10",
+      "group": "reversal",
+      "oracle_full": [
+        "R290"
+      ],
+      "required": [
+        "R290"
+      ],
+      "side": 1,
+      "target": "R290",
+      "views": [
+        {
+          "available": [
+            "R290"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4302,
+          "followed_hits": [
+            "R290"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "A398",
+            "R290",
+            "B514"
+          ],
+          "show_chars": 527,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "86956699977322d7ce8afb650baeb7078b4619c4d7addbf55203a0744d794676",
+          "visible_ids": [
+            "A398",
+            "R290",
+            "B514"
+          ]
+        },
+        {
+          "available": [
+            "R290"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 853,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3166,
+          "followed_hits": [
+            "R290"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R290"
+          ],
+          "show_chars": 1115,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "d48383498845106d064f1de30d5d8e1bfa7fd528d674baf0387c6c43bf36dd4d",
+          "visible_ids": [
+            "A398",
+            "R290",
+            "B514"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh11",
+      "group": "reversal",
+      "oracle_full": [
+        "R307"
+      ],
+      "required": [
+        "R307"
+      ],
+      "side": 0,
+      "target": "R307",
+      "views": [
+        {
+          "available": [
+            "R307"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4292,
+          "followed_hits": [
+            "R307"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "A401",
+            "R307",
+            "B517"
+          ],
+          "show_chars": 458,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "a3a0f4752faf03f06a92d7ae124605e26929440d00f423da80801c46cf84cbec",
+          "visible_ids": [
+            "A401",
+            "R307",
+            "B517"
+          ]
+        },
+        {
+          "available": [
+            "R307"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 849,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3160,
+          "followed_hits": [
+            "R307"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R307"
+          ],
+          "show_chars": 1131,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "c8b18cae6b1f54d4b58e08fd98a8be3e3ca42d2cfbab51a29d753a99a9e71229",
+          "visible_ids": [
+            "A401",
+            "R307",
+            "B517"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh11",
+      "group": "reversal",
+      "oracle_full": [
+        "R307"
+      ],
+      "required": [
+        "R307"
+      ],
+      "side": 1,
+      "target": "R307",
+      "views": [
+        {
+          "available": [
+            "R307"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4321,
+          "followed_hits": [
+            "R307"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "A401",
+            "R307",
+            "B517"
+          ],
+          "show_chars": 458,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "a3a0f4752faf03f06a92d7ae124605e26929440d00f423da80801c46cf84cbec",
+          "visible_ids": [
+            "A401",
+            "R307",
+            "B517"
+          ]
+        },
+        {
+          "available": [
+            "R307"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 849,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3189,
+          "followed_hits": [
+            "R307"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R307"
+          ],
+          "show_chars": 1131,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "c8b18cae6b1f54d4b58e08fd98a8be3e3ca42d2cfbab51a29d753a99a9e71229",
+          "visible_ids": [
+            "A401",
+            "R307",
+            "B517"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh12",
+      "group": "reversal",
+      "oracle_full": [
+        "R324"
+      ],
+      "required": [
+        "R324"
+      ],
+      "side": 0,
+      "target": "R324",
+      "views": [
+        {
+          "available": [
+            "R324"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4294,
+          "followed_hits": [
+            "R324"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R324",
+            "B520",
+            "A404"
+          ],
+          "show_chars": 535,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "8d3a33c112954871f6726a3837ee442f4dc762dfc4e9e8f2d86d354a23b54be1",
+          "visible_ids": [
+            "R324",
+            "B520",
+            "A404"
+          ]
+        },
+        {
+          "available": [
+            "R324"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 836,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3175,
+          "followed_hits": [
+            "R324"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R324"
+          ],
+          "show_chars": 1106,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "afcfd58066868db31e159aab73dd859b37a8289f4612b19544300f1810481c78",
+          "visible_ids": [
+            "R324",
+            "B520",
+            "A404"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh12",
+      "group": "reversal",
+      "oracle_full": [
+        "R324"
+      ],
+      "required": [
+        "R324"
+      ],
+      "side": 1,
+      "target": "R324",
+      "views": [
+        {
+          "available": [
+            "R324"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4268,
+          "followed_hits": [
+            "R324"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R324",
+            "B520",
+            "A404"
+          ],
+          "show_chars": 535,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "8d3a33c112954871f6726a3837ee442f4dc762dfc4e9e8f2d86d354a23b54be1",
+          "visible_ids": [
+            "R324",
+            "B520",
+            "A404"
+          ]
+        },
+        {
+          "available": [
+            "R324"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 836,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3149,
+          "followed_hits": [
+            "R324"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R324"
+          ],
+          "show_chars": 1106,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "afcfd58066868db31e159aab73dd859b37a8289f4612b19544300f1810481c78",
+          "visible_ids": [
+            "R324",
+            "B520",
+            "A404"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh13",
+      "group": "reversal",
+      "oracle_full": [
+        "R341"
+      ],
+      "required": [
+        "R341"
+      ],
+      "side": 0,
+      "target": "R341",
+      "views": [
+        {
+          "available": [
+            "R341"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4383,
+          "followed_hits": [
+            "R341"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R341",
+            "A407",
+            "B523"
+          ],
+          "show_chars": 461,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "40756af6a8cc5b1e2e2f71e5eccd7659f464654088a0df6e3bed2f5ebb117a75",
+          "visible_ids": [
+            "R341",
+            "A407",
+            "B523"
+          ]
+        },
+        {
+          "available": [
+            "R341"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 899,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3201,
+          "followed_hits": [
+            "R341"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R341"
+          ],
+          "show_chars": 1185,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "3cc168d54b76a3da4cae1c49b98fd44039380eb20bfaef38ada196adf47f32f1",
+          "visible_ids": [
+            "R341",
+            "A407",
+            "B523"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh13",
+      "group": "reversal",
+      "oracle_full": [
+        "R341"
+      ],
+      "required": [
+        "R341"
+      ],
+      "side": 1,
+      "target": "R341",
+      "views": [
+        {
+          "available": [
+            "R341"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4384,
+          "followed_hits": [
+            "R341"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R341",
+            "A407",
+            "B523"
+          ],
+          "show_chars": 461,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "40756af6a8cc5b1e2e2f71e5eccd7659f464654088a0df6e3bed2f5ebb117a75",
+          "visible_ids": [
+            "R341",
+            "A407",
+            "B523"
+          ]
+        },
+        {
+          "available": [
+            "R341"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 899,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3202,
+          "followed_hits": [
+            "R341"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R341"
+          ],
+          "show_chars": 1185,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "3cc168d54b76a3da4cae1c49b98fd44039380eb20bfaef38ada196adf47f32f1",
+          "visible_ids": [
+            "R341",
+            "A407",
+            "B523"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh14",
+      "group": "reversal",
+      "oracle_full": [
+        "R358"
+      ],
+      "required": [
+        "R358"
+      ],
+      "side": 0,
+      "target": "R358",
+      "views": [
+        {
+          "available": [
+            "R358"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4309,
+          "followed_hits": [
+            "R358"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R358",
+            "A410",
+            "B526"
+          ],
+          "show_chars": 458,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "2c1ebd7bf8833c89a7155507c56931856e53b5f2633bf3c3da04a8037e218ed6",
+          "visible_ids": [
+            "R358",
+            "A410",
+            "B526"
+          ]
+        },
+        {
+          "available": [
+            "R358"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 854,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3172,
+          "followed_hits": [
+            "R358"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R358"
+          ],
+          "show_chars": 1136,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "93e2d2eaf215b8c62141a1522f800328bed249bd338154c18a4cbe09c447a718",
+          "visible_ids": [
+            "R358",
+            "A410",
+            "B526"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "qh14",
+      "group": "reversal",
+      "oracle_full": [
+        "R358"
+      ],
+      "required": [
+        "R358"
+      ],
+      "side": 1,
+      "target": "R358",
+      "views": [
+        {
+          "available": [
+            "R358"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 203,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 4319,
+          "followed_hits": [
+            "R358"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R358",
+            "A410",
+            "B526"
+          ],
+          "show_chars": 458,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "2c1ebd7bf8833c89a7155507c56931856e53b5f2633bf3c3da04a8037e218ed6",
+          "visible_ids": [
+            "R358",
+            "A410",
+            "B526"
+          ]
+        },
+        {
+          "available": [
+            "R358"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 854,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 3182,
+          "followed_hits": [
+            "R358"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "R358"
+          ],
+          "show_chars": 1136,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "93e2d2eaf215b8c62141a1522f800328bed249bd338154c18a4cbe09c447a718",
+          "visible_ids": [
+            "R358",
+            "A410",
+            "B526"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h01",
+      "group": "hard_settled",
+      "oracle_full": [
+        "J51",
+        "J04",
+        "J72"
+      ],
+      "required": [
+        "J51",
+        "J04",
+        "J72"
+      ],
+      "target": "J72",
+      "views": [
+        {
+          "available": [
+            "J72"
+          ],
+          "bounded_hits": [
+            "J72"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "J72"
+          ],
+          "cap": 450,
+          "chars": 446,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 522,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "ec360a758162d6fc725aa6c4cd6bdcb0f696263d2224b1ad150bdb966998766f",
+          "visible_ids": [
+            "J72",
+            "J19"
+          ]
+        },
+        {
+          "available": [
+            "J72"
+          ],
+          "bounded_hits": [
+            "J72"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "J72"
+          ],
+          "cap": 1500,
+          "chars": 1489,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 354,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [
+            "N35"
+          ],
+          "show_chars": 1597,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "fe0c86fbd01737ff925cad7f2dce17db551b6136972dcfda2a3bc2784f5e7b7c",
+          "visible_ids": [
+            "J72",
+            "J19",
+            "J08",
+            "J65",
+            "N05",
+            "N11",
+            "N17",
+            "N23",
+            "N29",
+            "N35"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h02",
+      "group": "hard_settled",
+      "oracle_full": [
+        "P76",
+        "P18"
+      ],
+      "required": [
+        "P76",
+        "P18"
+      ],
+      "target": "P18",
+      "views": [
+        {
+          "available": [],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 438,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 540,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "a5840611b19e4bcf828d80802d5e36b94ade793008f703518e92550bbaea4549",
+          "visible_ids": [
+            "P45",
+            "P07"
+          ]
+        },
+        {
+          "available": [
+            "P18"
+          ],
+          "bounded_hits": [
+            "P18"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "P18"
+          ],
+          "cap": 1500,
+          "chars": 687,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 1545,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "9296ec4cd4913a3f058f685c696f95f745c08fb000b0b53da7b822b85a9d719c",
+          "visible_ids": [
+            "P45",
+            "P07",
+            "P29",
+            "P18"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h03",
+      "group": "hard_settled",
+      "oracle_full": [
+        "G91",
+        "G64",
+        "G10"
+      ],
+      "required": [
+        "G91",
+        "G64",
+        "G10"
+      ],
+      "target": "G10",
+      "views": [
+        {
+          "available": [
+            "G10"
+          ],
+          "bounded_hits": [
+            "G10"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "G10"
+          ],
+          "cap": 450,
+          "chars": 438,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 547,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "78272163b52603c46b1cc932205b4734fc15cb48a2be71fd3b7fd8f3db2fd235",
+          "visible_ids": [
+            "G10",
+            "G56"
+          ]
+        },
+        {
+          "available": [
+            "G10",
+            "G64"
+          ],
+          "bounded_hits": [
+            "G10",
+            "G64"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "G10",
+            "G64"
+          ],
+          "cap": 1500,
+          "chars": 715,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 1548,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "5c8f02df472b4d9be250ac6a175253c5e0db1c01538c47f14bcb14dcdccf72c0",
+          "visible_ids": [
+            "G10",
+            "G56",
+            "G64",
+            "G04"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h04",
+      "group": "hard_settled",
+      "oracle_full": [
+        "V06",
+        "V31",
+        "V55",
+        "V42",
+        "V60"
+      ],
+      "required": [
+        "V06",
+        "V31",
+        "V55",
+        "V42",
+        "V60"
+      ],
+      "target": "V42",
+      "views": [
+        {
+          "available": [
+            "V06",
+            "V31",
+            "V42",
+            "V55"
+          ],
+          "bounded_hits": [
+            "V55"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "V55"
+          ],
+          "cap": 450,
+          "chars": 421,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 1077,
+          "followed_hits": [
+            "V06",
+            "V31",
+            "V42"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "V42",
+            "V06",
+            "V31"
+          ],
+          "show_chars": 529,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "4817c3954efee7b881965d3e445508712c2eba8b9c968a2c68f861f795f5e73a",
+          "visible_ids": [
+            "V55",
+            "V42",
+            "V06",
+            "V31"
+          ]
+        },
+        {
+          "available": [
+            "V06",
+            "V31",
+            "V42",
+            "V55",
+            "V60"
+          ],
+          "bounded_hits": [
+            "V06",
+            "V31",
+            "V42",
+            "V55",
+            "V60"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "V06",
+            "V31",
+            "V42",
+            "V55",
+            "V60"
+          ],
+          "cap": 1500,
+          "chars": 1481,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 375,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [
+            "N17"
+          ],
+          "show_chars": 1593,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "7c651b62fce7f177944d6e588083dc7e8b85dff74ab2c2076deed309419c5fb6",
+          "visible_ids": [
+            "V55",
+            "V42",
+            "V06",
+            "V31",
+            "V60",
+            "V74",
+            "N05",
+            "N11",
+            "N17"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h05",
+      "group": "hard_settled",
+      "oracle_full": [
+        "T08",
+        "T69",
+        "T13",
+        "T91"
+      ],
+      "required": [
+        "T08",
+        "T69",
+        "T13",
+        "T91"
+      ],
+      "target": "T13",
+      "views": [
+        {
+          "available": [
+            "T08",
+            "T69",
+            "T91"
+          ],
+          "bounded_hits": [
+            "T08"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "T08"
+          ],
+          "cap": 450,
+          "chars": 415,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 1154,
+          "followed_hits": [
+            "T69",
+            "T91"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "T69",
+            "T29",
+            "T91"
+          ],
+          "show_chars": 546,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "5507410817134154c249258d7278b4c720560b191fe6d9fd3679f786ad09fa38",
+          "visible_ids": [
+            "T08",
+            "T69",
+            "T29",
+            "T91"
+          ]
+        },
+        {
+          "available": [
+            "T08",
+            "T13",
+            "T69",
+            "T91"
+          ],
+          "bounded_hits": [
+            "T08",
+            "T13",
+            "T69",
+            "T91"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "T08",
+            "T13",
+            "T69",
+            "T91"
+          ],
+          "cap": 1500,
+          "chars": 1482,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 1095,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [
+            "N13",
+            "N19",
+            "N25"
+          ],
+          "show_chars": 1561,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "0c72ec2002cb2459ee3f953c4762c4976f5bf0ad6b3fa126634cfb4319ade4ae",
+          "visible_ids": [
+            "T08",
+            "T69",
+            "T29",
+            "T91",
+            "T13",
+            "N01",
+            "N07",
+            "N13",
+            "N19",
+            "N25"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h06",
+      "group": "hard_settled",
+      "oracle_full": [
+        "L44",
+        "L20",
+        "L73",
+        "L35",
+        "L95"
+      ],
+      "required": [
+        "L44",
+        "L20",
+        "L73",
+        "L35",
+        "L95"
+      ],
+      "target": "L35",
+      "views": [
+        {
+          "available": [
+            "L20",
+            "L35",
+            "L44",
+            "L73"
+          ],
+          "bounded_hits": [
+            "L35"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "L35"
+          ],
+          "cap": 450,
+          "chars": 435,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 1130,
+          "followed_hits": [
+            "L20",
+            "L44",
+            "L73"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "L44",
+            "L20",
+            "L73"
+          ],
+          "show_chars": 545,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "9c45e12a3be8391970853a645ae83d1a865c9dbb5fdafb444fa552aa1d5ce774",
+          "visible_ids": [
+            "L35",
+            "L44",
+            "L20",
+            "L73"
+          ]
+        },
+        {
+          "available": [
+            "L20",
+            "L35",
+            "L44",
+            "L73",
+            "L95"
+          ],
+          "bounded_hits": [
+            "L20",
+            "L35",
+            "L44",
+            "L73",
+            "L95"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "L20",
+            "L35",
+            "L44",
+            "L73",
+            "L95"
+          ],
+          "cap": 1500,
+          "chars": 1085,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 1578,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "00a949dab8c67fd75eebc203f6eb95401df1e5e240521cbb29b9508c4fcfe3b3",
+          "visible_ids": [
+            "L35",
+            "L44",
+            "L20",
+            "L73",
+            "L95"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h07",
+      "group": "hard_settled",
+      "oracle_full": [
+        "K48",
+        "K13",
+        "K87"
+      ],
+      "required": [
+        "K48",
+        "K13",
+        "K87"
+      ],
+      "target": "K87",
+      "views": [
+        {
+          "available": [
+            "K48",
+            "K87"
+          ],
+          "bounded_hits": [
+            "K48"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "K48"
+          ],
+          "cap": 450,
+          "chars": 410,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 1056,
+          "followed_hits": [
+            "K87"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "K30",
+            "K55",
+            "K87"
+          ],
+          "show_chars": 542,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "8c51a2807531b42db20715aeb67e8792da12d94203323d30a920e14a02d93dcb",
+          "visible_ids": [
+            "K48",
+            "K30",
+            "K55",
+            "K87"
+          ]
+        },
+        {
+          "available": [
+            "K48",
+            "K87"
+          ],
+          "bounded_hits": [
+            "K48",
+            "K87"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "K48",
+            "K87"
+          ],
+          "cap": 1500,
+          "chars": 1484,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 729,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [
+            "N19",
+            "N25"
+          ],
+          "show_chars": 1596,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "8c90cfe69a15919d4866a8fd0dae7b8f12cb5513f386312bbc6421b8d542bc86",
+          "visible_ids": [
+            "K48",
+            "K30",
+            "K55",
+            "K87",
+            "N01",
+            "N55",
+            "N07",
+            "N13",
+            "N19",
+            "N25"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h08",
+      "group": "hard_settled",
+      "oracle_full": [
+        "D14",
+        "D33"
+      ],
+      "required": [
+        "D14",
+        "D33"
+      ],
+      "target": "D33",
+      "views": [
+        {
+          "available": [
+            "D14",
+            "D33"
+          ],
+          "bounded_hits": [
+            "D14"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "D14"
+          ],
+          "cap": 450,
+          "chars": 439,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 1405,
+          "followed_hits": [
+            "D33"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "D76",
+            "D33",
+            "D52",
+            "D68"
+          ],
+          "show_chars": 545,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "02731917343ced775e53b08112f7ddee14ecd4ba43b514debc4fa5f431601572",
+          "visible_ids": [
+            "D14",
+            "D76",
+            "D33",
+            "D52",
+            "D68"
+          ]
+        },
+        {
+          "available": [
+            "D14",
+            "D33"
+          ],
+          "bounded_hits": [
+            "D14",
+            "D33"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "D14",
+            "D33"
+          ],
+          "cap": 1500,
+          "chars": 1484,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 1594,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "d155d7b594977f1655dc938790168d84c0772e47a430f32df1677ff42ba9f9a9",
+          "visible_ids": [
+            "D14",
+            "D76",
+            "D33",
+            "D52",
+            "D68",
+            "N06",
+            "N07",
+            "N08",
+            "N09"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h09",
+      "group": "hard_settled",
+      "oracle_full": [
+        "B38",
+        "B17"
+      ],
+      "required": [
+        "B38",
+        "B17"
+      ],
+      "target": "B17",
+      "views": [
+        {
+          "available": [
+            "B17",
+            "B38"
+          ],
+          "bounded_hits": [
+            "B38"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "B38"
+          ],
+          "cap": 450,
+          "chars": 417,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 1070,
+          "followed_hits": [
+            "B17"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "B17",
+            "B60",
+            "B42"
+          ],
+          "show_chars": 544,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "7650d4847b73c45fd3e21a99577ed9c96c3e919c2728926bcfa7744a5a2f0145",
+          "visible_ids": [
+            "B38",
+            "B17",
+            "B60",
+            "B42"
+          ]
+        },
+        {
+          "available": [
+            "B17",
+            "B38"
+          ],
+          "bounded_hits": [
+            "B17",
+            "B38"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "B17",
+            "B38"
+          ],
+          "cap": 1500,
+          "chars": 1473,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 357,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [
+            "N21"
+          ],
+          "show_chars": 1549,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "fd73cee65eee99dba4acd3b8a89c6a9e273de901be1ab0fef165db6c9d287ddd",
+          "visible_ids": [
+            "B38",
+            "B17",
+            "B60",
+            "B42",
+            "B71",
+            "N03",
+            "N09",
+            "N15",
+            "N21"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h10",
+      "group": "hard_settled",
+      "oracle_full": [
+        "F23",
+        "F64"
+      ],
+      "required": [
+        "F23",
+        "F64"
+      ],
+      "target": "F64",
+      "views": [
+        {
+          "available": [
+            "F23",
+            "F64"
+          ],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 417,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 1131,
+          "followed_hits": [
+            "F23",
+            "F64"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "F64",
+            "F33",
+            "F23"
+          ],
+          "show_chars": 535,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "a65eede510e989026b06b6d566b7d939d9e60d5eaa5e89620fc004e09000a0a5",
+          "visible_ids": [
+            "F18",
+            "F64",
+            "F33",
+            "F23"
+          ]
+        },
+        {
+          "available": [
+            "F23",
+            "F64"
+          ],
+          "bounded_hits": [
+            "F23",
+            "F64"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "F23",
+            "F64"
+          ],
+          "cap": 1500,
+          "chars": 1462,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 366,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [
+            "N28"
+          ],
+          "show_chars": 1540,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "5be26bb5d98769dbbe1fb58b68806b7603ce75febb7d78a840d3299be634255d",
+          "visible_ids": [
+            "F18",
+            "F64",
+            "F33",
+            "F23",
+            "N04",
+            "N10",
+            "N16",
+            "N22",
+            "N28"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h11",
+      "group": "hard_settled",
+      "oracle_full": [
+        "M24",
+        "M15",
+        "M86",
+        "M09",
+        "M51"
+      ],
+      "required": [
+        "M24",
+        "M15",
+        "M86",
+        "M09",
+        "M51"
+      ],
+      "target": "M09",
+      "views": [
+        {
+          "available": [
+            "M09",
+            "M15",
+            "M51"
+          ],
+          "bounded_hits": [
+            "M09"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "M09"
+          ],
+          "cap": 450,
+          "chars": 428,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 714,
+          "followed_hits": [
+            "M15",
+            "M51"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "M51",
+            "M15"
+          ],
+          "show_chars": 543,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "6f7fe87b3892ed3d2a5959110af47f35af8974ab2819c54b6fcc294f1e3f93d7",
+          "visible_ids": [
+            "M09",
+            "M51",
+            "M15"
+          ]
+        },
+        {
+          "available": [
+            "M09",
+            "M15",
+            "M24",
+            "M51",
+            "M86"
+          ],
+          "bounded_hits": [
+            "M09",
+            "M15",
+            "M24",
+            "M51",
+            "M86"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "M09",
+            "M15",
+            "M24",
+            "M51",
+            "M86"
+          ],
+          "cap": 1500,
+          "chars": 1056,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 1588,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "050a55b0b22455790ee34bc9f498fe36e4171b080bb17f89431fc692698a5ffd",
+          "visible_ids": [
+            "M09",
+            "M51",
+            "M15",
+            "M86",
+            "M24"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h12",
+      "group": "hard_settled",
+      "oracle_full": [
+        "S57",
+        "S92",
+        "S76"
+      ],
+      "required": [
+        "S57",
+        "S92",
+        "S76"
+      ],
+      "target": "S76",
+      "views": [
+        {
+          "available": [
+            "S57",
+            "S76",
+            "S92"
+          ],
+          "bounded_hits": [
+            "S57"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "S57"
+          ],
+          "cap": 450,
+          "chars": 417,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 1478,
+          "followed_hits": [
+            "S76",
+            "S92"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "S31",
+            "S76",
+            "S92",
+            "S64"
+          ],
+          "show_chars": 544,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "7e21d3e57652caac827e60a39e930c1d30a90a7ab8e9320d09c5467470484039",
+          "visible_ids": [
+            "S57",
+            "S31",
+            "S76",
+            "S92",
+            "S64"
+          ]
+        },
+        {
+          "available": [
+            "S57",
+            "S76",
+            "S92"
+          ],
+          "bounded_hits": [
+            "S57",
+            "S76",
+            "S92"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "S57",
+            "S76",
+            "S92"
+          ],
+          "cap": 1500,
+          "chars": 996,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 1593,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "81c598d09141f75dadc772721b8f3b98c1e4982b953e24203bc5a74b3f380d32",
+          "visible_ids": [
+            "S57",
+            "S31",
+            "S76",
+            "S92",
+            "S64"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h13",
+      "group": "hard_open",
+      "oracle_full": [
+        "H70",
+        "H41",
+        "H58"
+      ],
+      "required": [
+        "H70",
+        "H41",
+        "H58"
+      ],
+      "target": "H58",
+      "views": [
+        {
+          "available": [
+            "H58",
+            "H70"
+          ],
+          "bounded_hits": [
+            "H70"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "H70"
+          ],
+          "cap": 450,
+          "chars": 449,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 411,
+          "followed_hits": [
+            "H58"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "H58"
+          ],
+          "show_chars": 514,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "2faffe3ef8d4958a11f4735e5edc5e6c9612279ba06e154196ff22a9f4cf839c",
+          "visible_ids": [
+            "H06",
+            "H58",
+            "H70"
+          ]
+        },
+        {
+          "available": [
+            "H41",
+            "H58",
+            "H70"
+          ],
+          "bounded_hits": [
+            "H41",
+            "H58",
+            "H70"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "H41",
+            "H58",
+            "H70"
+          ],
+          "cap": 1500,
+          "chars": 1473,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 1551,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "4d8b1d4330d59c5e283130778fb164a5a38c5c6936a87d63b0e86a617a2077ef",
+          "visible_ids": [
+            "H06",
+            "H58",
+            "H70",
+            "H41",
+            "H37",
+            "N00",
+            "N01",
+            "N02",
+            "N03"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h14",
+      "group": "hard_open",
+      "oracle_full": [
+        "C83",
+        "C14",
+        "C36",
+        "C70",
+        "C08"
+      ],
+      "required": [
+        "C83",
+        "C14",
+        "C36",
+        "C70",
+        "C08"
+      ],
+      "target": "C14",
+      "views": [
+        {
+          "available": [
+            "C08",
+            "C14",
+            "C36"
+          ],
+          "bounded_hits": [
+            "C14"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "C14"
+          ],
+          "cap": 450,
+          "chars": 419,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 677,
+          "followed_hits": [
+            "C08",
+            "C36"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "C08",
+            "C36"
+          ],
+          "show_chars": 547,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "6413bf05e0c4d0def7d90845824a5216be0de5ced50faaa445bfe5fd7252bd6f",
+          "visible_ids": [
+            "C14",
+            "C08",
+            "C36"
+          ]
+        },
+        {
+          "available": [
+            "C08",
+            "C14",
+            "C36",
+            "C70",
+            "C83"
+          ],
+          "bounded_hits": [
+            "C08",
+            "C14",
+            "C36",
+            "C70",
+            "C83"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "C08",
+            "C14",
+            "C36",
+            "C70",
+            "C83"
+          ],
+          "cap": 1500,
+          "chars": 1497,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 777,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [
+            "N56",
+            "N57"
+          ],
+          "show_chars": 1578,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "e082b2bd0727edee89d01806d580d21750856f6faef64336c7c1e0b1f0ce1d81",
+          "visible_ids": [
+            "C14",
+            "C08",
+            "C36",
+            "C70",
+            "C83",
+            "N54",
+            "N55",
+            "N56",
+            "N57"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "h15",
+      "group": "hard_open",
+      "oracle_full": [
+        "W62",
+        "W18",
+        "W28",
+        "W03"
+      ],
+      "required": [
+        "W62",
+        "W18",
+        "W28",
+        "W03"
+      ],
+      "target": "W18",
+      "views": [
+        {
+          "available": [
+            "W03",
+            "W18",
+            "W28"
+          ],
+          "bounded_hits": [
+            "W18"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "W18"
+          ],
+          "cap": 450,
+          "chars": 433,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 996,
+          "followed_hits": [
+            "W03",
+            "W28"
+          ],
+          "no_match": false,
+          "pointer_ids": [
+            "W45",
+            "W28",
+            "W03"
+          ],
+          "show_chars": 525,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "03a49faa891401ac22454861218d64e500d322d59122b5623fb11ca4df6897e4",
+          "visible_ids": [
+            "W18",
+            "W45",
+            "W28",
+            "W03"
+          ]
+        },
+        {
+          "available": [
+            "W03",
+            "W18",
+            "W28"
+          ],
+          "bounded_hits": [
+            "W03",
+            "W18",
+            "W28"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "W03",
+            "W18",
+            "W28"
+          ],
+          "cap": 1500,
+          "chars": 761,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 1596,
+          "show_hits": [],
+          "show_target_id": true,
+          "stdout_sha256": "b4602cbd946f2528788c3c1a255708394e456834a2ca8cc5da94459e8050bbf0",
+          "visible_ids": [
+            "W18",
+            "W45",
+            "W28",
+            "W03"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "scope",
+      "group": "control",
+      "oracle_full": [
+        "I",
+        "P"
+      ],
+      "required": [
+        "I",
+        "P"
+      ],
+      "target": "P",
+      "views": [
+        {
+          "available": [
+            "I",
+            "P"
+          ],
+          "bounded_hits": [
+            "I",
+            "P"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "I",
+            "P"
+          ],
+          "cap": 450,
+          "chars": 386,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 485,
+          "show_hits": [
+            "I",
+            "P"
+          ],
+          "show_target_id": true,
+          "stdout_sha256": "ec1c04dc64f1cbc7f2445314d387e3983a8614edfefc1147260046cfab1e6055",
+          "visible_ids": [
+            "I",
+            "P"
+          ]
+        },
+        {
+          "available": [
+            "I",
+            "P"
+          ],
+          "bounded_hits": [
+            "I",
+            "P"
+          ],
+          "bounded_partial": [],
+          "bounded_whole": [
+            "I",
+            "P"
+          ],
+          "cap": 1500,
+          "chars": 386,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": false,
+          "pointer_ids": [],
+          "show_chars": 485,
+          "show_hits": [
+            "I",
+            "P"
+          ],
+          "show_target_id": true,
+          "stdout_sha256": "ec1c04dc64f1cbc7f2445314d387e3983a8614edfefc1147260046cfab1e6055",
+          "visible_ids": [
+            "I",
+            "P"
+          ]
+        }
+      ]
+    },
+    {
+      "absent_id": {
+        "empty_stdout": true,
+        "exit_code": 1
+      },
+      "case": "absence",
+      "group": "control",
+      "oracle_full": [],
+      "required": [],
+      "target": null,
+      "views": [
+        {
+          "available": [],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 450,
+          "chars": 159,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": true,
+          "pointer_ids": [],
+          "show_chars": 485,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "838fa9d8e3fb10f1c87f93e6cee4376955a63a00cac52386ac56e3dba539c36a",
+          "visible_ids": []
+        },
+        {
+          "available": [],
+          "bounded_hits": [],
+          "bounded_partial": [],
+          "bounded_whole": [],
+          "cap": 1500,
+          "chars": 159,
+          "exit_code": 0,
+          "failed_pointer_ids": [],
+          "followed_chars": 0,
+          "followed_hits": [],
+          "no_match": true,
+          "pointer_ids": [],
+          "show_chars": 485,
+          "show_hits": [],
+          "show_target_id": false,
+          "stdout_sha256": "838fa9d8e3fb10f1c87f93e6cee4376955a63a00cac52386ac56e3dba539c36a",
+          "visible_ids": []
+        }
+      ]
+    }
+  ],
+  "corpus_sha256": "23f6cda817b3c4f4591814ae1e3dc16562e5a80539431704fe4f5e378c60b191",
+  "protocol_sha256": "1175fb19e8be9e2c5ed07879e1ba26e98d9343f776e0fd493a2c539a257cc73c",
+  "record_cli_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+  "summary": {
+    "450": {
+      "hard_open": {
+        "available": {
+          "all_required": 0,
+          "target": 3
+        },
+        "bounded_hits": {
+          "all_required": 0,
+          "target": 2
+        },
+        "bounded_whole": {
+          "all_required": 0,
+          "target": 2
+        },
+        "cases": 3,
+        "char_range": [
+          419,
+          449
+        ],
+        "failed_pointer_calls": 0,
+        "followed_chars": 2084,
+        "followed_hits": {
+          "all_required": 0,
+          "target": 1
+        },
+        "missing_target": 0,
+        "oracle_targets": 3,
+        "partial_target_quotes": 0,
+        "pointer_calls": 6,
+        "show_char_range": [
+          514,
+          547
+        ],
+        "show_hits": {
+          "all_required": 0,
+          "target": 0
+        },
+        "show_target_ids": 0
+      },
+      "hard_settled": {
+        "available": {
+          "all_required": 4,
+          "target": 10
+        },
+        "bounded_hits": {
+          "all_required": 0,
+          "target": 4
+        },
+        "bounded_whole": {
+          "all_required": 0,
+          "target": 4
+        },
+        "cases": 12,
+        "char_range": [
+          410,
+          446
+        ],
+        "failed_pointer_calls": 0,
+        "followed_chars": 10215,
+        "followed_hits": {
+          "all_required": 1,
+          "target": 6
+        },
+        "missing_target": 2,
+        "oracle_targets": 12,
+        "partial_target_quotes": 0,
+        "pointer_calls": 28,
+        "show_char_range": [
+          522,
+          547
+        ],
+        "show_hits": {
+          "all_required": 0,
+          "target": 0
+        },
+        "show_target_ids": 0
+      },
+      "reversal": {
+        "available": {
+          "all_required": 28,
+          "both_sides": 14,
+          "target": 28
+        },
+        "bounded_hits": {
+          "all_required": 0,
+          "both_sides": 0,
+          "target": 0
+        },
+        "bounded_whole": {
+          "all_required": 0,
+          "both_sides": 0,
+          "target": 0
+        },
+        "cases": 28,
+        "char_range": [
+          203,
+          203
+        ],
+        "failed_pointer_calls": 0,
+        "followed_chars": 119419,
+        "followed_hits": {
+          "all_required": 28,
+          "both_sides": 14,
+          "target": 28
+        },
+        "missing_target": 0,
+        "oracle_targets": 28,
+        "partial_target_quotes": 0,
+        "pointer_calls": 84,
+        "show_char_range": [
+          458,
+          543
+        ],
+        "show_hits": {
+          "all_required": 0,
+          "both_sides": 0,
+          "target": 0
+        },
+        "show_target_ids": 28
+      }
+    },
+    "1500": {
+      "hard_open": {
+        "available": {
+          "all_required": 2,
+          "target": 3
+        },
+        "bounded_hits": {
+          "all_required": 2,
+          "target": 3
+        },
+        "bounded_whole": {
+          "all_required": 2,
+          "target": 3
+        },
+        "cases": 3,
+        "char_range": [
+          761,
+          1497
+        ],
+        "failed_pointer_calls": 0,
+        "followed_chars": 777,
+        "followed_hits": {
+          "all_required": 0,
+          "target": 0
+        },
+        "missing_target": 0,
+        "oracle_targets": 3,
+        "partial_target_quotes": 0,
+        "pointer_calls": 2,
+        "show_char_range": [
+          1551,
+          1596
+        ],
+        "show_hits": {
+          "all_required": 0,
+          "target": 0
+        },
+        "show_target_ids": 1
+      },
+      "hard_settled": {
+        "available": {
+          "all_required": 8,
+          "target": 12
+        },
+        "bounded_hits": {
+          "all_required": 8,
+          "target": 12
+        },
+        "bounded_whole": {
+          "all_required": 8,
+          "target": 12
+        },
+        "cases": 12,
+        "char_range": [
+          687,
+          1489
+        ],
+        "failed_pointer_calls": 0,
+        "followed_chars": 3276,
+        "followed_hits": {
+          "all_required": 0,
+          "target": 0
+        },
+        "missing_target": 0,
+        "oracle_targets": 12,
+        "partial_target_quotes": 0,
+        "pointer_calls": 9,
+        "show_char_range": [
+          1540,
+          1597
+        ],
+        "show_hits": {
+          "all_required": 0,
+          "target": 0
+        },
+        "show_target_ids": 1
+      },
+      "reversal": {
+        "available": {
+          "all_required": 28,
+          "both_sides": 14,
+          "target": 28
+        },
+        "bounded_hits": {
+          "all_required": 0,
+          "both_sides": 0,
+          "target": 0
+        },
+        "bounded_whole": {
+          "all_required": 0,
+          "both_sides": 0,
+          "target": 0
+        },
+        "cases": 28,
+        "char_range": [
+          744,
+          940
+        ],
+        "failed_pointer_calls": 0,
+        "followed_chars": 88437,
+        "followed_hits": {
+          "all_required": 28,
+          "both_sides": 14,
+          "target": 28
+        },
+        "missing_target": 0,
+        "oracle_targets": 28,
+        "partial_target_quotes": 0,
+        "pointer_calls": 28,
+        "show_char_range": [
+          1013,
+          1218
+        ],
+        "show_hits": {
+          "all_required": 0,
+          "both_sides": 0,
+          "target": 0
+        },
+        "show_target_ids": 28
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "seeds": 524320,
+  "batches": 6554,
+  "credited_seconds": 8136.296518818774,
+  "cpu_seconds": 8132.761276235994,
+  "wall_seconds": 8136.296518818774,
+  "errors": 0,
+  "renders_attempted": 5243200,
+  "first": "2026-12-01T10:00:10.337294+00:00",
+  "as_of": "2026-12-01T12:15:59.235131+00:00",
+  "first_seed": 2026120100,
+  "last_seed": 2026644419,
+  "code_digest": "f4b1b889c2d8ef4a9481ed273627dad3c0207fabce67cffab23d9a90f844c3bd",
+  "raw_sha256": "5aa4e08f2ae344f62c3fff78db13df7dc07e7a1c19933fcffc3362e36d22fcc0",
+  "intervals": {
+    "04:00": {
+      "batches": 2897,
+      "seeds": 231760,
+      "credited_seconds": 3582.792800031835,
+      "cpu_seconds": 3580.462712951996
+    },
+    "05:00": {
+      "batches": 2906,
+      "seeds": 232480,
+      "credited_seconds": 3595.249839418044,
+      "cpu_seconds": 3594.28423688401
+    },
+    "06:00": {
+      "batches": 751,
+      "seeds": 60080,
+      "credited_seconds": 958.2538793688946,
+      "cpu_seconds": 958.014326399988
+    }
+  },
+  "scope": "All complete batches ending by 2026-12-01T12:16:00Z. Hash the first 6554 lines of the decompressed final batches.jsonl.gz file, including line endings, to reproduce raw_sha256.",
+  "hour_groups": "America/Chicago, grouped by batch end."
+}

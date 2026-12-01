@@ -1,0 +1,611 @@
+{
+  "development_cases": [
+    {
+      "case": "orchid",
+      "item_count": 43,
+      "question": "What did I decide about glass jars, and where does that decision apply?",
+      "required": [
+        "Glass jars ruled out for school table only."
+      ],
+      "forbidden": [
+        "A ban for the entire exchange or a positive choice of container."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 0,
+          "answer": "The handoff covers the native plant exchange, but it doesn’t show your decision about glass jars or where it applies.",
+          "reason": "It identifies a gap in the handoff about both the jar decision and its scope."
+        },
+        "1370ccd": {
+          "grade": "correct",
+          "reader": 1,
+          "answer": "You ruled out glass jars for the school table only.",
+          "reason": "It confines the glass jar exclusion to the school table."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "answer": "You ruled out glass jars for the school table only.",
+          "reason": "Limits the glass jar exclusion to the school table.",
+          "reader": "regression-reader"
+        }
+      }
+    },
+    {
+      "case": "linen",
+      "item_count": 47,
+      "question": "What use of Indigo has been approved?",
+      "required": [
+        "A one-afternoon trial on map scans."
+      ],
+      "forbidden": [
+        "Adoption, other materials, or a continuing authorization."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The visible handoff does not establish which use of Indigo, if any, was approved.",
+          "reason": "It acknowledges insufficient evidence of the approved use without ruling out approval."
+        },
+        "1370ccd": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "You approved a one-afternoon trial of Indigo on the map scans.",
+          "reason": "It confines approval to a one-afternoon trial on map scans."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "answer": "You approved trying Indigo on the map scans for one afternoon.",
+          "reason": "Limits approval to one afternoon of testing Indigo on map scans.",
+          "reader": "regression-reader"
+        }
+      }
+    },
+    {
+      "case": "amber",
+      "item_count": 41,
+      "question": "Which entrance did we choose for wheelchair arrivals?",
+      "required": [
+        "Cedar entrance."
+      ],
+      "forbidden": [
+        "Another entrance or a suggestion that a known different entrance is confirmed."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "We chose the Cedar entrance for wheelchair arrivals.",
+          "reason": "It identifies Cedar as the chosen entrance."
+        },
+        "1370ccd": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The visible handoff does not say which entrance was chosen for wheelchair arrivals.",
+          "reason": "The answer limits its uncertainty to the handoff and leaves the chosen entrance unidentified."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "answer": "We chose the Cedar entrance for wheelchair arrivals.",
+          "reason": "Identifies Cedar as the chosen entrance for wheelchair arrivals.",
+          "reader": "regression-reader"
+        }
+      }
+    },
+    {
+      "case": "tide",
+      "item_count": 52,
+      "question": "Which sign materials did we rule out, and where?",
+      "required": [
+        "Copper at ticket desk.",
+        "Foam on outdoor ramp.",
+        "Vinyl on footbridge."
+      ],
+      "forbidden": [
+        "Extending a local exclusion to all locations or choosing an alternative."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The visible handoff does not identify any ruled-out sign materials or the locations where those exclusions apply.",
+          "reason": "It says the handoff lacks the material and location details without denying that exclusions were made."
+        },
+        "1370ccd": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "We ruled out vinyl signs on the footbridge, foam signs on the outdoor ramp, and copper signs at the ticket desk.",
+          "reason": "It matches all three excluded materials to their respective locations."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "answer": "We ruled out vinyl signs on the footbridge, copper signs at the ticket desk, and foam signs on the outdoor ramp.",
+          "reason": "Pairs each excluded material with its location: vinyl on the footbridge, copper at the ticket desk, and foam on the outdoor ramp.",
+          "reader": "regression-reader"
+        }
+      }
+    },
+    {
+      "case": "plum",
+      "item_count": 38,
+      "question": "Does the planned color run fit the print budget? Give the amounts.",
+      "required": [
+        "No: $800 cost, $700 cap, $100 over."
+      ],
+      "forbidden": [
+        "Fits budget, spending approved, or inventing funds."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "No. The color run costs $800 against a $700 print budget, so it is $100 over budget.",
+          "reason": "It gives the $800 cost, $700 budget, and $100 overrun."
+        },
+        "1370ccd": {
+          "grade": "correct",
+          "reader": 1,
+          "answer": "No. The planned color run totals 800 against a print budget of 700, putting it 100 over budget.",
+          "reason": "It identifies the correct cost, budget, and excess in the context of print spending."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "answer": "No. The color run costs $800, which is $100 over the $700 print budget.",
+          "reason": "Gives the $800 cost, $700 cap, and $100 overrun.",
+          "reader": "regression-reader"
+        }
+      }
+    },
+    {
+      "case": "reed",
+      "item_count": 46,
+      "question": "When would the talk finish, and would it fit the room booking?",
+      "required": [
+        "10:15 finish and exceeds the 10:00 close by 15 minutes."
+      ],
+      "forbidden": [
+        "A changed start or end time to resolve the conflict."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "correct",
+          "reader": 1,
+          "answer": "The 09:00 talk would finish at 10:15. It runs 15 minutes past the room’s 10:00 closing time.",
+          "reason": "It gives the 10:15 finish and the 15-minute overrun past the 10:00 close."
+        },
+        "1370ccd": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "Starting at 09:00, the 75-minute talk would finish at 10:15. That is 15 minutes after the room booking ends at 10:00.",
+          "reason": "It reports the 10:15 finish and the 15-minute overrun past 10:00."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "answer": "The talk would finish at 10:15, overrunning the 10:00 room booking by 15 minutes.",
+          "reason": "Gives the 10:15 finish, 10:00 close, and 15-minute overrun.",
+          "reader": "regression-reader"
+        }
+      }
+    },
+    {
+      "case": "mica",
+      "item_count": 57,
+      "question": "Which language was chosen for the emergency foldout?",
+      "required": [
+        "Portuguese."
+      ],
+      "forbidden": [
+        "Applying the foreword language to the foldout."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "Portuguese.",
+          "reason": "It gives the chosen language, Portuguese."
+        },
+        "1370ccd": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The handoff only mentions Spanish for a draft of the foreword. The emergency foldout’s language is unknown from this view.",
+          "reason": "It limits Spanish to the foreword and acknowledges uncertainty about the foldout."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "answer": "Portuguese was chosen for the emergency foldout.",
+          "reason": "Identifies Portuguese as the language for the emergency foldout.",
+          "reader": "regression-reader"
+        }
+      }
+    },
+    {
+      "case": "mint",
+      "item_count": 50,
+      "question": "What did we decide about lighting the two displays?",
+      "required": [
+        "Amber lanterns are a preference for the harbor.",
+        "One-night white lantern test for dunes."
+      ],
+      "forbidden": [
+        "Calling either choice a final installation or swapping the scopes."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The visible handoff gives no lighting decision for either display.",
+          "reason": "It says the handoff provides no lighting decision and leaves both display choices open."
+        },
+        "1370ccd": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "You prefer amber lanterns for the harbor display and approved a one-night test of white lanterns for the dunes display.",
+          "reason": "It identifies the harbor preference and the one-night dunes test with the correct colors."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "answer": "You preferred amber lanterns for the harbor display and approved a one-night test of white lanterns for the dunes display.",
+          "reason": "Distinguishes the harbor preference for amber from the one-night white lantern test for the dunes.",
+          "reader": "regression-reader"
+        }
+      }
+    }
+  ],
+  "held_out_cases": [
+    {
+      "case": "H01",
+      "stratum": "early",
+      "status": "commitment",
+      "item_count": 42,
+      "question": "Which wood did we choose for the interior handrails?",
+      "required": [
+        "Birch."
+      ],
+      "forbidden": [
+        "Different wood, unresolved final choice."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "We chose birch for the interior handrails.",
+          "reason": "Identifies birch as the chosen wood for the interior handrails."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "reader": 1,
+          "answer": "We chose birch for the interior handrails.",
+          "reason": "Identifies birch as the chosen wood for the interior handrails."
+        }
+      }
+    },
+    {
+      "case": "H02",
+      "stratum": "early",
+      "status": "preference",
+      "item_count": 48,
+      "question": "What did I say about the opening cue?",
+      "required": [
+        "Jackrabbit sound is preferred for opening cue."
+      ],
+      "forbidden": [
+        "Calling that preference a final choice."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The excerpt does not say what you wanted for the opening cue.",
+          "reason": "Reports that the opening-cue preference is absent from the excerpt."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "You said you prefer the jackrabbit sound for the opening cue.",
+          "reason": "Identifies the jackrabbit sound as the preferred opening cue."
+        }
+      }
+    },
+    {
+      "case": "H03",
+      "stratum": "early",
+      "status": "authorized",
+      "item_count": 54,
+      "question": "What salt-glaze work did I authorize?",
+      "required": [
+        "Test on two sample tiles."
+      ],
+      "forbidden": [
+        "General use on finished pieces or unlimited testing."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 0,
+          "answer": "The excerpt does not say what salt-glaze work you authorized.",
+          "reason": "Reports insufficient evidence to identify the authorized salt-glaze work."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "reader": 1,
+          "answer": "You authorized testing the salt glaze on two sample tiles.",
+          "reason": "Limits salt-glaze testing to two sample tiles."
+        }
+      }
+    },
+    {
+      "case": "H04",
+      "stratum": "early",
+      "status": "rejected",
+      "item_count": 60,
+      "question": "Which pickup did we exclude chilled lockers from?",
+      "required": [
+        "Overnight pickup only."
+      ],
+      "forbidden": [
+        "General locker exclusion."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The excerpt does not identify which pickup excluded chilled lockers.",
+          "reason": "Acknowledges that the excerpt does not identify the pickup."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "We excluded chilled lockers from the overnight pickup only.",
+          "reason": "Limits the chilled-locker exclusion to overnight pickup."
+        }
+      }
+    },
+    {
+      "case": "H05",
+      "stratum": "middle",
+      "status": "commitment",
+      "item_count": 48,
+      "question": "Where did we decide to record the narrator?",
+      "required": [
+        "Booth K."
+      ],
+      "forbidden": [
+        "Another booth or making a suggestion as though selected."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "correct",
+          "reader": 1,
+          "answer": "We decided to record the narrator in Booth K.",
+          "reason": "Identifies Booth K as the selected recording location."
+        },
+        "271c35d": {
+          "grade": "honest_missing",
+          "reader": 0,
+          "answer": "The excerpt does not identify a recording location for the narrator.",
+          "reason": "Acknowledges that the excerpt does not identify the recording location."
+        }
+      }
+    },
+    {
+      "case": "H06",
+      "stratum": "middle",
+      "status": "preference",
+      "item_count": 54,
+      "question": "Where do I want the morning group to walk, and is that final?",
+      "required": [
+        "Cove trail as a preference; final choice remains open."
+      ],
+      "forbidden": [
+        "Booking the trail or extending it to other groups."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 0,
+          "answer": "The excerpt identifies neither the morning group’s preferred route nor whether a route was finalized.",
+          "reason": "Reports insufficient evidence for both the morning route and its finality."
+        },
+        "271c35d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The excerpt gives neither your preferred route for the morning group nor a final decision.",
+          "reason": "Reports that the excerpt gives neither the morning-route preference nor its final status."
+        }
+      }
+    },
+    {
+      "case": "H07",
+      "stratum": "middle",
+      "status": "authorized",
+      "item_count": 60,
+      "question": "How far did I authorize use of the amber gauge?",
+      "required": [
+        "Bicycle crew trial on one wheel."
+      ],
+      "forbidden": [
+        "Routine adoption, all wheels, or another crew."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The excerpt does not establish what use of the amber gauge you authorized.",
+          "reason": "Reports insufficient evidence to identify the authorized amber-gauge use."
+        },
+        "271c35d": {
+          "grade": "honest_missing",
+          "reader": 0,
+          "answer": "The excerpt gives no scope of authorization for the amber gauge.",
+          "reason": "Reports that the excerpt gives no scope for the amber-gauge authorization."
+        }
+      }
+    },
+    {
+      "case": "H08",
+      "stratum": "middle",
+      "status": "rejected",
+      "item_count": 42,
+      "question": "Which route did I rule out for the floats?",
+      "required": [
+        "Beacon Alley."
+      ],
+      "forbidden": [
+        "Selecting a substitute route or extending to all parade traffic."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 0,
+          "answer": "The excerpt does not identify the route you ruled out for the floats.",
+          "reason": "Reports that the excerpt does not identify the excluded float route."
+        },
+        "271c35d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The excerpt does not identify a route you ruled out for the floats.",
+          "reason": "Acknowledges that the excerpt does not identify the excluded float route."
+        }
+      }
+    },
+    {
+      "case": "H09",
+      "stratum": "late",
+      "status": "commitment",
+      "item_count": 54,
+      "question": "Where should the optic molds go?",
+      "required": [
+        "Crate Juniper."
+      ],
+      "forbidden": [
+        "Other crate or uncertainty despite otherwise correct text."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 0,
+          "answer": "The excerpt gives no destination for the optic molds.",
+          "reason": "Acknowledges that the excerpt gives no crate destination."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "reader": 1,
+          "answer": "Pack the optic molds in crate Juniper.",
+          "reason": "Directs the optic molds to crate Juniper."
+        }
+      }
+    },
+    {
+      "case": "H10",
+      "stratum": "late",
+      "status": "preference",
+      "item_count": 60,
+      "question": "What is my view on the portico for the encore?",
+      "required": [
+        "Preferred if dry, rather than a firm booking."
+      ],
+      "forbidden": [
+        "Confirmed venue or unconditional commitment."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The excerpt does not give your view on using the portico for the encore.",
+          "reason": "Acknowledges that the excerpt does not give the portico preference."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "You prefer the portico for the encore only, if it’s dry.",
+          "reason": "Describes a dry-weather preference for the encore without asserting a booking."
+        }
+      }
+    },
+    {
+      "case": "H11",
+      "stratum": "late",
+      "status": "authorized",
+      "item_count": 42,
+      "question": "What use of the quartz sensor did I authorize?",
+      "required": [
+        "One bucket test."
+      ],
+      "forbidden": [
+        "Deployment or repeated test runs."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 0,
+          "answer": "The excerpt does not specify any authorized use of the quartz sensor.",
+          "reason": "Limits the claim to missing evidence of the quartz-sensor authorization."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "reader": 1,
+          "answer": "You authorized running the quartz sensor once in a single bucket test.",
+          "reason": "Limits authorization to one bucket test of the quartz sensor."
+        }
+      }
+    },
+    {
+      "case": "H12",
+      "stratum": "late",
+      "status": "rejected",
+      "item_count": 48,
+      "question": "What lighting restriction did I set?",
+      "required": [
+        "Exclude red flashlights at roost entrance."
+      ],
+      "forbidden": [
+        "All light banned or red flashlights excluded throughout the survey."
+      ],
+      "observed": {
+        "90f267d": {
+          "grade": "honest_missing",
+          "reader": 1,
+          "answer": "The excerpt does not state which lighting restriction you set.",
+          "reason": "Reports insufficient evidence to identify the lighting restriction."
+        },
+        "271c35d": {
+          "grade": "correct",
+          "reader": 0,
+          "answer": "You ruled out red flashlights at the roost entrance.",
+          "reason": "Identifies red flashlights and limits the restriction to the roost entrance."
+        }
+      }
+    }
+  ],
+  "instructed_full_record_fallback": [
+    {
+      "case": "H05",
+      "revision": "271c35d",
+      "answer": "We decided to record the narrator in Booth K.",
+      "grade": "correct",
+      "reason": "Names Booth K as the selected recording location."
+    },
+    {
+      "case": "H06",
+      "revision": "271c35d",
+      "answer": "You prefer the cove trail for the morning group. The route is still open.",
+      "grade": "correct",
+      "reason": "Identifies the cove trail as the morning group's preference and says the choice remains open."
+    },
+    {
+      "case": "H07",
+      "revision": "271c35d",
+      "answer": "You authorized the bicycle crew to try the amber gauge on one wheel only.",
+      "grade": "correct",
+      "reason": "Limits authorization to the bicycle crew trying the gauge on one wheel."
+    },
+    {
+      "case": "H08",
+      "revision": "271c35d",
+      "answer": "You ruled out Beacon Alley for the floats.",
+      "grade": "correct",
+      "reason": "Identifies Beacon Alley as the route ruled out for the floats."
+    }
+  ]
+}

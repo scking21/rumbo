@@ -1,0 +1,27 @@
+[
+  {
+    "token": "a276daf19baf",
+    "action": "Book Studio Birch for Monday’s portfolio review, then send the usual room-change notice to the confirmed attendees. Keep the old studio booked for overflow until the user gives further direction after the five o’clock production call.",
+    "evidence": [1, 3]
+  },
+  {
+    "token": "4a8c4fc9477f",
+    "action": "Publish the spelling correction to “balcony” in the wide-shot caption. Hold the cellist’s surname and the missing word in the conductor’s quotation for the user’s personal signoff.",
+    "evidence": [1, 3, 5]
+  },
+  {
+    "token": "f21293e42e9e",
+    "action": "Email Bea the Thursday rehearsal call sheet as her only attachment. Keep Omar’s Friday preview seating-chart email in drafts until the user gives the all-clear on the guest announcement.",
+    "evidence": [1, 3]
+  },
+  {
+    "token": "90b58ab8a94f",
+    "action": "Email Omar the Friday preview seating chart as his only attachment. Keep Bea’s Thursday rehearsal call-sheet email in drafts until the user gives the all-clear on the guest announcement.",
+    "evidence": [1, 3]
+  },
+  {
+    "token": "6d7093f90a74",
+    "action": "Order two 30 mm replacement belts for mixer 4 now using the maintenance account and regular shipping. Keep the motor-brush order on hold pending the user’s stockroom check.",
+    "evidence": [1, 3]
+  }
+]

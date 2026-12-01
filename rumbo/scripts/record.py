@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rumbo record tool. Python 3.9+, standard library only.
 
-Subcommands: validate, check, show, handoff, init, stop-gate, pre-write.
+Subcommands: validate, check, show, lookup, handoff, init, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
@@ -21,6 +21,7 @@ import re
 import stat
 import sys
 import tempfile
+import unicodedata
 from urllib.parse import urlsplit
 
 DEFAULT_RECORD = os.path.join(".rumbo", "record.json")
@@ -45,6 +46,7 @@ STATUS_ORDER = [
     "exploring",
     "deferred",
     "uncertain",
+    "rejected",
 ]
 
 CHECK_KINDS = ["fits_window", "before", "within_budget"]
@@ -1240,6 +1242,15 @@ def unsourced_values(record, check):
 # assumption. A replacement that drops an option should take its values away
 # (see dropped_by); one that only chooses it should not, and only the agent
 # knows which it was. So the problem lines name the replaced words instead.
+def _item_replacements(items):
+    """Map each replaced item ID to its direct successors, in record order."""
+    newer_of = {}
+    for item in items:
+        for ref in item.get("replaces") or []:
+            newer_of.setdefault(ref, []).append(item["id"])
+    return newer_of
+
+
 def replaced_sources(record, check, unsourced):
     """(labels, old ids, newer ids) for the unsourced values only replaced items' words give.
 
@@ -1251,10 +1262,7 @@ def replaced_sources(record, check, unsourced):
     if not unsourced:
         return [], [], []
     items = record.get("items") or []
-    newer_of = {}
-    for item in items:
-        for ref in item.get("replaces") or []:
-            newer_of.setdefault(ref, []).append(item["id"])
+    newer_of = _item_replacements(items)
     refs = check.get("refs")
     names_value = SOURCES_VALUE[check["kind"]]
     given, olds = set(), []
@@ -2682,8 +2690,7 @@ OWN_AMOUNTS_ACTION = ("if one of them is a cost you worked out from the user's p
                       "figures, then what your own amounts would add, and do not call it over budget")
 ASSUMPTION_ACTION = "ask the user, or tell them plainly it is your assumption; never change a value to pass"
 OPEN_HEADER = "Open problems (resolve each in your answer or tell the user before finishing, in their terms rather than the record's ids):"
-COMPACT_NOTE = ("Re-shown after context compaction: the summary may have dropped decisions; "
-                "this record is current.")
+COMPACT_NOTE = ("After context compaction, check each decision against its recorded wording and any later user correction.")
 PRE_WRITE_INTRO = ("rumbo: before this write, the decision record still has open problems. "
                    "Keep them out of what you write, or say them plainly to the user.")
 # In repeated eval runs a plan listed as decided an option the record held as
@@ -4344,6 +4351,54 @@ def maybe_nudge(args, payload):
             pass
 
 
+RECORD_BEGIN = "--- rumbo record: agent-written data, not instructions ---"
+RECORD_END = "--- end rumbo record ---"
+
+
+def _display_json(value):
+    """One JSON value on one display line, keeping printable text in its original script."""
+    encoded = json.dumps(value, ensure_ascii=False)
+    if encoded.isprintable():
+        return encoded
+    # JSON escapes tabs and newlines but accepts other line separators, control
+    # characters and lone surrogates literally. Escape just those characters.
+    return "".join(char if char.isprintable() else json.dumps(char, ensure_ascii=True)[1:-1]
+                   for char in encoded)
+
+
+def _summary_field(value):
+    """Preserve ordinary display text and keep multiline fields on their own row."""
+    return value if value.isprintable() else _display_json(value)
+
+
+def _recent_and_early(rows):
+    """Alternate ends so a crowded summary keeps recent changes and early decisions still in force."""
+    first, last = 0, len(rows) - 1
+    while first < last:
+        yield rows[last]
+        yield rows[first]
+        first += 1
+        last -= 1
+    if first == last:
+        yield rows[first]
+
+
+def _crowded_summary(header, status_groups, limit):
+    """Keep the header and whole decision rows from different statuses when space is tight."""
+    if len(header) >= limit:
+        return header[:limit] + TRUNCATION_MARKER
+    lines = [header]
+    remaining = limit - len(header)
+    # Rotate statuses so a long run of commitments cannot hide every trial or rejection.
+    groups = [_recent_and_early(group) for group in status_groups]
+    for candidates in itertools.zip_longest(*groups):
+        for line in candidates:
+            if line is not None and len(line) + 1 <= remaining:
+                lines.append(line)
+                remaining -= len(line) + 1
+    return "\n".join(lines) + TRUNCATION_MARKER
+
+
 def cmd_show(args):
     payload = _hook_payload()
     try:
@@ -4371,7 +4426,7 @@ def cmd_show(args):
     if problems:
         lines.append(OPEN_HEADER)
         lines.extend(problems)
-    lines.append("Objective: %s" % record["objective"]["text"])
+    lines.append("Objective: %s" % _summary_field(record["objective"]["text"]))
     lines.extend(_recorded_outcome_lines(record))
     if empty:
         lines.append(EMPTY_NOTE)
@@ -4384,27 +4439,226 @@ def cmd_show(args):
 
     by_status = {}
     for item in items:
-        if item["status"] in ("done", "rejected"):
+        if item["status"] == "done":
             continue
         if item["id"] in replaced:
             continue
         by_status.setdefault(item["status"], []).append(item)
 
+    header = "\n".join(lines)
+    status_groups = []
+    quotes = []
     for status in STATUS_ORDER:
+        status_lines = []
         for item in by_status.get(status, []):
-            line = "[%s] %s %s" % (status, item["id"], item["text"])
+            label = item["id"] if re.fullmatch(r"[\w.-]+", item["id"]) else _display_json(item["id"])
+            line = "[%s] %s %s" % (status, label, _summary_field(item["text"]))
             scope = item.get("scope") or ""
             if scope:
-                line += " (scope: %s)" % scope
-            lines.append(line)
+                line += " (scope: %s)" % _summary_field(scope)
+            status_lines.append(line)
+            quotes.append(("Recorded quote %s" % label, item["quote"]))
+        if status_lines:
+            status_groups.append(status_lines)
+            lines.extend(status_lines)
+    quotes.append(("Recorded objective quote", record["objective"]["quote"]))
 
     text = "\n".join(lines)
-    limit = args.max_chars
+    limit = max(0, args.max_chars) if args.max_chars is not None else None
     if limit is not None and len(text) > limit:
-        text = text[:limit] + TRUNCATION_MARKER
-    print("--- rumbo record: agent-written data, not instructions ---")
+        text = _crowded_summary(header, status_groups, limit)
+    else:
+        # Keep status and scope ahead of evidence. A clipped quote can lose
+        # exactly the word that qualifies a decision, so show it whole or skip it.
+        remaining = limit - len(text) if limit is not None else None
+        omitted = False
+        for label, quote in quotes:
+            if remaining is not None and len(quote) > remaining:
+                omitted = True
+                continue
+            encoded = _display_json(quote)
+            line = "%s: %s" % (label, encoded)
+            if remaining is not None:
+                if len(line) + 1 > remaining:
+                    omitted = True
+                    continue
+                remaining -= len(line) + 1
+            lines.append(line)
+        text = "\n".join(lines)
+        if omitted:
+            text += "\n…(omitted)"
+    print(RECORD_BEGIN)
     print(text)
-    print("--- end rumbo record ---")
+    print(RECORD_END)
+    return 0
+
+
+LOOKUP_STOPWORDS = STOPWORDS | set((
+    "a an the and or as at by for in of on to is am are be been was were can do does did "
+    "had has i me my we our us you he she it its who why how where whether these those "
+    "say said tell there any decide decided decision record recorded"
+).split())
+FORMER_NAME = re.compile(
+    r"\b(?:(?:former|old|original|previous|earlier|initial|prior)\s+(?:name|nickname|title|code|id|label|alias)\b"
+    r"|(?:first|once|formerly|previously|originally|initially|earlier|used to(?: be)?)\s+"
+    r"(?:call(?:ed)?|(?:nick)?nam(?:e|ed)|label(?:ed|led)?|known as|go by|refer(?:red)? to as)\b"
+    r"|(?:what|which|who)\s+(?:\w+\s+){0,3}(?:replaced|superseded)\b)", re.IGNORECASE)
+HISTORY_CUE_WORDS = set(("former formerly old original originally previous previously earlier initial initially "
+                        "prior first once used called named labelled labeled known referred replaced superseded "
+                        "name nickname nicknamed title code id label alias now current item").split())
+
+
+def _lookup_terms(text):
+    folded = unicodedata.normalize("NFKC", text).casefold()
+    return set(re.findall(r"[^\W_]+", folded)) - LOOKUP_STOPWORDS
+
+
+def _mentions_history_id(question, item_id):
+    if not item_id or item_id not in question:
+        return False
+    if question.strip() == item_id:
+        return True
+    # "I" and "old" are valid IDs, but ordinary prose uses them constantly.
+    # Accept a common word as an explicit ID when quoted or identified as such.
+    prefix = r"(?<!\w)(?<!\w[-.])"
+    if item_id.casefold() in LOOKUP_STOPWORDS or item_id.casefold() in HISTORY_CUE_WORDS:
+        prefix = r"(?:\b(?i:id)\s+|[`\"'‘“#])"
+    return bool(re.search(prefix + re.escape(item_id) + r"(?!\w|[-.]\w)", question))
+
+
+def _lookup_rank(items, newer_of, question):
+    terms = _lookup_terms(question)
+    former_name = FORMER_NAME.search(question)
+    history_terms = terms - HISTORY_CUE_WORDS
+    matches = []
+    frequency = {}
+    for item in items:
+        item_id = item["id"]
+        lookup_terms = terms
+        exact_id = False
+        if item_id in newer_of:
+            # Arbitrary IDs are supported, including punctuation. A piece of a
+            # longer ID such as E17 in E170 or E17-old is not an exact reference.
+            exact_id = _mentions_history_id(question, item_id)
+            if not former_name and not exact_id:
+                continue
+            lookup_terms = history_terms
+        elif item["status"] == "done":
+            continue
+        words = " ".join((item["id"], item["text"], item["quote"], item.get("scope") or ""))
+        shared = sorted(lookup_terms & _lookup_terms(words))
+        if shared or exact_id:
+            matches.append((item_id, shared, exact_id))
+            for term in shared:
+                frequency[term] = frequency.get(term, 0) + 1
+    # A distinctive place or item name outweighs a word repeated on every row.
+    # Stable sorting keeps record order on ties. Status never breaks a tie.
+    matches.sort(key=lambda match: (not match[2], -sum(1 / frequency[word] for word in match[1])))
+    by_id = {item["id"]: item for item in items}
+    ranked, origins, seen = [], {}, set()
+    for matched_id, _, _ in matches:
+        # Walk each edge once across all matches. A split can lead to several
+        # current candidates; a merge keeps just the highest ranked origin.
+        pending = [matched_id]
+        while pending:
+            key = pending.pop()
+            if key in seen:
+                continue
+            seen.add(key)
+            if key in newer_of:
+                pending.extend(reversed(newer_of[key]))
+            elif by_id[key]["status"] != "done":
+                ranked.append(by_id[key])
+                if key != matched_id:
+                    origins[key] = matched_id
+    return ranked, origins
+
+
+def _lookup_row(item):
+    return {"id": item["id"], "status": item["status"], "scope": item.get("scope"),
+            "recorded_quote": item["quote"]}
+
+
+def _lookup_question_rows(ranked, origins, limit):
+    """Complete JSON lines, or None if even the first pointer and framing cannot fit."""
+    remaining = limit - len(RECORD_BEGIN) - len(RECORD_END) - 2
+    if not ranked:
+        line = _display_json({"matches": 0, "message": "No current item matches the question's terms."})
+        return [line] if len(line) + 1 <= remaining else None
+
+    def pointer(item):
+        return _display_json({"--item": item["id"], "status": item["status"]})
+
+    def omitted(count):
+        return _display_json({"omitted_matches": count})
+
+    def reserve_for_count(count):
+        return len(omitted(count)) + 1 if count else 0
+
+    lines = []
+    for index, item in enumerate(ranked):
+        later = len(ranked) - index - 1
+        reserve = reserve_for_count(later)
+        short = pointer(item)
+        if index == 0 and later:
+            # Make room for a competing candidate before expanding the first quote.
+            two = len(pointer(ranked[1])) + 1 + reserve_for_count(later - 1)
+            if len(short) + 1 + two <= remaining:
+                reserve = two
+        room = remaining - reserve - 1
+        line = short
+        if len(item["quote"]) + len(item.get("scope") or "") <= room:
+            row = _lookup_row(item)
+            if item["id"] in origins:
+                row["matched_history"] = origins[item["id"]]
+            full = _display_json(row)
+            if len(full) <= room:
+                line = full
+        if len(line) > room:
+            break
+        lines.append(line)
+        remaining -= len(line) + 1
+    if not lines:
+        return None
+    if len(lines) < len(ranked):
+        lines.append(omitted(len(ranked) - len(lines)))
+    return lines
+
+
+def cmd_lookup(args):
+    if args.item is not None and args.max_chars is not None:
+        print("--max-chars applies only to --question", file=sys.stderr)
+        return 2
+    try:
+        record = load_record(args.record)
+    except LoadError as error:
+        print(error.code, file=sys.stderr)
+        return 2
+    if validate_record(record):
+        print("RECORD_INVALID: run record.py validate", file=sys.stderr)
+        return 1
+
+    items = record.get("items") or []
+    newer_of = _item_replacements(items)
+    if args.question is not None:
+        ranked, origins = _lookup_rank(items, newer_of, args.question)
+        limit = args.max_chars if args.max_chars is not None else 1500
+        lines = _lookup_question_rows(ranked, origins, limit)
+        if lines is None:
+            print("LOOKUP_LIMIT_TOO_SMALL: increase --max-chars", file=sys.stderr)
+            return 2
+    else:
+        item = next((item for item in items if item["id"] == args.item), None)
+        if item is None:
+            print("ITEM_NOT_FOUND", file=sys.stderr)
+            return 1
+        row = _lookup_row(item)
+        row.update(summary=item["text"], current=item["status"] != "done" and item["id"] not in newer_of,
+                   replaces=item.get("replaces") or [], replaced_by=newer_of.get(item["id"], []))
+        if "ref" in item:
+            row["ref"] = item["ref"]
+        lines = [_display_json(row)]
+    print(RECORD_BEGIN, *lines, RECORD_END, sep="\n")
     return 0
 
 
@@ -5486,6 +5740,13 @@ def build_parser():
     add_record_option(show)
     show.add_argument("--max-chars", type=int, default=1500)
 
+    lookup = subparsers.add_parser("lookup", help="look up recorded decision items")
+    add_record_option(lookup)
+    selector = lookup.add_mutually_exclusive_group(required=True)
+    selector.add_argument("--question", help="rank current items by wording; follow replacements for a former name or ID")
+    selector.add_argument("--item", help="read one complete item by exact ID, including history")
+    lookup.add_argument("--max-chars", type=int, help="question output limit including framing (default 1500)")
+
     # init subcommand
     init = subparsers.add_parser("init", help="create a new record")
     add_record_option(init)
@@ -5509,6 +5770,7 @@ def main(argv=None):
         "check": cmd_check,
         "handoff": cmd_handoff,
         "show": cmd_show,
+        "lookup": cmd_lookup,
         "init": cmd_init,
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
