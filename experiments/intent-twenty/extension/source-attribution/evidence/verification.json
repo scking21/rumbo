@@ -1,0 +1,16 @@
+{
+  "blocks": 14018,
+  "cases": 3588608,
+  "chain": "cc02f6ebca6cb8a56ecd2e82ef90b5848281d9beee86abdd06416d5bd70bfb01",
+  "method": "full block chain and checkpoints, sampled deterministic replay",
+  "replayed_block_indices": [
+    0,
+    2183,
+    7009,
+    12896,
+    14017
+  ],
+  "replayed_cases": 1280,
+  "source_sha256": "f17eeaa9103de56b0d96bd8ccb68e4f142c7cb891df2366e9f7ac141be1e8753",
+  "verified_utc": "2026-12-01T22:54:34.024+00:00"
+}
