@@ -1,0 +1,5 @@
+# One-hour extension on missing user instructions
+
+After the initial campaign ended, the user authorized an additional work hour on December 1, from 4 to 5 p.m. Central. The twenty frozen baseline–candidate comparisons started together again at **4:01:42.982 p.m.**, using a distinct range of seeds for each worker. The timed portion targets 3,325 seconds of common and per-worker credit. The remaining time covers independent replay and publication. The original campaign’s ledgers close at its earlier cutoff. [Original results](../results/README.md) · [Extension registration](registration.json)
+
+New experiments test when an agent can recover an omitted instruction from the source and when it needs to ask. A reader comparison uses independently written requests, a working lookup tool, and recorded first decisions. A separate experiment exercises the existing Claude and Codex handoff helpers on synthetic records. Counts and conclusions will be linked to their evidence as each comparison finishes.

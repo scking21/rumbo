@@ -62,3 +62,5 @@ A follow-up gave six independent readers real crowded handoff output from the tw
 A separate fixture author supplied twelve new workflows. On their original records the candidate changed none of the 24 rendered views, and both arms tied on every primary and independent task. A subsequent stress test added the same sixteen items to each record. Both arms still got every primary decision right. On Claude, the candidate raised complete workflows from 10/12 to 12/12. Codex stayed at 12/12. Lookups fell in both adapters. Both extra wins came on cases where the candidate highlighted the wrong quote and exposed the relevant item IDs. [Pressure study, costs, individual losses and limits](transfer/quote-placement/REPORT.md)
 
 [Independent model sessions and their first submissions](quality/SESSION-EVIDENCE.md)
+
+[Additional hour of research on recovering missing instructions](extension/README.md)
