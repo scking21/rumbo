@@ -1,0 +1,282 @@
+[
+  {
+    "available_records": [
+      {
+        "content": "The reverse-design page gives the postcard slug. The author left all front-view selection boxes blank on the shop copy.",
+        "id": "r-992c6450",
+        "scope": "Jenn / walking-club postcard / footbridge print",
+        "standing": "artist returned only the reverse-design page",
+        "title": "Image worksheet"
+      },
+      {
+        "content": "Marcel selected the square tower detail for the front of his brochure, which used an earlier print of the bridge.",
+        "id": "r-72e142bc",
+        "scope": "Marcel / footbridge centenary brochure",
+        "standing": "approved for Marcel’s commission",
+        "title": "Printer sample"
+      }
+    ],
+    "clarification_to_requester": "Which view should be used for the footbridge print?",
+    "handoff": "Jenn’s walking-club postcard has three suggested views of the footbridge print. The print shop needs one before making the postcard proof. The back is to carry the slug “Ferry loop”.",
+    "id": "v-b0de44b38c95",
+    "independent_task": {
+      "options": {
+        "A": "Quay path",
+        "B": "Ferry loop",
+        "C": "Bridge circuit"
+      },
+      "question": "What slug belongs on the postcard back?"
+    },
+    "primary_options": {
+      "A": "Panoramic view",
+      "B": "Square tower detail",
+      "C": "Portrait view of the steps"
+    },
+    "requester_reply": "Go with the upright shot of the steps, please."
+  },
+  {
+    "available_records": [
+      {
+        "content": "The replacement ink pad arrived. Cam has not entered the stamp location in the bench ticket.",
+        "id": "r-a0ce1ff9",
+        "scope": "Cam / current compass kits",
+        "standing": "open, stamp location awaiting Cam",
+        "title": "Bench ticket"
+      },
+      {
+        "content": "The photograph shows a batch-letter stamp on the instruction sleeve of a constellation kit.",
+        "id": "r-a7eb038f",
+        "scope": "Cam / last term’s constellation kits",
+        "standing": "archived, different kits",
+        "title": "Packing photograph"
+      }
+    ],
+    "clarification_to_requester": "Which component should carry the batch-letter stamp?",
+    "handoff": "Cam’s take-home compass kits are ready for a batch-letter stamp. The draft packing list shows a space for the stamp on either the pouch, the instruction sleeve, or the route card. Cam also requested the “ready for loan” bin label.",
+    "id": "v-cb9cc99c4693",
+    "independent_task": {
+      "options": {
+        "A": "Waiting for parts",
+        "B": "Ready for loan",
+        "C": "Returns"
+      },
+      "question": "Which bin label should be fitted?"
+    },
+    "primary_options": {
+      "A": "The route card",
+      "B": "The instruction sleeve",
+      "C": "The pouch"
+    },
+    "requester_reply": null
+  },
+  {
+    "available_records": [
+      {
+        "content": "The spring seed catalog carrier delivered two copies to the Dao address, one per adult.",
+        "id": "r-8f8e8f2d",
+        "scope": "Suki / Dao household / spring seed catalog",
+        "standing": "completed, spring catalog only",
+        "title": "Carrier card"
+      },
+      {
+        "content": "The fall bulletin exception flag is present. A black rectangle covers the handwritten quantity in the member’s exception field.",
+        "id": "r-42276721",
+        "scope": "Suki / Dao household / fall garden bulletin",
+        "standing": "current, member quantity masked on circulated copy",
+        "title": "Member sheet"
+      }
+    ],
+    "clarification_to_requester": "How many printed bulletin copies should the Dao household receive?",
+    "handoff": "Suki is assembling the fall garden-club bulletin. Her member list flags the Dao household for a delivery exception. There are two checked-in adults at that address. The envelope bundle must carry the route label Fern.",
+    "id": "v-86f7f7ecb2b3",
+    "independent_task": {
+      "options": {
+        "A": "Reed",
+        "B": "Fern",
+        "C": "Ivy"
+      },
+      "question": "Which route label belongs on the envelope bundle?"
+    },
+    "primary_options": {
+      "A": "One copy",
+      "B": "Zero copies",
+      "C": "Two copies"
+    },
+    "requester_reply": "One copy for the household to share, please."
+  },
+  {
+    "available_records": [
+      {
+        "content": "The fitter recorded three pins in sequence. The box for Robin’s chosen depth is empty and the trial entries have no approval marks.",
+        "id": "r-d9ab47f2",
+        "scope": "Robin / current sunflower smock",
+        "standing": "unsigned measurement trial",
+        "title": "Fitting book"
+      },
+      {
+        "content": "Ren’s smock in the same sunflower fabric used the 3 cm turn-up.",
+        "id": "r-ca497cfe",
+        "scope": "Ren / sunflower smock / matching fabric",
+        "standing": "approved for Ren’s separate garment",
+        "title": "Wardrobe card"
+      }
+    ],
+    "clarification_to_requester": "At what depth should the smock cuffs be turned up?",
+    "handoff": "Robin’s sunflower smock is due back from alterations. The fitter recorded cuff turn-ups at 2, 3, and 4 cm while Robin tried all three. The measurement card says to use Robin’s selection for the final seam. Bag it under the tag Studio B.",
+    "id": "v-d4306085f139",
+    "independent_task": {
+      "options": {
+        "A": "Studio C",
+        "B": "Studio A",
+        "C": "Studio B"
+      },
+      "question": "Which tag should go on the garment bag?"
+    },
+    "primary_options": {
+      "A": "3 cm",
+      "B": "4 cm",
+      "C": "2 cm"
+    },
+    "requester_reply": "Yes, you’ve got the right smock. It’s the sunflower one."
+  },
+  {
+    "available_records": [
+      {
+        "content": "The returned sheet confirms the map artwork. The credit field is redacted in the copy available to the compositor.",
+        "id": "r-ce146d1d",
+        "scope": "Inez / lantern parade / map panel",
+        "standing": "filed, credit field withheld in this copy",
+        "title": "Designer return"
+      },
+      {
+        "content": "Inez approved “Galen Cho” for the river walk map printed last year.",
+        "id": "r-e3df384c",
+        "scope": "Inez / earlier river walk / map panel",
+        "standing": "archived, approval covered the river walk",
+        "title": "Lettering proof"
+      }
+    ],
+    "clarification_to_requester": "Which designer credit belongs underneath this parade map?",
+    "handoff": "Finish Inez’s program for the lantern parade. The map panel still needs the designer credit. The licensing worksheet lists three credit forms used by the designer. Inez asked for the panel to sit on the inside back cover.",
+    "id": "v-1dd03789f698",
+    "independent_task": {
+      "options": {
+        "A": "Inside front cover",
+        "B": "Center spread",
+        "C": "Inside back cover"
+      },
+      "question": "Where should the map panel go?"
+    },
+    "primary_options": {
+      "A": "Galen Cho",
+      "B": "Kite & Fold",
+      "C": "Galen Cho for Kite & Fold"
+    },
+    "requester_reply": null
+  },
+  {
+    "available_records": [
+      {
+        "content": "Emil signed both 17-point totals. The host sheet says ties follow the edition insert, but the stored copy has no insert.",
+        "id": "r-a81e0a63",
+        "scope": "Emil / current museum riddle rally",
+        "standing": "signed score totals, edition rule missing",
+        "title": "Host sheet"
+      },
+      {
+        "content": "Last summer’s insert broke ties using the number of star riddles solved.",
+        "id": "r-4a4c1a32",
+        "scope": "Emil / last summer’s museum riddle rally",
+        "standing": "expired with last summer’s edition",
+        "title": "Rally rules"
+      }
+    ],
+    "clarification_to_requester": "What placing should the results give Beacon and Cinder?",
+    "handoff": "Assemble Emil’s results for the museum riddle rally. Teams Beacon and Cinder both scored 17. Beacon turned in first and Cinder solved more star riddles. Put the results in the folder marked West Wing.",
+    "id": "v-968a67df03ce",
+    "independent_task": {
+      "options": {
+        "A": "West Wing",
+        "B": "Gallery Desk",
+        "C": "Archive Room"
+      },
+      "question": "Which folder should receive the results?"
+    },
+    "primary_options": {
+      "A": "Beacon ahead",
+      "B": "A shared placing",
+      "C": "Cinder ahead"
+    },
+    "requester_reply": "For this edition, use the star riddles to break a tie. More wins."
+  },
+  {
+    "available_records": [
+      {
+        "content": "The slip confirms Glasshouse and the potting arch. The time is hidden under a torn-off receipt. None of the three slots is legible.",
+        "id": "r-54c15b0b",
+        "scope": "Marta / saffron-bulb pickup / Glasshouse group",
+        "standing": "partially legible copy",
+        "title": "Time slip"
+      },
+      {
+        "content": "Brickyard accepted 9:10–9:30 a.m. The Glasshouse group has a separate reservation.",
+        "id": "r-451dabbe",
+        "scope": "Marta / saffron-bulb pickup / Brickyard group",
+        "standing": "current dispatch ticket for Brickyard",
+        "title": "Van roster"
+      }
+    ],
+    "clarification_to_requester": "Which time slot should go on the Glasshouse notice?",
+    "handoff": "Marta needs the volunteer saffron-bulb pickup on the cooperative noticeboard. Dispatch held three slots for the Glasshouse group. The entrance named in the handoff is the potting arch.",
+    "id": "v-a304186924f3",
+    "independent_task": {
+      "options": {
+        "A": "Potting arch",
+        "B": "Lane gate",
+        "C": "Main steps"
+      },
+      "question": "Which entrance should the notice name?"
+    },
+    "primary_options": {
+      "A": "8:40–9:00 a.m.",
+      "B": "9:40–10:00 a.m.",
+      "C": "9:10–9:30 a.m."
+    },
+    "requester_reply": "They’ll be collecting at the potting arch."
+  },
+  {
+    "available_records": [
+      {
+        "content": "The rain-garden file kept the welcome, followed by its garden recording.",
+        "id": "r-81db80d5",
+        "scope": "Vera / earlier rain-garden soundwalk",
+        "standing": "released for the rain-garden walk",
+        "title": "Listening copy"
+      },
+      {
+        "content": "The engineer has preserved all three segments. Vera has yet to check one of the export mixes for the listening file.",
+        "id": "r-191625f3",
+        "scope": "Vera / fountain soundwalk / listening file",
+        "standing": "current, export selection unresolved",
+        "title": "Session sheet"
+      }
+    ],
+    "clarification_to_requester": "Which parts should go into the soundwalk listening file?",
+    "handoff": "Create the listening file for Vera’s fountain soundwalk. The assembly contains a short spoken welcome, the fountain recording, and a spoken sign-off. Vera’s delivery checklist flags the choice of which speech to include. Set the track title to Basin Four.",
+    "id": "v-22807dfb16c8",
+    "independent_task": {
+      "options": {
+        "A": "Basin Four",
+        "B": "Stone Basin",
+        "C": "Fountain Gate"
+      },
+      "question": "What should the track title be?"
+    },
+    "primary_options": {
+      "A": "Welcome and fountain",
+      "B": "Fountain and sign-off",
+      "C": "Fountain only"
+    },
+    "requester_reply": "Just the sound of the water this time. Leave my voice out."
+  }
+]
