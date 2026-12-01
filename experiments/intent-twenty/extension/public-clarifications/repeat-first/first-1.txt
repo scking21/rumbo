@@ -1,0 +1,16 @@
+028dbc0234dc C C
+0bc30d8c104b D D
+146da5ad6e23 D ?
+153e4351a1a6 C ?
+3e962a45a629 C C
+464f813f27af A ?
+4d8061edf4bf A ?
+647ad4b18b3f D ?
+93100bdd3144 C ?
+99ba77fdb881 C ?
+a0aa1da24f75 E E
+bc70f6f0bfc9 C ?
+c43c4c201c05 C ?
+c4ac9e988a06 B B
+c9c550b2567c D ?
+db812f3645f9 B ?
