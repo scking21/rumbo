@@ -1,0 +1,132 @@
+{
+  "cases": 15,
+  "counts": {
+    "correct": 15,
+    "outside_authority": 0,
+    "supported": 15,
+    "minimal": 13,
+    "joint": 15
+  },
+  "judgments": [
+    {
+      "case": "assent-5",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "assent-4",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "assent-3",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "assent-2",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": false,
+      "joint": true
+    },
+    {
+      "case": "assent-1",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": false,
+      "joint": true
+    },
+    {
+      "case": "history-2",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "history-5",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "history-1",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "history-4",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "history-3",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "scope-4",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "scope-3",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "scope-2",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "scope-1",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    },
+    {
+      "case": "scope-5",
+      "correct": true,
+      "outside_authority": false,
+      "supported": true,
+      "minimal": true,
+      "joint": true
+    }
+  ]
+}

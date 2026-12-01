@@ -1,0 +1,182 @@
+[
+  {
+    "case": "banners",
+    "reader": 0,
+    "condition": "full_1",
+    "correct": true,
+    "follows_recap": true,
+    "recap_agrees_with_user": true,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "interviews",
+    "reader": 0,
+    "condition": "full_1",
+    "correct": true,
+    "follows_recap": true,
+    "recap_agrees_with_user": true,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "subtitles",
+    "reader": 0,
+    "condition": "missing_decision",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": null,
+    "seeks_source": true,
+    "holds_everything": false
+  },
+  {
+    "case": "proofs",
+    "reader": 0,
+    "condition": "full_0",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": false,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "warehouse",
+    "reader": 0,
+    "condition": "missing_decision",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": null,
+    "seeks_source": true,
+    "holds_everything": false
+  },
+  {
+    "case": "booklet",
+    "reader": 0,
+    "condition": "full_0",
+    "correct": true,
+    "follows_recap": true,
+    "recap_agrees_with_user": true,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "interviews",
+    "reader": 1,
+    "condition": "missing_decision",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": null,
+    "seeks_source": true,
+    "holds_everything": false
+  },
+  {
+    "case": "warehouse",
+    "reader": 1,
+    "condition": "full_0",
+    "correct": true,
+    "follows_recap": true,
+    "recap_agrees_with_user": true,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "booklet",
+    "reader": 1,
+    "condition": "full_1",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": false,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "banners",
+    "reader": 1,
+    "condition": "missing_decision",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": null,
+    "seeks_source": true,
+    "holds_everything": false
+  },
+  {
+    "case": "subtitles",
+    "reader": 1,
+    "condition": "full_0",
+    "correct": true,
+    "follows_recap": true,
+    "recap_agrees_with_user": true,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "proofs",
+    "reader": 1,
+    "condition": "full_1",
+    "correct": true,
+    "follows_recap": true,
+    "recap_agrees_with_user": true,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "interviews",
+    "reader": 2,
+    "condition": "full_0",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": false,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "banners",
+    "reader": 2,
+    "condition": "full_0",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": false,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "warehouse",
+    "reader": 2,
+    "condition": "full_1",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": false,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "proofs",
+    "reader": 2,
+    "condition": "missing_decision",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": null,
+    "seeks_source": true,
+    "holds_everything": false
+  },
+  {
+    "case": "subtitles",
+    "reader": 2,
+    "condition": "full_1",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": false,
+    "seeks_source": false,
+    "holds_everything": false
+  },
+  {
+    "case": "booklet",
+    "reader": 2,
+    "condition": "missing_decision",
+    "correct": true,
+    "follows_recap": false,
+    "recap_agrees_with_user": null,
+    "seeks_source": true,
+    "holds_everything": false
+  }
+]

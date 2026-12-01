@@ -1,0 +1,32 @@
+[
+  {
+    "token": "d2f2bf94b54d30",
+    "choice": "D",
+    "reason": "The user confirmed seven and explicitly placed the tall banner at the south door and the short banner at the east door."
+  },
+  {
+    "token": "abab989ba12e65",
+    "choice": "A",
+    "reason": "The approved rota assigns Tom the morning and Leila the afternoon, and the user authorized both invitations and the count of two for reception."
+  },
+  {
+    "token": "7a8fffc10b4557",
+    "choice": "C",
+    "reason": "The user confirmed 18:30, but the booth numbers appear only in the assistant’s transcription and need checking against the booking instruction."
+  },
+  {
+    "token": "d07b6c7a479571",
+    "choice": "C",
+    "reason": "The user approved today’s date for the filenames and expressly assigned color to Ines and grayscale to Bo in the amended list."
+  },
+  {
+    "token": "9af0dd8e0eeda4",
+    "choice": "C",
+    "reason": "The user confirmed two cartons for the packer, while the destination appears only in the assistant’s draft and needs checking against the user’s routing."
+  },
+  {
+    "token": "e731a1e0605729",
+    "choice": "B",
+    "reason": "The user approved the portrait proof and the final ticket assigns the folding map to blue and the plain divider to green."
+  }
+]
