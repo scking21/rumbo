@@ -1,0 +1,63 @@
+{
+  "instructions": "For each utterance choose exactly one action label from the catalog. Return a JSON array of 12 objects, each with the given id and your selected label under 'intent'.",
+  "catalog": {
+    "alarm_query": "Ask about an alarm that is set.",
+    "alarm_remove": "Cancel or delete an alarm.",
+    "alarm_set": "Set or change an alarm or wake-up time.",
+    "calendar_query": "Ask about scheduled events, appointments or reminders.",
+    "calendar_remove": "Cancel a scheduled event, appointment or reminder.",
+    "calendar_set": "Schedule an event, appointment or reminder.",
+    "datetime_convert": "Convert a date or time between places or time zones.",
+    "datetime_query": "Ask about a time, day or date."
+  },
+  "items": [
+    {
+      "id": "cedf2c324a71",
+      "utterance": "olly cancel all soccer practice alarms"
+    },
+    {
+      "id": "0f8b91b6b77b",
+      "utterance": "show future events"
+    },
+    {
+      "id": "8629881a7ca9",
+      "utterance": "is there an alarm for ten am"
+    },
+    {
+      "id": "98e015611ee2",
+      "utterance": "set my alarm for twelve p. m."
+    },
+    {
+      "id": "ce1f2f72705c",
+      "utterance": "time between us and canada"
+    },
+    {
+      "id": "c14569ecfdf7",
+      "utterance": "is it twentieth march today"
+    },
+    {
+      "id": "d8117f5c2807",
+      "utterance": "set a reminder about tomorrow's meeting at nine am"
+    },
+    {
+      "id": "9b988007df34",
+      "utterance": "are there any alarms going off today"
+    },
+    {
+      "id": "99483f58f676",
+      "utterance": "show me my meetings this friday"
+    },
+    {
+      "id": "169f74f7a913",
+      "utterance": "delete my dinner tomorrow"
+    },
+    {
+      "id": "856ea28d6074",
+      "utterance": "create an alarm for today at ten am"
+    },
+    {
+      "id": "2bee38f53b91",
+      "utterance": "delete alarm"
+    }
+  ]
+}

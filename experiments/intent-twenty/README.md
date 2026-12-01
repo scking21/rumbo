@@ -44,3 +44,9 @@ On two workloads starting with 4,096 events, a retained index used 678× and 2,1
 The research notes connect experiments on clarification, intent summaries, agent evaluation and benchmark validity to specific follow-up tests for Rumbo. [Primary studies from OpenAI, Anthropic and Google](quality/research/README.md)
 
 Four fresh model readers then received the public cases and format instructions. They produced the exact action on 22/22 ranking requests and the correct dates or clarification on 24/24 calendar requests. All 46 assignments counted, with coverage and individual answers archived. There was one model response per case. The experiment measures these curated English requests and does not establish how the readers would perform in production. [Masked packets, returns, exact scoring and limitations](transfer/native-followup/README.md)
+
+## Locale transfer and the production handoff
+
+Six isolated readers chose one of eight registered actions for 24 equivalent requests in English, Spanish and German. Each language scored 23/24 against Amazon MASSIVE. The same time-zone conversion was classified as a time query in all three. Training lexical classifiers in the target language raised Spanish from 13/24 to 19/24 and German from 6/24 to 18/24. The data are public, and prior model exposure is possible. [Original requests, reader responses, classifiers and source provenance](transfer/multilingual/README.md)
+
+A smoke test exercised the published Claude hook and Codex handoff helper on a synthetic crowded decision record. Both retained the two decision IDs at a budget of 1,500 Python characters, while omitting both full source quotes. Both quotes were still recoverable by ID. [Pinned production code paths and repeatable handoff smoke](quality/production-handoff/README.md)

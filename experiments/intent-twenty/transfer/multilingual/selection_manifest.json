@@ -1,0 +1,721 @@
+{
+  "plan_sha256": "a86e6f98b20bf64867c7f529866b893dae6ceee8785c2147c5d4efcffbf0aeb9",
+  "archive_sha256": "4cba5faa11c71437928e17cb1b9b3d8b8e727e7ea363a3a9a8045e19c0491577",
+  "archive_bytes": 40251390,
+  "license_and_source_sha256": {
+    "data/1.1/LICENSE": "c2e6ea015269147de02117ebdd91f30ef09831251f5345fa8365273b1db1d435",
+    "data/1.1/NOTICE.md": "b90534ccd20c6f0e1e5239567af0d150496339542b75a15bfbc3e1e737593ddb",
+    "data/1.1/data/en-US.jsonl": "c70f75c6a543a26e249ec383df67733ad9b1066f6c0406c2e04a3f03356e407e",
+    "data/1.1/data/es-ES.jsonl": "310462a79fa181ff83c643a8d356c7b8155fd37a25e80a77ba3ca9b29305c4a5",
+    "data/1.1/data/de-DE.jsonl": "5e09cc550b38d37faf002e0ff42103acd330906e23032689e8f071e1cf3ff621"
+  },
+  "split_counts": {
+    "en-US": {
+      "dev": 2033,
+      "test": 2974,
+      "train": 11514
+    },
+    "es-ES": {
+      "dev": 2033,
+      "test": 2974,
+      "train": 11514
+    },
+    "de-DE": {
+      "dev": 2033,
+      "test": 2974,
+      "train": 11514
+    }
+  },
+  "eligibility_flow": {
+    "alarm_query": {
+      "english_test": 34,
+      "aligned": 34,
+      "no_train_dev_duplicate": 31
+    },
+    "alarm_remove": {
+      "english_test": 21,
+      "aligned": 21,
+      "no_train_dev_duplicate": 18
+    },
+    "alarm_set": {
+      "english_test": 41,
+      "aligned": 41,
+      "no_train_dev_duplicate": 39
+    },
+    "calendar_query": {
+      "english_test": 126,
+      "aligned": 126,
+      "no_train_dev_duplicate": 120
+    },
+    "calendar_remove": {
+      "english_test": 67,
+      "aligned": 67,
+      "no_train_dev_duplicate": 58
+    },
+    "calendar_set": {
+      "english_test": 209,
+      "aligned": 209,
+      "no_train_dev_duplicate": 208
+    },
+    "datetime_convert": {
+      "english_test": 15,
+      "aligned": 15,
+      "no_train_dev_duplicate": 15
+    },
+    "datetime_query": {
+      "english_test": 88,
+      "aligned": 88,
+      "no_train_dev_duplicate": 68
+    }
+  },
+  "gold": [
+    {
+      "id": "9b988007df34",
+      "source_id": "1646",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "alarm_query",
+      "rank_within_intent": 1,
+      "selection_digest": "001ce2476d927d9914ea6927283bfed01d473ee04fc3943cbf7a0a0c36f8ec44"
+    },
+    {
+      "id": "824e5b64a29e",
+      "source_id": "1646",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "alarm_query",
+      "rank_within_intent": 1,
+      "selection_digest": "001ce2476d927d9914ea6927283bfed01d473ee04fc3943cbf7a0a0c36f8ec44"
+    },
+    {
+      "id": "5a110197fa82",
+      "source_id": "1646",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "alarm_query",
+      "rank_within_intent": 1,
+      "selection_digest": "001ce2476d927d9914ea6927283bfed01d473ee04fc3943cbf7a0a0c36f8ec44"
+    },
+    {
+      "id": "2d08bb77eb66",
+      "source_id": "4673",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "alarm_query",
+      "rank_within_intent": 2,
+      "selection_digest": "04bb01c27e969b3fcb485c1ce4b9beb75dabb3ae0ebb55dabc06bf1f98a345c9"
+    },
+    {
+      "id": "aa1494ebaddc",
+      "source_id": "4673",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "alarm_query",
+      "rank_within_intent": 2,
+      "selection_digest": "04bb01c27e969b3fcb485c1ce4b9beb75dabb3ae0ebb55dabc06bf1f98a345c9"
+    },
+    {
+      "id": "f24e6248232a",
+      "source_id": "4673",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "alarm_query",
+      "rank_within_intent": 2,
+      "selection_digest": "04bb01c27e969b3fcb485c1ce4b9beb75dabb3ae0ebb55dabc06bf1f98a345c9"
+    },
+    {
+      "id": "8629881a7ca9",
+      "source_id": "2957",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "alarm_query",
+      "rank_within_intent": 3,
+      "selection_digest": "16f00625e65cf41ea4dcfd81fc56f219bbd239c32ef0c233112186e4f1f42cd6"
+    },
+    {
+      "id": "21c969e33028",
+      "source_id": "2957",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "alarm_query",
+      "rank_within_intent": 3,
+      "selection_digest": "16f00625e65cf41ea4dcfd81fc56f219bbd239c32ef0c233112186e4f1f42cd6"
+    },
+    {
+      "id": "bd1bcd000b1c",
+      "source_id": "2957",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "alarm_query",
+      "rank_within_intent": 3,
+      "selection_digest": "16f00625e65cf41ea4dcfd81fc56f219bbd239c32ef0c233112186e4f1f42cd6"
+    },
+    {
+      "id": "2bee38f53b91",
+      "source_id": "6162",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "alarm_remove",
+      "rank_within_intent": 1,
+      "selection_digest": "078419d491b30179ccf4a090f31b36b2b9e006a26940931185c2126900725989"
+    },
+    {
+      "id": "dafa624a8217",
+      "source_id": "6162",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "alarm_remove",
+      "rank_within_intent": 1,
+      "selection_digest": "078419d491b30179ccf4a090f31b36b2b9e006a26940931185c2126900725989"
+    },
+    {
+      "id": "e25c15adea4c",
+      "source_id": "6162",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "alarm_remove",
+      "rank_within_intent": 1,
+      "selection_digest": "078419d491b30179ccf4a090f31b36b2b9e006a26940931185c2126900725989"
+    },
+    {
+      "id": "d688ecb69fa1",
+      "source_id": "4712",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "alarm_remove",
+      "rank_within_intent": 2,
+      "selection_digest": "1053db3df7f826b1c4f71cf2df09abf50e70f64b2b2136477109384a885230e7"
+    },
+    {
+      "id": "94d6b03400c8",
+      "source_id": "4712",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "alarm_remove",
+      "rank_within_intent": 2,
+      "selection_digest": "1053db3df7f826b1c4f71cf2df09abf50e70f64b2b2136477109384a885230e7"
+    },
+    {
+      "id": "bf8cefdf5bcc",
+      "source_id": "4712",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "alarm_remove",
+      "rank_within_intent": 2,
+      "selection_digest": "1053db3df7f826b1c4f71cf2df09abf50e70f64b2b2136477109384a885230e7"
+    },
+    {
+      "id": "cedf2c324a71",
+      "source_id": "5103",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "alarm_remove",
+      "rank_within_intent": 3,
+      "selection_digest": "15a5b44688b9b192347c0886e6eb945ee55d1a7cbe1fddd058918b2c1e44a36e"
+    },
+    {
+      "id": "f8ea38e3ffb2",
+      "source_id": "5103",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "alarm_remove",
+      "rank_within_intent": 3,
+      "selection_digest": "15a5b44688b9b192347c0886e6eb945ee55d1a7cbe1fddd058918b2c1e44a36e"
+    },
+    {
+      "id": "e759e044cc9f",
+      "source_id": "5103",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "alarm_remove",
+      "rank_within_intent": 3,
+      "selection_digest": "15a5b44688b9b192347c0886e6eb945ee55d1a7cbe1fddd058918b2c1e44a36e"
+    },
+    {
+      "id": "856ea28d6074",
+      "source_id": "6083",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "alarm_set",
+      "rank_within_intent": 1,
+      "selection_digest": "059f4fab3b15f845788d80b501e787dc5ff53440d6079e9479ae752f6c1b875f"
+    },
+    {
+      "id": "c8aa92df0bd9",
+      "source_id": "6083",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "alarm_set",
+      "rank_within_intent": 1,
+      "selection_digest": "059f4fab3b15f845788d80b501e787dc5ff53440d6079e9479ae752f6c1b875f"
+    },
+    {
+      "id": "d96351736259",
+      "source_id": "6083",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "alarm_set",
+      "rank_within_intent": 1,
+      "selection_digest": "059f4fab3b15f845788d80b501e787dc5ff53440d6079e9479ae752f6c1b875f"
+    },
+    {
+      "id": "6f83abca4425",
+      "source_id": "5082",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "alarm_set",
+      "rank_within_intent": 2,
+      "selection_digest": "07c18ffd5389faa7cbf5e197c3545e189b2e33003aaa473a684868839e90de47"
+    },
+    {
+      "id": "d49f998585e7",
+      "source_id": "5082",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "alarm_set",
+      "rank_within_intent": 2,
+      "selection_digest": "07c18ffd5389faa7cbf5e197c3545e189b2e33003aaa473a684868839e90de47"
+    },
+    {
+      "id": "6218bd137ecf",
+      "source_id": "5082",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "alarm_set",
+      "rank_within_intent": 2,
+      "selection_digest": "07c18ffd5389faa7cbf5e197c3545e189b2e33003aaa473a684868839e90de47"
+    },
+    {
+      "id": "98e015611ee2",
+      "source_id": "5043",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "alarm_set",
+      "rank_within_intent": 3,
+      "selection_digest": "08c13c827509701943ca23af53965592622a95ba4229e484ada214b701a569d0"
+    },
+    {
+      "id": "9ae13bd9f2a7",
+      "source_id": "5043",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "alarm_set",
+      "rank_within_intent": 3,
+      "selection_digest": "08c13c827509701943ca23af53965592622a95ba4229e484ada214b701a569d0"
+    },
+    {
+      "id": "f396db4007ab",
+      "source_id": "5043",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "alarm_set",
+      "rank_within_intent": 3,
+      "selection_digest": "08c13c827509701943ca23af53965592622a95ba4229e484ada214b701a569d0"
+    },
+    {
+      "id": "99483f58f676",
+      "source_id": "6801",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "calendar_query",
+      "rank_within_intent": 1,
+      "selection_digest": "01379f47f043db62694c2f44f8be33605a78e62665b37fe5a2b5e3aae52db6a3"
+    },
+    {
+      "id": "1d6a53273fd5",
+      "source_id": "6801",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "calendar_query",
+      "rank_within_intent": 1,
+      "selection_digest": "01379f47f043db62694c2f44f8be33605a78e62665b37fe5a2b5e3aae52db6a3"
+    },
+    {
+      "id": "f7ab62c5ea42",
+      "source_id": "6801",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "calendar_query",
+      "rank_within_intent": 1,
+      "selection_digest": "01379f47f043db62694c2f44f8be33605a78e62665b37fe5a2b5e3aae52db6a3"
+    },
+    {
+      "id": "8a9fc6392221",
+      "source_id": "7570",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "calendar_query",
+      "rank_within_intent": 2,
+      "selection_digest": "040539eb827920e2b51676e304134e0e89ed5b9e38429a281748ee29ab4fb202"
+    },
+    {
+      "id": "ce7a3321a8bd",
+      "source_id": "7570",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "calendar_query",
+      "rank_within_intent": 2,
+      "selection_digest": "040539eb827920e2b51676e304134e0e89ed5b9e38429a281748ee29ab4fb202"
+    },
+    {
+      "id": "2bfbb3706348",
+      "source_id": "7570",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "calendar_query",
+      "rank_within_intent": 2,
+      "selection_digest": "040539eb827920e2b51676e304134e0e89ed5b9e38429a281748ee29ab4fb202"
+    },
+    {
+      "id": "0f8b91b6b77b",
+      "source_id": "6992",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "calendar_query",
+      "rank_within_intent": 3,
+      "selection_digest": "0791b51097a02be1a3dd826abd4374de1aed3ae7190affa9c0981c14d65ae27d"
+    },
+    {
+      "id": "7aff0be5a661",
+      "source_id": "6992",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "calendar_query",
+      "rank_within_intent": 3,
+      "selection_digest": "0791b51097a02be1a3dd826abd4374de1aed3ae7190affa9c0981c14d65ae27d"
+    },
+    {
+      "id": "b409e58a84a1",
+      "source_id": "6992",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "calendar_query",
+      "rank_within_intent": 3,
+      "selection_digest": "0791b51097a02be1a3dd826abd4374de1aed3ae7190affa9c0981c14d65ae27d"
+    },
+    {
+      "id": "169f74f7a913",
+      "source_id": "8409",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "calendar_remove",
+      "rank_within_intent": 1,
+      "selection_digest": "04cf0d1c9ef7f01bd787264927713cbe025f321284f5919f941e375853ad84dc"
+    },
+    {
+      "id": "52a048d452ca",
+      "source_id": "8409",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "calendar_remove",
+      "rank_within_intent": 1,
+      "selection_digest": "04cf0d1c9ef7f01bd787264927713cbe025f321284f5919f941e375853ad84dc"
+    },
+    {
+      "id": "aef7023b36da",
+      "source_id": "8409",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "calendar_remove",
+      "rank_within_intent": 1,
+      "selection_digest": "04cf0d1c9ef7f01bd787264927713cbe025f321284f5919f941e375853ad84dc"
+    },
+    {
+      "id": "724181d60eb0",
+      "source_id": "7117",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "calendar_remove",
+      "rank_within_intent": 2,
+      "selection_digest": "064ab527c95168ae899c5cf9d7c2c4b56b9457d511e54023aa2806b95063aaa0"
+    },
+    {
+      "id": "a021b3e6b00c",
+      "source_id": "7117",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "calendar_remove",
+      "rank_within_intent": 2,
+      "selection_digest": "064ab527c95168ae899c5cf9d7c2c4b56b9457d511e54023aa2806b95063aaa0"
+    },
+    {
+      "id": "0a7913eac891",
+      "source_id": "7117",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "calendar_remove",
+      "rank_within_intent": 2,
+      "selection_digest": "064ab527c95168ae899c5cf9d7c2c4b56b9457d511e54023aa2806b95063aaa0"
+    },
+    {
+      "id": "e934e18cc973",
+      "source_id": "7892",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "calendar_remove",
+      "rank_within_intent": 3,
+      "selection_digest": "0a7d71c39326315d2f1cdd66e161f73dd654b968bf18480013e16c00489ba759"
+    },
+    {
+      "id": "764263d592a8",
+      "source_id": "7892",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "calendar_remove",
+      "rank_within_intent": 3,
+      "selection_digest": "0a7d71c39326315d2f1cdd66e161f73dd654b968bf18480013e16c00489ba759"
+    },
+    {
+      "id": "2218bd10e28a",
+      "source_id": "7892",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "calendar_remove",
+      "rank_within_intent": 3,
+      "selection_digest": "0a7d71c39326315d2f1cdd66e161f73dd654b968bf18480013e16c00489ba759"
+    },
+    {
+      "id": "d8117f5c2807",
+      "source_id": "8880",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "calendar_set",
+      "rank_within_intent": 1,
+      "selection_digest": "00480aeebcfa3b11493248067608d684335c98bd339356a8c895f5ed66bcff6e"
+    },
+    {
+      "id": "8730a047d737",
+      "source_id": "8880",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "calendar_set",
+      "rank_within_intent": 1,
+      "selection_digest": "00480aeebcfa3b11493248067608d684335c98bd339356a8c895f5ed66bcff6e"
+    },
+    {
+      "id": "325943910540",
+      "source_id": "8880",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "calendar_set",
+      "rank_within_intent": 1,
+      "selection_digest": "00480aeebcfa3b11493248067608d684335c98bd339356a8c895f5ed66bcff6e"
+    },
+    {
+      "id": "2cac6b97dd0e",
+      "source_id": "7970",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "calendar_set",
+      "rank_within_intent": 2,
+      "selection_digest": "019357078cd86443fc1eb3b16f94f6d683de3734db0e38bddeeb1a681ed9b55c"
+    },
+    {
+      "id": "710524eeb8d5",
+      "source_id": "7970",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "calendar_set",
+      "rank_within_intent": 2,
+      "selection_digest": "019357078cd86443fc1eb3b16f94f6d683de3734db0e38bddeeb1a681ed9b55c"
+    },
+    {
+      "id": "b6b004ff3d0f",
+      "source_id": "7970",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "calendar_set",
+      "rank_within_intent": 2,
+      "selection_digest": "019357078cd86443fc1eb3b16f94f6d683de3734db0e38bddeeb1a681ed9b55c"
+    },
+    {
+      "id": "e6185b798227",
+      "source_id": "9053",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "calendar_set",
+      "rank_within_intent": 3,
+      "selection_digest": "02b35ee89a4ba35d2b0659ae8c6075a8cdaad7938e6cafdfcd51ad3e8dadd4fb"
+    },
+    {
+      "id": "e15c9942632d",
+      "source_id": "9053",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "calendar_set",
+      "rank_within_intent": 3,
+      "selection_digest": "02b35ee89a4ba35d2b0659ae8c6075a8cdaad7938e6cafdfcd51ad3e8dadd4fb"
+    },
+    {
+      "id": "df9bde95a3d0",
+      "source_id": "9053",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "calendar_set",
+      "rank_within_intent": 3,
+      "selection_digest": "02b35ee89a4ba35d2b0659ae8c6075a8cdaad7938e6cafdfcd51ad3e8dadd4fb"
+    },
+    {
+      "id": "ce1f2f72705c",
+      "source_id": "5332",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "datetime_convert",
+      "rank_within_intent": 1,
+      "selection_digest": "012d7ea32306592de05840203f33d4d0c068061246ac588eacb24eaadca55981"
+    },
+    {
+      "id": "82719a06c291",
+      "source_id": "5332",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "datetime_convert",
+      "rank_within_intent": 1,
+      "selection_digest": "012d7ea32306592de05840203f33d4d0c068061246ac588eacb24eaadca55981"
+    },
+    {
+      "id": "88e706ed2a98",
+      "source_id": "5332",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "datetime_convert",
+      "rank_within_intent": 1,
+      "selection_digest": "012d7ea32306592de05840203f33d4d0c068061246ac588eacb24eaadca55981"
+    },
+    {
+      "id": "c5e26da35aef",
+      "source_id": "50",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "datetime_convert",
+      "rank_within_intent": 2,
+      "selection_digest": "01c567361713aaa2d565979d9c869f274d999dac99f6de795f1418ee2527e1ce"
+    },
+    {
+      "id": "0688d88e4d98",
+      "source_id": "50",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "datetime_convert",
+      "rank_within_intent": 2,
+      "selection_digest": "01c567361713aaa2d565979d9c869f274d999dac99f6de795f1418ee2527e1ce"
+    },
+    {
+      "id": "9b2c3dd496b6",
+      "source_id": "50",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "datetime_convert",
+      "rank_within_intent": 2,
+      "selection_digest": "01c567361713aaa2d565979d9c869f274d999dac99f6de795f1418ee2527e1ce"
+    },
+    {
+      "id": "dabc2cd98b60",
+      "source_id": "1191",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "datetime_convert",
+      "rank_within_intent": 3,
+      "selection_digest": "089f8e22208595f46e05b0d822a50d873f74e969e7b4418afa897e5ebbe1ae28"
+    },
+    {
+      "id": "fb433a5c496b",
+      "source_id": "1191",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "datetime_convert",
+      "rank_within_intent": 3,
+      "selection_digest": "089f8e22208595f46e05b0d822a50d873f74e969e7b4418afa897e5ebbe1ae28"
+    },
+    {
+      "id": "0d9065c27ea4",
+      "source_id": "1191",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "datetime_convert",
+      "rank_within_intent": 3,
+      "selection_digest": "089f8e22208595f46e05b0d822a50d873f74e969e7b4418afa897e5ebbe1ae28"
+    },
+    {
+      "id": "c14569ecfdf7",
+      "source_id": "5307",
+      "locale": "en-US",
+      "packet": "en-US-A",
+      "intent": "datetime_query",
+      "rank_within_intent": 1,
+      "selection_digest": "0187105527c6c5abe4efc829cae9903443296b8fcbecf3f4b8ba0f3dc8c69886"
+    },
+    {
+      "id": "27b9b21b4433",
+      "source_id": "5307",
+      "locale": "es-ES",
+      "packet": "es-ES-A",
+      "intent": "datetime_query",
+      "rank_within_intent": 1,
+      "selection_digest": "0187105527c6c5abe4efc829cae9903443296b8fcbecf3f4b8ba0f3dc8c69886"
+    },
+    {
+      "id": "6e6918854f0f",
+      "source_id": "5307",
+      "locale": "de-DE",
+      "packet": "de-DE-A",
+      "intent": "datetime_query",
+      "rank_within_intent": 1,
+      "selection_digest": "0187105527c6c5abe4efc829cae9903443296b8fcbecf3f4b8ba0f3dc8c69886"
+    },
+    {
+      "id": "52c323b29e1f",
+      "source_id": "5774",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "datetime_query",
+      "rank_within_intent": 2,
+      "selection_digest": "01f8209a3c9ea98b53fcf087c1e2798a7769381b7cb7a5af9814748284b7ba3e"
+    },
+    {
+      "id": "e808cd6a1519",
+      "source_id": "5774",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "datetime_query",
+      "rank_within_intent": 2,
+      "selection_digest": "01f8209a3c9ea98b53fcf087c1e2798a7769381b7cb7a5af9814748284b7ba3e"
+    },
+    {
+      "id": "9132fbb1db5a",
+      "source_id": "5774",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "datetime_query",
+      "rank_within_intent": 2,
+      "selection_digest": "01f8209a3c9ea98b53fcf087c1e2798a7769381b7cb7a5af9814748284b7ba3e"
+    },
+    {
+      "id": "6a34743c5220",
+      "source_id": "2146",
+      "locale": "en-US",
+      "packet": "en-US-B",
+      "intent": "datetime_query",
+      "rank_within_intent": 3,
+      "selection_digest": "0cdc4c0d39f5b9dd3ba7cdf3773e5a206c0b822ce4fd3f5d5fb5554b51d6c62f"
+    },
+    {
+      "id": "8be4d70587b1",
+      "source_id": "2146",
+      "locale": "es-ES",
+      "packet": "es-ES-B",
+      "intent": "datetime_query",
+      "rank_within_intent": 3,
+      "selection_digest": "0cdc4c0d39f5b9dd3ba7cdf3773e5a206c0b822ce4fd3f5d5fb5554b51d6c62f"
+    },
+    {
+      "id": "26a67e43dd5c",
+      "source_id": "2146",
+      "locale": "de-DE",
+      "packet": "de-DE-B",
+      "intent": "datetime_query",
+      "rank_within_intent": 3,
+      "selection_digest": "0cdc4c0d39f5b9dd3ba7cdf3773e5a206c0b822ce4fd3f5d5fb5554b51d6c62f"
+    }
+  ]
+}
