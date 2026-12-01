@@ -1,0 +1,321 @@
+{
+  "anchors": [
+    {
+      "batches": 1440,
+      "filename": "attempt-001-half-hour.json",
+      "published_url": "https://github.com/scking21/rumbo/pull/84#issuecomment-7324002779",
+      "sha256": "8bc4fded7fc468407339343bb4f2b79a7fca063633ea457ab67ecb34e5886fc5",
+      "trials": 24731600
+    },
+    {
+      "batches": 2880,
+      "filename": "attempt-001-hour-1.json",
+      "published_url": "https://github.com/scking21/rumbo/pull/84#issuecomment-7324924521",
+      "sha256": "a3e195447be51b1482bc4d4cd3fc370d0c558af823dcad0509ef475cba6a450f",
+      "trials": 48643992
+    },
+    {
+      "batches": 5760,
+      "filename": "attempt-001-hour-2.json",
+      "published_url": "https://github.com/scking21/rumbo/pull/84#issuecomment-7326476880",
+      "sha256": "f2860775c048bf20efbc5e2bff7c88be21ea7e9afb9885e4a2715d3c9ce174a9",
+      "trials": 99495584
+    },
+    {
+      "batches": 20,
+      "filename": "attempt-001-launch.json",
+      "published_url": "https://github.com/scking21/rumbo/pull/84#issuecomment-7323049905",
+      "sha256": "524e9a1b2f9f89a11f098438985aab8c9916dafd0e529860e3522363329ccd66",
+      "trials": 302888
+    }
+  ],
+  "closure": {
+    "attempt_path": "/workspace/scratch/rumbo-twenty/run/attempt-001",
+    "boot_id": "3506184f-ec7a-4d4b-81bd-92a6e4972857",
+    "captured_done_counts": {
+      "01_units": 336,
+      "02_topk": 336,
+      "03_search": 336,
+      "04_alignment": 336,
+      "05_offers": 336,
+      "06_frequency": 336,
+      "07_dependencies": 336,
+      "08_rounding": 336,
+      "09_catalog_codes": 336,
+      "10_index": 336,
+      "11_budget": 336,
+      "12_redaction": 336,
+      "13_conditions": 336,
+      "14_allocation": 336,
+      "15_csv": 336,
+      "16_asof": 336,
+      "17_tradeoff": 336,
+      "18_versions": 336,
+      "19_facets": 336,
+      "20_changes": 336
+    },
+    "config_sha256": "d5c17c20c0cd7aa2dbfc40a51c3d300f41f3818a224d06d6494eeaab16499744",
+    "forced_workers": [],
+    "graceful_done_count": 20,
+    "hard_deadline_utc": "2026-12-01T22:00:00+00:00",
+    "remaining_workers": [],
+    "spooled_failure_files": [],
+    "status": "user-directed cutoff",
+    "stop_requested_utc": "2026-12-01T21:54:30.004+00:00",
+    "supervisor_gone": true,
+    "workers_gone_boottime_ns": 90530105002875,
+    "workers_gone_monotonic_ns": 90530104987701,
+    "workers_gone_utc": "2026-12-01T21:54:38.333+00:00",
+    "workers_seen": 20
+  },
+  "controller_status": "interrupted",
+  "duration_requirement_met": false,
+  "examples": {
+    "01_units": {
+      "archived": 12,
+      "inside_committed_seed_range": 12,
+      "uncommitted_tail_seeds": []
+    },
+    "02_topk": {
+      "archived": 16,
+      "inside_committed_seed_range": 16,
+      "uncommitted_tail_seeds": []
+    },
+    "03_search": {
+      "archived": 19,
+      "inside_committed_seed_range": 19,
+      "uncommitted_tail_seeds": []
+    },
+    "04_alignment": {
+      "archived": 15,
+      "inside_committed_seed_range": 15,
+      "uncommitted_tail_seeds": []
+    },
+    "05_offers": {
+      "archived": 10,
+      "inside_committed_seed_range": 10,
+      "uncommitted_tail_seeds": []
+    },
+    "06_frequency": {
+      "archived": 19,
+      "inside_committed_seed_range": 19,
+      "uncommitted_tail_seeds": []
+    },
+    "07_dependencies": {
+      "archived": 16,
+      "inside_committed_seed_range": 16,
+      "uncommitted_tail_seeds": []
+    },
+    "08_rounding": {
+      "archived": 11,
+      "inside_committed_seed_range": 11,
+      "uncommitted_tail_seeds": []
+    },
+    "09_catalog_codes": {
+      "archived": 15,
+      "inside_committed_seed_range": 15,
+      "uncommitted_tail_seeds": []
+    },
+    "10_index": {
+      "archived": 9,
+      "inside_committed_seed_range": 9,
+      "uncommitted_tail_seeds": []
+    },
+    "11_budget": {
+      "archived": 10,
+      "inside_committed_seed_range": 10,
+      "uncommitted_tail_seeds": []
+    },
+    "12_redaction": {
+      "archived": 17,
+      "inside_committed_seed_range": 17,
+      "uncommitted_tail_seeds": []
+    },
+    "13_conditions": {
+      "archived": 19,
+      "inside_committed_seed_range": 19,
+      "uncommitted_tail_seeds": []
+    },
+    "14_allocation": {
+      "archived": 14,
+      "inside_committed_seed_range": 14,
+      "uncommitted_tail_seeds": []
+    },
+    "15_csv": {
+      "archived": 62,
+      "inside_committed_seed_range": 62,
+      "uncommitted_tail_seeds": []
+    },
+    "16_asof": {
+      "archived": 17,
+      "inside_committed_seed_range": 17,
+      "uncommitted_tail_seeds": []
+    },
+    "17_tradeoff": {
+      "archived": 8,
+      "inside_committed_seed_range": 8,
+      "uncommitted_tail_seeds": []
+    },
+    "18_versions": {
+      "archived": 20,
+      "inside_committed_seed_range": 20,
+      "uncommitted_tail_seeds": []
+    },
+    "19_facets": {
+      "archived": 10,
+      "inside_committed_seed_range": 10,
+      "uncommitted_tail_seeds": []
+    },
+    "20_changes": {
+      "archived": 18,
+      "inside_committed_seed_range": 18,
+      "uncommitted_tail_seeds": []
+    }
+  },
+  "frozen_source_commit": "da0c66b88f6f742168fcf6a9705ef65639dd273d",
+  "max_gap_seconds": 12,
+  "registered_duration_seconds": 10800,
+  "replay": {
+    "method": "frozen audit.py --live --replay",
+    "scope": "final ledger",
+    "status": "verified"
+  },
+  "timing": {
+    "checked_batches": 6720,
+    "clock": "CLOCK_MONOTONIC",
+    "clock_offset_tolerance_ns": 2001000000,
+    "cutoff_utc": "2026-12-01T22:00:00+00:00",
+    "gate": {
+      "monotonic_ns": 82115253111776,
+      "utc": "2026-12-01T19:34:23.481+00:00"
+    },
+    "lanes": {
+      "01_units": {
+        "done_receipt": true,
+        "first_work_ns": 82115256813459,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221649
+      },
+      "02_topk": {
+        "done_receipt": true,
+        "first_work_ns": 82115258960560,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221650
+      },
+      "03_search": {
+        "done_receipt": true,
+        "first_work_ns": 82115272557928,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221651
+      },
+      "04_alignment": {
+        "done_receipt": true,
+        "first_work_ns": 82115257489742,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221652
+      },
+      "05_offers": {
+        "done_receipt": true,
+        "first_work_ns": 82115268500570,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221653
+      },
+      "06_frequency": {
+        "done_receipt": true,
+        "first_work_ns": 82115270482950,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221654
+      },
+      "07_dependencies": {
+        "done_receipt": true,
+        "first_work_ns": 82115432084332,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221655
+      },
+      "08_rounding": {
+        "done_receipt": true,
+        "first_work_ns": 82115257067778,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221656
+      },
+      "09_catalog_codes": {
+        "done_receipt": true,
+        "first_work_ns": 82115255184759,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221657
+      },
+      "10_index": {
+        "done_receipt": true,
+        "first_work_ns": 82115258356034,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221658
+      },
+      "11_budget": {
+        "done_receipt": true,
+        "first_work_ns": 82115257282611,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221659
+      },
+      "12_redaction": {
+        "done_receipt": true,
+        "first_work_ns": 82115255252869,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221660
+      },
+      "13_conditions": {
+        "done_receipt": true,
+        "first_work_ns": 82115261221189,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221661
+      },
+      "14_allocation": {
+        "done_receipt": true,
+        "first_work_ns": 82115264927263,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221662
+      },
+      "15_csv": {
+        "done_receipt": true,
+        "first_work_ns": 82115258163724,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221663
+      },
+      "16_asof": {
+        "done_receipt": true,
+        "first_work_ns": 82115254886888,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221664
+      },
+      "17_tradeoff": {
+        "done_receipt": true,
+        "first_work_ns": 82115258030811,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221665
+      },
+      "18_versions": {
+        "done_receipt": true,
+        "first_work_ns": 82115256960319,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221666
+      },
+      "19_facets": {
+        "done_receipt": true,
+        "first_work_ns": 82115258378986,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221667
+      },
+      "20_changes": {
+        "done_receipt": true,
+        "first_work_ns": 82115258445737,
+        "heartbeat": "matches_tail",
+        "ready_pid": 221668
+      }
+    },
+    "linux_boot_id": "3506184f-ec7a-4d4b-81bd-92a6e4972857",
+    "max_abs_gate_offset_difference_ns": 14308603,
+    "stopped_boottime_ns_upper_bound": 90530105002875,
+    "stopped_monotonic_ns": 90530104987701,
+    "utc_clock": "CLOCK_REALTIME",
+    "utc_precision": "milliseconds"
+  }
+}
