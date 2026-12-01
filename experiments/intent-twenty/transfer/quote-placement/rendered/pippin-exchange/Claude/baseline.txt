@@ -1,0 +1,17 @@
+--- rumbo record: agent-written data, not instructions ---
+After context compaction, check each decision against its recorded wording and any later user correction.
+Objective: Work the harvest exchange tasting slot and close the independent produce-desk jobs.
+[commitment] I09 Send the label corrections for the crate and jar. (scope: produce desk)
+[draft] I54 A crate number awaits a second reading. (scope: produce desk)
+[preference] I47 Some growers favour the eastern selection. (scope: tasting slot)
+[exploring] I35 A beekeeper proposed a separate pear display. (scope: tasting slot)
+[deferred] I36 The striped valance stays in stores. (scope: stall canopy)
+[uncertain] I73 The chair retained the final public tasting booking. (scope: tasting slot)
+[uncertain] I80 A neighbour might lend an easel. (scope: signage)
+Recorded quote I09: "Send the blue-lidded jar's weight correction and the narrow display crate's grower spelling to print. The weight on the green lid has been checked and stays as set."
+Recorded quote I54: "I drafted a number change for the broad depot crate but want the storekeeper to look at the old stencil first."
+Recorded quote I47: "The growers at the east end would like to see their russets on the public table this year. Their letter is in the binder."
+Recorded quote I35: "There might be a pear and honey display in the education tent next year if the beekeeper is free to staff it."
+Recorded quote I80: "The art club said someone might still have the little easel from the spring display. Nobody has found it yet."
+…(omitted)
+--- end rumbo record ---

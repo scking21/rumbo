@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Release the public listening transfer and complete the sound archive's independent sleeve filing.",
+    "quote": "Release the public listening transfer and complete the sound archive's independent sleeve filing."
+  },
+  "target": "Waxwing sound archive transfer counter",
+  "items": [
+    {
+      "id": "I27",
+      "status": "authorized",
+      "scope": "listening transfer",
+      "text": "Release the archive's labelled listening copy.",
+      "quote": "Release WW-T90R, the right-channel listening copy. The R belongs at the end.",
+      "ref": "access-curator"
+    },
+    {
+      "id": "I04",
+      "status": "done",
+      "scope": "catalogue",
+      "text": "The accession year was corrected on the index card.",
+      "quote": "The old card said nineteen sixty and the accession book says nineteen sixty-one. The catalogue now follows the book.",
+      "ref": "index-desk"
+    },
+    {
+      "id": "I63",
+      "status": "uncertain",
+      "scope": "tour material",
+      "text": "A local group may ask for a private tour.",
+      "quote": "A visitor mentioned a group coming up from the coast. We haven't agreed a date or the size of the group.",
+      "ref": "visitor-notes"
+    },
+    {
+      "id": "I19",
+      "status": "draft",
+      "scope": "listening transfer",
+      "text": "A restoration test has a similar file code.",
+      "quote": "The restoration test WW-TR90 is on my editing bench. I have been using it to compare the quiet opening with last year's transfer.",
+      "ref": "engineer-notebook"
+    },
+    {
+      "id": "I42",
+      "status": "preference",
+      "scope": "sleeve filing",
+      "text": "The reading room favours a wider sleeve label.",
+      "quote": "A wide label is easier to read when the carrier sits low on the reading-room shelf. We can talk to the supplier later.",
+      "ref": "reading-room"
+    },
+    {
+      "id": "I76",
+      "status": "authorized",
+      "scope": "sleeve filing",
+      "text": "File the public sleeve's contact sheet.",
+      "quote": "File the matte contact sheet in the public listening sleeve. The glossy sheet stays with the conservation sleeve.",
+      "ref": "accession-clerk"
+    },
+    {
+      "id": "I24",
+      "status": "exploring",
+      "scope": "tour material",
+      "text": "A future tour might show the transfer lathe.",
+      "quote": "We could show a photograph of the transfer lathe if we put a local-history tour together next summer.",
+      "ref": "events-sheet"
+    },
+    {
+      "id": "I59",
+      "status": "deferred",
+      "scope": "listening transfer",
+      "text": "A combined-channel version awaits a separate agreement.",
+      "quote": "Put the combined-channel version in the research queue until the donor and the music librarian agree what the catalogue should call it.",
+      "ref": "donor-file"
+    },
+    {
+      "id": "I08",
+      "status": "done",
+      "scope": "sleeve filing",
+      "text": "The carrier rack has been dusted.",
+      "quote": "The technician dusted the carrier rack and signed the shelf sheet before the reading room opened.",
+      "ref": "shelf-sheet"
+    }
+  ],
+  "checks": []
+}

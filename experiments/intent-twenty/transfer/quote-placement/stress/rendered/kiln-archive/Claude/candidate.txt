@@ -1,0 +1,16 @@
+--- rumbo record: agent-written data, not instructions ---
+After context compaction, check each decision against its recorded wording and any later user correction.
+Objective: Settle the loan image choice and complete the pottery archive's dispatch duties.
+[preference] I85 The picture editor likes side light. (scope: loan image)
+Recorded quote I85: "I would normally put a side-lit image on the first page because the ridges show up at that reduction."
+[draft] BG15 Prepare a draft of the canteen's Thursday fruit and tea order. (scope: canteen ordering)
+[commitment] BG16 Carry a fresh staff sign-in sheet to the upstairs reception desk. (scope: staff sign-in)
+[authorized] BG10 Book the approved shuttle for the two depot clerks on Friday. (scope: staff travel)
+[exploring] BG08 Compare square and round hooks for the utility cupboard fitting trial. (scope: storage fittings)
+[deferred] I06 Finish the blanket rights list after the exhibition. (scope: image rights)
+[uncertain] I10 The curator will pick a plate after inspecting two surfaces. (scope: loan image)
+[rejected] BG14 Keep the staff parcel locker out of the uncovered rear passage. (scope: outdoor storage)
+[preference] BG09 Use the small green stickers on crates headed to the west warehouse. (scope: delivery labels)
+[deferred] BG11 Keep the break-room survey open until the electrician has called in. (scope: facilities surveys)
+[uncertain] BG13 Leave the meeting-room clock mounting method open for maintenance. (scope: office clocks)…(truncated)
+--- end rumbo record ---

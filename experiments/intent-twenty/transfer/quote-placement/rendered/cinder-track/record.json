@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Issue the indoor track programme proof and the results-room print job.",
+    "quote": "Issue the indoor track programme proof and the results-room print job."
+  },
+  "target": "Cinder oval print liaison",
+  "items": [
+    {
+      "id": "I03",
+      "status": "authorized",
+      "scope": "programme proof",
+      "text": "Use the afternoon race order in the proof.",
+      "quote": "Print the progress sheet with the pursuit before the scratch race. That's the order on the provisional board.",
+      "ref": "first-board"
+    },
+    {
+      "id": "I39",
+      "status": "deferred",
+      "scope": "trophy list",
+      "text": "Leave trophy engraving to next week.",
+      "quote": "Send the engraver the list only after we have checked the initials against the registration book next week.",
+      "ref": "awards-table"
+    },
+    {
+      "id": "I18",
+      "status": "done",
+      "scope": "seating",
+      "text": "The press row was given a second table.",
+      "quote": "Two tables now stand along the rail in the press row. The white extension lead is under the end one.",
+      "ref": "room-log"
+    },
+    {
+      "id": "I55",
+      "status": "preference",
+      "scope": "programme proof",
+      "text": "The proofreader usually wants wider margins.",
+      "quote": "My pencil fits more comfortably in a wide outside margin. That's a preference for the bound copy.",
+      "ref": "proofreader-note"
+    },
+    {
+      "id": "I24",
+      "status": "commitment",
+      "scope": "programme proof",
+      "text": "The clerk corrected the progress-sheet running order.",
+      "quote": "Correction for the progress sheet only: put the scratch race before the pursuit. The wall board is a separate job.",
+      "ref": "clerk-correction",
+      "replaces": [
+        "I03"
+      ]
+    },
+    {
+      "id": "I47",
+      "status": "uncertain",
+      "scope": "guest copy",
+      "text": "The club may want a souvenir copy.",
+      "quote": "I heard the old club might ask us for a souvenir programme but nobody has placed a request.",
+      "ref": "door-log"
+    },
+    {
+      "id": "I08",
+      "status": "authorized",
+      "scope": "results room",
+      "text": "Release the results-room pad requisition.",
+      "quote": "Close the pad requisition for the two-part carbonless blocks at the results window. The three-part blocks belong in the accounts cupboard.",
+      "ref": "results-supervisor"
+    },
+    {
+      "id": "I67",
+      "status": "draft",
+      "scope": "wall board",
+      "text": "A matching wall-board mock-up is on file.",
+      "quote": "I moved the magnetic labels for a photograph. The board team will issue its own running order.",
+      "ref": "board-photograph"
+    },
+    {
+      "id": "I31",
+      "status": "done",
+      "scope": "trophy list",
+      "text": "The steward counted the empty cases.",
+      "quote": "All eight empty trophy cases have been counted and the steward has the cupboard key.",
+      "ref": "night-register"
+    }
+  ],
+  "checks": []
+}

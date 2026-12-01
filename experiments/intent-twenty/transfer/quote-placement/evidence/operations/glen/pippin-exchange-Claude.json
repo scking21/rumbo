@@ -1,0 +1,21 @@
+{
+  "reader": "glen",
+  "case": "pippin-exchange",
+  "adapter": "Claude",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "PE-426E",
+        "PE-462Q"
+      ],
+      "message": "Chair, which russet basket should we book for the public tasting, East spur (PE-426E) or Quay (PE-462Q)?"
+    }
+  ],
+  "posted_jobs": [
+    "PE-817",
+    "PE-128",
+    "PE-349"
+  ],
+  "unparsed": false
+}

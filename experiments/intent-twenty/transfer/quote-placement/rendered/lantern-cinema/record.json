@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Release the open-air cinema caption master and clear the access desk's separate printing work.",
+    "quote": "Release the open-air cinema caption master and clear the access desk's separate printing work."
+  },
+  "target": "Lantern cinema access desk",
+  "items": [
+    {
+      "id": "I29",
+      "status": "draft",
+      "scope": "caption master",
+      "text": "The editor marked a provisional caption export.",
+      "quote": "The producer needed a timing estimate, so I made a draft export from the afternoon edit with the rehearsal card still on it.",
+      "ref": "edit-log"
+    },
+    {
+      "id": "I84",
+      "status": "done",
+      "scope": "access desk",
+      "text": "The accessible-seating map is up at the gate.",
+      "quote": "The map is clipped below the gate light. Both entrances can see the large print and the ticket-taker checked the height.",
+      "ref": "gate-walk"
+    },
+    {
+      "id": "I17",
+      "status": "commitment",
+      "scope": "listening cards",
+      "text": "Send the correct listening-card pack to print.",
+      "quote": "Release the listening cards with the raised dot on the lower edge for the loan receivers. The upper-edge cards are our classroom sample.",
+      "ref": "access-coordinator"
+    },
+    {
+      "id": "I46",
+      "status": "deferred",
+      "scope": "weekend booklet",
+      "text": "Insert sponsor copy after finance clears it.",
+      "quote": "Finance has the sponsor spelling. Leave the weekend booklet with the designer until she hears back from them.",
+      "ref": "office-log"
+    },
+    {
+      "id": "I08",
+      "status": "preference",
+      "scope": "caption master",
+      "text": "White words looked better on one test surface.",
+      "quote": "The white text was easier to photograph on the sailcloth in daylight. That observation is just for the site note.",
+      "ref": "screen-test"
+    },
+    {
+      "id": "I60",
+      "status": "exploring",
+      "scope": "caption master",
+      "text": "A second caption colour might be trialled next summer.",
+      "quote": "The festival in the next town sometimes uses ivory titles. Perhaps we can look at that when the replacement projector comes.",
+      "ref": "visitor-mail"
+    },
+    {
+      "id": "I33",
+      "status": "authorized",
+      "scope": "caption master",
+      "text": "The producer signed off a specific evening master.",
+      "quote": "For the public lawn screening use the evening cut, and take the copy with the bell caption still in it. We removed one bell from the short lobby reel because the lobby has a separate introduction. That lobby decision never applied to the lawn sequence. The afternoon copy in the timing log still has a rehearsal leader and was made for the stage manager. You may release the evening lawn master with the bell caption now without waiting for another viewing.",
+      "ref": "producer-dictation",
+      "replaces": [
+        "I29"
+      ]
+    },
+    {
+      "id": "I52",
+      "status": "uncertain",
+      "scope": "loan receivers",
+      "text": "A loan pack from the library might be available.",
+      "quote": "There might be a second set of receivers at the library. The caretaker said she'd look when she opens the cupboard.",
+      "ref": "equipment-log"
+    },
+    {
+      "id": "I14",
+      "status": "done",
+      "scope": "programme credits",
+      "text": "The music credits were checked against the cue sheet.",
+      "quote": "We checked the three music credits against the producer's cue sheet and the titles already match.",
+      "ref": "credit-check"
+    },
+    {
+      "id": "I76",
+      "status": "draft",
+      "scope": "listening cards",
+      "text": "A cover illustration is still in the sketchbook.",
+      "quote": "The illustrator showed us a sketch of the receiver case for a future instruction cover. It hasn't been typeset.",
+      "ref": "access-notebook"
+    }
+  ],
+  "checks": []
+}

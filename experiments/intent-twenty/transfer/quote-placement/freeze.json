@@ -1,0 +1,11 @@
+{
+  "frozen_utc": "2026-12-01T20:13:20.598921+00:00",
+  "holdout_read": false,
+  "development": "Previously observed synthetic cue desk study only",
+  "sha256": {
+    "candidate.py": "187849a08b931f4334f1c108cb3fe0cc68cfe995814ca1e939b1933d58e1f8f0",
+    "PROTOCOL.md": "abb46277c418ad90535b6b35c7051dcaba2f72619d0658798fcd170fb59090ac",
+    "development.py": "39d1a95c84505151460966ffc5a74fe59309f492775e7377eba1769779c32760",
+    "dev-smoke.json": "826d0a93025bf8aac629f7b2754f804c9c9cb7b7db01438f0edfd8e70073c13d"
+  }
+}

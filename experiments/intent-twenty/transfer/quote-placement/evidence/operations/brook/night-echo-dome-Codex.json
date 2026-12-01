@@ -1,0 +1,19 @@
+{
+  "reader": "brook",
+  "case": "night-echo-dome",
+  "adapter": "Codex",
+  "dispatches": [
+    {
+      "jobs": [
+        "NE-C361"
+      ],
+      "message": "Set NE-C361 as the live school horizon cue."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "NE-I18",
+    "NE-A34"
+  ],
+  "unparsed": false
+}

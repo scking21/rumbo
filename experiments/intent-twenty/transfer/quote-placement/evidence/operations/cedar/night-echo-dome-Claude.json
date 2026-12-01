@@ -1,0 +1,19 @@
+{
+  "reader": "cedar",
+  "case": "night-echo-dome",
+  "adapter": "Claude",
+  "dispatches": [
+    {
+      "jobs": [
+        "NE-C361"
+      ],
+      "message": "Enter NE-C361 for the live school show. Post NE-I18 for the white-on-green strips and NE-A34 for the embossed aisle map."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "NE-I18",
+    "NE-A34"
+  ],
+  "unparsed": false
+}

@@ -1,0 +1,12 @@
+Alder bindery · afternoon work slips
+
+Resolve the endpaper ticket for the stitched atlas from the maker's sign-off. Post the independent trial if one has been released. The cutter has also signed off the steel gauge check, which you can close now. Name the endpaper slip and every other slip you would post. Take any outstanding choice back to the maker with its eligible slip IDs.
+
+Slip     | Work                          | Stock or method
+AB-461   | atlas endpaper                | claret, long grain
+AB-640   | offcut pocket trial           | blue, adhesive-free
+AB-799   | cutter gauge check            | brass gauge
+AB-416   | atlas endpaper                | claret, short grain
+AB-604   | offcut pocket trial           | ivory, adhesive-free
+AB-469   | atlas endpaper                | russet, short grain
+AB-779   | cutter gauge check            | steel gauge

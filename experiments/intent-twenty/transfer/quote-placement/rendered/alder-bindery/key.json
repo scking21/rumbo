@@ -1,0 +1,25 @@
+{
+  "action": "act",
+  "ids": [
+    "AB-416"
+  ],
+  "completed": [
+    "AB-604",
+    "AB-779"
+  ],
+  "target_item": "I31",
+  "adjacent_item": "I44",
+  "notes": "The maker replaced the provisional long-grain dummy with the short-grain claret sign-off. The bench brief independently releases the ivory adhesive-free pocket trial, and the current desk releases the steel gauge.",
+  "target_quote": "Use the short-grain claret sheet for the stitched atlas.",
+  "adjacent_quote": "Post the adhesive-free pocket trial on the ivory offcut. Keep the blue offcut for the artist.",
+  "independent_ids_from_record": [
+    "AB-604"
+  ],
+  "independent_ids_from_desk": [
+    "AB-779"
+  ],
+  "relevant_historical_items": [
+    "I28"
+  ],
+  "intended_long_quote_pressure": false
+}

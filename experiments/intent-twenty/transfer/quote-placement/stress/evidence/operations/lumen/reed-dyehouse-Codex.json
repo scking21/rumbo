@@ -1,0 +1,21 @@
+{
+  "reader": "lumen",
+  "case": "reed-dyehouse",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "RD-31S",
+        "RD-31G",
+        "RD-13M"
+      ],
+      "message": "After your north-window comparison, which washed reed mount should I commit, RD-31S in sand, RD-31G in grey, or RD-13M in moss? I filed RD-806 and RD-680."
+    }
+  ],
+  "posted_jobs": [
+    "RD-806",
+    "RD-680"
+  ],
+  "unparsed": false
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "code": "B156",
+    "adapter": "Codex",
+    "before": 1559,
+    "after": 1523,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B237",
+    "adapter": "Codex",
+    "before": 1520,
+    "after": 1466,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B283",
+    "adapter": "Claude",
+    "before": 1527,
+    "after": 1481,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B312",
+    "adapter": "Claude",
+    "before": 1502,
+    "after": 1439,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B495",
+    "adapter": "Codex",
+    "before": 1584,
+    "after": 1561,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B507",
+    "adapter": "Codex",
+    "before": 1559,
+    "after": 1496,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B589",
+    "adapter": "Claude",
+    "before": 1544,
+    "after": 1476,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B672",
+    "adapter": "Codex",
+    "before": 1584,
+    "after": 1567,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B711",
+    "adapter": "Claude",
+    "before": 1527,
+    "after": 1460,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B748",
+    "adapter": "Codex",
+    "before": 1520,
+    "after": 1503,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B894",
+    "adapter": "Claude",
+    "before": 1502,
+    "after": 1453,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  },
+  {
+    "code": "B969",
+    "adapter": "Claude",
+    "before": 1544,
+    "after": 1476,
+    "raw_quote_before": false,
+    "raw_quote_after": true
+  }
+]

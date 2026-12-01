@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Settle the loan image choice and complete the pottery archive's dispatch duties.",
+    "quote": "Settle the loan image choice and complete the pottery archive's dispatch duties."
+  },
+  "target": "Kiln archive dispatch bench",
+  "items": [
+    {
+      "id": "I41",
+      "status": "done",
+      "scope": "photography",
+      "text": "A fresh grey card is in the camera kit.",
+      "quote": "The photographer replaced the faded card and put its supplier sticker on the inside of the carry case.",
+      "ref": "kit-card"
+    },
+    {
+      "id": "I10",
+      "status": "uncertain",
+      "scope": "loan image",
+      "text": "The curator will pick a plate after inspecting two surfaces.",
+      "quote": "Hold the one loan slot for either the combed tile under side light or the combed tile under flat light. I'll choose after I see the surfaces myself.",
+      "ref": "curator-message"
+    },
+    {
+      "id": "I85",
+      "status": "preference",
+      "scope": "loan image",
+      "text": "The picture editor likes side light.",
+      "quote": "I would normally put a side-lit image on the first page because the ridges show up at that reduction.",
+      "ref": "picture-editor"
+    },
+    {
+      "id": "I32",
+      "status": "draft",
+      "scope": "condition card",
+      "text": "A loan sleeve may need a new condition card.",
+      "quote": "I have pencilled a replacement slot in the folder pending a count of unused cards in the drawer.",
+      "ref": "dispatch-draft"
+    },
+    {
+      "id": "I67",
+      "status": "commitment",
+      "scope": "condition card",
+      "text": "Issue a replacement for the crackle sample.",
+      "quote": "Post the condition card for the crackle sample in the return sleeve. The card for the outgoing crate is still with the registrar.",
+      "ref": "registrar-call",
+      "replaces": [
+        "I32"
+      ]
+    },
+    {
+      "id": "I06",
+      "status": "deferred",
+      "scope": "image rights",
+      "text": "Finish the blanket rights list after the exhibition.",
+      "quote": "We can reconcile the blanket rights list when the last crate comes home from the autumn exhibition.",
+      "ref": "rights-register"
+    },
+    {
+      "id": "I53",
+      "status": "done",
+      "scope": "loan image",
+      "text": "The photographer delivered the images.",
+      "quote": "Both exposures are in the catalogue, along with the two stamped tiles shot for the education team.",
+      "ref": "studio-delivery"
+    },
+    {
+      "id": "I44",
+      "status": "exploring",
+      "scope": "condition card",
+      "text": "A harder pencil could help on the next batch.",
+      "quote": "Let's see whether a harder pencil smudges less before we replenish the stationery box.",
+      "ref": "pencil-tin"
+    },
+    {
+      "id": "I78",
+      "status": "authorized",
+      "scope": "catalogue drawer",
+      "text": "The volunteer may borrow a measuring square.",
+      "quote": "Lend the measuring square to the volunteer in the drawing room when she brings her blue pass.",
+      "ref": "tool-checkout"
+    }
+  ],
+  "checks": []
+}

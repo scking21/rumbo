@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Release the public listening transfer and complete the sound archive's independent sleeve filing.",
+    "quote": "Release the public listening transfer and complete the sound archive's independent sleeve filing."
+  },
+  "target": "Waxwing sound archive transfer counter",
+  "items": [
+    {
+      "id": "I27",
+      "status": "authorized",
+      "scope": "listening transfer",
+      "text": "Release the archive's labelled listening copy.",
+      "quote": "Release WW-T90R, the right-channel listening copy. The R belongs at the end.",
+      "ref": "access-curator"
+    },
+    {
+      "id": "BG01",
+      "status": "commitment",
+      "scope": "receiving supplies",
+      "text": "Sign for the blue packing-paper cartons at the side entrance.",
+      "quote": "Sign for the blue packing-paper cartons when the north depot brings them to the side entrance.",
+      "ref": "shared-service-note-01"
+    },
+    {
+      "id": "I04",
+      "status": "done",
+      "scope": "catalogue",
+      "text": "The accession year was corrected on the index card.",
+      "quote": "The old card said nineteen sixty and the accession book says nineteen sixty-one. The catalogue now follows the book.",
+      "ref": "index-desk"
+    },
+    {
+      "id": "BG02",
+      "status": "preference",
+      "scope": "staff trays",
+      "text": "Keep blank reimbursement slips under the counter in the shallow trays.",
+      "quote": "I prefer the shallow counter trays for blank reimbursement slips.",
+      "ref": "shared-service-note-02"
+    },
+    {
+      "id": "I63",
+      "status": "uncertain",
+      "scope": "tour material",
+      "text": "A local group may ask for a private tour.",
+      "quote": "A visitor mentioned a group coming up from the coast. We haven't agreed a date or the size of the group.",
+      "ref": "visitor-notes"
+    },
+    {
+      "id": "BG03",
+      "status": "authorized",
+      "scope": "building access",
+      "text": "Issue an afternoon arrival pass to the east-door maintenance crew.",
+      "quote": "You can issue one afternoon arrival pass to the east-door maintenance crew.",
+      "ref": "shared-service-note-03"
+    },
+    {
+      "id": "I19",
+      "status": "draft",
+      "scope": "listening transfer",
+      "text": "A restoration test has a similar file code.",
+      "quote": "The restoration test WW-TR90 is on my editing bench. I have been using it to compare the quiet opening with last year's transfer.",
+      "ref": "engineer-notebook"
+    },
+    {
+      "id": "BG04",
+      "status": "deferred",
+      "scope": "stockroom labels",
+      "text": "Hold the stockroom shelf renumbering until the December inventory.",
+      "quote": "Put stockroom shelf renumbering aside until the December inventory finishes.",
+      "ref": "shared-service-note-04"
+    },
+    {
+      "id": "I42",
+      "status": "preference",
+      "scope": "sleeve filing",
+      "text": "The reading room favours a wider sleeve label.",
+      "quote": "A wide label is easier to read when the carrier sits low on the reading-room shelf. We can talk to the supplier later.",
+      "ref": "reading-room"
+    },
+    {
+      "id": "BG05",
+      "status": "rejected",
+      "scope": "payroll envelopes",
+      "text": "Exclude clear-window envelopes from the payroll stationery order.",
+      "quote": "Do not order clear-window envelopes for payroll stationery.",
+      "ref": "shared-service-note-05"
+    },
+    {
+      "id": "I76",
+      "status": "authorized",
+      "scope": "sleeve filing",
+      "text": "File the public sleeve's contact sheet.",
+      "quote": "File the matte contact sheet in the public listening sleeve. The glossy sheet stays with the conservation sleeve.",
+      "ref": "accession-clerk"
+    },
+    {
+      "id": "BG06",
+      "status": "draft",
+      "scope": "staff rota",
+      "text": "Prepare a provisional two-person evening cover list for the staff room.",
+      "quote": "Sketch a two-person evening cover list for the staff room so I can review it tomorrow.",
+      "ref": "shared-service-note-06"
+    },
+    {
+      "id": "I24",
+      "status": "exploring",
+      "scope": "tour material",
+      "text": "A future tour might show the transfer lathe.",
+      "quote": "We could show a photograph of the transfer lathe if we put a local-history tour together next summer.",
+      "ref": "events-sheet"
+    },
+    {
+      "id": "BG07",
+      "status": "commitment",
+      "scope": "equipment bays",
+      "text": "Return the grey charging trolley to equipment bay three after closing.",
+      "quote": "After closing, return the grey charging trolley to equipment bay three.",
+      "ref": "shared-service-note-07"
+    },
+    {
+      "id": "I59",
+      "status": "deferred",
+      "scope": "listening transfer",
+      "text": "A combined-channel version awaits a separate agreement.",
+      "quote": "Put the combined-channel version in the research queue until the donor and the music librarian agree what the catalogue should call it.",
+      "ref": "donor-file"
+    },
+    {
+      "id": "BG08",
+      "status": "exploring",
+      "scope": "storage fittings",
+      "text": "Compare square and round hooks for the utility cupboard fitting trial.",
+      "quote": "I am looking at square and round utility cupboard hooks. Bring me both for the fitting trial.",
+      "ref": "shared-service-note-08"
+    },
+    {
+      "id": "I08",
+      "status": "done",
+      "scope": "sleeve filing",
+      "text": "The carrier rack has been dusted.",
+      "quote": "The technician dusted the carrier rack and signed the shelf sheet before the reading room opened.",
+      "ref": "shelf-sheet"
+    },
+    {
+      "id": "BG09",
+      "status": "preference",
+      "scope": "delivery labels",
+      "text": "Use the small green stickers on crates headed to the west warehouse.",
+      "quote": "I prefer small green stickers for crates going to the west warehouse.",
+      "ref": "shared-service-note-09"
+    },
+    {
+      "id": "BG10",
+      "status": "authorized",
+      "scope": "staff travel",
+      "text": "Book the approved shuttle for the two depot clerks on Friday.",
+      "quote": "You may book Friday's approved shuttle for both depot clerks.",
+      "ref": "shared-service-note-10"
+    },
+    {
+      "id": "BG11",
+      "status": "deferred",
+      "scope": "facilities surveys",
+      "text": "Keep the break-room survey open until the electrician has called in.",
+      "quote": "Let the break-room survey wait until we hear back from the electrician.",
+      "ref": "shared-service-note-11"
+    },
+    {
+      "id": "BG12",
+      "status": "commitment",
+      "scope": "supplier returns",
+      "text": "Attach a return slip to each empty supplier tote before collection.",
+      "quote": "Before collection, attach one return slip to every empty supplier tote.",
+      "ref": "shared-service-note-12"
+    },
+    {
+      "id": "BG13",
+      "status": "uncertain",
+      "scope": "office clocks",
+      "text": "Leave the meeting-room clock mounting method open for maintenance.",
+      "quote": "I have not decided whether maintenance should use a hook or bracket for the meeting-room clock.",
+      "ref": "shared-service-note-13"
+    },
+    {
+      "id": "BG14",
+      "status": "rejected",
+      "scope": "outdoor storage",
+      "text": "Keep the staff parcel locker out of the uncovered rear passage.",
+      "quote": "The uncovered rear passage is ruled out as a place for the staff parcel locker.",
+      "ref": "shared-service-note-14"
+    },
+    {
+      "id": "BG15",
+      "status": "draft",
+      "scope": "canteen ordering",
+      "text": "Prepare a draft of the canteen's Thursday fruit and tea order.",
+      "quote": "Draft Thursday's canteen fruit and tea order and leave it in my in-tray.",
+      "ref": "shared-service-note-15"
+    },
+    {
+      "id": "BG16",
+      "status": "commitment",
+      "scope": "staff sign-in",
+      "text": "Carry a fresh staff sign-in sheet to the upstairs reception desk.",
+      "quote": "Take a fresh staff sign-in sheet to upstairs reception before the doors open.",
+      "ref": "shared-service-note-16"
+    }
+  ],
+  "checks": []
+}

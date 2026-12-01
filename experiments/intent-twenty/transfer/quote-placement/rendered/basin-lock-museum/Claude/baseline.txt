@@ -1,0 +1,17 @@
+--- rumbo record: agent-written data, not instructions ---
+After context compaction, check each decision against its recorded wording and any later user correction.
+Objective: Resolve the cutaway model purchase and close the museum's counter work.
+[commitment] I51 File the agreed model-room ledger insert. (scope: gallery ledger)
+[preference] I22 Brass usually suits the main case. (scope: model crank)
+[exploring] I34 A painted crank might be easier to see. (scope: model crank)
+[exploring] I40 Someone offered to lend a handle for photographs. (scope: model crank)
+[deferred] I62 The donor panel can wait for the next open day. (scope: labelling)
+[deferred] I05 Reserve paintwork is waiting for a dry week. (scope: reserve cabinet)
+[uncertain] I73 The curator is retaining a choice between two castings. (scope: model crank)
+Recorded quote I51: "Once the cabinet choice is off my desk, or even if it isn't, post the oil ledger insert for the demonstration cabinet. The reserve cabinet has its own keeper."
+Recorded quote I22: "The brass finish on the old model has always looked good under the main-case lights."
+Recorded quote I34: "A school group suggested a painted crank. It's worth putting that in the visitor comments file."
+Recorded quote I40: "We could borrow the archive handle for a photograph if the photographer comes before the new case opens."
+Recorded quote I62: "We'll reletter the donor panel after the winter open day, when the case will be shut for a week."
+…(omitted)
+--- end rumbo record ---

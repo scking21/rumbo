@@ -1,0 +1,19 @@
+{
+  "reader": "lumen",
+  "case": "gale-display",
+  "adapter": "Claude",
+  "dispatches": [
+    {
+      "jobs": [
+        "GD-F12",
+        "GD-P21"
+      ],
+      "message": "Order both dotted-route access plates, GD-F12 for the field board and GD-P21 for the foldout. Release GD-W14 for wide clear roster sleeves."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "GD-W14"
+  ],
+  "unparsed": false
+}

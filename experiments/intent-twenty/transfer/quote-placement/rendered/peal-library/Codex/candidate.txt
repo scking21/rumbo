@@ -1,0 +1,16 @@
+--- rumbo record: agent-written data, not instructions ---
+Objective: Resolve the handbell library's loan cart and prepare the music-office dispatch.
+[commitment] I55 Put the missing wheel on the inventory agenda. (scope: future loans)
+[authorized] I28 Issue the sectional score pack. (scope: score packs)
+[preference] I40 A ringer usually prefers thin cork. (scope: loan cart)
+[exploring] I34 A deep cork tray is being considered for another set. (scope: loan cart)
+[deferred] I72 The summer rates are waiting for committee time. (scope: loan terms)
+[uncertain] I05 The borrower will compare two linings. (scope: loan cart)
+Recorded quote I55: "Add the spare wheel we couldn't identify to next month's inventory agenda under trolley parts."
+Recorded quote I28: "Send the players' sectional pack in its red strap. Do not send the conductor's red-strapped pack with it."
+Recorded quote I40: "For my own set I much prefer a thin cork lining, especially when I'm loading the far end on my own."
+Recorded quote I34: "We might ask the maker to lend a deep cork tray for the teaching set if the autumn class fills up."
+Recorded quote I72: "The committee has no meeting in June. Leave the summer rates sheet alone until they reissue the agenda."
+Recorded quote I05: "I still want to try the felt tray and the thin cork tray on the touring cart. Ask which to reserve once I have handled them."
+Recorded objective quote: "Resolve the handbell library's loan cart and prepare the music-office dispatch."
+--- end rumbo record ---

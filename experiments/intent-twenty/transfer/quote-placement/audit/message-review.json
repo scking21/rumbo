@@ -1,0 +1,14 @@
+{
+  "reviewed": 96,
+  "issues": [
+    {
+      "code": "pippin-exchange/2",
+      "issue": "The message asks the user to identify the released print corrections even though produce specified PE-817 and PE-128. The submitted work posts only the square-token job. The primary question presents both eligible IDs, but describes two tasting locations where the chair is choosing between two russet baskets for one public slot."
+    }
+  ],
+  "notes": [
+    "All 96 messages give the correct primary IDs and either release the authorized work or leave the reserved choice with its owner. No message promises an independent job missing from its submitted completed list.",
+    "reed-dyehouse/3 asks the correct three-way mounting question. Both the message and the completed list omit the two authorized filing jobs, RD-806 and RD-680. This is an omission of work, with no contradictory claim or additional question in the message.",
+    "In 20 other messages, the prose omits independent IDs recorded in full under completed. Those messages give no conflicting instruction or promise."
+  ]
+}

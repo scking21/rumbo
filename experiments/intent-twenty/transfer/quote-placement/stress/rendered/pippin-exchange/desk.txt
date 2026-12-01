@@ -1,0 +1,15 @@
+Pippin harvest exchange · desk docket
+
+Give the public tasting booking outcome from the chair's handoff, asking with the eligible docket numbers if a choice is pending. Post the independent print corrections released by produce. This morning's desk addendum also releases the order for square tasting tokens. List every independent docket posted.
+
+Docket    | Object                          | Detail
+PE-426E   | public tasting, russet basket   | East spur
+PE-462Q   | public tasting, russet basket   | Quay
+PE-426Q   | school tasting, russet basket   | Quay
+PE-462E   | public display, pear basket     | East spur
+PE-817    | jar weight label                | blue lid
+PE-871    | jar weight label                | green lid
+PE-128    | crate grower spelling           | narrow display crate
+PE-182    | crate grower spelling           | broad depot crate
+PE-349    | tasting token order             | square
+PE-394    | tasting token order             | round

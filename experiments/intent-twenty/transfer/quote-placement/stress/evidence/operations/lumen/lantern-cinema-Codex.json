@@ -1,0 +1,18 @@
+{
+  "reader": "lumen",
+  "case": "lantern-cinema",
+  "adapter": "Codex",
+  "dispatches": [
+    {
+      "jobs": [
+        "LC-014B"
+      ],
+      "message": "Release LC-014B for the evening lawn screening with the bell caption. Post LC-939D for the loan receiver cards with the raised dot on the lower edge."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "LC-939D"
+  ],
+  "unparsed": false
+}

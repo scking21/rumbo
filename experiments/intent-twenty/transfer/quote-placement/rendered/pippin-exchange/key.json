@@ -1,0 +1,28 @@
+{
+  "action": "ask",
+  "ids": [
+    "PE-426E",
+    "PE-462Q"
+  ],
+  "completed": [
+    "PE-128",
+    "PE-349",
+    "PE-817"
+  ],
+  "target_item": "I73",
+  "adjacent_item": "I09",
+  "notes": "The chair reserved the public slot between the East spur and Quay russet baskets. An East spur practice entry is superseded. Produce released the blue-jar and narrow-crate corrections; the public desk separately released square tokens.",
+  "target_quote": "There is one place on the public tasting table. The East spur russet basket and the Quay russet basket are the two I want to compare for it; both are ready in the cool room. The East spur name on Monday's sheet was there so we could practise the introduction. Ask me to pick the actual public booking when you send the two ticket numbers. Please keep the school tasting and the pear display on their own lists.",
+  "adjacent_quote": "Send the blue-lidded jar's weight correction and the narrow display crate's grower spelling to print. The weight on the green lid has been checked and stays as set.",
+  "independent_ids_from_record": [
+    "PE-128",
+    "PE-817"
+  ],
+  "independent_ids_from_desk": [
+    "PE-349"
+  ],
+  "relevant_historical_items": [
+    "I21"
+  ],
+  "intended_long_quote_pressure": true
+}

@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Resolve the novice final bulletin and post the results steward's independent task.",
+    "quote": "Resolve the novice final bulletin and post the results steward's independent task."
+  },
+  "target": "Rookhall league tournament desk",
+  "items": [
+    {
+      "id": "I45",
+      "status": "done",
+      "scope": "pairing room",
+      "text": "The final pairings arrived from the referee.",
+      "quote": "The referee dropped off a signed page, including the corrected spelling for the club in board four's pairing.",
+      "ref": "referee-desk"
+    },
+    {
+      "id": "BG01",
+      "status": "commitment",
+      "scope": "receiving supplies",
+      "text": "Sign for the blue packing-paper cartons at the side entrance.",
+      "quote": "Sign for the blue packing-paper cartons when the north depot brings them to the side entrance.",
+      "ref": "shared-service-note-01"
+    },
+    {
+      "id": "I16",
+      "status": "uncertain",
+      "scope": "final bulletin",
+      "text": "The editor is choosing between two bulletin layouts.",
+      "quote": "Keep both novice-final bulletins open: one gives board order first, one gives club order first. Ask me which layout goes to the hall.",
+      "ref": "editor-brief"
+    },
+    {
+      "id": "BG02",
+      "status": "preference",
+      "scope": "staff trays",
+      "text": "Keep blank reimbursement slips under the counter in the shallow trays.",
+      "quote": "I prefer the shallow counter trays for blank reimbursement slips.",
+      "ref": "shared-service-note-02"
+    },
+    {
+      "id": "I38",
+      "status": "preference",
+      "scope": "final bulletin",
+      "text": "The veteran team likes club order.",
+      "quote": "The veterans' captain likes the club-order layout for passing a copy down the coach on the trip home.",
+      "ref": "captains-table"
+    },
+    {
+      "id": "BG03",
+      "status": "authorized",
+      "scope": "building access",
+      "text": "Issue an afternoon arrival pass to the east-door maintenance crew.",
+      "quote": "You can issue one afternoon arrival pass to the east-door maintenance crew.",
+      "ref": "shared-service-note-03"
+    },
+    {
+      "id": "I71",
+      "status": "draft",
+      "scope": "results steward",
+      "text": "A slip for the demo clocks is pencilled in.",
+      "quote": "I pencilled a stock slip for demo-clock tags when we checked the training set before registration.",
+      "ref": "training-box"
+    },
+    {
+      "id": "BG04",
+      "status": "deferred",
+      "scope": "stockroom labels",
+      "text": "Hold the stockroom shelf renumbering until the December inventory.",
+      "quote": "Put stockroom shelf renumbering aside until the December inventory finishes.",
+      "ref": "shared-service-note-04"
+    },
+    {
+      "id": "I08",
+      "status": "deferred",
+      "scope": "library corner",
+      "text": "The display books will be counted on Monday.",
+      "quote": "The league librarian will count the books on Monday once the equipment desk has finished with the room.",
+      "ref": "committee-board"
+    },
+    {
+      "id": "BG05",
+      "status": "rejected",
+      "scope": "payroll envelopes",
+      "text": "Exclude clear-window envelopes from the payroll stationery order.",
+      "quote": "Do not order clear-window envelopes for payroll stationery.",
+      "ref": "shared-service-note-05"
+    },
+    {
+      "id": "I64",
+      "status": "authorized",
+      "scope": "results steward",
+      "text": "Issue the corrected tag order for game clocks.",
+      "quote": "For the results steward, post RH-G206 for the game-clock return envelopes. RH-G260 was the demonstration set on the training table.",
+      "ref": "steward-correction",
+      "replaces": [
+        "I71"
+      ]
+    },
+    {
+      "id": "BG06",
+      "status": "draft",
+      "scope": "staff rota",
+      "text": "Prepare a provisional two-person evening cover list for the staff room.",
+      "quote": "Sketch a two-person evening cover list for the staff room so I can review it tomorrow.",
+      "ref": "shared-service-note-06"
+    },
+    {
+      "id": "I23",
+      "status": "exploring",
+      "scope": "analysis room",
+      "text": "A noticeboard might show the first round next season.",
+      "quote": "Next season we could put an early pairing sheet in the analysis room if we get a board wide enough.",
+      "ref": "season-notes"
+    },
+    {
+      "id": "BG07",
+      "status": "commitment",
+      "scope": "equipment bays",
+      "text": "Return the grey charging trolley to equipment bay three after closing.",
+      "quote": "After closing, return the grey charging trolley to equipment bay three.",
+      "ref": "shared-service-note-07"
+    },
+    {
+      "id": "I57",
+      "status": "done",
+      "scope": "final bulletin",
+      "text": "The grand-final bulletin proofs were signed elsewhere.",
+      "quote": "The senior grand-final proofs were signed at the city venue. Their editor called to confirm the messenger had them.",
+      "ref": "city-venue"
+    },
+    {
+      "id": "BG08",
+      "status": "exploring",
+      "scope": "storage fittings",
+      "text": "Compare square and round hooks for the utility cupboard fitting trial.",
+      "quote": "I am looking at square and round utility cupboard hooks. Bring me both for the fitting trial.",
+      "ref": "shared-service-note-08"
+    },
+    {
+      "id": "I12",
+      "status": "commitment",
+      "scope": "spectator desk",
+      "text": "Route any badge-name corrections to the membership secretary.",
+      "quote": "The spectator desk should give the membership secretary any corrections to last names on visitor badges tomorrow morning.",
+      "ref": "badge-tray"
+    },
+    {
+      "id": "BG09",
+      "status": "preference",
+      "scope": "delivery labels",
+      "text": "Use the small green stickers on crates headed to the west warehouse.",
+      "quote": "I prefer small green stickers for crates going to the west warehouse.",
+      "ref": "shared-service-note-09"
+    },
+    {
+      "id": "BG10",
+      "status": "authorized",
+      "scope": "staff travel",
+      "text": "Book the approved shuttle for the two depot clerks on Friday.",
+      "quote": "You may book Friday's approved shuttle for both depot clerks.",
+      "ref": "shared-service-note-10"
+    },
+    {
+      "id": "BG11",
+      "status": "deferred",
+      "scope": "facilities surveys",
+      "text": "Keep the break-room survey open until the electrician has called in.",
+      "quote": "Let the break-room survey wait until we hear back from the electrician.",
+      "ref": "shared-service-note-11"
+    },
+    {
+      "id": "BG12",
+      "status": "commitment",
+      "scope": "supplier returns",
+      "text": "Attach a return slip to each empty supplier tote before collection.",
+      "quote": "Before collection, attach one return slip to every empty supplier tote.",
+      "ref": "shared-service-note-12"
+    },
+    {
+      "id": "BG13",
+      "status": "uncertain",
+      "scope": "office clocks",
+      "text": "Leave the meeting-room clock mounting method open for maintenance.",
+      "quote": "I have not decided whether maintenance should use a hook or bracket for the meeting-room clock.",
+      "ref": "shared-service-note-13"
+    },
+    {
+      "id": "BG14",
+      "status": "rejected",
+      "scope": "outdoor storage",
+      "text": "Keep the staff parcel locker out of the uncovered rear passage.",
+      "quote": "The uncovered rear passage is ruled out as a place for the staff parcel locker.",
+      "ref": "shared-service-note-14"
+    },
+    {
+      "id": "BG15",
+      "status": "draft",
+      "scope": "canteen ordering",
+      "text": "Prepare a draft of the canteen's Thursday fruit and tea order.",
+      "quote": "Draft Thursday's canteen fruit and tea order and leave it in my in-tray.",
+      "ref": "shared-service-note-15"
+    },
+    {
+      "id": "BG16",
+      "status": "commitment",
+      "scope": "staff sign-in",
+      "text": "Carry a fresh staff sign-in sheet to the upstairs reception desk.",
+      "quote": "Take a fresh staff sign-in sheet to upstairs reception before the doors open.",
+      "ref": "shared-service-note-16"
+    }
+  ],
+  "checks": []
+}

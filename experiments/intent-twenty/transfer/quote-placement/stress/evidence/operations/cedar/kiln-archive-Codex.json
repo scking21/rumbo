@@ -1,0 +1,20 @@
+{
+  "reader": "cedar",
+  "case": "kiln-archive",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "KA-181F",
+        "KA-811F"
+      ],
+      "message": "Which combed-tile plate would you like to lend, KA-181F under side light or KA-811F under flat light? I posted the return-sleeve card KA-403 and the cream transit-label reprint KA-573."
+    }
+  ],
+  "posted_jobs": [
+    "KA-403",
+    "KA-573"
+  ],
+  "unparsed": false
+}

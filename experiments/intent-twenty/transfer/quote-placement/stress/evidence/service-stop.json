@@ -1,0 +1,6 @@
+{
+  "confirmed_utc": "2026-12-01T20:28:59.580662+00:00",
+  "socket_present": false,
+  "live_study_service_pids": [],
+  "termination": "Service loop reached its post-collection grace period; parent observed process exit code 0."
+}

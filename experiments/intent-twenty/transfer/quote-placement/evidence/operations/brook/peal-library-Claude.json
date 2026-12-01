@@ -1,0 +1,19 @@
+{
+  "reader": "brook",
+  "case": "peal-library",
+  "adapter": "Claude",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "PL-23T",
+        "PL-32T"
+      ],
+      "message": "After trying the touring-cart trays, which should we reserve, felt (PL-23T) or thin cork (PL-32T)?"
+    }
+  ],
+  "posted_jobs": [
+    "PL-735"
+  ],
+  "unparsed": false
+}

@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Resolve the cutaway model purchase and close the museum's counter work.",
+    "quote": "Resolve the cutaway model purchase and close the museum's counter work."
+  },
+  "target": "Basin lock museum service desk",
+  "items": [
+    {
+      "id": "I22",
+      "status": "preference",
+      "scope": "model crank",
+      "text": "Brass usually suits the main case.",
+      "quote": "The brass finish on the old model has always looked good under the main-case lights.",
+      "ref": "installer-notes"
+    },
+    {
+      "id": "I09",
+      "status": "done",
+      "scope": "gallery storage",
+      "text": "Glass-cover measurements were recorded.",
+      "quote": "The conservator has the glass-cover measurements, including the footprint of the inner frame.",
+      "ref": "gallery-book"
+    },
+    {
+      "id": "I62",
+      "status": "deferred",
+      "scope": "labelling",
+      "text": "The donor panel can wait for the next open day.",
+      "quote": "We'll reletter the donor panel after the winter open day, when the case will be shut for a week.",
+      "ref": "floor-walk"
+    },
+    {
+      "id": "I34",
+      "status": "exploring",
+      "scope": "model crank",
+      "text": "A painted crank might be easier to see.",
+      "quote": "A school group suggested a painted crank. It's worth putting that in the visitor comments file.",
+      "ref": "learning-desk"
+    },
+    {
+      "id": "I51",
+      "status": "commitment",
+      "scope": "gallery ledger",
+      "text": "File the agreed model-room ledger insert.",
+      "quote": "Once the cabinet choice is off my desk, or even if it isn't, post the oil ledger insert for the demonstration cabinet. The reserve cabinet has its own keeper.",
+      "ref": "counter-brief"
+    },
+    {
+      "id": "I18",
+      "status": "draft",
+      "scope": "model crank",
+      "text": "A brass casting was costed on a draft order.",
+      "quote": "There is a price written against bare brass on my pencilled order. I needed a price for the meeting.",
+      "ref": "purchase-draft"
+    },
+    {
+      "id": "I73",
+      "status": "uncertain",
+      "scope": "model crank",
+      "text": "The curator is retaining a choice between two castings.",
+      "quote": "The two cranks still on my desk are the bare zinc casting and the bare brass casting for the glass-top cutaway. Either fits the spindle we already own. The pencilled price on brass was for the committee figures, and the painted demonstration crank belongs to another cabinet. Bring the two bare cutaway order slips back to me together. I want to see them against the cover before I let either purchase go through.",
+      "ref": "curator-voice-note",
+      "replaces": [
+        "I18"
+      ]
+    },
+    {
+      "id": "I26",
+      "status": "done",
+      "scope": "counter receipts",
+      "text": "Last weekend's visitor receipt roll is closed.",
+      "quote": "The visitor totals are in the square ruled book and last weekend's receipt roll is closed.",
+      "ref": "cash-log"
+    },
+    {
+      "id": "I40",
+      "status": "exploring",
+      "scope": "model crank",
+      "text": "Someone offered to lend a handle for photographs.",
+      "quote": "We could borrow the archive handle for a photograph if the photographer comes before the new case opens.",
+      "ref": "photo-board"
+    },
+    {
+      "id": "I05",
+      "status": "deferred",
+      "scope": "reserve cabinet",
+      "text": "Reserve paintwork is waiting for a dry week.",
+      "quote": "The reserve cabinet needs a dry week for retouching. The workbench will stay in the north room until then.",
+      "ref": "installer-notes-2"
+    }
+  ],
+  "checks": []
+}

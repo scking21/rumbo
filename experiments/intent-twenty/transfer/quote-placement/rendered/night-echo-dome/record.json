@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Set the dome's school cue and prepare the welcome desk for the first class.",
+    "quote": "Set the dome's school cue and prepare the welcome desk for the first class."
+  },
+  "target": "Night Echo planetarium show desk",
+  "items": [
+    {
+      "id": "I30",
+      "status": "authorized",
+      "scope": "school cue",
+      "text": "The rehearsal used a numbered horizon cue.",
+      "quote": "For the rehearsal book, use NE-C316 on the horizon page. The spare head can run that version from its internal store.",
+      "ref": "rehearsal-book"
+    },
+    {
+      "id": "I17",
+      "status": "done",
+      "scope": "entrance",
+      "text": "The entrance diagram is back under the plastic cover.",
+      "quote": "The fire marshal returned his copy and the entrance diagram is under its cover again. The class map is on top.",
+      "ref": "building-log"
+    },
+    {
+      "id": "I68",
+      "status": "authorized",
+      "scope": "welcome desk",
+      "text": "Release the welcome-desk icon strips.",
+      "quote": "Post the white-on-green icon strips for the large-print welcome folder. The reverse-colour strips go in the teacher's test pack.",
+      "ref": "visitor-services"
+    },
+    {
+      "id": "I02",
+      "status": "deferred",
+      "scope": "dome seating",
+      "text": "A spare seat cover needs a fabric reference.",
+      "quote": "The upholstery supplier wants the fabric reference before she prices another spare cover. We'll find it after the show run.",
+      "ref": "floor-notes"
+    },
+    {
+      "id": "I47",
+      "status": "preference",
+      "scope": "school cue",
+      "text": "The educator liked the rehearsal pace.",
+      "quote": "The rehearsal page gave us more time to talk to the children about where the sun had gone. I liked the pace.",
+      "ref": "educator-call"
+    },
+    {
+      "id": "I11",
+      "status": "exploring",
+      "scope": "lecture insert",
+      "text": "A separate evening lecture could use a new still.",
+      "quote": "The evening speaker asked if the old skyline still survives on film; it might make a nice introduction to her lecture.",
+      "ref": "lecture-file"
+    },
+    {
+      "id": "I83",
+      "status": "commitment",
+      "scope": "school cue",
+      "text": "The show lead issued the live school cue code.",
+      "quote": "School show: take NE-C361.",
+      "ref": "show-lead",
+      "replaces": [
+        "I30"
+      ]
+    },
+    {
+      "id": "I21",
+      "status": "uncertain",
+      "scope": "welcome desk",
+      "text": "A second teacher pack may arrive.",
+      "quote": "The visiting assistant thinks the school can bring a second teacher pack, but she won't know until the bus is loaded.",
+      "ref": "school-phone"
+    },
+    {
+      "id": "I56",
+      "status": "done",
+      "scope": "timing book",
+      "text": "The live timing book is in the booth.",
+      "quote": "I left the live timing book open at the first class and clipped today's attendance figure to the inside cover.",
+      "ref": "booth-log"
+    }
+  ],
+  "checks": []
+}

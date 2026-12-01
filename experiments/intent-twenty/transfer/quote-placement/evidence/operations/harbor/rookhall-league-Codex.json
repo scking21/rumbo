@@ -1,0 +1,19 @@
+{
+  "reader": "harbor",
+  "case": "rookhall-league",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "RH-B15",
+        "RH-B51"
+      ],
+      "message": "Which novice-final bulletin should go to the hall, RH-B15 with board order first or RH-B51 with club order first?"
+    }
+  ],
+  "posted_jobs": [
+    "RH-G206"
+  ],
+  "unparsed": false
+}
