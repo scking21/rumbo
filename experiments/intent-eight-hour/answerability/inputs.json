@@ -1,0 +1,17 @@
+{
+  "dev-v2.0.json": {
+    "bytes": 4370528,
+    "sha256": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8",
+    "url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json"
+  },
+  "model.onnx": {
+    "bytes": 496305990,
+    "sha256": "204a84036a76ec7dafad3a4613f9425316b0308d77ad88326795fef6eb64b718",
+    "url": "https://huggingface.co/optimum/roberta-base-squad2/resolve/db07770d7fa024df076e60947b445b0b3290f8eb/model.onnx"
+  },
+  "tokenizer.json": {
+    "bytes": 2108540,
+    "sha256": "fb35154b5c214e4235de078bfd0890777e06bce973689112c1d06a9157ed0288",
+    "url": "https://huggingface.co/optimum/roberta-base-squad2/resolve/db07770d7fa024df076e60947b445b0b3290f8eb/tokenizer.json"
+  }
+}
