@@ -1,0 +1,6 @@
+{
+  "67f4b86923c4": {"op": "apply", "set": {"team": "B"}},
+  "d32beafc0a75": {"op": "apply", "set": {"Inez": "A"}},
+  "15463a1c9874": {"op": "apply", "set": {"June": "G"}},
+  "dc975d37e9b2": {"op": "ask", "focus": "team-or-person", "question": "Should the drawer labels come first on Bea's own list or on the shared dispatch list?"}
+}

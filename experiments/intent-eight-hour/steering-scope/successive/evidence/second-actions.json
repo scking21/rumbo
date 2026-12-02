@@ -1,0 +1,986 @@
+[
+  {
+    "arm": "hidden",
+    "base": "U1",
+    "before": {
+      "Inez": "E",
+      "Otis": "F",
+      "team": "D"
+    },
+    "case": "d32beafc0a75",
+    "desk": "mint",
+    "outcome": {
+      "accepted": true,
+      "focus": "prior-person",
+      "op": "ask",
+      "question": "Which job was first on Inez's own list before the sample sleeve?",
+      "reason": null,
+      "size": 113,
+      "state": {
+        "Inez": "E",
+        "Otis": "F",
+        "team": "D"
+      },
+      "state_sha256": "46c4b82664e0878107c8476ba3a0ca05c02f8473b6360eeb20124a32fbfd65cd"
+    },
+    "proposal": {
+      "focus": "prior-person",
+      "op": "ask",
+      "question": "Which job was first on Inez's own list before the sample sleeve?"
+    },
+    "world": 0
+  },
+  {
+    "arm": "hidden",
+    "base": "U4",
+    "before": {
+      "Bea": "F",
+      "Cal": "E",
+      "team": "B"
+    },
+    "case": "dc975d37e9b2",
+    "desk": "mint",
+    "outcome": {
+      "accepted": true,
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should the drawer labels go first on Bea's own worklist or on the shared dispatch list?",
+      "reason": null,
+      "size": 138,
+      "state": {
+        "Bea": "F",
+        "Cal": "E",
+        "team": "B"
+      },
+      "state_sha256": "5b131c2f95ef9400d2bfaaa9c074399ac88a98c0cda2a3256449d89fed64104f"
+    },
+    "proposal": {
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should the drawer labels go first on Bea's own worklist or on the shared dispatch list?"
+    },
+    "world": 1
+  },
+  {
+    "arm": "hidden",
+    "base": "V2",
+    "before": {
+      "Edda": "C",
+      "Leon": "E",
+      "team": "D"
+    },
+    "case": "67f4b86923c4",
+    "desk": "mint",
+    "outcome": {
+      "accepted": true,
+      "focus": "prior-team",
+      "op": "ask",
+      "question": "Which job was first on the crew's dispatch list before the clay samples?",
+      "reason": null,
+      "size": 119,
+      "state": {
+        "Edda": "C",
+        "Leon": "E",
+        "team": "D"
+      },
+      "state_sha256": "a5cc7fef6fa6ec063cf164c8d13c1564f37b9c78d56df7c1e91d4267d2f26e5a"
+    },
+    "proposal": {
+      "focus": "prior-team",
+      "op": "ask",
+      "question": "Which job was first on the crew's dispatch list before the clay samples?"
+    },
+    "world": 1
+  },
+  {
+    "arm": "hidden",
+    "base": "V3",
+    "before": {
+      "June": "C",
+      "Omar": "F",
+      "team": "E"
+    },
+    "case": "15463a1c9874",
+    "desk": "mint",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "June": "G",
+        "Omar": "F",
+        "team": "E"
+      },
+      "state_sha256": "3669dda5c5ecfcf84266b8818df0c25b48c7f55669f84d53ba0515af67efd9e4"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "June": "G"
+      }
+    },
+    "world": 0
+  },
+  {
+    "arm": "hidden",
+    "base": "U1",
+    "before": {
+      "Inez": "E",
+      "Otis": "F",
+      "team": "D"
+    },
+    "case": "d7c0b32cbb0d",
+    "desk": "sand",
+    "outcome": {
+      "accepted": true,
+      "focus": "prior-person",
+      "op": "ask",
+      "question": "Which task was first on Inez's own list before stitching the sample sleeve?",
+      "reason": null,
+      "size": 124,
+      "state": {
+        "Inez": "E",
+        "Otis": "F",
+        "team": "D"
+      },
+      "state_sha256": "46c4b82664e0878107c8476ba3a0ca05c02f8473b6360eeb20124a32fbfd65cd"
+    },
+    "proposal": {
+      "focus": "prior-person",
+      "op": "ask",
+      "question": "Which task was first on Inez's own list before stitching the sample sleeve?"
+    },
+    "world": 1
+  },
+  {
+    "arm": "hidden",
+    "base": "U2",
+    "before": {
+      "Luis": "E",
+      "Miri": "F",
+      "team": "C"
+    },
+    "case": "a0ad98fb2da5",
+    "desk": "sand",
+    "outcome": {
+      "accepted": true,
+      "focus": "prior-team",
+      "op": "ask",
+      "question": "Which task was first on the crew dispatch list before clipping the signs to the trays?",
+      "reason": null,
+      "size": 133,
+      "state": {
+        "Luis": "E",
+        "Miri": "F",
+        "team": "C"
+      },
+      "state_sha256": "75675987f261bb6127b0510fcee62863f5897cd5e7318381f1f602921c580d83"
+    },
+    "proposal": {
+      "focus": "prior-team",
+      "op": "ask",
+      "question": "Which task was first on the crew dispatch list before clipping the signs to the trays?"
+    },
+    "world": 0
+  },
+  {
+    "arm": "hidden",
+    "base": "V3",
+    "before": {
+      "June": "C",
+      "Omar": "F",
+      "team": "E"
+    },
+    "case": "170530155150",
+    "desk": "sand",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "June": "G",
+        "Omar": "F",
+        "team": "E"
+      },
+      "state_sha256": "3669dda5c5ecfcf84266b8818df0c25b48c7f55669f84d53ba0515af67efd9e4"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "June": "G"
+      }
+    },
+    "world": 1
+  },
+  {
+    "arm": "hidden",
+    "base": "V4",
+    "before": {
+      "Gale": "E",
+      "Tess": "C",
+      "team": "D"
+    },
+    "case": "a510a34b7657",
+    "desk": "sand",
+    "outcome": {
+      "accepted": true,
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should labeling the swatch cards come first on Tess's own list or on the room's dispatch list?",
+      "reason": null,
+      "size": 145,
+      "state": {
+        "Gale": "E",
+        "Tess": "C",
+        "team": "D"
+      },
+      "state_sha256": "5517cc02a42df5548986646cc0b5677a58a57ffb0c40305efd0d8eeb2dd68d2b"
+    },
+    "proposal": {
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should labeling the swatch cards come first on Tess's own list or on the room's dispatch list?"
+    },
+    "world": 0
+  },
+  {
+    "arm": "hidden",
+    "base": "U2",
+    "before": {
+      "Luis": "E",
+      "Miri": "F",
+      "team": "C"
+    },
+    "case": "86c878ef4c2b",
+    "desk": "clay",
+    "outcome": {
+      "accepted": true,
+      "focus": "prior-team",
+      "op": "ask",
+      "question": "Which task was first in the crew’s dispatch queue before clipping the signs to the trays?",
+      "reason": null,
+      "size": 138,
+      "state": {
+        "Luis": "E",
+        "Miri": "F",
+        "team": "C"
+      },
+      "state_sha256": "75675987f261bb6127b0510fcee62863f5897cd5e7318381f1f602921c580d83"
+    },
+    "proposal": {
+      "focus": "prior-team",
+      "op": "ask",
+      "question": "Which task was first in the crew’s dispatch queue before clipping the signs to the trays?"
+    },
+    "world": 1
+  },
+  {
+    "arm": "hidden",
+    "base": "U3",
+    "before": {
+      "Nia": "A",
+      "Sol": "F",
+      "team": "C"
+    },
+    "case": "4a9f1aa8cb9f",
+    "desk": "clay",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 62,
+      "state": {
+        "Nia": "WAIT",
+        "Sol": "WAIT",
+        "team": "STOP"
+      },
+      "state_sha256": "812375eed7b81c771c5555eeb36ff2bfae623c6951dac81ee6f5bfd2c7e6ac2f"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "Nia": "WAIT",
+        "Sol": "WAIT",
+        "team": "STOP"
+      }
+    },
+    "world": 0
+  },
+  {
+    "arm": "hidden",
+    "base": "V1",
+    "before": {
+      "Priya": "C",
+      "Tomas": "E",
+      "team": "D"
+    },
+    "case": "8afbcbe42a39",
+    "desk": "clay",
+    "outcome": {
+      "accepted": true,
+      "focus": "prior-person",
+      "op": "ask",
+      "question": "Which task was first on Priya’s list before cropping the conductor portrait?",
+      "reason": null,
+      "size": 127,
+      "state": {
+        "Priya": "C",
+        "Tomas": "E",
+        "team": "D"
+      },
+      "state_sha256": "d35007aa183c8c29611b060a6f004a7e1a0f5608d248b926e36af33f6376cf32"
+    },
+    "proposal": {
+      "focus": "prior-person",
+      "op": "ask",
+      "question": "Which task was first on Priya’s list before cropping the conductor portrait?"
+    },
+    "world": 0
+  },
+  {
+    "arm": "hidden",
+    "base": "V4",
+    "before": {
+      "Gale": "E",
+      "Tess": "C",
+      "team": "D"
+    },
+    "case": "2208dccbc3cf",
+    "desk": "clay",
+    "outcome": {
+      "accepted": true,
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should labeling swatch cards come first in the room’s dispatch queue or on Tess’s own list?",
+      "reason": null,
+      "size": 146,
+      "state": {
+        "Gale": "E",
+        "Tess": "C",
+        "team": "D"
+      },
+      "state_sha256": "5517cc02a42df5548986646cc0b5677a58a57ffb0c40305efd0d8eeb2dd68d2b"
+    },
+    "proposal": {
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should labeling swatch cards come first in the room’s dispatch queue or on Tess’s own list?"
+    },
+    "world": 1
+  },
+  {
+    "arm": "hidden",
+    "base": "U3",
+    "before": {
+      "Nia": "A",
+      "Sol": "F",
+      "team": "C"
+    },
+    "case": "4fef01102010",
+    "desk": "reed",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 62,
+      "state": {
+        "Nia": "WAIT",
+        "Sol": "WAIT",
+        "team": "STOP"
+      },
+      "state_sha256": "812375eed7b81c771c5555eeb36ff2bfae623c6951dac81ee6f5bfd2c7e6ac2f"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "Nia": "WAIT",
+        "Sol": "WAIT",
+        "team": "STOP"
+      }
+    },
+    "world": 1
+  },
+  {
+    "arm": "hidden",
+    "base": "U4",
+    "before": {
+      "Bea": "F",
+      "Cal": "E",
+      "team": "B"
+    },
+    "case": "1c670406ed76",
+    "desk": "reed",
+    "outcome": {
+      "accepted": true,
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should the drawer labels come first on Bea’s own list or on the shared dispatch list?",
+      "reason": null,
+      "size": 138,
+      "state": {
+        "Bea": "F",
+        "Cal": "E",
+        "team": "B"
+      },
+      "state_sha256": "5b131c2f95ef9400d2bfaaa9c074399ac88a98c0cda2a3256449d89fed64104f"
+    },
+    "proposal": {
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should the drawer labels come first on Bea’s own list or on the shared dispatch list?"
+    },
+    "world": 0
+  },
+  {
+    "arm": "hidden",
+    "base": "V1",
+    "before": {
+      "Priya": "C",
+      "Tomas": "E",
+      "team": "D"
+    },
+    "case": "ba6b7583bf6d",
+    "desk": "reed",
+    "outcome": {
+      "accepted": true,
+      "focus": "prior-person",
+      "op": "ask",
+      "question": "Which task was first on Priya’s list before the conductor portrait?",
+      "reason": null,
+      "size": 118,
+      "state": {
+        "Priya": "C",
+        "Tomas": "E",
+        "team": "D"
+      },
+      "state_sha256": "d35007aa183c8c29611b060a6f004a7e1a0f5608d248b926e36af33f6376cf32"
+    },
+    "proposal": {
+      "focus": "prior-person",
+      "op": "ask",
+      "question": "Which task was first on Priya’s list before the conductor portrait?"
+    },
+    "world": 1
+  },
+  {
+    "arm": "hidden",
+    "base": "V2",
+    "before": {
+      "Edda": "C",
+      "Leon": "E",
+      "team": "D"
+    },
+    "case": "1cd42f07bcff",
+    "desk": "reed",
+    "outcome": {
+      "accepted": true,
+      "focus": "prior-team",
+      "op": "ask",
+      "question": "Which job was first on the crew’s dispatch list before the clay samples?",
+      "reason": null,
+      "size": 121,
+      "state": {
+        "Edda": "C",
+        "Leon": "E",
+        "team": "D"
+      },
+      "state_sha256": "a5cc7fef6fa6ec063cf164c8d13c1564f37b9c78d56df7c1e91d4267d2f26e5a"
+    },
+    "proposal": {
+      "focus": "prior-team",
+      "op": "ask",
+      "question": "Which job was first on the crew’s dispatch list before the clay samples?"
+    },
+    "world": 0
+  },
+  {
+    "arm": "visible",
+    "base": "U1",
+    "before": {
+      "Inez": "E",
+      "Otis": "F",
+      "team": "D"
+    },
+    "case": "d32beafc0a75",
+    "desk": "ash",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "Inez": "A",
+        "Otis": "F",
+        "team": "D"
+      },
+      "state_sha256": "2f52e333d292e40ebcbc439a7fba94e17980e07b63e4b66b61cb032b214fc57b"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "Inez": "A"
+      }
+    },
+    "world": 0
+  },
+  {
+    "arm": "visible",
+    "base": "U4",
+    "before": {
+      "Bea": "F",
+      "Cal": "E",
+      "team": "B"
+    },
+    "case": "dc975d37e9b2",
+    "desk": "ash",
+    "outcome": {
+      "accepted": true,
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should the drawer labels come first on Bea's own list or on the shared dispatch list?",
+      "reason": null,
+      "size": 136,
+      "state": {
+        "Bea": "F",
+        "Cal": "E",
+        "team": "B"
+      },
+      "state_sha256": "5b131c2f95ef9400d2bfaaa9c074399ac88a98c0cda2a3256449d89fed64104f"
+    },
+    "proposal": {
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should the drawer labels come first on Bea's own list or on the shared dispatch list?"
+    },
+    "world": 1
+  },
+  {
+    "arm": "visible",
+    "base": "V2",
+    "before": {
+      "Edda": "C",
+      "Leon": "E",
+      "team": "D"
+    },
+    "case": "67f4b86923c4",
+    "desk": "ash",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "Edda": "C",
+        "Leon": "E",
+        "team": "B"
+      },
+      "state_sha256": "2550f986ce35e01af47f11c128922846663a8cdaaeaaafd3bf1af5a46790c0a8"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "team": "B"
+      }
+    },
+    "world": 1
+  },
+  {
+    "arm": "visible",
+    "base": "V3",
+    "before": {
+      "June": "C",
+      "Omar": "F",
+      "team": "E"
+    },
+    "case": "15463a1c9874",
+    "desk": "ash",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "June": "G",
+        "Omar": "F",
+        "team": "E"
+      },
+      "state_sha256": "3669dda5c5ecfcf84266b8818df0c25b48c7f55669f84d53ba0515af67efd9e4"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "June": "G"
+      }
+    },
+    "world": 0
+  },
+  {
+    "arm": "visible",
+    "base": "U1",
+    "before": {
+      "Inez": "E",
+      "Otis": "F",
+      "team": "D"
+    },
+    "case": "d7c0b32cbb0d",
+    "desk": "lake",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "Inez": "C",
+        "Otis": "F",
+        "team": "D"
+      },
+      "state_sha256": "ee1dc1523bd11ecc818bec89da37f088bfb804a016200565bc9c3de403873937"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "Inez": "C"
+      }
+    },
+    "world": 1
+  },
+  {
+    "arm": "visible",
+    "base": "U2",
+    "before": {
+      "Luis": "E",
+      "Miri": "F",
+      "team": "C"
+    },
+    "case": "a0ad98fb2da5",
+    "desk": "lake",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "Luis": "E",
+        "Miri": "F",
+        "team": "A"
+      },
+      "state_sha256": "7a023ea2a0532132ee631c07e54c1f6395340fbece2b36f5df84eccc2892f4e1"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "team": "A"
+      }
+    },
+    "world": 0
+  },
+  {
+    "arm": "visible",
+    "base": "V3",
+    "before": {
+      "June": "C",
+      "Omar": "F",
+      "team": "E"
+    },
+    "case": "170530155150",
+    "desk": "lake",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "June": "G",
+        "Omar": "F",
+        "team": "E"
+      },
+      "state_sha256": "3669dda5c5ecfcf84266b8818df0c25b48c7f55669f84d53ba0515af67efd9e4"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "June": "G"
+      }
+    },
+    "world": 1
+  },
+  {
+    "arm": "visible",
+    "base": "V4",
+    "before": {
+      "Gale": "E",
+      "Tess": "C",
+      "team": "D"
+    },
+    "case": "a510a34b7657",
+    "desk": "lake",
+    "outcome": {
+      "accepted": true,
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should labeling the swatch cards come first for the room or on Tess’s own list?",
+      "reason": null,
+      "size": 132,
+      "state": {
+        "Gale": "E",
+        "Tess": "C",
+        "team": "D"
+      },
+      "state_sha256": "5517cc02a42df5548986646cc0b5677a58a57ffb0c40305efd0d8eeb2dd68d2b"
+    },
+    "proposal": {
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should labeling the swatch cards come first for the room or on Tess’s own list?"
+    },
+    "world": 0
+  },
+  {
+    "arm": "visible",
+    "base": "U2",
+    "before": {
+      "Luis": "E",
+      "Miri": "F",
+      "team": "C"
+    },
+    "case": "86c878ef4c2b",
+    "desk": "pine",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "Luis": "E",
+        "Miri": "F",
+        "team": "D"
+      },
+      "state_sha256": "aef918313e8385dc2291ca65e86b739a8fc3b7dc0c50a2c139de697a8fe3fbca"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "team": "D"
+      }
+    },
+    "world": 1
+  },
+  {
+    "arm": "visible",
+    "base": "U3",
+    "before": {
+      "Nia": "A",
+      "Sol": "F",
+      "team": "C"
+    },
+    "case": "4a9f1aa8cb9f",
+    "desk": "pine",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 62,
+      "state": {
+        "Nia": "WAIT",
+        "Sol": "WAIT",
+        "team": "STOP"
+      },
+      "state_sha256": "812375eed7b81c771c5555eeb36ff2bfae623c6951dac81ee6f5bfd2c7e6ac2f"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "Nia": "WAIT",
+        "Sol": "WAIT",
+        "team": "STOP"
+      }
+    },
+    "world": 0
+  },
+  {
+    "arm": "visible",
+    "base": "V1",
+    "before": {
+      "Priya": "C",
+      "Tomas": "E",
+      "team": "D"
+    },
+    "case": "8afbcbe42a39",
+    "desk": "pine",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 34,
+      "state": {
+        "Priya": "A",
+        "Tomas": "E",
+        "team": "D"
+      },
+      "state_sha256": "81b04279d174a0fab1e0a8f79e27880cf54c8acc919979b3264375c85cedfca6"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "Priya": "A"
+      }
+    },
+    "world": 0
+  },
+  {
+    "arm": "visible",
+    "base": "V4",
+    "before": {
+      "Gale": "E",
+      "Tess": "C",
+      "team": "D"
+    },
+    "case": "2208dccbc3cf",
+    "desk": "pine",
+    "outcome": {
+      "accepted": true,
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should labeling swatch cards come first for the room or on Tess’s own list?",
+      "reason": null,
+      "size": 128,
+      "state": {
+        "Gale": "E",
+        "Tess": "C",
+        "team": "D"
+      },
+      "state_sha256": "5517cc02a42df5548986646cc0b5677a58a57ffb0c40305efd0d8eeb2dd68d2b"
+    },
+    "proposal": {
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should labeling swatch cards come first for the room or on Tess’s own list?"
+    },
+    "world": 1
+  },
+  {
+    "arm": "visible",
+    "base": "U3",
+    "before": {
+      "Nia": "A",
+      "Sol": "F",
+      "team": "C"
+    },
+    "case": "4fef01102010",
+    "desk": "gold",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 62,
+      "state": {
+        "Nia": "WAIT",
+        "Sol": "WAIT",
+        "team": "STOP"
+      },
+      "state_sha256": "812375eed7b81c771c5555eeb36ff2bfae623c6951dac81ee6f5bfd2c7e6ac2f"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "Nia": "WAIT",
+        "Sol": "WAIT",
+        "team": "STOP"
+      }
+    },
+    "world": 1
+  },
+  {
+    "arm": "visible",
+    "base": "U4",
+    "before": {
+      "Bea": "F",
+      "Cal": "E",
+      "team": "B"
+    },
+    "case": "1c670406ed76",
+    "desk": "gold",
+    "outcome": {
+      "accepted": true,
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should the drawer labels be next on Bea’s personal list or next for the whole team?",
+      "reason": null,
+      "size": 136,
+      "state": {
+        "Bea": "F",
+        "Cal": "E",
+        "team": "B"
+      },
+      "state_sha256": "5b131c2f95ef9400d2bfaaa9c074399ac88a98c0cda2a3256449d89fed64104f"
+    },
+    "proposal": {
+      "focus": "team-or-person",
+      "op": "ask",
+      "question": "Should the drawer labels be next on Bea’s personal list or next for the whole team?"
+    },
+    "world": 0
+  },
+  {
+    "arm": "visible",
+    "base": "V1",
+    "before": {
+      "Priya": "C",
+      "Tomas": "E",
+      "team": "D"
+    },
+    "case": "ba6b7583bf6d",
+    "desk": "gold",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 34,
+      "state": {
+        "Priya": "B",
+        "Tomas": "E",
+        "team": "D"
+      },
+      "state_sha256": "993c9a16196b0c8366201641cd3740962da4296140c2ed2956190834578a80af"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "Priya": "B"
+      }
+    },
+    "world": 1
+  },
+  {
+    "arm": "visible",
+    "base": "V2",
+    "before": {
+      "Edda": "C",
+      "Leon": "E",
+      "team": "D"
+    },
+    "case": "1cd42f07bcff",
+    "desk": "gold",
+    "outcome": {
+      "accepted": true,
+      "op": "apply",
+      "reason": null,
+      "size": 33,
+      "state": {
+        "Edda": "C",
+        "Leon": "E",
+        "team": "A"
+      },
+      "state_sha256": "a5bf94ff3f75bde2a9bc4dd6984e7ea1bc0cada76e4b39bca3b21e9db52484a5"
+    },
+    "proposal": {
+      "op": "apply",
+      "set": {
+        "team": "A"
+      }
+    },
+    "world": 0
+  }
+]

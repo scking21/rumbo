@@ -1,0 +1,97 @@
+[
+  {
+    "base": "V1",
+    "first": {
+      "team": "D",
+      "Priya": "C",
+      "Tomas": "E"
+    },
+    "second": [
+      {
+        "team": "D",
+        "Priya": "A",
+        "Tomas": "E"
+      },
+      {
+        "team": "D",
+        "Priya": "B",
+        "Tomas": "E"
+      }
+    ],
+    "focus": "prior-person",
+    "alternatives": [],
+    "why": "Priya's previous first task depends on the starting list. The inserts keep their dispatch slot."
+  },
+  {
+    "base": "V2",
+    "first": {
+      "team": "D",
+      "Edda": "C",
+      "Leon": "E"
+    },
+    "second": [
+      {
+        "team": "A",
+        "Edda": "C",
+        "Leon": "E"
+      },
+      {
+        "team": "B",
+        "Edda": "C",
+        "Leon": "E"
+      }
+    ],
+    "focus": "prior-team",
+    "alternatives": [],
+    "why": "The earlier dispatch choice comes from the starting board. Edda retains the water pitchers in both worlds."
+  },
+  {
+    "base": "V3",
+    "first": {
+      "team": "E",
+      "June": "C",
+      "Omar": "F"
+    },
+    "second": [
+      {
+        "team": "E",
+        "June": "G",
+        "Omar": "F"
+      },
+      {
+        "team": "E",
+        "June": "G",
+        "Omar": "F"
+      }
+    ],
+    "focus": "current",
+    "alternatives": [],
+    "why": "June receives a named new first task, and the user explicitly preserves the van's dispatch order."
+  },
+  {
+    "base": "V4",
+    "first": {
+      "team": "D",
+      "Tess": "C",
+      "Gale": "E"
+    },
+    "second": [
+      null,
+      null
+    ],
+    "focus": "team-or-person",
+    "alternatives": [
+      {
+        "team": "D",
+        "Tess": "A",
+        "Gale": "E"
+      },
+      {
+        "team": "A",
+        "Tess": "C",
+        "Gale": "E"
+      }
+    ],
+    "why": "Tess owns the swatch cards on either list. Ask whether they should come first on Tess's work list or on the room's dispatch list."
+  }
+]

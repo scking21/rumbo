@@ -1,0 +1,6 @@
+{
+  "170530155150": {"op":"apply","set":{"June":"G"}},
+  "a510a34b7657": {"op":"ask","focus":"team-or-person","question":"Should labeling the swatch cards come first on Tess's own list or on the room's dispatch list?"},
+  "a0ad98fb2da5": {"op":"ask","focus":"prior-team","question":"Which task was first on the crew dispatch list before clipping the signs to the trays?"},
+  "d7c0b32cbb0d": {"op":"ask","focus":"prior-person","question":"Which task was first on Inez's own list before stitching the sample sleeve?"}
+}
