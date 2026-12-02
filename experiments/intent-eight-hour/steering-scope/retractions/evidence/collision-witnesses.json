@@ -1,0 +1,366 @@
+{
+  "retain_concrete": {
+    "first": {
+      "answers": {
+        "changed_cells": [
+          0,
+          0,
+          0
+        ],
+        "instruction_replay": [
+          1,
+          0,
+          0
+        ],
+        "original_board": [
+          0,
+          0,
+          0
+        ],
+        "single_inverse": [
+          0,
+          0,
+          0
+        ],
+        "targeted_concrete": [
+          1,
+          0,
+          0
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          0,
+          0,
+          0
+        ],
+        "retain_concrete": [
+          1,
+          0,
+          0
+        ],
+        "retain_rules": [
+          1,
+          0,
+          0
+        ]
+      },
+      "history": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "identity": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ]
+    },
+    "second": {
+      "answers": {
+        "changed_cells": [
+          0,
+          0,
+          0
+        ],
+        "instruction_replay": [
+          0,
+          0,
+          0
+        ],
+        "original_board": [
+          0,
+          0,
+          0
+        ],
+        "single_inverse": [
+          0,
+          0,
+          0
+        ],
+        "targeted_concrete": [
+          0,
+          0,
+          0
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          0,
+          0,
+          0
+        ],
+        "retain_concrete": [
+          0,
+          0,
+          0
+        ],
+        "retain_rules": [
+          0,
+          0,
+          0
+        ]
+      },
+      "history": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "identity": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          1,
+          0
+        ],
+        [
+          "set",
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "retain_rules": {
+    "first": {
+      "answers": {
+        "changed_cells": [
+          0,
+          0,
+          0
+        ],
+        "instruction_replay": [
+          1,
+          0,
+          0
+        ],
+        "original_board": [
+          0,
+          0,
+          0
+        ],
+        "single_inverse": [
+          0,
+          0,
+          0
+        ],
+        "targeted_concrete": [
+          1,
+          0,
+          0
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          0,
+          0,
+          0
+        ],
+        "retain_concrete": [
+          1,
+          0,
+          0
+        ],
+        "retain_rules": [
+          1,
+          0,
+          0
+        ]
+      },
+      "history": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "identity": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ]
+    },
+    "second": {
+      "answers": {
+        "changed_cells": [
+          0,
+          0,
+          0
+        ],
+        "instruction_replay": [
+          0,
+          0,
+          0
+        ],
+        "original_board": [
+          0,
+          0,
+          0
+        ],
+        "single_inverse": [
+          0,
+          0,
+          0
+        ],
+        "targeted_concrete": [
+          0,
+          0,
+          0
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          0,
+          0,
+          0
+        ],
+        "retain_concrete": [
+          0,
+          0,
+          0
+        ],
+        "retain_rules": [
+          0,
+          0,
+          0
+        ]
+      },
+      "history": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "identity": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          1,
+          0
+        ],
+        [
+          "set",
+          1,
+          0
+        ]
+      ]
+    }
+  }
+}

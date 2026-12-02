@@ -1,0 +1,2346 @@
+{
+  "distinct_outcomes": {
+    "1": 22248,
+    "2": 23868,
+    "3": 6372
+  },
+  "encoding": "Compact ASCII JSON + LF per sorted-key complete record. Inputs and output cells are zero-indexed. Enumerate boards lexicographically, then job and owner sets, then ordered pairs of sets, copies sorted by target/source, swaps sorted by pair. Stress identity is compact JSON [board,first,second,third] without LF; operations are [verb,destination,argument]. Collisions minimize the pair of differing-label case identities lexicographically.",
+  "endpoint_equality_signature_order": [
+    "field=concrete",
+    "field=rule",
+    "concrete=rule"
+  ],
+  "first_method_misses": {
+    "concrete_retention/changed_cells": {
+      "gold": {
+        "concrete_retention": [
+          1,
+          0,
+          0
+        ],
+        "field_repair": [
+          0,
+          0,
+          0
+        ],
+        "rule_retention": [
+          1,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          0,
+          0,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          1,
+          0,
+          0
+        ],
+        "replay_meanings": [
+          1,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          0,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "concrete_retention/entire_original_board": {
+      "gold": {
+        "concrete_retention": [
+          1,
+          0,
+          0
+        ],
+        "field_repair": [
+          0,
+          0,
+          0
+        ],
+        "rule_retention": [
+          1,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          1,
+          0,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          1,
+          0,
+          0
+        ],
+        "replay_meanings": [
+          1,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          0,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "concrete_retention/later_targeted_values": null,
+    "concrete_retention/replay_meanings": {
+      "gold": {
+        "concrete_retention": [
+          0,
+          1,
+          0
+        ],
+        "field_repair": [
+          0,
+          1,
+          0
+        ],
+        "rule_retention": [
+          0,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          1,
+          0
+        ],
+        [
+          "copy",
+          1,
+          0
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          0,
+          1,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          0,
+          1,
+          0
+        ],
+        "replay_meanings": [
+          0,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          1,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "concrete_retention/reset_first_field": {
+      "gold": {
+        "concrete_retention": [
+          1,
+          0,
+          0
+        ],
+        "field_repair": [
+          0,
+          0,
+          0
+        ],
+        "rule_retention": [
+          1,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          1,
+          0,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          1,
+          0,
+          0
+        ],
+        "replay_meanings": [
+          1,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          0,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "field_repair/changed_cells": {
+      "gold": {
+        "concrete_retention": [
+          1,
+          0,
+          0
+        ],
+        "field_repair": [
+          0,
+          0,
+          0
+        ],
+        "rule_retention": [
+          1,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          1,
+          0,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          1,
+          0,
+          0
+        ],
+        "replay_meanings": [
+          1,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          0,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "field_repair/entire_original_board": {
+      "gold": {
+        "concrete_retention": [
+          0,
+          1,
+          0
+        ],
+        "field_repair": [
+          0,
+          1,
+          0
+        ],
+        "rule_retention": [
+          0,
+          1,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          1,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          0,
+          1,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          0,
+          1,
+          0
+        ],
+        "replay_meanings": [
+          0,
+          1,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          1,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "field_repair/later_targeted_values": {
+      "gold": {
+        "concrete_retention": [
+          1,
+          0,
+          0
+        ],
+        "field_repair": [
+          0,
+          0,
+          0
+        ],
+        "rule_retention": [
+          1,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          1,
+          0,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          1,
+          0,
+          0
+        ],
+        "replay_meanings": [
+          1,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          0,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "field_repair/replay_meanings": {
+      "gold": {
+        "concrete_retention": [
+          1,
+          0,
+          0
+        ],
+        "field_repair": [
+          0,
+          0,
+          0
+        ],
+        "rule_retention": [
+          1,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          1,
+          0,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          1,
+          0,
+          0
+        ],
+        "replay_meanings": [
+          1,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          0,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "field_repair/reset_first_field": null,
+    "rule_retention/changed_cells": {
+      "gold": {
+        "concrete_retention": [
+          1,
+          0,
+          0
+        ],
+        "field_repair": [
+          0,
+          0,
+          0
+        ],
+        "rule_retention": [
+          1,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          0,
+          0,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          1,
+          0,
+          0
+        ],
+        "replay_meanings": [
+          1,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          0,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "rule_retention/entire_original_board": {
+      "gold": {
+        "concrete_retention": [
+          1,
+          0,
+          0
+        ],
+        "field_repair": [
+          0,
+          0,
+          0
+        ],
+        "rule_retention": [
+          1,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          1,
+          0,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          1,
+          0,
+          0
+        ],
+        "replay_meanings": [
+          1,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          0,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "rule_retention/later_targeted_values": {
+      "gold": {
+        "concrete_retention": [
+          0,
+          1,
+          0
+        ],
+        "field_repair": [
+          0,
+          1,
+          0
+        ],
+        "rule_retention": [
+          0,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          1,
+          0
+        ],
+        [
+          "copy",
+          1,
+          0
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          0,
+          1,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          0,
+          1,
+          0
+        ],
+        "replay_meanings": [
+          0,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          1,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "rule_retention/replay_meanings": null,
+    "rule_retention/reset_first_field": {
+      "gold": {
+        "concrete_retention": [
+          1,
+          0,
+          0
+        ],
+        "field_repair": [
+          0,
+          0,
+          0
+        ],
+        "rule_retention": [
+          1,
+          0,
+          0
+        ]
+      },
+      "id": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          1
+        ]
+      ],
+      "methods": {
+        "changed_cells": [
+          1,
+          0,
+          0
+        ],
+        "entire_original_board": [
+          0,
+          0,
+          0
+        ],
+        "later_targeted_values": [
+          1,
+          0,
+          0
+        ],
+        "replay_meanings": [
+          1,
+          0,
+          0
+        ],
+        "reset_first_field": [
+          0,
+          0,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "first_trace": {
+    "gold": {
+      "concrete_retention": [
+        0,
+        0,
+        0
+      ],
+      "field_repair": [
+        0,
+        0,
+        0
+      ],
+      "rule_retention": [
+        0,
+        0,
+        0
+      ]
+    },
+    "id": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        "set",
+        0,
+        1
+      ],
+      [
+        "set",
+        0,
+        0
+      ],
+      [
+        "set",
+        0,
+        0
+      ]
+    ],
+    "methods": {
+      "changed_cells": [
+        0,
+        0,
+        0
+      ],
+      "entire_original_board": [
+        0,
+        0,
+        0
+      ],
+      "later_targeted_values": [
+        0,
+        0,
+        0
+      ],
+      "replay_meanings": [
+        0,
+        0,
+        0
+      ],
+      "reset_first_field": [
+        0,
+        0,
+        0
+      ]
+    },
+    "states": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "format": 1,
+  "observation": {
+    "concrete_retention": {
+      "conflicting_classes": 1674,
+      "minimal_collision": [
+        [
+          [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                "set",
+                0,
+                1
+              ],
+              [
+                "copy",
+                1,
+                0
+              ],
+              [
+                "copy",
+                0,
+                1
+              ]
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                "set",
+                0,
+                1
+              ],
+              [
+                "copy",
+                1,
+                0
+              ],
+              [
+                "copy",
+                1,
+                0
+              ]
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            "set",
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              1,
+              0
+            ],
+            6
+          ],
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            6
+          ]
+        ]
+      ],
+      "observation_classes": 13230,
+      "oracle_exact": 44730,
+      "traces_in_conflicts": 21276
+    },
+    "field_repair": {
+      "conflicting_classes": 0,
+      "minimal_collision": null,
+      "observation_classes": 13230,
+      "oracle_exact": 52488,
+      "traces_in_conflicts": 0
+    },
+    "rule_retention": {
+      "conflicting_classes": 4662,
+      "minimal_collision": [
+        [
+          [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                "set",
+                0,
+                1
+              ],
+              [
+                "copy",
+                1,
+                0
+              ],
+              [
+                "copy",
+                0,
+                1
+              ]
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                "set",
+                0,
+                1
+              ],
+              [
+                "copy",
+                1,
+                0
+              ],
+              [
+                "set",
+                0,
+                1
+              ]
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            "set",
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            5
+          ],
+          [
+            [
+              0,
+              1,
+              0
+            ],
+            3
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            2
+          ]
+        ]
+      ],
+      "observation_classes": 13230,
+      "oracle_exact": 36774,
+      "traces_in_conflicts": 31932
+    }
+  },
+  "ordered_stream_sha256": "14b7f2c52c8c8effd7ab265684fb55d128ed4fbdc2d8b2747456ef31c2e3627a",
+  "scores": {
+    "concrete_retention": {
+      "changed_cells": {
+        "full_board_exact": 42570,
+        "wrong_by_job": [
+          3306,
+          3306,
+          3306
+        ],
+        "wrong_owner_cells": 9918
+      },
+      "entire_original_board": {
+        "full_board_exact": 8496,
+        "wrong_by_job": [
+          21492,
+          21492,
+          21492
+        ],
+        "wrong_owner_cells": 64476
+      },
+      "later_targeted_values": {
+        "full_board_exact": 52488,
+        "wrong_by_job": [
+          0,
+          0,
+          0
+        ],
+        "wrong_owner_cells": 0
+      },
+      "replay_meanings": {
+        "full_board_exact": 37908,
+        "wrong_by_job": [
+          5616,
+          5616,
+          5616
+        ],
+        "wrong_owner_cells": 16848
+      },
+      "reset_first_field": {
+        "full_board_exact": 30132,
+        "wrong_by_job": [
+          7452,
+          7452,
+          7452
+        ],
+        "wrong_owner_cells": 22356
+      }
+    },
+    "field_repair": {
+      "changed_cells": {
+        "full_board_exact": 40050,
+        "wrong_by_job": [
+          4146,
+          4146,
+          4146
+        ],
+        "wrong_owner_cells": 12438
+      },
+      "entire_original_board": {
+        "full_board_exact": 17928,
+        "wrong_by_job": [
+          14040,
+          14040,
+          14040
+        ],
+        "wrong_owner_cells": 42120
+      },
+      "later_targeted_values": {
+        "full_board_exact": 30132,
+        "wrong_by_job": [
+          7452,
+          7452,
+          7452
+        ],
+        "wrong_owner_cells": 22356
+      },
+      "replay_meanings": {
+        "full_board_exact": 22572,
+        "wrong_by_job": [
+          12204,
+          12204,
+          12204
+        ],
+        "wrong_owner_cells": 36612
+      },
+      "reset_first_field": {
+        "full_board_exact": 52488,
+        "wrong_by_job": [
+          0,
+          0,
+          0
+        ],
+        "wrong_owner_cells": 0
+      }
+    },
+    "rule_retention": {
+      "changed_cells": {
+        "full_board_exact": 31302,
+        "wrong_by_job": [
+          8346,
+          8346,
+          8346
+        ],
+        "wrong_owner_cells": 25038
+      },
+      "entire_original_board": {
+        "full_board_exact": 9612,
+        "wrong_by_job": [
+          21060,
+          21060,
+          21060
+        ],
+        "wrong_owner_cells": 63180
+      },
+      "later_targeted_values": {
+        "full_board_exact": 37908,
+        "wrong_by_job": [
+          5616,
+          5616,
+          5616
+        ],
+        "wrong_owner_cells": 16848
+      },
+      "replay_meanings": {
+        "full_board_exact": 52488,
+        "wrong_by_job": [
+          0,
+          0,
+          0
+        ],
+        "wrong_owner_cells": 0
+      },
+      "reset_first_field": {
+        "full_board_exact": 22572,
+        "wrong_by_job": [
+          12204,
+          12204,
+          12204
+        ],
+        "wrong_owner_cells": 36612
+      }
+    }
+  },
+  "signatures": {
+    "000": 6372,
+    "001": 15660,
+    "010": 324,
+    "100": 7884,
+    "111": 22248
+  },
+  "stress_bank": {
+    "common_outcome": {
+      "eligible_boards": 27,
+      "eligible_traces": 14418,
+      "selected": [
+        {
+          "case_identity_sha256": "000f2aa9973a9bc0cc606d31178750f265d3c29a656c570c82467cf7bf07e1d2",
+          "gold": {
+            "concrete_retention": [
+              0,
+              1,
+              2
+            ],
+            "field_repair": [
+              0,
+              1,
+              2
+            ],
+            "rule_retention": [
+              0,
+              1,
+              2
+            ]
+          },
+          "id": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              "set",
+              1,
+              2
+            ],
+            [
+              "set",
+              0,
+              1
+            ],
+            [
+              "set",
+              0,
+              0
+            ]
+          ],
+          "methods": {
+            "changed_cells": [
+              0,
+              1,
+              2
+            ],
+            "entire_original_board": [
+              0,
+              1,
+              2
+            ],
+            "later_targeted_values": [
+              0,
+              1,
+              2
+            ],
+            "replay_meanings": [
+              0,
+              1,
+              2
+            ],
+            "reset_first_field": [
+              0,
+              1,
+              2
+            ]
+          },
+          "states": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "case_identity_sha256": "00131d40bc69e1242622f5e209f7f7caf06c0da493a8c48acf02efbb6ab6856e",
+          "gold": {
+            "concrete_retention": [
+              1,
+              1,
+              1
+            ],
+            "field_repair": [
+              1,
+              1,
+              1
+            ],
+            "rule_retention": [
+              1,
+              1,
+              1
+            ]
+          },
+          "id": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              "set",
+              0,
+              0
+            ],
+            [
+              "copy",
+              2,
+              1
+            ],
+            [
+              "set",
+              1,
+              1
+            ]
+          ],
+          "methods": {
+            "changed_cells": [
+              1,
+              1,
+              1
+            ],
+            "entire_original_board": [
+              1,
+              1,
+              0
+            ],
+            "later_targeted_values": [
+              1,
+              1,
+              1
+            ],
+            "replay_meanings": [
+              1,
+              1,
+              1
+            ],
+            "reset_first_field": [
+              1,
+              1,
+              1
+            ]
+          },
+          "states": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "derived_owner": {
+      "eligible_boards": 27,
+      "eligible_traces": 8208,
+      "selected": [
+        {
+          "case_identity_sha256": "00078d705551848d37a33cf856b052db465275d1b14a3941197bced19d74575c",
+          "gold": {
+            "concrete_retention": [
+              1,
+              2,
+              2
+            ],
+            "field_repair": [
+              1,
+              2,
+              2
+            ],
+            "rule_retention": [
+              1,
+              1,
+              2
+            ]
+          },
+          "id": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              "set",
+              0,
+              2
+            ],
+            [
+              "set",
+              1,
+              2
+            ],
+            [
+              "copy",
+              1,
+              0
+            ]
+          ],
+          "methods": {
+            "changed_cells": [
+              1,
+              2,
+              2
+            ],
+            "entire_original_board": [
+              1,
+              2,
+              2
+            ],
+            "later_targeted_values": [
+              1,
+              2,
+              2
+            ],
+            "replay_meanings": [
+              1,
+              1,
+              2
+            ],
+            "reset_first_field": [
+              1,
+              2,
+              2
+            ]
+          },
+          "states": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "case_identity_sha256": "001b21affd6249eba6bd7727d708b14ca2969b7d38305a09782c00244499a0fb",
+          "gold": {
+            "concrete_retention": [
+              2,
+              1,
+              2
+            ],
+            "field_repair": [
+              2,
+              1,
+              2
+            ],
+            "rule_retention": [
+              1,
+              1,
+              1
+            ]
+          },
+          "id": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              "set",
+              1,
+              2
+            ],
+            [
+              "copy",
+              2,
+              1
+            ],
+            [
+              "copy",
+              0,
+              1
+            ]
+          ],
+          "methods": {
+            "changed_cells": [
+              2,
+              1,
+              2
+            ],
+            "entire_original_board": [
+              2,
+              1,
+              2
+            ],
+            "later_targeted_values": [
+              2,
+              1,
+              2
+            ],
+            "replay_meanings": [
+              1,
+              1,
+              1
+            ],
+            "reset_first_field": [
+              2,
+              1,
+              2
+            ]
+          },
+          "states": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "reaffirmation": {
+      "eligible_boards": 27,
+      "eligible_traces": 3726,
+      "selected": [
+        {
+          "case_identity_sha256": "0016cfe119e1c24de3c862e6d33bfd13a63a62f8f532026f65e73db0517db867",
+          "gold": {
+            "concrete_retention": [
+              2,
+              2,
+              1
+            ],
+            "field_repair": [
+              2,
+              1,
+              1
+            ],
+            "rule_retention": [
+              2,
+              2,
+              1
+            ]
+          },
+          "id": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              "set",
+              1,
+              2
+            ],
+            [
+              "set",
+              0,
+              2
+            ],
+            [
+              "set",
+              1,
+              2
+            ]
+          ],
+          "methods": {
+            "changed_cells": [
+              2,
+              1,
+              1
+            ],
+            "entire_original_board": [
+              1,
+              1,
+              1
+            ],
+            "later_targeted_values": [
+              2,
+              2,
+              1
+            ],
+            "replay_meanings": [
+              2,
+              2,
+              1
+            ],
+            "reset_first_field": [
+              2,
+              1,
+              1
+            ]
+          },
+          "states": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "case_identity_sha256": "00200d4dc17ab4cb3437722d7b521b88f25ecb9b955b61c57d3060ee2af32099",
+          "gold": {
+            "concrete_retention": [
+              0,
+              1,
+              0
+            ],
+            "field_repair": [
+              1,
+              1,
+              0
+            ],
+            "rule_retention": [
+              0,
+              1,
+              0
+            ]
+          },
+          "id": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              "set",
+              0,
+              0
+            ],
+            [
+              "set",
+              0,
+              0
+            ],
+            [
+              "set",
+              2,
+              0
+            ]
+          ],
+          "methods": {
+            "changed_cells": [
+              1,
+              1,
+              0
+            ],
+            "entire_original_board": [
+              1,
+              1,
+              0
+            ],
+            "later_targeted_values": [
+              0,
+              1,
+              0
+            ],
+            "replay_meanings": [
+              0,
+              1,
+              0
+            ],
+            "reset_first_field": [
+              1,
+              1,
+              0
+            ]
+          },
+          "states": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "three_meanings": {
+      "eligible_boards": 27,
+      "eligible_traces": 6372,
+      "selected": [
+        {
+          "case_identity_sha256": "00010ac4aaf40da83736f3028062abd05ab3182c288d66f41d9b031afbcbe82a",
+          "gold": {
+            "concrete_retention": [
+              1,
+              2,
+              1
+            ],
+            "field_repair": [
+              1,
+              2,
+              0
+            ],
+            "rule_retention": [
+              0,
+              2,
+              1
+            ]
+          },
+          "id": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              "set",
+              2,
+              1
+            ],
+            [
+              "swap",
+              0,
+              2
+            ],
+            [
+              "set",
+              2,
+              1
+            ]
+          ],
+          "methods": {
+            "changed_cells": [
+              1,
+              2,
+              0
+            ],
+            "entire_original_board": [
+              1,
+              2,
+              0
+            ],
+            "later_targeted_values": [
+              1,
+              2,
+              1
+            ],
+            "replay_meanings": [
+              0,
+              2,
+              1
+            ],
+            "reset_first_field": [
+              1,
+              2,
+              0
+            ]
+          },
+          "states": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "case_identity_sha256": "0028b437230f19f4062d910e5878d72f7bf4ac49c7be6dd251b1b46bac6c812e",
+          "gold": {
+            "concrete_retention": [
+              0,
+              2,
+              2
+            ],
+            "field_repair": [
+              0,
+              1,
+              2
+            ],
+            "rule_retention": [
+              0,
+              2,
+              1
+            ]
+          },
+          "id": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              "set",
+              1,
+              2
+            ],
+            [
+              "swap",
+              1,
+              2
+            ],
+            [
+              "set",
+              0,
+              0
+            ]
+          ],
+          "methods": {
+            "changed_cells": [
+              0,
+              1,
+              2
+            ],
+            "entire_original_board": [
+              0,
+              1,
+              2
+            ],
+            "later_targeted_values": [
+              0,
+              2,
+              2
+            ],
+            "replay_meanings": [
+              0,
+              2,
+              1
+            ],
+            "reset_first_field": [
+              0,
+              1,
+              2
+            ]
+          },
+          "states": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "total": 52488
+}
