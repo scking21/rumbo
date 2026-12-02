@@ -1,0 +1,72 @@
+{
+  "public_checked_by": "2026-12-02T10:05:50.172113+00:00",
+  "saved_utc": "2026-12-02T10:06:24.089559+00:00",
+  "sha256": "768bba8df7f6be8123718e2effde8c87716417ddbbdfc11401c41c27f203740c",
+  "packages": {
+    "shipped": {
+      "runtime_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+      "codex_adapter_sha256": "996832a50d66fc1557a29448119139e5108ba1b49d6452cb18979164a13e3feb",
+      "package_bytes": 175159,
+      "package_sha256": "db8a1aade81f1751f706e9037d9c29103363e0295f209faf9a538252aa84ef1a"
+    },
+    "candidate": {
+      "runtime_sha256": "051ed4b98f2b437143da0bd8dfeabdcf1adc917ec24b22b02c18ad4c12c532a7",
+      "codex_adapter_sha256": "996832a50d66fc1557a29448119139e5108ba1b49d6452cb18979164a13e3feb",
+      "package_bytes": 177528,
+      "package_sha256": "49c92e29e6e6d0e10f9a08505c281fcf1511c4c4e268a120ed1af687fbfbcbfb"
+    },
+    "pr84": {
+      "runtime_sha256": "fb2edb1838d208373aa3bb832c2f1a1bc64aa8088675465e045175719a36c073",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 182222,
+      "package_sha256": "ba264a829cc700df385a649317df0130568e7186ec25c8508b8125838e7c8b5f"
+    }
+  },
+  "workers": 3,
+  "setup_ns": 852651363,
+  "trial_wall_ns": 33025126162,
+  "cost": {
+    "shipped": {
+      "Claude": {
+        "total_calls": 96,
+        "question_calls": 48,
+        "question_median_ns": 188428490.5,
+        "question_max_ns": 280245583
+      },
+      "Codex": {
+        "total_calls": 96,
+        "question_calls": 48,
+        "question_median_ns": 186069823.5,
+        "question_max_ns": 253879995
+      }
+    },
+    "candidate": {
+      "Claude": {
+        "total_calls": 96,
+        "question_calls": 48,
+        "question_median_ns": 197686960.0,
+        "question_max_ns": 304531392
+      },
+      "Codex": {
+        "total_calls": 96,
+        "question_calls": 48,
+        "question_median_ns": 200289641.0,
+        "question_max_ns": 295195309
+      }
+    },
+    "pr84": {
+      "Claude": {
+        "total_calls": 48,
+        "question_calls": 48,
+        "question_median_ns": 232232960.5,
+        "question_max_ns": 352136315
+      },
+      "Codex": {
+        "total_calls": 48,
+        "question_calls": 48,
+        "question_median_ns": 234541545.0,
+        "question_max_ns": 531212665
+      }
+    }
+  }
+}

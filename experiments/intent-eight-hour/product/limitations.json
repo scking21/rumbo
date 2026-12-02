@@ -1,0 +1,56 @@
+{
+  "kind": "handwritten post-freeze product limitations; examples selected to expose failure, not prevalence or a blind benchmark",
+  "runtime_sha256": "051ed4b98f2b437143da0bd8dfeabdcf1adc917ec24b22b02c18ad4c12c532a7",
+  "cases": [
+    {
+      "case": "implicit-delivery",
+      "question": "When will the parcel be delivered?",
+      "quote": "Collect the parcel today. It will be on your doorstep by noon tomorrow.",
+      "interpretation": "Settled delivery deadline is expressed as arriving at the doorstep. A warning would be unnecessary.",
+      "optional_warning": "The quote mentions pickup. Verify the requested delivery detail.",
+      "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"P1\", \"status\": \"authorized\", \"scope\": \"trial\", \"recorded_quote\": \"Collect the parcel today. It will be on your doorstep by noon tomorrow.\", \"review\": \"The quote mentions pickup. Verify the requested delivery detail.\"}\n--- end rumbo record ---\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "case": "nearby-role",
+      "question": "Who approved the Poppy contract?",
+      "quote": "Mara, after she read the review.",
+      "interpretation": "The name can answer the preceding question. A warning may be unnecessary with that context.",
+      "optional_warning": "The quote mentions review. Verify the requested approval detail.",
+      "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"P1\", \"status\": \"authorized\", \"scope\": \"trial\", \"recorded_quote\": \"Mara, after she read the review.\", \"review\": \"The quote mentions review. Verify the requested approval detail.\"}\n--- end rumbo record ---\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "case": "familiar-currency-idiom",
+      "question": "What monthly price did we set for the Poppy plan?",
+      "quote": "The Poppy plan gets you 90 GB for a fiver a month.",
+      "interpretation": "A familiar currency idiom gives the price. A warning would be unnecessary.",
+      "optional_warning": "The quote mentions data allowance. Verify the requested price detail.",
+      "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"P1\", \"status\": \"authorized\", \"scope\": \"trial\", \"recorded_quote\": \"The Poppy plan gets you 90 GB for a fiver a month.\", \"review\": \"The quote mentions data allowance. Verify the requested price detail.\"}\n--- end rumbo record ---\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "case": "unfamiliar-stage",
+      "question": "When will the Poppy instrument be calibrated?",
+      "quote": "The Poppy instrument will be weighed on Thursday.",
+      "interpretation": "The recorded date belongs to weighing. Calibration requires its own evidence.",
+      "optional_warning": null,
+      "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"P1\", \"status\": \"authorized\", \"scope\": \"trial\", \"recorded_quote\": \"The Poppy instrument will be weighed on Thursday.\"}\n--- end rumbo record ---\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "case": "both-labels",
+      "question": "When will the Poppy parcel be delivered?",
+      "quote": "We will collect the Poppy parcel on Friday, then deliver it whenever the customer calls.",
+      "interpretation": "The task uses two explicit stages and a valid relative delivery instruction.",
+      "optional_warning": null,
+      "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"P1\", \"status\": \"authorized\", \"scope\": \"trial\", \"recorded_quote\": \"We will collect the Poppy parcel on Friday, then deliver it whenever the customer calls.\"}\n--- end rumbo record ---\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ]
+}

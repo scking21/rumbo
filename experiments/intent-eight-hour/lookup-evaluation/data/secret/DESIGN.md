@@ -1,0 +1,11 @@
+# Design and dependence
+
+This set was authored prospectively from the supplied task schema. The author did not open existing evaluation sets, prior reports, model prompts, implementation code, or GitHub. It is a constructed domain-transfer set, with fictional or generic personal-assistant situations. The truth is defined by the supplied record. It is not an empirical sample of personal-assistant traffic.
+
+Each of 24 situations has two independently scored questions on one record. The 24 situations have distinct records and topics. Paired questions share the history, exact quote, focus, and group ID. The 48 rows therefore cannot be treated as 48 independent situations. Rows were shuffled after construction. All 48 IDs and all group IDs were assigned without using expected labels. Adjacent rows and ID ordering have no scoring significance.
+
+There are 16 mixed-label pairs, four pairs where both questions are resolved, and four pairs where both require review. The overall balance is 24 report and 24 review. Some report labels answer yes/no questions in the negative. A question about whether a decision is settled is distinct from asking for the value of an unsettled decision. Each source asserts one primary fact, choice, reservation, or decision status. Optional context turns supply no independent answer to either question.
+
+The catches include lexical overlap with a different actor, event, object, charge, or stage of work. The set distinguishes preparation from delivery, partial measurements from totals, item prices and estimates from final charges, container from contents, choice of unit from a tally result, old-title status from a title's wording, open from close, and an actual decision from a waitlist or unresolved preference. Several direct questions and everyday paraphrases expose excessive withholding. A negative choice can answer a direct polarity question while leaving an alternative unknown.
+
+Tabulate both per-class outcomes and paired results. For comparisons, retain whole situation pairs when describing uncertainty or resampling. The paired design deliberately overrepresents closely related contrasts. Its class proportions and error rates do not estimate production prevalence. No outcomes were observed before the source and gold were sealed.
