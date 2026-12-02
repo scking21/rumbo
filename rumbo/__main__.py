@@ -37,6 +37,8 @@ def main(argv=None):
     state.add_argument('--declare-question-context', action='store_true',
                        help='Assert that the question uses only the target, listed --related-task IDs, their prerequisites and shared contract terms. Otherwise the entire observed project is checked.')
     state.add_argument('--related-task', action='append', default=[], help='Additional task used by the question; requires --declare-question-context (repeatable)')
+    steer=sub.add_parser('steering',help='Inspect a normalized steering trace; does not authorize work')
+    steer.add_argument('--input',required=True,help='Local JSON array of observed events')
     sub.add_parser('verify',help='Read-only verification of an existing event chain and its current checkpoint')
     call=sub.add_parser('call',help='Invoke an agent-safe action with a JSON object')
     call.add_argument('action',choices=['claim_task','submit_artifact','ingest_artifact','run_checks','submit_review','request_decision']);call.add_argument('--json',required=True)
@@ -59,7 +61,15 @@ def main(argv=None):
             except KeyboardInterrupt:pass
             finally:server.server_close()
             return 0
-        if args.command=='demo':
+        if args.command=='steering':
+            from .steering import inspect_trace
+            trace=Path(args.input)
+            with trace.open(encoding='utf-8') as stream:
+                raw=stream.read(4_194_305)
+            if len(raw)>4_194_304:
+                raise RumboError('BAD_INPUT','Steering trace exceeds 4 Mi characters')
+            result=inspect_trace(_json(raw,args.input))
+        elif args.command=='demo':
             from .demo import create_demo
             result=create_demo(args.root)
         elif args.command=='operator':
