@@ -1,0 +1,110 @@
+{
+  "calibration": {
+    "matched": {
+      "authored": {
+        "at_least_one_accepted_string_in_an_individual_unit": 135,
+        "at_least_one_accepted_string_in_forward": 135,
+        "at_least_one_accepted_string_in_reverse": 135,
+        "questions": 136,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 135,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 136
+      },
+      "clean": {
+        "at_least_one_accepted_string_in_an_individual_unit": 135,
+        "at_least_one_accepted_string_in_forward": 135,
+        "at_least_one_accepted_string_in_reverse": 135,
+        "questions": 136,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 135,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 136
+      },
+      "control": {
+        "at_least_one_accepted_string_in_an_individual_unit": 135,
+        "at_least_one_accepted_string_in_forward": 135,
+        "at_least_one_accepted_string_in_reverse": 135,
+        "questions": 136,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 135,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 136
+      }
+    },
+    "sorted": {
+      "authored": {
+        "at_least_one_accepted_string_in_an_individual_unit": 137,
+        "at_least_one_accepted_string_in_forward": 138,
+        "at_least_one_accepted_string_in_reverse": 137,
+        "questions": 139,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 137,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 138
+      },
+      "clean": {
+        "at_least_one_accepted_string_in_an_individual_unit": 137,
+        "at_least_one_accepted_string_in_forward": 138,
+        "at_least_one_accepted_string_in_reverse": 137,
+        "questions": 139,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 137,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 138
+      },
+      "control": {
+        "at_least_one_accepted_string_in_an_individual_unit": 137,
+        "at_least_one_accepted_string_in_forward": 138,
+        "at_least_one_accepted_string_in_reverse": 137,
+        "questions": 139,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 137,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 138
+      }
+    }
+  },
+  "test": {
+    "matched": {
+      "authored": {
+        "at_least_one_accepted_string_in_an_individual_unit": 602,
+        "at_least_one_accepted_string_in_forward": 602,
+        "at_least_one_accepted_string_in_reverse": 602,
+        "questions": 610,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 602,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 610
+      },
+      "clean": {
+        "at_least_one_accepted_string_in_an_individual_unit": 602,
+        "at_least_one_accepted_string_in_forward": 602,
+        "at_least_one_accepted_string_in_reverse": 602,
+        "questions": 610,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 602,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 610
+      },
+      "control": {
+        "at_least_one_accepted_string_in_an_individual_unit": 602,
+        "at_least_one_accepted_string_in_forward": 602,
+        "at_least_one_accepted_string_in_reverse": 602,
+        "questions": 610,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 602,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 610
+      }
+    },
+    "sorted": {
+      "authored": {
+        "at_least_one_accepted_string_in_an_individual_unit": 629,
+        "at_least_one_accepted_string_in_forward": 629,
+        "at_least_one_accepted_string_in_reverse": 629,
+        "questions": 639,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 629,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 639
+      },
+      "clean": {
+        "at_least_one_accepted_string_in_an_individual_unit": 629,
+        "at_least_one_accepted_string_in_forward": 629,
+        "at_least_one_accepted_string_in_reverse": 629,
+        "questions": 639,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 629,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 639
+      },
+      "control": {
+        "at_least_one_accepted_string_in_an_individual_unit": 629,
+        "at_least_one_accepted_string_in_forward": 629,
+        "at_least_one_accepted_string_in_reverse": 629,
+        "questions": 639,
+        "same_accepted_string_in_both_full_views_and_a_local_unit": 629,
+        "same_verbatim_annotation_substring_in_both_full_views_and_a_local_unit": 639
+      }
+    }
+  }
+}
