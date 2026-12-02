@@ -16,6 +16,8 @@ The fixed model is the Optimum ONNX export of deepset's English RoBERTa SQuAD2 r
 
 The first run used two CPU inference threads. The inference calls on the 48 short Rumbo quotes took 3.08 seconds elapsed in total; 384 longer SQuAD2 inputs took 77.76 seconds. Initialization took a further 3.01 seconds. The elapsed values exclude the initial download, tokenization, result analysis and repository work. [Measured times](evidence/timings.json)
 
+In a subsequent prospective trial, an independent author wrote 16 new paired situations after the model and threshold were frozen. The model recovered 10/16 missing-support cases and retained 14/16 supported answers. The lookup warning recovered 1/16 and retained 15/16. One grant-of-permission case drew a genuine interpretation disagreement. The net improvement persisted when that case was removed or given the alternative label. [Independent transfer and label sensitivity](transfer/README.md)
+
 ## Replay
 
 From this directory, install the sibling external study's pinned dependencies in a Python 3.12 environment. Run the following with new cache and output directories. Rescoring uses the distributed, non-text prediction rows.
