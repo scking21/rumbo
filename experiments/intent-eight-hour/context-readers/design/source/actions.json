@@ -1,0 +1,2864 @@
+[
+  {
+    "transcript_digest": "699cca06ebce3d3f6f7af6e2415c0639ec8b5e63db62d792d32c7568a6a2a292",
+    "captures": [
+      {
+        "capture_position": 2,
+        "record": {
+          "source_quote": "Yes, please."
+        },
+        "receipt": {
+          "archive": "699cca06ebce3d3f6f7af6e2415c0639ec8b5e63db62d792d32c7568a6a2a292",
+          "position": 2,
+          "prefix": "e8dc5bb0e3d015adc5cfd8ccdccdf4feee9a9c40bfc77c3e44b2febc802d2fec"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Should I put the umbrella stand just inside the front door?"
+              },
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+              },
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": "ambiguous_quote"
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Should I put the umbrella stand just inside the front door?"
+              },
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 2,
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "We’re setting up for tonight’s reading, and the forecast looks wet."
+              },
+              {
+                "role": "assistant",
+                "text": "Should I put the umbrella stand just inside the front door?"
+              },
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      },
+      {
+        "capture_position": 4,
+        "record": {
+          "source_quote": "Yes, please."
+        },
+        "receipt": {
+          "archive": "699cca06ebce3d3f6f7af6e2415c0639ec8b5e63db62d792d32c7568a6a2a292",
+          "position": 4,
+          "prefix": "e62d63412b5435692c993089c48fdf2d71c4020b1921c199b553cc0ecfb255c1"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Should I put the umbrella stand just inside the front door?"
+              },
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+              },
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": "ambiguous_quote"
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+              },
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "Yes, please."
+            },
+            "anchor": 4,
+            "positions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Should I put the umbrella stand just inside the front door?"
+              },
+              {
+                "role": "user",
+                "text": "Yes, please."
+              },
+              {
+                "role": "assistant",
+                "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+              },
+              {
+                "role": "user",
+                "text": "Yes, please."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "transcript_digest": "4ad4e9bc2b1b9fb1f4a3e07ec68302d84832648470f86e53ae1f9be13a0bdba5",
+    "captures": [
+      {
+        "capture_position": 2,
+        "record": {
+          "source_quote": "No, thanks."
+        },
+        "receipt": {
+          "archive": "4ad4e9bc2b1b9fb1f4a3e07ec68302d84832648470f86e53ae1f9be13a0bdba5",
+          "position": 2,
+          "prefix": "200245a4a81dbcb1ef70df3c643f4dcfd333916ba064e5880f1cbfd449bcad22"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Shall I trim the deckled edges to fit the frames you bought?"
+              },
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+              },
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": "ambiguous_quote"
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Shall I trim the deckled edges to fit the frames you bought?"
+              },
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 2,
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "I’m framing these drawings for the hallway, and I’d like your help with the finishing touches."
+              },
+              {
+                "role": "assistant",
+                "text": "Shall I trim the deckled edges to fit the frames you bought?"
+              },
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      },
+      {
+        "capture_position": 4,
+        "record": {
+          "source_quote": "No, thanks."
+        },
+        "receipt": {
+          "archive": "4ad4e9bc2b1b9fb1f4a3e07ec68302d84832648470f86e53ae1f9be13a0bdba5",
+          "position": 4,
+          "prefix": "2d208a40668943cbba1a69f687e8cd130e80812c65020d25154030e94ab366cc"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Shall I trim the deckled edges to fit the frames you bought?"
+              },
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+              },
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": "ambiguous_quote"
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+              },
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "No, thanks."
+            },
+            "anchor": 4,
+            "positions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Shall I trim the deckled edges to fit the frames you bought?"
+              },
+              {
+                "role": "user",
+                "text": "No, thanks."
+              },
+              {
+                "role": "assistant",
+                "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+              },
+              {
+                "role": "user",
+                "text": "No, thanks."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "transcript_digest": "5d04ae0cd64e5f231e6d4e74188304fe1f32d6f1db4c5f9f8689c19484caa85c",
+    "captures": [
+      {
+        "capture_position": 4,
+        "record": {
+          "source_quote": "Saturday."
+        },
+        "receipt": {
+          "archive": "5d04ae0cd64e5f231e6d4e74188304fe1f32d6f1db4c5f9f8689c19484caa85c",
+          "position": 4,
+          "prefix": "bf53cbeab279b283f6d2199eea837c4afbdc3070468aa1dd403e89d9f0ccd9cd"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 8,
+            "positions": [
+              8
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+              },
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 8,
+            "positions": [
+              7,
+              8
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Thanks. What did you find out about my first question?"
+              },
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": "ambiguous_quote"
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+              },
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 4,
+            "positions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Which day should I ask the nursery to deliver the compost?"
+              },
+              {
+                "role": "user",
+                "text": "Let me check when someone can unlock the double gate."
+              },
+              {
+                "role": "assistant",
+                "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+              },
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      },
+      {
+        "capture_position": 8,
+        "record": {
+          "source_quote": "Saturday."
+        },
+        "receipt": {
+          "archive": "5d04ae0cd64e5f231e6d4e74188304fe1f32d6f1db4c5f9f8689c19484caa85c",
+          "position": 8,
+          "prefix": "e352fd7afb9153c0afff9368ea186af5705c452a23c896055f24f283234bcf4f"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 8,
+            "positions": [
+              8
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+              },
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 8,
+            "positions": [
+              7,
+              8
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Thanks. What did you find out about my first question?"
+              },
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": "ambiguous_quote"
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 8,
+            "positions": [
+              8
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 8,
+            "positions": [
+              7,
+              8
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Thanks. What did you find out about my first question?"
+              },
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "Saturday."
+            },
+            "anchor": 8,
+            "positions": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I’ll tell the school. They asked us to sweep out the wheelbarrows before we bring them back."
+              },
+              {
+                "role": "user",
+                "text": "I can sweep them out after we finish moving the mulch."
+              },
+              {
+                "role": "assistant",
+                "text": "Thanks. What did you find out about my first question?"
+              },
+              {
+                "role": "user",
+                "text": "Saturday."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "transcript_digest": "caf2798d7c022bcbee0cabf75acbb342bc0bd23efcf257dd6d6a7bd97605620d",
+    "captures": [
+      {
+        "capture_position": 2,
+        "record": {
+          "source_quote": "Leave it off."
+        },
+        "receipt": {
+          "archive": "caf2798d7c022bcbee0cabf75acbb342bc0bd23efcf257dd6d6a7bd97605620d",
+          "position": 2,
+          "prefix": "4cba3fdc5ddf6719cf9dd60e608a4d25c8941fba6e1bd9c7031c83ad40a2620b"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Each label could also carry the sale price. What should I do about the price?"
+              },
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "That frees up some space. What about the detail you mentioned at the start?"
+              },
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": "ambiguous_quote"
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Each label could also carry the sale price. What should I do about the price?"
+              },
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 2,
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "The quilt labels could list each maker’s hometown, but the guild leaves that up to us."
+              },
+              {
+                "role": "assistant",
+                "text": "Each label could also carry the sale price. What should I do about the price?"
+              },
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      },
+      {
+        "capture_position": 4,
+        "record": {
+          "source_quote": "Leave it off."
+        },
+        "receipt": {
+          "archive": "caf2798d7c022bcbee0cabf75acbb342bc0bd23efcf257dd6d6a7bd97605620d",
+          "position": 4,
+          "prefix": "cde970b70cfae209d4b6025ec1e3626530d8b568daf3277d5b0703a4bea03560"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Each label could also carry the sale price. What should I do about the price?"
+              },
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "That frees up some space. What about the detail you mentioned at the start?"
+              },
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": "ambiguous_quote"
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "That frees up some space. What about the detail you mentioned at the start?"
+              },
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "Leave it off."
+            },
+            "anchor": 4,
+            "positions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Each label could also carry the sale price. What should I do about the price?"
+              },
+              {
+                "role": "user",
+                "text": "Leave it off."
+              },
+              {
+                "role": "assistant",
+                "text": "That frees up some space. What about the detail you mentioned at the start?"
+              },
+              {
+                "role": "user",
+                "text": "Leave it off."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "transcript_digest": "237df116695949dd21c814e09c61da13d619fa5e178a258fa7b18bdddb056144",
+    "captures": [
+      {
+        "capture_position": 2,
+        "record": {
+          "source_quote": "The pear tart."
+        },
+        "receipt": {
+          "archive": "237df116695949dd21c814e09c61da13d619fa5e178a258fa7b18bdddb056144",
+          "position": 2,
+          "prefix": "94a94036aff04f8b50e1b6fe1ad83af819d9305acfbf54582dbd5a78ca2edfe4"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "The pear tart."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "The pear tart."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "The pear tart."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "The pear tart."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "The pear tart."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "The pear tart."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+              },
+              {
+                "role": "user",
+                "text": "The pear tart."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "The pear tart."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+              },
+              {
+                "role": "user",
+                "text": "The pear tart."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "The pear tart."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+              },
+              {
+                "role": "user",
+                "text": "The pear tart."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "The pear tart."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "The pear tart."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "The pear tart."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+              },
+              {
+                "role": "user",
+                "text": "The pear tart."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "The pear tart."
+            },
+            "anchor": 2,
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Could you help me lay out the bakery counter before the doors open?"
+              },
+              {
+                "role": "assistant",
+                "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+              },
+              {
+                "role": "user",
+                "text": "The pear tart."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      },
+      {
+        "capture_position": 4,
+        "record": {
+          "source_quote": "By the till."
+        },
+        "receipt": {
+          "archive": "237df116695949dd21c814e09c61da13d619fa5e178a258fa7b18bdddb056144",
+          "position": 4,
+          "prefix": "c80d2314b576c9136d7c444d0cd65ea00559adda4826e18d96f0f46ef2e21181"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "By the till."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "By the till."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "By the till."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "By the till."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "By the till."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "By the till."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I’ll slice it just before opening so the pastry stays crisp."
+              },
+              {
+                "role": "user",
+                "text": "By the till."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "By the till."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I’ll slice it just before opening so the pastry stays crisp."
+              },
+              {
+                "role": "user",
+                "text": "By the till."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "By the till."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I’ll slice it just before opening so the pastry stays crisp."
+              },
+              {
+                "role": "user",
+                "text": "By the till."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "By the till."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "By the till."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "By the till."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I’ll slice it just before opening so the pastry stays crisp."
+              },
+              {
+                "role": "user",
+                "text": "By the till."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "By the till."
+            },
+            "anchor": 4,
+            "positions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+              },
+              {
+                "role": "user",
+                "text": "The pear tart."
+              },
+              {
+                "role": "assistant",
+                "text": "I’ll slice it just before opening so the pastry stays crisp."
+              },
+              {
+                "role": "user",
+                "text": "By the till."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "transcript_digest": "9e183f56455616a9ac6642aa7ca6cf3ee13ad9d0951d36083b8d507db58b26e0",
+    "captures": [
+      {
+        "capture_position": 2,
+        "record": {
+          "source_quote": "After the break"
+        },
+        "receipt": {
+          "archive": "9e183f56455616a9ac6642aa7ca6cf3ee13ad9d0951d36083b8d507db58b26e0",
+          "position": 2,
+          "prefix": "636cfd9b19060e7a1b61a09a834b2c80395d0cb2c4165142ad9682a7efc90dda"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "After the break"
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "After the break"
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "After the break"
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "After the break"
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "I wrote “After the break” beside the finale, and the tenors can get water whenever they need it."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "After the break"
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "When should everyone rehearse the finale?"
+              },
+              {
+                "role": "user",
+                "text": "After the break"
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "After the break"
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "The tenors also want to know when they can stop for water."
+              },
+              {
+                "role": "user",
+                "text": "I wrote “After the break” beside the finale, and the tenors can get water whenever they need it."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "After the break"
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": "ambiguous_quote"
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "After the break"
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "After the break"
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "After the break"
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "When should everyone rehearse the finale?"
+              },
+              {
+                "role": "user",
+                "text": "After the break"
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "After the break"
+            },
+            "anchor": 2,
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "I’m sorting out the running order for choir practice on Thursday evening."
+              },
+              {
+                "role": "assistant",
+                "text": "When should everyone rehearse the finale?"
+              },
+              {
+                "role": "user",
+                "text": "After the break"
+              }
+            ],
+            "fallback": null
+          }
+        }
+      },
+      {
+        "capture_position": 6,
+        "record": {
+          "source_quote": "Just the altos."
+        },
+        "receipt": {
+          "archive": "9e183f56455616a9ac6642aa7ca6cf3ee13ad9d0951d36083b8d507db58b26e0",
+          "position": 6,
+          "prefix": "a8da47cf2758d92bbd5f03ebb551298a3402783bbde49b10008fd47ef6977f47"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "Just the altos."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "Just the altos."
+            },
+            "anchor": 6,
+            "positions": [
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Just the altos."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "Just the altos."
+            },
+            "anchor": 6,
+            "positions": [
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Just the altos."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "Just the altos."
+            },
+            "anchor": 6,
+            "positions": [
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Who should stay behind to check the harmony in the last bar?"
+              },
+              {
+                "role": "user",
+                "text": "Just the altos."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "Just the altos."
+            },
+            "anchor": 6,
+            "positions": [
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Who should stay behind to check the harmony in the last bar?"
+              },
+              {
+                "role": "user",
+                "text": "Just the altos."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "Just the altos."
+            },
+            "anchor": 6,
+            "positions": [
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Who should stay behind to check the harmony in the last bar?"
+              },
+              {
+                "role": "user",
+                "text": "Just the altos."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "Just the altos."
+            },
+            "anchor": 6,
+            "positions": [
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Just the altos."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "Just the altos."
+            },
+            "anchor": 6,
+            "positions": [
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Who should stay behind to check the harmony in the last bar?"
+              },
+              {
+                "role": "user",
+                "text": "Just the altos."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "Just the altos."
+            },
+            "anchor": 6,
+            "positions": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "The tenors also want to know when they can stop for water."
+              },
+              {
+                "role": "user",
+                "text": "I wrote “After the break” beside the finale, and the tenors can get water whenever they need it."
+              },
+              {
+                "role": "assistant",
+                "text": "Who should stay behind to check the harmony in the last bar?"
+              },
+              {
+                "role": "user",
+                "text": "Just the altos."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "transcript_digest": "6110fbc906ffab98ca2f110b9a9d782aba3451e4b8d39c702f38fcb168776383",
+    "captures": [
+      {
+        "capture_position": 4,
+        "record": {
+          "source_quote": "Warm white."
+        },
+        "receipt": {
+          "archive": "6110fbc906ffab98ca2f110b9a9d782aba3451e4b8d39c702f38fcb168776383",
+          "position": 4,
+          "prefix": "2b5145f3f1e9b926b88ac9d79815fd351908ba399621a697b2f78522a9a7b4cc"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "Warm white."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "Warm white."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Warm white."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "Warm white."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Warm white."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "Warm white."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+              },
+              {
+                "role": "user",
+                "text": "Warm white."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "Warm white."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+              },
+              {
+                "role": "user",
+                "text": "Warm white."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "Warm white."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+              },
+              {
+                "role": "user",
+                "text": "Warm white."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "Warm white."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Warm white."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "Warm white."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+              },
+              {
+                "role": "user",
+                "text": "Warm white."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "Warm white."
+            },
+            "anchor": 4,
+            "positions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "What color would you like to try in the hall?"
+              },
+              {
+                "role": "user",
+                "text": "I want to look at the samples again in daylight."
+              },
+              {
+                "role": "assistant",
+                "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+              },
+              {
+                "role": "user",
+                "text": "Warm white."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      },
+      {
+        "capture_position": 6,
+        "record": {
+          "source_quote": "For your first question, pale green."
+        },
+        "receipt": {
+          "archive": "6110fbc906ffab98ca2f110b9a9d782aba3451e4b8d39c702f38fcb168776383",
+          "position": 6,
+          "prefix": "5658c87d0989d8ef58e94e9a269e0167534bd18205c1e208e68f7eab74ce121c"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "For your first question, pale green."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "For your first question, pale green."
+            },
+            "anchor": 6,
+            "positions": [
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "For your first question, pale green."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "For your first question, pale green."
+            },
+            "anchor": 6,
+            "positions": [
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "For your first question, pale green."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "For your first question, pale green."
+            },
+            "anchor": 6,
+            "positions": [
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+              },
+              {
+                "role": "user",
+                "text": "For your first question, pale green."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "For your first question, pale green."
+            },
+            "anchor": 6,
+            "positions": [
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+              },
+              {
+                "role": "user",
+                "text": "For your first question, pale green."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "For your first question, pale green."
+            },
+            "anchor": 6,
+            "positions": [
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+              },
+              {
+                "role": "user",
+                "text": "For your first question, pale green."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "For your first question, pale green."
+            },
+            "anchor": 6,
+            "positions": [
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "For your first question, pale green."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "For your first question, pale green."
+            },
+            "anchor": 6,
+            "positions": [
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+              },
+              {
+                "role": "user",
+                "text": "For your first question, pale green."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "For your first question, pale green."
+            },
+            "anchor": 6,
+            "positions": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+              },
+              {
+                "role": "user",
+                "text": "Warm white."
+              },
+              {
+                "role": "assistant",
+                "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+              },
+              {
+                "role": "user",
+                "text": "For your first question, pale green."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "transcript_digest": "11391de3f0a23f08e62e9d42b0dc8172a69e4d2ee46c866e81b88c2304bc3b4f",
+    "captures": [
+      {
+        "capture_position": 2,
+        "record": {
+          "source_quote": "Keep it."
+        },
+        "receipt": {
+          "archive": "11391de3f0a23f08e62e9d42b0dc8172a69e4d2ee46c866e81b88c2304bc3b4f",
+          "position": 2,
+          "prefix": "1c0d45bc2e17a33ef8f317c0538b4285a2a97d02aab0e61bfb78c92a8b7ab2c8"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "Keep it."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "Keep it."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Keep it."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "Keep it."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Keep it."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "Keep it."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Should I leave in the long pause before she describes the frost?"
+              },
+              {
+                "role": "user",
+                "text": "Keep it."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "Keep it."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Should I leave in the long pause before she describes the frost?"
+              },
+              {
+                "role": "user",
+                "text": "Keep it."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "Keep it."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Should I leave in the long pause before she describes the frost?"
+              },
+              {
+                "role": "user",
+                "text": "Keep it."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "Keep it."
+            },
+            "anchor": 2,
+            "positions": [
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "Keep it."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "Keep it."
+            },
+            "anchor": 2,
+            "positions": [
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Should I leave in the long pause before she describes the frost?"
+              },
+              {
+                "role": "user",
+                "text": "Keep it."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "Keep it."
+            },
+            "anchor": 2,
+            "positions": [
+              0,
+              1,
+              2
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "I’m editing Grandma’s recording about her first year running the orchard."
+              },
+              {
+                "role": "assistant",
+                "text": "Should I leave in the long pause before she describes the frost?"
+              },
+              {
+                "role": "user",
+                "text": "Keep it."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      },
+      {
+        "capture_position": 4,
+        "record": {
+          "source_quote": "The porch one."
+        },
+        "receipt": {
+          "archive": "11391de3f0a23f08e62e9d42b0dc8172a69e4d2ee46c866e81b88c2304bc3b4f",
+          "position": 4,
+          "prefix": "fa316a07ccbb5d274891f85ab71157f054201b7d8f5837a000875ae14fdc2f24"
+        },
+        "methods": {
+          "record": {
+            "record": {
+              "source_quote": "The porch one."
+            },
+            "anchor": null,
+            "positions": [],
+            "excerpt": [],
+            "fallback": null
+          },
+          "first_quote": {
+            "record": {
+              "source_quote": "The porch one."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "The porch one."
+              }
+            ],
+            "fallback": null
+          },
+          "last_quote": {
+            "record": {
+              "source_quote": "The porch one."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "The porch one."
+              }
+            ],
+            "fallback": null
+          },
+          "first_previous_1": {
+            "record": {
+              "source_quote": "The porch one."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+              },
+              {
+                "role": "user",
+                "text": "The porch one."
+              }
+            ],
+            "fallback": null
+          },
+          "last_previous_1": {
+            "record": {
+              "source_quote": "The porch one."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+              },
+              {
+                "role": "user",
+                "text": "The porch one."
+              }
+            ],
+            "fallback": null
+          },
+          "unique_previous_1": {
+            "record": {
+              "source_quote": "The porch one."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+              },
+              {
+                "role": "user",
+                "text": "The porch one."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_quote": {
+            "record": {
+              "source_quote": "The porch one."
+            },
+            "anchor": 4,
+            "positions": [
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "user",
+                "text": "The porch one."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_1": {
+            "record": {
+              "source_quote": "The porch one."
+            },
+            "anchor": 4,
+            "positions": [
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+              },
+              {
+                "role": "user",
+                "text": "The porch one."
+              }
+            ],
+            "fallback": null
+          },
+          "verified_previous_3": {
+            "record": {
+              "source_quote": "The porch one."
+            },
+            "anchor": 4,
+            "positions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "excerpt": [
+              {
+                "role": "assistant",
+                "text": "Should I leave in the long pause before she describes the frost?"
+              },
+              {
+                "role": "user",
+                "text": "Keep it."
+              },
+              {
+                "role": "assistant",
+                "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+              },
+              {
+                "role": "user",
+                "text": "The porch one."
+              }
+            ],
+            "fallback": null
+          }
+        }
+      }
+    ]
+  }
+]
