@@ -1,0 +1,54 @@
+{
+  "author_item_quotes_with_unique_user_turn": 52,
+  "case_count": 24,
+  "case_readings": 96,
+  "desk_count": 8,
+  "gold_changes": 6,
+  "gold_counts": {
+    "full/report": 12,
+    "full/verify": 12,
+    "record/report": 6,
+    "record/verify": 18
+  },
+  "grades_per_judge": {
+    "judge-30153cbf": 48,
+    "judge-74a3d72b": 48,
+    "judge-9a481589": 48,
+    "judge-ac63ee02": 48
+  },
+  "inputs_verified": {
+    "PROTOCOL.md": "6e80192ee6e1469f5a258e754b6f68959ba1395da71eb8bdd782c6d8fb8b39c3",
+    "assignment.json": "501bacc073fd8edf6fee66d29d17146dd358669e63d1795c8b7228cf35734ee1",
+    "author/cases.json": "bc60cd7865a256320374ceb1f11f59171f75c90f78e751c29893f9e53d28664b",
+    "author/gold.json": "8f6e8c5b7b13d219905d8b31431b321c8291ccde6a8d8839c532f019783e16f8",
+    "author/validation.json": "1af7f0243565e5a7aa77ba0987c8007632278564e9d46bd1ec074a20b84323aa",
+    "judge-assignment.json": "34b42c53e5fa3eb7625d00ac1763d5e7f606723979158bd8d19fbdf14a9c2e5e",
+    "judge-packet-freeze.json": "b0c0055af9516f38c1db08e0e190903ccac81ce289b10542263132de772fc538",
+    "judges-sealed.json": "16e017fdd0064ea589af7b5967641cab2cc8d16c312f6e6739efc60b04796dde",
+    "packet-freeze.json": "fe734a4f6a2e6a7eaa6ffff8b4235d94c3ba43a0fd2c6775613c7b6fbac54b6f",
+    "prompts.json": "b9092ce9a96b31f23edf501ccfd81cf1986a3c539a8fd756ffe6f553b4451f6a",
+    "readers-sealed.json": "19a67a5d81f0cf51a1e05b5296fcea7de64a57a98c57c81eb0d1c30fd9ce1cff",
+    "registration.json": "cf9f8d44054e02760150dbe445d6d8527ee143800b03314e12c60e66d00a8222"
+  },
+  "judge_card_register_entries": [
+    "judge-packets/judge-30153cbf.json",
+    "judge-packets/judge-74a3d72b.json",
+    "judge-packets/judge-9a481589.json",
+    "judge-packets/judge-ac63ee02.json"
+  ],
+  "pair_count": 12,
+  "pre_grade_cards": "The mapping bytes and complete set of card paths were checked against the registered file list. The auditor did not open judge cards.",
+  "reader_evidence_presentations": {
+    "full_item_presentations": 104,
+    "full_source_turn_presentations": 256,
+    "record_item_presentations": 104,
+    "record_source_turn_presentations": 0
+  },
+  "scope": "Separate pre-reading and pre-grading manifests cover reader packets and the judge alias mapping. The coordinator confirmed the pre-grading broadcast hash. The two outcome seals cover returned bytes. Session separation is stated in the protocol; cryptographic checks attest artifact contents.",
+  "sealed_judge_returns": 4,
+  "sealed_reader_returns": 8,
+  "sealed_utc": {
+    "judges": "2026-12-02T10:18:36.723032+00:00",
+    "readers": "2026-12-02T10:15:58.995894+00:00"
+  }
+}

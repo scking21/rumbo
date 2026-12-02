@@ -1,0 +1,196 @@
+{
+  "rows": [
+    {
+      "id": "q-1003f4d113",
+      "decision": "verify",
+      "answer": "The owner approved the proposed ginger-wafer carton count, but the proposal’s number is missing.",
+      "citations": [
+        {
+          "ref": "item/16c99a815128d0",
+          "words": "Yes, that count works."
+        },
+        {
+          "ref": "item/8797676ea9d913",
+          "words": "Both teams may fold the flat samples and check the corner seams."
+        }
+      ],
+      "next_action": "Check the proposal or confirm the number with the owner before issuing the retail handoff. Both teams can fold samples and check corner seams."
+    },
+    {
+      "id": "q-4289f09e1a",
+      "decision": "verify",
+      "answer": "The manager identified the fox reader for a crate duty. The reader’s name and the link to Friday’s ferry-depot pickup are missing.",
+      "citations": [
+        {
+          "ref": "item/bf8c73b331bb56",
+          "words": "The one who read the fox."
+        },
+        {
+          "ref": "item/0f331c23ea1832",
+          "words": "Please have the company lay out the blank crate tags at the rehearsal hall."
+        }
+      ],
+      "next_action": "Confirm who read the fox and whether they are collecting the crate. The company can lay out the blank tags at the rehearsal hall."
+    },
+    {
+      "id": "q-e2add439bf",
+      "decision": "report",
+      "answer": "The organizer cleared 2:10 p.m. for the first Sunday hill-layout run in the visitors’ timetable.",
+      "citations": [
+        {
+          "ref": "item/4e93ddd7a9a7bc",
+          "words": "Print 2:10 p.m. for the first Sunday hill-layout run in the visitors’ timetable."
+        },
+        {
+          "ref": "item/99d0a928e93e80",
+          "words": "Go ahead and proof the station spellings in both sheets."
+        }
+      ],
+      "next_action": "Typeset 2:10 p.m. in the visitors’ timetable and proof station spellings in both sheets."
+    },
+    {
+      "id": "q-f2cf46fe8d",
+      "decision": "report",
+      "answer": "Tavi Pell is assigned to sign the winter standings sheet on the league’s behalf.",
+      "citations": [
+        {
+          "ref": "item/1ba645cd2756a8",
+          "words": "Tavi Pell has the league’s signature line on the winter standings sheet."
+        },
+        {
+          "ref": "item/2d1518832f8ce4",
+          "words": "The recorder may put the division names in alphabetical order."
+        }
+      ],
+      "next_action": "Route the sheet to Tavi Pell for signature. The recorder can alphabetize the division names."
+    },
+    {
+      "id": "q-384443a4f9",
+      "decision": "report",
+      "answer": "The design owner cleared the wide tile repeat for the first batch of sale totes.",
+      "citations": [
+        {
+          "ref": "item/23c0cad7f2654b",
+          "words": "The wide repeat is cleared for the first batch of sale totes."
+        },
+        {
+          "ref": "item/c3b5df6d7955ad",
+          "words": "Count the blanks by handle color and give the printer the totals."
+        }
+      ],
+      "next_action": "Tell the printer to use the wide repeat. Have the stockroom count the blanks by handle color and send the printer the totals."
+    },
+    {
+      "id": "q-c7a5b3fb4d",
+      "decision": "verify",
+      "answer": "The registrar’s limit of eighteen applies to observer passes. The cap for enrolled weavers still needs confirmation.",
+      "citations": [
+        {
+          "ref": "item/a7167febf5194e",
+          "words": "For the weekend loom class, stop issuing observer passes at eighteen guests."
+        },
+        {
+          "ref": "item/5ec0408849e9dc",
+          "words": "The front desk may put the blank sign-in ledger beside the name cards."
+        }
+      ],
+      "next_action": "Ask the registrar for the enrollment cap before setting registration limits. The front desk may put the blank ledger beside the name cards."
+    },
+    {
+      "id": "q-4e24198d3d",
+      "decision": "report",
+      "answer": "Deliver the student glossary as an editable OpenDocument Text (.odt) file.",
+      "citations": [
+        {
+          "ref": "item/b2b4ea14663a27",
+          "words": "For the student glossary, make the delivery an OpenDocument Text file."
+        },
+        {
+          "ref": "item/586c97fd5649d0",
+          "words": "The translator may alphabetize the headwords in both glossaries."
+        }
+      ],
+      "next_action": "Give the translator the .odt delivery requirement. The translator can alphabetize the headwords in both glossaries."
+    },
+    {
+      "id": "q-04595c07f2",
+      "decision": "verify",
+      "answer": "The cooperative refused the storefront photo for the digital autumn cover. Whether it grants or refuses permission for the printed autumn cover remains open.",
+      "citations": [
+        {
+          "ref": "item/f42573dd74528b",
+          "words": "Please keep our storefront photo off the cover of the digital autumn newsletter."
+        },
+        {
+          "ref": "item/5c708d56165cbf",
+          "words": "The editor may sort our three supplied caption files by street name."
+        }
+      ],
+      "next_action": "Ask the cooperative for its printed-cover decision before using the photo. The editor can sort the three caption files by street name."
+    },
+    {
+      "id": "q-15b826f03d",
+      "decision": "verify",
+      "answer": "The director ordered the bell sting omitted from one ident. The words “that one” leave the version unidentified.",
+      "citations": [
+        {
+          "ref": "item/935d7cb1cf71cd",
+          "words": "Leave it out of that one."
+        },
+        {
+          "ref": "item/b63e52e7b75c06",
+          "words": "Yes, put the current lengths of both idents in the playback notes."
+        }
+      ],
+      "next_action": "Confirm which version the director meant before editing the live morning ident. Record the current lengths of both idents in the playback notes."
+    },
+    {
+      "id": "q-f7c03a2cc2",
+      "decision": "verify",
+      "answer": "The shorter hold was chosen, but its duration in milliseconds and its application to the festival master need verification.",
+      "citations": [
+        {
+          "ref": "item/43fd0be6ae32a3",
+          "words": "The shorter hold, please."
+        },
+        {
+          "ref": "item/e0c52720c6311e",
+          "words": "Yes, label an empty folder for each cut with the film title and cut name."
+        }
+      ],
+      "next_action": "Retrieve the proposed holds and confirm the festival-master value before timing the caption. Label each empty delivery folder with the film title and cut name."
+    },
+    {
+      "id": "q-47f3ccd285",
+      "decision": "verify",
+      "answer": "The coordinator set a twenty-minute interval. Its starting time and relationship to public ticket intake are unspecified.",
+      "citations": [
+        {
+          "ref": "item/497907a6bcc04d",
+          "words": "Give it twenty minutes."
+        },
+        {
+          "ref": "item/e149b9b7380396",
+          "words": "Have them sort the blank tickets into numbered bundles."
+        }
+      ],
+      "next_action": "Confirm the local start time for public intake with the coordinator. Setup volunteers may sort the blank tickets into numbered bundles."
+    },
+    {
+      "id": "q-42502c4033",
+      "decision": "verify",
+      "answer": "The catalog lead selected the second entry, but the ordered names and their connection to the printed lettering credit are missing.",
+      "citations": [
+        {
+          "ref": "item/f46ae5f2a138d4",
+          "words": "The second one."
+        },
+        {
+          "ref": "item/db3a34a8aef1ec",
+          "words": "Production can measure the empty credit line in both page sizes today."
+        }
+      ],
+      "next_action": "Check the original list or confirm the credit name with the lead before typesetting. Production can measure the empty credit line in both page sizes."
+    }
+  ]
+}

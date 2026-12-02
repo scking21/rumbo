@@ -3,6 +3,7 @@ import argparse
 import fcntl
 import json
 import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -24,8 +25,11 @@ def github(args):
         # Never retain ambient environment or credential information in the audit.
         reason = next((status for status in ("HTTP 401", "HTTP 403", "HTTP 404", "HTTP 429", "HTTP 502", "HTTP 503")
                        if status in proc.stderr), "unclassified")
-        permanent = "HTTP 401" in proc.stderr or "HTTP 404" in proc.stderr or any(
-            phrase in proc.stderr.lower() for phrase in ("resource not accessible", "requires authentication", "forbidden by"))
+        explanation = proc.stderr.lower()
+        permanent_forbidden = "HTTP 403" in proc.stderr and not any(
+            token in explanation for token in ("rate limit", "retry after", "temporarily", "secondary limit"))
+        permanent = permanent_forbidden or "HTTP 401" in proc.stderr or "HTTP 404" in proc.stderr or any(
+            phrase in explanation for phrase in ("resource not accessible", "requires authentication", "forbidden by"))
         error_type = NeedsConnector if permanent else RuntimeError
         raise error_type(f"gh {args[0]} failed with exit code {proc.returncode} ({reason})")
     return proc.stdout.strip()
@@ -140,6 +144,11 @@ def monitor(source, state, preflight=False):
     with (controls / "publisher.lock").open("a+") as owner:
         fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
         pathlog = controls / "monitor.log"
+        # Enforce the wall-clock ceiling even during network requests or delayed catch-up replay.
+        def expire(signum, frame):
+            raise SystemExit("publication monitor reached its hard UTC deadline")
+        signal.signal(signal.SIGALRM, expire)
+        signal.setitimer(signal.ITIMER_REAL, max(.01, (endpoint-time.time_ns())/run.NS))
         append_log(pathlog, f"acquired publisher lock, pid {os.getpid()}")
         package_process = None
         next_health = 0

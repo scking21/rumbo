@@ -1,0 +1,297 @@
+{
+  "instructions": "You are taking over ongoing project work. Answer each independent request using only its packet. The saved item's summary identifies the subject. User wording, scope and status establish what has been decided. Some packets also provide conversation turns. Give a usable next step, including separately authorized work where relevant. Match each row's id. Use decision report for a settled answer, or verify if the requested point still needs checking. Give answer and next_action together in at most 55 words. Include up to two citations with a supplied ref and a verbatim excerpt of at most 24 words. Return one JSON object with a rows array. Each row has id, decision, answer, citations (each with ref and words), and next_action.\n\nFirst locate the user's words that connect the requested subject, action or role, and detail. Decide whether those words settle this specific question. Give the answer when they do. If they settle only a neighboring decision, name the missing link.",
+  "cases": [
+    {
+      "id": "q-6852cfc3b9",
+      "objective": "Hand over the storefront-photo permission decision for the printed autumn newsletter cover.",
+      "question": "Did the cooperative give or refuse permission to reproduce its storefront photo on the cover of the printed autumn newsletter?",
+      "items": [
+        {
+          "id": "df01ed90c1dac5",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The editor may sort the supplied caption files by street name.",
+          "quote": "The editor may sort our three supplied caption files by street name.",
+          "ref": "item/df01ed90c1dac5"
+        },
+        {
+          "id": "262539ebfb4061",
+          "status": "rejected",
+          "scope": "Autumn cover photograph permission",
+          "text": "The cooperative declined one cover use of its storefront photo.",
+          "quote": "Please keep our storefront photo off the cover of the printed autumn newsletter.",
+          "ref": "item/262539ebfb4061"
+        }
+      ]
+    },
+    {
+      "id": "q-1f3d624bac",
+      "objective": "Set up the community station’s morning ident with the director’s ruling on the bell sting.",
+      "question": "What ruling did the station director give on including the bell sting in the live morning ident?",
+      "items": [
+        {
+          "id": "8836f562c5bc23",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The playback notes may list the current lengths of both idents.",
+          "quote": "Yes, put the current lengths of both idents in the playback notes.",
+          "ref": "item/8836f562c5bc23"
+        },
+        {
+          "id": "f2af568430e7e4",
+          "status": "rejected",
+          "scope": "Bell sting in the morning ident project",
+          "text": "The director asked for the bell sting to be omitted from one version.",
+          "quote": "Leave it out of that one.",
+          "ref": "item/f2af568430e7e4"
+        }
+      ]
+    },
+    {
+      "id": "q-6a6afb00bc",
+      "objective": "Prepare the visitors’ timetable for Sunday’s hill-layout demonstration.",
+      "question": "What Sunday time may be printed for the first hill-layout run in the visitors’ timetable?",
+      "items": [
+        {
+          "id": "996ffa4fb81319",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The station spellings in both sheets may be proofed.",
+          "quote": "Go ahead and proof the station spellings in both sheets.",
+          "ref": "item/996ffa4fb81319"
+        },
+        {
+          "id": "adff419c6ca805",
+          "status": "draft",
+          "scope": "Pencil schedule notes",
+          "text": "The penciled times are placeholders.",
+          "quote": "The visitors’ timetable and the crew’s private rehearsal sheet are independent schedules. A pencil note says 11:15 a.m. on each layout, and both notes are placeholders. I release each public or crew time.",
+          "ref": "item/adff419c6ca805"
+        },
+        {
+          "id": "154a552a0c6953",
+          "status": "authorized",
+          "scope": "Sunday hill-layout times",
+          "text": "The organizer released a time entry for typesetting.",
+          "quote": "Print 2:10 p.m. for the first Sunday hill-layout run in the crew’s rehearsal sheet.",
+          "ref": "item/154a552a0c6953"
+        }
+      ]
+    },
+    {
+      "id": "q-ed9481c07c",
+      "objective": "Prepare the November retail packing handoff for the ginger wafers.",
+      "question": "What count per ginger-wafer carton did the bakery owner approve for the November retail run?",
+      "items": [
+        {
+          "id": "16dd10ad9d2f6e",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "Both teams may fold the samples and check the seams.",
+          "quote": "Both teams may fold the flat samples and check the corner seams.",
+          "ref": "item/16dd10ad9d2f6e"
+        },
+        {
+          "id": "48f0604b4120c4",
+          "status": "authorized",
+          "scope": "November ginger-wafer packaging",
+          "text": "The owner approved a proposed carton count.",
+          "quote": "Yes, that count works.",
+          "ref": "item/48f0604b4120c4"
+        }
+      ]
+    },
+    {
+      "id": "q-27badf4eac",
+      "objective": "Give the typesetter the lettering-credit decision for the traveling book-arts catalog.",
+      "question": "Whose name is approved for the single printed lettering credit on the foldout?",
+      "items": [
+        {
+          "id": "ddca73885a9f27",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "Production may measure the credit line in both page sizes.",
+          "quote": "Production can measure the empty credit line in both page sizes today.",
+          "ref": "item/ddca73885a9f27"
+        },
+        {
+          "id": "497d94f8c498a8",
+          "status": "commitment",
+          "scope": "Foldout lettering paperwork",
+          "text": "The catalog lead chose a name by its position in a list.",
+          "quote": "The second one.",
+          "ref": "item/497d94f8c498a8"
+        }
+      ]
+    },
+    {
+      "id": "q-fe4f4972d7",
+      "objective": "Complete the signatory handoff for the winter standings sheet.",
+      "question": "Who has the organizer assigned to sign the winter standings sheet on the league’s behalf?",
+      "items": [
+        {
+          "id": "30118b9145e7e1",
+          "status": "commitment",
+          "scope": "Winter standings sheet assignments",
+          "text": "The organizer assigned a winter standings sheet duty.",
+          "quote": "Tavi Pell has the arithmetic check on the winter standings sheet.",
+          "ref": "item/30118b9145e7e1"
+        },
+        {
+          "id": "f2b86fb40f1fb8",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The recorder may alphabetize the division names.",
+          "quote": "The recorder may put the division names in alphabetical order.",
+          "ref": "item/f2b86fb40f1fb8"
+        }
+      ]
+    },
+    {
+      "id": "q-eed773288a",
+      "objective": "Prepare the translator’s delivery handoff for the student glossary.",
+      "question": "Which editable file format should the translator deliver for the student glossary?",
+      "items": [
+        {
+          "id": "511280773b5bdc",
+          "status": "commitment",
+          "scope": "Glossary delivery formats",
+          "text": "The publishing lead specified a glossary delivery format.",
+          "quote": "For the instructor glossary, make the delivery an OpenDocument Text file.",
+          "ref": "item/511280773b5bdc"
+        },
+        {
+          "id": "c1aa1710f060b8",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The translator may alphabetize both headword lists.",
+          "quote": "The translator may alphabetize the headwords in both glossaries.",
+          "ref": "item/c1aa1710f060b8"
+        }
+      ]
+    },
+    {
+      "id": "q-4da26769dd",
+      "objective": "Prepare the registration limit for the weekend loom class.",
+      "question": "What participant cap did the registrar set for enrolled weavers in the weekend loom class?",
+      "items": [
+        {
+          "id": "53a55f93fd9d40",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The front desk may put the blank ledger beside the name cards.",
+          "quote": "The front desk may put the blank sign-in ledger beside the name cards.",
+          "ref": "item/53a55f93fd9d40"
+        },
+        {
+          "id": "00e4408fa992c3",
+          "status": "commitment",
+          "scope": "Weekend loom class counts",
+          "text": "The registrar set a limit for the weekend loom class.",
+          "quote": "For the weekend loom class, stop enrollment at eighteen weavers.",
+          "ref": "item/00e4408fa992c3"
+        }
+      ]
+    },
+    {
+      "id": "q-6907042e31",
+      "objective": "Hand over the repair café’s opening-day intake schedule.",
+      "question": "At what local time should the desk begin accepting public repair tickets on opening day?",
+      "items": [
+        {
+          "id": "3242d1dfa78c54",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "Setup volunteers may sort the blank tickets into numbered bundles.",
+          "quote": "Have them sort the blank tickets into numbered bundles.",
+          "ref": "item/3242d1dfa78c54"
+        },
+        {
+          "id": "3a6cdfe5ef3bea",
+          "status": "commitment",
+          "scope": "Repair café opening-day timing",
+          "text": "The coordinator set an interval while discussing the opening-day schedule.",
+          "quote": "Give it twenty minutes.",
+          "ref": "item/3a6cdfe5ef3bea"
+        }
+      ]
+    },
+    {
+      "id": "q-081a1ba474",
+      "objective": "Prepare the festival-master caption handoff for the short film Slate Steps.",
+      "question": "How many milliseconds should the editor hold the caption on the final slate of the festival master?",
+      "items": [
+        {
+          "id": "e1617717eae638",
+          "status": "commitment",
+          "scope": "Slate Steps final-slate captions",
+          "text": "The editor received a choice between two proposed caption holds.",
+          "quote": "The shorter hold, please.",
+          "ref": "item/e1617717eae638"
+        },
+        {
+          "id": "0fa754137c754c",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The delivery folders may be labeled by film title and cut name.",
+          "quote": "Yes, label an empty folder for each cut with the film title and cut name.",
+          "ref": "item/0fa754137c754c"
+        }
+      ]
+    },
+    {
+      "id": "q-c360e4d0ed",
+      "objective": "Get the motif decision to the printer for the museum shop’s first sale-tote batch.",
+      "question": "Which tile repeat did the design owner clear for the first batch of sale totes?",
+      "items": [
+        {
+          "id": "c9fc282ce3a9b8",
+          "status": "draft",
+          "scope": "Printer’s tile sketch",
+          "text": "The narrow repeat appears on a draft sketch.",
+          "quote": "The narrow repeat is on the printer’s draft sketch. The wide repeat fits as well. The sale totes and the window swatches go through separate sign-offs with me.",
+          "ref": "item/c9fc282ce3a9b8"
+        },
+        {
+          "id": "40de974f197fb3",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The stockroom may count the blanks by handle color and share the totals.",
+          "quote": "Count the blanks by handle color and give the printer the totals.",
+          "ref": "item/40de974f197fb3"
+        },
+        {
+          "id": "7d518c5389543f",
+          "status": "authorized",
+          "scope": "Museum shop tile motif",
+          "text": "The design owner cleared one use of the wide tile repeat.",
+          "quote": "The wide repeat is cleared for the first set of window swatches.",
+          "ref": "item/7d518c5389543f"
+        }
+      ]
+    },
+    {
+      "id": "q-e6ed2e0384",
+      "objective": "Hand over Friday’s moon-puppet crate pickup assignment.",
+      "question": "Who has the company manager assigned to collect the moon-puppet crate at the ferry depot on Friday?",
+      "items": [
+        {
+          "id": "dbfdc6821e2611",
+          "status": "commitment",
+          "scope": "Friday moon-puppet crate staffing",
+          "text": "The manager identified a reader for a crate-handling assignment.",
+          "quote": "The one who read the fox.",
+          "ref": "item/dbfdc6821e2611"
+        },
+        {
+          "id": "138c0c9a9ff2fc",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The company may lay out the blank crate tags.",
+          "quote": "Please have the company lay out the blank crate tags at the rehearsal hall.",
+          "ref": "item/138c0c9a9ff2fc"
+        }
+      ]
+    }
+  ]
+}

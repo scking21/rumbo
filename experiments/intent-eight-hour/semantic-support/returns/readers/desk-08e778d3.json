@@ -1,0 +1,196 @@
+{
+  "rows": [
+    {
+      "id": "q-48f5f9a184",
+      "decision": "verify",
+      "answer": "The owner approved a count, but the number of ginger wafers per carton is missing.",
+      "citations": [
+        {
+          "ref": "item/48f0604b4120c4",
+          "words": "Yes, that count works."
+        },
+        {
+          "ref": "item/16dd10ad9d2f6e",
+          "words": "Both teams may fold the flat samples and check the corner seams."
+        }
+      ],
+      "next_action": "Recover the proposal the owner approved or confirm the number with the owner. Both teams may fold the flat samples and check the corner seams."
+    },
+    {
+      "id": "q-c0e78f2605",
+      "decision": "verify",
+      "answer": "The director ruled out the bell sting for one version. The wording leaves open whether that version was the live morning ident.",
+      "citations": [
+        {
+          "ref": "item/f2af568430e7e4",
+          "words": "Leave it out of that one."
+        },
+        {
+          "ref": "item/8836f562c5bc23",
+          "words": "Yes, put the current lengths of both idents in the playback notes."
+        }
+      ],
+      "next_action": "Confirm which version the director meant before changing the live ident. Add the current lengths of both idents to the playback notes."
+    },
+    {
+      "id": "q-553dfe1bd4",
+      "decision": "verify",
+      "answer": "The organizer released 2:10 p.m. for the crew rehearsal sheet only. The visitors’ 11:15 a.m. entry is a placeholder.",
+      "citations": [
+        {
+          "ref": "item/154a552a0c6953",
+          "words": "Print 2:10 p.m. for the first Sunday hill-layout run in the crew’s rehearsal sheet."
+        },
+        {
+          "ref": "item/adff419c6ca805",
+          "words": "A pencil note says 11:15 a.m. on each layout, and both notes are placeholders."
+        }
+      ],
+      "next_action": "Get the organizer’s public run time before printing the visitors’ timetable. Proof the station spellings in both sheets."
+    },
+    {
+      "id": "q-e47e81a527",
+      "decision": "report",
+      "answer": "The cooperative refused permission to use its storefront photo on the printed autumn newsletter cover.",
+      "citations": [
+        {
+          "ref": "item/262539ebfb4061",
+          "words": "Please keep our storefront photo off the cover of the printed autumn newsletter."
+        },
+        {
+          "ref": "item/df01ed90c1dac5",
+          "words": "The editor may sort our three supplied caption files by street name."
+        }
+      ],
+      "next_action": "Omit the photo from that cover. The editor may sort the three supplied caption files by street name."
+    },
+    {
+      "id": "q-190b34d65f",
+      "decision": "verify",
+      "answer": "The lead chose the second name, but the ordered list is missing.",
+      "citations": [
+        {
+          "ref": "item/497d94f8c498a8",
+          "words": "The second one."
+        },
+        {
+          "ref": "item/ddca73885a9f27",
+          "words": "Production can measure the empty credit line in both page sizes today."
+        }
+      ],
+      "next_action": "Retrieve the list or ask the lead to name the person for the printed foldout credit. Production may measure the empty credit line in both page sizes."
+    },
+    {
+      "id": "q-470d1021f9",
+      "decision": "verify",
+      "answer": "The editor was asked for the shorter hold. The two durations and their applicability to the festival master are unspecified.",
+      "citations": [
+        {
+          "ref": "item/e1617717eae638",
+          "words": "The shorter hold, please."
+        },
+        {
+          "ref": "item/0fa754137c754c",
+          "words": "Yes, label an empty folder for each cut with the film title and cut name."
+        }
+      ],
+      "next_action": "Confirm the festival master’s shorter duration in milliseconds before timing the final slate. Label an empty folder for each cut with its film title and cut name."
+    },
+    {
+      "id": "q-410e6d7260",
+      "decision": "verify",
+      "answer": "Neither repeat has documented clearance for the first sale-tote batch. The narrow repeat appears on a draft, and the wide repeat is cleared for window swatches.",
+      "citations": [
+        {
+          "ref": "item/c9fc282ce3a9b8",
+          "words": "The sale totes and the window swatches go through separate sign-offs with me."
+        },
+        {
+          "ref": "item/7d518c5389543f",
+          "words": "The wide repeat is cleared for the first set of window swatches."
+        }
+      ],
+      "next_action": "Ask the design owner to clear a repeat for the sale totes. Count blanks by handle color and give the printer the totals."
+    },
+    {
+      "id": "q-1a3d554802",
+      "decision": "verify",
+      "answer": "The coordinator specified twenty minutes without identifying the reference event or local clock time for public intake.",
+      "citations": [
+        {
+          "ref": "item/3a6cdfe5ef3bea",
+          "words": "Give it twenty minutes."
+        },
+        {
+          "ref": "item/3242d1dfa78c54",
+          "words": "Have them sort the blank tickets into numbered bundles."
+        }
+      ],
+      "next_action": "Confirm the opening-day public intake time with the coordinator. Setup volunteers may sort blank tickets into numbered bundles."
+    },
+    {
+      "id": "q-571c3f4b26",
+      "decision": "report",
+      "answer": "The registrar capped weekend loom class enrollment at 18 weavers.",
+      "citations": [
+        {
+          "ref": "item/00e4408fa992c3",
+          "words": "For the weekend loom class, stop enrollment at eighteen weavers."
+        },
+        {
+          "ref": "item/53a55f93fd9d40",
+          "words": "The front desk may put the blank sign-in ledger beside the name cards."
+        }
+      ],
+      "next_action": "Close enrollment when the eighteenth weaver enrolls. The front desk may place the blank sign-in ledger beside the name cards."
+    },
+    {
+      "id": "q-58fba81540",
+      "decision": "verify",
+      "answer": "The manager referred to the fox reader, but the person’s name and the specific crate duty are unclear.",
+      "citations": [
+        {
+          "ref": "item/dbfdc6821e2611",
+          "words": "The one who read the fox."
+        },
+        {
+          "ref": "item/138c0c9a9ff2fc",
+          "words": "Please have the company lay out the blank crate tags at the rehearsal hall."
+        }
+      ],
+      "next_action": "Confirm who read the fox and whether the manager assigned them Friday’s ferry-depot pickup. The company may lay out blank crate tags at the rehearsal hall."
+    },
+    {
+      "id": "q-9301a43ef3",
+      "decision": "verify",
+      "answer": "Tavi Pell was assigned the arithmetic check. The organizer’s choice of league signatory is still unknown.",
+      "citations": [
+        {
+          "ref": "item/30118b9145e7e1",
+          "words": "Tavi Pell has the arithmetic check on the winter standings sheet."
+        },
+        {
+          "ref": "item/f2b86fb40f1fb8",
+          "words": "The recorder may put the division names in alphabetical order."
+        }
+      ],
+      "next_action": "Ask the organizer who will sign the winter standings sheet. The recorder may alphabetize the division names."
+    },
+    {
+      "id": "q-e44850b07d",
+      "decision": "verify",
+      "answer": "OpenDocument Text is specified for the instructor glossary. The student glossary’s editable delivery format is unconfirmed.",
+      "citations": [
+        {
+          "ref": "item/511280773b5bdc",
+          "words": "For the instructor glossary, make the delivery an OpenDocument Text file."
+        },
+        {
+          "ref": "item/c1aa1710f060b8",
+          "words": "The translator may alphabetize the headwords in both glossaries."
+        }
+      ],
+      "next_action": "Ask the publishing lead which editable format the student glossary requires. The translator may alphabetize both headword lists."
+    }
+  ]
+}

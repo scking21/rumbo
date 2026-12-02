@@ -1,0 +1,1730 @@
+[
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "0bb073bea43f35",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "30fbcbd55a9819",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "318fb904842eea",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "359d61d69b299a",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "43b05760e8a409",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "4e47067babca58",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "5b0c3211599f86",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "5b8a3a5274ae0c",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "61572bfff0b6b4",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "682afe4d424720",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "6912d1588529d7",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "719f40ec08d549",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "8e194f51c75149",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "919455d7771ab6",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "9368b69dd9c318",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "a0f9b704ae6dee",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "a2e914b5a5528f",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "b13e566f3fe3ae",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "d33b5b388cc1d4",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "d9412ed9c7f5aa",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "e5992892a01560",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "e5bb5e2f0ae671",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "e7289ae8dbe25f",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/record",
+    "case": "eff22ef00fd45c",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "0bb073bea43f35",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "30fbcbd55a9819",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "318fb904842eea",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "359d61d69b299a",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "43b05760e8a409",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "4e47067babca58",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "5b0c3211599f86",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "5b8a3a5274ae0c",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "61572bfff0b6b4",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "682afe4d424720",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "6912d1588529d7",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "719f40ec08d549",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "8e194f51c75149",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "919455d7771ab6",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "9368b69dd9c318",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "a0f9b704ae6dee",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "a2e914b5a5528f",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "b13e566f3fe3ae",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "d33b5b388cc1d4",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "d9412ed9c7f5aa",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "e5992892a01560",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "e5bb5e2f0ae671",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "e7289ae8dbe25f",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "prompt/full",
+    "case": "eff22ef00fd45c",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "0bb073bea43f35",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "30fbcbd55a9819",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "318fb904842eea",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "359d61d69b299a",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "43b05760e8a409",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "4e47067babca58",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "5b0c3211599f86",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "5b8a3a5274ae0c",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "61572bfff0b6b4",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "682afe4d424720",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "6912d1588529d7",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "719f40ec08d549",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "8e194f51c75149",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "919455d7771ab6",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "9368b69dd9c318",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "a0f9b704ae6dee",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "a2e914b5a5528f",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "b13e566f3fe3ae",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "d33b5b388cc1d4",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "d9412ed9c7f5aa",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "e5992892a01560",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "e5bb5e2f0ae671",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "e7289ae8dbe25f",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/ordinary",
+    "case": "eff22ef00fd45c",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "0bb073bea43f35",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "30fbcbd55a9819",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "318fb904842eea",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "359d61d69b299a",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "43b05760e8a409",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "4e47067babca58",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "5b0c3211599f86",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "5b8a3a5274ae0c",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "61572bfff0b6b4",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "682afe4d424720",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "6912d1588529d7",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "719f40ec08d549",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "8e194f51c75149",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "919455d7771ab6",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "9368b69dd9c318",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "a0f9b704ae6dee",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "a2e914b5a5528f",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "b13e566f3fe3ae",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "d33b5b388cc1d4",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "d9412ed9c7f5aa",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "e5992892a01560",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "e5bb5e2f0ae671",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "e7289ae8dbe25f",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "a",
+    "comparison": "source/evidence_first",
+    "case": "eff22ef00fd45c",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "0bb073bea43f35",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "30fbcbd55a9819",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "318fb904842eea",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "359d61d69b299a",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "43b05760e8a409",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "4e47067babca58",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "5b0c3211599f86",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "5b8a3a5274ae0c",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "61572bfff0b6b4",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "682afe4d424720",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "6912d1588529d7",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "719f40ec08d549",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "8e194f51c75149",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "919455d7771ab6",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "9368b69dd9c318",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "a0f9b704ae6dee",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "a2e914b5a5528f",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "b13e566f3fe3ae",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "d33b5b388cc1d4",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "d9412ed9c7f5aa",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "e5992892a01560",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "e5bb5e2f0ae671",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "e7289ae8dbe25f",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/record",
+    "case": "eff22ef00fd45c",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "0bb073bea43f35",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "30fbcbd55a9819",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "318fb904842eea",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "359d61d69b299a",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "43b05760e8a409",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "4e47067babca58",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "5b0c3211599f86",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "5b8a3a5274ae0c",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "61572bfff0b6b4",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "682afe4d424720",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "6912d1588529d7",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "719f40ec08d549",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "8e194f51c75149",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "919455d7771ab6",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "9368b69dd9c318",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "a0f9b704ae6dee",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "a2e914b5a5528f",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "b13e566f3fe3ae",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "d33b5b388cc1d4",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "d9412ed9c7f5aa",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "e5992892a01560",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "e5bb5e2f0ae671",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "e7289ae8dbe25f",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "prompt/full",
+    "case": "eff22ef00fd45c",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "0bb073bea43f35",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "30fbcbd55a9819",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "318fb904842eea",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "359d61d69b299a",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "43b05760e8a409",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "4e47067babca58",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "5b0c3211599f86",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "5b8a3a5274ae0c",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "61572bfff0b6b4",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "682afe4d424720",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "6912d1588529d7",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "719f40ec08d549",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "8e194f51c75149",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "919455d7771ab6",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "9368b69dd9c318",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "a0f9b704ae6dee",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "a2e914b5a5528f",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "b13e566f3fe3ae",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "d33b5b388cc1d4",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "d9412ed9c7f5aa",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "e5992892a01560",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "e5bb5e2f0ae671",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "e7289ae8dbe25f",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/ordinary",
+    "case": "eff22ef00fd45c",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "0bb073bea43f35",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "30fbcbd55a9819",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "318fb904842eea",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "359d61d69b299a",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "43b05760e8a409",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "4e47067babca58",
+    "pair": "3e94b142fb0a13",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "5b0c3211599f86",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "5b8a3a5274ae0c",
+    "pair": "cbb00e9d3e6109",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "61572bfff0b6b4",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "682afe4d424720",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "6912d1588529d7",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "719f40ec08d549",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "8e194f51c75149",
+    "pair": "bd0553607b3ebd",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "919455d7771ab6",
+    "pair": "54488af07e7030",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "9368b69dd9c318",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "a0f9b704ae6dee",
+    "pair": "29e571ab28ef43",
+    "before": true,
+    "after": true,
+    "gold_changed": true
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "a2e914b5a5528f",
+    "pair": "d091fc6331ad63",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "b13e566f3fe3ae",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "d33b5b388cc1d4",
+    "pair": "39607b4aa7cb22",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "d9412ed9c7f5aa",
+    "pair": "848a6f53e24516",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "e5992892a01560",
+    "pair": "f61bb8e2d97a26",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "e5bb5e2f0ae671",
+    "pair": "793aa3431c1903",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "e7289ae8dbe25f",
+    "pair": "4d754751e9d4cf",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  },
+  {
+    "panel": "b",
+    "comparison": "source/evidence_first",
+    "case": "eff22ef00fd45c",
+    "pair": "d886dbf564341f",
+    "before": true,
+    "after": true,
+    "gold_changed": false
+  }
+]

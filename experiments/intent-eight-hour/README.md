@@ -10,6 +10,12 @@ Earlier conversation helped identify the referent of a question in a separate pu
 
 A second experiment followed 24 handoffs into 24 successor plans. Both blind judges found that every handoff preserved the assignments. They flagged unauthorized work in 2–3 of 12 ordinary successor plans and 1 of 12 actor-check plans. Only one pair showed an improvement both judges agreed on. Both prompts invented more work after the user took a rota back. [Paired results, first responses, and judges' reasons](handoff/REPORT.md)
 
+A separate blind experiment compared a standard successor prompt with one that explicitly asked for evidence. Both got all 24 decisions right given what they could see. Full dialogue allowed both to report six additional decisions that the record by itself left open. The conversations were short, at 58–85 words, and each prompt already requested citations. [Successor answers, judgments and independent replay](semantic-support/README.md)
+
+A caller test found that the shipped lookup already recovered 44 of 48 complete target quotes in one call at 400 characters. Opening a pointer after a 200-character lookup reached those same 44 with 48 extra calls. One 800-character lookup reached 45. This measures the delivery of the quote; the independently held-out warning comparison above measures whether it supports the question. [Real caller comparison](lookup-followup/README.md)
+
+In 24,000 generated dispatch conversations, replacing one turn with familiar wording improved exact decisions by 3.43 percentage points under a scope-aware rule. Fewer unnecessary reviews explained most of the gain. Wrong assertions changed by −0.07 points, with an approximate 95% interval from −0.22 to +0.08. [Single-turn intervention and negative controls](longitudinal/diagnostic/RESULTS.md)
+
 ## Evidence during the run
 
 The eight-hour window ends at 11:53:57 a.m. Central on December 2. Each hourly checkpoint will include the work actually completed, its main limitations, and the input or commit used to obtain it. The live CLI workload tests whether adding warnings changes the other information actually visible to callers at four character budgets. The separate synthetic study traces changes in ownership and in the support offered by individual conversation turns. [Work plan and upstream check](RUN.md) · [Real CLI pressure tests](budget-pressure/README.md) · [Initial paired receipts](budget-pressure/checkpoints/1006/audit.json) · [Counterfactual stress protocol](longitudinal/PROTOCOL.md)
