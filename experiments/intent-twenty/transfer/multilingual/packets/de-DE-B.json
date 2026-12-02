@@ -1,0 +1,63 @@
+{
+  "instructions": "For each utterance choose exactly one action label from the catalog. Return a JSON array of 12 objects, each with the given id and your selected label under 'intent'.",
+  "catalog": {
+    "alarm_query": "Ask about an alarm that is set.",
+    "alarm_remove": "Cancel or delete an alarm.",
+    "alarm_set": "Set or change an alarm or wake-up time.",
+    "calendar_query": "Ask about scheduled events, appointments or reminders.",
+    "calendar_remove": "Cancel a scheduled event, appointment or reminder.",
+    "calendar_set": "Schedule an event, appointment or reminder.",
+    "datetime_convert": "Convert a date or time between places or time zones.",
+    "datetime_query": "Ask about a time, day or date."
+  },
+  "items": [
+    {
+      "id": "df9bde95a3d0",
+      "utterance": "setze mit mona eine termin erinnerung am dienstag"
+    },
+    {
+      "id": "0d9065c27ea4",
+      "utterance": "wenn es sonnenaufgang in stockholm ist wie spät ist es dann in nürnberg"
+    },
+    {
+      "id": "bf8cefdf5bcc",
+      "utterance": "weck mich morgen nicht auf"
+    },
+    {
+      "id": "f24e6248232a",
+      "utterance": "bitte liste alle meine wecker auf"
+    },
+    {
+      "id": "2bfbb3706348",
+      "utterance": "was ist der plan für heute"
+    },
+    {
+      "id": "b6b004ff3d0f",
+      "utterance": "pünktlich zum kauf eines geschenks für die hochzeit erinnern"
+    },
+    {
+      "id": "0a7913eac891",
+      "utterance": "lösche aus meinem kalender die termine am neunzehnten"
+    },
+    {
+      "id": "9b2c3dd496b6",
+      "utterance": "olly sage mir die zeit in g. m. t. plus fünf"
+    },
+    {
+      "id": "2218bd10e28a",
+      "utterance": "lösche das nächste ereignis heute"
+    },
+    {
+      "id": "6218bd137ecf",
+      "utterance": "neuer wecker für sechs uhr"
+    },
+    {
+      "id": "9132fbb1db5a",
+      "utterance": "aktuelle zeit in c.p.t."
+    },
+    {
+      "id": "26a67e43dd5c",
+      "utterance": "was ist das datum der wintersonnenwende in zwei jahren ab jetzt"
+    }
+  ]
+}

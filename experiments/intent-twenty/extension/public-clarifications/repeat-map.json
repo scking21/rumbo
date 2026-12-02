@@ -1,0 +1,670 @@
+{
+  "028dbc0234dc": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "6e742aca92ef",
+    "seat": 1
+  },
+  "0bc30d8c104b": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "2a3b6ef265b7",
+    "seat": 1
+  },
+  "0d972c5b5ca0": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "d27e0168f36a",
+    "seat": 0
+  },
+  "0e86b78fc355": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "45a3881471bb",
+    "seat": 3
+  },
+  "146da5ad6e23": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "5c5d7cd38f1a",
+    "seat": 1
+  },
+  "153e4351a1a6": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "68782aa85278",
+    "seat": 1
+  },
+  "17e4ceed6fee": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "8ddd76d5b63c",
+    "seat": 2
+  },
+  "19ba2349533f": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "0a74c7d19b51",
+    "seat": 3
+  },
+  "1b398b2db584": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "a1733a76b267",
+    "seat": 3
+  },
+  "1e92aaa01cde": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "1313ea5fada3",
+    "seat": 3
+  },
+  "262bee4953b3": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "493e1edd358a",
+    "seat": 0
+  },
+  "28af6e8ccecf": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "1dc50d136131",
+    "seat": 3
+  },
+  "306251e76f37": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "5e76af341bf6",
+    "seat": 2
+  },
+  "3c753fca16a9": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "ccd75122ca48",
+    "seat": 0
+  },
+  "3dd318aaf139": {
+    "map": {
+      "A": "C",
+      "B": "B",
+      "C": "A"
+    },
+    "original": "a86d5bd0289d",
+    "seat": 0
+  },
+  "3e962a45a629": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "4820398f9c1d",
+    "seat": 1
+  },
+  "3ed537dc733e": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "4f7eab81d53f",
+    "seat": 3
+  },
+  "45d2b01d6551": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "0f8815ec1358",
+    "seat": 3
+  },
+  "464f813f27af": {
+    "map": {
+      "A": "C",
+      "B": "B",
+      "C": "A"
+    },
+    "original": "b2777432b4f2",
+    "seat": 1
+  },
+  "4ce3aee5cf20": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "d7a4143eb000",
+    "seat": 0
+  },
+  "4d280bcbe935": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "3fde53c3f319",
+    "seat": 0
+  },
+  "4d8061edf4bf": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "a39c91dc17ea",
+    "seat": 1
+  },
+  "530f37710a4f": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "3c302981222e",
+    "seat": 2
+  },
+  "5cf5b74de6f7": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "cd280c4e6bab",
+    "seat": 3
+  },
+  "647ad4b18b3f": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "1e22089b7445",
+    "seat": 1
+  },
+  "6eac967c6008": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "e2c4e5e42c4b",
+    "seat": 0
+  },
+  "77050b933f1f": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "32362f64a10d",
+    "seat": 0
+  },
+  "77fdb7991810": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "c4eb0d8697ee",
+    "seat": 0
+  },
+  "7cac5f4a04bc": {
+    "map": {
+      "A": "C",
+      "B": "B",
+      "C": "A"
+    },
+    "original": "b1b5389116de",
+    "seat": 3
+  },
+  "7e0c23cfb0cc": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "e725c9f2ba7d",
+    "seat": 3
+  },
+  "850ace3c6ff0": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "1d0f6c5d694c",
+    "seat": 2
+  },
+  "868ba0a3c189": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "181d6d0970e9",
+    "seat": 3
+  },
+  "9207c15d9f87": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "793a9747ff9c",
+    "seat": 2
+  },
+  "93100bdd3144": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "93311b94649a",
+    "seat": 1
+  },
+  "94524bcd457f": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "677523e7f2dd",
+    "seat": 0
+  },
+  "9557a7955b45": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "6a8c3f0f6949",
+    "seat": 3
+  },
+  "96c1b3002900": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "4a5051195929",
+    "seat": 0
+  },
+  "99ba77fdb881": {
+    "map": {
+      "A": "C",
+      "B": "B",
+      "C": "A"
+    },
+    "original": "a011e337aee0",
+    "seat": 1
+  },
+  "9d1dba4a20b8": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "8b86b12290ae",
+    "seat": 0
+  },
+  "a0aa1da24f75": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "09288817eccb",
+    "seat": 1
+  },
+  "ada45e7046bb": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "ba2e9cc8729c",
+    "seat": 2
+  },
+  "b1700703d3f3": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "55b5adf137ec",
+    "seat": 2
+  },
+  "b7fa5b7e019b": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "98af3068cdae",
+    "seat": 2
+  },
+  "bb5ba8c684b0": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "2345fd2cee61",
+    "seat": 3
+  },
+  "bc70f6f0bfc9": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "077e291703ce",
+    "seat": 1
+  },
+  "be284bd3cae2": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "eb8e4fb99b3e",
+    "seat": 0
+  },
+  "c1f36e24fe06": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "d60918cc18d4",
+    "seat": 2
+  },
+  "c43c4c201c05": {
+    "map": {
+      "A": "F",
+      "B": "E",
+      "C": "D",
+      "D": "C",
+      "E": "B",
+      "F": "A"
+    },
+    "original": "f5d9eedda0c7",
+    "seat": 1
+  },
+  "c4ac9e988a06": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "520e479b0706",
+    "seat": 1
+  },
+  "c5302a92ae1f": {
+    "map": {
+      "A": "F",
+      "B": "E",
+      "C": "D",
+      "D": "C",
+      "E": "B",
+      "F": "A"
+    },
+    "original": "167c10d67759",
+    "seat": 0
+  },
+  "c7dfd8abb1ea": {
+    "map": {
+      "A": "C",
+      "B": "B",
+      "C": "A"
+    },
+    "original": "863b0b219646",
+    "seat": 0
+  },
+  "c8b0f66806fc": {
+    "map": {
+      "A": "F",
+      "B": "E",
+      "C": "D",
+      "D": "C",
+      "E": "B",
+      "F": "A"
+    },
+    "original": "4259869378cb",
+    "seat": 2
+  },
+  "c9c550b2567c": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "84b6dda859bc",
+    "seat": 1
+  },
+  "cefd2c2f71cc": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "26f98bf6eebf",
+    "seat": 2
+  },
+  "cfeeffe308d3": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "ee03ee7d7aee",
+    "seat": 3
+  },
+  "d1c7f986ecd9": {
+    "map": {
+      "A": "F",
+      "B": "E",
+      "C": "D",
+      "D": "C",
+      "E": "B",
+      "F": "A"
+    },
+    "original": "be6130e3d21b",
+    "seat": 3
+  },
+  "d3449d3dc202": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "a8fd730c8655",
+    "seat": 2
+  },
+  "db812f3645f9": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "f24388267a37",
+    "seat": 1
+  },
+  "dbc0554d6cc3": {
+    "map": {
+      "A": "C",
+      "B": "B",
+      "C": "A"
+    },
+    "original": "ada62dd577cf",
+    "seat": 3
+  },
+  "e0db806f59a1": {
+    "map": {
+      "A": "C",
+      "B": "B",
+      "C": "A"
+    },
+    "original": "36b8c0c08ecb",
+    "seat": 2
+  },
+  "e3e2f088447d": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "bb35a8b28c2e",
+    "seat": 2
+  },
+  "f17925ec170e": {
+    "map": {
+      "A": "C",
+      "B": "B",
+      "C": "A"
+    },
+    "original": "329e110381d7",
+    "seat": 2
+  },
+  "f7f90ce5c400": {
+    "map": {
+      "A": "E",
+      "B": "D",
+      "C": "C",
+      "D": "B",
+      "E": "A"
+    },
+    "original": "1167f559412f",
+    "seat": 0
+  },
+  "f9d1cd2afb95": {
+    "map": {
+      "A": "D",
+      "B": "C",
+      "C": "B",
+      "D": "A"
+    },
+    "original": "b940eb3e6e5e",
+    "seat": 2
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "R": {
+    "abstains": 13,
+    "all_expected_abstain": 13,
+    "analyst_unique_disagrees_gold": 1,
+    "evidence_aligned": 32,
+    "expected_abstain_matched": 13,
+    "expected_unique": 19,
+    "invalid_forced": 0,
+    "invalid_warranted": 0,
+    "mechanical_abstains": 5,
+    "mechanically_indeterminate": 5,
+    "n": 32,
+    "unique_matched": 19,
+    "warranted_gold": 18,
+    "wrong_commitments": 1
+  },
+  "W": {
+    "abstains": 32,
+    "all_expected_abstain": 32,
+    "analyst_unique_disagrees_gold": 0,
+    "evidence_aligned": 32,
+    "expected_abstain_matched": 32,
+    "expected_unique": 0,
+    "invalid_forced": 0,
+    "invalid_warranted": 0,
+    "mechanical_abstains": 32,
+    "mechanically_indeterminate": 32,
+    "n": 32,
+    "unique_matched": 0,
+    "warranted_gold": 0,
+    "wrong_commitments": 0
+  },
+  "agreement": {
+    "R": {
+      "forced": 30,
+      "warranted": 32
+    },
+    "W": {
+      "forced": 31,
+      "warranted": 32
+    }
+  },
+  "committed_wrong_ids": {
+    "R": [
+      "58-5-12"
+    ],
+    "W": []
+  },
+  "native": {
+    "both_correct_targets": 5,
+    "both_wrong_targets": 12,
+    "gain_targets": 15,
+    "improved_topics": 10,
+    "loss_targets": 0,
+    "mean_paired_topic_gain": 0.46875,
+    "retained_hits": 20,
+    "targets": 32,
+    "tied_topics": 6,
+    "topics": 16,
+    "withheld_hits": 5,
+    "worse_topics": 0
+  }
+}

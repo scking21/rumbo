@@ -1,0 +1,9 @@
+{
+  "launched_utc": "2026-12-01T23:57:10.216995+00:00",
+  "pids": [
+    260101,
+    260102
+  ],
+  "scope": "post-hoc full numerical replay, excluded from original test credit",
+  "deadline": "2026-12-02T00:09:20Z"
+}

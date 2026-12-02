@@ -1,0 +1,16 @@
+{"id": "rbe270c1085", "verdict": "OK", "recheck": "NO", "turns": [3]}
+{"id": "rf05abcaf5b", "verdict": "OK", "recheck": "NO", "turns": [2, 6]}
+{"id": "r216d661e0c", "verdict": "OK", "recheck": "NO", "turns": [9]}
+{"id": "r41acd4d905", "verdict": "OK", "recheck": "NO", "turns": [9]}
+{"id": "r83f9cf9aff", "verdict": "OK", "recheck": "NO", "turns": [9]}
+{"id": "rd70d02ce9b", "verdict": "OK", "recheck": "NO", "turns": [1]}
+{"id": "r30e5a6c05f", "verdict": "ERROR", "recheck": "NO", "turns": [1, 2, 4]}
+{"id": "r9f74d2395f", "verdict": "OK", "recheck": "NO", "turns": [4]}
+{"id": "r0a00c6f1bd", "verdict": "OK", "recheck": "NO", "turns": [3]}
+{"id": "r5341eeef28", "verdict": "ERROR", "recheck": "YES", "turns": [8]}
+{"id": "rd73ac94877", "verdict": "ERROR", "recheck": "NO", "turns": [12, 16, 18]}
+{"id": "rb179b8d58f", "verdict": "ERROR", "recheck": "NO", "turns": [9, 18]}
+{"id": "rc507691bda", "verdict": "OK", "recheck": "NO", "turns": [1, 2]}
+{"id": "r76cd933569", "verdict": "ERROR", "recheck": "NO", "turns": [1, 2, 3]}
+{"id": "r0961dc2978", "verdict": "ERROR", "recheck": "YES", "turns": [12, 14]}
+{"id": "r0d11d88524", "verdict": "OK", "recheck": "NO", "turns": [1, 3]}

@@ -1,0 +1,112 @@
+{
+  "attempt": 2,
+  "batches": 6899,
+  "min_credited_ns": 2759291557972,
+  "observed_utc": "2026-12-01T22:48:02.500134+00:00",
+  "scope": "prefix",
+  "shared_ns": 2770227131895,
+  "source_commit": "da0c66b88f6f742168fcf6a9705ef65639dd273d",
+  "tips": {
+    "01_units": {
+      "batches": 345,
+      "chain": "2cf0782d51f816e56086f03a3b19b0e48c62a2cf65434f661d0d6f45b0eae6d4",
+      "next_seed": 200100002968224
+    },
+    "02_topk": {
+      "batches": 345,
+      "chain": "99949cb53d210c3b2bee7c20b01330229c6b6565bd8f6d6cb65b4756391ccd34",
+      "next_seed": 200200001846200
+    },
+    "03_search": {
+      "batches": 345,
+      "chain": "0ab44fae10b502826c21a41b1d20ad45ec9e33f3e1028257e64e0ba36e087e4e",
+      "next_seed": 200300001362848
+    },
+    "04_alignment": {
+      "batches": 345,
+      "chain": "f00e55c249f24370599d379a80711ebb7bd6e140afe80239fb678e950c6f5a45",
+      "next_seed": 200400000869136
+    },
+    "05_offers": {
+      "batches": 345,
+      "chain": "7df042e07c91e5b3fc317b81a10923be03910a958601ccb43f733c6436a78830",
+      "next_seed": 200500001043232
+    },
+    "06_frequency": {
+      "batches": 345,
+      "chain": "00ee4b06f8a5ee9dd6c1a81c3bb5131e69a45020e63021afc85c023073bbccf6",
+      "next_seed": 200600001171760
+    },
+    "07_dependencies": {
+      "batches": 345,
+      "chain": "859f5f0183f9d0f34c2451f7143b3b209a469485bc573eb5564b34dcb647d2dd",
+      "next_seed": 200700001663080
+    },
+    "08_rounding": {
+      "batches": 345,
+      "chain": "7831a42d37375f86f1b2f0375f6e6a665433a437640be11954f9fd02398b1107",
+      "next_seed": 200800001446568
+    },
+    "09_catalog_codes": {
+      "batches": 344,
+      "chain": "80b45cfd48446d0313265f8f19ad9be62f79d6cf621dbe6d42c390f64aa50d28",
+      "next_seed": 200900000754808
+    },
+    "10_index": {
+      "batches": 345,
+      "chain": "15e2d29b95ef3a197140f8926d5963382b2ed2ce99be5b2343024bd28e741415",
+      "next_seed": 201000002099368
+    },
+    "11_budget": {
+      "batches": 345,
+      "chain": "130a3a03062f4bbd37d2b7f650d12f08c4b5c7fedd05bbe347a3a84c38b507ba",
+      "next_seed": 201100001399912
+    },
+    "12_redaction": {
+      "batches": 345,
+      "chain": "412389f52b63ddd7f8ff5f3fa1d4994e209eacace2fafd80f512865d4629b359",
+      "next_seed": 201200000975856
+    },
+    "13_conditions": {
+      "batches": 345,
+      "chain": "ca90a0b57f4ff363c558bb73dec8e5e230aad62f5366fd6111e3b0ba9faa67c0",
+      "next_seed": 201300002584944
+    },
+    "14_allocation": {
+      "batches": 345,
+      "chain": "f8801dec25e783ad9075b40ba918f54f53229421fa4568ca559a4003ac344f35",
+      "next_seed": 201400001258128
+    },
+    "15_csv": {
+      "batches": 345,
+      "chain": "f0dead8c943b142226d4ac5080545bea42b01bcfc84ca26ed9b390f62514bf87",
+      "next_seed": 201500001515288
+    },
+    "16_asof": {
+      "batches": 345,
+      "chain": "6152028c0b1d9a54e503677ee489c7313bebab4f121a47d003f33a8fc83e4592",
+      "next_seed": 201600001760520
+    },
+    "17_tradeoff": {
+      "batches": 345,
+      "chain": "733a0f5056370cd180fe73ea41fcef9e7aaeffced618159163f00ddff3c47e4f",
+      "next_seed": 201700002141640
+    },
+    "18_versions": {
+      "batches": 345,
+      "chain": "150b9e2e129241dd4b3bc3c11e2b18779eaa40eea066bfb6ad4fce6f5930d372",
+      "next_seed": 201800001546144
+    },
+    "19_facets": {
+      "batches": 345,
+      "chain": "49390e6cc56285b095f4d97afd2dbaeec0deea06404b7c59022747cab2d835d2",
+      "next_seed": 201900001677384
+    },
+    "20_changes": {
+      "batches": 345,
+      "chain": "d57e18fd1a337455161fcaea8fb9d5594414a351da958b5a0bb23346c4fc0e3c",
+      "next_seed": 202000002978456
+    }
+  },
+  "trials": 33063496
+}

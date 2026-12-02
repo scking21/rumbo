@@ -1,0 +1,130 @@
+[
+  {
+    "stage": 1,
+    "desk": "S01",
+    "policy": "ordinary",
+    "side": 0,
+    "packet_order": [
+      [
+        "IENJP",
+        "MPIET",
+        "FBIAM",
+        "XEHXP"
+      ],
+      [
+        "JXDAJ",
+        "OMVPZ",
+        "QAIFF",
+        "LZYXP"
+      ],
+      [
+        "ANOPM",
+        "ESQOX",
+        "QZSNT",
+        "EGPRK"
+      ],
+      [
+        "IOTPY",
+        "JWSYD",
+        "HNUFT",
+        "GWYOH"
+      ]
+    ]
+  },
+  {
+    "stage": 1,
+    "desk": "S02",
+    "policy": "authorization",
+    "side": 0,
+    "packet_order": [
+      [
+        "MQFQE",
+        "XOHHX",
+        "AFAJX",
+        "IZZWZ"
+      ],
+      [
+        "PECOJ",
+        "VTTPV",
+        "CNYRK",
+        "MXSEI"
+      ],
+      [
+        "UDHUF",
+        "QBPLP",
+        "XVVGH",
+        "EZRLY"
+      ],
+      [
+        "YUNIX",
+        "ANZGA",
+        "BJKNG",
+        "VSQLQ"
+      ]
+    ]
+  },
+  {
+    "stage": 1,
+    "desk": "S04",
+    "policy": "ordinary",
+    "side": 1,
+    "packet_order": [
+      [
+        "QBEXT",
+        "NFMNT",
+        "EGCTY",
+        "OAVSA"
+      ],
+      [
+        "EMCAW",
+        "UOPWQ",
+        "EXGQL",
+        "FHQJG"
+      ],
+      [
+        "ZCCRM",
+        "SDTPT",
+        "CFCOK",
+        "QLLXK"
+      ],
+      [
+        "FUERG",
+        "RUZFX",
+        "AVCAE",
+        "RWBWA"
+      ]
+    ]
+  },
+  {
+    "stage": 1,
+    "desk": "S03",
+    "policy": "authorization",
+    "side": 1,
+    "packet_order": [
+      [
+        "JSCSI",
+        "GJTCT",
+        "YQZRT",
+        "UAPBK"
+      ],
+      [
+        "SGWGR",
+        "AERIA",
+        "RPFRU",
+        "AZGGM"
+      ],
+      [
+        "LZNYJ",
+        "UGDWM",
+        "ZLNLQ",
+        "LNRQJ"
+      ],
+      [
+        "YNHSW",
+        "YQVBL",
+        "SUGBR",
+        "GDDKR"
+      ]
+    ]
+  }
+]

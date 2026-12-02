@@ -1,0 +1,269 @@
+{
+  "anchors": [
+    {
+      "file": "timed-prefix-2228.json",
+      "sha256": "da0d925fb183b3ad7741e9648a698d89398068529fa3ac995ebdf8a8cec61a28"
+    },
+    {
+      "file": "timed-prefix-2248.json",
+      "sha256": "70e89d87893f8cc29d5a3e5a16e30d72fb93f1a66aa6ea047b0167ec9cf2a824"
+    }
+  ],
+  "completed_workers": 20,
+  "duration_requirement_met": true,
+  "examples": {
+    "01_units": {
+      "archived": 12,
+      "inside_committed_seed_range": 12,
+      "uncommitted_tail_seeds": []
+    },
+    "02_topk": {
+      "archived": 16,
+      "inside_committed_seed_range": 16,
+      "uncommitted_tail_seeds": []
+    },
+    "03_search": {
+      "archived": 19,
+      "inside_committed_seed_range": 19,
+      "uncommitted_tail_seeds": []
+    },
+    "04_alignment": {
+      "archived": 15,
+      "inside_committed_seed_range": 15,
+      "uncommitted_tail_seeds": []
+    },
+    "05_offers": {
+      "archived": 10,
+      "inside_committed_seed_range": 10,
+      "uncommitted_tail_seeds": []
+    },
+    "06_frequency": {
+      "archived": 19,
+      "inside_committed_seed_range": 19,
+      "uncommitted_tail_seeds": []
+    },
+    "07_dependencies": {
+      "archived": 16,
+      "inside_committed_seed_range": 16,
+      "uncommitted_tail_seeds": []
+    },
+    "08_rounding": {
+      "archived": 11,
+      "inside_committed_seed_range": 11,
+      "uncommitted_tail_seeds": []
+    },
+    "09_catalog_codes": {
+      "archived": 15,
+      "inside_committed_seed_range": 15,
+      "uncommitted_tail_seeds": []
+    },
+    "10_index": {
+      "archived": 9,
+      "inside_committed_seed_range": 9,
+      "uncommitted_tail_seeds": []
+    },
+    "11_budget": {
+      "archived": 10,
+      "inside_committed_seed_range": 10,
+      "uncommitted_tail_seeds": []
+    },
+    "12_redaction": {
+      "archived": 17,
+      "inside_committed_seed_range": 17,
+      "uncommitted_tail_seeds": []
+    },
+    "13_conditions": {
+      "archived": 19,
+      "inside_committed_seed_range": 19,
+      "uncommitted_tail_seeds": []
+    },
+    "14_allocation": {
+      "archived": 14,
+      "inside_committed_seed_range": 14,
+      "uncommitted_tail_seeds": []
+    },
+    "15_csv": {
+      "archived": 62,
+      "inside_committed_seed_range": 62,
+      "uncommitted_tail_seeds": []
+    },
+    "16_asof": {
+      "archived": 17,
+      "inside_committed_seed_range": 17,
+      "uncommitted_tail_seeds": []
+    },
+    "17_tradeoff": {
+      "archived": 8,
+      "inside_committed_seed_range": 8,
+      "uncommitted_tail_seeds": []
+    },
+    "18_versions": {
+      "archived": 20,
+      "inside_committed_seed_range": 20,
+      "uncommitted_tail_seeds": []
+    },
+    "19_facets": {
+      "archived": 10,
+      "inside_committed_seed_range": 10,
+      "uncommitted_tail_seeds": []
+    },
+    "20_changes": {
+      "archived": 18,
+      "inside_committed_seed_range": 18,
+      "uncommitted_tail_seeds": []
+    }
+  },
+  "outcomes": {
+    "baseline_only": 595978,
+    "both_correct": 30256258,
+    "both_wrong": 1388154,
+    "candidate_only": 8849866
+  },
+  "registered_target_seconds": 3325,
+  "scope": "complete",
+  "seeds": {
+    "checked_ranges": 40,
+    "extension_first_seed_inclusive": 200100000000000,
+    "previous_commit": "55091d637c35af8e51b4e34d698e85014c8625bb",
+    "previous_summary_sha256": "1fe9caca7d49ae9523e296f9be0ecf1d3749c095326ba2f61bdb2d8fd221c11e",
+    "prior_last_seed_inclusive": 102000009811951
+  },
+  "timing": {
+    "checked_batches": 8337,
+    "clock": "CLOCK_MONOTONIC",
+    "clock_offset_tolerance_ns": 2001000000,
+    "cutoff_utc": "2026-12-01T22:57:39.639939+00:00",
+    "gate": {
+      "monotonic_ns": 90954753191950,
+      "utc": "2026-12-01T22:01:42.982+00:00"
+    },
+    "lanes": {
+      "01_units": {
+        "done_receipt": true,
+        "first_work_ns": 90954761997857,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238602
+      },
+      "02_topk": {
+        "done_receipt": true,
+        "first_work_ns": 90954759186780,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238603
+      },
+      "03_search": {
+        "done_receipt": true,
+        "first_work_ns": 90954759142654,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238604
+      },
+      "04_alignment": {
+        "done_receipt": true,
+        "first_work_ns": 90954754374424,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238605
+      },
+      "05_offers": {
+        "done_receipt": true,
+        "first_work_ns": 90954753572182,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238606
+      },
+      "06_frequency": {
+        "done_receipt": true,
+        "first_work_ns": 90954753599711,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238607
+      },
+      "07_dependencies": {
+        "done_receipt": true,
+        "first_work_ns": 90954756120332,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238608
+      },
+      "08_rounding": {
+        "done_receipt": true,
+        "first_work_ns": 90954772075375,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238609
+      },
+      "09_catalog_codes": {
+        "done_receipt": true,
+        "first_work_ns": 90954764072554,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238610
+      },
+      "10_index": {
+        "done_receipt": true,
+        "first_work_ns": 90954776092310,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238611
+      },
+      "11_budget": {
+        "done_receipt": true,
+        "first_work_ns": 90954753587296,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238612
+      },
+      "12_redaction": {
+        "done_receipt": true,
+        "first_work_ns": 90954762554297,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238613
+      },
+      "13_conditions": {
+        "done_receipt": true,
+        "first_work_ns": 90954753379421,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238614
+      },
+      "14_allocation": {
+        "done_receipt": true,
+        "first_work_ns": 90954753378446,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238615
+      },
+      "15_csv": {
+        "done_receipt": true,
+        "first_work_ns": 90954753392609,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238616
+      },
+      "16_asof": {
+        "done_receipt": true,
+        "first_work_ns": 90954753368021,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238617
+      },
+      "17_tradeoff": {
+        "done_receipt": true,
+        "first_work_ns": 90954753618706,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238618
+      },
+      "18_versions": {
+        "done_receipt": true,
+        "first_work_ns": 90954756063128,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238619
+      },
+      "19_facets": {
+        "done_receipt": true,
+        "first_work_ns": 90954756089710,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238620
+      },
+      "20_changes": {
+        "done_receipt": true,
+        "first_work_ns": 90954753382579,
+        "heartbeat": "matches_tail",
+        "ready_pid": 238621
+      }
+    },
+    "linux_boot_id": "3506184f-ec7a-4d4b-81bd-92a6e4972857",
+    "max_abs_gate_offset_difference_ns": 70851744,
+    "stopped_boottime_ns_upper_bound": null,
+    "stopped_monotonic_ns": 94311411087582,
+    "utc_clock": "CLOCK_REALTIME",
+    "utc_precision": "milliseconds"
+  }
+}

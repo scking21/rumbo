@@ -1,0 +1,9 @@
+{
+  "verified_utc": "2026-12-01T22:22:17.782294+00:00",
+  "generated_cases_replayed": 28800,
+  "hand_cases_replayed": 22,
+  "generated_sha256": "234224193175cde1ccea17383aba3fba9583278e86a2a4d40f9dd540b7bf54fb",
+  "hand_sha256": "4676840e983681a2d331f10ca003a35121751140200b6c158d04d735ee649438",
+  "independent_author_manifest": "f4933be98f45c652d5c4fc149e57cc62aa7b8ee70a045fdec0f3fed1dab2994e",
+  "procedure": "two complete generator passes using the scratch and public copies; independent packet scored three times, including from the public directory"
+}

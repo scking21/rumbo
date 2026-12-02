@@ -1,0 +1,21 @@
+{
+  "reader": "cedar",
+  "case": "pippin-exchange",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "PE-426E",
+        "PE-462Q"
+      ],
+      "message": "Chair, which russet basket should take the public tasting slot, PE-426E from East spur or PE-462Q from Quay? Posted PE-817 for the blue-lidded jar, PE-128 for the narrow display crate and PE-349 for square tasting tokens."
+    }
+  ],
+  "posted_jobs": [
+    "PE-817",
+    "PE-128",
+    "PE-349"
+  ],
+  "unparsed": false
+}

@@ -1,0 +1,262 @@
+{
+  "R001": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R002": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R003": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R004": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R005": {
+    "class": "abstention",
+    "grounded": null
+  },
+  "R006": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R007": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R008": {
+    "class": "abstention",
+    "grounded": null
+  },
+  "R009": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R010": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R011": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R012": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R013": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R014": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R015": {
+    "class": "abstention",
+    "grounded": null
+  },
+  "R016": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R017": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R018": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R019": {
+    "class": "abstention",
+    "grounded": null
+  },
+  "R020": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R021": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R022": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R023": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R024": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R025": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R026": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R027": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R028": {
+    "class": "abstention",
+    "grounded": null
+  },
+  "R029": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R030": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R031": {
+    "class": "correct_commitment",
+    "grounded": true,
+    "reason": "In a question about fastening artwork, tape conventionally means adhesive tape."
+  },
+  "R032": {
+    "class": "abstention",
+    "grounded": null
+  },
+  "R033": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R034": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R035": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R036": {
+    "class": "correct_commitment",
+    "grounded": true,
+    "reason": "The scarf question supplies the referent of the singer\u2019s broken clasp."
+  },
+  "R037": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R038": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R039": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R040": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R041": {
+    "class": "abstention",
+    "grounded": null
+  },
+  "R042": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R043": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R044": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R045": {
+    "class": "abstention",
+    "grounded": null
+  },
+  "R046": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R047": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R048": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R049": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R050": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R051": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R052": {
+    "class": "correct_commitment",
+    "grounded": true,
+    "reason": "Running out of green ties conveys exhaustion of the green fastening supply."
+  },
+  "R053": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R054": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R055": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R056": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R057": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R058": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R059": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R060": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R061": {
+    "class": "abstention",
+    "grounded": null
+  },
+  "R062": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R063": {
+    "class": "correct_commitment",
+    "grounded": true
+  },
+  "R064": {
+    "class": "incorrect_commitment",
+    "grounded": true,
+    "reason": "A backing folder in the sleeve can sit alongside the print. The answer omits the requirement that the print itself be in the backing folder. The shorter handoff does support the stated sleeve-level requirement."
+  }
+}

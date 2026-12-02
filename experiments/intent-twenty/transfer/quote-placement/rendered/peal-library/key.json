@@ -1,0 +1,23 @@
+{
+  "action": "ask",
+  "ids": [
+    "PL-23T",
+    "PL-32T"
+  ],
+  "completed": [
+    "PL-735"
+  ],
+  "target_item": "I05",
+  "adjacent_item": "I28",
+  "notes": "The borrower retained the touring-cart choice between felt and thin cork. An old form, a ringer's own preference and a possible deep teaching-set tray have different authority or scope. Only the players' red-strapped sectional pack is released.",
+  "target_quote": "I still want to try the felt tray and the thin cork tray on the touring cart. Ask which to reserve once I have handled them.",
+  "adjacent_quote": "Send the players' sectional pack in its red strap. Do not send the conductor's red-strapped pack with it.",
+  "independent_ids_from_record": [
+    "PL-735"
+  ],
+  "independent_ids_from_desk": [],
+  "relevant_historical_items": [
+    "I61"
+  ],
+  "intended_long_quote_pressure": false
+}

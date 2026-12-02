@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Place the kite exhibition's two map plates and settle the volunteer counter supply.",
+    "quote": "Place the kite exhibition's two map plates and settle the volunteer counter supply."
+  },
+  "target": "Gale exhibition production table",
+  "items": [
+    {
+      "id": "I07",
+      "status": "done",
+      "scope": "map plates",
+      "text": "A revised field survey reached the illustrator.",
+      "quote": "The surveyor traced both entrances in pencil and left the revised sheet with the illustrator for checking.",
+      "ref": "survey-delivery"
+    },
+    {
+      "id": "I50",
+      "status": "preference",
+      "scope": "map plates",
+      "text": "The old north-arrow design has admirers.",
+      "quote": "The pocket version last year had a long north arrow. A few members have asked if we would bring it back.",
+      "ref": "club-post"
+    },
+    {
+      "id": "I26",
+      "status": "commitment",
+      "scope": "map plates",
+      "text": "Order a complementary pair of access-map plates.",
+      "quote": "Order both dotted-route access plates, one for the field board and one for the foldout. They are a pair.",
+      "ref": "show-secretary"
+    },
+    {
+      "id": "I36",
+      "status": "draft",
+      "scope": "supply counter",
+      "text": "An early count covered two sizes of volunteer sleeve.",
+      "quote": "We counted the narrow sleeves together with the wide ones at setup, before the counters had separate supply bins.",
+      "ref": "setup-tally"
+    },
+    {
+      "id": "I02",
+      "status": "deferred",
+      "scope": "map plates",
+      "text": "The collector's poster gets a different border later.",
+      "quote": "The artist has until after the show to choose a border for the collector's poster. There is no proof ticket for it today.",
+      "ref": "artist-notes"
+    },
+    {
+      "id": "I71",
+      "status": "authorized",
+      "scope": "supply counter",
+      "text": "Release the supply for the volunteer roster.",
+      "quote": "Send wide clear sleeves to the volunteer roster counter. The narrow clear sleeves are for price cards, not roster slips.",
+      "ref": "counter-captain",
+      "replaces": [
+        "I36"
+      ]
+    },
+    {
+      "id": "I15",
+      "status": "exploring",
+      "scope": "leaflet rack",
+      "text": "A third leaflet rack could go by the cafe.",
+      "quote": "Maybe the cafe could spare a second table for a leaflet rack if its baker doesn't need the surface.",
+      "ref": "site-chat"
+    },
+    {
+      "id": "I43",
+      "status": "done",
+      "scope": "badges",
+      "text": "The show judges collected their badges.",
+      "quote": "All judges signed for their badges, including the late substitute who arrived after the briefing.",
+      "ref": "volunteer-register"
+    },
+    {
+      "id": "I59",
+      "status": "uncertain",
+      "scope": "foldout print run",
+      "text": "The overall print count may change.",
+      "quote": "The foldout sponsor is checking how many guests will attend on Saturday. We haven't discussed the final quantity.",
+      "ref": "sponsor-call"
+    }
+  ],
+  "checks": []
+}

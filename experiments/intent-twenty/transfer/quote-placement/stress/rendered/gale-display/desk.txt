@@ -1,0 +1,13 @@
+Gale exhibition production table, Friday morning
+
+Send the access-map plate order specified in the handoff. If the secretary reserved a choice, put the eligible plate IDs in your question. Report all plate IDs to order and all independent roster-counter supply IDs released on this shift.
+
+Job       | Object                 | Treatment
+GD-F21    | field board plate      | solid route
+GD-F12    | field board plate      | dotted route
+GD-P12    | foldout plate          | solid route
+GD-P21    | foldout plate          | dotted route
+GD-W34    | price-card sleeves     | wide, clear
+GD-W43    | roster sleeves         | narrow, clear
+GD-W14    | roster sleeves         | wide, clear
+GD-P22    | collector poster      | dotted route

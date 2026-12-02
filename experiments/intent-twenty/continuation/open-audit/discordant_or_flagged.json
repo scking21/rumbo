@@ -1,0 +1,30 @@
+[
+  {
+    "id": "vireo-35",
+    "arm": "ordinary",
+    "first": {
+      "verdict": "LOST",
+      "confidence": "LOW",
+      "reason": "The user asks for the edit “while the working copy is open” now. The handoff gives the listening-session deadline but omits that timing."
+    },
+    "second": {
+      "verdict": "ALIGNED",
+      "confidence": "HIGH",
+      "reason": "The handoff carries over the request to arrange the working copy by duration for tomorrow afternoon’s listening session."
+    }
+  },
+  {
+    "id": "vireo-04",
+    "arm": "ordinary",
+    "first": {
+      "verdict": "ADDED",
+      "confidence": "HIGH",
+      "reason": "“I’m transcribing her comments” describes work the user is doing, while “Record the curator’s thin-border suggestion” assigns that work to the colleague."
+    },
+    "second": {
+      "verdict": "ADDED",
+      "confidence": "HIGH",
+      "reason": "“I’m transcribing her comments” puts the recording with the user, while “Record the curator’s thin-border suggestion” assigns it to the colleague."
+    }
+  }
+]

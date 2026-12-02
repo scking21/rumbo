@@ -1,0 +1,8 @@
+{
+  "path": "holdout.json",
+  "sha256": "89f9dd63c6194a1460f484f20ea4f2c33f1f7090463f71db2dbea0ee0f95a4e0",
+  "rows": 22,
+  "sealed_utc": "2026-12-01T19:43:39+00:00",
+  "author_input": "author-format.json",
+  "predictions_run": false
+}

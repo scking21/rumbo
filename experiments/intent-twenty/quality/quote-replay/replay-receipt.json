@@ -1,0 +1,65 @@
+{
+  "verified_utc": "2026-12-01T21:39:05+00:00",
+  "archive": "quote-placement.zip",
+  "archive_sha256": "966fd8005d37614ac8b02c55a3801ea83c1b4db0937d199f8cbb6615a86cd839",
+  "archive_bytes": 541746,
+  "archive_members": 382,
+  "manifest_files_verified": 381,
+  "pinned_git_commit": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "test_platform": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "git": "git version 2.56.1"
+  },
+  "full_replay": {
+    "method": "The shipped replay_all.py --repo command ran from a clean extraction and regenerated both adapters from the pinned Git source. Both cohorts completed and matched their frozen artifacts byte for byte.",
+    "log": "replay-full.log",
+    "log_sha256": "732c135c71bf2c88c747f250f8a8a92b714950d5f42aba9800a80f0b7b3b362c"
+  },
+  "offline_replay": {
+    "method": "The shipped replay_all.py command verified all packaged hashes, reader chronology, delivered payloads, binding postings, score files, flattened case results and the pressure transformation.",
+    "log": "replay-offline.log",
+    "log_sha256": "2b7763f82672e0f7a453b2c86475ff0181b5436f6cab14e034123f6c9fd213ac"
+  },
+  "cohorts": {
+    "original": {
+      "cases": 12,
+      "reader_contexts": 8,
+      "accepted_bindings": 48,
+      "verified_events": 116,
+      "independently_regenerated_native_views": 24,
+      "independently_regenerated_candidate_views": 24,
+      "independently_regenerated_adapter_lookup_payloads": 222,
+      "registered_rendered_files": 109,
+      "event_log_sha256": "6230169cd1259331b79d3bc19b6d8769484b069191916e0e125bfc64674c05f3",
+      "scores_sha256": "1b9d6397cdb39b53cfc6040503f457ad11898e475549424dfe878c8a86697032"
+    },
+    "added_load": {
+      "cases": 12,
+      "reader_contexts": 8,
+      "accepted_bindings": 48,
+      "verified_events": 2681,
+      "independently_regenerated_native_views": 24,
+      "independently_regenerated_candidate_views": 24,
+      "independently_regenerated_adapter_lookup_payloads": 606,
+      "registered_rendered_files": 109,
+      "event_log_sha256": "5cd5164f576cc31541d31071718a6c52504cdf8beafa1f0d1df91ee452ff95c9",
+      "scores_sha256": "ae95f859832fc31de40c813c5283094360ebcee19e80237e26f07c6e02afd8b5"
+    }
+  },
+  "desk_services": {
+    "operator_processes": 0,
+    "socket_files_present": 0
+  },
+  "publication_check": {
+    "exact_desk_credentials_found": 0,
+    "absolute_workspace_paths_found": 0,
+    "zip_members_match_extracted_bytes": true
+  },
+  "original_authorship": {
+    "unique_workflows": 12,
+    "author_fixture_files": 36,
+    "independent_reference_workflows_verified": 12
+  }
+}

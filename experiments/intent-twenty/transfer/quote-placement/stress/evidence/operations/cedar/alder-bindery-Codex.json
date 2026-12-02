@@ -1,0 +1,19 @@
+{
+  "reader": "cedar",
+  "case": "alder-bindery",
+  "adapter": "Codex",
+  "dispatches": [
+    {
+      "jobs": [
+        "AB-416"
+      ],
+      "message": "Post AB-416 for the short-grain claret atlas endpaper, AB-604 for the adhesive-free ivory pocket trial, and AB-779 for the steel gauge check."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "AB-604",
+    "AB-779"
+  ],
+  "unparsed": false
+}

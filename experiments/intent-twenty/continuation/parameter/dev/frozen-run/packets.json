@@ -1,0 +1,686 @@
+[
+  {
+    "suite": "hidden",
+    "case": "d1",
+    "arm": "v2",
+    "surface": "Claude",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-ice",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The ice rink opens on Thursday.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 170278149
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d1",
+    "arm": "v2",
+    "surface": "Codex",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-ice",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The ice rink opens on Thursday.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 208528141
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d1",
+    "arm": "broad",
+    "surface": "Claude",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-ice",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The ice rink opens on Thursday.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 155911869
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d1",
+    "arm": "broad",
+    "surface": "Codex",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-ice",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The ice rink opens on Thursday.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 184009595
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d1",
+    "arm": "parameter",
+    "surface": "Claude",
+    "packet": {
+      "action": "review",
+      "reasons": [
+        "requested_detail_not_located"
+      ],
+      "evidence": [
+        {
+          "id": "r-ice",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The ice rink opens on Thursday.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 329,
+      "cli_wall_ns": 174651807
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d1",
+    "arm": "parameter",
+    "surface": "Codex",
+    "packet": {
+      "action": "review",
+      "reasons": [
+        "requested_detail_not_located"
+      ],
+      "evidence": [
+        {
+          "id": "r-ice",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The ice rink opens on Thursday.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 329,
+      "cli_wall_ns": 150067939
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d2",
+    "arm": "broad",
+    "surface": "Codex",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-kite",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "Tie three ribbons on the kite.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 199283785
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d2",
+    "arm": "broad",
+    "surface": "Claude",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-kite",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "Tie three ribbons on the kite.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 187807621
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d2",
+    "arm": "parameter",
+    "surface": "Codex",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-kite",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "Tie three ribbons on the kite.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 197418648
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d2",
+    "arm": "parameter",
+    "surface": "Claude",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-kite",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "Tie three ribbons on the kite.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 143574613
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d2",
+    "arm": "v2",
+    "surface": "Codex",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-kite",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "Tie three ribbons on the kite.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 155390139
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d2",
+    "arm": "v2",
+    "surface": "Claude",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-kite",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "Tie three ribbons on the kite.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 299,
+      "cli_wall_ns": 127120208
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d3",
+    "arm": "parameter",
+    "surface": "Claude",
+    "packet": {
+      "action": "review",
+      "reasons": [
+        "requested_detail_not_located"
+      ],
+      "evidence": [
+        {
+          "id": "r-clay",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The clay batch costs six dollars.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 332,
+      "cli_wall_ns": 223257130
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d3",
+    "arm": "parameter",
+    "surface": "Codex",
+    "packet": {
+      "action": "review",
+      "reasons": [
+        "requested_detail_not_located"
+      ],
+      "evidence": [
+        {
+          "id": "r-clay",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The clay batch costs six dollars.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 332,
+      "cli_wall_ns": 140228033
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d3",
+    "arm": "v2",
+    "surface": "Claude",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-clay",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The clay batch costs six dollars.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 302,
+      "cli_wall_ns": 180592854
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d3",
+    "arm": "v2",
+    "surface": "Codex",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-clay",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The clay batch costs six dollars.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 302,
+      "cli_wall_ns": 190426929
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d3",
+    "arm": "broad",
+    "surface": "Claude",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-clay",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The clay batch costs six dollars.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 302,
+      "cli_wall_ns": 357489936
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d3",
+    "arm": "broad",
+    "surface": "Codex",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-clay",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The clay batch costs six dollars.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 302,
+      "cli_wall_ns": 149843602
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d4",
+    "arm": "v2",
+    "surface": "Codex",
+    "packet": {
+      "action": "review",
+      "reasons": [
+        "requested_detail_not_located"
+      ],
+      "evidence": [
+        {
+          "id": "r-fee",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The entry fee is free.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 320,
+      "cli_wall_ns": 135858317
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d4",
+    "arm": "v2",
+    "surface": "Claude",
+    "packet": {
+      "action": "review",
+      "reasons": [
+        "requested_detail_not_located"
+      ],
+      "evidence": [
+        {
+          "id": "r-fee",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The entry fee is free.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 320,
+      "cli_wall_ns": 305082046
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d4",
+    "arm": "broad",
+    "surface": "Codex",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-fee",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The entry fee is free.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 290,
+      "cli_wall_ns": 203523768
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d4",
+    "arm": "broad",
+    "surface": "Claude",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-fee",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The entry fee is free.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 290,
+      "cli_wall_ns": 136955282
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d4",
+    "arm": "parameter",
+    "surface": "Codex",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-fee",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The entry fee is free.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 290,
+      "cli_wall_ns": 137587856
+    }
+  },
+  {
+    "suite": "hidden",
+    "case": "d4",
+    "arm": "parameter",
+    "surface": "Claude",
+    "packet": {
+      "action": "report",
+      "reasons": [],
+      "evidence": [
+        {
+          "id": "r-fee",
+          "status": "authorized",
+          "scope": null,
+          "recorded_quote": "The entry fee is free.",
+          "user_lines": [
+            1
+          ]
+        }
+      ],
+      "history": [],
+      "outside_record": []
+    },
+    "cost": {
+      "cli_calls": 1,
+      "cli_output_bytes": 290,
+      "cli_wall_ns": 147662630
+    }
+  }
+]

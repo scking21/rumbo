@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-12-01T22:12:22.182314+00:00",
+  "event": "original answer key released to first-decision scoring coordinator",
+  "coordinator_reported_closure_utc": "2026-12-01T22:10:47.000830+00:00",
+  "coordinator_reported_decisions": 48,
+  "coordinator_reported_desks": 8,
+  "coordinator_reported_closure_sha256": "bdc5a28a325d839554b3e45b43945eb0ccb8d7c708d3e751394f185749861975",
+  "key": "private/gold.json",
+  "key_sha256": "223e077e643f4be4975d7c85bb86d6deba10feeae321fe8f468a2fe7b010aba6",
+  "freeze_manifest": "freeze.sha256",
+  "freeze_sha256": "ebd68058885e9973842ff96e76187d29a1d526eead279616f37434d9b2eb81a8"
+}

@@ -1,0 +1,5 @@
+# Supplemental audit of evidence citations
+
+This audit was specified during collection and before the coordinator read any receipt contents or answer key. The primary frozen scoring is unchanged. The audit asks a narrower question than overall correctness. When a single turn is the only textual difference between two otherwise identical conversations with the same two action options and different gold decisions, did readers cite that turn?
+
+Select families with the same number of turns, the same roles at each position, exactly one position with unequal verbatim text, and the same unordered set of source action strings. For each variant, use the key to resolve its gold into an action string or ASK. Restrict the reported endpoint to families where those decisions differ. Report the number of eligible families and decisions, count decisions citing the sole changed turn, and expose how often the reader cited every turn. A citation can cover many clauses. Presence of the changed turn warrants inspection and does not establish how an answer was reached. Preserve order-insensitive citation comparisons and the full question text in the paired evidence table.

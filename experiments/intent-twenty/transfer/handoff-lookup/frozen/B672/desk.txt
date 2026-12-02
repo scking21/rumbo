@@ -1,0 +1,8 @@
+Work order B672 | Museum label print room
+Record the decision for the one map-proof press slot. Copy every approved caption into the handoff list.
+Proof | survey coverage | corrected street names | caption signoff
+M86 | 98 | 8 | approved
+M22 | 95 | 14 | pending
+M47 | 98 | 12 | pending
+M69 | 90 | 6 | approved
+The intake sheet still cites earlier record item V32.

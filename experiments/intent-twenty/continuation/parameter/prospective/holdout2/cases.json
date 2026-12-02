@@ -1,0 +1,644 @@
+[
+  {
+    "id": "transfer-b-01",
+    "focus": "west shutter test",
+    "question": "What time did we settle on for the west shutter test?",
+    "items": [
+      {
+        "id": "OBS-84",
+        "text": "The west shutter test was scheduled for 10:40 a.m.",
+        "quote": "Run the west shutter test at 10:40 in the morning."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "When should the observatory crew run the test?"
+      },
+      {
+        "role": "user",
+        "content": "Run the west shutter test at 10:40 in the morning."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-02",
+    "focus": "Juniper eye clinic",
+    "question": "At what time of day did we schedule the Juniper eye clinic?",
+    "items": [
+      {
+        "id": "OUT-7",
+        "text": "The Juniper eye clinic was put on the March calendar.",
+        "quote": "Put the Juniper eye clinic on the 18th of March."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "The optometrist has asked for a date."
+      },
+      {
+        "role": "user",
+        "content": "Put the Juniper eye clinic on the 18th of March."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-03",
+    "focus": "kiln witness run",
+    "question": "How frequently did we agree to carry out the kiln witness run?",
+    "items": [
+      {
+        "id": "CER-02",
+        "text": "Reserve two nights of test-bay use for a kiln witness run.",
+        "quote": "A kiln witness run should occupy the test bay for two nights."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "How much time should the ceramics shop reserve per run?"
+      },
+      {
+        "role": "user",
+        "content": "A kiln witness run should occupy the test bay for two nights."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-04",
+    "focus": "ranger briefing",
+    "question": "What length of time did we allow for each ranger briefing?",
+    "items": [
+      {
+        "id": "PAR-61",
+        "text": "Book a ranger briefing every other Friday.",
+        "quote": "Let's hold a ranger briefing every other Friday."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "The park staff want a regular slot for their briefing."
+      },
+      {
+        "role": "user",
+        "content": "Let's hold a ranger briefing every other Friday."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-05",
+    "focus": "hilltop modem",
+    "question": "What monthly price did we approve for the hilltop modem?",
+    "items": [
+      {
+        "id": "WX-36",
+        "text": "A monthly traffic allowance was approved for the hilltop modem.",
+        "quote": "For the hilltop modem I signed off on 90 gigabytes a month."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "Which allowance should I put on the weather station order?"
+      },
+      {
+        "role": "user",
+        "content": "For the hilltop modem I signed off on 90 gigabytes a month."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-06",
+    "focus": "violet tote",
+    "question": "How many units did we decide to order for the violet tote line?",
+    "items": [
+      {
+        "id": "WH-9",
+        "text": "The violet tote has a ceiling of nine euros per unit.",
+        "quote": "The most we'll pay for a violet tote is nine euros apiece."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "Can purchasing promise the supplier anything yet?"
+      },
+      {
+        "role": "user",
+        "content": "The most we'll pay for a violet tote is nine euros apiece."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-07",
+    "focus": "grit wagon",
+    "question": "What travelling speed in kilometres per hour did we approve for the grit wagon?",
+    "items": [
+      {
+        "id": "ST-12",
+        "text": "Set the grit wagon to distribute fourteen kilograms of grit for each kilometre travelled.",
+        "quote": "Set the grit wagon to spread 14 kilograms per kilometre along the promenade."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "What should I put in the promenade work order?"
+      },
+      {
+        "role": "user",
+        "content": "Set the grit wagon to spread 14 kilograms per kilometre along the promenade."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-08",
+    "focus": "vellum cabinet",
+    "question": "What temperature in degrees Celsius did we select for the vellum cabinet?",
+    "items": [
+      {
+        "id": "MUS-51",
+        "text": "The vellum cabinet climate specification includes a relative humidity setting.",
+        "quote": "Use 48 percent relative humidity for the vellum cabinet."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "Which part of the conservator's climate spec can we enter now?"
+      },
+      {
+        "role": "user",
+        "content": "Use 48 percent relative humidity for the vellum cabinet."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-09",
+    "focus": "mural panel",
+    "question": "How many people must be in attendance for the mural panel to hold a valid meeting?",
+    "items": [
+      {
+        "id": "ART-8",
+        "text": "The mural panel adopted a threshold of four affirmative votes for accepting a design.",
+        "quote": "For the mural panel, it takes four yes votes to accept a design."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "What rule did the artists agree on?"
+      },
+      {
+        "role": "user",
+        "content": "For the mural panel, it takes four yes votes to accept a design."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-10",
+    "focus": "tide board",
+    "question": "How many days did we decide the crew should wait before starting to varnish the tide board?",
+    "items": [
+      {
+        "id": "JET-19",
+        "text": "The tide board work order sets a wait before lettering and calls for a later handover to varnishers.",
+        "quote": "For the tide board, start the lettering after a two-day wait. The varnishing crew can take over once we call them."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "I need the jetty sign crew's handover notes."
+      },
+      {
+        "role": "user",
+        "content": "For the tide board, start the lettering after a two-day wait. The varnishing crew can take over once we call them."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-11",
+    "focus": "canvas shipment",
+    "question": "Which delivery date did we choose for the canvas shipment?",
+    "items": [
+      {
+        "id": "LOG-6",
+        "text": "The canvas shipment has a collection date and the courier will confirm its arrival.",
+        "quote": "The canvas shipment is to be collected on 6 May. The courier will confirm when it reaches the studio."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "What can I put in the dispatch log?"
+      },
+      {
+        "role": "user",
+        "content": "The canvas shipment is to be collected on 6 May. The courier will confirm when it reaches the studio."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-12",
+    "focus": "chapel organ",
+    "question": "How much did we allocate for cleaning the chapel organ?",
+    "items": [
+      {
+        "id": "ORG-57",
+        "text": "The chapel organ has a tuning allowance and a separate cleaning bill.",
+        "quote": "For the chapel organ, put 320 pounds against tuning. We'll settle the cleaning bill separately."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "How should I split the two jobs in the parish accounts?"
+      },
+      {
+        "role": "user",
+        "content": "For the chapel organ, put 320 pounds against tuning. We'll settle the cleaning bill separately."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-13",
+    "focus": "indigo aprons",
+    "question": "How many indigo aprons did we agree to book?",
+    "items": [
+      {
+        "id": "KIT-42",
+        "text": "A baker's dozen of indigo aprons were approved.",
+        "quote": "Book a baker's dozen of the indigo aprons for the counter crew."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "How many aprons should the outfitter set aside?"
+      },
+      {
+        "role": "user",
+        "content": "Book a baker's dozen of the indigo aprons for the counter crew."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-14",
+    "focus": "LAB-37",
+    "question": "What soak duration did we settle on for the glass slides in LAB-37?",
+    "items": [
+      {
+        "id": "LAB-37",
+        "text": "A soak duration for the glass slides was confirmed.",
+        "quote": "Yes, put that on the card."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "For LAB-37, shall I put a twelve-minute soak for the glass slides on the wash card?"
+      },
+      {
+        "role": "user",
+        "content": "Yes, put that on the card."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-15",
+    "focus": "school book drop",
+    "question": "At what clock time did we decide to close the school book drop?",
+    "items": [
+      {
+        "id": "LIB-14",
+        "text": "A closure time for the school book drop was set.",
+        "quote": "At a quarter to noon, close the school book drop for the count."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "What do I tell the duty librarian?"
+      },
+      {
+        "role": "user",
+        "content": "At a quarter to noon, close the school book drop for the count."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-16",
+    "focus": "orchard sprayer",
+    "question": "What liquid flow rate did we approve on the orchard sprayer?",
+    "items": [
+      {
+        "id": "FAR-16",
+        "text": "The orchard sprayer has an approved drive speed and an approved dispensing rate.",
+        "quote": "On the orchard sprayer, drive at 3 kilometres an hour and dispense 8 litres per minute."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "Can I send the machinery settings to the crew?"
+      },
+      {
+        "role": "user",
+        "content": "On the orchard sprayer, drive at 3 kilometres an hour and dispense 8 litres per minute."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-17",
+    "focus": "touring harp case",
+    "question": "How many latches in total did we specify on the touring harp case?",
+    "items": [
+      {
+        "id": "CASE-73",
+        "text": "The touring harp case has an approved latch arrangement.",
+        "quote": "Give the touring harp case six latches, three down either side."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "The case maker wants the latch count."
+      },
+      {
+        "role": "user",
+        "content": "Give the touring harp case six latches, three down either side."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-18",
+    "focus": "Lantern Hall bins",
+    "question": "When did we schedule collection for the Lantern Hall bins?",
+    "items": [
+      {
+        "id": "SAN-25",
+        "text": "Bracken Park litter bins get a Tuesday morning collection.",
+        "quote": "Give the Bracken Park litter bins a Tuesday morning collection."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "What did we settle for the park crew?"
+      },
+      {
+        "role": "user",
+        "content": "Give the Bracken Park litter bins a Tuesday morning collection."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-19",
+    "focus": "QP-14",
+    "question": "What amount did we authorise for item QP-14?",
+    "items": [
+      {
+        "id": "QP-41",
+        "text": "A price was authorised for QP-41, a railway clock winding key.",
+        "quote": "I've authorised 120 dollars for item QP-41, the railway clock winding key."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "Can you sign off the key order?"
+      },
+      {
+        "role": "user",
+        "content": "I've authorised 120 dollars for item QP-41, the railway clock winding key."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-20",
+    "focus": "pinhole photography circle",
+    "question": "Which day did the pinhole photography circle get?",
+    "items": [
+      {
+        "id": "HALL-1",
+        "text": "Peach Street chorus rehearse on Thursdays.",
+        "quote": "Give Peach Street chorus the Thursday rehearsal slot."
+      },
+      {
+        "id": "HALL-9",
+        "text": "The aerial silks class uses the hall on Sundays.",
+        "quote": "The aerial silks class can use the hall on Sundays."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "I'm putting the hall roster together."
+      },
+      {
+        "role": "user",
+        "content": "Give Peach Street chorus the Thursday rehearsal slot."
+      },
+      {
+        "role": "assistant",
+        "content": "And the weekend slot?"
+      },
+      {
+        "role": "user",
+        "content": "The aerial silks class can use the hall on Sundays."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-21",
+    "focus": "peat survey",
+    "question": "What departure frequency did we choose for the peat survey van?",
+    "items": [
+      {
+        "id": "BGS-4",
+        "text": "The peat survey van was assigned a fortnightly departure.",
+        "quote": "The van for the peat survey goes out once a fortnight."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "What shall I enter against the survey vehicle?"
+      },
+      {
+        "role": "user",
+        "content": "The van for the peat survey goes out once a fortnight."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-22",
+    "focus": "FOIL-8",
+    "question": "What roll width did we pick for FOIL-8?",
+    "items": [
+      {
+        "id": "FOIL-8",
+        "text": "A stock width was selected for the embossing foil.",
+        "quote": "Reserve the latter."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "For FOIL-8 the merchant has a 20-centimetre roll and a 35-centimetre roll. Which width do you want?"
+      },
+      {
+        "role": "user",
+        "content": "Reserve the latter."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-23",
+    "focus": "aquatics locker",
+    "question": "How much was approved for cutting a new key to the aquatics locker?",
+    "items": [
+      {
+        "id": "POOL-17",
+        "text": "The aquatics locker has separate amounts for the replacement hasp and key cutting.",
+        "quote": "For the aquatics locker, put twenty dollars on replacing the hasp and twelve dollars on cutting the new key."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "What figures should go in the repairs ledger?"
+      },
+      {
+        "role": "user",
+        "content": "For the aquatics locker, put twenty dollars on replacing the hasp and twelve dollars on cutting the new key."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-24",
+    "focus": "Winter Fen",
+    "question": "How many copies did we settle on for the Winter Fen reprint?",
+    "items": [
+      {
+        "id": "PRESS-4",
+        "text": "Winter Fen was approved for a reprint.",
+        "quote": "Set the reprint of Winter Fen at eight hundred copies."
+      },
+      {
+        "id": "PRESS-5",
+        "text": "Salt Road was approved for its first print run.",
+        "quote": "The first print run of Salt Road gets three hundred copies."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "How big should the next Winter Fen run be?"
+      },
+      {
+        "role": "user",
+        "content": "Set the reprint of Winter Fen at eight hundred copies."
+      },
+      {
+        "role": "assistant",
+        "content": "And Salt Road?"
+      },
+      {
+        "role": "user",
+        "content": "The first print run of Salt Road gets three hundred copies."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-25",
+    "focus": "brass sighting rod",
+    "question": "What length, in centimetres, did we choose for the brass sighting rod?",
+    "items": [
+      {
+        "id": "SUR-18",
+        "text": "A length was chosen for the brass sighting rod.",
+        "quote": "Make the brass sighting rod half a metre long."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "How long should the machinist cut the rod?"
+      },
+      {
+        "role": "user",
+        "content": "Make the brass sighting rod half a metre long."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-26",
+    "focus": "audio transfer",
+    "question": "Which encoded bit rate, in bits per second, did we approve for the audio transfer?",
+    "items": [
+      {
+        "id": "SND-23",
+        "text": "The audio transfer has an approved sample rate.",
+        "quote": "Tag the audio transfer with the approved rate of forty-eight thousand samples per second."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "Which figure should the archive put on the transfer sheet?"
+      },
+      {
+        "role": "user",
+        "content": "Tag the audio transfer with the approved rate of forty-eight thousand samples per second."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-27",
+    "focus": "plaque unveiling",
+    "question": "On what date did we settle for the plaque unveiling?",
+    "items": [
+      {
+        "id": "CIV-38",
+        "text": "The plaque unveiling date was fixed using the June 2026 calendar.",
+        "quote": "Use the first weekday in June 2026 for the plaque unveiling."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "What date rule can the town clerk put in the minutes?"
+      },
+      {
+        "role": "user",
+        "content": "Use the first weekday in June 2026 for the plaque unveiling."
+      }
+    ]
+  },
+  {
+    "id": "transfer-b-28",
+    "focus": "resin mould",
+    "question": "How long did we decide to keep the resin mould clamped?",
+    "items": [
+      {
+        "id": "RES-27",
+        "text": "A clamping window was approved for the resin mould.",
+        "quote": "Leave the resin mould clamped from 2 p.m. until 5 p.m. that afternoon."
+      }
+    ],
+    "turns": [
+      {
+        "role": "assistant",
+        "content": "When can the workshop open the clamp?"
+      },
+      {
+        "role": "user",
+        "content": "Leave the resin mould clamped from 2 p.m. until 5 p.m. that afternoon."
+      }
+    ]
+  }
+]

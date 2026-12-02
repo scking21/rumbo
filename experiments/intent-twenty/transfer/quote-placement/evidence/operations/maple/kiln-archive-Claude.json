@@ -1,0 +1,20 @@
+{
+  "reader": "maple",
+  "case": "kiln-archive",
+  "adapter": "Claude",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "KA-181F",
+        "KA-811F"
+      ],
+      "message": "After inspecting the combed tile surfaces, which plate should fill the loan slot, KA-181F under side light or KA-811F under flat light? Post KA-403 for the crackle-sample condition card in the return sleeve and KA-573 for the cream transit-label reprint."
+    }
+  ],
+  "posted_jobs": [
+    "KA-403",
+    "KA-573"
+  ],
+  "unparsed": false
+}

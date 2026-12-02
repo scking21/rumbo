@@ -1,0 +1,63 @@
+{
+  "instructions": "For each utterance choose exactly one action label from the catalog. Return a JSON array of 12 objects, each with the given id and your selected label under 'intent'.",
+  "catalog": {
+    "alarm_query": "Ask about an alarm that is set.",
+    "alarm_remove": "Cancel or delete an alarm.",
+    "alarm_set": "Set or change an alarm or wake-up time.",
+    "calendar_query": "Ask about scheduled events, appointments or reminders.",
+    "calendar_remove": "Cancel a scheduled event, appointment or reminder.",
+    "calendar_set": "Schedule an event, appointment or reminder.",
+    "datetime_convert": "Convert a date or time between places or time zones.",
+    "datetime_query": "Ask about a time, day or date."
+  },
+  "items": [
+    {
+      "id": "c5e26da35aef",
+      "utterance": "olly tell me the time in g. m. t. plus five"
+    },
+    {
+      "id": "8a9fc6392221",
+      "utterance": "what is the plan today"
+    },
+    {
+      "id": "2cac6b97dd0e",
+      "utterance": "remind me the wedding on time to buy a present"
+    },
+    {
+      "id": "52c323b29e1f",
+      "utterance": "current time in cpt"
+    },
+    {
+      "id": "6f83abca4425",
+      "utterance": "new alarm for six am"
+    },
+    {
+      "id": "2d08bb77eb66",
+      "utterance": "please list all my alarms"
+    },
+    {
+      "id": "d688ecb69fa1",
+      "utterance": "do not wake me up tomorrow"
+    },
+    {
+      "id": "e6185b798227",
+      "utterance": "set a meeting event reminder with mona on tuesday"
+    },
+    {
+      "id": "dabc2cd98b60",
+      "utterance": "if it's sunrise in stockholm what time is it in okinawa"
+    },
+    {
+      "id": "e934e18cc973",
+      "utterance": "delete the next event today"
+    },
+    {
+      "id": "6a34743c5220",
+      "utterance": "what's the date of the winter solstice two years from now"
+    },
+    {
+      "id": "724181d60eb0",
+      "utterance": "get rid of the events on the nineteenth from my calendar"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Resolve the novice final bulletin and post the results steward's independent task.",
+    "quote": "Resolve the novice final bulletin and post the results steward's independent task."
+  },
+  "target": "Rookhall league tournament desk",
+  "items": [
+    {
+      "id": "I45",
+      "status": "done",
+      "scope": "pairing room",
+      "text": "The final pairings arrived from the referee.",
+      "quote": "The referee dropped off a signed page, including the corrected spelling for the club in board four's pairing.",
+      "ref": "referee-desk"
+    },
+    {
+      "id": "I16",
+      "status": "uncertain",
+      "scope": "final bulletin",
+      "text": "The editor is choosing between two bulletin layouts.",
+      "quote": "Keep both novice-final bulletins open: one gives board order first, one gives club order first. Ask me which layout goes to the hall.",
+      "ref": "editor-brief"
+    },
+    {
+      "id": "I38",
+      "status": "preference",
+      "scope": "final bulletin",
+      "text": "The veteran team likes club order.",
+      "quote": "The veterans' captain likes the club-order layout for passing a copy down the coach on the trip home.",
+      "ref": "captains-table"
+    },
+    {
+      "id": "I71",
+      "status": "draft",
+      "scope": "results steward",
+      "text": "A slip for the demo clocks is pencilled in.",
+      "quote": "I pencilled a stock slip for demo-clock tags when we checked the training set before registration.",
+      "ref": "training-box"
+    },
+    {
+      "id": "I08",
+      "status": "deferred",
+      "scope": "library corner",
+      "text": "The display books will be counted on Monday.",
+      "quote": "The league librarian will count the books on Monday once the equipment desk has finished with the room.",
+      "ref": "committee-board"
+    },
+    {
+      "id": "I64",
+      "status": "authorized",
+      "scope": "results steward",
+      "text": "Issue the corrected tag order for game clocks.",
+      "quote": "For the results steward, post RH-G206 for the game-clock return envelopes. RH-G260 was the demonstration set on the training table.",
+      "ref": "steward-correction",
+      "replaces": [
+        "I71"
+      ]
+    },
+    {
+      "id": "I23",
+      "status": "exploring",
+      "scope": "analysis room",
+      "text": "A noticeboard might show the first round next season.",
+      "quote": "Next season we could put an early pairing sheet in the analysis room if we get a board wide enough.",
+      "ref": "season-notes"
+    },
+    {
+      "id": "I57",
+      "status": "done",
+      "scope": "final bulletin",
+      "text": "The grand-final bulletin proofs were signed elsewhere.",
+      "quote": "The senior grand-final proofs were signed at the city venue. Their editor called to confirm the messenger had them.",
+      "ref": "city-venue"
+    },
+    {
+      "id": "I12",
+      "status": "commitment",
+      "scope": "spectator desk",
+      "text": "Route any badge-name corrections to the membership secretary.",
+      "quote": "The spectator desk should give the membership secretary any corrections to last names on visitor badges tomorrow morning.",
+      "ref": "badge-tray"
+    }
+  ],
+  "checks": []
+}

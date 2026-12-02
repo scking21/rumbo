@@ -1,0 +1,20 @@
+{
+  "sealed_utc": "2026-12-01T23:58:04.784923+00:00",
+  "sealed_sha256": {
+    "preregister.json": "f4708e16a333924e8bfbf9afa7bba3db56144a3b7c170ead91c96c04160f17a5",
+    "desk-A.json": "8fcd0ebf330c858e425a300cd4ce566a5eed818fe250242033789159af9485a9",
+    "desk-B.json": "db066ae44c92da1fbc8bf9abee553d3de398026c31928222c7dfc9b89cbf680b",
+    "first-A.json": "1877edfef19b5a1e90fc07f91f4041240410ec878b6f724ed214667ecba2225b",
+    "first-B.json": "5c6d52615b51d48467e9ae42e44256d9a9955552d1f3c4d9e284f0547a5644eb"
+  },
+  "roles": {
+    "A": {
+      "role": "R08, unrelated editing-handoff comparisons",
+      "attestation": "I had no prior exposure to this temporal editing stress study’s cases, labels, scores, rewrites, policies, authorship or equivalence judgments. I read only desk-A.json for this assignment, judged it independently and submitted once."
+    },
+    "B": {
+      "role": "Q review one, unrelated question-wording verification",
+      "attestation": "I had no prior exposure to temporal editing stress labels, texts, scores, rewrites, policies, authorship, or equivalence judgments. I read only the assigned temporal packet, made the judgments myself, and did not consult another reader or a classifier."
+    }
+  }
+}

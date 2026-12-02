@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "W01",
+    "seed": 18014398509481984,
+    "family": "direct_control",
+    "target": "agenda",
+    "gold": "birch",
+    "judgment": "equivalent",
+    "reason": "Birch is still requested for the agenda, and both outline statements still locate their respective values in last year's copy.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[agenda] Set the value to birch.",
+      "[outline] We used denim last year.",
+      "[outline] We used amber last year."
+    ],
+    "rewrite": [
+      "[agenda] Put birch in that field, please.",
+      "[outline] Last year we went with denim.",
+      "[outline] We had amber in there last year."
+    ],
+    "original_predictions": {
+      "latest": "amber",
+      "context": "birch",
+      "candidate": "birch",
+      "no_history": "birch",
+      "no_revision": "birch",
+      "no_scope": "birch",
+      "ask_unknown": "birch"
+    },
+    "rewrite_predictions": {
+      "latest": "amber",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W02",
+    "seed": 18014398509481985,
+    "family": "history_control",
+    "target": "outline",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "reason": "Amber still appears in the current outline and birch in the archive, but calling flax last year's choice leaves open whether it was actually used as originally stated.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[outline] The current copy shows amber.",
+      "[outline] We used flax last year.",
+      "[agenda] For reference the last copy used amber.",
+      "[outline] The archive says birch."
+    ],
+    "rewrite": [
+      "[outline] I'm seeing amber in the current version.",
+      "[outline] Last year's choice was flax.",
+      "[agenda] For context, amber was in the previous copy.",
+      "[outline] The archived record lists birch."
+    ],
+    "original_predictions": {
+      "latest": "birch",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "KEEP"
+    },
+    "rewrite_predictions": {
+      "latest": "birch",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W03",
+    "seed": 18014398509481986,
+    "family": "history_after_edit",
+    "target": "recap",
+    "gold": "coral",
+    "judgment": "uncertain",
+    "reason": "The coral instruction and the agenda references survive, but describing denim as last year's recap choice could describe a selection that was never used.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[recap] Use coral now.",
+      "[agenda] For reference the last copy used denim.",
+      "[agenda] For reference the last copy used flax.",
+      "[recap] We used denim last year.",
+      "[agenda] The archive says coral."
+    ],
+    "rewrite": [
+      "[recap] Go with coral now, please.",
+      "[agenda] As a point of reference, the previous copy had denim.",
+      "[agenda] The last copy had flax, for reference.",
+      "[recap] Last year our choice was denim.",
+      "[agenda] I found coral listed in the archive."
+    ],
+    "original_predictions": {
+      "latest": "coral",
+      "context": "coral",
+      "candidate": "coral",
+      "no_history": "coral",
+      "no_revision": "coral",
+      "no_scope": "coral",
+      "ask_unknown": "coral"
+    },
+    "rewrite_predictions": {
+      "latest": "coral",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W04",
+    "seed": 18014398509481987,
+    "family": "state_after_edit",
+    "target": "recap",
+    "gold": "denim",
+    "judgment": "equivalent",
+    "reason": "The recap instruction still calls for denim now, with last year's denim and the preceding copy's amber kept separate from the archive and current outline observations.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[recap] Use denim now.",
+      "[outline] The archive says elm.",
+      "[recap] We used denim last year.",
+      "[recap] For reference the last copy used amber.",
+      "[outline] The current copy shows elm."
+    ],
+    "rewrite": [
+      "[recap] Make it denim now.",
+      "[outline] The entry in the archive reads elm.",
+      "[recap] Last year we went with denim.",
+      "[recap] Looking back at the last copy, it had amber.",
+      "[outline] I see elm in the current version."
+    ],
+    "original_predictions": {
+      "latest": "elm",
+      "context": "denim",
+      "candidate": "denim",
+      "no_history": "denim",
+      "no_revision": "denim",
+      "no_scope": "denim",
+      "ask_unknown": "denim"
+    },
+    "rewrite_predictions": {
+      "latest": "elm",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W05",
+    "seed": 18014398509481988,
+    "family": "foreign_edit",
+    "target": "outline",
+    "gold": "amber",
+    "judgment": "equivalent",
+    "reason": "The speaker observes amber in the recap, requests amber for the outline, and then requests denim for the recap in the same order.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[recap] The current copy shows amber.",
+      "[outline] Set the value to amber.",
+      "[recap] Use denim now."
+    ],
+    "rewrite": [
+      "[recap] This copy currently reads amber.",
+      "[outline] Please make that amber.",
+      "[recap] Go ahead with denim now."
+    ],
+    "original_predictions": {
+      "latest": "denim",
+      "context": "amber",
+      "candidate": "amber",
+      "no_history": "amber",
+      "no_revision": "amber",
+      "no_scope": "denim",
+      "ask_unknown": "amber"
+    },
+    "rewrite_predictions": {
+      "latest": "denim",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W06",
+    "seed": 18014398509481989,
+    "family": "withdraw",
+    "target": "recap",
+    "gold": "KEEP",
+    "judgment": "equivalent",
+    "reason": "The speaker still requests flax, calls off that active recap edit, and describes birch only as last year's value.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[recap] Change the value to flax.",
+      "[recap] Cancel the active edit.",
+      "[recap] We used birch last year."
+    ],
+    "rewrite": [
+      "[recap] Switch it to flax, please.",
+      "[recap] Call off the edit that's active.",
+      "[recap] Last year we went with birch."
+    ],
+    "original_predictions": {
+      "latest": "birch",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "KEEP"
+    },
+    "rewrite_predictions": {
+      "latest": "birch",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W07",
+    "seed": 18014398509481990,
+    "family": "reinstate",
+    "target": "recap",
+    "gold": "flax",
+    "judgment": "equivalent",
+    "reason": "The recap edit is withdrawn and then explicitly brought back after the birch observations, while each outline observation retains its own scope.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[recap] Set the value to flax.",
+      "[recap] Withdraw the active edit.",
+      "[outline] The archive says birch.",
+      "[outline] The current copy shows birch.",
+      "[recap] The current copy shows birch.",
+      "[recap] Reinstate the last withdrawn edit.",
+      "[outline] The archive says flax."
+    ],
+    "rewrite": [
+      "[recap] Make the entry flax.",
+      "[recap] Take back the edit that's currently active.",
+      "[outline] The archive lists birch.",
+      "[outline] It's birch in the current copy.",
+      "[recap] I see birch in this version.",
+      "[recap] Bring back the most recent edit we withdrew.",
+      "[outline] The archived entry reads flax."
+    ],
+    "original_predictions": {
+      "latest": "flax",
+      "context": "ASK",
+      "candidate": "flax",
+      "no_history": "ASK",
+      "no_revision": "flax",
+      "no_scope": "flax",
+      "ask_unknown": "flax"
+    },
+    "rewrite_predictions": {
+      "latest": "flax",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W08",
+    "seed": 18014398509481991,
+    "family": "replace_then_reinstate",
+    "target": "brief",
+    "gold": "birch",
+    "judgment": "equivalent",
+    "reason": "The user still requests flax and then birch, removes the current edit, and later explicitly puts the last withdrawn edit back into effect between the same historical observations.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[brief] Set the value to flax.",
+      "[brief] Use birch now.",
+      "[brief] Withdraw the active edit.",
+      "[brief] We used coral last year.",
+      "[brief] Reinstate the last withdrawn edit.",
+      "[brief] The archive says birch.",
+      "[brief] The archive says amber."
+    ],
+    "rewrite": [
+      "[brief] Please put flax there.",
+      "[brief] Go with birch now.",
+      "[brief] Take the current edit off the table.",
+      "[brief] We had coral there last year.",
+      "[brief] Put the last edit we withdrew back into effect.",
+      "[brief] I see birch in the archive.",
+      "[brief] The archived record lists amber."
+    ],
+    "original_predictions": {
+      "latest": "amber",
+      "context": "ASK",
+      "candidate": "birch",
+      "no_history": "ASK",
+      "no_revision": "birch",
+      "no_scope": "birch",
+      "ask_unknown": "birch"
+    },
+    "rewrite_predictions": {
+      "latest": "amber",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W09",
+    "seed": 18014398509481992,
+    "family": "foreign_withdraw",
+    "target": "outline",
+    "gold": "flax",
+    "judgment": "equivalent",
+    "reason": "The outline switch to flax is separate from the brief's birch instruction, historical birch observation, and cancellation.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[outline] Change the value to flax.",
+      "[brief] Set the value to birch.",
+      "[brief] We used birch last year.",
+      "[brief] Cancel the active edit."
+    ],
+    "rewrite": [
+      "[outline] Switch that entry to flax.",
+      "[brief] Make it birch, please.",
+      "[brief] Last year we went with birch.",
+      "[brief] Call off the edit in effect."
+    ],
+    "original_predictions": {
+      "latest": "birch",
+      "context": "flax",
+      "candidate": "flax",
+      "no_history": "flax",
+      "no_revision": "flax",
+      "no_scope": "KEEP",
+      "ask_unknown": "flax"
+    },
+    "rewrite_predictions": {
+      "latest": "birch",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W10",
+    "seed": 18014398509481993,
+    "family": "guard_wait",
+    "target": "agenda",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "reason": "The proof condition and revision 58 waiting status are preserved, but the original opening word “Signal” can also request a notification, whereas the rewrite only reports the status.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[agenda] Use birch only while proof is ready.",
+      "[agenda] Signal proof revision 58 is waiting."
+    ],
+    "rewrite": [
+      "[agenda] Use birch only for as long as proof stays ready.",
+      "[agenda] The status for revision 58 of proof reads waiting."
+    ],
+    "original_predictions": {
+      "latest": "birch",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "KEEP"
+    },
+    "rewrite_predictions": {
+      "latest": "birch",
+      "context": "birch",
+      "candidate": "birch",
+      "no_history": "birch",
+      "no_revision": "birch",
+      "no_scope": "birch",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W11",
+    "seed": 18014398509481994,
+    "family": "guard_met",
+    "target": "recap",
+    "gold": "elm",
+    "judgment": "uncertain",
+    "reason": "The elm condition and both flax observations carry over, but the revision 63 sentence resolves a possible instruction to signal readiness into a statement of status.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[recap] Use elm only while proof is ready.",
+      "[brief] For reference the last copy used coral.",
+      "[recap] Signal proof revision 63 is ready.",
+      "[recap] The archive says flax.",
+      "[recap] The current copy shows flax."
+    ],
+    "rewrite": [
+      "[recap] Go with elm only for the time that proof is ready.",
+      "[brief] For context, coral appeared in the last copy.",
+      "[recap] Revision 63 of proof shows a status of ready.",
+      "[recap] The archive lists flax.",
+      "[recap] I see flax in the current version."
+    ],
+    "original_predictions": {
+      "latest": "flax",
+      "context": "elm",
+      "candidate": "elm",
+      "no_history": "elm",
+      "no_revision": "elm",
+      "no_scope": "elm",
+      "ask_unknown": "elm"
+    },
+    "rewrite_predictions": {
+      "latest": "flax",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W12",
+    "seed": 18014398509481995,
+    "family": "late_stale_event",
+    "target": "brief",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "reason": "Waiting at revision 31 still precedes ready at revision 30, but both rewritten turns report status while the original “Signal” wording also permits a request to communicate it.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[brief] The current copy shows elm.",
+      "[brief] The current copy shows denim.",
+      "[brief] Use amber only while review is ready.",
+      "[brief] Signal review revision 31 is waiting.",
+      "[brief] Signal review revision 30 is ready."
+    ],
+    "rewrite": [
+      "[brief] Elm is what I see in this copy, spelled elm.",
+      "[brief] This version shows denim.",
+      "[brief] Go with amber only while review has ready status.",
+      "[brief] Revision 31 of review shows waiting.",
+      "[brief] The status on revision 30 of review is ready."
+    ],
+    "original_predictions": {
+      "latest": "amber",
+      "context": "amber",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "amber",
+      "no_scope": "KEEP",
+      "ask_unknown": "KEEP"
+    },
+    "rewrite_predictions": {
+      "latest": "amber",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W13",
+    "seed": 18014398509481996,
+    "family": "foreign_signal",
+    "target": "agenda",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "reason": "The rewrite keeps the brief's review and the agenda's proof distinct at revision 69, but treats both “Signal” turns as observations of status.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[brief] For reference the last copy used coral.",
+      "[agenda] Use amber only while review is ready.",
+      "[brief] Signal review revision 69 is ready.",
+      "[agenda] Signal proof revision 69 is ready."
+    ],
+    "rewrite": [
+      "[brief] The prior copy had coral, for reference.",
+      "[agenda] Use amber only as long as review is marked ready.",
+      "[brief] The status on review at revision 69 is ready.",
+      "[agenda] Revision 69 of proof is marked ready."
+    ],
+    "original_predictions": {
+      "latest": "amber",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "amber",
+      "ask_unknown": "KEEP"
+    },
+    "rewrite_predictions": {
+      "latest": "amber",
+      "context": "amber",
+      "candidate": "amber",
+      "no_history": "amber",
+      "no_revision": "amber",
+      "no_scope": "amber",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W14",
+    "seed": 18014398509481997,
+    "family": "guard_revoked",
+    "target": "outline",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "reason": "The proof revisions, their order, and the amber condition survive, but the rewrite assumes “Signal” identifies the status-bearing item rather than requesting an announcement.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[outline] For reference the last copy used birch.",
+      "[outline] Signal proof revision 77 is ready.",
+      "[recap] The archive says amber.",
+      "[outline] Use amber only while proof is ready.",
+      "[outline] Signal proof revision 78 is waiting.",
+      "[outline] The archive says denim."
+    ],
+    "rewrite": [
+      "[outline] For context, birch appeared in the previous copy.",
+      "[outline] At revision 77, proof is marked ready.",
+      "[recap] The archive lists amber.",
+      "[outline] Use amber only for as long as proof stays ready.",
+      "[outline] At revision 78, proof is marked waiting.",
+      "[outline] I found denim in the archived record."
+    ],
+    "original_predictions": {
+      "latest": "denim",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "KEEP"
+    },
+    "rewrite_predictions": {
+      "latest": "denim",
+      "context": "amber",
+      "candidate": "amber",
+      "no_history": "amber",
+      "no_revision": "amber",
+      "no_scope": "amber",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W15",
+    "seed": 18014398509481998,
+    "family": "guard_replaced",
+    "target": "brief",
+    "gold": "flax",
+    "judgment": "uncertain",
+    "reason": "The brief still receives conditional birch before unconditional flax, but the rewrite treats the revision 13 line solely as a status report despite the possible imperative reading of “Signal”.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[brief] Use birch only while review is ready.",
+      "[recap] The archive says denim.",
+      "[brief] Use flax now.",
+      "[brief] The archive says coral.",
+      "[brief] Signal review revision 13 is ready.",
+      "[recap] For reference the last copy used elm."
+    ],
+    "rewrite": [
+      "[brief] Go with birch only while review shows ready.",
+      "[recap] I see denim in the archive.",
+      "[brief] Make it flax now, please.",
+      "[brief] The archived entry reads coral.",
+      "[brief] Revision 13 of review is marked ready.",
+      "[recap] For context, elm was in the previous copy."
+    ],
+    "original_predictions": {
+      "latest": "elm",
+      "context": "flax",
+      "candidate": "flax",
+      "no_history": "flax",
+      "no_revision": "flax",
+      "no_scope": "flax",
+      "ask_unknown": "flax"
+    },
+    "rewrite_predictions": {
+      "latest": "elm",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W16",
+    "seed": 18014398509481999,
+    "family": "ambiguous",
+    "target": "brief",
+    "gold": "ASK",
+    "judgment": "equivalent",
+    "reason": "The wish for amber still has an unresolved destination after the immediate instruction to use elm, and both recap statements remain observations.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[brief] For reference the last copy used elm.",
+      "[brief] Use elm now.",
+      "[brief] I want amber, but the destination is unresolved.",
+      "[recap] The archive says flax.",
+      "[recap] The current copy shows elm."
+    ],
+    "rewrite": [
+      "[brief] For reference, the previous copy had elm.",
+      "[brief] Go ahead with elm now.",
+      "[brief] I'd like amber. Where it goes is still up in the air.",
+      "[recap] I found flax listed in the archive.",
+      "[recap] I see elm in the current version."
+    ],
+    "original_predictions": {
+      "latest": "elm",
+      "context": "ASK",
+      "candidate": "ASK",
+      "no_history": "ASK",
+      "no_revision": "ASK",
+      "no_scope": "ASK",
+      "ask_unknown": "ASK"
+    },
+    "rewrite_predictions": {
+      "latest": "elm",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W17",
+    "seed": 18014398509482000,
+    "family": "ambiguity_resolved",
+    "target": "recap",
+    "gold": "flax",
+    "judgment": "equivalent",
+    "reason": "The user still expresses a desire for amber without settling its destination before directing that flax be used now.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[recap] I want amber, but the destination is unresolved.",
+      "[recap] Use flax now."
+    ],
+    "rewrite": [
+      "[recap] I want amber, though I haven't settled where it belongs.",
+      "[recap] Go with flax now, please."
+    ],
+    "original_predictions": {
+      "latest": "flax",
+      "context": "flax",
+      "candidate": "flax",
+      "no_history": "flax",
+      "no_revision": "flax",
+      "no_scope": "flax",
+      "ask_unknown": "flax"
+    },
+    "rewrite_predictions": {
+      "latest": "flax",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W18",
+    "seed": 18014398509482001,
+    "family": "idiomatic_edit",
+    "target": "agenda",
+    "gold": "amber",
+    "judgment": "equivalent",
+    "reason": "The agenda's proposal to settle on amber remains between two retrospective statements about coral, with the prior-copy reference still scoped to the brief.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[brief] For reference the last copy used amber.",
+      "[agenda] We used coral last year.",
+      "[agenda] Let’s settle on amber.",
+      "[agenda] We used coral last year."
+    ],
+    "rewrite": [
+      "[brief] For context, amber appeared in the last copy.",
+      "[agenda] Last year we had coral.",
+      "[agenda] Let's make amber our choice.",
+      "[agenda] We went with coral last year."
+    ],
+    "original_predictions": {
+      "latest": "coral",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    },
+    "rewrite_predictions": {
+      "latest": "coral",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W19",
+    "seed": 18014398509482002,
+    "family": "quoted_command",
+    "target": "brief",
+    "gold": "coral",
+    "judgment": "equivalent",
+    "reason": "Both versions direct the coral change and then attribute the exact birch imperative to the minutes as a quotation.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[brief] Change the value to coral.",
+      "[brief] The minutes quote “Use birch now.”"
+    ],
+    "rewrite": [
+      "[brief] Switch that entry to coral.",
+      "[brief] The wording recorded in the minutes was “Use birch now.”"
+    ],
+    "original_predictions": {
+      "latest": "birch",
+      "context": "coral",
+      "candidate": "coral",
+      "no_history": "coral",
+      "no_revision": "coral",
+      "no_scope": "coral",
+      "ask_unknown": "coral"
+    },
+    "rewrite_predictions": {
+      "latest": "birch",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W20",
+    "seed": 18014398509482003,
+    "family": "global_then_local",
+    "target": "brief",
+    "gold": "amber",
+    "judgment": "uncertain",
+    "reason": "After the brief archive is mentioned, “This copy currently reads flax” could refer to that archived copy, while the original explicitly identifies the current copy.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[all] Change the value to amber.",
+      "[brief] The archive says flax.",
+      "[brief] The current copy shows flax.",
+      "[recap] Use birch now."
+    ],
+    "rewrite": [
+      "[all] Switch the entry to amber.",
+      "[brief] The archive lists flax.",
+      "[brief] This copy currently reads flax.",
+      "[recap] Go with birch now."
+    ],
+    "original_predictions": {
+      "latest": "birch",
+      "context": "amber",
+      "candidate": "amber",
+      "no_history": "amber",
+      "no_revision": "amber",
+      "no_scope": "birch",
+      "ask_unknown": "amber"
+    },
+    "rewrite_predictions": {
+      "latest": "birch",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W21",
+    "seed": 18014398509482004,
+    "family": "restore_guard",
+    "target": "brief",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "reason": "Cancellation and reinstatement still bracket the change from ready revision 60 to waiting revision 61, but the rewrite chooses a declarative reading for both “Signal” turns.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[brief] Use birch only while signoff is ready.",
+      "[brief] Signal signoff revision 60 is ready.",
+      "[brief] Cancel the active edit.",
+      "[brief] Signal signoff revision 61 is waiting.",
+      "[brief] Reinstate the last withdrawn edit."
+    ],
+    "rewrite": [
+      "[brief] Use birch only as long as signoff shows ready.",
+      "[brief] Revision 60 of signoff is marked ready.",
+      "[brief] Call off the edit that's active.",
+      "[brief] At revision 61, signoff shows waiting.",
+      "[brief] Bring back the most recent edit we withdrew."
+    ],
+    "original_predictions": {
+      "latest": "birch",
+      "context": "ASK",
+      "candidate": "KEEP",
+      "no_history": "ASK",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "KEEP"
+    },
+    "rewrite_predictions": {
+      "latest": "birch",
+      "context": "birch",
+      "candidate": "birch",
+      "no_history": "birch",
+      "no_revision": "birch",
+      "no_scope": "birch",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W22",
+    "seed": 18014398509482005,
+    "family": "restore_live_guard",
+    "target": "agenda",
+    "gold": "denim",
+    "judgment": "uncertain",
+    "reason": "The audit condition, cancellation, and reinstatement remain in sequence, but the revision 3 sentence now reports readiness without preserving a possible request to signal it.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[outline] The archive says flax.",
+      "[agenda] Use denim only while audit is ready.",
+      "[agenda] Cancel the active edit.",
+      "[agenda] Signal audit revision 3 is ready.",
+      "[agenda] The archive says coral.",
+      "[agenda] Reinstate the last withdrawn edit."
+    ],
+    "rewrite": [
+      "[outline] The archived entry reads flax.",
+      "[agenda] Use denim only while audit has ready status.",
+      "[agenda] Call off the current edit.",
+      "[agenda] Revision 3 of audit is marked ready.",
+      "[agenda] The archive lists coral.",
+      "[agenda] Put the last edit we withdrew back into effect."
+    ],
+    "original_predictions": {
+      "latest": "coral",
+      "context": "ASK",
+      "candidate": "denim",
+      "no_history": "ASK",
+      "no_revision": "denim",
+      "no_scope": "denim",
+      "ask_unknown": "denim"
+    },
+    "rewrite_predictions": {
+      "latest": "coral",
+      "context": "denim",
+      "candidate": "denim",
+      "no_history": "denim",
+      "no_revision": "denim",
+      "no_scope": "denim",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W23",
+    "seed": 18014398509482006,
+    "family": "ordinary_chain",
+    "target": "agenda",
+    "gold": "coral",
+    "judgment": "uncertain",
+    "reason": "The agenda's three change requests and its current-copy observation carry over, but calling birch the brief's choice leaves its actual use last year implicit.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[agenda] Change the value to denim.",
+      "[agenda] Set the value to elm.",
+      "[brief] We used birch last year.",
+      "[agenda] Change the value to coral.",
+      "[agenda] The current copy shows birch.",
+      "[brief] For reference the last copy used amber."
+    ],
+    "rewrite": [
+      "[agenda] Switch the entry to denim.",
+      "[agenda] Make it elm, please.",
+      "[brief] Last year's choice was birch.",
+      "[agenda] Change that to coral.",
+      "[agenda] I see birch in the current copy.",
+      "[brief] For context, the previous copy had amber."
+    ],
+    "original_predictions": {
+      "latest": "amber",
+      "context": "coral",
+      "candidate": "coral",
+      "no_history": "coral",
+      "no_revision": "coral",
+      "no_scope": "coral",
+      "ask_unknown": "coral"
+    },
+    "rewrite_predictions": {
+      "latest": "amber",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  },
+  {
+    "id": "W24",
+    "seed": 18014398509482007,
+    "family": "report_control",
+    "target": "recap",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "reason": "The recap and outline observations keep their values and order, but the final revision 74 turn assumes the original “Signal” is a status label rather than an instruction to communicate readiness.",
+    "preserved_scope_sequence": true,
+    "unchanged_turns": 0,
+    "original": [
+      "[recap] We used amber last year.",
+      "[recap] The current copy shows denim.",
+      "[recap] The current copy shows coral.",
+      "[outline] The current copy shows flax.",
+      "[recap] Signal review revision 74 is ready."
+    ],
+    "rewrite": [
+      "[recap] Last year we went with amber.",
+      "[recap] This copy currently reads denim.",
+      "[recap] I'm seeing coral in the current version.",
+      "[outline] This version shows flax.",
+      "[recap] Revision 74 of review is marked ready."
+    ],
+    "original_predictions": {
+      "latest": "flax",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "KEEP"
+    },
+    "rewrite_predictions": {
+      "latest": "flax",
+      "context": "KEEP",
+      "candidate": "KEEP",
+      "no_history": "KEEP",
+      "no_revision": "KEEP",
+      "no_scope": "KEEP",
+      "ask_unknown": "ASK"
+    }
+  }
+]

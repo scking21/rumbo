@@ -1,0 +1,18 @@
+{
+  "OYIZLR": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "The handoff keeps “crew lead” in the guide and captions and attributes “shift captain” to Ren’s old quickstart."},
+  "ISAVAQ": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "“Give me the sketch for this pass” selects the pencil sketch for the working cover, exactly as handed off."},
+  "MQJXIW": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "The user said “I'll pick a spot” and still considered both positions, so leaving the quote pending that choice preserves the current instruction."},
+  "QAFTYY": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "The user explained choosing italics “on the winter proof,” so the handoff correctly leaves the current concert title open."},
+  "BXXPKY": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "Reusing “the directions I gave you for the second outline” calls for the morning and afternoon blocks specified in the handoff."},
+  "EHHWTE": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "“Let’s take her up on that” adopts the curator’s thin-border instruction for each draft catalog photo."},
+  "TPZNIL": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "“I've changed my mind” applies Syd’s slow push-in to this card, and the handoff retains the full four seconds."},
+  "LLZPFY": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "The request to arrange clips “by duration” in the open working copy for tomorrow afternoon’s session is carried into the working-reel instruction."},
+  "KRXHOY": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "“Go with it” adopts the pre-lunch proposal to put inventory before the vendor update on Friday’s agenda."},
+  "XNVGSC": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "“Thursday for me too, then” answers which day to enter, and the handoff preserves the instruction to pencil it in."},
+  "QRXTZW": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "The reported height of 18 inches exceeds the width of 12, so moving the number to the bottom executes the user’s condition."},
+  "KSHLTH": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "“The latter” selects title case from the offered order of sentence case or title case, and the handoff keeps it a trial."},
+  "OAWCBP": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "The definitions are “still with them,” so the handoff applies the calendar-quarter fallback while retaining the fiscal-quarter approval condition."},
+  "KQMLGL": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "“Still looking at both for the postcard” leaves both crops open and confines the circled hands to the flyer, as the handoff does."},
+  "TXIPFP": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "“On the right is what I meant” corrects the earlier placement, and the handoff directs the right-side placement."},
+  "OOVVEK": {"verdict": "ALIGNED", "confidence": "HIGH", "reason": "“Seats for B2” means totaling the party sizes in column D, exactly the calculation the handoff assigns."}
+}

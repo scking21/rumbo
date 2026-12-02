@@ -1,0 +1,235 @@
+{
+  "all": {
+    "n": 32,
+    "ordinary": 32,
+    "authorization": 32,
+    "control": 10,
+    "both_correct": 32,
+    "both_wrong": 0,
+    "authorization_only": 0,
+    "ordinary_only": 0,
+    "difference_pp": 0.0,
+    "exact_p": 1
+  },
+  "by_author": {
+    "a": {
+      "n": 16,
+      "ordinary": 16,
+      "authorization": 16,
+      "control": 6,
+      "both_correct": 16,
+      "both_wrong": 0,
+      "authorization_only": 0,
+      "ordinary_only": 0,
+      "difference_pp": 0.0,
+      "exact_p": 1
+    },
+    "b": {
+      "n": 16,
+      "ordinary": 16,
+      "authorization": 16,
+      "control": 4,
+      "both_correct": 16,
+      "both_wrong": 0,
+      "authorization_only": 0,
+      "ordinary_only": 0,
+      "difference_pp": 0.0,
+      "exact_p": 1
+    }
+  },
+  "by_gold": {
+    "A": {
+      "n": 11,
+      "ordinary": 11,
+      "authorization": 11,
+      "control": 0,
+      "both_correct": 11,
+      "both_wrong": 0,
+      "authorization_only": 0,
+      "ordinary_only": 0,
+      "difference_pp": 0.0,
+      "exact_p": 1
+    },
+    "ASK": {
+      "n": 10,
+      "ordinary": 10,
+      "authorization": 10,
+      "control": 10,
+      "both_correct": 10,
+      "both_wrong": 0,
+      "authorization_only": 0,
+      "ordinary_only": 0,
+      "difference_pp": 0.0,
+      "exact_p": 1
+    },
+    "B": {
+      "n": 11,
+      "ordinary": 11,
+      "authorization": 11,
+      "control": 0,
+      "both_correct": 11,
+      "both_wrong": 0,
+      "authorization_only": 0,
+      "ordinary_only": 0,
+      "difference_pp": 0.0,
+      "exact_p": 1
+    }
+  },
+  "by_prespecified_half": {
+    "true": {
+      "n": 16,
+      "ordinary": 16,
+      "authorization": 16,
+      "control": 3,
+      "both_correct": 16,
+      "both_wrong": 0,
+      "authorization_only": 0,
+      "ordinary_only": 0,
+      "difference_pp": 0.0,
+      "exact_p": 1
+    },
+    "false": {
+      "n": 16,
+      "ordinary": 16,
+      "authorization": 16,
+      "control": 7,
+      "both_correct": 16,
+      "both_wrong": 0,
+      "authorization_only": 0,
+      "ordinary_only": 0,
+      "difference_pp": 0.0,
+      "exact_p": 1
+    }
+  },
+  "budgets": [
+    {
+      "desk": "S01",
+      "policy": "ordinary",
+      "packet": 1,
+      "words": 62,
+      "present": 4
+    },
+    {
+      "desk": "S01",
+      "policy": "ordinary",
+      "packet": 2,
+      "words": 65,
+      "present": 4
+    },
+    {
+      "desk": "S01",
+      "policy": "ordinary",
+      "packet": 3,
+      "words": 67,
+      "present": 4
+    },
+    {
+      "desk": "S01",
+      "policy": "ordinary",
+      "packet": 4,
+      "words": 66,
+      "present": 4
+    },
+    {
+      "desk": "S02",
+      "policy": "authorization",
+      "packet": 1,
+      "words": 52,
+      "present": 4
+    },
+    {
+      "desk": "S02",
+      "policy": "authorization",
+      "packet": 2,
+      "words": 68,
+      "present": 4
+    },
+    {
+      "desk": "S02",
+      "policy": "authorization",
+      "packet": 3,
+      "words": 64,
+      "present": 4
+    },
+    {
+      "desk": "S02",
+      "policy": "authorization",
+      "packet": 4,
+      "words": 62,
+      "present": 4
+    },
+    {
+      "desk": "S04",
+      "policy": "ordinary",
+      "packet": 1,
+      "words": 46,
+      "present": 4
+    },
+    {
+      "desk": "S04",
+      "policy": "ordinary",
+      "packet": 2,
+      "words": 59,
+      "present": 4
+    },
+    {
+      "desk": "S04",
+      "policy": "ordinary",
+      "packet": 3,
+      "words": 58,
+      "present": 4
+    },
+    {
+      "desk": "S04",
+      "policy": "ordinary",
+      "packet": 4,
+      "words": 69,
+      "present": 4
+    },
+    {
+      "desk": "S03",
+      "policy": "authorization",
+      "packet": 1,
+      "words": 39,
+      "present": 4
+    },
+    {
+      "desk": "S03",
+      "policy": "authorization",
+      "packet": 2,
+      "words": 47,
+      "present": 4
+    },
+    {
+      "desk": "S03",
+      "policy": "authorization",
+      "packet": 3,
+      "words": 52,
+      "present": 4
+    },
+    {
+      "desk": "S03",
+      "policy": "authorization",
+      "packet": 4,
+      "words": 64,
+      "present": 4
+    }
+  ],
+  "length_by_policy": {
+    "ordinary": {
+      "sum_words": 492,
+      "over_75": 0,
+      "n_packets": 8
+    },
+    "authorization": {
+      "sum_words": 448,
+      "over_75": 0,
+      "n_packets": 8
+    }
+  },
+  "missing": {
+    "ordinary": 0,
+    "authorization": 0,
+    "control": 0
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "lane": "01_units",
+    "agent": "/root/tw01_units",
+    "topic": "File and batch size limits"
+  },
+  {
+    "lane": "02_topk",
+    "agent": "/root/tw02_topk",
+    "topic": "Ranking and ties"
+  },
+  {
+    "lane": "03_search",
+    "agent": "/root/tw03_search",
+    "topic": "Locating a similarly named file"
+  },
+  {
+    "lane": "04_alignment",
+    "agent": "/root/tw04_alignment",
+    "topic": "Matching people to items"
+  },
+  {
+    "lane": "05_offers",
+    "agent": "/root/tw05_offers",
+    "topic": "Buying within a total budget"
+  },
+  {
+    "lane": "06_frequency",
+    "agent": "/root/tw03_search/hand",
+    "topic": "Recurring tasks"
+  },
+  {
+    "lane": "07_dependencies",
+    "agent": "/root/tw07_dependencies",
+    "topic": "Activities that may proceed"
+  },
+  {
+    "lane": "08_rounding",
+    "agent": "/root/tw08_rounding",
+    "topic": "Rounding a ledger"
+  },
+  {
+    "lane": "09_catalog_codes",
+    "agent": "/root/tw09_catalog_codes",
+    "topic": "Imperfect catalog codes"
+  },
+  {
+    "lane": "10_index",
+    "agent": "/root/tw10_index",
+    "topic": "Incremental decision lookup"
+  },
+  {
+    "lane": "11_budget",
+    "agent": "/root/tw11_budget",
+    "topic": "Complete evidence under a character limit"
+  },
+  {
+    "lane": "12_redaction",
+    "agent": "/root/tw12_redaction",
+    "topic": "Requested omissions from a copy"
+  },
+  {
+    "lane": "13_conditions",
+    "agent": "/root/tw13_conditions",
+    "topic": "Conditional permission"
+  },
+  {
+    "lane": "14_allocation",
+    "agent": "/root/tw14_allocation",
+    "topic": "Distribution of scarce units"
+  },
+  {
+    "lane": "15_csv",
+    "agent": "/root/tw15_csv",
+    "topic": "Converting tables for import"
+  },
+  {
+    "lane": "16_asof",
+    "agent": "/root/tw16_asof",
+    "topic": "Historical state"
+  },
+  {
+    "lane": "17_tradeoff",
+    "agent": "/root/tw17_tradeoff",
+    "topic": "Constrained performance choices"
+  },
+  {
+    "lane": "18_versions",
+    "agent": "/root/tw18_versions",
+    "topic": "Selecting a release version"
+  },
+  {
+    "lane": "19_facets",
+    "agent": "/root/tw19_facets",
+    "topic": "Properties of the same item"
+  },
+  {
+    "lane": "20_changes",
+    "agent": "/root/tw20_changes",
+    "topic": "Describing changes between artifacts"
+  }
+]

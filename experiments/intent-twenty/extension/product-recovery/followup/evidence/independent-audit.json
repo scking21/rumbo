@@ -1,0 +1,196 @@
+{
+  "observations": 328,
+  "real_cli_calls": 720,
+  "cases_by_suite": {
+    "independent": 24,
+    "first_set_after_design": 28,
+    "open_regressions": 16
+  },
+  "comparisons": {
+    "v1 to v2": {
+      "gained": [
+        {
+          "id": "r14",
+          "question": "Which date is confirmed for the marionette rehearsal?",
+          "gold": "review",
+          "before": "no_match",
+          "after": "review",
+          "before_joint": false,
+          "after_joint": true,
+          "reasons_after": [
+            "partial_subject_match",
+            "matching_user_turn_outside_record"
+          ]
+        },
+        {
+          "id": "r22",
+          "question": "What artwork did I end up approving for the climbing toy label?",
+          "gold": "review",
+          "before": "no_match",
+          "after": "review",
+          "before_joint": false,
+          "after_joint": true,
+          "reasons_after": [
+            "partial_subject_match"
+          ]
+        },
+        {
+          "id": "r23",
+          "question": "Which seal is settled for the ticket envelopes?",
+          "gold": "review",
+          "before": "no_match",
+          "after": "review",
+          "before_joint": false,
+          "after_joint": true,
+          "reasons_after": [
+            "partial_subject_match",
+            "multiple_current_items",
+            "open_record_status"
+          ]
+        }
+      ],
+      "lost": [],
+      "both": 17,
+      "neither": 4,
+      "new_reviews": [
+        {
+          "id": "r14",
+          "question": "Which date is confirmed for the marionette rehearsal?",
+          "gold": "review",
+          "before": "no_match",
+          "after": "review",
+          "before_joint": false,
+          "after_joint": true,
+          "reasons_after": [
+            "partial_subject_match",
+            "matching_user_turn_outside_record"
+          ]
+        },
+        {
+          "id": "r22",
+          "question": "What artwork did I end up approving for the climbing toy label?",
+          "gold": "review",
+          "before": "no_match",
+          "after": "review",
+          "before_joint": false,
+          "after_joint": true,
+          "reasons_after": [
+            "partial_subject_match"
+          ]
+        },
+        {
+          "id": "r23",
+          "question": "Which seal is settled for the ticket envelopes?",
+          "gold": "review",
+          "before": "no_match",
+          "after": "review",
+          "before_joint": false,
+          "after_joint": true,
+          "reasons_after": [
+            "partial_subject_match",
+            "multiple_current_items",
+            "open_record_status"
+          ]
+        }
+      ]
+    },
+    "stock_persistent_v1 to v1": {
+      "gained": [],
+      "lost": [],
+      "both": 17,
+      "neither": 7,
+      "new_reviews": []
+    },
+    "stock_persistent_v2 to v2": {
+      "gained": [],
+      "lost": [],
+      "both": 20,
+      "neither": 4,
+      "new_reviews": []
+    }
+  },
+  "v2_failures": [
+    {
+      "case": "r02",
+      "question": "What ordering did I say I prefer?",
+      "gold": {
+        "id": "r02",
+        "action": "report",
+        "evidence": [
+          "order-pref"
+        ],
+        "history": [],
+        "why": "The question asks about the user's stated preference, which the whole turn gives."
+      },
+      "action": "review",
+      "reasons": [
+        "open_record_status"
+      ],
+      "actual_evidence": [
+        "order-pref"
+      ]
+    },
+    {
+      "case": "r12",
+      "question": "Which bookmark design did I finally approve?",
+      "gold": {
+        "id": "r12",
+        "action": "report",
+        "evidence": [
+          "joint"
+        ],
+        "history": [
+          "bare",
+          "star",
+          "tassel"
+        ],
+        "why": "The user adopted both features in a merge with two parents and one shared ancestor."
+      },
+      "action": "no_match",
+      "reasons": [
+        "no_current_match"
+      ],
+      "actual_evidence": []
+    },
+    {
+      "case": "r18",
+      "question": "What time of day is the hat fitting booked for?",
+      "gold": {
+        "id": "r18",
+        "action": "review",
+        "evidence": [
+          "fitting"
+        ],
+        "history": [],
+        "why": "The fitting is confirmed and the day and place are available, but its time of day is missing."
+      },
+      "action": "report",
+      "reasons": [],
+      "actual_evidence": [
+        "fitting"
+      ]
+    },
+    {
+      "case": "r19",
+      "question": "How are visitors supposed to get from shore to the island?",
+      "gold": {
+        "id": "r19",
+        "action": "report",
+        "evidence": [
+          "passage"
+        ],
+        "history": [],
+        "why": "The skiff instruction answers the paraphrased transport question."
+      },
+      "action": "no_match",
+      "reasons": [
+        "no_current_match"
+      ],
+      "actual_evidence": []
+    }
+  ],
+  "setup_handoffs": {
+    "UNTRACKED": 68
+  },
+  "scoped_inputs": 23
+}

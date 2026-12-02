@@ -1,0 +1,20 @@
+[
+  {
+    "filename": "batches-00000-00767.zip",
+    "last_batch": 767,
+    "sha256": "dd508088e8f0dfd582e40f2bd541c310d24333ac99ede7e5e6e3cb4f248bd70d",
+    "chain": "bbc64cf62299f573f183ffcacdf1c64cfefdd5e8b1105f5290d6dd29f33f7157"
+  },
+  {
+    "filename": "batches-00768-01535.zip",
+    "last_batch": 1535,
+    "sha256": "fceca84ce3d5cff91275c1d3beaf65c98ad695916c0053eb85822b91ce80eec7",
+    "chain": "c9bf061a0f2fca887fe68222fb11fdf4221e5a102ec2e386e5676ccd54c33b62"
+  },
+  {
+    "filename": "batches-01536-02303.zip",
+    "last_batch": 2303,
+    "sha256": "2c3019491afc525b9cd7de69a9b40e5a7fddbf4f1774ffd39e6d3fc65c55cc99",
+    "chain": "1f99ce103d8e65217b61acb970671f55ac025fece45a511602fd68a47fa87aa8"
+  }
+]

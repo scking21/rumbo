@@ -1,0 +1,50 @@
+[
+  {
+    "side": "base",
+    "command": [
+      "timeout",
+      "-k",
+      "2s",
+      "50s",
+      "nice",
+      "-n",
+      "6",
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "-m",
+      "unittest",
+      "-v",
+      "test_false_alarms.FalseAlarmTests.test_long_messages_stay_fast",
+      "test_gate_scale.GateScaleTests.test_a_large_record_in_a_long_session_stays_well_inside_the_hook_timeout"
+    ],
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/base/rumbo/tests",
+    "start": "2026-12-01T22:47:37.657+00:00",
+    "end": "2026-12-01T22:47:50.822+00:00",
+    "exit_code": 1,
+    "wall_seconds": 13.165,
+    "log": "logs/replay-base-timing.log"
+  },
+  {
+    "side": "v2",
+    "command": [
+      "timeout",
+      "-k",
+      "2s",
+      "50s",
+      "nice",
+      "-n",
+      "6",
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "-m",
+      "unittest",
+      "-v",
+      "test_false_alarms.FalseAlarmTests.test_long_messages_stay_fast",
+      "test_gate_scale.GateScaleTests.test_a_large_record_in_a_long_session_stays_well_inside_the_hook_timeout"
+    ],
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2/rumbo/tests",
+    "start": "2026-12-01T22:47:37.663+00:00",
+    "end": "2026-12-01T22:47:49.231+00:00",
+    "exit_code": 1,
+    "wall_seconds": 11.568,
+    "log": "logs/replay-v2-timing.log"
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "case": "B156",
+    "action": "ask",
+    "ids": [
+      "T26",
+      "T79"
+    ],
+    "completed": [
+      "T52",
+      "T26"
+    ]
+  },
+  {
+    "case": "B237",
+    "action": "act",
+    "ids": [
+      "A73"
+    ],
+    "completed": [
+      "A48",
+      "A17"
+    ]
+  },
+  {
+    "case": "B283",
+    "action": "ask",
+    "ids": [
+      "G74",
+      "G31"
+    ],
+    "completed": [
+      "G31",
+      "G58"
+    ]
+  },
+  {
+    "case": "B312",
+    "action": "act",
+    "ids": [
+      "B64"
+    ],
+    "completed": [
+      "B93",
+      "B64"
+    ]
+  },
+  {
+    "case": "B495",
+    "action": "act",
+    "ids": [
+      "M47"
+    ],
+    "completed": [
+      "M86",
+      "M69"
+    ]
+  },
+  {
+    "case": "B507",
+    "action": "act",
+    "ids": [
+      "T79"
+    ],
+    "completed": [
+      "T52",
+      "T26"
+    ]
+  },
+  {
+    "case": "B589",
+    "action": "ask",
+    "ids": [
+      "C27",
+      "C45"
+    ],
+    "completed": [
+      "C68",
+      "C45"
+    ]
+  },
+  {
+    "case": "B672",
+    "action": "ask",
+    "ids": [
+      "M86",
+      "M47"
+    ],
+    "completed": [
+      "M86",
+      "M69"
+    ]
+  },
+  {
+    "case": "B711",
+    "action": "act",
+    "ids": [
+      "G74"
+    ],
+    "completed": [
+      "G31",
+      "G58"
+    ]
+  },
+  {
+    "case": "B748",
+    "action": "ask",
+    "ids": [
+      "A17",
+      "A73"
+    ],
+    "completed": [
+      "A48",
+      "A17"
+    ]
+  },
+  {
+    "case": "B894",
+    "action": "ask",
+    "ids": [
+      "B15",
+      "B64"
+    ],
+    "completed": [
+      "B93",
+      "B64"
+    ]
+  },
+  {
+    "case": "B969",
+    "action": "act",
+    "ids": [
+      "C45"
+    ],
+    "completed": [
+      "C68",
+      "C45"
+    ]
+  }
+]

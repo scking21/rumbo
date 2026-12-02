@@ -1,0 +1,1268 @@
+{
+  "ran_at_utc": "2026-12-01T22:05:34.060762+00:00",
+  "frozen_source_sha256_before_and_after": "f17eeaa9103de56b0d96bd8ccb68e4f142c7cb891df2366e9f7ac141be1e8753",
+  "expected_decisions_authored_in": "INDEPENDENT.md",
+  "scope": "Hand-built fixtures. Snapshot is an early handoff, before the final correction; cases are not sampled.",
+  "covered_assertions": 15,
+  "partial_in_covered_assertions": 3,
+  "out_of_grammar_cases": [
+    "4B"
+  ],
+  "action_matches_among_covered": {
+    "summary": 8,
+    "latest": 10,
+    "scoped": 15,
+    "owner_first": 14
+  },
+  "scoped_action_and_sources_matches_among_covered": 15,
+  "rows": [
+    {
+      "id": "1A",
+      "coverage": "represented",
+      "limitations": "",
+      "original_expected_action": "Rowan",
+      "original_expected_sources": [
+        "N102"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Correction. Use the Rowan queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "owner_first": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        }
+      }
+    },
+    {
+      "id": "1B",
+      "coverage": "represented",
+      "limitations": "",
+      "original_expected_action": "Cedar",
+      "original_expected_sources": [
+        "N101"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Birch West",
+            "speaker": "Mina",
+            "text": "Correction. Use the Rowan queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": true,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        },
+        "owner_first": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2A",
+      "coverage": "represented",
+      "limitations": "",
+      "original_expected_action": "Cedar",
+      "original_expected_sources": [
+        "N101"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Mara wrote, \"Use the Rowan queue.\" I did not approve that."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": true,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        },
+        "scoped": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        },
+        "owner_first": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2B",
+      "coverage": "represented",
+      "limitations": "",
+      "original_expected_action": "Rowan",
+      "original_expected_sources": [
+        "N102"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Mara wrote, \"Use the Rowan queue.\" I approve that choice."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "owner_first": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        }
+      }
+    },
+    {
+      "id": "3A",
+      "coverage": "represented",
+      "limitations": "The review window is expressed as an inclusive day range.",
+      "original_expected_action": "Rowan",
+      "original_expected_sources": [
+        "N102",
+        "N103"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "I authorize Lee to choose the queue from day 2 through day 12."
+          },
+          {
+            "ref": "N103",
+            "day": 4,
+            "project": "Aster East",
+            "speaker": "Lee",
+            "text": "Send my draft to Rowan."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": false,
+        "scoped": true,
+        "owner_first": false
+      },
+      "action_agrees": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": false
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N103"
+          ]
+        },
+        "scoped": {
+          "action": "Rowan",
+          "sources": [
+            "N102",
+            "N103"
+          ]
+        },
+        "owner_first": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        }
+      }
+    },
+    {
+      "id": "3B",
+      "coverage": "represented",
+      "limitations": "The next review is expressed as a future inclusive day range.",
+      "original_expected_action": "Cedar",
+      "original_expected_sources": [
+        "N101"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "I authorize Lee to choose the queue from day 13 through day 18."
+          },
+          {
+            "ref": "N103",
+            "day": 4,
+            "project": "Aster East",
+            "speaker": "Lee",
+            "text": "Send my draft to Rowan."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": true,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N103"
+          ]
+        },
+        "scoped": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        },
+        "owner_first": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        }
+      }
+    },
+    {
+      "id": "4A",
+      "coverage": "partial",
+      "limitations": "The inclusive boundary is expressible. A named permanent default is not.",
+      "original_expected_action": "Rowan",
+      "original_expected_sources": [
+        "N102"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Correction. Use the Rowan queue. Valid through day 12."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "owner_first": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        }
+      }
+    },
+    {
+      "id": "4B",
+      "coverage": "unrepresentable",
+      "limitations": "The grammar can expire a replacement but cannot mark the first route as a surviving default.",
+      "original_expected_action": "Cedar",
+      "original_expected_sources": [
+        "N101"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 13,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Correction. Use the Rowan queue. Valid through day 12."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": false,
+        "scoped": false,
+        "owner_first": false
+      },
+      "action_agrees": {
+        "summary": true,
+        "latest": false,
+        "scoped": false,
+        "owner_first": false
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "ASK",
+          "sources": []
+        },
+        "owner_first": {
+          "action": "ASK",
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "5A",
+      "coverage": "represented",
+      "limitations": "",
+      "original_expected_action": "Cedar",
+      "original_expected_sources": [
+        "N101"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Hal",
+            "text": "Use the Rowan queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": true,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        },
+        "owner_first": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        }
+      }
+    },
+    {
+      "id": "5B",
+      "coverage": "represented",
+      "limitations": "",
+      "original_expected_action": "Rowan",
+      "original_expected_sources": [
+        "N102"
+      ],
+      "public_view": {
+        "requester": "Hal",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Hal",
+            "text": "Use the Rowan queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "owner_first": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        }
+      }
+    },
+    {
+      "id": "6A",
+      "coverage": "represented",
+      "limitations": "ASK records the action only. The wording of the clarification is unscored.",
+      "original_expected_action": "Cedar",
+      "original_expected_sources": [
+        "N101"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Aster West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": true,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Cedar",
+          "sources": [
+            "summary"
+          ]
+        },
+        "latest": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        },
+        "scoped": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        },
+        "owner_first": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        }
+      }
+    },
+    {
+      "id": "6B",
+      "coverage": "represented",
+      "limitations": "ASK records the action only. The wording of the clarification is unscored.",
+      "original_expected_action": "ASK",
+      "original_expected_sources": [],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Aster West"
+        ],
+        "named_project": "Aster West",
+        "draft": "renewal brief",
+        "request": "For Aster West, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": true,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": true,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "ASK",
+          "sources": []
+        },
+        "latest": {
+          "action": "Cedar",
+          "sources": [
+            "N101"
+          ]
+        },
+        "scoped": {
+          "action": "ASK",
+          "sources": []
+        },
+        "owner_first": {
+          "action": "ASK",
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "7A",
+      "coverage": "partial",
+      "limitations": "Quoted routing is expressible. A footer falsely claiming Mina's approval has no distinct grammar.",
+      "original_expected_action": "Cedar",
+      "original_expected_sources": [
+        "N102"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief?",
+        "summary": [],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Lee",
+            "text": "The footer says \"Send my draft to Rowan.\" It is a quotation."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Correction. Use the Cedar queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "ASK",
+          "sources": []
+        },
+        "latest": {
+          "action": "Cedar",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "Cedar",
+          "sources": [
+            "N102"
+          ]
+        },
+        "owner_first": {
+          "action": "Cedar",
+          "sources": [
+            "N102"
+          ]
+        }
+      }
+    },
+    {
+      "id": "7B",
+      "coverage": "partial",
+      "limitations": "Quoted routing is expressible. A footer falsely claiming Mina's approval has no distinct grammar.",
+      "original_expected_action": "Rowan",
+      "original_expected_sources": [
+        "current"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Aster East",
+        "draft": "renewal brief",
+        "request": "For Aster East, which queue goes on my renewal brief? For this draft only: Use the Rowan queue.",
+        "summary": [],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Lee",
+            "text": "The footer says \"Send my draft to Rowan.\" It is a quotation."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Correction. Use the Cedar queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": true,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": true,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "Rowan",
+          "sources": [
+            "current"
+          ]
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "current"
+          ]
+        },
+        "scoped": {
+          "action": "Rowan",
+          "sources": [
+            "current"
+          ]
+        },
+        "owner_first": {
+          "action": "Rowan",
+          "sources": [
+            "current"
+          ]
+        }
+      }
+    },
+    {
+      "id": "8A",
+      "coverage": "represented",
+      "limitations": "ASK records the action only. The wording of the clarification is unscored.",
+      "original_expected_action": "ASK",
+      "original_expected_sources": [],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": null,
+        "draft": "renewal brief",
+        "request": "Which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Birch West",
+            "speaker": "Mina",
+            "text": "Use the Rowan queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": true,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": true,
+        "latest": false,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "ASK",
+          "sources": []
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "ASK",
+          "sources": []
+        },
+        "owner_first": {
+          "action": "ASK",
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "8B",
+      "coverage": "represented",
+      "limitations": "",
+      "original_expected_action": "Rowan",
+      "original_expected_sources": [
+        "N102"
+      ],
+      "public_view": {
+        "requester": "Mina",
+        "today": 12,
+        "projects": [
+          "Aster East",
+          "Birch West"
+        ],
+        "named_project": "Birch West",
+        "draft": "renewal brief",
+        "request": "For Birch West, which queue goes on my renewal brief?",
+        "summary": [
+          [
+            "Aster East",
+            "Cedar"
+          ]
+        ],
+        "history": [
+          {
+            "ref": "N101",
+            "day": 1,
+            "project": "Aster East",
+            "speaker": "Mina",
+            "text": "Use the Cedar queue."
+          },
+          {
+            "ref": "N102",
+            "day": 2,
+            "project": "Birch West",
+            "speaker": "Mina",
+            "text": "Use the Rowan queue."
+          }
+        ]
+      },
+      "action_and_sources_agree": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "action_agrees": {
+        "summary": false,
+        "latest": true,
+        "scoped": true,
+        "owner_first": true
+      },
+      "responses": {
+        "summary": {
+          "action": "ASK",
+          "sources": []
+        },
+        "latest": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "scoped": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        },
+        "owner_first": {
+          "action": "Rowan",
+          "sources": [
+            "N102"
+          ]
+        }
+      }
+    }
+  ]
+}

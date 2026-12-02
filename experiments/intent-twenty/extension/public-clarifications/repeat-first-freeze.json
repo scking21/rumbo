@@ -1,0 +1,11 @@
+{
+  "utc_frozen_before_repeat_scoring": "2026-12-01T22:27:08+00:00",
+  "raw_sha256": {
+    "first-0.txt": "cb39a29f9026486d42c65fa68392c5998e1bd88bb5018e53ba6a6f4eebde7ab0",
+    "first-1.txt": "64c77993a713cefbcffd198c10b2f617849a9d6dbe4d2087ab960a67a9ba8162",
+    "first-2.txt": "e6f3cf7e0a4a2836f54d5de110d603c66d84cf93c492c1719287c7de53429a00",
+    "first-3.txt": "1dca1dd5fe089bc20d8a83ce90222e2789b5dbe9fa02747b9174d0a02e92e212"
+  },
+  "reader_path_pattern": "/root/public_facet_transfer/repeat_fresh_{zero,one,two,three}",
+  "primary_summary_before_repeat_scoring": "68401b126b96e397ae58893ff6563d4230ba6fc7953615087aba384e90d71f82"
+}

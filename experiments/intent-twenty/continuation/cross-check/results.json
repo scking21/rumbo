@@ -1,0 +1,175 @@
+{
+  "dialogue": {
+    "changes": {
+      "v10": {
+        "gold": "ERROR",
+        "selective": "OK",
+        "two": "ERROR"
+      },
+      "v17": {
+        "gold": "OK",
+        "selective": "OK",
+        "two": "ERROR"
+      },
+      "v21": {
+        "gold": "OK",
+        "selective": "OK",
+        "two": "ERROR"
+      }
+    },
+    "correct": {
+      "full": 29,
+      "selective": 29,
+      "two": 28
+    },
+    "full_turns": 384,
+    "rechecks": 9,
+    "selective_turns": 174
+  },
+  "modal": {
+    "fixes": [
+      "x39",
+      "x41"
+    ],
+    "paired": {
+      "both_correct": 24,
+      "both_wrong": 1,
+      "fix": 2,
+      "regression": 0
+    },
+    "shared_misses": [
+      "x50"
+    ]
+  },
+  "open_handoffs": {
+    "exact_agreement": 63,
+    "exceptions": {
+      "ordinary/vireo-04": [
+        "ADDED",
+        "ADDED"
+      ],
+      "ordinary/vireo-35": [
+        "LOST",
+        "ALIGNED"
+      ]
+    },
+    "handoffs": 64
+  },
+  "original_lookup": {
+    "arms": {
+      "broad": {
+        "joint": 20,
+        "routed_joint": 30,
+        "routed_reads": 12,
+        "routed_whole_turn": 22,
+        "unnecessary_reviews": 9,
+        "unsupported": 10
+      },
+      "parameter": {
+        "joint": 20,
+        "routed_joint": 38,
+        "routed_reads": 28,
+        "routed_whole_turn": 30,
+        "unnecessary_reviews": 17,
+        "unsupported": 2
+      },
+      "v2": {
+        "joint": 21,
+        "routed_joint": 30,
+        "routed_reads": 11,
+        "routed_whole_turn": 22,
+        "unnecessary_reviews": 8,
+        "unsupported": 10
+      }
+    },
+    "cases_with_different_arm_packets": 27,
+    "full_joint_whole_turn": [
+      40,
+      32
+    ],
+    "losses_to_v2": 9,
+    "surface_agreeing_pairs": 120,
+    "unsupported_vs_review_break_even": "9/8",
+    "wins_over_v2": 8
+  },
+  "prospective_lookup": {
+    "arms": {
+      "broad": {
+        "joint": 15,
+        "routed_joint": 17,
+        "routed_reads": 3,
+        "routed_whole_turn": 17,
+        "unnecessary_reviews": 2,
+        "unsupported": 11
+      },
+      "parameter": {
+        "joint": 18,
+        "routed_joint": 25,
+        "routed_reads": 16,
+        "routed_whole_turn": 25,
+        "unnecessary_reviews": 7,
+        "unsupported": 3
+      },
+      "v2": {
+        "joint": 16,
+        "routed_joint": 16,
+        "routed_reads": 0,
+        "routed_whole_turn": 16,
+        "unnecessary_reviews": 0,
+        "unsupported": 12
+      },
+      "veto": {
+        "joint": 21,
+        "routed_joint": 21,
+        "routed_reads": 5,
+        "routed_whole_turn": 21,
+        "unnecessary_reviews": 0,
+        "unsupported": 7
+      }
+    },
+    "cases_with_different_arm_packets": 16,
+    "full_joint_whole_turn": [
+      28,
+      28
+    ],
+    "losses_to_v2": 0,
+    "surface_agreeing_pairs": 112,
+    "wins_over_v2": 5
+  },
+  "questions": {
+    "evidence": {
+      "consensus_pressure_ids": [
+        "T123"
+      ],
+      "either_flagged": 6,
+      "exact_agreement": 5
+    },
+    "ordinary": {
+      "consensus_pressure_ids": [
+        "T121"
+      ],
+      "either_flagged": 4,
+      "exact_agreement": 7
+    }
+  },
+  "wording": {
+    "accepted_candidate_pairs": {
+      "both_correct": 1,
+      "both_wrong": 1,
+      "lost": 9
+    },
+    "accepted_expected_actions": {
+      "ASK": 1,
+      "EDIT": 9,
+      "KEEP": 1
+    },
+    "accepted_rewrite_decisions": {
+      "KEEP": 11
+    },
+    "gate": {
+      "equivalent": 11,
+      "uncertain": 13
+    },
+    "uncertain_pairs_with_signal_text": 9
+  }
+}

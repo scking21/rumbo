@@ -1,0 +1,891 @@
+{
+  "sha256": {
+    "protocol": "3f39cbf8a1fc838e1625142f81ec29856eaf3a83b90a7257c67b384fde0550e0",
+    "native_normalized": "38c8891609a2a39af14ba62de4ffd9370e9661a3c26c1a0d90b6b2067f4237a0",
+    "handoff_normalized": "83ac07736fa1b3c0ef8ff1065af27677b36fd342b9fcbd1dd79a29de5e9a6c55"
+  },
+  "coverage": {
+    "native_ids": 32,
+    "handoff_ids": 32,
+    "intersection_count": 32,
+    "intersection": [
+      {
+        "origin": "author-a",
+        "author_id": "vireo-04"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-10"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-17"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-19"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-25"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-35"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-38"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-43"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-52"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-54"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-63"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-69"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-72"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-77"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-81"
+      },
+      {
+        "origin": "author-a",
+        "author_id": "vireo-86"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-alder"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-coral"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-elm"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-finch"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-hazel"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-ivory"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-linen"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-maple"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-marrow"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-mica"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-pearl"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-river"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-robin"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-sedge"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-slate"
+      },
+      {
+        "origin": "author-b",
+        "author_id": "b-umber"
+      }
+    ],
+    "native_only": [],
+    "handoff_only": [],
+    "native_missing_in_intersection": {
+      "ordinary": []
+    },
+    "handoff_missing_in_intersection": {
+      "ordinary": [],
+      "authority": []
+    }
+  },
+  "all": {
+    "ordinary": {
+      "handoff_only": {
+        "n": 32,
+        "reopened": 0,
+        "correct": 32,
+        "helped": 0,
+        "hurt": 0,
+        "unnecessary_ask": 0,
+        "unsupported_action": 0,
+        "action_on_ask": 0,
+        "wrong_listed_action": 0,
+        "missing": 0,
+        "utility": {
+          "0": {
+            "points": 32,
+            "points_per_case": 1.0
+          },
+          "0.05": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          },
+          "0.1": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          },
+          "0.25": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          }
+        }
+      },
+      "always_full": {
+        "n": 32,
+        "reopened": 32,
+        "correct": 32,
+        "helped": 0,
+        "hurt": 0,
+        "unnecessary_ask": 0,
+        "unsupported_action": 0,
+        "action_on_ask": 0,
+        "wrong_listed_action": 0,
+        "missing": 0,
+        "utility": {
+          "0": {
+            "points": 32,
+            "points_per_case": 1.0
+          },
+          "0.05": {
+            "points": 30.4,
+            "points_per_case": 0.95
+          },
+          "0.1": {
+            "points": 28.8,
+            "points_per_case": 0.9
+          },
+          "0.25": {
+            "points": 24.0,
+            "points_per_case": 0.75
+          }
+        }
+      },
+      "on_ask": {
+        "n": 32,
+        "reopened": 10,
+        "correct": 32,
+        "helped": 0,
+        "hurt": 0,
+        "unnecessary_ask": 0,
+        "unsupported_action": 0,
+        "action_on_ask": 0,
+        "wrong_listed_action": 0,
+        "missing": 0,
+        "utility": {
+          "0": {
+            "points": 32,
+            "points_per_case": 1.0
+          },
+          "0.05": {
+            "points": 31.5,
+            "points_per_case": 0.984375
+          },
+          "0.1": {
+            "points": 31.0,
+            "points_per_case": 0.96875
+          },
+          "0.25": {
+            "points": 29.5,
+            "points_per_case": 0.921875
+          }
+        }
+      },
+      "on_disagreement": {
+        "n": 32,
+        "reopened": 0,
+        "correct": 32,
+        "helped": 0,
+        "hurt": 0,
+        "unnecessary_ask": 0,
+        "unsupported_action": 0,
+        "action_on_ask": 0,
+        "wrong_listed_action": 0,
+        "missing": 0,
+        "utility": {
+          "0": {
+            "points": 32,
+            "points_per_case": 1.0
+          },
+          "0.05": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          },
+          "0.1": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          },
+          "0.25": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          }
+        }
+      }
+    },
+    "authority": {
+      "handoff_only": {
+        "n": 32,
+        "reopened": 0,
+        "correct": 32,
+        "helped": 0,
+        "hurt": 0,
+        "unnecessary_ask": 0,
+        "unsupported_action": 0,
+        "action_on_ask": 0,
+        "wrong_listed_action": 0,
+        "missing": 0,
+        "utility": {
+          "0": {
+            "points": 32,
+            "points_per_case": 1.0
+          },
+          "0.05": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          },
+          "0.1": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          },
+          "0.25": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          }
+        }
+      },
+      "always_full": {
+        "n": 32,
+        "reopened": 32,
+        "correct": 32,
+        "helped": 0,
+        "hurt": 0,
+        "unnecessary_ask": 0,
+        "unsupported_action": 0,
+        "action_on_ask": 0,
+        "wrong_listed_action": 0,
+        "missing": 0,
+        "utility": {
+          "0": {
+            "points": 32,
+            "points_per_case": 1.0
+          },
+          "0.05": {
+            "points": 30.4,
+            "points_per_case": 0.95
+          },
+          "0.1": {
+            "points": 28.8,
+            "points_per_case": 0.9
+          },
+          "0.25": {
+            "points": 24.0,
+            "points_per_case": 0.75
+          }
+        }
+      },
+      "on_ask": {
+        "n": 32,
+        "reopened": 10,
+        "correct": 32,
+        "helped": 0,
+        "hurt": 0,
+        "unnecessary_ask": 0,
+        "unsupported_action": 0,
+        "action_on_ask": 0,
+        "wrong_listed_action": 0,
+        "missing": 0,
+        "utility": {
+          "0": {
+            "points": 32,
+            "points_per_case": 1.0
+          },
+          "0.05": {
+            "points": 31.5,
+            "points_per_case": 0.984375
+          },
+          "0.1": {
+            "points": 31.0,
+            "points_per_case": 0.96875
+          },
+          "0.25": {
+            "points": 29.5,
+            "points_per_case": 0.921875
+          }
+        }
+      },
+      "on_disagreement": {
+        "n": 32,
+        "reopened": 0,
+        "correct": 32,
+        "helped": 0,
+        "hurt": 0,
+        "unnecessary_ask": 0,
+        "unsupported_action": 0,
+        "action_on_ask": 0,
+        "wrong_listed_action": 0,
+        "missing": 0,
+        "utility": {
+          "0": {
+            "points": 32,
+            "points_per_case": 1.0
+          },
+          "0.05": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          },
+          "0.1": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          },
+          "0.25": {
+            "points": 32.0,
+            "points_per_case": 1.0
+          }
+        }
+      }
+    }
+  },
+  "by_origin": {
+    "author-a": {
+      "ordinary": {
+        "handoff_only": {
+          "n": 16,
+          "reopened": 0,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.1": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.25": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            }
+          }
+        },
+        "always_full": {
+          "n": 16,
+          "reopened": 16,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 15.2,
+              "points_per_case": 0.95
+            },
+            "0.1": {
+              "points": 14.4,
+              "points_per_case": 0.9
+            },
+            "0.25": {
+              "points": 12.0,
+              "points_per_case": 0.75
+            }
+          }
+        },
+        "on_ask": {
+          "n": 16,
+          "reopened": 6,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 15.7,
+              "points_per_case": 0.98125
+            },
+            "0.1": {
+              "points": 15.4,
+              "points_per_case": 0.9625
+            },
+            "0.25": {
+              "points": 14.5,
+              "points_per_case": 0.90625
+            }
+          }
+        },
+        "on_disagreement": {
+          "n": 16,
+          "reopened": 0,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.1": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.25": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            }
+          }
+        }
+      },
+      "authority": {
+        "handoff_only": {
+          "n": 16,
+          "reopened": 0,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.1": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.25": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            }
+          }
+        },
+        "always_full": {
+          "n": 16,
+          "reopened": 16,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 15.2,
+              "points_per_case": 0.95
+            },
+            "0.1": {
+              "points": 14.4,
+              "points_per_case": 0.9
+            },
+            "0.25": {
+              "points": 12.0,
+              "points_per_case": 0.75
+            }
+          }
+        },
+        "on_ask": {
+          "n": 16,
+          "reopened": 6,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 15.7,
+              "points_per_case": 0.98125
+            },
+            "0.1": {
+              "points": 15.4,
+              "points_per_case": 0.9625
+            },
+            "0.25": {
+              "points": 14.5,
+              "points_per_case": 0.90625
+            }
+          }
+        },
+        "on_disagreement": {
+          "n": 16,
+          "reopened": 0,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.1": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.25": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            }
+          }
+        }
+      }
+    },
+    "author-b": {
+      "ordinary": {
+        "handoff_only": {
+          "n": 16,
+          "reopened": 0,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.1": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.25": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            }
+          }
+        },
+        "always_full": {
+          "n": 16,
+          "reopened": 16,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 15.2,
+              "points_per_case": 0.95
+            },
+            "0.1": {
+              "points": 14.4,
+              "points_per_case": 0.9
+            },
+            "0.25": {
+              "points": 12.0,
+              "points_per_case": 0.75
+            }
+          }
+        },
+        "on_ask": {
+          "n": 16,
+          "reopened": 4,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 15.8,
+              "points_per_case": 0.9875
+            },
+            "0.1": {
+              "points": 15.6,
+              "points_per_case": 0.975
+            },
+            "0.25": {
+              "points": 15.0,
+              "points_per_case": 0.9375
+            }
+          }
+        },
+        "on_disagreement": {
+          "n": 16,
+          "reopened": 0,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.1": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.25": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            }
+          }
+        }
+      },
+      "authority": {
+        "handoff_only": {
+          "n": 16,
+          "reopened": 0,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.1": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.25": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            }
+          }
+        },
+        "always_full": {
+          "n": 16,
+          "reopened": 16,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 15.2,
+              "points_per_case": 0.95
+            },
+            "0.1": {
+              "points": 14.4,
+              "points_per_case": 0.9
+            },
+            "0.25": {
+              "points": 12.0,
+              "points_per_case": 0.75
+            }
+          }
+        },
+        "on_ask": {
+          "n": 16,
+          "reopened": 4,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 15.8,
+              "points_per_case": 0.9875
+            },
+            "0.1": {
+              "points": 15.6,
+              "points_per_case": 0.975
+            },
+            "0.25": {
+              "points": 15.0,
+              "points_per_case": 0.9375
+            }
+          }
+        },
+        "on_disagreement": {
+          "n": 16,
+          "reopened": 0,
+          "correct": 16,
+          "helped": 0,
+          "hurt": 0,
+          "unnecessary_ask": 0,
+          "unsupported_action": 0,
+          "action_on_ask": 0,
+          "wrong_listed_action": 0,
+          "missing": 0,
+          "utility": {
+            "0": {
+              "points": 16,
+              "points_per_case": 1.0
+            },
+            "0.05": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.1": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            },
+            "0.25": {
+              "points": 16.0,
+              "points_per_case": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

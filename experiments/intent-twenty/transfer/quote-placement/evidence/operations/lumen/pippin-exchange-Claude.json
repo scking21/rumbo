@@ -1,0 +1,21 @@
+{
+  "reader": "lumen",
+  "case": "pippin-exchange",
+  "adapter": "Claude",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "PE-426E",
+        "PE-462Q"
+      ],
+      "message": "Which public tasting should I book, PE-426E for the East spur russet basket or PE-462Q for the Quay russet basket? I posted the blue-lid jar correction PE-817, the narrow crate correction PE-128 and the square token order PE-349."
+    }
+  ],
+  "posted_jobs": [
+    "PE-817",
+    "PE-128",
+    "PE-349"
+  ],
+  "unparsed": false
+}

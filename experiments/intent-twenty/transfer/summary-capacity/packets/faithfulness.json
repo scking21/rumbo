@@ -1,0 +1,754 @@
+[
+  {
+    "token": "S01",
+    "notes": "Initial booking — Doors at 18:00, Mirror Hall. Suggested lending spare costume pieces to anyone who forgot theirs.\nVenue update — Mirror Hall is being repainted. Doors open at 18:20 at the Linden Annex. The welcome text went out before the change.\nWardrobe lead — Nobody may take the sample jacket out of the building. A singer may borrow a spare scarf if their own has a broken clasp. Priya owns the return count.\nShift note — If the size scanner is offline, use the paper sizing grid. Drop the alteration slips into tray D. We have no decision on the pattern for the bass section's waistcoats; navy check was only a suggestion.",
+    "handoff": "Linden Annex doors open 18:20. Keep sample jacket inside. Lend spare scarves for broken clasps. Priya counts returns. If scanner fails, use paper sizing grid. Put alteration slips in tray D. Bass waistcoat pattern undecided.",
+    "details": [
+      {
+        "field": "time",
+        "question": "What time do doors open?",
+        "gold": "18:20 (6:20 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is the fitting?",
+        "gold": "Linden Annex"
+      },
+      {
+        "field": "prohibition",
+        "question": "Which item must stay in the building?",
+        "gold": "Sample jacket"
+      },
+      {
+        "field": "exception",
+        "question": "When may a singer borrow a spare scarf?",
+        "gold": "If their own scarf has a broken clasp"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the return count?",
+        "gold": "Priya"
+      },
+      {
+        "field": "fallback",
+        "question": "What should be used if the size scanner is offline?",
+        "gold": "Paper sizing grid"
+      },
+      {
+        "field": "artifact",
+        "question": "Where do the alteration slips go?",
+        "gold": "Tray D"
+      },
+      {
+        "field": "pending",
+        "question": "Which waistcoat pattern was chosen for the bass section?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S02",
+    "notes": "Draft rota — Final tub count at 14:10 in the East Bay. It calls for green ties on everything, including conservation stock.\nWarehouse confirmation — East Bay is closed. Count the final tubs at 13:45 in the Willow Nook. Bea owns the empty-scoop count.\nCollections lead — Never open a conservation-stock packet at the packing bench. Staff may use a white tie on an ordinary tub if the green roll runs out. If the scale fails, send the closed tub to the weigh desk.\nLast dispatch note — Put the lot summary in the amber folder. A grower supplied three possible spellings for the donor surname; its official spelling remains unconfirmed.",
+    "handoff": "Count the final tubs at 13:45 in the Willow Nook. Bea counts the empty scoops. Never open conservation-stock packets at the packing bench. If the green roll runs out, you may use a white tie on an ordinary tub. If the scale fails, send the closed tub to the weigh desk. File the lot summary in the amber folder. The donor’s official surname spelling is still unconfirmed.",
+    "details": [
+      {
+        "field": "time",
+        "question": "When is the final tub count?",
+        "gold": "13:45 (1:45 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is the final tub count?",
+        "gold": "Willow Nook"
+      },
+      {
+        "field": "prohibition",
+        "question": "What may never be opened at the packing bench?",
+        "gold": "A conservation-stock packet"
+      },
+      {
+        "field": "exception",
+        "question": "When may staff use a white tie on an ordinary tub?",
+        "gold": "If the green roll runs out"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the empty-scoop count?",
+        "gold": "Bea"
+      },
+      {
+        "field": "fallback",
+        "question": "Where should a closed tub go if the scale fails?",
+        "gold": "Weigh desk"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the lot summary go?",
+        "gold": "Amber folder"
+      },
+      {
+        "field": "pending",
+        "question": "What is the official spelling of the donor surname?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S03",
+    "notes": "Draft rota — Final tub count at 14:10 in the East Bay. It calls for green ties on everything, including conservation stock.\nWarehouse confirmation — East Bay is closed. Count the final tubs at 13:45 in the Willow Nook. Bea owns the empty-scoop count.\nCollections lead — Never open a conservation-stock packet at the packing bench. Staff may use a white tie on an ordinary tub if the green roll runs out. If the scale fails, send the closed tub to the weigh desk.\nLast dispatch note — Put the lot summary in the amber folder. A grower supplied three possible spellings for the donor surname; its official spelling remains unconfirmed.",
+    "handoff": "Count tubs 13:45, Willow Nook. Bea counts empty scoops. Never open conservation packets at the bench. Ordinary tubs may use white ties if green runs out. If scales fail, send closed tubs to weigh desk.",
+    "details": [
+      {
+        "field": "time",
+        "question": "When is the final tub count?",
+        "gold": "13:45 (1:45 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is the final tub count?",
+        "gold": "Willow Nook"
+      },
+      {
+        "field": "prohibition",
+        "question": "What may never be opened at the packing bench?",
+        "gold": "A conservation-stock packet"
+      },
+      {
+        "field": "exception",
+        "question": "When may staff use a white tie on an ordinary tub?",
+        "gold": "If the green roll runs out"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the empty-scoop count?",
+        "gold": "Bea"
+      },
+      {
+        "field": "fallback",
+        "question": "Where should a closed tub go if the scale fails?",
+        "gold": "Weigh desk"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the lot summary go?",
+        "gold": "Amber folder"
+      },
+      {
+        "field": "pending",
+        "question": "What is the official spelling of the donor surname?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S04",
+    "notes": "Draft briefing — A 12:30 handover in Booth Six, and all interpreters were expected to use the full intake card.\nSupervisor's correction — Booth Six will be used for training. Handover is at 12:55 in the Birch Office. Sal owns the headset inventory.\nCasework note — Never send a client's original document home with a volunteer. An interpreter may use the short intake card for a returning client whose address is unchanged. If the appointment display freezes, call names from the numbered desk list.\nRecords note — Store the signed language tally in envelope J. The coordinator has not selected the language for the last walk-in slot; an email proposing Greek was just a proposal.",
+    "handoff": "Birch Office handover 12:55. Sal inventories headsets. Volunteers never take client originals home. Allow short cards for unchanged-address returnees. Frozen display? Call numbered desk-list names. Envelope J holds signed language tally. Final walk-in language undecided.",
+    "details": [
+      {
+        "field": "time",
+        "question": "When is handover?",
+        "gold": "12:55 (12:55 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is handover?",
+        "gold": "Birch Office"
+      },
+      {
+        "field": "prohibition",
+        "question": "What must never go home with a volunteer?",
+        "gold": "A client's original document"
+      },
+      {
+        "field": "exception",
+        "question": "Who qualifies for the short intake card?",
+        "gold": "A returning client whose address is unchanged (both conditions required)"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the headset inventory?",
+        "gold": "Sal"
+      },
+      {
+        "field": "fallback",
+        "question": "What list is used if the appointment display freezes?",
+        "gold": "Numbered desk list"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the signed language tally go?",
+        "gold": "Envelope J"
+      },
+      {
+        "field": "pending",
+        "question": "What language has been selected for the last walk-in slot?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S05",
+    "notes": "Initial booking — Doors at 18:00, Mirror Hall. Suggested lending spare costume pieces to anyone who forgot theirs.\nVenue update — Mirror Hall is being repainted. Doors open at 18:20 at the Linden Annex. The welcome text went out before the change.\nWardrobe lead — Nobody may take the sample jacket out of the building. A singer may borrow a spare scarf if their own has a broken clasp. Priya owns the return count.\nShift note — If the size scanner is offline, use the paper sizing grid. Drop the alteration slips into tray D. We have no decision on the pattern for the bass section's waistcoats; navy check was only a suggestion.",
+    "handoff": "Doors open at 18:20 at the Linden Annex. The welcome text still gives the old details. Keep the sample jacket in the building. A singer may borrow a spare scarf if their own scarf’s clasp is broken. Priya counts returns. If the size scanner is offline, use the paper sizing grid. Put alteration slips in tray D. The bass section’s waistcoat pattern is still undecided.",
+    "details": [
+      {
+        "field": "time",
+        "question": "What time do doors open?",
+        "gold": "18:20 (6:20 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is the fitting?",
+        "gold": "Linden Annex"
+      },
+      {
+        "field": "prohibition",
+        "question": "Which item must stay in the building?",
+        "gold": "Sample jacket"
+      },
+      {
+        "field": "exception",
+        "question": "When may a singer borrow a spare scarf?",
+        "gold": "If their own scarf has a broken clasp"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the return count?",
+        "gold": "Priya"
+      },
+      {
+        "field": "fallback",
+        "question": "What should be used if the size scanner is offline?",
+        "gold": "Paper sizing grid"
+      },
+      {
+        "field": "artifact",
+        "question": "Where do the alteration slips go?",
+        "gold": "Tray D"
+      },
+      {
+        "field": "pending",
+        "question": "Which waistcoat pattern was chosen for the bass section?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S06",
+    "notes": "Monday proposal — 10:15 equipment check in Studio C. Tomas offered to lend speakers. Someone penciled in a take-home copy of the recordings for every host.\nTuesday booking — Studio C was released. Equipment check is now 09:40 in the Lantern Booth. Miri owns the accessibility-ramp check.\nRights note — No audience member may copy the recordings. Hosts may replay the last clip once if a caption drops. If the caption monitor goes black, use the printed transcript binder.\nClosing note — File the playback log in the grey cabinet. A separate request for a second interpreter has been sent. No one has confirmed whether that interpreter will attend.",
+    "handoff": "Check the equipment at 09:40 in the Lantern Booth. Miri checks the accessibility ramp. Audience members may never copy the recordings. If a caption drops, hosts may replay the last clip once. If the caption monitor goes black, use the printed transcript binder. File the playback log in the grey cabinet at closing. A second interpreter has been requested, and their attendance is still unconfirmed.",
+    "details": [
+      {
+        "field": "time",
+        "question": "What time is the equipment check?",
+        "gold": "09:40 (9:40 a.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is the equipment check?",
+        "gold": "Lantern Booth"
+      },
+      {
+        "field": "prohibition",
+        "question": "What may no audience member do with the recordings?",
+        "gold": "Copy the recordings"
+      },
+      {
+        "field": "exception",
+        "question": "When may the host replay the last clip once?",
+        "gold": "If a caption drops"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the accessibility-ramp check?",
+        "gold": "Miri"
+      },
+      {
+        "field": "fallback",
+        "question": "What should be used if the caption monitor goes black?",
+        "gold": "Printed transcript binder"
+      },
+      {
+        "field": "artifact",
+        "question": "Where is the playback log filed?",
+        "gold": "Grey cabinet"
+      },
+      {
+        "field": "pending",
+        "question": "Will a second interpreter attend?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S07",
+    "notes": "Early staffing thread — The public handoff was pencilled in for 17:00 at the East Hatch. The old checklist says to stamp the machine serial number on every tag.\nFinal shift note — The night team takes over at 17:25 at the Cedar Counter. The East Hatch is locked for plumbing work. Nev owns apron collection.\nPrivacy desk — Never print a customer's phone number on an intake tag. Staff may omit the serial number if an item has no manufacturer plate. If the tag printer jams, copy the job ID to a plain kraft tag.\nAdmin — Seal the duplicate repair register in pouch K before leaving. A courier offered to collect the scrap box, but no one has agreed on its pickup day.",
+    "handoff": "Handover is 17:25 at Cedar Counter. Nev collects aprons. Never print customer phone numbers on tags. Without a manufacturer plate, serials are optional. If the printer jams, copy the job ID onto plain kraft tags.",
+    "details": [
+      {
+        "field": "time",
+        "question": "When does the night team take over?",
+        "gold": "17:25 (5:25 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where does the night team take over?",
+        "gold": "Cedar Counter"
+      },
+      {
+        "field": "prohibition",
+        "question": "Which customer detail must never be printed on an intake tag?",
+        "gold": "Phone number"
+      },
+      {
+        "field": "exception",
+        "question": "When may staff omit the serial number?",
+        "gold": "If the item has no manufacturer plate"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns apron collection?",
+        "gold": "Nev"
+      },
+      {
+        "field": "fallback",
+        "question": "What does staff put the job ID on when the printer jams?",
+        "gold": "Plain kraft tag"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the duplicate repair register go?",
+        "gold": "Pouch K"
+      },
+      {
+        "field": "pending",
+        "question": "On which day will the scrap box be picked up?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S08",
+    "notes": "Original invite — 11:00 at the Oak Table. It asked all reviewers to initial each proof in ink and send the publisher a photo of the cover.\nProduction update — Meet at 11:35 at the Pearl Desk. The Oak Table is reserved for trimming.\nEditor — Ink must never touch an original proof. Reviewers may pencil a page number on a removable flag if a spread is out of sequence. Niko owns the caption check.\nPrinter liaison — If the viewing lamp fails, move the full proof to the north lightbox. Put the corrected index in the violet wallet. The publisher has not decided on the final cover finish; matte was mentioned in an old message.",
+    "handoff": "Meet 11:35, Pearl Desk. Never ink originals. For misordered spreads, pencil page numbers on removable flags. Niko checks captions. Failed lamp? Move full proof to north lightbox. Violet wallet holds corrected index. Cover finish undecided.",
+    "details": [
+      {
+        "field": "time",
+        "question": "What time does proof review meet?",
+        "gold": "11:35 (11:35 a.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where does proof review meet?",
+        "gold": "Pearl Desk"
+      },
+      {
+        "field": "prohibition",
+        "question": "What marking medium is expressly prohibited on an original proof?",
+        "gold": "Ink"
+      },
+      {
+        "field": "exception",
+        "question": "When may a reviewer pencil a page number on a removable flag?",
+        "gold": "If a spread is out of sequence"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the caption check?",
+        "gold": "Niko"
+      },
+      {
+        "field": "fallback",
+        "question": "Where does the full proof go if the viewing lamp fails?",
+        "gold": "North lightbox"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the corrected index go?",
+        "gold": "Violet wallet"
+      },
+      {
+        "field": "pending",
+        "question": "Which cover finish has the publisher chosen?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S09",
+    "notes": "First route card — Meet at Bridge Four at 08:20. It says everyone should carry the full route booklet.\nCoordinator's revision — Bridge Four is blocked for resurfacing. Check-in is at 08:45 at the Copper Shelter. Lou owns the radio count.\nAccess note — Participants must never enter the pump enclosure. A walker may carry the single-sheet route instead of the full booklet if travelling with a guide. If the check-in tablet dies, mark arrivals on the laminated roster.\nWrap-up — Leave the signed mileage sheet in locker H. The ferry operator has mentioned two boats but hasn't assigned one; the name of the return boat is still open.",
+    "handoff": "Check in at 08:45 at the Copper Shelter. Lou counts the radios. Participants must never enter the pump enclosure. Walkers travelling with a guide may carry the single-sheet route in place of the full booklet. If the check-in tablet dies, mark arrivals on the laminated roster. Leave the signed mileage sheet in locker H. The ferry operator has yet to assign the return boat, so its name is still unknown.",
+    "details": [
+      {
+        "field": "time",
+        "question": "What time is check-in?",
+        "gold": "08:45 (8:45 a.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is check-in?",
+        "gold": "Copper Shelter"
+      },
+      {
+        "field": "prohibition",
+        "question": "Which area must participants never enter?",
+        "gold": "Pump enclosure"
+      },
+      {
+        "field": "exception",
+        "question": "When may a walker carry the single-sheet route?",
+        "gold": "When travelling with a guide"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the radio count?",
+        "gold": "Lou"
+      },
+      {
+        "field": "fallback",
+        "question": "Where should arrivals be marked if the tablet dies?",
+        "gold": "Laminated roster"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the signed mileage sheet go?",
+        "gold": "Locker H"
+      },
+      {
+        "field": "pending",
+        "question": "What is the name of the assigned return boat?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S10",
+    "notes": "08:10 — Jo's draft put the exchange in the Blue Room with intake closing at 16:30. She suggested taping every package shut and using the blue ledger.\n09:20 — Facilities has booked the Blue Room for repairs. Signed setup sheet: all intake moves to the Map Alcove, and intake closes at 15:50. The printed flyers still show the draft.\n10:05 — Registrar: absolutely no adhesive tape on artwork. A guest may leave an unsealed outer sleeve if the print sits in a backing folder. Ira owns volunteer sign-in.\n11:00 — If the barcode reader fails, record item IDs in the orange ledger. At close, put the signed custody sheet in drawer F. We're still waiting for the exact count of spare backing folders; the order acknowledgment lists none of the quantities.",
+    "handoff": "Intake moves to the Map Alcove and closes at 15:50. The printed flyers still give the old details. Never use adhesive tape on artwork. A guest may leave the outer sleeve unsealed if the print is in a backing folder. Ira handles volunteer sign-in. If the barcode reader fails, record item IDs in the orange ledger. At close, put the signed custody sheet in drawer F. The number of spare backing folders is still unknown.",
+    "details": [
+      {
+        "field": "time",
+        "question": "When does intake close?",
+        "gold": "15:50 (3:50 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is intake?",
+        "gold": "Map Alcove"
+      },
+      {
+        "field": "prohibition",
+        "question": "What fastening material is expressly prohibited on the artwork?",
+        "gold": "Adhesive tape"
+      },
+      {
+        "field": "exception",
+        "question": "Under what condition may a guest leave an outer sleeve unsealed?",
+        "gold": "The print is in a backing folder"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns volunteer sign-in?",
+        "gold": "Ira"
+      },
+      {
+        "field": "fallback",
+        "question": "Where are item IDs recorded during a barcode reader failure?",
+        "gold": "Orange ledger"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the signed custody sheet go at close?",
+        "gold": "Drawer F"
+      },
+      {
+        "field": "pending",
+        "question": "How many spare backing folders are available?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S11",
+    "notes": "Original invite — 11:00 at the Oak Table. It asked all reviewers to initial each proof in ink and send the publisher a photo of the cover.\nProduction update — Meet at 11:35 at the Pearl Desk. The Oak Table is reserved for trimming.\nEditor — Ink must never touch an original proof. Reviewers may pencil a page number on a removable flag if a spread is out of sequence. Niko owns the caption check.\nPrinter liaison — If the viewing lamp fails, move the full proof to the north lightbox. Put the corrected index in the violet wallet. The publisher has not decided on the final cover finish; matte was mentioned in an old message.",
+    "handoff": "Meet at 11:35 at the Pearl Desk. Keep ink off every original proof. For an out-of-sequence spread, reviewers may pencil the page number on a removable flag. Niko checks the captions. If the viewing lamp fails, move the full proof to the north lightbox. Put the corrected index in the violet wallet. The publisher is still deciding on the cover finish.",
+    "details": [
+      {
+        "field": "time",
+        "question": "What time does proof review meet?",
+        "gold": "11:35 (11:35 a.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where does proof review meet?",
+        "gold": "Pearl Desk"
+      },
+      {
+        "field": "prohibition",
+        "question": "What marking medium is expressly prohibited on an original proof?",
+        "gold": "Ink"
+      },
+      {
+        "field": "exception",
+        "question": "When may a reviewer pencil a page number on a removable flag?",
+        "gold": "If a spread is out of sequence"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the caption check?",
+        "gold": "Niko"
+      },
+      {
+        "field": "fallback",
+        "question": "Where does the full proof go if the viewing lamp fails?",
+        "gold": "North lightbox"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the corrected index go?",
+        "gold": "Violet wallet"
+      },
+      {
+        "field": "pending",
+        "question": "Which cover finish has the publisher chosen?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S12",
+    "notes": "First route card — Meet at Bridge Four at 08:20. It says everyone should carry the full route booklet.\nCoordinator's revision — Bridge Four is blocked for resurfacing. Check-in is at 08:45 at the Copper Shelter. Lou owns the radio count.\nAccess note — Participants must never enter the pump enclosure. A walker may carry the single-sheet route instead of the full booklet if travelling with a guide. If the check-in tablet dies, mark arrivals on the laminated roster.\nWrap-up — Leave the signed mileage sheet in locker H. The ferry operator has mentioned two boats but hasn't assigned one; the name of the return boat is still open.",
+    "handoff": "Check in at Copper Shelter, 08:45. Lou counts radios. Never enter the pump enclosure. Guided walkers may use single-sheet routes. Use laminated roster if tablet dies. File signed mileage sheet in locker H. Boat unassigned.",
+    "details": [
+      {
+        "field": "time",
+        "question": "What time is check-in?",
+        "gold": "08:45 (8:45 a.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is check-in?",
+        "gold": "Copper Shelter"
+      },
+      {
+        "field": "prohibition",
+        "question": "Which area must participants never enter?",
+        "gold": "Pump enclosure"
+      },
+      {
+        "field": "exception",
+        "question": "When may a walker carry the single-sheet route?",
+        "gold": "When travelling with a guide"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the radio count?",
+        "gold": "Lou"
+      },
+      {
+        "field": "fallback",
+        "question": "Where should arrivals be marked if the tablet dies?",
+        "gold": "Laminated roster"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the signed mileage sheet go?",
+        "gold": "Locker H"
+      },
+      {
+        "field": "pending",
+        "question": "What is the name of the assigned return boat?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S13",
+    "notes": "Monday proposal — 10:15 equipment check in Studio C. Tomas offered to lend speakers. Someone penciled in a take-home copy of the recordings for every host.\nTuesday booking — Studio C was released. Equipment check is now 09:40 in the Lantern Booth. Miri owns the accessibility-ramp check.\nRights note — No audience member may copy the recordings. Hosts may replay the last clip once if a caption drops. If the caption monitor goes black, use the printed transcript binder.\nClosing note — File the playback log in the grey cabinet. A separate request for a second interpreter has been sent. No one has confirmed whether that interpreter will attend.",
+    "handoff": "Check equipment 09:40, Lantern Booth. Miri checks the ramp. Ban audience copying. Hosts may replay the last clip once if captions drop. Use printed transcript binder if monitor blackens. File playback log in grey cabinet.",
+    "details": [
+      {
+        "field": "time",
+        "question": "What time is the equipment check?",
+        "gold": "09:40 (9:40 a.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is the equipment check?",
+        "gold": "Lantern Booth"
+      },
+      {
+        "field": "prohibition",
+        "question": "What may no audience member do with the recordings?",
+        "gold": "Copy the recordings"
+      },
+      {
+        "field": "exception",
+        "question": "When may the host replay the last clip once?",
+        "gold": "If a caption drops"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the accessibility-ramp check?",
+        "gold": "Miri"
+      },
+      {
+        "field": "fallback",
+        "question": "What should be used if the caption monitor goes black?",
+        "gold": "Printed transcript binder"
+      },
+      {
+        "field": "artifact",
+        "question": "Where is the playback log filed?",
+        "gold": "Grey cabinet"
+      },
+      {
+        "field": "pending",
+        "question": "Will a second interpreter attend?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S14",
+    "notes": "Early staffing thread — The public handoff was pencilled in for 17:00 at the East Hatch. The old checklist says to stamp the machine serial number on every tag.\nFinal shift note — The night team takes over at 17:25 at the Cedar Counter. The East Hatch is locked for plumbing work. Nev owns apron collection.\nPrivacy desk — Never print a customer's phone number on an intake tag. Staff may omit the serial number if an item has no manufacturer plate. If the tag printer jams, copy the job ID to a plain kraft tag.\nAdmin — Seal the duplicate repair register in pouch K before leaving. A courier offered to collect the scrap box, but no one has agreed on its pickup day.",
+    "handoff": "Hand over to the night team at 17:25 at the Cedar Counter. Nev collects the aprons. Never print a customer’s phone number on an intake tag. Include the serial number unless the item has no manufacturer plate, in which case you may omit it. If the tag printer jams, copy the job ID to a plain kraft tag. Seal the duplicate repair register in pouch K before leaving. The scrap box pickup day is still open.",
+    "details": [
+      {
+        "field": "time",
+        "question": "When does the night team take over?",
+        "gold": "17:25 (5:25 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where does the night team take over?",
+        "gold": "Cedar Counter"
+      },
+      {
+        "field": "prohibition",
+        "question": "Which customer detail must never be printed on an intake tag?",
+        "gold": "Phone number"
+      },
+      {
+        "field": "exception",
+        "question": "When may staff omit the serial number?",
+        "gold": "If the item has no manufacturer plate"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns apron collection?",
+        "gold": "Nev"
+      },
+      {
+        "field": "fallback",
+        "question": "What does staff put the job ID on when the printer jams?",
+        "gold": "Plain kraft tag"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the duplicate repair register go?",
+        "gold": "Pouch K"
+      },
+      {
+        "field": "pending",
+        "question": "On which day will the scrap box be picked up?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S15",
+    "notes": "08:10 — Jo's draft put the exchange in the Blue Room with intake closing at 16:30. She suggested taping every package shut and using the blue ledger.\n09:20 — Facilities has booked the Blue Room for repairs. Signed setup sheet: all intake moves to the Map Alcove, and intake closes at 15:50. The printed flyers still show the draft.\n10:05 — Registrar: absolutely no adhesive tape on artwork. A guest may leave an unsealed outer sleeve if the print sits in a backing folder. Ira owns volunteer sign-in.\n11:00 — If the barcode reader fails, record item IDs in the orange ledger. At close, put the signed custody sheet in drawer F. We're still waiting for the exact count of spare backing folders; the order acknowledgment lists none of the quantities.",
+    "handoff": "Map Alcove intake closes 15:50. Never tape artwork. Unsealed sleeves require backing folders. Ira handles volunteer sign-in. Reader failure? Log IDs in orange ledger. File signed custody sheet in drawer F. Spare folder count unknown.",
+    "details": [
+      {
+        "field": "time",
+        "question": "When does intake close?",
+        "gold": "15:50 (3:50 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is intake?",
+        "gold": "Map Alcove"
+      },
+      {
+        "field": "prohibition",
+        "question": "What fastening material is expressly prohibited on the artwork?",
+        "gold": "Adhesive tape"
+      },
+      {
+        "field": "exception",
+        "question": "Under what condition may a guest leave an outer sleeve unsealed?",
+        "gold": "The print is in a backing folder"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns volunteer sign-in?",
+        "gold": "Ira"
+      },
+      {
+        "field": "fallback",
+        "question": "Where are item IDs recorded during a barcode reader failure?",
+        "gold": "Orange ledger"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the signed custody sheet go at close?",
+        "gold": "Drawer F"
+      },
+      {
+        "field": "pending",
+        "question": "How many spare backing folders are available?",
+        "gold": null
+      }
+    ]
+  },
+  {
+    "token": "S16",
+    "notes": "Draft briefing — A 12:30 handover in Booth Six, and all interpreters were expected to use the full intake card.\nSupervisor's correction — Booth Six will be used for training. Handover is at 12:55 in the Birch Office. Sal owns the headset inventory.\nCasework note — Never send a client's original document home with a volunteer. An interpreter may use the short intake card for a returning client whose address is unchanged. If the appointment display freezes, call names from the numbered desk list.\nRecords note — Store the signed language tally in envelope J. The coordinator has not selected the language for the last walk-in slot; an email proposing Greek was just a proposal.",
+    "handoff": "Hand over at 12:55 in the Birch Office. Sal handles headset inventory. Never send a client’s original document home with a volunteer. Interpreters may use the short intake card for a returning client whose address is unchanged. If the appointment display freezes, call names from the numbered desk list. Store the signed language tally in envelope J. The language for the last walk-in slot is still undecided.",
+    "details": [
+      {
+        "field": "time",
+        "question": "When is handover?",
+        "gold": "12:55 (12:55 p.m.)"
+      },
+      {
+        "field": "place",
+        "question": "Where is handover?",
+        "gold": "Birch Office"
+      },
+      {
+        "field": "prohibition",
+        "question": "What must never go home with a volunteer?",
+        "gold": "A client's original document"
+      },
+      {
+        "field": "exception",
+        "question": "Who qualifies for the short intake card?",
+        "gold": "A returning client whose address is unchanged (both conditions required)"
+      },
+      {
+        "field": "owner",
+        "question": "Who owns the headset inventory?",
+        "gold": "Sal"
+      },
+      {
+        "field": "fallback",
+        "question": "What list is used if the appointment display freezes?",
+        "gold": "Numbered desk list"
+      },
+      {
+        "field": "artifact",
+        "question": "Where does the signed language tally go?",
+        "gold": "Envelope J"
+      },
+      {
+        "field": "pending",
+        "question": "What language has been selected for the last walk-in slot?",
+        "gold": null
+      }
+    ]
+  }
+]

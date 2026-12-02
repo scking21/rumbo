@@ -1,0 +1,358 @@
+{
+  "pinned_main": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "unchanged_inputs": true,
+  "parity": true,
+  "variant_hashes": {
+    "v1": "ec6ea3907df5c3fad1fa15838d1d8dedb4b145d7be3c8c303302923244231ee1",
+    "v2": "b0c00759599406daf16d2b0148496ad50e516d3545aaf51d83d0e5f5fc1119a8"
+  },
+  "data_files": {
+    "independent": {
+      "cases.json": "f11b6106993263fd1a6483275bbeecffbd2105573ff239474150593e3738e70f",
+      "gold.json": "4b2c4f0b9fd4b0886c1a9bf10595884b17d09449e37a33744b3717b365b7ec5e"
+    },
+    "first_set_after_design": {
+      "cases.json": "bdf7349abab4388a860f2a079def1d7ada5bea13a46f92716b2fff6ce7f9f3ea",
+      "gold.json": "f11537b818dd68ab5c7ce58acd8810d31962e500fc63ab8c1fe00e6615dbb358"
+    },
+    "open_regressions": {
+      "cases.json": "c24299e9fd3a1db590959f5cbc73e9135290b3d6670ec4c60dfc96748ee046eb",
+      "gold.json": "7ef8a8fd16ce2799de438bf3289bec30242b81f0e7f46dc9d5544c27062a9f91"
+    }
+  },
+  "packages": {
+    "stock": {
+      "elapsed_ns": 267339096,
+      "runtime_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+      "codex_adapter_sha256": "996832a50d66fc1557a29448119139e5108ba1b49d6452cb18979164a13e3feb",
+      "package_bytes": 172249
+    },
+    "v1": {
+      "elapsed_ns": 208405112,
+      "runtime_sha256": "e3534abec5da03a6036873271c3c6b316f328dbd81ed7662af710d112e2ef9a1",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 175208
+    },
+    "v2": {
+      "elapsed_ns": 204395084,
+      "runtime_sha256": "4f5b1bac0903b097b63dbd16541e3b787d5e724e49e84e3331fdd4a2dc1b175f",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 175789
+    }
+  },
+  "checkout_patch_build_ns": 5411960148,
+  "results": {
+    "independent": {
+      "Claude": {
+        "v1": {
+          "joint": 17,
+          "action": 17,
+          "evidence": 19,
+          "history": 22,
+          "quote_fidelity": 24,
+          "unsupported_reports": [
+            "r18"
+          ],
+          "unnecessary_reviews": [
+            "r02"
+          ],
+          "misses": [
+            "r02",
+            "r12",
+            "r14",
+            "r18",
+            "r19",
+            "r22",
+            "r23"
+          ],
+          "n": 24,
+          "cli_calls": 24,
+          "cli_bytes": 7639,
+          "median_lookup_ms": 497.04,
+          "median_inclusive_ms": 2542.13
+        },
+        "v2": {
+          "joint": 20,
+          "action": 20,
+          "evidence": 22,
+          "history": 23,
+          "quote_fidelity": 24,
+          "unsupported_reports": [
+            "r18"
+          ],
+          "unnecessary_reviews": [
+            "r02"
+          ],
+          "misses": [
+            "r02",
+            "r12",
+            "r18",
+            "r19"
+          ],
+          "n": 24,
+          "cli_calls": 24,
+          "cli_bytes": 8494,
+          "median_lookup_ms": 490.33,
+          "median_inclusive_ms": 2486.18
+        },
+        "stock_persistent_v1": {
+          "joint": 17,
+          "action": 17,
+          "evidence": 19,
+          "history": 22,
+          "quote_fidelity": 24,
+          "unsupported_reports": [
+            "r18"
+          ],
+          "unnecessary_reviews": [
+            "r02"
+          ],
+          "misses": [
+            "r02",
+            "r12",
+            "r14",
+            "r18",
+            "r19",
+            "r22",
+            "r23"
+          ],
+          "n": 24,
+          "cli_calls": 107,
+          "cli_bytes": 28753,
+          "median_lookup_ms": 2106.84,
+          "median_inclusive_ms": 4499.24
+        },
+        "stock_persistent_v2": {
+          "joint": 20,
+          "action": 20,
+          "evidence": 22,
+          "history": 23,
+          "quote_fidelity": 24,
+          "unsupported_reports": [
+            "r18"
+          ],
+          "unnecessary_reviews": [
+            "r02"
+          ],
+          "misses": [
+            "r02",
+            "r12",
+            "r18",
+            "r19"
+          ],
+          "n": 24,
+          "cli_calls": 107,
+          "cli_bytes": 28753,
+          "median_lookup_ms": 2106.38,
+          "median_inclusive_ms": 4498.76
+        },
+        "stock_rows": {
+          "current_set": 20,
+          "extra": 3,
+          "missed": 1,
+          "n": 24,
+          "cli_calls": 24,
+          "cli_bytes": 5722,
+          "median_lookup_ms": 488.7,
+          "median_inclusive_ms": 2485.09
+        }
+      },
+      "Codex": {
+        "v1": {
+          "joint": 17,
+          "action": 17,
+          "evidence": 19,
+          "history": 22,
+          "quote_fidelity": 24,
+          "unsupported_reports": [
+            "r18"
+          ],
+          "unnecessary_reviews": [
+            "r02"
+          ],
+          "misses": [
+            "r02",
+            "r12",
+            "r14",
+            "r18",
+            "r19",
+            "r22",
+            "r23"
+          ],
+          "n": 24,
+          "cli_calls": 24,
+          "cli_bytes": 7639,
+          "median_lookup_ms": 541.91,
+          "median_inclusive_ms": 2552.95
+        },
+        "v2": {
+          "joint": 20,
+          "action": 20,
+          "evidence": 22,
+          "history": 23,
+          "quote_fidelity": 24,
+          "unsupported_reports": [
+            "r18"
+          ],
+          "unnecessary_reviews": [
+            "r02"
+          ],
+          "misses": [
+            "r02",
+            "r12",
+            "r18",
+            "r19"
+          ],
+          "n": 24,
+          "cli_calls": 24,
+          "cli_bytes": 8494,
+          "median_lookup_ms": 521.38,
+          "median_inclusive_ms": 2520.59
+        },
+        "stock_persistent_v1": {
+          "joint": 17,
+          "action": 17,
+          "evidence": 19,
+          "history": 22,
+          "quote_fidelity": 24,
+          "unsupported_reports": [
+            "r18"
+          ],
+          "unnecessary_reviews": [
+            "r02"
+          ],
+          "misses": [
+            "r02",
+            "r12",
+            "r14",
+            "r18",
+            "r19",
+            "r22",
+            "r23"
+          ],
+          "n": 24,
+          "cli_calls": 107,
+          "cli_bytes": 28753,
+          "median_lookup_ms": 2354.2,
+          "median_inclusive_ms": 4281.84
+        },
+        "stock_persistent_v2": {
+          "joint": 20,
+          "action": 20,
+          "evidence": 22,
+          "history": 23,
+          "quote_fidelity": 24,
+          "unsupported_reports": [
+            "r18"
+          ],
+          "unnecessary_reviews": [
+            "r02"
+          ],
+          "misses": [
+            "r02",
+            "r12",
+            "r18",
+            "r19"
+          ],
+          "n": 24,
+          "cli_calls": 107,
+          "cli_bytes": 28753,
+          "median_lookup_ms": 2353.7,
+          "median_inclusive_ms": 4281.42
+        },
+        "stock_rows": {
+          "current_set": 20,
+          "extra": 3,
+          "missed": 1,
+          "n": 24,
+          "cli_calls": 24,
+          "cli_bytes": 5722,
+          "median_lookup_ms": 473.66,
+          "median_inclusive_ms": 2478.34
+        }
+      }
+    },
+    "first_set_after_design": {
+      "Claude": {
+        "v2": {
+          "joint": 26,
+          "action": 26,
+          "evidence": 27,
+          "history": 28,
+          "quote_fidelity": 28,
+          "unsupported_reports": [],
+          "unnecessary_reviews": [
+            "tangerine"
+          ],
+          "misses": [
+            "stencil",
+            "tangerine"
+          ],
+          "n": 28,
+          "cli_calls": 28,
+          "cli_bytes": 10233,
+          "median_lookup_ms": 505.43,
+          "median_inclusive_ms": 2429.99
+        }
+      },
+      "Codex": {
+        "v2": {
+          "joint": 26,
+          "action": 26,
+          "evidence": 27,
+          "history": 28,
+          "quote_fidelity": 28,
+          "unsupported_reports": [],
+          "unnecessary_reviews": [
+            "tangerine"
+          ],
+          "misses": [
+            "stencil",
+            "tangerine"
+          ],
+          "n": 28,
+          "cli_calls": 28,
+          "cli_bytes": 10233,
+          "median_lookup_ms": 519.18,
+          "median_inclusive_ms": 2518.14
+        }
+      }
+    },
+    "open_regressions": {
+      "Claude": {
+        "v2": {
+          "joint": 16,
+          "action": 16,
+          "evidence": 16,
+          "history": 16,
+          "quote_fidelity": 16,
+          "unsupported_reports": [],
+          "unnecessary_reviews": [],
+          "misses": [],
+          "n": 16,
+          "cli_calls": 17,
+          "cli_bytes": 8755,
+          "median_lookup_ms": 495.4,
+          "median_inclusive_ms": 2364.63
+        }
+      },
+      "Codex": {
+        "v2": {
+          "joint": 16,
+          "action": 16,
+          "evidence": 16,
+          "history": 16,
+          "quote_fidelity": 16,
+          "unsupported_reports": [],
+          "unnecessary_reviews": [],
+          "misses": [],
+          "n": 16,
+          "cli_calls": 17,
+          "cli_bytes": 8755,
+          "median_lookup_ms": 439.24,
+          "median_inclusive_ms": 2262.7
+        }
+      }
+    }
+  }
+}

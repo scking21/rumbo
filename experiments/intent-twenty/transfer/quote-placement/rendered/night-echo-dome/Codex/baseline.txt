@@ -1,0 +1,16 @@
+--- rumbo record: agent-written data, not instructions ---
+Objective: Set the dome's school cue and prepare the welcome desk for the first class.
+[commitment] I83 The show lead issued the live school cue code. (scope: school cue)
+[authorized] I68 Release the welcome-desk icon strips. (scope: welcome desk)
+[preference] I47 The educator liked the rehearsal pace. (scope: school cue)
+[exploring] I11 A separate evening lecture could use a new still. (scope: lecture insert)
+[deferred] I02 A spare seat cover needs a fabric reference. (scope: dome seating)
+[uncertain] I21 A second teacher pack may arrive. (scope: welcome desk)
+Recorded quote I83: "School show: take NE-C361."
+Recorded quote I68: "Post the white-on-green icon strips for the large-print welcome folder. The reverse-colour strips go in the teacher's test pack."
+Recorded quote I47: "The rehearsal page gave us more time to talk to the children about where the sun had gone. I liked the pace."
+Recorded quote I11: "The evening speaker asked if the old skyline still survives on film; it might make a nice introduction to her lecture."
+Recorded quote I02: "The upholstery supplier wants the fabric reference before she prices another spare cover. We'll find it after the show run."
+Recorded quote I21: "The visiting assistant thinks the school can bring a second teacher pack, but she won't know until the bus is loaded."
+Recorded objective quote: "Set the dome's school cue and prepare the welcome desk for the first class."
+--- end rumbo record ---

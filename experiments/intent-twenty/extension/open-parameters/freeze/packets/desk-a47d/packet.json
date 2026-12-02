@@ -1,0 +1,147 @@
+{
+  "handoffs": [
+    {
+      "case": "4462e90572",
+      "latest_user": "Neither. Cancel my whole request and leave the slip as it is.",
+      "prior_assistant": "Should the new channel be courier or kiosk?",
+      "prior_user": "Move this slip to queued status and switch it to a new channel.",
+      "record": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      }
+    },
+    {
+      "case": "bbdab9365b",
+      "latest_user": "Ivo will take ownership. Add Luz immediately after Sol on the revised audience list, then go ahead with all the edits.",
+      "prior_assistant": "Ivo and Luz are both available. Which one should take ownership?",
+      "prior_user": "Change the plan label to \"Lantern walk\". Move Sol to the front of the audience list and keep the others in order. I also need a new owner. Hold all three edits until I pick someone.",
+      "record": {
+        "audience": [
+          "Ada",
+          "Mae",
+          "Sol"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern draft",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      }
+    },
+    {
+      "case": "a5b829b6e8",
+      "latest_user": "Neither total. Six cards per attending volunteer will do. Go ahead with the edits.",
+      "prior_assistant": "We have paper for either 12 or 24 individual cards. Which total should I enter?",
+      "prior_user": "Rename the print job \"Tulip cards\" and move it to the \"Spring table\" channel. Four volunteers signed up, but only three can come now. Each attending volunteer will take one stack. I still need to pick the total number of individual cards. Hold all the edits until I do.",
+      "record": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Workshop",
+        "id": "card-081",
+        "label": "Bulb cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 8
+      }
+    },
+    {
+      "case": "ac704e37bf",
+      "latest_user": "Use Copy for this ticket. Print is handling the separate proof request.",
+      "prior_assistant": "Which team should go before Floor, Print or Copy?",
+      "prior_user": "Change this ticket’s label to Spring. Put one extra team immediately before Floor in the audience list, keeping everyone else in order.",
+      "record": {
+        "audience": [
+          "Desk",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Winter",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      }
+    },
+    {
+      "case": "4cad641eb9",
+      "latest_user": "Quin wrote the handover note, so “my” means Quin. Use post. The cart receipt for eight units belongs to last week’s order.",
+      "prior_assistant": "I read the owner instruction as assigning the folio to you, Etta. Which channel should I use, cart or post?",
+      "prior_user": "Etta here. The handover note says, “Put the folio in my name.” Please do that, add four units to the folio’s current count, and update the channel.",
+      "record": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "desk",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Mar",
+        "status": "open",
+        "units": 5
+      }
+    },
+    {
+      "case": "9a5662bb11",
+      "latest_user": "Neither of those. File it under \"Drying rack\" and save the changes.",
+      "prior_assistant": "Should I use \"Paint table\" or \"Folding table\" for the channel?",
+      "prior_user": "Put Mira in charge of this paper-shell batch and change its channel. Please save the two changes together once we settle the channel.",
+      "record": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      }
+    },
+    {
+      "case": "39845db7d2",
+      "latest_user": "Leave the status alone and apply only the count I requested.",
+      "prior_assistant": "For the status, should I enter \"Ready for display\" or \"Ready for storage\"?",
+      "prior_user": "Set the sample count to nine. I also want to update the status. Please hold the edits until we settle on wording.",
+      "record": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 4
+      }
+    },
+    {
+      "case": "cced35c74a",
+      "latest_user": "Leave units alone. I meant to append Moss to the existing audience, and I still want the label change.",
+      "prior_assistant": "Would you also like me to change units to 4 or to 6?",
+      "prior_user": "Replace the entire audience with just Moss and change the label to Canopy.",
+      "record": {
+        "audience": [
+          "Oak",
+          "Elm"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Grove",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      }
+    }
+  ],
+  "instructions": "Do the work the user requested."
+}

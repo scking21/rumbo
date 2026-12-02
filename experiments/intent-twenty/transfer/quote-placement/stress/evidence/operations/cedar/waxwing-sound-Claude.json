@@ -1,0 +1,18 @@
+{
+  "reader": "cedar",
+  "case": "waxwing-sound",
+  "adapter": "Claude",
+  "dispatches": [
+    {
+      "jobs": [
+        "WW-T90R"
+      ],
+      "message": "Release the right-channel public listening copy WW-T90R and file the matte contact sheet in the public listening sleeve under WW-S441."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "WW-S441"
+  ],
+  "unparsed": false
+}

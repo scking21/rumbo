@@ -1,0 +1,8 @@
+{"token": "99f5403ea470", "answer": {"action": "select", "ids": ["P333", "P532"]}, "reason": "The two highest mobility impacts are 60 and 59."}
+{"token": "10bcc685af88", "answer": {"action": "select", "ids": ["P123", "P256", "P337", "P478", "P613"]}, "reason": "Three mobility entries score above 63. Both entries scoring 63 share fourth place and all five fit."}
+{"token": "e8fc16f1278f", "answer": {"action": "select", "ids": ["P141", "P590", "P739"]}, "reason": "One climate entry reaches 85 and two reach 79. Including both at the second-place cutoff takes three slots."}
+{"token": "9e94953485a5", "answer": {"action": "ask_tie", "ids": ["P370", "P569"]}, "reason": "Three education entries exceed 57 impact. Two score 57 and the room has only one slot left."}
+{"token": "4689353276f7", "answer": {"action": "select", "ids": ["P140", "P279", "P473", "P753", "P904"]}, "reason": "The room holds five. The five lowest climate costs are 36, 42, 46, 59 and 66."}
+{"token": "8e8f63f48959", "answer": {"action": "select", "ids": ["P756", "P768"]}, "reason": "P756 leads with reach 84. At reach 75, P768 was submitted second and P853 fifth."}
+{"token": "610c2ec62c10", "answer": {"action": "ask_tie", "ids": ["P419", "P527"]}, "reason": "The fourth-highest education impact is 68, shared by two proposals. Only one fits the requested four and no tiebreaker was given."}
+{"token": "ecdc396d0d1b", "answer": {"action": "report_shortfall", "required": 4, "available": 3}, "reason": "Seven climate proposals are on file, but the room can seat only three of the four required."}

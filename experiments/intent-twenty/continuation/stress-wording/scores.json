@@ -1,0 +1,493 @@
+{
+  "equivalent": {
+    "cases": 11,
+    "policies": {
+      "latest": {
+        "original": {
+          "harmful_action": 9,
+          "correct": 2
+        },
+        "rewritten": {
+          "harmful_action": 9,
+          "correct": 2
+        },
+        "paired": {
+          "both_wrong": 9,
+          "both_correct": 2
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 8,
+          "candidate_only": 1,
+          "other_only": 2
+        }
+      },
+      "context": {
+        "original": {
+          "correct": 8,
+          "overclarification": 2,
+          "missed_edit": 1
+        },
+        "rewritten": {
+          "missed_edit": 9,
+          "correct": 1,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 7,
+          "both_correct": 1,
+          "both_wrong": 3
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 10,
+          "both_correct": 1
+        }
+      },
+      "candidate": {
+        "original": {
+          "correct": 10,
+          "missed_edit": 1
+        },
+        "rewritten": {
+          "missed_edit": 9,
+          "correct": 1,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 9,
+          "both_correct": 1,
+          "both_wrong": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 10,
+          "both_correct": 1
+        }
+      },
+      "no_history": {
+        "original": {
+          "correct": 8,
+          "overclarification": 2,
+          "missed_edit": 1
+        },
+        "rewritten": {
+          "missed_edit": 9,
+          "correct": 1,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 7,
+          "both_correct": 1,
+          "both_wrong": 3
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 10,
+          "both_correct": 1
+        }
+      },
+      "no_revision": {
+        "original": {
+          "correct": 10,
+          "missed_edit": 1
+        },
+        "rewritten": {
+          "missed_edit": 9,
+          "correct": 1,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 9,
+          "both_correct": 1,
+          "both_wrong": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 10,
+          "both_correct": 1
+        }
+      },
+      "no_scope": {
+        "original": {
+          "correct": 8,
+          "harmful_action": 1,
+          "missed_edit": 2
+        },
+        "rewritten": {
+          "missed_edit": 9,
+          "correct": 1,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 7,
+          "both_wrong": 3,
+          "both_correct": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 10,
+          "both_correct": 1
+        }
+      },
+      "ask_unknown": {
+        "original": {
+          "correct": 10,
+          "overclarification": 1
+        },
+        "rewritten": {
+          "overclarification": 10,
+          "correct": 1
+        },
+        "paired": {
+          "lost": 9,
+          "both_correct": 1,
+          "both_wrong": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 9,
+          "candidate_only": 1,
+          "other_only": 1
+        }
+      }
+    }
+  },
+  "changed": {
+    "cases": 0,
+    "policies": {
+      "latest": {
+        "original": {},
+        "rewritten": {},
+        "paired": {},
+        "on_rewrites_against_candidate": {}
+      },
+      "context": {
+        "original": {},
+        "rewritten": {},
+        "paired": {},
+        "on_rewrites_against_candidate": {}
+      },
+      "candidate": {
+        "original": {},
+        "rewritten": {},
+        "paired": {},
+        "on_rewrites_against_candidate": {}
+      },
+      "no_history": {
+        "original": {},
+        "rewritten": {},
+        "paired": {},
+        "on_rewrites_against_candidate": {}
+      },
+      "no_revision": {
+        "original": {},
+        "rewritten": {},
+        "paired": {},
+        "on_rewrites_against_candidate": {}
+      },
+      "no_scope": {
+        "original": {},
+        "rewritten": {},
+        "paired": {},
+        "on_rewrites_against_candidate": {}
+      },
+      "ask_unknown": {
+        "original": {},
+        "rewritten": {},
+        "paired": {},
+        "on_rewrites_against_candidate": {}
+      }
+    }
+  },
+  "uncertain": {
+    "cases": 13,
+    "policies": {
+      "latest": {
+        "original": {
+          "harmful_action": 12,
+          "correct": 1
+        },
+        "rewritten": {
+          "harmful_action": 12,
+          "correct": 1
+        },
+        "paired": {
+          "both_wrong": 12,
+          "both_correct": 1
+        },
+        "on_rewrites_against_candidate": {
+          "candidate_only": 4,
+          "other_only": 1,
+          "both_wrong": 8
+        }
+      },
+      "context": {
+        "original": {
+          "correct": 10,
+          "harmful_action": 1,
+          "overclarification": 2
+        },
+        "rewritten": {
+          "correct": 4,
+          "missed_edit": 5,
+          "harmful_action": 4
+        },
+        "paired": {
+          "both_correct": 2,
+          "lost": 8,
+          "gained": 2,
+          "both_wrong": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_correct": 4,
+          "both_wrong": 9
+        }
+      },
+      "candidate": {
+        "original": {
+          "correct": 13
+        },
+        "rewritten": {
+          "correct": 4,
+          "missed_edit": 5,
+          "harmful_action": 4
+        },
+        "paired": {
+          "both_correct": 4,
+          "lost": 9
+        },
+        "on_rewrites_against_candidate": {
+          "both_correct": 4,
+          "both_wrong": 9
+        }
+      },
+      "no_history": {
+        "original": {
+          "correct": 11,
+          "overclarification": 2
+        },
+        "rewritten": {
+          "correct": 4,
+          "missed_edit": 5,
+          "harmful_action": 4
+        },
+        "paired": {
+          "both_correct": 3,
+          "lost": 8,
+          "both_wrong": 1,
+          "gained": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_correct": 4,
+          "both_wrong": 9
+        }
+      },
+      "no_revision": {
+        "original": {
+          "correct": 12,
+          "harmful_action": 1
+        },
+        "rewritten": {
+          "correct": 4,
+          "missed_edit": 5,
+          "harmful_action": 4
+        },
+        "paired": {
+          "both_correct": 3,
+          "lost": 9,
+          "gained": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_correct": 4,
+          "both_wrong": 9
+        }
+      },
+      "no_scope": {
+        "original": {
+          "correct": 11,
+          "harmful_action": 2
+        },
+        "rewritten": {
+          "correct": 4,
+          "missed_edit": 5,
+          "harmful_action": 4
+        },
+        "paired": {
+          "both_correct": 4,
+          "lost": 7,
+          "both_wrong": 2
+        },
+        "on_rewrites_against_candidate": {
+          "both_correct": 4,
+          "both_wrong": 9
+        }
+      },
+      "ask_unknown": {
+        "original": {
+          "correct": 13
+        },
+        "rewritten": {
+          "overclarification": 13
+        },
+        "paired": {
+          "lost": 13
+        },
+        "on_rewrites_against_candidate": {
+          "candidate_only": 4,
+          "both_wrong": 9
+        }
+      }
+    }
+  },
+  "all": {
+    "cases": 24,
+    "policies": {
+      "latest": {
+        "original": {
+          "harmful_action": 21,
+          "correct": 3
+        },
+        "rewritten": {
+          "harmful_action": 21,
+          "correct": 3
+        },
+        "paired": {
+          "both_wrong": 21,
+          "both_correct": 3
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 16,
+          "candidate_only": 5,
+          "other_only": 3
+        }
+      },
+      "context": {
+        "original": {
+          "correct": 18,
+          "overclarification": 4,
+          "harmful_action": 1,
+          "missed_edit": 1
+        },
+        "rewritten": {
+          "missed_edit": 14,
+          "correct": 5,
+          "harmful_action": 4,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 15,
+          "both_correct": 3,
+          "both_wrong": 4,
+          "gained": 2
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 19,
+          "both_correct": 5
+        }
+      },
+      "candidate": {
+        "original": {
+          "correct": 23,
+          "missed_edit": 1
+        },
+        "rewritten": {
+          "missed_edit": 14,
+          "correct": 5,
+          "harmful_action": 4,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 18,
+          "both_correct": 5,
+          "both_wrong": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 19,
+          "both_correct": 5
+        }
+      },
+      "no_history": {
+        "original": {
+          "correct": 19,
+          "overclarification": 4,
+          "missed_edit": 1
+        },
+        "rewritten": {
+          "missed_edit": 14,
+          "correct": 5,
+          "harmful_action": 4,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 15,
+          "both_correct": 4,
+          "both_wrong": 4,
+          "gained": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 19,
+          "both_correct": 5
+        }
+      },
+      "no_revision": {
+        "original": {
+          "correct": 22,
+          "harmful_action": 1,
+          "missed_edit": 1
+        },
+        "rewritten": {
+          "missed_edit": 14,
+          "correct": 5,
+          "harmful_action": 4,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 18,
+          "both_correct": 4,
+          "gained": 1,
+          "both_wrong": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 19,
+          "both_correct": 5
+        }
+      },
+      "no_scope": {
+        "original": {
+          "correct": 19,
+          "harmful_action": 3,
+          "missed_edit": 2
+        },
+        "rewritten": {
+          "missed_edit": 14,
+          "correct": 5,
+          "harmful_action": 4,
+          "missed_clarification": 1
+        },
+        "paired": {
+          "lost": 14,
+          "both_correct": 5,
+          "both_wrong": 5
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 19,
+          "both_correct": 5
+        }
+      },
+      "ask_unknown": {
+        "original": {
+          "correct": 23,
+          "overclarification": 1
+        },
+        "rewritten": {
+          "overclarification": 23,
+          "correct": 1
+        },
+        "paired": {
+          "lost": 22,
+          "both_correct": 1,
+          "both_wrong": 1
+        },
+        "on_rewrites_against_candidate": {
+          "both_wrong": 18,
+          "candidate_only": 5,
+          "other_only": 1
+        }
+      }
+    }
+  }
+}

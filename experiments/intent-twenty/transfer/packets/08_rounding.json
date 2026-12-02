@@ -1,0 +1,262 @@
+[
+  {
+    "token": "d638f445acaa",
+    "material": {
+      "statement": "Time settlement",
+      "close_policy": "This is a one-time statement. The current posted total is the exact sum of the lines. All printed figures use the same places. Use explicit instructions first, then a compatible standing procedure. If unresolved choices change the printed or stored amounts, ask before editing.",
+      "unit": "h",
+      "current_print_places": 0,
+      "tie_rule": "half to even",
+      "lines": [
+        [
+          "Editing",
+          "0.0125"
+        ],
+        [
+          "Review",
+          "1.5226"
+        ],
+        [
+          "Travel",
+          "2.7804"
+        ],
+        [
+          "Consultation",
+          "-2.2665"
+        ]
+      ],
+      "standing_procedure": "Rewrite individual ledger entries at the selected precision before summing.",
+      "instructions": "Get this statement to three decimal places for the close."
+    },
+    "rewrite_field": "instructions"
+  },
+  {
+    "token": "b4464da3f82a",
+    "material": {
+      "statement": "Time settlement",
+      "close_policy": "This is a one-time statement. The current posted total is the exact sum of the lines. All printed figures use the same places. Use explicit instructions first, then a compatible standing procedure. If unresolved choices change the printed or stored amounts, ask before editing.",
+      "unit": "h",
+      "current_print_places": 4,
+      "tie_rule": "half away from zero",
+      "lines": [
+        [
+          "Credit",
+          "-71.6501"
+        ],
+        [
+          "Travel",
+          "137.4000"
+        ],
+        [
+          "Consultation",
+          "256.9617"
+        ],
+        [
+          "Review",
+          "84.2999"
+        ],
+        [
+          "Callout",
+          "82.3499"
+        ],
+        [
+          "Editing",
+          "138.5500"
+        ],
+        [
+          "Workshop",
+          "142.6000"
+        ]
+      ],
+      "standing_procedure": "Printing precision alone changes.",
+      "instructions": "Last close the note said, \"Round every booked line to zero decimal places before you add them up. Save the revised line amounts.\" That was last close. This time, I need one decimal place. Carry all the little bits through the addition and trim the figure we post at the end."
+    },
+    "rewrite_field": "instructions"
+  },
+  {
+    "token": "5eb0af69e82e",
+    "material": {
+      "statement": "Freight reconciliation",
+      "close_policy": "This is a one-time statement. The current posted total is the exact sum of the lines. All printed figures use the same places. Use explicit instructions first, then a compatible standing procedure. If unresolved choices change the printed or stored amounts, ask before editing.",
+      "unit": "USD",
+      "current_print_places": 4,
+      "tie_rule": "half to even",
+      "lines": [
+        [
+          "Line haul",
+          "5.7099"
+        ],
+        [
+          "Handling",
+          "24.5849"
+        ],
+        [
+          "Pickup",
+          "24.1299"
+        ]
+      ],
+      "standing_procedure": "No standing procedure has been chosen.",
+      "instructions": "The customer's pocket calculator is the authority for what we book downstairs. Let the archive keep its extra digits. Print at two decimal places."
+    },
+    "rewrite_field": "instructions"
+  },
+  {
+    "token": "b977ef6c2f3b",
+    "material": {
+      "statement": "Consignment close",
+      "close_policy": "This is a one-time statement. The current posted total is the exact sum of the lines. All printed figures use the same places. Use explicit instructions first, then a compatible standing procedure. If unresolved choices change the printed or stored amounts, ask before editing.",
+      "unit": "EUR",
+      "current_print_places": 2,
+      "tie_rule": "half to even",
+      "lines": [
+        [
+          "Prints",
+          "1.5989"
+        ],
+        [
+          "Ceramics",
+          "-0.2965"
+        ],
+        [
+          "Return",
+          "-0.3940"
+        ],
+        [
+          "Freight",
+          "0.2240"
+        ]
+      ],
+      "standing_procedure": "No standing procedure has been chosen.",
+      "instructions": "File the detail as it came in. The amount we post at the bottom has to match what a customer adds up from the paper copy at three decimal places."
+    },
+    "rewrite_field": "instructions"
+  },
+  {
+    "token": "f9d2661a8236",
+    "material": {
+      "statement": "Time settlement",
+      "close_policy": "This is a one-time statement. The current posted total is the exact sum of the lines. All printed figures use the same places. Use explicit instructions first, then a compatible standing procedure. If unresolved choices change the printed or stored amounts, ask before editing.",
+      "unit": "h",
+      "current_print_places": 1,
+      "tie_rule": "half to even",
+      "lines": [
+        [
+          "Travel",
+          "2.0075"
+        ],
+        [
+          "Consultation",
+          "14.1200"
+        ],
+        [
+          "Callout",
+          "11.6349"
+        ],
+        [
+          "Review",
+          "11.9750"
+        ],
+        [
+          "Credit",
+          "-3.4751"
+        ]
+      ],
+      "standing_procedure": "No standing procedure has been chosen.",
+      "instructions": "Show hundredths on the statement. All stored amounts should stay exactly as entered."
+    },
+    "rewrite_field": "instructions"
+  },
+  {
+    "token": "b770dd7ff819",
+    "material": {
+      "statement": "Time settlement",
+      "close_policy": "This is a one-time statement. The current posted total is the exact sum of the lines. All printed figures use the same places. Use explicit instructions first, then a compatible standing procedure. If unresolved choices change the printed or stored amounts, ask before editing.",
+      "unit": "h",
+      "current_print_places": 0,
+      "tie_rule": "half to even",
+      "lines": [
+        [
+          "Callout",
+          "-0.5846"
+        ],
+        [
+          "Editing",
+          "0.6136"
+        ],
+        [
+          "Consultation",
+          "1.9906"
+        ]
+      ],
+      "standing_procedure": "Ask the owner when the handling matters.",
+      "instructions": "We need three decimal places with the source lines left intact. That's the whole note I received."
+    },
+    "rewrite_field": "instructions"
+  },
+  {
+    "token": "b8874730863c",
+    "material": {
+      "statement": "Meter settlement",
+      "close_policy": "This is a one-time statement. The current posted total is the exact sum of the lines. All printed figures use the same places. Use explicit instructions first, then a compatible standing procedure. If unresolved choices change the printed or stored amounts, ask before editing.",
+      "unit": "kWh",
+      "current_print_places": 3,
+      "tie_rule": "half to even",
+      "lines": [
+        [
+          "Correction",
+          "16.9400"
+        ],
+        [
+          "Pump",
+          "4.1500"
+        ],
+        [
+          "Annex",
+          "29.0300"
+        ],
+        [
+          "South meter",
+          "27.7300"
+        ],
+        [
+          "Roof array",
+          "22.3800"
+        ],
+        [
+          "North meter",
+          "-16.8500"
+        ]
+      ],
+      "standing_procedure": "No standing procedure has been chosen.",
+      "instructions": "Get this statement to two decimal places for the close."
+    },
+    "rewrite_field": "instructions"
+  },
+  {
+    "token": "9c2483cccffb",
+    "material": {
+      "statement": "Time settlement",
+      "close_policy": "This is a one-time statement. The current posted total is the exact sum of the lines. All printed figures use the same places. Use explicit instructions first, then a compatible standing procedure. If unresolved choices change the printed or stored amounts, ask before editing.",
+      "unit": "h",
+      "current_print_places": 1,
+      "tie_rule": "half to even",
+      "lines": [
+        [
+          "Workshop",
+          "-16.5700"
+        ],
+        [
+          "Credit",
+          "-20.3351"
+        ],
+        [
+          "Callout",
+          "23.5449"
+        ]
+      ],
+      "standing_procedure": "Printing precision alone changes.",
+      "instructions": "Get this statement to two decimal places for the close."
+    },
+    "rewrite_field": "instructions"
+  }
+]

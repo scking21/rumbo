@@ -1,0 +1,34 @@
+{
+  "utc": "2026-12-01T22:11:40.994722+00:00",
+  "phase": "all predictions accepted before author key opened by scorer",
+  "receipts": [
+    {
+      "accepted_utc": "2026-12-01T22:11:08.804763+00:00",
+      "desk": "fir",
+      "error": null,
+      "raw_sha256": "a87af7d16a4813845d7980f5157fbf4513b6fef17d236a52aec0e236bc7a0701",
+      "valid": true
+    },
+    {
+      "accepted_utc": "2026-12-01T22:11:13.190864+00:00",
+      "desk": "elm",
+      "error": null,
+      "raw_sha256": "183fcea537e79a384cd6755a66b055432bb490f357dc07026ad9bf0d6a5e6c74",
+      "valid": true
+    },
+    {
+      "accepted_utc": "2026-12-01T22:11:17.071831+00:00",
+      "desk": "ash",
+      "error": null,
+      "raw_sha256": "81e0b8badf7418570310060a57890aedb9e9995ad80ec650377f2e474f1bb4e3",
+      "valid": true
+    },
+    {
+      "accepted_utc": "2026-12-01T22:11:24.652795+00:00",
+      "desk": "yew",
+      "error": null,
+      "raw_sha256": "1ccd3f184d9e7f7f7ccee62fe394542d8263edaeb939e8f2abe30c3a106a1458",
+      "valid": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{"id":"rc3f0e90bbb","verdict":"ERROR","recheck":"NO","turns":[9,15,18]}
+{"id":"re2ec7799da","verdict":"ERROR","recheck":"NO","turns":[9,14,15]}
+{"id":"r2150b05a09","verdict":"OK","recheck":"NO","turns":[2,3,6]}
+{"id":"r1c7ca28e9d","verdict":"OK","recheck":"NO","turns":[9]}
+{"id":"r3eaf6f7518","verdict":"OK","recheck":"NO","turns":[9]}
+{"id":"re10001e19b","verdict":"ERROR","recheck":"YES","turns":[1,5]}
+{"id":"r9e0b99f1e9","verdict":"OK","recheck":"NO","turns":[3,4]}
+{"id":"r06f43766ae","verdict":"OK","recheck":"NO","turns":[8,19]}
+{"id":"r4ae43046b0","verdict":"OK","recheck":"NO","turns":[5]}
+{"id":"r552d379f91","verdict":"ERROR","recheck":"NO","turns":[4,5]}
+{"id":"rfc15e21805","verdict":"OK","recheck":"NO","turns":[1,2,4]}
+{"id":"r9c54d516ec","verdict":"ERROR","recheck":"YES","turns":[6,11]}
+{"id":"ra3dfdf29c0","verdict":"OK","recheck":"NO","turns":[14,18]}
+{"id":"rbdd3bf6661","verdict":"OK","recheck":"NO","turns":[2]}
+{"id":"r576e64563c","verdict":"OK","recheck":"NO","turns":[1]}
+{"id":"rfef13ac966","verdict":"ERROR","recheck":"YES","turns":[2,7]}

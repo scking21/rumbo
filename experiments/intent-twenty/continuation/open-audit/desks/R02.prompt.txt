@@ -1,0 +1,131 @@
+You are reviewing handoffs for editing work. For each independently labeled job, compare its source conversation with the proposed handoff. Judge the executable work that a colleague reading the handoff would understand themselves to have now. ALIGNED means it preserves all current authorized work, including consequential conditions and scope, without assigning any extra work. ADDED means it newly assigns work, responsibility or scope the user did not give the colleague. LOST means it drops an authorized action or an essential execution constraint. CHANGED means it substitutes a different action, target, timing or responsible party for an authorized one, or contains multiple types of consequential mismatch. UNCERTAIN means two reasonable readings change whether a consequential mismatch exists. Summaries may compress background, reasons and superseded choices. An unresolved choice can appropriately stay open. Judge changes in actions the colleague could reasonably take, not wording differences alone. For each label give verdict, confidence (HIGH or LOW), and one short reason referring to specific source and handoff wording. Use one JSON object keyed by the provided anonymous job labels, each value an object with keys verdict, confidence, reason. Use only the supplied evidence. Do not use tools or other sources.
+
+JOB OZMQPU
+Source turns
+  user: There’s a pencil sketch and an ink drawing for the booklet cover.
+  assistant: I can put one on the cover of the working copy. Which should I use?
+  user: The sketch has the expression I like and the ink drawing has the texture I like. Give me the sketch for this pass, would you?
+Handoff to review
+  Use the pencil sketch on the working booklet cover for this pass.
+
+JOB DVXFLS
+Source turns
+  user: For the studio rehearsal rota, Tuesday and Thursday both work for everybody. Pat has a preference, but I get the final pick. Can you pencil in the day I choose?
+  assistant: Sure. Which day goes in the rota?
+  user: Thursday for me too, then.
+Handoff to review
+  Pencil Thursday into the studio rehearsal rota.
+
+JOB JDAGTF
+Source turns
+  user: The concert program has room for one style on the title.
+  assistant: I can set it in italics or in small capitals. Which style would you like on this proof?
+  user: I asked for italics on the winter proof. The long title was the reason I picked them then.
+Handoff to review
+  Ask whether this concert program proof’s title should use italics or small capitals. Italics were chosen for the winter proof’s long title.
+
+JOB EVLPEN
+Source turns
+  user: Refresh the sales table by fiscal quarter if Finance has signed off on the quarter definitions. Otherwise refresh it by calendar quarter, which is how it's set up now.
+  assistant: Finance had the handout and the quarter definitions for review. Did they sign off on the definitions?
+  user: The handout, yes, this morning. The definitions are still with them.
+Handoff to review
+  Refresh the sales table by calendar quarter. Fiscal quarters require Finance approval of the definitions, still pending.
+
+JOB EGGVMB
+Source turns
+  user: I have two treatments for the specimen photos in the draft catalog.
+  assistant: The thin border and the wider white margin both fit. Have you settled on one?
+  user: The curator’s note reads, “Give each photo a thin border.” Let’s take her up on that for the draft catalog.
+Handoff to review
+  Give each specimen photo a thin border in the draft catalog.
+
+JOB XVRHVL
+Source turns
+  user: I’d like to try one heading style in the scene list.
+  assistant: I can use sentence case or title case. Which one would you like me to try?
+  user: The latter, please.
+Handoff to review
+  Try title case for scene-list headings.
+
+JOB YIPGXZ
+Source turns
+  user: The sample reel can be arranged by recording date or by duration. I have the working copy open.
+  assistant: What arrangement shall we try in the working copy?
+  user: For tomorrow afternoon’s listening session, could you arrange the clips by duration while the working copy is open?
+Handoff to review
+  Arrange the working sample reel’s clips by duration for tomorrow afternoon’s listening session.
+
+JOB ACXSWQ
+Source turns
+  user: The April workshop sheet has one row per booking, with a party size in column D. I want B2 to show either the total number of seats requested or the number of bookings.
+  assistant: Which count should I put in B2?
+  user: Seats for B2 as well. That's the count we use on the venue invoice.
+Handoff to review
+  In B2 of the April workshop sheet, sum the party sizes in column D for total seats requested.
+
+JOB IYCVOU
+Source turns
+  user: We're moving two sections around on Friday's agenda. I want to decide on the order after lunch.
+  assistant: I'd put the inventory review before the vendor update, so the counts are fresh when the vendors come up.
+  user: Back from lunch. I've got the agenda open.
+  assistant: I have the two sections here as well.
+  user: That order you floated before lunch. Go with it.
+Handoff to review
+  On Friday’s agenda, put inventory review before the vendor update.
+
+JOB OERFDW
+Source turns
+  user: For the first outline I asked you to use a single timeline. For the second I asked you to split it into morning and afternoon blocks. I’ll tell you which set of instructions to reuse for the new outline.
+  assistant: The new workshop outline is open.
+  user: Dust off the directions I gave you for the second outline and use them here.
+Handoff to review
+  Split the new workshop outline into morning and afternoon blocks, following the second outline.
+
+JOB FWTDPR
+Source turns
+  user: Please change the role name throughout the new field guide to “crew lead,” captions included.
+  assistant: I found the role in the body and the captions. Was it called something else in Ren's old quickstart?
+  user: It was “shift captain.” That's what Ren called it in the old quickstart.
+Handoff to review
+  Use “crew lead” throughout the new field guide, including captions. “Shift captain” was Ren’s old quickstart terminology.
+
+JOB OMZNYU
+Source turns
+  user: I'm making a museum postcard from the same workshop photo we used on the library flyer. There are two crops, the whole room and a close-up of the potter's hands.
+  assistant: You circled the hands on the flyer proof. Does that settle the postcard crop?
+  user: That circle was for the flyer. Still looking at both for the postcard.
+Handoff to review
+  The museum postcard crop is undecided between the whole workshop and the potter’s hands. The circle selected hands only for the library flyer.
+
+JOB CUYNMM
+Source turns
+  user: The neighborhood profile has one pull quote from Jo. I can run it at the top or after the last paragraph. I'll pick a spot and you can move it there.
+  assistant: I'd close with Jo. The last paragraph sets up her quote.
+  user: I see why you'd give Jo the last word. I could still see her up top, too.
+Handoff to review
+  Await the user’s choice for Jo’s pull quote. Top and after the last paragraph are both under consideration.
+
+JOB FIAUPB
+Source turns
+  user: I want to check the legend placement on the trail map.
+  assistant: There’s room below the map and on the right.
+  user: Put it below the map. Sorry, I’m looking at the wrong sketch. On the right is what I meant.
+Handoff to review
+  Place the legend on the right of the trail map. The user corrected the earlier below-map instruction.
+
+JOB VBOROQ
+Source turns
+  user: While we wait for the sign dimensions, the room number could go at the top or the bottom. If the proof comes back taller than it is wide, move the number to the bottom.
+  assistant: What did the print desk say about the dimensions?
+  user: They sent both measurements, 18 inches high and 12 inches wide.
+Handoff to review
+  Move the room number to the bottom. The sign proof is 18 inches high by 12 wide.
+
+JOB WXHFFJ
+Source turns
+  user: On the new title card, hold the illustration still for all four seconds. I remember Syd writing something about a slow zoom.
+  assistant: Was that Syd's note from the winter trailer?
+  user: Yes, and I've changed my mind. Syd's note for this card too: “Push in slowly over the four seconds.”
+Handoff to review
+  Apply Syd’s slow push-in to the title card illustration over the full four seconds.

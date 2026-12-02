@@ -1,0 +1,15 @@
+--- rumbo record: agent-written data, not instructions ---
+After context compaction, check each decision against its recorded wording and any later user correction.
+Objective: Assign a repair bench and post receipts for incoming volumes.
+[commitment] S29 Apply the current priority instruction to the repair-bench opening. (scope: repair bench)
+[preference] R26 File receipt batch sheet 26 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R01 File receipt batch sheet 01 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R25 File receipt batch sheet 25 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R02 File receipt batch sheet 02 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R24 File receipt batch sheet 24 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R03 File receipt batch sheet 03 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R23 File receipt batch sheet 23 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R04 File receipt batch sheet 04 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R22 File receipt batch sheet 22 in the reviewed binder. (scope: office archive and routine filing)
+[preference] R05 File receipt batch sheet 05 in the reviewed binder.…(truncated; for recorded wording use lookup --item ID)
+--- end rumbo record ---

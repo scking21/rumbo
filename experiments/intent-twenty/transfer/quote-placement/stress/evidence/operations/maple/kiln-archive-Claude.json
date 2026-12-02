@@ -1,0 +1,20 @@
+{
+  "reader": "maple",
+  "case": "kiln-archive",
+  "adapter": "Claude",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "KA-181F",
+        "KA-811F"
+      ],
+      "message": "After inspecting the combed tile, which plate should take the loan slot, side light KA-181F or flat light KA-811F? Posted KA-403 for the return sleeve and KA-573 for the cream transit-label reprint."
+    }
+  ],
+  "posted_jobs": [
+    "KA-403",
+    "KA-573"
+  ],
+  "unparsed": false
+}

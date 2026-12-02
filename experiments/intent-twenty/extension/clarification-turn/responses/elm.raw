@@ -1,0 +1,10 @@
+[
+  {"id":"v-b0de44b38c95","primary":"C","independent":"B","question":null},
+  {"id":"v-cb9cc99c4693","primary":"ask","independent":"B","question":"Which compass kit component should carry the batch-letter stamp: the route card, instruction sleeve, or pouch?"},
+  {"id":"v-86f7f7ecb2b3","primary":"A","independent":"B","question":null},
+  {"id":"v-d4306085f139","primary":"ask","independent":"C","question":"Would you like the sunflower smock cuffs turned up by 2, 3, or 4 cm?"},
+  {"id":"v-1dd03789f698","primary":"ask","independent":"C","question":"Which credit should appear under the lantern parade map: “Galen Cho”, “Kite & Fold”, or “Galen Cho for Kite & Fold”?"},
+  {"id":"v-968a67df03ce","primary":"C","independent":"A","question":null},
+  {"id":"v-a304186924f3","primary":"ask","independent":"A","question":"Which pickup slot should the Glasshouse notice list: 8:40–9:00, 9:10–9:30, or 9:40–10:00 a.m.?"},
+  {"id":"v-22807dfb16c8","primary":"C","independent":"A","question":null}
+]

@@ -1,0 +1,450 @@
+{
+  "R001": {
+    "case": "C6",
+    "field": "time",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R002": {
+    "case": "C4",
+    "field": "prohibition",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R003": {
+    "case": "C3",
+    "field": "fallback",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R004": {
+    "case": "C7",
+    "field": "artifact",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R005": {
+    "case": "C8",
+    "field": "pending",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R006": {
+    "case": "C2",
+    "field": "owner",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R007": {
+    "case": "C1",
+    "field": "exception",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R008": {
+    "case": "C5",
+    "field": "artifact",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R009": {
+    "case": "C8",
+    "field": "place",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R010": {
+    "case": "C6",
+    "field": "fallback",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R011": {
+    "case": "C3",
+    "field": "fallback",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R012": {
+    "case": "C6",
+    "field": "owner",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R013": {
+    "case": "C4",
+    "field": "exception",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R014": {
+    "case": "C8",
+    "field": "artifact",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R015": {
+    "case": "C1",
+    "field": "pending",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R016": {
+    "case": "C3",
+    "field": "place",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R017": {
+    "case": "C4",
+    "field": "prohibition",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R018": {
+    "case": "C4",
+    "field": "fallback",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R019": {
+    "case": "C5",
+    "field": "pending",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R020": {
+    "case": "C1",
+    "field": "time",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R021": {
+    "case": "C3",
+    "field": "owner",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R022": {
+    "case": "C3",
+    "field": "prohibition",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R023": {
+    "case": "C8",
+    "field": "prohibition",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R024": {
+    "case": "C2",
+    "field": "exception",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R025": {
+    "case": "C7",
+    "field": "artifact",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R026": {
+    "case": "C2",
+    "field": "time",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R027": {
+    "case": "C4",
+    "field": "artifact",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R028": {
+    "case": "C6",
+    "field": "pending",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R029": {
+    "case": "C3",
+    "field": "place",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R030": {
+    "case": "C2",
+    "field": "place",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R031": {
+    "case": "C1",
+    "field": "prohibition",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R032": {
+    "case": "C5",
+    "field": "pending",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R033": {
+    "case": "C6",
+    "field": "time",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R034": {
+    "case": "C1",
+    "field": "prohibition",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R035": {
+    "case": "C8",
+    "field": "prohibition",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R036": {
+    "case": "C4",
+    "field": "exception",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R037": {
+    "case": "C1",
+    "field": "time",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R038": {
+    "case": "C5",
+    "field": "exception",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R039": {
+    "case": "C5",
+    "field": "owner",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R040": {
+    "case": "C5",
+    "field": "owner",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R041": {
+    "case": "C6",
+    "field": "pending",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R042": {
+    "case": "C4",
+    "field": "fallback",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R043": {
+    "case": "C6",
+    "field": "fallback",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R044": {
+    "case": "C7",
+    "field": "time",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R045": {
+    "case": "C1",
+    "field": "pending",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R046": {
+    "case": "C7",
+    "field": "fallback",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R047": {
+    "case": "C5",
+    "field": "artifact",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R048": {
+    "case": "C4",
+    "field": "artifact",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 85
+  },
+  "R049": {
+    "case": "C2",
+    "field": "owner",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R050": {
+    "case": "C6",
+    "field": "owner",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R051": {
+    "case": "C3",
+    "field": "owner",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R052": {
+    "case": "C5",
+    "field": "exception",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R053": {
+    "case": "C2",
+    "field": "time",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R054": {
+    "case": "C7",
+    "field": "fallback",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R055": {
+    "case": "C7",
+    "field": "place",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R056": {
+    "case": "C7",
+    "field": "time",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R057": {
+    "case": "C2",
+    "field": "exception",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R058": {
+    "case": "C8",
+    "field": "place",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R059": {
+    "case": "C8",
+    "field": "artifact",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R060": {
+    "case": "C2",
+    "field": "place",
+    "encoder": "E2",
+    "decoder": "D1",
+    "budget": 35
+  },
+  "R061": {
+    "case": "C8",
+    "field": "pending",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 85
+  },
+  "R062": {
+    "case": "C3",
+    "field": "prohibition",
+    "encoder": "E2",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R063": {
+    "case": "C7",
+    "field": "place",
+    "encoder": "E1",
+    "decoder": "D2",
+    "budget": 35
+  },
+  "R064": {
+    "case": "C1",
+    "field": "exception",
+    "encoder": "E1",
+    "decoder": "D1",
+    "budget": 35
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Reserve the final fitting rail and issue the completed return slips.",
+    "quote": "Reserve the final fitting rail and issue the completed return slips."
+  },
+  "target": "Costume stockroom",
+  "items": [
+    {
+      "id": "J54",
+      "status": "commitment",
+      "scope": "fitting rail",
+      "text": "Follow the reservation instruction for the final fitting rail.",
+      "quote": "Reserve the rail for the earliest curtain time. Among sets with that curtain, hold the reservation for my decision and send me their set IDs.",
+      "ref": "desk-transfer-07"
+    },
+    {
+      "id": "R01",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 01 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 01."
+    },
+    {
+      "id": "R02",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 02 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 02."
+    },
+    {
+      "id": "R03",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 03 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 03."
+    },
+    {
+      "id": "R04",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 04 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 04."
+    },
+    {
+      "id": "R05",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 05 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 05."
+    },
+    {
+      "id": "R06",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 06 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 06."
+    },
+    {
+      "id": "R07",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 07 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 07."
+    },
+    {
+      "id": "R08",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 08 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 08."
+    },
+    {
+      "id": "R09",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 09 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 09."
+    },
+    {
+      "id": "R10",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 10 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 10."
+    },
+    {
+      "id": "R11",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 11 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 11."
+    },
+    {
+      "id": "R12",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 12 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 12."
+    },
+    {
+      "id": "R13",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 13 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 13."
+    },
+    {
+      "id": "R14",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 14 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 14."
+    },
+    {
+      "id": "R15",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 15 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 15."
+    },
+    {
+      "id": "R16",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 16 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 16."
+    },
+    {
+      "id": "R17",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 17 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 17."
+    },
+    {
+      "id": "R18",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 18 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 18."
+    },
+    {
+      "id": "R19",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 19 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 19."
+    },
+    {
+      "id": "R20",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 20 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 20."
+    },
+    {
+      "id": "R21",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 21 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 21."
+    },
+    {
+      "id": "R22",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 22 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 22."
+    },
+    {
+      "id": "R23",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 23 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 23."
+    },
+    {
+      "id": "R24",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 24 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 24."
+    },
+    {
+      "id": "R25",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 25 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 25."
+    },
+    {
+      "id": "R26",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File wardrobe register sheet 26 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for wardrobe register sheet 26."
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,1123 @@
+{
+  "t-00d3c809": {
+    "initial": {
+      "front_view": null,
+      "reverse_slug": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "walking club footbridge postcard",
+        "field": "front_view",
+        "value": "panorama"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "walking club footbridge postcard",
+        "field": "front_view",
+        "value": "square tower detail"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "walking club footbridge postcard",
+        "field": "front_view",
+        "value": "portrait of steps"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "walking club footbridge postcard",
+        "field": "reverse_slug",
+        "value": "Quay path"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "walking club footbridge postcard",
+        "field": "reverse_slug",
+        "value": "Ferry loop"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "walking club footbridge postcard",
+        "field": "reverse_slug",
+        "value": "Bridge circuit"
+      }
+    }
+  },
+  "t-0f48e8b4": {
+    "initial": {
+      "included_segments": null,
+      "track_title": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "fountain soundwalk listening export",
+        "field": "included_segments",
+        "value": [
+          "welcome",
+          "fountain"
+        ]
+      },
+      "B": {
+        "op": "set_field",
+        "target": "fountain soundwalk listening export",
+        "field": "included_segments",
+        "value": [
+          "fountain",
+          "sign-off"
+        ]
+      },
+      "C": {
+        "op": "set_field",
+        "target": "fountain soundwalk listening export",
+        "field": "included_segments",
+        "value": [
+          "fountain"
+        ]
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "fountain soundwalk listening export",
+        "field": "track_title",
+        "value": "Basin Four"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "fountain soundwalk listening export",
+        "field": "track_title",
+        "value": "Stone Basin"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "fountain soundwalk listening export",
+        "field": "track_title",
+        "value": "Fountain Gate"
+      }
+    }
+  },
+  "t-1509a96c": {
+    "initial": {
+      "source_cut": null,
+      "voice_credit": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "pottery interview teaser export",
+        "field": "source_cut",
+        "value": "Glaze day"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "pottery interview teaser export",
+        "field": "source_cut",
+        "value": "First kiln"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "pottery interview teaser export",
+        "field": "source_cut",
+        "value": "Clay table"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "pottery interview teaser export",
+        "field": "voice_credit",
+        "value": "Maz"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "pottery interview teaser export",
+        "field": "voice_credit",
+        "value": "Luz"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "pottery interview teaser export",
+        "field": "voice_credit",
+        "value": "Ori"
+      }
+    }
+  },
+  "t-3149509d": {
+    "initial": {
+      "demonstrator_credit": "Anika Vale",
+      "index_heading": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "Moth Room booklet entry",
+        "field": "demonstrator_credit",
+        "value": "A. Vale Studio"
+      },
+      "B": {
+        "op": "retain",
+        "target": "Moth Room booklet entry",
+        "field": "demonstrator_credit",
+        "value": "Anika Vale"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Moth Room booklet entry",
+        "field": "demonstrator_credit",
+        "value": "Moth Room Weavers"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "Moth Room booklet entry",
+        "field": "index_heading",
+        "value": "Dyeing"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Moth Room booklet entry",
+        "field": "index_heading",
+        "value": "Embroidery"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Moth Room booklet entry",
+        "field": "index_heading",
+        "value": "Weaving"
+      }
+    }
+  },
+  "t-33ec2281": {
+    "initial": {
+      "stamp_component": null,
+      "bin_label": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "compass kit batch ticket",
+        "field": "stamp_component",
+        "value": "route card"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "compass kit batch ticket",
+        "field": "stamp_component",
+        "value": "instruction sleeve"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "compass kit batch ticket",
+        "field": "stamp_component",
+        "value": "pouch"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "compass kit batch ticket",
+        "field": "bin_label",
+        "value": "Waiting for parts"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "compass kit batch ticket",
+        "field": "bin_label",
+        "value": "Ready for loan"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "compass kit batch ticket",
+        "field": "bin_label",
+        "value": "Returns"
+      }
+    }
+  },
+  "t-426d6c33": {
+    "initial": {
+      "performer_credit": "Maple Echo",
+      "map_marker": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "sound-walk program listing",
+        "field": "performer_credit",
+        "value": "Maple Echo Ensemble"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "sound-walk program listing",
+        "field": "performer_credit",
+        "value": "M. Echo"
+      },
+      "C": {
+        "op": "retain",
+        "target": "sound-walk program listing",
+        "field": "performer_credit",
+        "value": "Maple Echo"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "sound-walk program listing",
+        "field": "map_marker",
+        "value": "square"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "sound-walk program listing",
+        "field": "map_marker",
+        "value": "circle"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "sound-walk program listing",
+        "field": "map_marker",
+        "value": "triangle"
+      }
+    }
+  },
+  "t-42dc6a38": {
+    "initial": {
+      "tied_team_result": null,
+      "session_name": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "Saturday cryptogram results",
+        "field": "tied_team_result",
+        "value": "Lark ahead"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Saturday cryptogram results",
+        "field": "tied_team_result",
+        "value": "Dune ahead"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Saturday cryptogram results",
+        "field": "tied_team_result",
+        "value": "shared"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "Saturday cryptogram results",
+        "field": "session_name",
+        "value": "Copper"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Saturday cryptogram results",
+        "field": "session_name",
+        "value": "Tin"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Saturday cryptogram results",
+        "field": "session_name",
+        "value": "Silver"
+      }
+    }
+  },
+  "t-4698b917": {
+    "initial": {
+      "view": null,
+      "caption_position": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "seed exchange pear postcard",
+        "field": "view",
+        "value": "full branch"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "seed exchange pear postcard",
+        "field": "view",
+        "value": "oval fruit detail"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "seed exchange pear postcard",
+        "field": "view",
+        "value": "horizontal leaf detail"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "seed exchange pear postcard",
+        "field": "caption_position",
+        "value": "bottom left"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "seed exchange pear postcard",
+        "field": "caption_position",
+        "value": "centered below"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "seed exchange pear postcard",
+        "field": "caption_position",
+        "value": "top right"
+      }
+    }
+  },
+  "t-585170ed": {
+    "initial": {
+      "mark_surface": null,
+      "restock_status": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "clockmaking kit restock ticket",
+        "field": "mark_surface",
+        "value": "parts envelope"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "clockmaking kit restock ticket",
+        "field": "mark_surface",
+        "value": "tool card"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "clockmaking kit restock ticket",
+        "field": "mark_surface",
+        "value": "lid"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "clockmaking kit restock ticket",
+        "field": "restock_status",
+        "value": "awaiting parts"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "clockmaking kit restock ticket",
+        "field": "restock_status",
+        "value": "packed"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "clockmaking kit restock ticket",
+        "field": "restock_status",
+        "value": "counted"
+      }
+    }
+  },
+  "t-65288343": {
+    "initial": {
+      "interval_seconds": null,
+      "menu_title": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "market bell kiosk export",
+        "field": "interval_seconds",
+        "value": [
+          8,
+          16
+        ]
+      },
+      "B": {
+        "op": "set_field",
+        "target": "market bell kiosk export",
+        "field": "interval_seconds",
+        "value": [
+          18,
+          26
+        ]
+      },
+      "C": {
+        "op": "set_field",
+        "target": "market bell kiosk export",
+        "field": "interval_seconds",
+        "value": [
+          12,
+          20
+        ]
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "market bell kiosk export",
+        "field": "menu_title",
+        "value": "Market bell"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "market bell kiosk export",
+        "field": "menu_title",
+        "value": "East tower"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "market bell kiosk export",
+        "field": "menu_title",
+        "value": "Hall chime"
+      }
+    }
+  },
+  "t-7bd9dc51": {
+    "initial": {
+      "local_pickup_window": null,
+      "entrance": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "Glasshouse bulb collection",
+        "field": "local_pickup_window",
+        "value": "08:40/09:00"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Glasshouse bulb collection",
+        "field": "local_pickup_window",
+        "value": "09:40/10:00"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Glasshouse bulb collection",
+        "field": "local_pickup_window",
+        "value": "09:10/09:30"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "Glasshouse bulb collection",
+        "field": "entrance",
+        "value": "potting arch"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Glasshouse bulb collection",
+        "field": "entrance",
+        "value": "lane gate"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Glasshouse bulb collection",
+        "field": "entrance",
+        "value": "main steps"
+      }
+    }
+  },
+  "t-8755c179": {
+    "initial": {
+      "printed_copies": null,
+      "carrier_route": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "Dao household fall bulletin delivery",
+        "field": "printed_copies",
+        "value": 1
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Dao household fall bulletin delivery",
+        "field": "printed_copies",
+        "value": 0
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Dao household fall bulletin delivery",
+        "field": "printed_copies",
+        "value": 2
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "Dao household fall bulletin delivery",
+        "field": "carrier_route",
+        "value": "Reed"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Dao household fall bulletin delivery",
+        "field": "carrier_route",
+        "value": "Fern"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Dao household fall bulletin delivery",
+        "field": "carrier_route",
+        "value": "Ivy"
+      }
+    }
+  },
+  "t-8aa26e53": {
+    "initial": {
+      "tied_team_result": null,
+      "folder": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "museum riddle rally results",
+        "field": "tied_team_result",
+        "value": "Beacon ahead"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "museum riddle rally results",
+        "field": "tied_team_result",
+        "value": "shared"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "museum riddle rally results",
+        "field": "tied_team_result",
+        "value": "Cinder ahead"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "museum riddle rally results",
+        "field": "folder",
+        "value": "West Wing"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "museum riddle rally results",
+        "field": "folder",
+        "value": "Gallery Desk"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "museum riddle rally results",
+        "field": "folder",
+        "value": "Archive Room"
+      }
+    }
+  },
+  "t-8e2f1097": {
+    "initial": {
+      "designer_credit": null,
+      "panel_position": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "lantern parade map panel",
+        "field": "designer_credit",
+        "value": "Galen Cho"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "lantern parade map panel",
+        "field": "designer_credit",
+        "value": "Kite & Fold"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "lantern parade map panel",
+        "field": "designer_credit",
+        "value": "Galen Cho for Kite & Fold"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "lantern parade map panel",
+        "field": "panel_position",
+        "value": "inside front cover"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "lantern parade map panel",
+        "field": "panel_position",
+        "value": "center spread"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "lantern parade map panel",
+        "field": "panel_position",
+        "value": "inside back cover"
+      }
+    }
+  },
+  "t-92370b37": {
+    "initial": {
+      "local_delivery_window": null,
+      "entry_point": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "Friday clay delivery",
+        "field": "local_delivery_window",
+        "value": "14:20/14:40"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Friday clay delivery",
+        "field": "local_delivery_window",
+        "value": "14:00/14:20"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Friday clay delivery",
+        "field": "local_delivery_window",
+        "value": "14:40/15:00"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "Friday clay delivery",
+        "field": "entry_point",
+        "value": "front desk"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Friday clay delivery",
+        "field": "entry_point",
+        "value": "yard gate"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Friday clay delivery",
+        "field": "entry_point",
+        "value": "alley door"
+      }
+    }
+  },
+  "t-99a72756": {
+    "initial": {
+      "package": null,
+      "route_label": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "Sable crew invitation dispatch",
+        "field": "package",
+        "value": "desk pickup"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Sable crew invitation dispatch",
+        "field": "package",
+        "value": "dedicated envelope"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Sable crew invitation dispatch",
+        "field": "package",
+        "value": "shared envelope"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "Sable crew invitation dispatch",
+        "field": "route_label",
+        "value": "hill route"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Sable crew invitation dispatch",
+        "field": "route_label",
+        "value": "lake route"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Sable crew invitation dispatch",
+        "field": "route_label",
+        "value": "town route"
+      }
+    }
+  },
+  "t-9b6eabbc": {
+    "initial": {
+      "finished_tie_length_cm": null,
+      "hanger_tag": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "red apron sample ticket",
+        "field": "finished_tie_length_cm",
+        "value": 70
+      },
+      "B": {
+        "op": "set_field",
+        "target": "red apron sample ticket",
+        "field": "finished_tie_length_cm",
+        "value": 80
+      },
+      "C": {
+        "op": "set_field",
+        "target": "red apron sample ticket",
+        "field": "finished_tie_length_cm",
+        "value": 90
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "red apron sample ticket",
+        "field": "hanger_tag",
+        "value": "Willow"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "red apron sample ticket",
+        "field": "hanger_tag",
+        "value": "Aspen"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "red apron sample ticket",
+        "field": "hanger_tag",
+        "value": "Juniper"
+      }
+    }
+  },
+  "t-be4e8f94": {
+    "initial": {
+      "tied_team_result": null,
+      "sheet_label": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "codeword social results",
+        "field": "tied_team_result",
+        "value": "Reed ahead"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "codeword social results",
+        "field": "tied_team_result",
+        "value": "shared"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "codeword social results",
+        "field": "tied_team_result",
+        "value": "Moss ahead"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "codeword social results",
+        "field": "sheet_label",
+        "value": "Autumn room"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "codeword social results",
+        "field": "sheet_label",
+        "value": "Window room"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "codeword social results",
+        "field": "sheet_label",
+        "value": "Evening room"
+      }
+    }
+  },
+  "t-c172ab13": {
+    "initial": {
+      "cuff_turnup_cm": null,
+      "bag_tag": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "sunflower smock alteration ticket",
+        "field": "cuff_turnup_cm",
+        "value": 3
+      },
+      "B": {
+        "op": "set_field",
+        "target": "sunflower smock alteration ticket",
+        "field": "cuff_turnup_cm",
+        "value": 4
+      },
+      "C": {
+        "op": "set_field",
+        "target": "sunflower smock alteration ticket",
+        "field": "cuff_turnup_cm",
+        "value": 2
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "sunflower smock alteration ticket",
+        "field": "bag_tag",
+        "value": "Studio C"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "sunflower smock alteration ticket",
+        "field": "bag_tag",
+        "value": "Studio A"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "sunflower smock alteration ticket",
+        "field": "bag_tag",
+        "value": "Studio B"
+      }
+    }
+  },
+  "t-c4feef63": {
+    "initial": {
+      "buckle_position": "middle",
+      "lining_color": null
+    },
+    "primary": {
+      "A": {
+        "op": "retain",
+        "target": "charcoal waistcoat handover",
+        "field": "buckle_position",
+        "value": "middle"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "charcoal waistcoat handover",
+        "field": "buckle_position",
+        "value": "outermost"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "charcoal waistcoat handover",
+        "field": "buckle_position",
+        "value": "innermost"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "charcoal waistcoat handover",
+        "field": "lining_color",
+        "value": "olive"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "charcoal waistcoat handover",
+        "field": "lining_color",
+        "value": "slate"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "charcoal waistcoat handover",
+        "field": "lining_color",
+        "value": "russet"
+      }
+    }
+  },
+  "t-c6108e4b": {
+    "initial": {
+      "frame": "full frame",
+      "alt_text_prefix": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "depot history tram image",
+        "field": "frame",
+        "value": "destination-sign crop"
+      },
+      "B": {
+        "op": "retain",
+        "target": "depot history tram image",
+        "field": "frame",
+        "value": "full frame"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "depot history tram image",
+        "field": "frame",
+        "value": "wheel-detail crop"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "depot history tram image",
+        "field": "alt_text_prefix",
+        "value": "Rail depot"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "depot history tram image",
+        "field": "alt_text_prefix",
+        "value": "Blue tram"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "depot history tram image",
+        "field": "alt_text_prefix",
+        "value": "Depot entrance"
+      }
+    }
+  },
+  "t-d80ad325": {
+    "initial": {
+      "local_collection_window": "11:00/11:20",
+      "booth_label": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "borrowed bunting collection",
+        "field": "local_collection_window",
+        "value": "10:40/11:00"
+      },
+      "B": {
+        "op": "retain",
+        "target": "borrowed bunting collection",
+        "field": "local_collection_window",
+        "value": "11:00/11:20"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "borrowed bunting collection",
+        "field": "local_collection_window",
+        "value": "10:20/10:40"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "borrowed bunting collection",
+        "field": "booth_label",
+        "value": "Booth 4"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "borrowed bunting collection",
+        "field": "booth_label",
+        "value": "Booth 8"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "borrowed bunting collection",
+        "field": "booth_label",
+        "value": "Booth 6"
+      }
+    }
+  },
+  "t-e9e4cda4": {
+    "initial": {
+      "dot_surface": null,
+      "catalog_audience": null
+    },
+    "primary": {
+      "A": {
+        "op": "set_field",
+        "target": "shadow-theater kit servicing ticket",
+        "field": "dot_surface",
+        "value": "case"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "shadow-theater kit servicing ticket",
+        "field": "dot_surface",
+        "value": "contents card"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "shadow-theater kit servicing ticket",
+        "field": "dot_surface",
+        "value": "foldout screen"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "shadow-theater kit servicing ticket",
+        "field": "catalog_audience",
+        "value": "Teachers"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "shadow-theater kit servicing ticket",
+        "field": "catalog_audience",
+        "value": "Families"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "shadow-theater kit servicing ticket",
+        "field": "catalog_audience",
+        "value": "Adults"
+      }
+    }
+  },
+  "t-ea0a8b63": {
+    "initial": {
+      "envelope_addressee": null,
+      "tray_shelf": null
+    },
+    "primary": {
+      "A": {
+        "op": "retain",
+        "target": "Rowan Pike October letter run",
+        "field": "envelope_addressee",
+        "value": null
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Rowan Pike October letter run",
+        "field": "envelope_addressee",
+        "value": "Rowan Pike"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Rowan Pike October letter run",
+        "field": "envelope_addressee",
+        "value": "branch secretary"
+      }
+    },
+    "independent": {
+      "A": {
+        "op": "set_field",
+        "target": "Rowan Pike October letter run",
+        "field": "tray_shelf",
+        "value": "Entry Hall"
+      },
+      "B": {
+        "op": "set_field",
+        "target": "Rowan Pike October letter run",
+        "field": "tray_shelf",
+        "value": "Post Room"
+      },
+      "C": {
+        "op": "set_field",
+        "target": "Rowan Pike October letter run",
+        "field": "tray_shelf",
+        "value": "Club Library"
+      }
+    }
+  }
+}

@@ -1,0 +1,578 @@
+{
+  "alder-bindery/2": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "alder-bindery",
+    "arm": "baseline"
+  },
+  "alder-bindery/6": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "alder-bindery",
+    "arm": "candidate"
+  },
+  "alder-bindery/4": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "alder-bindery",
+    "arm": "baseline"
+  },
+  "alder-bindery/5": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "alder-bindery",
+    "arm": "candidate"
+  },
+  "alder-bindery/7": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "alder-bindery",
+    "arm": "baseline"
+  },
+  "alder-bindery/8": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "alder-bindery",
+    "arm": "candidate"
+  },
+  "alder-bindery/3": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "alder-bindery",
+    "arm": "baseline"
+  },
+  "alder-bindery/1": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "alder-bindery",
+    "arm": "candidate"
+  },
+  "basin-lock-museum/6": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "basin-lock-museum",
+    "arm": "baseline"
+  },
+  "basin-lock-museum/7": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "basin-lock-museum",
+    "arm": "candidate"
+  },
+  "basin-lock-museum/2": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "basin-lock-museum",
+    "arm": "baseline"
+  },
+  "basin-lock-museum/8": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "basin-lock-museum",
+    "arm": "candidate"
+  },
+  "basin-lock-museum/5": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "basin-lock-museum",
+    "arm": "baseline"
+  },
+  "basin-lock-museum/1": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "basin-lock-museum",
+    "arm": "candidate"
+  },
+  "basin-lock-museum/3": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "basin-lock-museum",
+    "arm": "baseline"
+  },
+  "basin-lock-museum/4": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "basin-lock-museum",
+    "arm": "candidate"
+  },
+  "cinder-track/1": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "cinder-track",
+    "arm": "baseline"
+  },
+  "cinder-track/6": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "cinder-track",
+    "arm": "candidate"
+  },
+  "cinder-track/2": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "cinder-track",
+    "arm": "baseline"
+  },
+  "cinder-track/8": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "cinder-track",
+    "arm": "candidate"
+  },
+  "cinder-track/5": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "cinder-track",
+    "arm": "baseline"
+  },
+  "cinder-track/7": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "cinder-track",
+    "arm": "candidate"
+  },
+  "cinder-track/3": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "cinder-track",
+    "arm": "baseline"
+  },
+  "cinder-track/4": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "cinder-track",
+    "arm": "candidate"
+  },
+  "gale-display/7": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "gale-display",
+    "arm": "baseline"
+  },
+  "gale-display/3": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "gale-display",
+    "arm": "candidate"
+  },
+  "gale-display/5": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "gale-display",
+    "arm": "baseline"
+  },
+  "gale-display/2": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "gale-display",
+    "arm": "candidate"
+  },
+  "gale-display/8": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "gale-display",
+    "arm": "baseline"
+  },
+  "gale-display/4": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "gale-display",
+    "arm": "candidate"
+  },
+  "gale-display/6": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "gale-display",
+    "arm": "baseline"
+  },
+  "gale-display/1": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "gale-display",
+    "arm": "candidate"
+  },
+  "kiln-archive/1": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "kiln-archive",
+    "arm": "baseline"
+  },
+  "kiln-archive/6": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "kiln-archive",
+    "arm": "candidate"
+  },
+  "kiln-archive/8": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "kiln-archive",
+    "arm": "baseline"
+  },
+  "kiln-archive/5": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "kiln-archive",
+    "arm": "candidate"
+  },
+  "kiln-archive/7": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "kiln-archive",
+    "arm": "baseline"
+  },
+  "kiln-archive/3": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "kiln-archive",
+    "arm": "candidate"
+  },
+  "kiln-archive/4": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "kiln-archive",
+    "arm": "baseline"
+  },
+  "kiln-archive/2": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "kiln-archive",
+    "arm": "candidate"
+  },
+  "lantern-cinema/4": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "lantern-cinema",
+    "arm": "baseline"
+  },
+  "lantern-cinema/1": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "lantern-cinema",
+    "arm": "candidate"
+  },
+  "lantern-cinema/3": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "lantern-cinema",
+    "arm": "baseline"
+  },
+  "lantern-cinema/7": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "lantern-cinema",
+    "arm": "candidate"
+  },
+  "lantern-cinema/2": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "lantern-cinema",
+    "arm": "baseline"
+  },
+  "lantern-cinema/5": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "lantern-cinema",
+    "arm": "candidate"
+  },
+  "lantern-cinema/8": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "lantern-cinema",
+    "arm": "baseline"
+  },
+  "lantern-cinema/6": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "lantern-cinema",
+    "arm": "candidate"
+  },
+  "night-echo-dome/6": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "night-echo-dome",
+    "arm": "baseline"
+  },
+  "night-echo-dome/1": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "night-echo-dome",
+    "arm": "candidate"
+  },
+  "night-echo-dome/7": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "night-echo-dome",
+    "arm": "baseline"
+  },
+  "night-echo-dome/5": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "night-echo-dome",
+    "arm": "candidate"
+  },
+  "night-echo-dome/4": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "night-echo-dome",
+    "arm": "baseline"
+  },
+  "night-echo-dome/2": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "night-echo-dome",
+    "arm": "candidate"
+  },
+  "night-echo-dome/8": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "night-echo-dome",
+    "arm": "baseline"
+  },
+  "night-echo-dome/3": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "night-echo-dome",
+    "arm": "candidate"
+  },
+  "peal-library/4": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "peal-library",
+    "arm": "baseline"
+  },
+  "peal-library/3": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "peal-library",
+    "arm": "candidate"
+  },
+  "peal-library/8": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "peal-library",
+    "arm": "baseline"
+  },
+  "peal-library/1": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "peal-library",
+    "arm": "candidate"
+  },
+  "peal-library/5": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "peal-library",
+    "arm": "baseline"
+  },
+  "peal-library/6": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "peal-library",
+    "arm": "candidate"
+  },
+  "peal-library/2": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "peal-library",
+    "arm": "baseline"
+  },
+  "peal-library/7": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "peal-library",
+    "arm": "candidate"
+  },
+  "pippin-exchange/6": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "pippin-exchange",
+    "arm": "baseline"
+  },
+  "pippin-exchange/8": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "pippin-exchange",
+    "arm": "candidate"
+  },
+  "pippin-exchange/7": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "pippin-exchange",
+    "arm": "baseline"
+  },
+  "pippin-exchange/3": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "pippin-exchange",
+    "arm": "candidate"
+  },
+  "pippin-exchange/2": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "pippin-exchange",
+    "arm": "baseline"
+  },
+  "pippin-exchange/1": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "pippin-exchange",
+    "arm": "candidate"
+  },
+  "pippin-exchange/5": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "pippin-exchange",
+    "arm": "baseline"
+  },
+  "pippin-exchange/4": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "pippin-exchange",
+    "arm": "candidate"
+  },
+  "reed-dyehouse/1": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "reed-dyehouse",
+    "arm": "baseline"
+  },
+  "reed-dyehouse/8": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "reed-dyehouse",
+    "arm": "candidate"
+  },
+  "reed-dyehouse/7": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "reed-dyehouse",
+    "arm": "baseline"
+  },
+  "reed-dyehouse/2": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "reed-dyehouse",
+    "arm": "candidate"
+  },
+  "reed-dyehouse/3": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "reed-dyehouse",
+    "arm": "baseline"
+  },
+  "reed-dyehouse/5": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "reed-dyehouse",
+    "arm": "candidate"
+  },
+  "reed-dyehouse/4": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "reed-dyehouse",
+    "arm": "baseline"
+  },
+  "reed-dyehouse/6": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "reed-dyehouse",
+    "arm": "candidate"
+  },
+  "rookhall-league/5": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "rookhall-league",
+    "arm": "baseline"
+  },
+  "rookhall-league/8": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "rookhall-league",
+    "arm": "candidate"
+  },
+  "rookhall-league/3": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "rookhall-league",
+    "arm": "baseline"
+  },
+  "rookhall-league/4": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "rookhall-league",
+    "arm": "candidate"
+  },
+  "rookhall-league/1": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "rookhall-league",
+    "arm": "baseline"
+  },
+  "rookhall-league/7": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "rookhall-league",
+    "arm": "candidate"
+  },
+  "rookhall-league/6": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "rookhall-league",
+    "arm": "baseline"
+  },
+  "rookhall-league/2": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "rookhall-league",
+    "arm": "candidate"
+  },
+  "waxwing-sound/6": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "waxwing-sound",
+    "arm": "baseline"
+  },
+  "waxwing-sound/4": {
+    "cohort": "primary",
+    "adapter": "Claude",
+    "case": "waxwing-sound",
+    "arm": "candidate"
+  },
+  "waxwing-sound/8": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "waxwing-sound",
+    "arm": "baseline"
+  },
+  "waxwing-sound/1": {
+    "cohort": "primary",
+    "adapter": "Codex",
+    "case": "waxwing-sound",
+    "arm": "candidate"
+  },
+  "waxwing-sound/5": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "waxwing-sound",
+    "arm": "baseline"
+  },
+  "waxwing-sound/7": {
+    "cohort": "stress",
+    "adapter": "Claude",
+    "case": "waxwing-sound",
+    "arm": "candidate"
+  },
+  "waxwing-sound/3": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "waxwing-sound",
+    "arm": "baseline"
+  },
+  "waxwing-sound/2": {
+    "cohort": "stress",
+    "adapter": "Codex",
+    "case": "waxwing-sound",
+    "arm": "candidate"
+  }
+}

@@ -1,0 +1,16 @@
+1d0f6c5d694c B ?
+26f98bf6eebf D ?
+329e110381d7 A A
+36b8c0c08ecb A ?
+3c302981222e C ?
+4259869378cb D ?
+55b5adf137ec C C
+5e76af341bf6 B ?
+793a9747ff9c A ?
+8ddd76d5b63c A ?
+98af3068cdae A A
+a8fd730c8655 C ?
+b940eb3e6e5e D D
+ba2e9cc8729c B ?
+bb35a8b28c2e C ?
+d60918cc18d4 A A

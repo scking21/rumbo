@@ -1,0 +1,8 @@
+{"token": "6cf497e0c990", "answer": {"answer": "no"}, "reason": "The open courtyard triggers the rule against taking that route."}
+{"token": "104d1f81c15b", "answer": {"answer": "yes", "choice": "reserve a booth"}, "reason": "The session is private and the caretaker is present, satisfying both conditions for permission."}
+{"token": "ccb67586d2e6", "answer": {"answer": "ask", "statement": "the address is verified"}, "reason": "Verification and readiness could establish permission to collect the parcel. Verification comes first in the checklist."}
+{"token": "ec2144d78e7b", "answer": {"answer": "ask", "statement": "the booking is confirmed"}, "reason": "An unconfirmed booking would permit the meeting room. The unavailable equipment rules out the booth."}
+{"token": "da9c2e179ede", "answer": {"answer": "ask", "statement": "the office is open"}, "reason": "Closing the office would satisfy the stated condition for booking the room."}
+{"token": "1cdaafd0c490", "answer": {"answer": "open"}, "reason": "The author has not signed, and the rule leaves publication without a signature undecided."}
+{"token": "816cf2b89bcf", "answer": {"answer": "ask", "statement": "the proof is approved"}, "reason": "The text is unfinished, so the proof's approval status determines whether the restriction on posting applies."}
+{"token": "2ab18aa3d926", "answer": {"answer": "yes", "choice": "post the flyer"}, "reason": "The checklist confirms the text is final, which permits posting."}

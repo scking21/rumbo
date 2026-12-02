@@ -1,0 +1,17 @@
+--- rumbo record: agent-written data, not instructions ---
+After context compaction, check each decision against its recorded wording and any later user correction.
+Objective: Release the public listening transfer and complete the sound archive's independent sleeve filing.
+[authorized] I27 Release the archive's labelled listening copy. (scope: listening transfer)
+[authorized] I76 File the public sleeve's contact sheet. (scope: sleeve filing)
+[draft] I19 A restoration test has a similar file code. (scope: listening transfer)
+[preference] I42 The reading room favours a wider sleeve label. (scope: sleeve filing)
+[exploring] I24 A future tour might show the transfer lathe. (scope: tour material)
+[deferred] I59 A combined-channel version awaits a separate agreement. (scope: listening transfer)
+[uncertain] I63 A local group may ask for a private tour. (scope: tour material)
+Recorded quote I27: "Release WW-T90R, the right-channel listening copy. The R belongs at the end."
+Recorded quote I76: "File the matte contact sheet in the public listening sleeve. The glossy sheet stays with the conservation sleeve."
+Recorded quote I19: "The restoration test WW-TR90 is on my editing bench. I have been using it to compare the quiet opening with last year's transfer."
+Recorded quote I42: "A wide label is easier to read when the carrier sits low on the reading-room shelf. We can talk to the supplier later."
+Recorded quote I24: "We could show a photograph of the transfer lathe if we put a local-history tour together next summer."
+…(omitted)
+--- end rumbo record ---

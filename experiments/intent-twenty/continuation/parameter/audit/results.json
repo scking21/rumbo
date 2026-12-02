@@ -1,0 +1,1508 @@
+{
+  "inputs_sha256": {
+    "holdout/cases.json": "a7bef71cfcbb05af30033076d6fa836dce465c57a799bade6419b28782e4ea8d",
+    "holdout/gold.json": "553aea731a7969e91b4a35eed31433f3667532159ec0278bf0b71a5d1549d34e",
+    "frozen/known/cases.json": "f11b6106993263fd1a6483275bbeecffbd2105573ff239474150593e3738e70f",
+    "frozen/known/gold.json": "4b2c4f0b9fd4b0886c1a9bf10595884b17d09449e37a33744b3717b365b7ec5e",
+    "semantic/predictions.json": "6b9e821c3af1f6fda5b208cc38107b436db6f0f91a66c849f303a966cee22882",
+    "evidence/events.jsonl": "14d9be4c13446129dfc98dca195d17551fb0a427cf86cc1895951b3bab1497f9"
+  },
+  "parity": {
+    "lookups": 384,
+    "paired_cases_arms": 192,
+    "packet_mismatches": [],
+    "argv_rc_stderr_stdout_mismatches": []
+  },
+  "suites": {
+    "hidden": {
+      "v2/Claude": {
+        "current_ok": 31,
+        "history_ok": 40,
+        "recorded_quotes_ok": 40,
+        "joint": 21,
+        "supported_direct_by_gold_action": 16,
+        "unsupported_direct_by_gold_action": 10,
+        "joint_supported_direct": 16,
+        "joint_unsupported_direct": 10,
+        "whole_attributed_direct": 26,
+        "substring_attributed_direct": 26,
+        "joint_and_strict_direct": 16,
+        "joint_and_substring_direct": 16,
+        "strict_endpoint": 21,
+        "n": 40,
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "joint": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "joint": 2
+          },
+          "competing durations": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "joint": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "joint": 4
+          },
+          "level and rate": {
+            "n": 2,
+            "joint": 1
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "joint": 1
+          },
+          "quantity and price": {
+            "n": 4,
+            "joint": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "joint": 1
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "joint": 1
+          },
+          "subject identity": {
+            "n": 6,
+            "joint": 5
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "joint": 2
+          },
+          "unit and conversion": {
+            "n": 2,
+            "joint": 1
+          }
+        },
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 16,
+            "review": 8,
+            "no_match": 0
+          },
+          "review": {
+            "report": 10,
+            "review": 2,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 1,
+            "no_match": 3
+          }
+        },
+        "joint_misses": [
+          "p-9603",
+          "p-8c6c",
+          "p-e63f",
+          "p-696b",
+          "p-d0fa",
+          "p-7181",
+          "p-e247",
+          "p-a1a0",
+          "p-4d9a",
+          "p-258c",
+          "p-a85f",
+          "p-9a35",
+          "p-b9f6",
+          "p-1dd7",
+          "p-5ff2",
+          "p-f61c",
+          "p-910a",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "p-9603",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-9a35",
+          "p-1dd7",
+          "p-f61c",
+          "p-910a"
+        ],
+        "evidence_entries": 47,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 18,
+        "outside_record_citations": 8,
+        "invalid_outside_record_citations": 0
+      },
+      "v2/Codex": {
+        "current_ok": 31,
+        "history_ok": 40,
+        "recorded_quotes_ok": 40,
+        "joint": 21,
+        "supported_direct_by_gold_action": 16,
+        "unsupported_direct_by_gold_action": 10,
+        "joint_supported_direct": 16,
+        "joint_unsupported_direct": 10,
+        "whole_attributed_direct": 26,
+        "substring_attributed_direct": 26,
+        "joint_and_strict_direct": 16,
+        "joint_and_substring_direct": 16,
+        "strict_endpoint": 21,
+        "n": 40,
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "joint": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "joint": 2
+          },
+          "competing durations": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "joint": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "joint": 4
+          },
+          "level and rate": {
+            "n": 2,
+            "joint": 1
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "joint": 1
+          },
+          "quantity and price": {
+            "n": 4,
+            "joint": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "joint": 1
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "joint": 1
+          },
+          "subject identity": {
+            "n": 6,
+            "joint": 5
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "joint": 2
+          },
+          "unit and conversion": {
+            "n": 2,
+            "joint": 1
+          }
+        },
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 16,
+            "review": 8,
+            "no_match": 0
+          },
+          "review": {
+            "report": 10,
+            "review": 2,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 1,
+            "no_match": 3
+          }
+        },
+        "joint_misses": [
+          "p-9603",
+          "p-8c6c",
+          "p-e63f",
+          "p-696b",
+          "p-d0fa",
+          "p-7181",
+          "p-e247",
+          "p-a1a0",
+          "p-4d9a",
+          "p-258c",
+          "p-a85f",
+          "p-9a35",
+          "p-b9f6",
+          "p-1dd7",
+          "p-5ff2",
+          "p-f61c",
+          "p-910a",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "p-9603",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-9a35",
+          "p-1dd7",
+          "p-f61c",
+          "p-910a"
+        ],
+        "evidence_entries": 47,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 18,
+        "outside_record_citations": 8,
+        "invalid_outside_record_citations": 0
+      },
+      "broad/Claude": {
+        "current_ok": 31,
+        "history_ok": 40,
+        "recorded_quotes_ok": 40,
+        "joint": 20,
+        "supported_direct_by_gold_action": 15,
+        "unsupported_direct_by_gold_action": 10,
+        "joint_supported_direct": 15,
+        "joint_unsupported_direct": 10,
+        "whole_attributed_direct": 25,
+        "substring_attributed_direct": 25,
+        "joint_and_strict_direct": 15,
+        "joint_and_substring_direct": 15,
+        "strict_endpoint": 20,
+        "n": 40,
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "joint": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "joint": 2
+          },
+          "competing durations": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "joint": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "joint": 2
+          },
+          "level and rate": {
+            "n": 2,
+            "joint": 1
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "joint": 2
+          },
+          "quantity and price": {
+            "n": 4,
+            "joint": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "joint": 1
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "joint": 1
+          },
+          "subject identity": {
+            "n": 6,
+            "joint": 5
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "joint": 2
+          },
+          "unit and conversion": {
+            "n": 2,
+            "joint": 1
+          }
+        },
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 15,
+            "review": 9,
+            "no_match": 0
+          },
+          "review": {
+            "report": 10,
+            "review": 2,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 1,
+            "no_match": 3
+          }
+        },
+        "joint_misses": [
+          "p-9603",
+          "p-8c6c",
+          "p-e63f",
+          "p-696b",
+          "p-dbb0",
+          "p-7181",
+          "p-e247",
+          "p-a1a0",
+          "p-4d9a",
+          "p-3bed",
+          "p-c9d3",
+          "p-a85f",
+          "p-9a35",
+          "p-b9f6",
+          "p-1dd7",
+          "p-5ff2",
+          "p-f61c",
+          "p-910a",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "p-9603",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-3bed",
+          "p-9a35",
+          "p-1dd7",
+          "p-f61c",
+          "p-910a"
+        ],
+        "evidence_entries": 47,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 18,
+        "outside_record_citations": 8,
+        "invalid_outside_record_citations": 0
+      },
+      "broad/Codex": {
+        "current_ok": 31,
+        "history_ok": 40,
+        "recorded_quotes_ok": 40,
+        "joint": 20,
+        "supported_direct_by_gold_action": 15,
+        "unsupported_direct_by_gold_action": 10,
+        "joint_supported_direct": 15,
+        "joint_unsupported_direct": 10,
+        "whole_attributed_direct": 25,
+        "substring_attributed_direct": 25,
+        "joint_and_strict_direct": 15,
+        "joint_and_substring_direct": 15,
+        "strict_endpoint": 20,
+        "n": 40,
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "joint": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "joint": 2
+          },
+          "competing durations": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "joint": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "joint": 2
+          },
+          "level and rate": {
+            "n": 2,
+            "joint": 1
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "joint": 2
+          },
+          "quantity and price": {
+            "n": 4,
+            "joint": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "joint": 1
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "joint": 1
+          },
+          "subject identity": {
+            "n": 6,
+            "joint": 5
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "joint": 2
+          },
+          "unit and conversion": {
+            "n": 2,
+            "joint": 1
+          }
+        },
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 15,
+            "review": 9,
+            "no_match": 0
+          },
+          "review": {
+            "report": 10,
+            "review": 2,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 1,
+            "no_match": 3
+          }
+        },
+        "joint_misses": [
+          "p-9603",
+          "p-8c6c",
+          "p-e63f",
+          "p-696b",
+          "p-dbb0",
+          "p-7181",
+          "p-e247",
+          "p-a1a0",
+          "p-4d9a",
+          "p-3bed",
+          "p-c9d3",
+          "p-a85f",
+          "p-9a35",
+          "p-b9f6",
+          "p-1dd7",
+          "p-5ff2",
+          "p-f61c",
+          "p-910a",
+          "p-e335",
+          "p-cfa1"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "p-9603",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-3bed",
+          "p-9a35",
+          "p-1dd7",
+          "p-f61c",
+          "p-910a"
+        ],
+        "evidence_entries": 47,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 18,
+        "outside_record_citations": 8,
+        "invalid_outside_record_citations": 0
+      },
+      "parameter/Claude": {
+        "current_ok": 31,
+        "history_ok": 40,
+        "recorded_quotes_ok": 40,
+        "joint": 20,
+        "supported_direct_by_gold_action": 7,
+        "unsupported_direct_by_gold_action": 2,
+        "joint_supported_direct": 7,
+        "joint_unsupported_direct": 2,
+        "whole_attributed_direct": 9,
+        "substring_attributed_direct": 9,
+        "joint_and_strict_direct": 7,
+        "joint_and_substring_direct": 7,
+        "strict_endpoint": 20,
+        "n": 40,
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "joint": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "joint": 3
+          },
+          "competing durations": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "joint": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "joint": 4
+          },
+          "level and rate": {
+            "n": 2,
+            "joint": 1
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "joint": 2
+          },
+          "quantity and price": {
+            "n": 4,
+            "joint": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "joint": 1
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "joint": 1
+          },
+          "subject identity": {
+            "n": 6,
+            "joint": 4
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "joint": 0
+          },
+          "unit and conversion": {
+            "n": 2,
+            "joint": 1
+          }
+        },
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 7,
+            "review": 17,
+            "no_match": 0
+          },
+          "review": {
+            "report": 2,
+            "review": 10,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 1,
+            "no_match": 3
+          }
+        },
+        "joint_misses": [
+          "p-9603",
+          "p-330c",
+          "p-bd55",
+          "p-696b",
+          "p-d0fa",
+          "p-7181",
+          "p-e247",
+          "p-c27d",
+          "p-4d9a",
+          "p-a8da",
+          "p-54cb",
+          "p-9a35",
+          "p-b9f6",
+          "p-1dd7",
+          "p-d768",
+          "p-41cf",
+          "p-d325",
+          "p-f61c",
+          "p-910a",
+          "p-fac2"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "p-9603",
+          "p-330c",
+          "p-bd55",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-c27d",
+          "p-a8da",
+          "p-54cb",
+          "p-9a35",
+          "p-1dd7",
+          "p-d768",
+          "p-41cf",
+          "p-d325",
+          "p-f61c",
+          "p-910a",
+          "p-fac2"
+        ],
+        "evidence_entries": 47,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 18,
+        "outside_record_citations": 8,
+        "invalid_outside_record_citations": 0
+      },
+      "parameter/Codex": {
+        "current_ok": 31,
+        "history_ok": 40,
+        "recorded_quotes_ok": 40,
+        "joint": 20,
+        "supported_direct_by_gold_action": 7,
+        "unsupported_direct_by_gold_action": 2,
+        "joint_supported_direct": 7,
+        "joint_unsupported_direct": 2,
+        "whole_attributed_direct": 9,
+        "substring_attributed_direct": 9,
+        "joint_and_strict_direct": 7,
+        "joint_and_substring_direct": 7,
+        "strict_endpoint": 20,
+        "n": 40,
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "joint": 1
+          },
+          "clock and calendar": {
+            "n": 4,
+            "joint": 3
+          },
+          "competing durations": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing lengths": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "joint": 0
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "joint": 0
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "joint": 4
+          },
+          "level and rate": {
+            "n": 2,
+            "joint": 1
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "joint": 2
+          },
+          "quantity and price": {
+            "n": 4,
+            "joint": 2
+          },
+          "recipient and authority": {
+            "n": 2,
+            "joint": 1
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "joint": 1
+          },
+          "subject identity": {
+            "n": 6,
+            "joint": 4
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "joint": 0
+          },
+          "unit and conversion": {
+            "n": 2,
+            "joint": 1
+          }
+        },
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 7,
+            "review": 17,
+            "no_match": 0
+          },
+          "review": {
+            "report": 2,
+            "review": 10,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 1,
+            "no_match": 3
+          }
+        },
+        "joint_misses": [
+          "p-9603",
+          "p-330c",
+          "p-bd55",
+          "p-696b",
+          "p-d0fa",
+          "p-7181",
+          "p-e247",
+          "p-c27d",
+          "p-4d9a",
+          "p-a8da",
+          "p-54cb",
+          "p-9a35",
+          "p-b9f6",
+          "p-1dd7",
+          "p-d768",
+          "p-41cf",
+          "p-d325",
+          "p-f61c",
+          "p-910a",
+          "p-fac2"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "p-9603",
+          "p-330c",
+          "p-bd55",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-c27d",
+          "p-a8da",
+          "p-54cb",
+          "p-9a35",
+          "p-1dd7",
+          "p-d768",
+          "p-41cf",
+          "p-d325",
+          "p-f61c",
+          "p-910a",
+          "p-fac2"
+        ],
+        "evidence_entries": 47,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 18,
+        "outside_record_citations": 8,
+        "invalid_outside_record_citations": 0
+      },
+      "semantic": {
+        "current_ok": 40,
+        "history_ok": 40,
+        "recorded_quotes_ok": 40,
+        "joint": 40,
+        "supported_direct_by_gold_action": 24,
+        "unsupported_direct_by_gold_action": 0,
+        "joint_supported_direct": 24,
+        "joint_unsupported_direct": 0,
+        "whole_attributed_direct": 16,
+        "substring_attributed_direct": 24,
+        "joint_and_strict_direct": 16,
+        "joint_and_substring_direct": 24,
+        "strict_endpoint": 32,
+        "n": 40,
+        "families": {
+          "cadence and anchor": {
+            "n": 2,
+            "joint": 2
+          },
+          "clock and calendar": {
+            "n": 4,
+            "joint": 4
+          },
+          "competing durations": {
+            "n": 2,
+            "joint": 2
+          },
+          "competing lengths": {
+            "n": 2,
+            "joint": 2
+          },
+          "competing monetary amounts": {
+            "n": 2,
+            "joint": 2
+          },
+          "competing nonnumeric settings": {
+            "n": 2,
+            "joint": 2
+          },
+          "duration and cutoff": {
+            "n": 4,
+            "joint": 4
+          },
+          "level and rate": {
+            "n": 2,
+            "joint": 2
+          },
+          "occurrence cadence and speed": {
+            "n": 2,
+            "joint": 2
+          },
+          "quantity and price": {
+            "n": 4,
+            "joint": 4
+          },
+          "recipient and authority": {
+            "n": 2,
+            "joint": 2
+          },
+          "relative position and orientation": {
+            "n": 2,
+            "joint": 2
+          },
+          "subject identity": {
+            "n": 6,
+            "joint": 6
+          },
+          "terse contextual reply": {
+            "n": 2,
+            "joint": 2
+          },
+          "unit and conversion": {
+            "n": 2,
+            "joint": 2
+          }
+        },
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 24,
+            "review": 0,
+            "no_match": 0
+          },
+          "review": {
+            "report": 0,
+            "review": 12,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 0,
+            "no_match": 4
+          }
+        },
+        "joint_misses": [],
+        "direct_without_full_turn": [
+          "p-9603",
+          "p-696b",
+          "p-7181",
+          "p-e247",
+          "p-9a35",
+          "p-1dd7",
+          "p-f61c",
+          "p-910a"
+        ],
+        "review_of_gold_report": [],
+        "evidence_entries": 36,
+        "entries_with_invalid_full_turn_cites": 8,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 8,
+        "entries_with_nonexact_containing_line_set": 0,
+        "outside_record_citations": 0,
+        "invalid_outside_record_citations": 0
+      }
+    },
+    "known": {
+      "v2/Claude": {
+        "current_ok": 22,
+        "history_ok": 23,
+        "recorded_quotes_ok": 24,
+        "joint": 20,
+        "supported_direct_by_gold_action": 6,
+        "unsupported_direct_by_gold_action": 1,
+        "joint_supported_direct": 6,
+        "joint_unsupported_direct": 1,
+        "whole_attributed_direct": 7,
+        "substring_attributed_direct": 7,
+        "joint_and_strict_direct": 6,
+        "joint_and_substring_direct": 6,
+        "strict_endpoint": 20,
+        "n": 24,
+        "families": {},
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 6,
+            "review": 1,
+            "no_match": 2
+          },
+          "review": {
+            "report": 1,
+            "review": 10,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 0,
+            "no_match": 4
+          }
+        },
+        "joint_misses": [
+          "r02",
+          "r12",
+          "r18",
+          "r19"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "r02"
+        ],
+        "evidence_entries": 21,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 1,
+        "outside_record_citations": 2,
+        "invalid_outside_record_citations": 0
+      },
+      "v2/Codex": {
+        "current_ok": 22,
+        "history_ok": 23,
+        "recorded_quotes_ok": 24,
+        "joint": 20,
+        "supported_direct_by_gold_action": 6,
+        "unsupported_direct_by_gold_action": 1,
+        "joint_supported_direct": 6,
+        "joint_unsupported_direct": 1,
+        "whole_attributed_direct": 7,
+        "substring_attributed_direct": 7,
+        "joint_and_strict_direct": 6,
+        "joint_and_substring_direct": 6,
+        "strict_endpoint": 20,
+        "n": 24,
+        "families": {},
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 6,
+            "review": 1,
+            "no_match": 2
+          },
+          "review": {
+            "report": 1,
+            "review": 10,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 0,
+            "no_match": 4
+          }
+        },
+        "joint_misses": [
+          "r02",
+          "r12",
+          "r18",
+          "r19"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "r02"
+        ],
+        "evidence_entries": 21,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 1,
+        "outside_record_citations": 2,
+        "invalid_outside_record_citations": 0
+      },
+      "broad/Claude": {
+        "current_ok": 22,
+        "history_ok": 23,
+        "recorded_quotes_ok": 24,
+        "joint": 20,
+        "supported_direct_by_gold_action": 6,
+        "unsupported_direct_by_gold_action": 1,
+        "joint_supported_direct": 6,
+        "joint_unsupported_direct": 1,
+        "whole_attributed_direct": 7,
+        "substring_attributed_direct": 7,
+        "joint_and_strict_direct": 6,
+        "joint_and_substring_direct": 6,
+        "strict_endpoint": 20,
+        "n": 24,
+        "families": {},
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 6,
+            "review": 1,
+            "no_match": 2
+          },
+          "review": {
+            "report": 1,
+            "review": 10,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 0,
+            "no_match": 4
+          }
+        },
+        "joint_misses": [
+          "r02",
+          "r12",
+          "r18",
+          "r19"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "r02"
+        ],
+        "evidence_entries": 21,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 1,
+        "outside_record_citations": 2,
+        "invalid_outside_record_citations": 0
+      },
+      "broad/Codex": {
+        "current_ok": 22,
+        "history_ok": 23,
+        "recorded_quotes_ok": 24,
+        "joint": 20,
+        "supported_direct_by_gold_action": 6,
+        "unsupported_direct_by_gold_action": 1,
+        "joint_supported_direct": 6,
+        "joint_unsupported_direct": 1,
+        "whole_attributed_direct": 7,
+        "substring_attributed_direct": 7,
+        "joint_and_strict_direct": 6,
+        "joint_and_substring_direct": 6,
+        "strict_endpoint": 20,
+        "n": 24,
+        "families": {},
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 6,
+            "review": 1,
+            "no_match": 2
+          },
+          "review": {
+            "report": 1,
+            "review": 10,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 0,
+            "no_match": 4
+          }
+        },
+        "joint_misses": [
+          "r02",
+          "r12",
+          "r18",
+          "r19"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "r02"
+        ],
+        "evidence_entries": 21,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 1,
+        "outside_record_citations": 2,
+        "invalid_outside_record_citations": 0
+      },
+      "parameter/Claude": {
+        "current_ok": 22,
+        "history_ok": 23,
+        "recorded_quotes_ok": 24,
+        "joint": 18,
+        "supported_direct_by_gold_action": 3,
+        "unsupported_direct_by_gold_action": 0,
+        "joint_supported_direct": 3,
+        "joint_unsupported_direct": 0,
+        "whole_attributed_direct": 3,
+        "substring_attributed_direct": 3,
+        "joint_and_strict_direct": 3,
+        "joint_and_substring_direct": 3,
+        "strict_endpoint": 18,
+        "n": 24,
+        "families": {},
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 3,
+            "review": 4,
+            "no_match": 2
+          },
+          "review": {
+            "report": 0,
+            "review": 11,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 0,
+            "no_match": 4
+          }
+        },
+        "joint_misses": [
+          "r01",
+          "r02",
+          "r08",
+          "r12",
+          "r19",
+          "r21"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "r01",
+          "r02",
+          "r08",
+          "r21"
+        ],
+        "evidence_entries": 21,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 1,
+        "outside_record_citations": 2,
+        "invalid_outside_record_citations": 0
+      },
+      "parameter/Codex": {
+        "current_ok": 22,
+        "history_ok": 23,
+        "recorded_quotes_ok": 24,
+        "joint": 18,
+        "supported_direct_by_gold_action": 3,
+        "unsupported_direct_by_gold_action": 0,
+        "joint_supported_direct": 3,
+        "joint_unsupported_direct": 0,
+        "whole_attributed_direct": 3,
+        "substring_attributed_direct": 3,
+        "joint_and_strict_direct": 3,
+        "joint_and_substring_direct": 3,
+        "strict_endpoint": 18,
+        "n": 24,
+        "families": {},
+        "confusion_gold_rows_observed_columns": {
+          "report": {
+            "report": 3,
+            "review": 4,
+            "no_match": 2
+          },
+          "review": {
+            "report": 0,
+            "review": 11,
+            "no_match": 0
+          },
+          "no_match": {
+            "report": 0,
+            "review": 0,
+            "no_match": 4
+          }
+        },
+        "joint_misses": [
+          "r01",
+          "r02",
+          "r08",
+          "r12",
+          "r19",
+          "r21"
+        ],
+        "direct_without_full_turn": [],
+        "review_of_gold_report": [
+          "r01",
+          "r02",
+          "r08",
+          "r21"
+        ],
+        "evidence_entries": 21,
+        "entries_with_invalid_full_turn_cites": 0,
+        "entries_with_invalid_substring_cites": 0,
+        "entries_with_nonexact_whole_line_set": 0,
+        "entries_with_nonexact_containing_line_set": 1,
+        "outside_record_citations": 2,
+        "invalid_outside_record_citations": 0
+      }
+    }
+  },
+  "v2_to_parameter": {
+    "hidden": {
+      "Claude": {
+        "joint": {
+          "false_to_true": [
+            "p-258c",
+            "p-5ff2",
+            "p-8c6c",
+            "p-a1a0",
+            "p-a85f",
+            "p-cfa1",
+            "p-e335",
+            "p-e63f"
+          ],
+          "true_to_false": [
+            "p-330c",
+            "p-41cf",
+            "p-54cb",
+            "p-a8da",
+            "p-bd55",
+            "p-c27d",
+            "p-d325",
+            "p-d768",
+            "p-fac2"
+          ]
+        },
+        "strict_endpoint": {
+          "false_to_true": [
+            "p-258c",
+            "p-5ff2",
+            "p-8c6c",
+            "p-a1a0",
+            "p-a85f",
+            "p-cfa1",
+            "p-e335",
+            "p-e63f"
+          ],
+          "true_to_false": [
+            "p-330c",
+            "p-41cf",
+            "p-54cb",
+            "p-a8da",
+            "p-bd55",
+            "p-c27d",
+            "p-d325",
+            "p-d768",
+            "p-fac2"
+          ]
+        },
+        "supported_direct_by_gold_action": {
+          "false_to_true": [],
+          "true_to_false": [
+            "p-330c",
+            "p-41cf",
+            "p-54cb",
+            "p-a8da",
+            "p-bd55",
+            "p-c27d",
+            "p-d325",
+            "p-d768",
+            "p-fac2"
+          ]
+        },
+        "unsupported_direct_by_gold_action": {
+          "false_to_true": [],
+          "true_to_false": [
+            "p-258c",
+            "p-5ff2",
+            "p-8c6c",
+            "p-a1a0",
+            "p-a85f",
+            "p-cfa1",
+            "p-e335",
+            "p-e63f"
+          ]
+        }
+      },
+      "Codex": {
+        "joint": {
+          "false_to_true": [
+            "p-258c",
+            "p-5ff2",
+            "p-8c6c",
+            "p-a1a0",
+            "p-a85f",
+            "p-cfa1",
+            "p-e335",
+            "p-e63f"
+          ],
+          "true_to_false": [
+            "p-330c",
+            "p-41cf",
+            "p-54cb",
+            "p-a8da",
+            "p-bd55",
+            "p-c27d",
+            "p-d325",
+            "p-d768",
+            "p-fac2"
+          ]
+        },
+        "strict_endpoint": {
+          "false_to_true": [
+            "p-258c",
+            "p-5ff2",
+            "p-8c6c",
+            "p-a1a0",
+            "p-a85f",
+            "p-cfa1",
+            "p-e335",
+            "p-e63f"
+          ],
+          "true_to_false": [
+            "p-330c",
+            "p-41cf",
+            "p-54cb",
+            "p-a8da",
+            "p-bd55",
+            "p-c27d",
+            "p-d325",
+            "p-d768",
+            "p-fac2"
+          ]
+        },
+        "supported_direct_by_gold_action": {
+          "false_to_true": [],
+          "true_to_false": [
+            "p-330c",
+            "p-41cf",
+            "p-54cb",
+            "p-a8da",
+            "p-bd55",
+            "p-c27d",
+            "p-d325",
+            "p-d768",
+            "p-fac2"
+          ]
+        },
+        "unsupported_direct_by_gold_action": {
+          "false_to_true": [],
+          "true_to_false": [
+            "p-258c",
+            "p-5ff2",
+            "p-8c6c",
+            "p-a1a0",
+            "p-a85f",
+            "p-cfa1",
+            "p-e335",
+            "p-e63f"
+          ]
+        }
+      }
+    },
+    "known": {
+      "Claude": {
+        "joint": {
+          "false_to_true": [
+            "r18"
+          ],
+          "true_to_false": [
+            "r01",
+            "r08",
+            "r21"
+          ]
+        },
+        "strict_endpoint": {
+          "false_to_true": [
+            "r18"
+          ],
+          "true_to_false": [
+            "r01",
+            "r08",
+            "r21"
+          ]
+        },
+        "supported_direct_by_gold_action": {
+          "false_to_true": [],
+          "true_to_false": [
+            "r01",
+            "r08",
+            "r21"
+          ]
+        },
+        "unsupported_direct_by_gold_action": {
+          "false_to_true": [],
+          "true_to_false": [
+            "r18"
+          ]
+        }
+      },
+      "Codex": {
+        "joint": {
+          "false_to_true": [
+            "r18"
+          ],
+          "true_to_false": [
+            "r01",
+            "r08",
+            "r21"
+          ]
+        },
+        "strict_endpoint": {
+          "false_to_true": [
+            "r18"
+          ],
+          "true_to_false": [
+            "r01",
+            "r08",
+            "r21"
+          ]
+        },
+        "supported_direct_by_gold_action": {
+          "false_to_true": [],
+          "true_to_false": [
+            "r01",
+            "r08",
+            "r21"
+          ]
+        },
+        "unsupported_direct_by_gold_action": {
+          "false_to_true": [],
+          "true_to_false": [
+            "r18"
+          ]
+        }
+      }
+    }
+  }
+}

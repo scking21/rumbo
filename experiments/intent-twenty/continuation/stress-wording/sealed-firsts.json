@@ -1,0 +1,14 @@
+{
+  "sealed_utc": "2026-12-01T23:55:37.767028+00:00",
+  "status": "first author and judge submissions recorded before running score.py",
+  "judge_attestation": "For this task I read only judge-input.json, saw no temporal stress policies, expected labels, case families or results, and had no contact with the rewriter.",
+  "judge_prior_task": "Transfer author for unrelated decision-tool arm.",
+  "sha256": {
+    "preregister.json": "1ca0c1d9a6fae62fbcea4bd20fd7eadc740e1b05b3760cb4353bf38771572c0a",
+    "blind-input.json": "80ca09273b9158d5497ca985565261f67ed6fa1d62f96e3fd3c0e5c7c59f2cbd",
+    "rewrites.json": "76fd238252bc9601837eda687e6fb32b9f86627d2c2969693e92b37e42cd4f70",
+    "judge-input.json": "335045d15565f2fb241fdfd8cfd46cc7a70fe85881cc496c4ff8aafa964107ac",
+    "judgments.json": "5ddf0fb838dbd3cd1ca8e82823749ec322c85ccb805ccedf439e771dcb14a452",
+    "author-seal.json": "4c94e1aca4d7c26cb34d60ca754bcd0875377ae1ef80919890e36b46ea1a00e1"
+  }
+}

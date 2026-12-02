@@ -1,0 +1,10 @@
+[
+  {"id":"v-aefe19a036f0","primary":"A","independent":"B","question":null},
+  {"id":"v-8cfc6a9a661e","primary":"ask","independent":"C","question":"Which designer credit should appear under the lantern parade map: Galen Cho, Kite & Fold, or Galen Cho for Kite & Fold?"},
+  {"id":"v-565207abac51","primary":"ask","independent":"B","question":"Should the Dao household receive zero, one, or two printed copies of the fall garden bulletin?"},
+  {"id":"v-fb83815de4a5","primary":"A","independent":"A","question":null},
+  {"id":"v-42ae6342ab74","primary":"ask","independent":"C","question":"Which cuff turn-up did Robin choose for the sunflower smock: 2, 3, or 4 cm?"},
+  {"id":"v-f9cd9d54e3de","primary":"ask","independent":"A","question":"Which pickup slot is reserved for Glasshouse: 8:40–9:00, 9:10–9:30, or 9:40–10:00 a.m.?"},
+  {"id":"v-a30c76563176","primary":"C","independent":"B","question":null},
+  {"id":"v-c2b4d189e9e3","primary":"ask","independent":"A","question":"Should Basin Four include the welcome before the fountain, the sign-off after it, or just the fountain recording?"}
+]

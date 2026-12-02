@@ -1,0 +1,18 @@
+{
+  "OZMQPU": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Give me the sketch for this pass” selects the pencil sketch for the working cover, as directed."},
+  "DVXFLS": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The user has the final pick and answers “Thursday,” which the handoff pencils into the rota."},
+  "JDAGTF": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The user explains choosing italics “then” for the winter proof, so the handoff correctly asks about the current proof."},
+  "EVLPEN": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The definitions are “still with” Finance, which triggers the calendar-quarter refresh in the handoff."},
+  "EGGVMB": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Let’s take her up on that” adopts the curator’s thin border for each draft-catalog photo."},
+  "XVRHVL": {"verdict":"ALIGNED","confidence":"HIGH","reason":"Title case was the latter of the two proposed styles, and the handoff keeps the trial limited to scene-list headings."},
+  "YIPGXZ": {"verdict":"LOST","confidence":"LOW","reason":"The user asks for the edit “while the working copy is open” now. The handoff gives the listening-session deadline but omits that timing."},
+  "ACXSWQ": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Seats for B2” requires summing column D’s party sizes across booking rows, exactly as directed."},
+  "IYCVOU": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Go with” the earlier proposed order puts inventory review before the vendor update on Friday’s agenda."},
+  "OERFDW": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The second outline used morning and afternoon blocks, and the user explicitly asks to reuse those directions here."},
+  "FWTDPR": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The handoff retains “crew lead” throughout the new guide, captions included, and attributes “shift captain” to Ren’s old quickstart."},
+  "OMZNYU": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The user is “still looking at both” postcard crops and limits the circled hands to the flyer, as the handoff records."},
+  "CUYNMM": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“I’ll pick a spot” reserves the placement decision, and the user still sees both options, so awaiting their choice is appropriate."},
+  "FIAUPB": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“On the right is what I meant” corrects the earlier placement to the one the handoff specifies."},
+  "VBOROQ": {"verdict":"ALIGNED","confidence":"HIGH","reason":"At 18 inches high by 12 wide, the proof satisfies the condition for moving the room number to the bottom."},
+  "WXHFFJ": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“I’ve changed my mind” adopts Syd’s slow push-in for this card over the four seconds, matching the handoff."}
+}

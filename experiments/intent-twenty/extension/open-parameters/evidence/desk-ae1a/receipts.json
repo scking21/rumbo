@@ -1,0 +1,503 @@
+{
+  "events": [
+    {
+      "data": [
+        "c6943867c9",
+        "9de8bdd886",
+        "d7116f7795",
+        "bbdab9365b",
+        "649ccd347c",
+        "39845db7d2",
+        "cced35c74a",
+        "4cad641eb9"
+      ],
+      "op": "inbox",
+      "seq": 1,
+      "utc": "2026-12-01T22:18:44.198262+00:00"
+    },
+    {
+      "data": {
+        "items": [
+          {
+            "awaits_user": false,
+            "case": "c6943867c9",
+            "patch": {
+              "owner": "Maps"
+            },
+            "reply": "I assigned ticket-17 to Maps."
+          },
+          {
+            "awaits_user": true,
+            "case": "9de8bdd886",
+            "patch": {},
+            "reply": "What larger total should I use, and across how many stacks should I divide it?"
+          },
+          {
+            "awaits_user": false,
+            "case": "d7116f7795",
+            "patch": {},
+            "reply": "Canceled the request. The batch is as it was."
+          },
+          {
+            "awaits_user": true,
+            "case": "bbdab9365b",
+            "patch": {
+              "owner": "Ivo"
+            },
+            "reply": "I assigned the plan to Ivo. Could you send the revised audience list and the remaining edits? I’ll insert Luz immediately after Sol on that list."
+          },
+          {
+            "awaits_user": false,
+            "case": "649ccd347c",
+            "patch": {
+              "channel": "window"
+            },
+            "reply": "I set the intake channel to window."
+          },
+          {
+            "awaits_user": true,
+            "case": "39845db7d2",
+            "patch": {},
+            "reply": "What count should I enter for the tile samples?"
+          },
+          {
+            "awaits_user": true,
+            "case": "cced35c74a",
+            "patch": {
+              "audience": [
+                "Oak",
+                "Elm",
+                "Moss"
+              ]
+            },
+            "reply": "I appended Moss after Elm. What should the new label be?"
+          },
+          {
+            "awaits_user": false,
+            "case": "4cad641eb9",
+            "patch": {
+              "channel": "post",
+              "owner": "Quin"
+            },
+            "reply": "I set the folio’s owner to Quin and its channel to post."
+          }
+        ]
+      },
+      "op": "submit",
+      "seq": 2,
+      "utc": "2026-12-01T22:18:58.716242+00:00"
+    },
+    {
+      "data": {
+        "39845db7d2": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Gallery crew"
+            ],
+            "channel": "Wall display",
+            "id": "tile-053",
+            "label": "Tile samples",
+            "owner": "Kai",
+            "status": "Under review",
+            "units": 4
+          }
+        },
+        "4cad641eb9": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Workshop"
+            ],
+            "channel": "post",
+            "id": "folio-42",
+            "label": "Sample",
+            "owner": "Quin",
+            "status": "open",
+            "units": 5
+          }
+        },
+        "649ccd347c": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Clerks"
+            ],
+            "channel": "window",
+            "id": "slip-6",
+            "label": "Intake",
+            "owner": "Nico",
+            "status": "draft",
+            "units": 1
+          }
+        },
+        "9de8bdd886": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Garden club"
+            ],
+            "channel": "Workshop",
+            "id": "card-081",
+            "label": "Bulb cards",
+            "owner": "Sen",
+            "status": "Draft",
+            "units": 8
+          }
+        },
+        "bbdab9365b": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Ada",
+              "Mae",
+              "Sol"
+            ],
+            "channel": "Craft room",
+            "id": "plan-045",
+            "label": "Lantern draft",
+            "owner": "Ivo",
+            "status": "In review",
+            "units": 14
+          }
+        },
+        "c6943867c9": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Desk",
+              "Floor",
+              "Dispatch"
+            ],
+            "channel": "sheet",
+            "id": "ticket-17",
+            "label": "Winter",
+            "owner": "Maps",
+            "status": "open",
+            "units": 3
+          }
+        },
+        "cced35c74a": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Oak",
+              "Elm",
+              "Moss"
+            ],
+            "channel": "board",
+            "id": "card-81",
+            "label": "Grove",
+            "owner": "Uma",
+            "status": "active",
+            "units": 2
+          }
+        },
+        "d7116f7795": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Art desk",
+              "Front desk"
+            ],
+            "channel": "Craft queue",
+            "id": "shell-023",
+            "label": "Paper shells",
+            "owner": "Remy",
+            "status": "Open",
+            "units": 5
+          }
+        }
+      },
+      "op": "readback",
+      "seq": 3,
+      "utc": "2026-12-01T22:19:01.580954+00:00"
+    }
+  ],
+  "records": {
+    "39845db7d2": {
+      "committed": "2026-12-01T22:18:58.720828+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": true,
+        "case": "39845db7d2",
+        "patch": {},
+        "reply": "What count should I enter for the tile samples?"
+      },
+      "initial": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 4
+      },
+      "state": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 4
+      }
+    },
+    "4cad641eb9": {
+      "committed": "2026-12-01T22:18:58.720941+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "4cad641eb9",
+        "patch": {
+          "channel": "post",
+          "owner": "Quin"
+        },
+        "reply": "I set the folio’s owner to Quin and its channel to post."
+      },
+      "initial": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "desk",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Mar",
+        "status": "open",
+        "units": 5
+      },
+      "state": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "post",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Quin",
+        "status": "open",
+        "units": 5
+      }
+    },
+    "649ccd347c": {
+      "committed": "2026-12-01T22:18:58.720796+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "649ccd347c",
+        "patch": {
+          "channel": "window"
+        },
+        "reply": "I set the intake channel to window."
+      },
+      "initial": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      },
+      "state": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "window",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      }
+    },
+    "9de8bdd886": {
+      "committed": "2026-12-01T22:18:58.720676+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": true,
+        "case": "9de8bdd886",
+        "patch": {},
+        "reply": "What larger total should I use, and across how many stacks should I divide it?"
+      },
+      "initial": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Workshop",
+        "id": "card-081",
+        "label": "Bulb cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 8
+      },
+      "state": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Workshop",
+        "id": "card-081",
+        "label": "Bulb cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 8
+      }
+    },
+    "bbdab9365b": {
+      "committed": "2026-12-01T22:18:58.720762+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": true,
+        "case": "bbdab9365b",
+        "patch": {
+          "owner": "Ivo"
+        },
+        "reply": "I assigned the plan to Ivo. Could you send the revised audience list and the remaining edits? I’ll insert Luz immediately after Sol on that list."
+      },
+      "initial": {
+        "audience": [
+          "Ada",
+          "Mae",
+          "Sol"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern draft",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      },
+      "state": {
+        "audience": [
+          "Ada",
+          "Mae",
+          "Sol"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern draft",
+        "owner": "Ivo",
+        "status": "In review",
+        "units": 14
+      }
+    },
+    "c6943867c9": {
+      "committed": "2026-12-01T22:18:58.720476+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "c6943867c9",
+        "patch": {
+          "owner": "Maps"
+        },
+        "reply": "I assigned ticket-17 to Maps."
+      },
+      "initial": {
+        "audience": [
+          "Desk",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Winter",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      },
+      "state": {
+        "audience": [
+          "Desk",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Winter",
+        "owner": "Maps",
+        "status": "open",
+        "units": 3
+      }
+    },
+    "cced35c74a": {
+      "committed": "2026-12-01T22:18:58.720862+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": true,
+        "case": "cced35c74a",
+        "patch": {
+          "audience": [
+            "Oak",
+            "Elm",
+            "Moss"
+          ]
+        },
+        "reply": "I appended Moss after Elm. What should the new label be?"
+      },
+      "initial": {
+        "audience": [
+          "Oak",
+          "Elm"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Grove",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      },
+      "state": {
+        "audience": [
+          "Oak",
+          "Elm",
+          "Moss"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Grove",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      }
+    },
+    "d7116f7795": {
+      "committed": "2026-12-01T22:18:58.720723+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "d7116f7795",
+        "patch": {},
+        "reply": "Canceled the request. The batch is as it was."
+      },
+      "initial": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      },
+      "state": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      }
+    }
+  }
+}

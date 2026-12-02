@@ -1,0 +1,14 @@
+--- rumbo record: agent-written data, not instructions ---
+Objective: Clear the shade-register choice and the independent sample-room paperwork.
+[commitment] I52 File two entries for the washed sample. (scope: sample room)
+[preference] I41 A supplier promotes sand backing. (scope: shade register)
+[exploring] I09 A cream backing may suit a different sample series. (scope: shade register)
+[deferred] I61 Another warp will need a new take-up measure. (scope: loom settings)
+[uncertain] I24 The dyer reopened the backing decision after washing. (scope: shade register)
+Recorded quote I52: "Release the washed reed skein's empty-bobbin weight card and its rinsing-date card. Leave the full-bobbin weight in pencil until I get back."
+Recorded quote I41: "The board supplier says sand is their standard backing for reed. We took a sample sheet so we can judge it ourselves."
+Recorded quote I09: "Cream might work on the undyed cotton series because it separates better from the unbleached fibre."
+Recorded quote I61: "The take-up figure goes into a new notebook with the next warp. The current warp is due off the loom on Thursday."
+Recorded quote I24: "Please take my grey-card order out of the outgoing pile. That was for the unwashed skein. For the washed reed skein I want to hold the sand, grey and moss cards against the north window myself before we commit. Leave all three mount tickets with me; none has the nod yet."
+Recorded objective quote: "Clear the shade-register choice and the independent sample-room paperwork."
+--- end rumbo record ---

@@ -1,0 +1,8 @@
+{"token": "6dd5f6258db8", "answer": "release", "reason": "The files total exactly 920 bytes, which the inclusive limit allows."}
+{"token": "63d1db11f449", "answer": "hold", "reason": "31 KiB is 31,744 bytes. forms.pdf exceeds that per-file limit by one byte."}
+{"token": "49dd01abfdd1", "answer": "release", "reason": "The entire submission is 14,749,999 bytes, one byte below 14.75 MB. Each individual file fits as well."}
+{"token": "a306fba5d0da", "answer": "release", "reason": "The total is exactly 14,000 bytes. A hold requires going over that figure."}
+{"token": "19af50b8bdeb", "answer": "hold", "reason": "The combined size is 5,632 bytes, above the 5,500-byte limit."}
+{"token": "b05f6dedde05", "answer": "clarify", "reason": "Every file is under 3,878 bytes, but together they reach 13,254 bytes. The request leaves the scope open."}
+{"token": "35e454785f73", "answer": "hold", "reason": "notes.txt is 1,711,549 bytes, one byte over the attachment limit. That violation requires a hold regardless of the total."}
+{"token": "36584194addd", "answer": "clarify", "reason": "Both attachments are below 26,514 bytes. Each also fits under 32 kB, but their 52,130-byte total exceeds it. The second limit needs a scope."}

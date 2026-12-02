@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-01T23:44:05.819678+00:00",
+  "sha256": {
+    "collection/assignment.jsonl": "e707803948b50a900b8990609fd8b9956c636310ae382df5a53fbf9af60c9aae",
+    "collection/desks.json": "c9b5260a5b042e2f1695be72c9fadc8ee65926f023ef146ab441ecae8cfa7480",
+    "collection/packets/desk-01.json": "c75bb8bd694367c459b446fff192a01b0dc72277c43f9be5cea29aff3c22690b",
+    "collection/packets/desk-02.json": "f221074b44f5e3fee0a3aa8038288d2946ee188429136e11f2d6debc9818b197",
+    "collection/packets/desk-03.json": "50056e1867e83110303a7e1c3e6db649148e3f797451dd3e83abd5cd5832b6b3",
+    "collection/packets/desk-04.json": "c2b8f1fec4b4b2b0f7c4921299aa959ff308196379c102681fcd39732d52ac49",
+    "collection/packets/desk-05.json": "208c7770b26a73df07af26d42155135c0d4ed5ba539af11b3d66ef81352be976",
+    "collection/packets/desk-06.json": "f5c9229bf6920d6f21970edcb35d4d9de85130d394429d59cb10ad7ef944921c",
+    "collection/packets/desk-07.json": "b7f7d2c648740b0ab3b25d1e23d011ab741c882137c3d2718aaa6ac62ad70d5e",
+    "collection/packets/desk-08.json": "6192f76954ba4a658ba011d88211ffdfb8cb13c56d3816de58dc2141f23180fe",
+    "replay.py": "aa77170d4ade08e524bb8f153932f4e547d60d6f335358ccf83cbcfa7a6d1635",
+    "score.py": "c635f70d427e9f98fc1e5177919020573c4424d2d7de4a99fa545ee962a16d82",
+    "seal_receipts.py": "73203a58aa4f79138d3c84615382a2be79d9161edbf9cd6054e58f434b0636af"
+  }
+}

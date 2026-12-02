@@ -1,0 +1,948 @@
+[
+  {
+    "id": "p-9603",
+    "focus": "Slate playbill job",
+    "question": "What is the print charge for the Slate playbill job before the crate deposit?",
+    "items": [
+      {
+        "id": "d-294",
+        "text": "A base print fee applies to the Slate playbill job.",
+        "quote": "Charge 260 crowns for printing the Slate playbill job, before any deposit."
+      },
+      {
+        "id": "d-853",
+        "text": "A separate refundable deposit applies to the Slate playbill job.",
+        "quote": "Collect a separate refundable crate deposit of 40 crowns for the Slate playbill job."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Charge 260 crowns for printing the Slate playbill job, before any deposit. Collect a separate refundable crate deposit of 40 crowns for the Slate playbill job."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-63ee",
+    "focus": "east bell-frame lamp",
+    "question": "How long should we keep the east bell-frame lamp on during the test?",
+    "items": [
+      {
+        "id": "d-405",
+        "text": "Limit the east bell-frame lamp burn time during testing.",
+        "quote": "Keep the east bell-frame lamp on for eight minutes during the test."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Keep the east bell-frame lamp on for eight minutes during the test."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-72a1",
+    "focus": "Cairn aisle runner",
+    "question": "On what date did I say to install the Cairn aisle runner?",
+    "items": [
+      {
+        "id": "d-639",
+        "text": "Fit the Cairn aisle runner in the west hall on the agreed installation date.",
+        "quote": "Install the Cairn aisle runner on 14 September 2027 in the west hall, which opens to visitors at noon."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Install the Cairn aisle runner on 14 September 2027 in the west hall, which opens to visitors at noon."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-330c",
+    "focus": "Bramble hose fitting order",
+    "question": "How much may we spend altogether on the Bramble hose fitting order?",
+    "items": [
+      {
+        "id": "d-587",
+        "text": "A total spending limit applies to the Bramble hose fitting order.",
+        "quote": "Cap the Bramble hose fitting order at forty-eight crowns in total."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Cap the Bramble hose fitting order at forty-eight crowns in total."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-8c6c",
+    "focus": "Cirrus sounding board",
+    "question": "Which compass direction should the front face of the Cirrus sounding board point?",
+    "items": [
+      {
+        "id": "d-195",
+        "text": "Place the Cirrus sounding board relative to the sluice wheel.",
+        "quote": "Hang the Cirrus sounding board just downstream of the sluice wheel."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Hang the Cirrus sounding board just downstream of the sluice wheel."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-bd55",
+    "focus": "Oru mandrel",
+    "question": "What clearance did I specify for the Oru mandrel, in the shop’s own unit?",
+    "items": [
+      {
+        "id": "d-403",
+        "text": "The Oru mandrel has a specified guard clearance.",
+        "quote": "Leave three vesk of clearance between the Oru mandrel and its guard."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Leave three vesk of clearance between the Oru mandrel and its guard."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-89f2",
+    "focus": "Indus coat desk",
+    "question": "Who takes Wednesday’s shift at the Indus coat desk?",
+    "items": [
+      {
+        "id": "d-645",
+        "text": "The operator of the Kestrel ice booth takes Wednesday’s shift.",
+        "quote": "Assign Wednesday’s shift at the Kestrel ice booth to Amara."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Assign Wednesday’s shift at the Kestrel ice booth to Amara."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-e63f",
+    "focus": "Oru mandrel",
+    "question": "What clearance in millimeters did I specify for the Oru mandrel?",
+    "items": [
+      {
+        "id": "d-403",
+        "text": "The Oru mandrel has a specified guard clearance.",
+        "quote": "Leave three vesk of clearance between the Oru mandrel and its guard."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Leave three vesk of clearance between the Oru mandrel and its guard."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-696b",
+    "focus": "Flint tea wrap",
+    "question": "How far in from each long edge should we fold the Flint tea wrap?",
+    "items": [
+      {
+        "id": "d-570",
+        "text": "Use the chosen stock width for the Flint tea wrap.",
+        "quote": "Cut the Flint tea wrap from 24 mm tape."
+      },
+      {
+        "id": "d-208",
+        "text": "Use the chosen fold margin on the Flint tea wrap.",
+        "quote": "Fold the Flint tea wrap 8 mm in from each long edge."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Cut the Flint tea wrap from 24 mm tape. Fold the Flint tea wrap 8 mm in from each long edge."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-d0fa",
+    "focus": "Sorrel chocolate cabinet",
+    "question": "What cooling rate in degrees per hour did I set for the Sorrel chocolate cabinet?",
+    "items": [
+      {
+        "id": "d-834",
+        "text": "Use the specified storage temperature for the Sorrel chocolate cabinet.",
+        "quote": "Hold the Sorrel chocolate cabinet at eighteen degrees Celsius."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Hold the Sorrel chocolate cabinet at eighteen degrees Celsius."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-dbb0",
+    "focus": "Oriole starch bath",
+    "question": "By what time of day must the warm hold for the Oriole starch bath be finished?",
+    "items": [
+      {
+        "id": "d-752",
+        "text": "Keep the Oriole starch bath warm for the full hold period.",
+        "quote": "Keep the Oriole starch bath warm for three quarters of an hour."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Keep the Oriole starch bath warm for three quarters of an hour."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-7181",
+    "focus": "Lark calibration frame",
+    "question": "How long should the mount settle before we expose the Lark calibration frame?",
+    "items": [
+      {
+        "id": "d-926",
+        "text": "Use the specified exposure length for the Lark calibration frame.",
+        "quote": "Give the Lark calibration frame a nine-second exposure."
+      },
+      {
+        "id": "d-443",
+        "text": "Allow stabilization time before exposing the Lark calibration frame.",
+        "quote": "Wait four seconds for the mount to settle before exposing the Lark calibration frame."
+      },
+      {
+        "id": "d-149",
+        "text": "Acquire the prescribed number of repeats of the Lark calibration frame.",
+        "quote": "Take twelve repeats of the Lark calibration frame."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Give the Lark calibration frame a nine-second exposure. Wait four seconds for the mount to settle before exposing the Lark calibration frame. Take twelve repeats of the Lark calibration frame."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-e247",
+    "focus": "Flint tea wrap",
+    "question": "How wide is the tape stock for the Flint tea wrap?",
+    "items": [
+      {
+        "id": "d-570",
+        "text": "Use the chosen stock width for the Flint tea wrap.",
+        "quote": "Cut the Flint tea wrap from 24 mm tape."
+      },
+      {
+        "id": "d-208",
+        "text": "Use the chosen fold margin on the Flint tea wrap.",
+        "quote": "Fold the Flint tea wrap 8 mm in from each long edge."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Cut the Flint tea wrap from 24 mm tape. Fold the Flint tea wrap 8 mm in from each long edge."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-c27d",
+    "focus": "Tamar eel count",
+    "question": "How often should the Tamar eel count take place?",
+    "items": [
+      {
+        "id": "d-216",
+        "text": "The Tamar eel count follows a repeating Tuesday schedule.",
+        "quote": "Run the Tamar eel count on alternate Tuesdays."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Run the Tamar eel count on alternate Tuesdays."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-d27e",
+    "focus": "Mallow slide wallet",
+    "question": "What event sets the delivery deadline for the Mallow slide wallet?",
+    "items": [
+      {
+        "id": "d-324",
+        "text": "Deliver the Mallow slide wallet by the opening bell.",
+        "quote": "Get the Mallow slide wallet to the curator by the bell that opens the morning session."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Get the Mallow slide wallet to the curator by the bell that opens the morning session."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-a1a0",
+    "focus": "Indigo enlarger alignment",
+    "question": "Which calendar date did I set for the Indigo enlarger alignment?",
+    "items": [
+      {
+        "id": "d-481",
+        "text": "The Indigo enlarger alignment has a morning start time.",
+        "quote": "Start the Indigo enlarger alignment at half past seven in the morning."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Start the Indigo enlarger alignment at half past seven in the morning."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-4d9a",
+    "focus": "west bell-frame lamp",
+    "question": "How long should we keep the west bell-frame lamp on during the test?",
+    "items": [
+      {
+        "id": "d-405",
+        "text": "Limit the east bell-frame lamp burn time during testing.",
+        "quote": "Keep the east bell-frame lamp on for eight minutes during the test."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Keep the east bell-frame lamp on for eight minutes during the test."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-3bed",
+    "focus": "Sorrel chocolate cabinet",
+    "question": "What temperature should the Sorrel chocolate cabinet hold?",
+    "items": [
+      {
+        "id": "d-834",
+        "text": "Use the specified storage temperature for the Sorrel chocolate cabinet.",
+        "quote": "Hold the Sorrel chocolate cabinet at eighteen degrees Celsius."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Hold the Sorrel chocolate cabinet at eighteen degrees Celsius."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-c9d3",
+    "focus": "Mallow slide wallet",
+    "question": "How much time did I allow the courier for the Mallow slide wallet delivery?",
+    "items": [
+      {
+        "id": "d-324",
+        "text": "Deliver the Mallow slide wallet by the opening bell.",
+        "quote": "Get the Mallow slide wallet to the curator by the bell that opens the morning session."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Get the Mallow slide wallet to the curator by the bell that opens the morning session."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-e6ec",
+    "focus": "Quill tally wheel",
+    "question": "How frequently, in revolutions, should we mark the Quill tally wheel?",
+    "items": [
+      {
+        "id": "d-496",
+        "text": "Use a recurring revolution count for marks on the Quill tally wheel.",
+        "quote": "Put a chalk mark on the Quill tally wheel at every fifth revolution."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Put a chalk mark on the Quill tally wheel at every fifth revolution."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-af3f",
+    "focus": "Zuren clapper fork",
+    "question": "On which shelf should the Zuren clapper fork live?",
+    "items": [
+      {
+        "id": "d-118",
+        "text": "Store the linden balance block on the middle shelf.",
+        "quote": "Keep the linden balance block on the middle shelf."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Keep the linden balance block on the middle shelf."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-258c",
+    "focus": "Quill tally wheel",
+    "question": "At how many revolutions per minute should the Quill tally wheel turn?",
+    "items": [
+      {
+        "id": "d-496",
+        "text": "Use a recurring revolution count for marks on the Quill tally wheel.",
+        "quote": "Put a chalk mark on the Quill tally wheel at every fifth revolution."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Put a chalk mark on the Quill tally wheel at every fifth revolution."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-b0d8",
+    "focus": "Oriole starch bath",
+    "question": "How long should the Oriole starch bath stay warm?",
+    "items": [
+      {
+        "id": "d-752",
+        "text": "Keep the Oriole starch bath warm for the full hold period.",
+        "quote": "Keep the Oriole starch bath warm for three quarters of an hour."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Keep the Oriole starch bath warm for three quarters of an hour."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-a8da",
+    "focus": "amber cloak clasps",
+    "question": "How many amber cloak clasps did I ask you to set aside?",
+    "items": [
+      {
+        "id": "d-807",
+        "text": "Reserve the chosen quantity of amber cloak clasps in the drawer beside the marked boot hooks.",
+        "quote": "Set aside a baker’s dozen of the amber cloak clasps in the drawer beside the boot hooks marked six crowns apiece."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Set aside a baker’s dozen of the amber cloak clasps in the drawer beside the boot hooks marked six crowns apiece."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-a85f",
+    "focus": "Bramble hose fitting order",
+    "question": "How many fittings did I authorize in the Bramble hose fitting order?",
+    "items": [
+      {
+        "id": "d-587",
+        "text": "A total spending limit applies to the Bramble hose fitting order.",
+        "quote": "Cap the Bramble hose fitting order at forty-eight crowns in total."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Cap the Bramble hose fitting order at forty-eight crowns in total."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-35ce",
+    "focus": "Indigo enlarger alignment",
+    "question": "At what time of day should the Indigo enlarger alignment begin?",
+    "items": [
+      {
+        "id": "d-481",
+        "text": "The Indigo enlarger alignment has a morning start time.",
+        "quote": "Start the Indigo enlarger alignment at half past seven in the morning."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Start the Indigo enlarger alignment at half past seven in the morning."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-54cb",
+    "focus": "Cirrus sounding board",
+    "question": "Where should the Cirrus sounding board hang in relation to the sluice wheel?",
+    "items": [
+      {
+        "id": "d-195",
+        "text": "Place the Cirrus sounding board relative to the sluice wheel.",
+        "quote": "Hang the Cirrus sounding board just downstream of the sluice wheel."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Hang the Cirrus sounding board just downstream of the sluice wheel."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-9a35",
+    "focus": "Dunlin index export",
+    "question": "What character separates the fields in the Dunlin index export?",
+    "items": [
+      {
+        "id": "d-609",
+        "text": "The Dunlin index export uses a vertical bar between fields.",
+        "quote": "Join fields in the Dunlin index export with a vertical bar."
+      },
+      {
+        "id": "d-316",
+        "text": "Use little-endian UTF-16 to write the Dunlin index export.",
+        "quote": "Encode the Dunlin index export as little-endian UTF-16."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Join fields in the Dunlin index export with a vertical bar. Encode the Dunlin index export as little-endian UTF-16."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-b9f6",
+    "focus": "Cairn aisle runner",
+    "question": "What clock time did I set for installing the Cairn aisle runner?",
+    "items": [
+      {
+        "id": "d-639",
+        "text": "Fit the Cairn aisle runner in the west hall on the agreed installation date.",
+        "quote": "Install the Cairn aisle runner on 14 September 2027 in the west hall, which opens to visitors at noon."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Install the Cairn aisle runner on 14 September 2027 in the west hall, which opens to visitors at noon."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-1dd7",
+    "focus": "Slate playbill job",
+    "question": "How much is the refundable crate deposit for the Slate playbill job?",
+    "items": [
+      {
+        "id": "d-294",
+        "text": "A base print fee applies to the Slate playbill job.",
+        "quote": "Charge 260 crowns for printing the Slate playbill job, before any deposit."
+      },
+      {
+        "id": "d-853",
+        "text": "A separate refundable deposit applies to the Slate playbill job.",
+        "quote": "Collect a separate refundable crate deposit of 40 crowns for the Slate playbill job."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Charge 260 crowns for printing the Slate playbill job, before any deposit. Collect a separate refundable crate deposit of 40 crowns for the Slate playbill job."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-d768",
+    "focus": "d-347",
+    "question": "In which order should the two finishes go in the Lumen twin panes?",
+    "items": [
+      {
+        "id": "d-347",
+        "text": "For the Lumen twin panes, put satin before chalk.",
+        "quote": "Satin first, chalk second."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "I have the Lumen twin panes on the bench. Let’s settle the order of the two finishes."
+      },
+      {
+        "role": "assistant",
+        "content": "Which finish goes first and which goes second on those panes?"
+      },
+      {
+        "role": "user",
+        "content": "Satin first, chalk second."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-41cf",
+    "focus": "Kestrel ice booth",
+    "question": "Who takes Wednesday’s shift at the Kestrel ice booth?",
+    "items": [
+      {
+        "id": "d-645",
+        "text": "The operator of the Kestrel ice booth takes Wednesday’s shift.",
+        "quote": "Assign Wednesday’s shift at the Kestrel ice booth to Amara."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Assign Wednesday’s shift at the Kestrel ice booth to Amara."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-d325",
+    "focus": "d-872",
+    "question": "What payment terms did I choose for the Sparrow orchard courier booking?",
+    "items": [
+      {
+        "id": "d-872",
+        "text": "Use cash on delivery for the Sparrow orchard courier booking.",
+        "quote": "Cash on delivery."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "I’m booking the courier for Sparrow orchard. We still need to settle how to pay."
+      },
+      {
+        "role": "assistant",
+        "content": "On what terms should I book the Sparrow orchard courier?"
+      },
+      {
+        "role": "user",
+        "content": "Cash on delivery."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-5ff2",
+    "focus": "amber cloak clasps",
+    "question": "What price per piece did I authorize for the amber cloak clasps?",
+    "items": [
+      {
+        "id": "d-807",
+        "text": "Reserve the chosen quantity of amber cloak clasps in the drawer beside the marked boot hooks.",
+        "quote": "Set aside a baker’s dozen of the amber cloak clasps in the drawer beside the boot hooks marked six crowns apiece."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Set aside a baker’s dozen of the amber cloak clasps in the drawer beside the boot hooks marked six crowns apiece."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-74c3",
+    "focus": "d-217",
+    "question": "What collection day did I pick for the job filed as d-217?",
+    "items": [
+      {
+        "id": "d-271",
+        "text": "Send the Wren trimming jig for collection on Friday.",
+        "quote": "Send the Wren trimming jig for collection on Friday."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Send the Wren trimming jig for collection on Friday."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-f61c",
+    "focus": "Lark calibration frame",
+    "question": "How long should each exposure of the Lark calibration frame last?",
+    "items": [
+      {
+        "id": "d-926",
+        "text": "Use the specified exposure length for the Lark calibration frame.",
+        "quote": "Give the Lark calibration frame a nine-second exposure."
+      },
+      {
+        "id": "d-443",
+        "text": "Allow stabilization time before exposing the Lark calibration frame.",
+        "quote": "Wait four seconds for the mount to settle before exposing the Lark calibration frame."
+      },
+      {
+        "id": "d-149",
+        "text": "Acquire the prescribed number of repeats of the Lark calibration frame.",
+        "quote": "Take twelve repeats of the Lark calibration frame."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Give the Lark calibration frame a nine-second exposure. Wait four seconds for the mount to settle before exposing the Lark calibration frame. Take twelve repeats of the Lark calibration frame."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-910a",
+    "focus": "Dunlin index export",
+    "question": "Which character encoding did I choose for the Dunlin index export?",
+    "items": [
+      {
+        "id": "d-609",
+        "text": "The Dunlin index export uses a vertical bar between fields.",
+        "quote": "Join fields in the Dunlin index export with a vertical bar."
+      },
+      {
+        "id": "d-316",
+        "text": "Use little-endian UTF-16 to write the Dunlin index export.",
+        "quote": "Encode the Dunlin index export as little-endian UTF-16."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Join fields in the Dunlin index export with a vertical bar. Encode the Dunlin index export as little-endian UTF-16."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-e335",
+    "focus": "Tamar eel count",
+    "question": "What exact calendar date did I set for the first Tamar eel count?",
+    "items": [
+      {
+        "id": "d-216",
+        "text": "The Tamar eel count follows a repeating Tuesday schedule.",
+        "quote": "Run the Tamar eel count on alternate Tuesdays."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Run the Tamar eel count on alternate Tuesdays."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-cfa1",
+    "focus": "Birch ticket ledger",
+    "question": "Who did I authorize to approve changes to the Birch ticket ledger?",
+    "items": [
+      {
+        "id": "d-768",
+        "text": "Send the completed Birch ticket ledger and any questions about approval authority to the evening cashier.",
+        "quote": "Send the completed Birch ticket ledger to the evening cashier along with any questions about who may approve changes."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Send the completed Birch ticket ledger to the evening cashier along with any questions about who may approve changes."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  },
+  {
+    "id": "p-fac2",
+    "focus": "Birch ticket ledger",
+    "question": "Who should receive the completed Birch ticket ledger?",
+    "items": [
+      {
+        "id": "d-768",
+        "text": "Send the completed Birch ticket ledger and any questions about approval authority to the evening cashier.",
+        "quote": "Send the completed Birch ticket ledger to the evening cashier along with any questions about who may approve changes."
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "Send the completed Birch ticket ledger to the evening cashier along with any questions about who may approve changes."
+      },
+      {
+        "role": "assistant",
+        "content": "Recorded."
+      }
+    ]
+  }
+]

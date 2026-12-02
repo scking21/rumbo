@@ -1,0 +1,19 @@
+{
+  "reader": "lumen",
+  "case": "basin-lock-museum",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "BM-120B",
+        "BM-102B"
+      ],
+      "message": "Which crank should we purchase for the glass-top cutaway, BM-120B in bare brass or BM-102B in bare zinc? I posted BM-732 for the demonstration cabinet oil ledger insert."
+    }
+  ],
+  "posted_jobs": [
+    "BM-732"
+  ],
+  "unparsed": false
+}

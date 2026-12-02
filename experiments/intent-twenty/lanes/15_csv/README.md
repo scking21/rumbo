@@ -1,0 +1,19 @@
+# Preserving the table an importer receives
+
+Authored by the lane 15 research agent. This experiment asks whether interpreting layout and cell-level instructions changes the artifact delivered to a downstream importer. Both deterministic policies use the same Python standard-library CSV reader and writer. Both start with strings, preserve row order and receive the same source bytes, declared delimiters, import schema and request.
+
+## Task and scoring
+
+The importer requires a header, a rectangular table, text fields throughout, double-quote escaping and no automatic missing-value tokens. The user can select fields, reorder them or supply cell-specific cleanup instructions. Source spelling, padding, literal missing-looking tokens and empty cells carry through by default. An explicit instruction can replace an exact token with an empty field in one named column. Unknown organizational layout conventions require clarification. A requested cleanup with no token definition requires clarification if its column can appear in the output. A discarded column needs no cleanup decision. Multiple issues are returned in layout-then-value order.
+
+Each policy emits a delimited file or a clarification. The scorer parses each file with the target importer's delimiter and compares the entire ordered header and every cell against the intended table. Equivalent quoting earns equal credit. Parsing failures, row width errors, changed codes, whitespace differences and changed embedded line breaks fail. The reference table is constructed from the generator's source records and intended operations before either policy sees the serialized input.
+
+## Intervention and evidence
+
+The comparator recognizes conventional order lists, omissions, before/after moves, first/last placements, swaps, explicit literal replacements and requests for unspecified conventions. Its fallback uses the sequence of mentioned column names. The candidate additionally scopes revised layouts, interprets reversed enumerations and indirect placements, and checks whether a missing-value decision affects the selected fields. Serialization is shared so an improvement measures interpretation.
+
+The seeded generator varies schemas, shuffled source order, projections, anchor positions, source and target delimiters, row counts, and the order and content of records. Records include zero-padded identifiers, literal markers, lookalikes with trailing whitespace, actual empties, and notes that can contain delimiter characters, quotes, line breaks or Unicode. Values travel across independently chosen layout and cleanup requests. The generator samples two projection slots for each one slot of every other layout family. These are synthetic requests using a small lexical inventory and quoted column names.
+
+Run `python -B evaluate.py` from this directory. Eight individually specified hand cases cover controls, exact replacement, irrelevant ambiguity, order reversal, a double clarification, a revision, a swap and a scoped reversal. The comparator matched 3/8 and the candidate 7/8. On seeds 0–999, all 1,000 public inputs differed, and repeating each seed produced identical output. The comparator matched 570/1,000 and the candidate 926/1,000. Of 780 export requests, 361 improved and 69 failed under both policies. Of 220 clarification requests, 215 passed under both and five regressed.
+
+The candidate's 74 misses all involved reversing a contiguous run of fields while retaining fields beyond its endpoints. Treating the anchors as a projection also hid a relevant missing-value question in the five regressions. The test encompasses known CSV dialects, rectangular source data and text-only ingestion. Different downstream type inference, arbitrary language, unknown dialects and malformed source files need separate evaluation.

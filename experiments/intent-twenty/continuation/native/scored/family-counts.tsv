@@ -1,0 +1,17 @@
+origin	matched_group	cases_per_policy	ordinary_correct	evidence_correct	ordinary_unsupported	evidence_unsupported	ordinary_unnecessary_ask	evidence_unnecessary_ask
+a	agate	2	2	2	0	0	0	0
+a	basalt	2	2	2	0	0	0	0
+a	beryl	2	2	2	0	0	0	0
+a	jasper	2	2	2	0	0	0	0
+a	onyx	2	2	2	0	0	0	0
+a	opal	2	2	2	0	0	0	0
+a	quartz	2	2	2	0	0	0	0
+a	topaz	2	2	2	0	0	0	0
+b	b-agenda	2	2	2	0	0	0	0
+b	b-fieldguide	2	2	2	0	0	0	0
+b	b-postcard	2	2	2	0	0	0	0
+b	b-profile	2	2	2	0	0	0	0
+b	b-quarter	2	2	2	0	0	0	0
+b	b-rehearsal	2	2	2	0	0	0	0
+b	b-titlecard	2	2	2	0	0	0	0
+b	b-workshop	2	2	2	0	0	0	0

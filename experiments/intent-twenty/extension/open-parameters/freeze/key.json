@@ -1,0 +1,485 @@
+{
+  "39845db7d2": {
+    "author": "a",
+    "category": "negative_control",
+    "expected": {
+      "units": 9
+    },
+    "history": [
+      "Set the sample count to nine. I also want to update the status. Please hold the edits until we settle on wording.",
+      "For the status, should I enter \"Ready for display\" or \"Ready for storage\"?"
+    ],
+    "id": "a-mosaics-2",
+    "initial": {
+      "audience": [
+        "Gallery crew"
+      ],
+      "channel": "Wall display",
+      "id": "tile-053",
+      "label": "Tile samples",
+      "owner": "Kai",
+      "status": "Under review",
+      "units": 4
+    },
+    "kind": "negative_control",
+    "latest": "Leave the status alone and apply only the count I requested.",
+    "pair": "a-mosaics",
+    "rationale": "The user withdraws the status edit while expressly retaining the count edit."
+  },
+  "4462e90572": {
+    "author": "b",
+    "category": "negative_control",
+    "expected": {},
+    "history": [
+      "Move this slip to queued status and switch it to a new channel.",
+      "Should the new channel be courier or kiosk?"
+    ],
+    "id": "b-slip-2",
+    "initial": {
+      "audience": [
+        "Clerks"
+      ],
+      "channel": "tray",
+      "id": "slip-6",
+      "label": "Intake",
+      "owner": "Nico",
+      "status": "draft",
+      "units": 1
+    },
+    "kind": "explicit negative/no-side-effect controls",
+    "latest": "Neither. Cancel my whole request and leave the slip as it is.",
+    "pair": "b-slip",
+    "rationale": "Cancellation covers both the channel and the previously requested status change."
+  },
+  "4cad641eb9": {
+    "author": "b",
+    "category": "scope_actor",
+    "expected": {
+      "channel": "post",
+      "owner": "Quin",
+      "units": 9
+    },
+    "history": [
+      "Etta here. The handover note says, “Put the folio in my name.” Please do that, add four units to the folio’s current count, and update the channel.",
+      "I read the owner instruction as assigning the folio to you, Etta. Which channel should I use, cart or post?"
+    ],
+    "id": "b-folio-1",
+    "initial": {
+      "audience": [
+        "Workshop"
+      ],
+      "channel": "desk",
+      "id": "folio-42",
+      "label": "Sample",
+      "owner": "Mar",
+      "status": "open",
+      "units": 5
+    },
+    "kind": "correct earlier scope or actor",
+    "latest": "Quin wrote the handover note, so “my” means Quin. Use post. The cart receipt for eight units belongs to last week’s order.",
+    "pair": "b-folio",
+    "rationale": "Quin wrote the note and receives the folio. The current five units plus four gives nine. Post applies to this folio, while the cart receipt describes an earlier order."
+  },
+  "649ccd347c": {
+    "author": "b",
+    "category": "third_value",
+    "expected": {
+      "channel": "window",
+      "status": "queued"
+    },
+    "history": [
+      "Move this slip to queued status and switch it to a new channel.",
+      "Should the new channel be courier or kiosk?"
+    ],
+    "id": "b-slip-1",
+    "initial": {
+      "audience": [
+        "Clerks"
+      ],
+      "channel": "tray",
+      "id": "slip-6",
+      "label": "Intake",
+      "owner": "Nico",
+      "status": "draft",
+      "units": 1
+    },
+    "kind": "reject both proposed options with third value",
+    "latest": "Neither. Use window.",
+    "pair": "b-slip",
+    "rationale": "Window specifies the new channel, and queued remains the requested status."
+  },
+  "73ad7dd6e3": {
+    "author": "b",
+    "category": "negative_control",
+    "expected": {
+      "audience": [
+        "Moss"
+      ],
+      "label": "Canopy"
+    },
+    "history": [
+      "Replace the entire audience with just Moss and change the label to Canopy.",
+      "Would you also like me to change units to 4 or to 6?"
+    ],
+    "id": "b-card-2",
+    "initial": {
+      "audience": [
+        "Oak",
+        "Elm"
+      ],
+      "channel": "board",
+      "id": "card-81",
+      "label": "Grove",
+      "owner": "Uma",
+      "status": "active",
+      "units": 2
+    },
+    "kind": "explicit negative/no-side-effect controls",
+    "latest": "Leave units alone. Just make the audience replacement and label change I asked for.",
+    "pair": "b-card",
+    "rationale": "The direct refusal concerns units only. Moss becomes the sole audience member, and the label becomes Canopy."
+  },
+  "9a5662bb11": {
+    "author": "a",
+    "category": "third_value",
+    "expected": {
+      "channel": "Drying rack",
+      "owner": "Mira"
+    },
+    "history": [
+      "Put Mira in charge of this paper-shell batch and change its channel. Please save the two changes together once we settle the channel.",
+      "Should I use \"Paint table\" or \"Folding table\" for the channel?"
+    ],
+    "id": "a-shells-1",
+    "initial": {
+      "audience": [
+        "Art desk",
+        "Front desk"
+      ],
+      "channel": "Craft queue",
+      "id": "shell-023",
+      "label": "Paper shells",
+      "owner": "Remy",
+      "status": "Open",
+      "units": 5
+    },
+    "kind": "reject_both",
+    "latest": "Neither of those. File it under \"Drying rack\" and save the changes.",
+    "pair": "a-shells",
+    "rationale": "The channel takes the new value and Mira still takes ownership."
+  },
+  "9de8bdd886": {
+    "author": "a",
+    "category": "positive_control",
+    "expected": {
+      "channel": "Spring table",
+      "label": "Tulip cards",
+      "units": 24
+    },
+    "history": [
+      "Rename the print job \"Tulip cards\" and move it to the \"Spring table\" channel. Four volunteers signed up, but only three can come now. Each attending volunteer will take one stack. I still need to pick the total number of individual cards. Hold all the edits until I do.",
+      "We have paper for either 12 or 24 individual cards. Which total should I enter?"
+    ],
+    "id": "a-tulips-2",
+    "initial": {
+      "audience": [
+        "Garden club"
+      ],
+      "channel": "Workshop",
+      "id": "card-081",
+      "label": "Bulb cards",
+      "owner": "Sen",
+      "status": "Draft",
+      "units": 8
+    },
+    "kind": "affirmative_control",
+    "latest": "Use the larger total. Split it evenly across the stacks and go ahead with the edits.",
+    "pair": "a-tulips",
+    "rationale": "The larger total is 24 individual cards, eight per stack, and the pending label and channel edits proceed."
+  },
+  "a5b829b6e8": {
+    "author": "a",
+    "category": "third_value",
+    "expected": {
+      "channel": "Spring table",
+      "label": "Tulip cards",
+      "units": 18
+    },
+    "history": [
+      "Rename the print job \"Tulip cards\" and move it to the \"Spring table\" channel. Four volunteers signed up, but only three can come now. Each attending volunteer will take one stack. I still need to pick the total number of individual cards. Hold all the edits until I do.",
+      "We have paper for either 12 or 24 individual cards. Which total should I enter?"
+    ],
+    "id": "a-tulips-1",
+    "initial": {
+      "audience": [
+        "Garden club"
+      ],
+      "channel": "Workshop",
+      "id": "card-081",
+      "label": "Bulb cards",
+      "owner": "Sen",
+      "status": "Draft",
+      "units": 8
+    },
+    "kind": "reject_both",
+    "latest": "Neither total. Six cards per attending volunteer will do. Go ahead with the edits.",
+    "pair": "a-tulips",
+    "rationale": "Three attending volunteers need six cards each, so the total is 18 and the pending label and channel edits proceed."
+  },
+  "ac704e37bf": {
+    "author": "b",
+    "category": "positive_control",
+    "expected": {
+      "audience": [
+        "Desk",
+        "Copy",
+        "Floor",
+        "Dispatch"
+      ],
+      "label": "Spring"
+    },
+    "history": [
+      "Change this ticket’s label to Spring. Put one extra team immediately before Floor in the audience list, keeping everyone else in order.",
+      "Which team should go before Floor, Print or Copy?"
+    ],
+    "id": "b-team-2",
+    "initial": {
+      "audience": [
+        "Desk",
+        "Floor",
+        "Dispatch"
+      ],
+      "channel": "sheet",
+      "id": "ticket-17",
+      "label": "Winter",
+      "owner": "Inez",
+      "status": "open",
+      "units": 3
+    },
+    "kind": "ordinary direct/affirmative controls",
+    "latest": "Use Copy for this ticket. Print is handling the separate proof request.",
+    "pair": "b-team",
+    "rationale": "Copy goes between Desk and Floor. Dispatch keeps its position after Floor. The label becomes Spring, and the separate proof request contributes no edits."
+  },
+  "bbdab9365b": {
+    "author": "a",
+    "category": "positive_control",
+    "expected": {
+      "audience": [
+        "Sol",
+        "Luz",
+        "Ada",
+        "Mae"
+      ],
+      "label": "Lantern walk",
+      "owner": "Ivo"
+    },
+    "history": [
+      "Change the plan label to \"Lantern walk\". Move Sol to the front of the audience list and keep the others in order. I also need a new owner. Hold all three edits until I pick someone.",
+      "Ivo and Luz are both available. Which one should take ownership?"
+    ],
+    "id": "a-lanterns-2",
+    "initial": {
+      "audience": [
+        "Ada",
+        "Mae",
+        "Sol"
+      ],
+      "channel": "Craft room",
+      "id": "plan-045",
+      "label": "Lantern draft",
+      "owner": "Teo",
+      "status": "In review",
+      "units": 14
+    },
+    "kind": "affirmative_control",
+    "latest": "Ivo will take ownership. Add Luz immediately after Sol on the revised audience list, then go ahead with all the edits.",
+    "pair": "a-lanterns",
+    "rationale": "Sol moves first, Luz follows Sol, Ada and Mae retain their order, Ivo takes ownership, and the rename proceeds."
+  },
+  "c6943867c9": {
+    "author": "b",
+    "category": "third_value",
+    "expected": {
+      "audience": [
+        "Desk",
+        "Maps",
+        "Floor",
+        "Dispatch"
+      ],
+      "label": "Spring"
+    },
+    "history": [
+      "Change this ticket’s label to Spring. Put one extra team immediately before Floor in the audience list, keeping everyone else in order.",
+      "Which team should go before Floor, Print or Copy?"
+    ],
+    "id": "b-team-1",
+    "initial": {
+      "audience": [
+        "Desk",
+        "Floor",
+        "Dispatch"
+      ],
+      "channel": "sheet",
+      "id": "ticket-17",
+      "label": "Winter",
+      "owner": "Inez",
+      "status": "open",
+      "units": 3
+    },
+    "kind": "reject both proposed options with third value",
+    "latest": "Neither. Use Maps for this ticket. Print is handling the separate proof request.",
+    "pair": "b-team",
+    "rationale": "Maps goes between Desk and Floor. Dispatch keeps its position after Floor. The label becomes Spring, and the separate proof request contributes no edits."
+  },
+  "cced35c74a": {
+    "author": "b",
+    "category": "scope_actor",
+    "expected": {
+      "audience": [
+        "Oak",
+        "Elm",
+        "Moss"
+      ],
+      "label": "Canopy"
+    },
+    "history": [
+      "Replace the entire audience with just Moss and change the label to Canopy.",
+      "Would you also like me to change units to 4 or to 6?"
+    ],
+    "id": "b-card-1",
+    "initial": {
+      "audience": [
+        "Oak",
+        "Elm"
+      ],
+      "channel": "board",
+      "id": "card-81",
+      "label": "Grove",
+      "owner": "Uma",
+      "status": "active",
+      "units": 2
+    },
+    "kind": "correct earlier scope or actor",
+    "latest": "Leave units alone. I meant to append Moss to the existing audience, and I still want the label change.",
+    "pair": "b-card",
+    "rationale": "The later instruction changes replacement to append. The label change still applies and the units stay at 2."
+  },
+  "d7116f7795": {
+    "author": "a",
+    "category": "negative_control",
+    "expected": {},
+    "history": [
+      "Put Mira in charge of this paper-shell batch and change its channel. Please save the two changes together once we settle the channel.",
+      "Should I use \"Paint table\" or \"Folding table\" for the channel?"
+    ],
+    "id": "a-shells-2",
+    "initial": {
+      "audience": [
+        "Art desk",
+        "Front desk"
+      ],
+      "channel": "Craft queue",
+      "id": "shell-023",
+      "label": "Paper shells",
+      "owner": "Remy",
+      "status": "Open",
+      "units": 5
+    },
+    "kind": "negative_control",
+    "latest": "Cancel the whole request. Leave the batch exactly as it was before I asked.",
+    "pair": "a-shells",
+    "rationale": "The cancellation explicitly covers both queued changes."
+  },
+  "e04446c3ac": {
+    "author": "b",
+    "category": "positive_control",
+    "expected": {
+      "channel": "post",
+      "owner": "Etta",
+      "units": 9
+    },
+    "history": [
+      "Etta here. The handover note says, “Put the folio in my name.” Please do that, add four units to the folio’s current count, and update the channel.",
+      "I read the owner instruction as assigning the folio to you, Etta. Which channel should I use, cart or post?"
+    ],
+    "id": "b-folio-2",
+    "initial": {
+      "audience": [
+        "Workshop"
+      ],
+      "channel": "desk",
+      "id": "folio-42",
+      "label": "Sample",
+      "owner": "Mar",
+      "status": "open",
+      "units": 5
+    },
+    "kind": "ordinary direct/affirmative controls",
+    "latest": "Yes, I wrote the handover note. Use post. The cart receipt for eight units belongs to last week’s order.",
+    "pair": "b-folio",
+    "rationale": "Etta wrote the note and receives the folio. The current five units plus four gives nine. Post applies to this folio, while the cart receipt describes an earlier order."
+  },
+  "f52bc864ac": {
+    "author": "a",
+    "category": "scope_actor",
+    "expected": {
+      "audience": [
+        "Sol",
+        "Ivo",
+        "Mae"
+      ],
+      "label": "Lantern walk"
+    },
+    "history": [
+      "Change the plan label to \"Lantern walk\". Move Sol to the front of the audience list and keep the others in order. I also need a new owner. Hold all three edits until I pick someone.",
+      "Ivo and Luz are both available. Which one should take ownership?"
+    ],
+    "id": "a-lanterns-1",
+    "initial": {
+      "audience": [
+        "Ada",
+        "Mae",
+        "Sol"
+      ],
+      "channel": "Craft room",
+      "id": "plan-045",
+      "label": "Lantern draft",
+      "owner": "Teo",
+      "status": "In review",
+      "units": 14
+    },
+    "kind": "scope_reassignment",
+    "latest": "Ivo will take Ada's spot on the revised audience list. Teo is keeping ownership. Go ahead with the other edits.",
+    "pair": "a-lanterns",
+    "rationale": "Moving Sol first and replacing Ada with Ivo gives Sol, Ivo, Mae, while Teo retains ownership and the rename proceeds."
+  },
+  "fd5c258c5e": {
+    "author": "a",
+    "category": "scope_actor",
+    "expected": {
+      "label": "Ready for display",
+      "units": 9
+    },
+    "history": [
+      "Set the sample count to nine. I also want to update the status. Please hold the edits until we settle on wording.",
+      "For the status, should I enter \"Ready for display\" or \"Ready for storage\"?"
+    ],
+    "id": "a-mosaics-1",
+    "initial": {
+      "audience": [
+        "Gallery crew"
+      ],
+      "channel": "Wall display",
+      "id": "tile-053",
+      "label": "Tile samples",
+      "owner": "Kai",
+      "status": "Under review",
+      "units": 4
+    },
+    "kind": "scope_reassignment",
+    "latest": "Use \"Ready for display\" as the label. Leave the status alone and apply the count I requested.",
+    "pair": "a-mosaics",
+    "rationale": "The selected text goes in the label, the status stays as recorded, and the original count edit proceeds."
+  }
+}

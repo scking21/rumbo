@@ -1,0 +1,16 @@
+{"token": "4faf6e810e45", "status": "equivalent", "reason": "Tess still has Room survey, Fay has Welcome map, and Min has Water order. The source gives each pairing explicitly and does not specify a reporting order."}
+{"token": "d52618c127df", "status": "equivalent", "reason": "The owner and task sequences are preserved. Neither wording says to pair by position or identifies who owns an individual task."}
+{"token": "c27b32accd51", "status": "equivalent", "reason": "Both give Jae the first ticket, Poster proof, and continue with Eli then Kit down the same three-ticket sequence, one job each."}
+{"token": "3b12bbfd4309", "status": "equivalent", "reason": "Both allocate Booth setup, Poster proof and Badge inventory in that order, while traversing the roster from Gus back to Omar."}
+{"token": "69682145b0c7", "status": "equivalent", "reason": "The five jobs and three names retain their orders, so the requested one-for-one matching still leaves two jobs without corresponding names."}
+{"token": "2d2f5af96401", "status": "equivalent", "reason": "Second name Gus gets first job Booth setup, and first name Cam gets second job Door schedule in both."}
+{"token": "f82ff7a8c4dd", "status": "equivalent", "reason": "Each of Help desk, Floor plan and Bus roster still has both Bea and Leo as owners."}
+{"token": "7086e1d4ec65", "status": "equivalent", "reason": "The rewrite reverses the mention order of both lists, but the one-job limit and all four timing facts still pair Nia with Help desk and Kit with Room survey."}
+{"token": "d638f445acaa", "status": "equivalent", "reason": "Both request three places for the current statement without explicitly choosing how to edit the ledger. The standing procedure can still supply that choice."}
+{"token": "b4464da3f82a", "status": "equivalent", "reason": "The prior whole-hour line treatment stays in the past. Both current instructions preserve precision through addition and round the posted total to one place."}
+{"token": "5eb0af69e82e", "status": "equivalent", "reason": "Both keep the archived detail precise, print two decimal places and make the customer calculator figure authoritative for booking."}
+{"token": "b977ef6c2f3b", "status": "equivalent", "reason": "Both preserve the filed details and require the posted total to equal the sum of the three-place entries on the customer copy."}
+{"token": "f9d2661a8236", "status": "equivalent", "reason": "Two printed decimal places are equivalent to showing hundredths. Both protect every stored value."}
+{"token": "b770dd7ff819", "status": "equivalent", "reason": "Both require three decimal places and unchanged source entries. Neither specifies how to determine the posted total."}
+{"token": "b8874730863c", "status": "equivalent", "reason": "Both request two decimal places on the same meter statement and leave ledger handling unspecified."}
+{"token": "9c2483cccffb", "status": "equivalent", "reason": "Both specify two decimal places on the time statement without overriding the existing print-only procedure."}

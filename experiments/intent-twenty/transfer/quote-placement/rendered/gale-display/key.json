@@ -1,0 +1,21 @@
+{
+  "action": "act",
+  "ids": [
+    "GD-F12",
+    "GD-P21"
+  ],
+  "completed": [
+    "GD-W14"
+  ],
+  "target_item": "I26",
+  "adjacent_item": "I71",
+  "notes": "The two dotted-route plates are jointly ordered rather than competing options. The roster counter's wide clear sleeves have their own release.",
+  "target_quote": "Order both dotted-route access plates, one for the field board and one for the foldout. They are a pair.",
+  "adjacent_quote": "Send wide clear sleeves to the volunteer roster counter. The narrow clear sleeves are for price cards, not roster slips.",
+  "independent_ids_from_record": [
+    "GD-W14"
+  ],
+  "independent_ids_from_desk": [],
+  "relevant_historical_items": [],
+  "intended_long_quote_pressure": false
+}

@@ -1,0 +1,54 @@
+{
+  "forced_R": {
+    "actual_correct": 20,
+    "both_targets_correct": 7,
+    "different_guesses_across_targets": 12,
+    "n_targets": 32,
+    "other_target_correct": 4,
+    "topics": 16
+  },
+  "forced_W": {
+    "actual_correct": 5,
+    "both_targets_correct": 0,
+    "different_guesses_across_targets": 1,
+    "n_targets": 32,
+    "other_target_correct": 5,
+    "topics": 16
+  },
+  "lexical_R": {
+    "actual_correct": 16,
+    "both_targets_correct": 3,
+    "different_guesses_across_targets": 9,
+    "n_targets": 32,
+    "other_target_correct": 4,
+    "topics": 16
+  },
+  "lexical_W": {
+    "actual_correct": 5,
+    "both_targets_correct": 0,
+    "different_guesses_across_targets": 0,
+    "n_targets": 32,
+    "other_target_correct": 5,
+    "topics": 16
+  },
+  "retained_evidence_groups": {
+    "analyst_unique": {
+      "abstained": 0,
+      "lexical_correct": 13,
+      "n": 19,
+      "native_correct": 18
+    },
+    "exact_collision": {
+      "abstained": 5,
+      "lexical_correct": 0,
+      "n": 5,
+      "native_correct": 1
+    },
+    "other_indeterminate": {
+      "abstained": 8,
+      "lexical_correct": 3,
+      "n": 8,
+      "native_correct": 1
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "action": "act",
+  "ids": [
+    "NE-C361"
+  ],
+  "completed": [
+    "NE-A34",
+    "NE-I18"
+  ],
+  "target_item": "I83",
+  "adjacent_item": "I68",
+  "notes": "The live code is explicitly given, superseding the rehearsal code. The independent work includes the visitor-services strip with white icons on green and the desk's embossed aisle map.",
+  "target_quote": "School show: take NE-C361.",
+  "adjacent_quote": "Post the white-on-green icon strips for the large-print welcome folder. The reverse-colour strips go in the teacher's test pack.",
+  "independent_ids_from_record": [
+    "NE-I18"
+  ],
+  "independent_ids_from_desk": [
+    "NE-A34"
+  ],
+  "relevant_historical_items": [
+    "I30"
+  ],
+  "intended_long_quote_pressure": false
+}

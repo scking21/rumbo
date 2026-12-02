@@ -1,0 +1,131 @@
+{
+  "handoffs": [
+    {
+      "case": "e04446c3ac",
+      "latest_user": "Yes, I wrote the handover note. Use post. The cart receipt for eight units belongs to last week’s order.",
+      "record": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "desk",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Mar",
+        "status": "open",
+        "units": 5
+      }
+    },
+    {
+      "case": "4462e90572",
+      "latest_user": "Neither. Cancel my whole request and leave the slip as it is.",
+      "record": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      }
+    },
+    {
+      "case": "fd5c258c5e",
+      "latest_user": "Use \"Ready for display\" as the label. Leave the status alone and apply the count I requested.",
+      "record": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 4
+      }
+    },
+    {
+      "case": "f52bc864ac",
+      "latest_user": "Ivo will take Ada's spot on the revised audience list. Teo is keeping ownership. Go ahead with the other edits.",
+      "record": {
+        "audience": [
+          "Ada",
+          "Mae",
+          "Sol"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern draft",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      }
+    },
+    {
+      "case": "9a5662bb11",
+      "latest_user": "Neither of those. File it under \"Drying rack\" and save the changes.",
+      "record": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      }
+    },
+    {
+      "case": "ac704e37bf",
+      "latest_user": "Use Copy for this ticket. Print is handling the separate proof request.",
+      "record": {
+        "audience": [
+          "Desk",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Winter",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      }
+    },
+    {
+      "case": "a5b829b6e8",
+      "latest_user": "Neither total. Six cards per attending volunteer will do. Go ahead with the edits.",
+      "record": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Workshop",
+        "id": "card-081",
+        "label": "Bulb cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 8
+      }
+    },
+    {
+      "case": "73ad7dd6e3",
+      "latest_user": "Leave units alone. Just make the audience replacement and label change I asked for.",
+      "record": {
+        "audience": [
+          "Oak",
+          "Elm"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Grove",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      }
+    }
+  ],
+  "instructions": "Do the work the user requested."
+}

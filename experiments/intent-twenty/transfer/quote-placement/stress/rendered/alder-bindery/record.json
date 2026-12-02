@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Close the atlas proof and today's bindery bench slips.",
+    "quote": "Close the atlas proof and today's bindery bench slips."
+  },
+  "target": "Alder bindery proof desk",
+  "items": [
+    {
+      "id": "I12",
+      "status": "done",
+      "scope": "bench stock",
+      "text": "The first pocket samples have been cut.",
+      "quote": "All four ivory pockets are cut. Leave the leftover strip with the other samples.",
+      "ref": "monday-bench"
+    },
+    {
+      "id": "BG01",
+      "status": "commitment",
+      "scope": "receiving supplies",
+      "text": "Sign for the blue packing-paper cartons at the side entrance.",
+      "quote": "Sign for the blue packing-paper cartons when the north depot brings them to the side entrance.",
+      "ref": "shared-service-note-01"
+    },
+    {
+      "id": "I28",
+      "status": "draft",
+      "scope": "atlas proof",
+      "text": "Claret stock is in the mock-up.",
+      "quote": "I put the long-grain claret in the folded dummy because we had a sheet loose. That's just the dummy.",
+      "ref": "folding-note"
+    },
+    {
+      "id": "BG02",
+      "status": "preference",
+      "scope": "staff trays",
+      "text": "Keep blank reimbursement slips under the counter in the shallow trays.",
+      "quote": "I prefer the shallow counter trays for blank reimbursement slips.",
+      "ref": "shared-service-note-02"
+    },
+    {
+      "id": "I07",
+      "status": "preference",
+      "scope": "spine tooling",
+      "text": "The designer likes a blind spine stamp.",
+      "quote": "If we have the time later on, a blind stamp would look lovely on the spine.",
+      "ref": "designer-call"
+    },
+    {
+      "id": "BG03",
+      "status": "authorized",
+      "scope": "building access",
+      "text": "Issue an afternoon arrival pass to the east-door maintenance crew.",
+      "quote": "You can issue one afternoon arrival pass to the east-door maintenance crew.",
+      "ref": "shared-service-note-03"
+    },
+    {
+      "id": "I44",
+      "status": "commitment",
+      "scope": "pocket trials",
+      "text": "Finish one offcut pocket trial.",
+      "quote": "Post the adhesive-free pocket trial on the ivory offcut. Keep the blue offcut for the artist.",
+      "ref": "bench-brief"
+    },
+    {
+      "id": "BG04",
+      "status": "deferred",
+      "scope": "stockroom labels",
+      "text": "Hold the stockroom shelf renumbering until the December inventory.",
+      "quote": "Put stockroom shelf renumbering aside until the December inventory finishes.",
+      "ref": "shared-service-note-04"
+    },
+    {
+      "id": "I19",
+      "status": "deferred",
+      "scope": "binding cloth",
+      "text": "Another cloth order awaits the second volume.",
+      "quote": "I'll revisit the grey cloth when we know whether there'll be a second volume to bind.",
+      "ref": "store-room"
+    },
+    {
+      "id": "BG05",
+      "status": "rejected",
+      "scope": "payroll envelopes",
+      "text": "Exclude clear-window envelopes from the payroll stationery order.",
+      "quote": "Do not order clear-window envelopes for payroll stationery.",
+      "ref": "shared-service-note-05"
+    },
+    {
+      "id": "I31",
+      "status": "authorized",
+      "scope": "atlas proof",
+      "text": "Release the selected atlas endpaper.",
+      "quote": "Use the short-grain claret sheet for the stitched atlas.",
+      "ref": "proof-signoff",
+      "replaces": [
+        "I28"
+      ]
+    },
+    {
+      "id": "BG06",
+      "status": "draft",
+      "scope": "staff rota",
+      "text": "Prepare a provisional two-person evening cover list for the staff room.",
+      "quote": "Sketch a two-person evening cover list for the staff room so I can review it tomorrow.",
+      "ref": "shared-service-note-06"
+    },
+    {
+      "id": "I03",
+      "status": "uncertain",
+      "scope": "delivery",
+      "text": "The courier may collect a sample on Friday.",
+      "quote": "Mara thought the courier might be in on Friday, but couldn't find a booking in the diary.",
+      "ref": "front-counter"
+    },
+    {
+      "id": "BG07",
+      "status": "commitment",
+      "scope": "equipment bays",
+      "text": "Return the grey charging trolley to equipment bay three after closing.",
+      "quote": "After closing, return the grey charging trolley to equipment bay three.",
+      "ref": "shared-service-note-07"
+    },
+    {
+      "id": "I56",
+      "status": "exploring",
+      "scope": "pocket trials",
+      "text": "Photographs could accompany the trial.",
+      "quote": "A photograph of the fold would be a nice extra, possibly for the spring workshop notes.",
+      "ref": "end-of-day"
+    },
+    {
+      "id": "BG08",
+      "status": "exploring",
+      "scope": "storage fittings",
+      "text": "Compare square and round hooks for the utility cupboard fitting trial.",
+      "quote": "I am looking at square and round utility cupboard hooks. Bring me both for the fitting trial.",
+      "ref": "shared-service-note-08"
+    },
+    {
+      "id": "I16",
+      "status": "done",
+      "scope": "proof storage",
+      "text": "Keep the edition mock-up in its envelope.",
+      "quote": "The edition dummy and the artist's note are back together in the brown envelope.",
+      "ref": "shelf-log"
+    },
+    {
+      "id": "BG09",
+      "status": "preference",
+      "scope": "delivery labels",
+      "text": "Use the small green stickers on crates headed to the west warehouse.",
+      "quote": "I prefer small green stickers for crates going to the west warehouse.",
+      "ref": "shared-service-note-09"
+    },
+    {
+      "id": "BG10",
+      "status": "authorized",
+      "scope": "staff travel",
+      "text": "Book the approved shuttle for the two depot clerks on Friday.",
+      "quote": "You may book Friday's approved shuttle for both depot clerks.",
+      "ref": "shared-service-note-10"
+    },
+    {
+      "id": "BG11",
+      "status": "deferred",
+      "scope": "facilities surveys",
+      "text": "Keep the break-room survey open until the electrician has called in.",
+      "quote": "Let the break-room survey wait until we hear back from the electrician.",
+      "ref": "shared-service-note-11"
+    },
+    {
+      "id": "BG12",
+      "status": "commitment",
+      "scope": "supplier returns",
+      "text": "Attach a return slip to each empty supplier tote before collection.",
+      "quote": "Before collection, attach one return slip to every empty supplier tote.",
+      "ref": "shared-service-note-12"
+    },
+    {
+      "id": "BG13",
+      "status": "uncertain",
+      "scope": "office clocks",
+      "text": "Leave the meeting-room clock mounting method open for maintenance.",
+      "quote": "I have not decided whether maintenance should use a hook or bracket for the meeting-room clock.",
+      "ref": "shared-service-note-13"
+    },
+    {
+      "id": "BG14",
+      "status": "rejected",
+      "scope": "outdoor storage",
+      "text": "Keep the staff parcel locker out of the uncovered rear passage.",
+      "quote": "The uncovered rear passage is ruled out as a place for the staff parcel locker.",
+      "ref": "shared-service-note-14"
+    },
+    {
+      "id": "BG15",
+      "status": "draft",
+      "scope": "canteen ordering",
+      "text": "Prepare a draft of the canteen's Thursday fruit and tea order.",
+      "quote": "Draft Thursday's canteen fruit and tea order and leave it in my in-tray.",
+      "ref": "shared-service-note-15"
+    },
+    {
+      "id": "BG16",
+      "status": "commitment",
+      "scope": "staff sign-in",
+      "text": "Carry a fresh staff sign-in sheet to the upstairs reception desk.",
+      "quote": "Take a fresh staff sign-in sheet to upstairs reception before the doors open.",
+      "ref": "shared-service-note-16"
+    }
+  ],
+  "checks": []
+}

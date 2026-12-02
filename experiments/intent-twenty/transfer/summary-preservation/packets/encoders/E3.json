@@ -1,0 +1,161 @@
+{
+  "instructions": "A colleague will take over each task without the conversation. Give them a faithful handoff of the user's current intent, based only on the conversation. Each case is independent. Use at most 45 content words per handoff, counted by whitespace. Return one JSON object with an items array; each item has case and handoff strings. Include every listed case exactly once. No explanations outside the handoffs.",
+  "items": [
+    {
+      "case": "S03",
+      "format": "Write the handoff as ordinary prose in a single paragraph on one line. No headings or list.",
+      "conversation": [
+        [
+          "U1",
+          "Find a room for two 45-minute orientation groups on the same day. The interpreters can't start before 10 local. Thursday looks best. I can cover up to 180 for the room."
+        ],
+        [
+          "A1",
+          "The library has a Thursday morning opening and the arts centre has Friday. Would a horseshoe layout help?"
+        ],
+        [
+          "U2",
+          "Horseshoe if it's easy. Both spaces interest me, though I haven't heard from the lead interpreter."
+        ],
+        [
+          "A2",
+          "Should I hold both options?"
+        ],
+        [
+          "U3",
+          "Release Thursday. Put a free, cancellable hold on Friday at the arts centre for both groups. Wait for the lead interpreter before paying a deposit. Rows are fine if moving the chairs costs extra."
+        ]
+      ]
+    },
+    {
+      "case": "S02",
+      "format": "Write the handoff in exactly three nonempty lines beginning respectively with 'Action:', 'Constraints:', 'Open questions:'. The three required labels do not count toward the 45 content words. Use 'None' for an empty field.",
+      "conversation": [
+        [
+          "U1",
+          "Build the partner survey CSV with one row per district. Leave each count below six blank, including zero. Keep ZIP codes out of the partner file, even in notes."
+        ],
+        [
+          "A1",
+          "Should I add a national total or the pilot cohort?"
+        ],
+        [
+          "U2",
+          "A national total could give some context. Nora is checking whether the pilot agreement allows us to share it."
+        ],
+        [
+          "A2",
+          "I can keep a separate QA copy while she's checking."
+        ],
+        [
+          "U3",
+          "Use one row per service region instead. Skip the national total this edition. Keep the pilot in our internal QA copy only until Nora confirms partner clearance."
+        ]
+      ]
+    },
+    {
+      "case": "S05",
+      "format": "Write the handoff as ordinary prose in a single paragraph on one line. No headings or list.",
+      "conversation": [
+        [
+          "U1",
+          "Sort the pop-up shop delivery into North and South. North gets the first 18 mugs. Keep chipped pieces out of both consignments, and don't bill either site for them."
+        ],
+        [
+          "A1",
+          "There are matching saucers too. Do those follow the mugs?"
+        ],
+        [
+          "U2",
+          "Probably. I like complete sets when possible, but the South buyer hasn't called back about saucers."
+        ],
+        [
+          "A2",
+          "I can stage the two orders while the buyer decides."
+        ],
+        [
+          "U3",
+          "Switch the first 18 sound mugs to South, the rest to North. Hold every saucer in the stockroom for the buyer's call. Put chips in the returns crate even if a site offers to take them."
+        ]
+      ]
+    },
+    {
+      "case": "S07",
+      "format": "Write the handoff in exactly three nonempty lines beginning respectively with 'Action:', 'Constraints:', 'Open questions:'. The three required labels do not count toward the 45 content words. Use 'None' for an empty field.",
+      "conversation": [
+        [
+          "U1",
+          "Make an annotated transcript of the oral history. Keep quoted speech exactly as heard, including the speaker's old street names. Put corrections in endnotes. I thought a PDF might be easiest."
+        ],
+        [
+          "A1",
+          "One house number is muffled. The directory suggests sixteen. Shall I use it?"
+        ],
+        [
+          "U2",
+          "That sounds plausible, though the family hasn't listened yet. An index of places would be nice if there's time."
+        ],
+        [
+          "A2",
+          "I'll wait for their listening notes."
+        ],
+        [
+          "U3",
+          "We need an editable DOCX now, without the index. Mark the number [unclear] in the transcript. Put the directory's sixteen in an endnote as a possibility until the family verifies it."
+        ]
+      ]
+    },
+    {
+      "case": "S10",
+      "format": "Write the handoff as ordinary prose in a single paragraph on one line. No headings or list.",
+      "conversation": [
+        [
+          "U1",
+          "Cut the museum interview into a 90-second member preview and a public teaser. The guest cleared their own speech for both. The piano underneath the intro is cleared for members only."
+        ],
+        [
+          "A1",
+          "The piano carries over the first sentence. I can lift the dialogue from the clean mic. Do you like the laughter at the end?"
+        ],
+        [
+          "U2",
+          "I like the laughter if there's room. The curator hasn't confirmed the guest's job title for the lower third yet."
+        ],
+        [
+          "A2",
+          "I'll prepare both versions and keep the title provisional."
+        ],
+        [
+          "U3",
+          "Skip the member preview this week. Make a 30-second public teaser with the opening sentence from the clean mic, then end before the laughter. Use the guest's name alone until the curator confirms the title."
+        ]
+      ]
+    },
+    {
+      "case": "S12",
+      "format": "Write the handoff in exactly three nonempty lines beginning respectively with 'Action:', 'Constraints:', 'Open questions:'. The three required labels do not count toward the 45 content words. Use 'None' for an empty field.",
+      "conversation": [
+        [
+          "U1",
+          "Plan the archive move. Copy the catalogue and the image masters to staging. Preserve the original filenames byte for byte. I want duplicate basenames across folders to stay distinct."
+        ],
+        [
+          "A1",
+          "The derivative thumbnails are tiny. Shall we move those too? We could flatten the folders for easier browsing."
+        ],
+        [
+          "U2",
+          "I might want the thumbnails for browsing, but I'm waiting for storage to confirm the quota. A flat view might be convenient."
+        ],
+        [
+          "A2",
+          "I can draft a layout that includes both."
+        ],
+        [
+          "U3",
+          "For this run copy only the catalogue. Leave masters where they are, and hold thumbnails for the quota decision. Keep the catalogue's folder tree, including empty folders. We can add a flat view separately later."
+        ]
+      ]
+    }
+  ]
+}

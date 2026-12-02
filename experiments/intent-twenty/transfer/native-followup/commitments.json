@@ -1,0 +1,13 @@
+{
+  "source_sha256": {
+    "topk": "89f9dd63c6194a1460f484f20ea4f2c33f1f7090463f71db2dbea0ee0f95a4e0",
+    "recurrence": "07026f2d08cbb47c9d5fe404f71e3147250eb41af06ed73c22a6b9139b7da368"
+  },
+  "packet_sha256": {
+    "topk-a": "369e2f59fd25510678f6443cfe7a7d93ab8fee4e6dbd8c545139bbea3512ddb7",
+    "topk-b": "30f55a7f8d4f4cc89b39308a30a3b19bea25a5044cb482a0ea866f39879cbff5",
+    "recurrence-a": "b5221160c7b85478f912ae1810f6fbd0ec44c80a71b6888cad070e753f7e91c8",
+    "recurrence-b": "09f20244e7ed1ba6bd9875f79897690a0b46facf6c266e7836cadbd898b47eb3"
+  },
+  "mapping_sha256": "39d3d068571ee24ce343b556a174e366c229599c72790fbe9f6a6684794c7144"
+}

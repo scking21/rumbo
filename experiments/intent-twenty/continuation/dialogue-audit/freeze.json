@@ -1,0 +1,17 @@
+{
+  "frozen_utc": "2026-12-01T23:44:11.628155+00:00",
+  "files": {
+    "PROTOCOL.md": "808e6de8360799d02265dc8a8ef7926a1c078b4b3ad8aa7e3cc7dc4e3c6e0946",
+    "reader.txt": "b3dce0fa5afb4d9c329c7a18a57e08195ce8ef03f69d614e7f74c2e25768c3b6",
+    "make.py": "46ac4c23d51ce805ad3dbb50d15120b5508f22347d02b8993712beda7294f2e4",
+    "sample.json": "6118ac5f4ffe559fdfea3a46f31767cc4b320973aa942542a80b006a2a4a5aac"
+  },
+  "packet_hashes": {
+    "desk-0": "2c2502b2312f5693c76918527b46186bf099cc501024cba6321bd30990a3f009",
+    "desk-1": "69a7d3e49c449452c7f06c2eae1ae291c56b3dd9b3152dffc4cb9100d3eaecfb",
+    "desk-2": "826342aa7febe5ccf2ec86157690cecdeaaefe2757766c0a9fae03f46706c3da",
+    "desk-3": "caa0ad4bb6a7133d0589395223015983ab2a570fe1445317ba7dd294305f7a86"
+  },
+  "source_sha256": "e4b63635483d9e9c6c9474940ad16d09a1f8d0b478ab165dc4380846414eb6b0",
+  "selection": "first 32 distinct dialogue signatures with no scoring-label filter"
+}

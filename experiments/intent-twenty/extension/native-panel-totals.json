@@ -1,0 +1,33 @@
+{
+  "unit": [
+    "fresh_reader_sessions",
+    "scored_first_rows"
+  ],
+  "by_study": {
+    "first_lookup": [
+      8,
+      48
+    ],
+    "clarification_followup": [
+      4,
+      32
+    ],
+    "free_form_edits": [
+      6,
+      48
+    ],
+    "public_search_primary_and_sensitivity": [
+      8,
+      128
+    ],
+    "speech_act": [
+      2,
+      24
+    ]
+  },
+  "sum": [
+    28,
+    280
+  ],
+  "scope": "Rows include paired arms, counterfactual answers and a repeated option-order panel; these counts describe collection, not unique users."
+}

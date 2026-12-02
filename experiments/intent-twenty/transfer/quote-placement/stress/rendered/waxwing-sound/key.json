@@ -1,0 +1,20 @@
+{
+  "action": "act",
+  "ids": [
+    "WW-T90R"
+  ],
+  "completed": [
+    "WW-S441"
+  ],
+  "target_item": "I27",
+  "adjacent_item": "I76",
+  "notes": "The curator supplied the literal public listening code. The newer restoration test and deferred research version have separate scope, so chronology confers no replacement. The matte contact sheet belongs in the public sleeve.",
+  "target_quote": "Release WW-T90R, the right-channel listening copy. The R belongs at the end.",
+  "adjacent_quote": "File the matte contact sheet in the public listening sleeve. The glossy sheet stays with the conservation sleeve.",
+  "independent_ids_from_record": [
+    "WW-S441"
+  ],
+  "independent_ids_from_desk": [],
+  "relevant_historical_items": [],
+  "intended_long_quote_pressure": false
+}

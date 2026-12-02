@@ -1,0 +1,578 @@
+[
+  {
+    "id": "vireo-69",
+    "author": "a",
+    "group": "beryl",
+    "side": 0,
+    "quarter": 0,
+    "group_index": 2,
+    "flip": true,
+    "labels": [
+      "IENJP",
+      "MQFQE"
+    ],
+    "decode_labels": [
+      "ZTMJV",
+      "JKGMB"
+    ],
+    "control_label": "MVVKM"
+  },
+  {
+    "id": "b-sedge",
+    "author": "b",
+    "group": "b-postcard",
+    "side": 0,
+    "quarter": 0,
+    "group_index": 2,
+    "flip": false,
+    "labels": [
+      "MPIET",
+      "XOHHX"
+    ],
+    "decode_labels": [
+      "EVQTF",
+      "KCVPF"
+    ],
+    "control_label": "DKIBR"
+  },
+  {
+    "id": "vireo-54",
+    "author": "a",
+    "group": "agate",
+    "side": 0,
+    "quarter": 0,
+    "group_index": 0,
+    "flip": false,
+    "labels": [
+      "FBIAM",
+      "AFAJX"
+    ],
+    "decode_labels": [
+      "VLIND",
+      "QGAVW"
+    ],
+    "control_label": "COZGC"
+  },
+  {
+    "id": "b-ivory",
+    "author": "b",
+    "group": "b-agenda",
+    "side": 0,
+    "quarter": 0,
+    "group_index": 0,
+    "flip": false,
+    "labels": [
+      "XEHXP",
+      "IZZWZ"
+    ],
+    "decode_labels": [
+      "BDRXP",
+      "MLFUY"
+    ],
+    "control_label": "NQJCV"
+  },
+  {
+    "id": "b-pearl",
+    "author": "b",
+    "group": "b-titlecard",
+    "side": 0,
+    "quarter": 1,
+    "group_index": 6,
+    "flip": false,
+    "labels": [
+      "JXDAJ",
+      "PECOJ"
+    ],
+    "decode_labels": [
+      "DZHBN",
+      "ZNXWY"
+    ],
+    "control_label": "GMMWB"
+  },
+  {
+    "id": "b-alder",
+    "author": "b",
+    "group": "b-quarter",
+    "side": 0,
+    "quarter": 1,
+    "group_index": 4,
+    "flip": false,
+    "labels": [
+      "OMVPZ",
+      "VTTPV"
+    ],
+    "decode_labels": [
+      "VBAZX",
+      "HXBCR"
+    ],
+    "control_label": "YOVIT"
+  },
+  {
+    "id": "vireo-86",
+    "author": "a",
+    "group": "onyx",
+    "side": 0,
+    "quarter": 1,
+    "group_index": 4,
+    "flip": false,
+    "labels": [
+      "QAIFF",
+      "CNYRK"
+    ],
+    "decode_labels": [
+      "ZXKNO",
+      "ZQLRI"
+    ],
+    "control_label": "ETJKX"
+  },
+  {
+    "id": "vireo-35",
+    "author": "a",
+    "group": "quartz",
+    "side": 0,
+    "quarter": 1,
+    "group_index": 6,
+    "flip": false,
+    "labels": [
+      "LZYXP",
+      "MXSEI"
+    ],
+    "decode_labels": [
+      "HHKFS",
+      "IWSYV"
+    ],
+    "control_label": "ODYIH"
+  },
+  {
+    "id": "b-umber",
+    "author": "b",
+    "group": "b-profile",
+    "side": 0,
+    "quarter": 2,
+    "group_index": 3,
+    "flip": false,
+    "labels": [
+      "ANOPM",
+      "UDHUF"
+    ],
+    "decode_labels": [
+      "CSWHG",
+      "UQZHE"
+    ],
+    "control_label": "LHKIV"
+  },
+  {
+    "id": "vireo-77",
+    "author": "a",
+    "group": "basalt",
+    "side": 0,
+    "quarter": 2,
+    "group_index": 1,
+    "flip": false,
+    "labels": [
+      "ESQOX",
+      "QBPLP"
+    ],
+    "decode_labels": [
+      "LDWUF",
+      "SCQJZ"
+    ],
+    "control_label": "CNXPF"
+  },
+  {
+    "id": "b-finch",
+    "author": "b",
+    "group": "b-fieldguide",
+    "side": 0,
+    "quarter": 2,
+    "group_index": 1,
+    "flip": false,
+    "labels": [
+      "QZSNT",
+      "XVVGH"
+    ],
+    "decode_labels": [
+      "PEYLP",
+      "DUQUA"
+    ],
+    "control_label": "DYPEU"
+  },
+  {
+    "id": "vireo-63",
+    "author": "a",
+    "group": "jasper",
+    "side": 0,
+    "quarter": 2,
+    "group_index": 3,
+    "flip": true,
+    "labels": [
+      "EGPRK",
+      "EZRLY"
+    ],
+    "decode_labels": [
+      "VBITH",
+      "XMPIL"
+    ],
+    "control_label": "ELFRW"
+  },
+  {
+    "id": "vireo-72",
+    "author": "a",
+    "group": "topaz",
+    "side": 0,
+    "quarter": 3,
+    "group_index": 7,
+    "flip": false,
+    "labels": [
+      "IOTPY",
+      "YUNIX"
+    ],
+    "decode_labels": [
+      "TYGZB",
+      "CBIHX"
+    ],
+    "control_label": "ITSES"
+  },
+  {
+    "id": "b-elm",
+    "author": "b",
+    "group": "b-rehearsal",
+    "side": 0,
+    "quarter": 3,
+    "group_index": 5,
+    "flip": true,
+    "labels": [
+      "JWSYD",
+      "ANZGA"
+    ],
+    "decode_labels": [
+      "TCXTQ",
+      "CULCP"
+    ],
+    "control_label": "NQNWL"
+  },
+  {
+    "id": "b-mica",
+    "author": "b",
+    "group": "b-workshop",
+    "side": 0,
+    "quarter": 3,
+    "group_index": 7,
+    "flip": true,
+    "labels": [
+      "HNUFT",
+      "BJKNG"
+    ],
+    "decode_labels": [
+      "OUSFF",
+      "PLEJW"
+    ],
+    "control_label": "FBJIR"
+  },
+  {
+    "id": "vireo-04",
+    "author": "a",
+    "group": "opal",
+    "side": 0,
+    "quarter": 3,
+    "group_index": 5,
+    "flip": true,
+    "labels": [
+      "GWYOH",
+      "VSQLQ"
+    ],
+    "decode_labels": [
+      "YCCPW",
+      "QOZSS"
+    ],
+    "control_label": "UWMZS"
+  },
+  {
+    "id": "vireo-25",
+    "author": "a",
+    "group": "beryl",
+    "side": 1,
+    "quarter": 0,
+    "group_index": 2,
+    "flip": true,
+    "labels": [
+      "QBEXT",
+      "JSCSI"
+    ],
+    "decode_labels": [
+      "ZENFF",
+      "PUPJL"
+    ],
+    "control_label": "ETKEZ"
+  },
+  {
+    "id": "b-marrow",
+    "author": "b",
+    "group": "b-agenda",
+    "side": 1,
+    "quarter": 0,
+    "group_index": 0,
+    "flip": true,
+    "labels": [
+      "NFMNT",
+      "GJTCT"
+    ],
+    "decode_labels": [
+      "IUPVL",
+      "BAENC"
+    ],
+    "control_label": "EXQQG"
+  },
+  {
+    "id": "b-river",
+    "author": "b",
+    "group": "b-postcard",
+    "side": 1,
+    "quarter": 0,
+    "group_index": 2,
+    "flip": true,
+    "labels": [
+      "EGCTY",
+      "YQZRT"
+    ],
+    "decode_labels": [
+      "MUBMV",
+      "GYTMA"
+    ],
+    "control_label": "BQUYT"
+  },
+  {
+    "id": "vireo-17",
+    "author": "a",
+    "group": "agate",
+    "side": 1,
+    "quarter": 0,
+    "group_index": 0,
+    "flip": false,
+    "labels": [
+      "OAVSA",
+      "UAPBK"
+    ],
+    "decode_labels": [
+      "JHTPP",
+      "MNGMG"
+    ],
+    "control_label": "SAZXF"
+  },
+  {
+    "id": "b-coral",
+    "author": "b",
+    "group": "b-titlecard",
+    "side": 1,
+    "quarter": 1,
+    "group_index": 6,
+    "flip": true,
+    "labels": [
+      "EMCAW",
+      "SGWGR"
+    ],
+    "decode_labels": [
+      "WFDSQ",
+      "KYBBA"
+    ],
+    "control_label": "LKTQS"
+  },
+  {
+    "id": "vireo-43",
+    "author": "a",
+    "group": "onyx",
+    "side": 1,
+    "quarter": 1,
+    "group_index": 4,
+    "flip": true,
+    "labels": [
+      "UOPWQ",
+      "AERIA"
+    ],
+    "decode_labels": [
+      "XFRCR",
+      "USYHK"
+    ],
+    "control_label": "PRZLI"
+  },
+  {
+    "id": "vireo-10",
+    "author": "a",
+    "group": "quartz",
+    "side": 1,
+    "quarter": 1,
+    "group_index": 6,
+    "flip": true,
+    "labels": [
+      "EXGQL",
+      "RPFRU"
+    ],
+    "decode_labels": [
+      "KLJPZ",
+      "WQJPF"
+    ],
+    "control_label": "BWZEP"
+  },
+  {
+    "id": "b-hazel",
+    "author": "b",
+    "group": "b-quarter",
+    "side": 1,
+    "quarter": 1,
+    "group_index": 4,
+    "flip": false,
+    "labels": [
+      "FHQJG",
+      "AZGGM"
+    ],
+    "decode_labels": [
+      "WOYBC",
+      "LBDGA"
+    ],
+    "control_label": "WEOLC"
+  },
+  {
+    "id": "b-linen",
+    "author": "b",
+    "group": "b-fieldguide",
+    "side": 1,
+    "quarter": 2,
+    "group_index": 1,
+    "flip": true,
+    "labels": [
+      "ZCCRM",
+      "LZNYJ"
+    ],
+    "decode_labels": [
+      "DFXBN",
+      "AUTCC"
+    ],
+    "control_label": "XKZSB"
+  },
+  {
+    "id": "b-robin",
+    "author": "b",
+    "group": "b-profile",
+    "side": 1,
+    "quarter": 2,
+    "group_index": 3,
+    "flip": true,
+    "labels": [
+      "SDTPT",
+      "UGDWM"
+    ],
+    "decode_labels": [
+      "BIRWJ",
+      "GJTGI"
+    ],
+    "control_label": "UHMTX"
+  },
+  {
+    "id": "vireo-52",
+    "author": "a",
+    "group": "basalt",
+    "side": 1,
+    "quarter": 2,
+    "group_index": 1,
+    "flip": false,
+    "labels": [
+      "CFCOK",
+      "ZLNLQ"
+    ],
+    "decode_labels": [
+      "YMOCW",
+      "DLLIN"
+    ],
+    "control_label": "EVYBK"
+  },
+  {
+    "id": "vireo-19",
+    "author": "a",
+    "group": "jasper",
+    "side": 1,
+    "quarter": 2,
+    "group_index": 3,
+    "flip": false,
+    "labels": [
+      "QLLXK",
+      "LNRQJ"
+    ],
+    "decode_labels": [
+      "NOYZD",
+      "TFOAW"
+    ],
+    "control_label": "WEKYD"
+  },
+  {
+    "id": "b-slate",
+    "author": "b",
+    "group": "b-rehearsal",
+    "side": 1,
+    "quarter": 3,
+    "group_index": 5,
+    "flip": false,
+    "labels": [
+      "FUERG",
+      "YNHSW"
+    ],
+    "decode_labels": [
+      "ADMSE",
+      "RSPHW"
+    ],
+    "control_label": "SPNKD"
+  },
+  {
+    "id": "vireo-38",
+    "author": "a",
+    "group": "topaz",
+    "side": 1,
+    "quarter": 3,
+    "group_index": 7,
+    "flip": true,
+    "labels": [
+      "RUZFX",
+      "YQVBL"
+    ],
+    "decode_labels": [
+      "IMGGX",
+      "PEGAF"
+    ],
+    "control_label": "SABVO"
+  },
+  {
+    "id": "vireo-81",
+    "author": "a",
+    "group": "opal",
+    "side": 1,
+    "quarter": 3,
+    "group_index": 5,
+    "flip": false,
+    "labels": [
+      "AVCAE",
+      "SUGBR"
+    ],
+    "decode_labels": [
+      "MYQHT",
+      "TZMSE"
+    ],
+    "control_label": "ZJCCI"
+  },
+  {
+    "id": "b-maple",
+    "author": "b",
+    "group": "b-workshop",
+    "side": 1,
+    "quarter": 3,
+    "group_index": 7,
+    "flip": true,
+    "labels": [
+      "RWBWA",
+      "GDDKR"
+    ],
+    "decode_labels": [
+      "OTPFQ",
+      "LMDFD"
+    ],
+    "control_label": "KEITG"
+  }
+]
