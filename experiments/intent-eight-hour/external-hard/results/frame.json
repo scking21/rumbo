@@ -1,0 +1,79 @@
+{
+  "population": {
+    "raw_test_turns": 5571,
+    "raw_test_dialogues": 771,
+    "excluded_dialogues": 392,
+    "excluded_turns": 2987,
+    "remaining_dialogues": 379,
+    "remaining_turns": 2584,
+    "nonempty_turns_with_history": 2205,
+    "eligible_dialogues_with_history": 379,
+    "article_groups": 342,
+    "articles_with_multiple_fresh_dialogues": 37
+  },
+  "selection": {
+    "exact_across": {
+      "before_earlier_frames": {
+        "edges": 0,
+        "dialogues": 0,
+        "same_section_edges": 0,
+        "cross_section_edges": 0
+      },
+      "after_earlier_frames": {
+        "edges": 0,
+        "dialogues": 0,
+        "same_section_edges": 0,
+        "cross_section_edges": 0
+      },
+      "selected": {
+        "edges": 0,
+        "dialogues": 0,
+        "same_section_edges": 0,
+        "cross_section_edges": 0
+      },
+      "decisions": 0
+    },
+    "exact_within": {
+      "before_earlier_frames": {
+        "edges": 6,
+        "dialogues": 3,
+        "same_section_edges": 6,
+        "cross_section_edges": 0
+      },
+      "after_earlier_frames": {
+        "edges": 6,
+        "dialogues": 3,
+        "same_section_edges": 6,
+        "cross_section_edges": 0
+      },
+      "selected": {
+        "edges": 3,
+        "dialogues": 3,
+        "same_section_edges": 3,
+        "cross_section_edges": 0
+      },
+      "decisions": 6
+    },
+    "similar_across": {
+      "before_earlier_frames": {
+        "edges": 4,
+        "dialogues": 8,
+        "same_section_edges": 0,
+        "cross_section_edges": 4
+      },
+      "after_earlier_frames": {
+        "edges": 4,
+        "dialogues": 8,
+        "same_section_edges": 0,
+        "cross_section_edges": 4
+      },
+      "selected": {
+        "edges": 4,
+        "dialogues": 8,
+        "same_section_edges": 0,
+        "cross_section_edges": 4
+      },
+      "decisions": 8
+    }
+  }
+}
