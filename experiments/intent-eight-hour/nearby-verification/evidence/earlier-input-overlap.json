@@ -1,0 +1,85 @@
+{
+  "current_unique_inputs": 12409,
+  "earlier_unique_inputs": 6032,
+  "exact_previously_evaluated_unique_inputs": 314,
+  "overlapping_instances": {
+    "calibration": {
+      "matched": {
+        "authored": {
+          "A": 4,
+          "B": 6,
+          "unit": 4
+        },
+        "clean": {
+          "A": 13,
+          "B": 15,
+          "unit": 4
+        },
+        "control": {
+          "A": 4,
+          "B": 6,
+          "unit": 4
+        }
+      },
+      "sorted": {
+        "authored": {
+          "A": 5,
+          "B": 4,
+          "unit": 5
+        },
+        "clean": {
+          "A": 14,
+          "B": 16,
+          "unit": 5
+        },
+        "control": {
+          "A": 1,
+          "B": 8,
+          "unit": 5
+        }
+      }
+    },
+    "test": {
+      "matched": {
+        "authored": {
+          "A": 22,
+          "B": 21,
+          "unit": 20
+        },
+        "clean": {
+          "A": 63,
+          "B": 67,
+          "unit": 20
+        },
+        "control": {
+          "A": 22,
+          "B": 21,
+          "unit": 20
+        }
+      },
+      "sorted": {
+        "authored": {
+          "A": 30,
+          "B": 29,
+          "unit": 20
+        },
+        "clean": {
+          "A": 65,
+          "B": 71,
+          "unit": 20
+        },
+        "control": {
+          "A": 22,
+          "B": 33,
+          "unit": 20
+        }
+      }
+    }
+  },
+  "unchanged_input_model_parity": {
+    "compared": 314,
+    "maximum_absolute_margin_difference": 4.9981689009825914e-08,
+    "same_character_offsets": 314,
+    "same_token_length": 314
+  }
+}

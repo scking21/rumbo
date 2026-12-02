@@ -1,0 +1,19 @@
+{
+  "configuration": {
+    "onnxruntime": "1.23.2",
+    "panel_sha256": "7ad5f1c2a11f1dbcdfdb5a4bdb5ae71ac7aa467fb196aef6b91ccdbf0e60b987",
+    "policy_sha256": "8213c74f819c500f4d4bc4f2b98860f4d153988381c86b3dc882271c309a83c1",
+    "reader_code_sha256": "f620c3ed4c4ab706c87efae8a9dfea005bf69d2c69d8a401128674d0ca582c34",
+    "runner_sha256": "16865408ad2da33b63b6248de0f9131d51367241321565ba549b29ef5984fbe6",
+    "seal": "3ad9b8ebdb79984b20e339c7b52d2845b64384ae",
+    "tokenizer_sha256": "fb35154b5c214e4235de078bfd0890777e06bce973689112c1d06a9157ed0288",
+    "tokenizers": "0.22.1",
+    "weights_sha256": "204a84036a76ec7dafad3a4613f9425316b0308d77ad88326795fef6eb64b718"
+  },
+  "cpu_seconds": 3836.358595214987,
+  "first_call_utc": "2026-12-02T12:00:13.299+00:00",
+  "last_call_end_utc": "2026-12-02T12:33:14.096+00:00",
+  "predictions_sha256": "fb477ef37c8db6c2bb4dd86ca0cc9277d8493bdbca2de541628e856594668b53",
+  "unique_calls": 12409,
+  "wall_seconds": 1939.181581825338
+}
