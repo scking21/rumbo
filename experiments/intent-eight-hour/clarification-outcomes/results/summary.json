@@ -1,0 +1,175 @@
+{
+  "choices_sha256": "3fa3677e826c6c237d31b543b65c826f79a96400dc599c2725cbc083e35742ae",
+  "structural_topics": 36,
+  "matched_topics": 33,
+  "matched_facets": 127,
+  "topics_with_missing_official_scores": {
+    "174": [
+      {
+        "facet": "F0309",
+        "absent_actual_scores": [
+          "no_question",
+          "learned_answer",
+          "learned_no_answer",
+          "bm25_answer",
+          "bm25_no_answer",
+          "generic_answer",
+          "generic_no_answer"
+        ]
+      }
+    ],
+    "190": [
+      {
+        "facet": "F0376",
+        "absent_actual_scores": [
+          "no_question",
+          "learned_answer",
+          "learned_no_answer",
+          "bm25_answer",
+          "bm25_no_answer",
+          "generic_answer",
+          "generic_no_answer"
+        ]
+      }
+    ],
+    "195": [
+      {
+        "facet": "F0393",
+        "absent_actual_scores": [
+          "no_question",
+          "learned_answer",
+          "learned_no_answer",
+          "bm25_answer",
+          "bm25_no_answer",
+          "generic_answer",
+          "generic_no_answer"
+        ]
+      }
+    ]
+  },
+  "equal_topic_mean": {
+    "no_question": 0.1494289533949412,
+    "learned_answer": 0.16884719566541573,
+    "learned_no_answer": 0.10958735919466882,
+    "bm25_answer": 0.19906867798594952,
+    "bm25_no_answer": 0.10393280770430328,
+    "generic_answer": 0.20735683776779995,
+    "generic_no_answer": 0.11110251105621267,
+    "stopping": 0.16674160046257028,
+    "facet_oracle": 0.3845398195452985
+  },
+  "equal_facet_mean": {
+    "no_question": 0.1465996451828249,
+    "learned_answer": 0.16723614353095106,
+    "learned_no_answer": 0.10838743194346359,
+    "bm25_answer": 0.19619281123127358,
+    "bm25_no_answer": 0.10026846210379194,
+    "generic_answer": 0.20307401378026907,
+    "generic_no_answer": 0.11164463142994231,
+    "stopping": 0.16504765087917467,
+    "facet_oracle": 0.3819723279275979
+  },
+  "paired_comparisons": {
+    "learned_answer_minus_generic_answer": {
+      "mean_difference": -0.0385096421023842,
+      "paired_topic_bootstrap_95": [
+        -0.09480271294907205,
+        0.017170929642232213
+      ],
+      "topic_gains": 7,
+      "topic_losses": 16,
+      "topic_ties": 10
+    },
+    "learned_answer_minus_bm25_answer": {
+      "mean_difference": -0.030221482320533778,
+      "paired_topic_bootstrap_95": [
+        -0.0710972607295842,
+        0.011206077330396929
+      ],
+      "topic_gains": 9,
+      "topic_losses": 14,
+      "topic_ties": 10
+    },
+    "learned_answer_minus_no_question": {
+      "mean_difference": 0.019418242270474544,
+      "paired_topic_bootstrap_95": [
+        -0.014755550422654954,
+        0.05847202219664302
+      ],
+      "topic_gains": 14,
+      "topic_losses": 10,
+      "topic_ties": 9
+    },
+    "learned_answer_minus_learned_no_answer": {
+      "mean_difference": 0.059259836470746924,
+      "paired_topic_bootstrap_95": [
+        0.015333417001651308,
+        0.10632527905345925
+      ],
+      "topic_gains": 13,
+      "topic_losses": 3,
+      "topic_ties": 17
+    },
+    "stopping_minus_no_question": {
+      "mean_difference": 0.01731264706762908,
+      "paired_topic_bootstrap_95": [
+        -0.016564532559918105,
+        0.05615996752177735
+      ],
+      "topic_gains": 12,
+      "topic_losses": 10,
+      "topic_ties": 11
+    },
+    "bm25_answer_minus_no_question": {
+      "mean_difference": 0.049639724591008315,
+      "paired_topic_bootstrap_95": [
+        0.0041608893694810335,
+        0.09671447599364541
+      ],
+      "topic_gains": 19,
+      "topic_losses": 7,
+      "topic_ties": 7
+    },
+    "generic_answer_minus_no_question": {
+      "mean_difference": 0.05792788437285875,
+      "paired_topic_bootstrap_95": [
+        0.002344518113143494,
+        0.11495355625181221
+      ],
+      "topic_gains": 16,
+      "topic_losses": 8,
+      "topic_ties": 9
+    },
+    "generic_answer_minus_generic_no_answer": {
+      "mean_difference": 0.09625432671158728,
+      "paired_topic_bootstrap_95": [
+        0.0490700688783934,
+        0.14808945719678895
+      ],
+      "topic_gains": 18,
+      "topic_losses": 3,
+      "topic_ties": 12
+    },
+    "bm25_answer_minus_bm25_no_answer": {
+      "mean_difference": 0.09513587028164623,
+      "paired_topic_bootstrap_95": [
+        0.04643238388417018,
+        0.14471063915736457
+      ],
+      "topic_gains": 20,
+      "topic_losses": 4,
+      "topic_ties": 9
+    }
+  },
+  "selector_agreement": {
+    "learned_equals_generic": 3,
+    "learned_equals_bm25": 4,
+    "generic_equals_bm25": 2,
+    "stopping_asked": 30
+  },
+  "answer_overlap": {
+    "eligible": 124,
+    "at_least_half": 57,
+    "no_residual_words": 3
+  }
+}
