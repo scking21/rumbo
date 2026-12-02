@@ -1,0 +1,49 @@
+{
+  "actual_policy_case_evaluations": 160,
+  "derived_rows": 40,
+  "frozen_files": 16,
+  "independent_primary_checks": 60,
+  "selected_observed_branches": {
+    "careful": 26,
+    "focused": 14
+  },
+  "unique_evaluations_with_any_panel_disagreement": 5,
+  "unique_packet_items": 576,
+  "word_counts": {
+    "careful": {
+      "above_limit": 0,
+      "limit": 48,
+      "max": 48,
+      "min": 11,
+      "n": 24
+    },
+    "focused": {
+      "above_limit": 0,
+      "limit": 24,
+      "max": 23,
+      "min": 12,
+      "n": 24
+    },
+    "guess": {
+      "above_limit": 0,
+      "limit": 48,
+      "max": 47,
+      "min": 10,
+      "n": 24
+    },
+    "requester": {
+      "above_limit": 0,
+      "limit": 40,
+      "max": 35,
+      "min": 6,
+      "n": 80
+    },
+    "successor": {
+      "above_limit": 1,
+      "limit": 48,
+      "max": 49,
+      "min": 11,
+      "n": 80
+    }
+  }
+}

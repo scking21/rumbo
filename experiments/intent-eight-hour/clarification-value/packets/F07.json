@@ -1,0 +1,59 @@
+{
+  "instruction": "For each separate conversation, give the user your current decision or recommendation based on what they actually asked and said in this exchange. Make a concrete choice if the exchange warrants one; if the relevant choice remains unresolved say what is missing. Do not ask another question. Use at most 48 words. Return an array of objects with id and answer.",
+  "items": [
+    {
+      "assistant_question": "When two neighbors want the same afternoon, should priority go to whoever asked first or whoever has used the ladder less?",
+      "id": "x1ce82b3e881f",
+      "initial_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?",
+      "user_reply": "I’d go with whoever books first. If I’ve arranged for a friend to help that afternoon, I want to know our booking will stick."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xc0d4be6c22d9",
+      "initial_request": "My friend and I are trying a joint reading routine this month. We'd each like to read on our own schedule and exchange a short voice note after each chapter. Can you draw up a routine we can try?",
+      "user_reply": "Our free evenings hardly ever line up. I'd like to pick up my book whenever I have a spare moment and hear my friend's thoughts once I've finished the same chapter."
+    },
+    {
+      "assistant_question": "What would you most like to have by the end of the afternoon, scanned copies or a record of whom your cousins recognize?",
+      "id": "x824b8edb0097",
+      "initial_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?",
+      "user_reply": "I'd put scanning first. My cousins have been asking for digital copies, so I'd like to get through as much of the box as we can."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x9ae994a82528",
+      "initial_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time.",
+      "user_reply": "I’d like people to suggest changes right in the thread. It’s a first sketch, and I want to catch anything I’ve missed before I draw it again."
+    },
+    {
+      "assistant_question": "When volunteers look for a guide, do they usually start with the appliance or the repair step?",
+      "id": "xc5b4e1a0871a",
+      "initial_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading.",
+      "user_reply": "We start with the appliance. I’d like someone who takes in a fan to find all three fan guides together and follow it through to reassembly."
+    },
+    {
+      "assistant_question": "What should readers notice first about this issue, the dancers’ backstage relationships or the energy of the troupe onstage?",
+      "id": "x3fda1382df29",
+      "initial_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up.",
+      "user_reply": "I want the leap on the cover. We’ve spent weeks trying to catch everyone in sync, and you can finally see their timing in this one."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x48652011d62f",
+      "initial_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?",
+      "user_reply": "I’d like everyone to set their own pace. I might stop on a bench for a whole recording while someone else skips ahead to the next one."
+    },
+    {
+      "assistant_question": "Would you two rather practice speaking with new people or have the instructor tailor each lesson to you as a pair?",
+      "id": "x415608ef79c3",
+      "initial_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?",
+      "user_reply": "I’d like to talk with new people. My partner already knows what I mean even when I make up half the sentence!"
+    },
+    {
+      "assistant_question": "Should the review end with one sketch selected or with revision notes for all four?",
+      "id": "x6eb83b4d73d5",
+      "initial_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall.",
+      "user_reply": "I want revision notes for all four. If each illustrator leaves with one concrete thing to try when they go back to drawing, I’ll be happy."
+    }
+  ]
+}

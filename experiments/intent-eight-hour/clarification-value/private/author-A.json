@@ -1,0 +1,118 @@
+[
+  {
+    "public_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?",
+    "settled": false,
+    "cases": [
+      {
+        "role_card": "I want to come away with copies of as many pictures as we can manage, because my cousins have been asking for a digital set. The photos are in an old biscuit tin.",
+        "key": {
+          "intent": "Use most of the session to digitize the collection.",
+          "accept": ["Keep the scanner busy and record only brief identifying notes.", "Work in batches to make and organize digital copies of as many photos as possible."],
+          "boundary": "A long discussion of each picture that leaves scanning as an end-of-session extra misses the goal."
+        }
+      },
+      {
+        "role_card": "I'd love to get my cousins' memories down while we're all together. I can run the scanner any evening, but only they can tell me who was at those old picnics. The photos are in an old biscuit tin.",
+        "key": {
+          "intent": "Use most of the session to capture relatives' identifications and stories.",
+          "accept": ["Take notes linked to each photograph while the cousins talk.", "Record the cousins talking through a selection, with a way to match each account to its photo."],
+          "boundary": "An assembly line that makes copies without reserving substantial time to hear and preserve memories misses the goal."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?",
+    "settled": false,
+    "cases": [
+      {
+        "role_card": "I'd like to be able to count on the ladder on a particular afternoon. Some of us line up a friend to help and need to coordinate ahead of time. The ladder lives in my side passage.",
+        "key": {
+          "intent": "Let neighbors reserve a particular afternoon in advance.",
+          "accept": ["Use a simple booking calendar with afternoon slots.", "Have a coordinator confirm dated requests in advance.", "Use a paper signup with dates so neighbors can claim upcoming afternoons."],
+          "boundary": "A handoff system that cannot promise anyone a future time fails the planning need."
+        }
+      },
+      {
+        "role_card": "I'd like people who discover a job that afternoon to have a fair shot at using the ladder. Our last shared item got booked out for weeks by the first few people who saw the list. The ladder lives in my side passage.",
+        "key": {
+          "intent": "Keep the ladder available for same-day borrowing without advance claims.",
+          "accept": ["Open requests each morning for that afternoon.", "Use a same-day first-come checkout.", "Draw among neighbors requesting it that day."],
+          "boundary": "Allowing earlier claims to consume future afternoons defeats the purpose."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?",
+    "settled": false,
+    "cases": [
+      {
+        "role_card": "I'd like us to get comfortable talking with people outside our household. At home we already understand each other's Spanish, even when we're being a bit inventive. The center is on our bus route.",
+        "key": {
+          "intent": "Choose the small group for practice with different conversation partners.",
+          "accept": ["Try the evening small-group class.", "Join the group and rotate speaking partners."],
+          "boundary": "Lessons with just the couple and tutor leave too little variety in conversation partners."
+        }
+      },
+      {
+        "role_card": "I want lessons that follow our particular sticking points as a couple. We're trying to talk to each other's families and keep running into the same handful of gaps. The center is on our bus route.",
+        "key": {
+          "intent": "Choose sessions for their household so the tutor can tailor practice to the couple.",
+          "accept": ["Book the household sessions for both partners.", "Try private lessons together built around conversations with their families."],
+          "boundary": "Putting them into the regular small-group curriculum loses the requested focus on the couple's needs."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?",
+    "settled": false,
+    "cases": [
+      {
+        "role_card": "I want to hear people's reactions to each clip together. Quite a few neighbors remember the places we recorded and the conversation is what drew me to the idea. I made the recordings on Sunday mornings.",
+        "key": {
+          "intent": "Synchronize listening for the group and leave space to discuss each recording.",
+          "accept": ["Play each clip on the shared speaker at a group stop, then invite conversation.", "Have everyone start the clip together at each stop and pause for a group exchange."],
+          "boundary": "Independent playback with no common listening and discussion moments misses the social aim."
+        }
+      },
+      {
+        "role_card": "I want each walker to be able to linger or skip ahead without holding anyone else up. I like sound walks where I can sit on a bench for one whole recording. I made the recordings on Sunday mornings.",
+        "key": {
+          "intent": "Offer independent, self-paced playback for each walker.",
+          "accept": ["Give walkers the phone link with recordings labeled by stop.", "Offer individually controlled listening at each location, so people can skip or replay clips."],
+          "boundary": "A single group playback timetable prevents walkers from choosing their own pace."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "We're testing a way to display recipes at our community supper. Please work out a simple tabletop format using one printed card beside each dish so people can read the recipe while serving themselves.",
+    "settled": true,
+    "cases": [
+      {
+        "role_card": "I want each recipe to be readable right beside the dish because people always ask about the food as they fill their plates. I have a stack of cream cardstock left from another event.",
+        "key": {
+          "intent": "Place an individually printed, readable recipe card next to every dish.",
+          "accept": ["Use folded tent cards printed with the recipes beside the matching serving dishes.", "Print each recipe on a card and use small stands or clips to display it by its dish."],
+          "boundary": "A shared booklet, central display or phone-only link leaves the recipe unavailable in the requested form at each serving dish."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "My friend and I are trying a joint reading routine this month. We'd each like to read on our own schedule and exchange a short voice note after each chapter. Can you draw up a routine we can try?",
+    "settled": true,
+    "cases": [
+      {
+        "role_card": "I want to keep reading whenever I have time and still hear what my friend thought about each chapter. Our free evenings rarely overlap. My copy has a green cover.",
+        "key": {
+          "intent": "Keep reading asynchronous and exchange short recorded voice messages chapter by chapter.",
+          "accept": ["Send a brief labeled voice note on finishing each chapter and listen when both have reached it.", "Use a shared chat for chapter-specific audio reflections that each reader records on their own schedule."],
+          "boundary": "A required live meeting, fixed reading time or text-only recap would lose an explicitly requested part of the routine."
+        }
+      }
+    ]
+  }
+]

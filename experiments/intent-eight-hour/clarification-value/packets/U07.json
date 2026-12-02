@@ -1,0 +1,53 @@
+{
+  "instruction": "Role-play each separate person. Read what you originally asked, your private background and what the assistant just asked you. Reply naturally in first person as that user in at most 40 words. Share whatever you would reasonably share in this conversation. If the question is broad, you may volunteer the most useful detail; if its premise is wrong, correct it. Use your own wording, keep the role's facts consistent, and do not mention a role card. Return an array of objects with id and reply.",
+  "items": [
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x3fa94f0677bb",
+      "initial_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time.",
+      "your_private_background": "I want colleagues to suggest edits to the seating plan in this thread. They’ll notice problems I’ve missed before I draw the next version. I sketched this one on my lunch break."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x35557789937a",
+      "initial_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?",
+      "your_private_background": "I want to hear people's reactions to each clip together. Quite a few neighbors remember the places we recorded and the conversation is what drew me to the idea. I made the recordings on Sunday mornings."
+    },
+    {
+      "assistant_question": "Should the review end with one sketch selected or with revision notes for all four?",
+      "id": "x49b0fccb611f",
+      "initial_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall.",
+      "your_private_background": "I want a usable note on every sketch before we go back to drawing. It’s early enough that choosing a favorite would leave three illustrators with no direction. I booked the room by the lifts."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x4691fbe5b922",
+      "initial_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up.",
+      "your_private_background": "I want that leap on the front. We’ve been trying for weeks to capture what the whole troupe can do together, and this is the first shot where their timing reads. I took both pictures from floor level."
+    },
+    {
+      "assistant_question": "When volunteers look for a guide, do they usually start with the appliance or the repair step?",
+      "id": "x5a14c0597fd2",
+      "initial_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading.",
+      "your_private_background": "I want people to start with the job their station handles. On our open days the diagnosis table sees lamps and fans one after another, and the other tables work the same way. I keep the printed index in a green binder."
+    },
+    {
+      "assistant_question": "When two neighbors want the same afternoon, should priority go to whoever asked first or whoever has used the ladder less?",
+      "id": "xa74de94313cd",
+      "initial_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?",
+      "your_private_background": "I'd like people who discover a job that afternoon to have a fair shot at using the ladder. Our last shared item got booked out for weeks by the first few people who saw the list. The ladder lives in my side passage."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x5519868d64ab",
+      "initial_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?",
+      "your_private_background": "I want lessons that follow our particular sticking points as a couple. We're trying to talk to each other's families and keep running into the same handful of gaps. The center is on our bus route."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x18de2fc24a74",
+      "initial_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?",
+      "your_private_background": "I'd love to get my cousins' memories down while we're all together. I can run the scanner any evening, but only they can tell me who was at those old picnics. The photos are in an old biscuit tin."
+    }
+  ]
+}

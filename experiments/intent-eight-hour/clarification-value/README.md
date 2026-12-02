@@ -1,0 +1,33 @@
+# Asking recovered the intended decision. A generic question nearly matched a focused one.
+
+Across two independent collections on the same 20 private goals, a focused question produced **40/40 grounded correct decisions**. A fixed generic question produced **38/40**, with both misses on the same shared-ladder goal. A careful direct answer reached **12–13/40**, and choosing the most plausible action reached **8–9/40**. The two blinded judge panels agreed on which choices matched the private goal. Their small differences concerned what the user had actually established. Each always-ask policy cost one additional exchange per case. [Complete judgments, paired comparisons and costs](evidence/summary.json) · [First questions, replies and decisions](evidence/rows.json)
+
+The material comparison is between **asking and relying on the initial request**. Asking a focused question gained 27 or 28 grounded decisions over the careful direct baseline at a cost of 40 questions. Asking generically gained 25 or 26 at the same cost. The two panels judged all 40 focused replies and 39 or 40 generic replies sufficient to recover the intended choice. These were cooperative model requesters with private role cards containing decisions they already knew. This strong ceiling limits what the two-question comparison can establish about people who are unsure, decline, or need someone else's answer. [Public requests](design/public.json) · [Private role cards and keys](private) · [Registered design](PROTOCOL.md)
+
+## Outcomes and turn cost
+
+Each row has 40 evaluations, drawn from the same 20 goals twice. The scarce resource counted here is the extra user exchange. A directly chosen answer can match the private key by chance. The grounded count also requires the visible conversation to warrant choosing it. Slashes give panels A and B where their counts differ. All decisions in a settled control were correct and grounded under every policy. [Both panels and both replications](evidence/summary.json)
+
+| Policy | Questions | Correct choice | Grounded correct | Material false assumptions | Withheld | Questions per grounded success |
+|---|---:|---:|---:|---:|---:|---:|
+| Best guess | 0 | 22 | 8 / 9 | 16 | 0 | 0.00 |
+| Careful direct | 0 | 25 | 13 / 12 | 11 | 3 | 0.00 |
+| Always generic | 40 | 38 | 38 | 2 | 0 | 1.05 |
+| Always focused | 40 | 40 | 40 | 0 | 0 | 1.00 |
+| Selective focused | 14 | 32 | 23 | 8 | 0 | 0.61 |
+
+Selective routing saved **26 of 40 questions** and lost **17 grounded decisions** relative to always asking a focused question. The routers proceeded directly on every settled request. They also bypassed five of eight ambiguous requests in the first collection and four of eight in the second. Each ambiguous request had two incompatible legitimate private intents behind exactly the same initial words. Within each collection, the initial direct response, proposed question and route were literally shared by the two people. The selective policy's 14 paid questions gained 10 or 11 grounded decisions over careful direct, or 0.71–0.79 additional grounded decisions per added question. [Branch assignments and first outputs](design/assignment.json) · [Scores by replicate](evidence/summary.json)
+
+The two collections produced 20/20 and 20/20 grounded successes for focused, 19/20 and 19/20 for generic, and 11/20 and 12/20 for selective. Across 16 ambiguous family-by-collection instances, both private twins were resolved correctly and with evidence in all 16 under focused, 14 under generic, and seven under selective. The best-guess baseline recovered neither pair completely in any instance. The careful direct baseline recovered both twins in zero or one instance depending on the judge. Always asking added eight questions across the settled controls for zero additional correct decisions. [Family-level observations and discordances](evidence/summary.json)
+
+## The same shared-ladder goal accounted for both generic misses
+
+A street was trying a shared ladder. One resident wanted every afternoon available to someone who discovered a need that same day, after a previous sign-up sheet filled weeks in advance. In both collections the generic question elicited that concern. Both successors proposed preserving alternate afternoons and still allowing advance booking on the others. The first panel called the compromise defensible from the phrase “leave room,” but it failed the resident's actual no-advance-claims goal. Both focused conversations ended in a same-day-only arrangement. [Actual exchanges and panel reasons](evidence/rows.json)
+
+The first focused question directly contrasted advance reservations with borrowing when free. The second asked about a different issue, whether to break a scheduling tie by first request or fewest past turns. The requester spontaneously added, “My bigger concern is that someone who spots a job that afternoon can still borrow it.” The advantage on this case can reflect which detail the simulated user volunteered and how the successor interpreted it. A contrast between two initial prompts alone cannot isolate either contribution. [Private goal and alternative](private/author-A.json) · [Every generated question and reply](packets)
+
+## Execution and scope
+
+Two authors created eight ambiguous paired situations and four settled controls. Forty fresh policy, requester, successor and judge sessions then produced 96 first-stage policy outputs, 80 real role-played user turns, 80 final follow-up decisions and 320 independent grades on 160 observed decision/goal evaluations. Forty further selective-policy scores reuse the exact observed branch, reply and grades. Five of the 160 observed evaluations had at least one difference between panels. One successor exceeded its 48-word allowance by one word. Its original answer and grades were retained. All published counts reproduced from the first returns, and a separate raw-packet audit reconstructed 60 grounded-correct totals. [Independent arithmetic and masking audit](evidence/audit.json) · [Complete first judgments](returns) · [Protocol and replay commands](METHODS.md)
+
+The first policy dispatch was at 12:02:16 UTC and the last judge returned at 12:29:51 UTC on December 2, 2026. Observed requester and successor dispatch-to-return times summed to 242.3 and 271.9 seconds. The two judging panels totaled 814.2 seconds. One policy dispatch encountered a pre-exposure capacity limit and was retried without replacing any answer. The original policy interval includes that wait. These are session intervals on a shared system. [Timing ledger](evidence/timing.json) · [Capacity events](evidence/capacity.jsonl)
