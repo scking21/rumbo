@@ -167,6 +167,29 @@ def observe_unit(summary, row):
         pair[2 * cond[left]['exact'] + cond[right]['exact']] += 1
 
 
+def final_report(summary):
+    n = summary['completed_units']
+    span = (unix_ns(summary['last_utc']) - unix_ns(summary['active_start_utc'])) / NS
+    selected = summary['conditions']['selected']['outcomes']
+    first = f"The committed prefix contains **{n:,} matched cases**, {6*n:,} view evaluations and **{summary['real_calls']:,} fresh model calls**. From {summary['active_start_utc']} to {summary['last_utc']}, the observed span was {span:,.3f} seconds. Monotonic work inside committed units totaled {summary['working_wall_ns']/NS:,.3f} seconds, including {summary['inference_wall_ns']/NS:,.3f} seconds inside inference. Model process CPU totaled {summary['inference_cpu_ns']/NS:,.3f} seconds."
+    second = f"The slot-selected history produced {selected.get('answered_exact',0):,} exact answers, {selected.get('abstained_exact',0):,} correct reviews and {selected.get('abstained_inexact',0):,} reviews on settled values. Across all cases, positive gaps between units totaled {summary['between_units_ns']/NS:,.3f} seconds, the longest gap was {summary['max_between_units_ns']/NS:,.3f} seconds and the receipt chain recorded {len(summary['worker_changes']):,} worker identity changes."
+    lines = ['# Continuous dialogue-state measurements at close', '', first, '', second, '',
+             '| Evidence shown | Correct answer | Correct review | Unsupported answer on absent state | Wrong answer on settled state | Review on settled state | Mean token F1 |',
+             '| --- | ---: | ---: | ---: | ---: | ---: | ---: |']
+    for view in VIEWS:
+        c = summary['conditions'][view]
+        o = c['outcomes']
+        unsupported = sum(k[view]['outcomes'].get('answered_inexact', 0) for groups in summary['phase_stratum_conditions'].values()
+                          for name, k in groups.items() if name in ('absent', 'cleared'))
+        cells = [o.get('answered_exact', 0), o.get('abstained_exact', 0), unsupported,
+                 o.get('answered_inexact', 0) - unsupported, o.get('abstained_inexact', 0)]
+        check(sum(cells) == n, 'report outcome denominator does not match the verified prefix')
+        lines.append('| ' + ' | '.join([view, *(f'{v:,}' for v in cells), f"{c['f1_sum']/n:.4f}"]) + ' |')
+    lines.extend(['', 'The order interleaves state-change strata from a public simulator. Adjacent turns in a dialogue are dependent. Exact agreement uses accepted normalized strings and can miss paraphrases. An unsupported answer assigns a concrete value when the slot is absent or cleared. A review means the reader abstained. The timing includes completed units only. The closing fresh-model replay has a separate receipt.', '',
+                  '[Cumulative scores and per-stratum counts](summary.json) · [Checkpoint manifest](manifest.json) · [Closing verification procedure](../../CLOSING_REPLAY.md)', ''])
+    return ('\n'.join(lines)).encode()
+
+
 def audit_archive(folder, previous):
     manifest = read(folder / 'manifest.json')
     archive = folder / 'rows.jsonl.gz'
@@ -181,6 +204,9 @@ def audit_archive(folder, previous):
     check(manifest['stop_i_exclusive'] == previous['completed_units'] and manifest['chain'] == previous['chain'],
           'disjoint increment does not end at the advertised head')
     check(previous == read(folder / 'summary.json'), 'cumulative scores or timings disagree with archive')
+    if 'report_sha256' in manifest:
+        check(filehash(folder / 'REPORT.md') == manifest['report_sha256'] and
+              (folder / 'REPORT.md').read_bytes() == final_report(previous), 'final report differs from verified scores')
     return previous
 
 
@@ -306,6 +332,9 @@ class Observer:
             frames = [read(path) for path in sorted(self.state.glob('frame-*.json'))]
             manifest['worker_lock_held_after_export'] = locked(self.state / 'worker.lock')
             manifest['queues_as_observed'] = [{**frame, 'remaining_at_archived_prefix': frame['size'] - before['phase_counts'].get(frame['phase'], 0)} for frame in frames]
+            if label == '1749':
+                (folder / 'REPORT.md').write_bytes(final_report(before))
+                manifest['report_sha256'] = filehash(folder / 'REPORT.md')
             write(folder / 'manifest.json', manifest)
             audit_archive(folder, read(previous / 'summary.json') if previous else empty())
             os.rename(folder, out)
@@ -367,7 +396,10 @@ class Observer:
         folder = self.capture(label)
         if existed:
             verify(self.output)
-        return self.publish(label, [folder / name for name in ('rows.jsonl.gz', 'summary.json', 'manifest.json')])
+        files = ['rows.jsonl.gz', 'summary.json', 'manifest.json']
+        if label == '1749':
+            files.append('REPORT.md')
+        return self.publish(label, [folder / name for name in files])
 
     def run(self):
         self.event('observer_armed', pid=os.getpid(), worker_cutoff_utc=iso(instant('17:48:45')),
