@@ -1,0 +1,137 @@
+{
+  "by_arm": {
+    "full": {
+      "accepted": 16,
+      "all_required_cells": 16,
+      "cases": 16,
+      "cases_with_collateral": 0,
+      "collateral_cells": 0,
+      "correct_required_cells": 38,
+      "exact": 16,
+      "false_replacement_cases": 0,
+      "false_stops": 0,
+      "followed_true_replacements": 2,
+      "followed_true_stops": 2,
+      "max_bytes": 240,
+      "median_bytes": 229.5,
+      "min_bytes": 186,
+      "next_correct": 16,
+      "pairs_both_exact": 8,
+      "preserved_unchanged_rows": 54,
+      "required_cells": 38,
+      "rows_to_preserve": 54,
+      "true_replacement_cases": 2,
+      "true_stops": 2,
+      "unchanged_cells": 342
+    },
+    "patch": {
+      "accepted": 16,
+      "all_required_cells": 16,
+      "cases": 16,
+      "cases_with_collateral": 0,
+      "collateral_cells": 0,
+      "correct_required_cells": 38,
+      "exact": 16,
+      "false_replacement_cases": 0,
+      "false_stops": 0,
+      "followed_true_replacements": 2,
+      "followed_true_stops": 2,
+      "max_bytes": 101,
+      "median_bytes": 42.5,
+      "min_bytes": 30,
+      "next_correct": 16,
+      "pairs_both_exact": 8,
+      "preserved_unchanged_rows": 54,
+      "required_cells": 38,
+      "rows_to_preserve": 54,
+      "true_replacement_cases": 2,
+      "true_stops": 2,
+      "unchanged_cells": 342
+    },
+    "scripted-no-change": {
+      "accepted": 16,
+      "all_required_cells": 0,
+      "cases": 16,
+      "cases_with_collateral": 0,
+      "collateral_cells": 0,
+      "correct_required_cells": 0,
+      "exact": 0,
+      "false_replacement_cases": 0,
+      "false_stops": 0,
+      "followed_true_replacements": 0,
+      "followed_true_stops": 0,
+      "max_bytes": 0,
+      "median_bytes": 0.0,
+      "min_bytes": 0,
+      "next_correct": 7,
+      "pairs_both_exact": 0,
+      "preserved_unchanged_rows": 54,
+      "required_cells": 38,
+      "rows_to_preserve": 54,
+      "true_replacement_cases": 2,
+      "true_stops": 2,
+      "unchanged_cells": 342
+    }
+  },
+  "family_exact": {
+    "addition": {
+      "full": [
+        4,
+        4
+      ],
+      "patch": [
+        4,
+        4
+      ],
+      "scripted-no-change": [
+        0,
+        4
+      ]
+    },
+    "pause": {
+      "full": [
+        4,
+        4
+      ],
+      "patch": [
+        4,
+        4
+      ],
+      "scripted-no-change": [
+        0,
+        4
+      ]
+    },
+    "time": {
+      "full": [
+        4,
+        4
+      ],
+      "patch": [
+        4,
+        4
+      ],
+      "scripted-no-change": [
+        0,
+        4
+      ]
+    },
+    "transfer": {
+      "full": [
+        4,
+        4
+      ],
+      "patch": [
+        4,
+        4
+      ],
+      "scripted-no-change": [
+        0,
+        4
+      ]
+    }
+  },
+  "paired": {
+    "both_exact": 16
+  }
+}

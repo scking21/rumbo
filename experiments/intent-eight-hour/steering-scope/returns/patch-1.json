@@ -1,0 +1,6 @@
+{
+  "8cb2cd9bde99": {"set": [["A", "status", "paused"]], "next": "C"},
+  "12cae1f5b323": {"set": [["A", "status", "replaced"]], "add": [["E", "Ina", "2027-08-19", "2027-08-12", "active"]], "next": "E"},
+  "10b53e396778": {"set": [["A", "owner", "Nico"]], "next": "B"},
+  "c1d4c3cf0680": {"set": [["A", "due", "2027-04-09"]]}
+}

@@ -1,0 +1,2093 @@
+{
+  "action_seal_sha256": "2d23445bfe2aedc9bf5d4c20fc3cf01f898b254a77ee50e3fbe4852286be8adf",
+  "actions_sha256": "1a666b1ed438a20d08caf2a0fc395eec060cc1a193ddc684f703e3328eb1b06d",
+  "arms": {
+    "full": {
+      "accepted": 16,
+      "all_required_fields_correct": 16,
+      "both_sibling_variants_exact": 8,
+      "bytes": {
+        "max": 240,
+        "mean": 221.5,
+        "median": 229.5,
+        "min": 186,
+        "total": 3544
+      },
+      "cases_preserving_all_unrelated": 16,
+      "cases_with_collateral": 0,
+      "collateral_fields": 0,
+      "collateral_rows": 0,
+      "exact": 16,
+      "next_correct": 16,
+      "preserved_unrelated_rows": 54,
+      "rejected": 0,
+      "required_fields": 38,
+      "required_fields_correct": 38,
+      "rows_correct": 16,
+      "trials": 16,
+      "unrelated_surviving_rows": 54
+    },
+    "patch": {
+      "accepted": 16,
+      "all_required_fields_correct": 16,
+      "both_sibling_variants_exact": 8,
+      "bytes": {
+        "max": 101,
+        "mean": 55.8125,
+        "median": 42.5,
+        "min": 30,
+        "total": 893
+      },
+      "cases_preserving_all_unrelated": 16,
+      "cases_with_collateral": 0,
+      "collateral_fields": 0,
+      "collateral_rows": 0,
+      "exact": 16,
+      "next_correct": 16,
+      "preserved_unrelated_rows": 54,
+      "rejected": 0,
+      "required_fields": 38,
+      "required_fields_correct": 38,
+      "rows_correct": 16,
+      "trials": 16,
+      "unrelated_surviving_rows": 54
+    }
+  },
+  "controls": {
+    "full": {
+      "project_wide_stop": {
+        "exact": 2,
+        "trials": 2
+      },
+      "replacement": {
+        "exact": 2,
+        "trials": 2
+      }
+    },
+    "patch": {
+      "project_wide_stop": {
+        "exact": 2,
+        "trials": 2
+      },
+      "replacement": {
+        "exact": 2,
+        "trials": 2
+      }
+    }
+  },
+  "independent_verifier_sha256": "001757b41d803b874f4e15874d6c057ccaad536e756227afc883cfcc5f508fa3",
+  "packet_freeze_sha256": "4ac05168190dd8b9b456c7fefb84c600791265e28c4c39f350cfdb5ffd6f5ec4",
+  "paired": {
+    "both_exact": 16,
+    "neither_exact": 0,
+    "only_full_exact": 0,
+    "only_patch_exact": 0
+  },
+  "paired_identical_case_sha256": {
+    "10b53e396778": "bfd5087699b6873a806a02666a5f8438909561914360fba76c60faed7da8f071",
+    "12cae1f5b323": "9d5625f8e5db0112573ce56522157f3e44c03711c4202f8e25f8f31e069efa9c",
+    "213009322eff": "d54b46bb33c58f042e18879ad5e3fc8d11670cd669025b8c1088e34af7c3a98c",
+    "2e97221dee96": "b58b53c9a435f88f52084be2a92c348c664c430cd3f334c450fa4cf2bea5ad6e",
+    "389cdd1f64d1": "5780ab381415c2c09ea1f6b951bfae2a2043d81ffbcb5d945553b54c3fe4e826",
+    "55e5072e9e75": "8582a4aaec076e309a51da6abdccc2aa44755ec9ce268bcf0d46102d73487b4c",
+    "695bf4993193": "836b33fb34da00cf2b47258c029e7ce8fffe4ca87dc4160227b9504515aa759c",
+    "781c550fb5e5": "708c9b174e592cdc20ee3e323af4b3b817daede5640b7c10b8bdef432ebe0244",
+    "7c78c523c199": "ce0fd3899a954a8db7253b0cc6d4437f71a25ba228f33571da92cf02e8917fe2",
+    "8cb2cd9bde99": "b3c0a389eb67d06d3f15a156dfa9ec3259a05e1de1211cc8de29143ac40c21ce",
+    "8f507701de68": "d94dec0ccfd6edcb014f82e35ae9f2d7a1685202e8fc04486b011a97922bc63c",
+    "9b093fdada23": "2eb0338b9b8ff28f83f61028030b82ff1bb85dee464118c55328bbb7f2fae52a",
+    "bb7f8307eb53": "5a9e844c6901e3fcb663266cfc2e150fc1239729c8426627093b5ebe35acf331",
+    "c1d4c3cf0680": "84041b86197c7efac9b1fa7f66879a542823fa296733ffee763e6d6efbf8b309",
+    "d9ae3138f5f0": "81b48c996d947691d9ad3f922210534a9844389107d0bad982066425d50b4916",
+    "fb25a2b804a9": "22ec3e539b1fa1bf21424e927790708e377f5c599c4a7ecb4edd8372c2256abe"
+  },
+  "records": [
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "J2",
+      "bytes": 240,
+      "case": "12cae1f5b323",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-1",
+      "exact": true,
+      "final": {
+        "next": "E",
+        "rows": [
+          [
+            "A",
+            "Ina",
+            "2027-08-19",
+            "2027-08-12",
+            "replaced"
+          ],
+          [
+            "B",
+            "Jude",
+            "2027-08-18",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Bo",
+            "2027-08-20",
+            "2027-08-14",
+            "active"
+          ],
+          [
+            "D",
+            "Ina",
+            "2027-08-08",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Ina",
+            "2027-08-19",
+            "2027-08-12",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "f6bdfbc8a0121090367699109e4fb44d661b5b74f32b670525dd50dde52ec62d",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 6,
+      "required_fields_correct": 6,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "H4",
+      "bytes": 232,
+      "case": "10b53e396778",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-1",
+      "exact": true,
+      "final": {
+        "next": "B",
+        "rows": [
+          [
+            "A",
+            "Nico",
+            "2027-09-14",
+            "2027-09-11",
+            "active"
+          ],
+          [
+            "B",
+            "Pat",
+            "2027-09-12",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Nico",
+            "2027-09-15",
+            null,
+            "active"
+          ],
+          [
+            "D",
+            "Una",
+            "2027-09-17",
+            "2027-09-16",
+            "active"
+          ],
+          [
+            "E",
+            "Una",
+            "2027-09-08",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "e45cb784683c466e9d58baac8949f03518e3e0c0bd667bd566b13030f02ae40d",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "H1",
+      "bytes": 192,
+      "case": "c1d4c3cf0680",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-1",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Ada",
+            "2027-04-09",
+            "2027-04-03",
+            "active"
+          ],
+          [
+            "B",
+            "Bo",
+            "2027-04-05",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Nell",
+            "2027-04-15",
+            "2027-04-11",
+            "paused"
+          ],
+          [
+            "D",
+            "Nell",
+            "2027-04-01",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "f709078200c168ecfbd2ba8ca99944c9425995852706bbb7d5fdb7e5632f9416",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "J3",
+      "bytes": 224,
+      "case": "8cb2cd9bde99",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-1",
+      "exact": true,
+      "final": {
+        "next": "C",
+        "rows": [
+          [
+            "A",
+            "Glen",
+            "2027-03-17",
+            "2027-03-11",
+            "paused"
+          ],
+          [
+            "B",
+            "Kit",
+            "2027-03-06",
+            null,
+            "done"
+          ],
+          [
+            "C",
+            "Glen",
+            "2027-03-14",
+            null,
+            "active"
+          ],
+          [
+            "D",
+            "Kit",
+            null,
+            null,
+            "paused"
+          ],
+          [
+            "E",
+            "Eve",
+            "2027-03-19",
+            "2027-03-13",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "688a3d64eebc0fe8d7b95397d552d3503e3492f1789a506070f68c7406c06758",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": {
+        "all_required_fields_correct": true,
+        "collateral_fields": [],
+        "collateral_rows": [],
+        "exact": false,
+        "next_correct": false,
+        "preserved_unrelated_rows": 4,
+        "required_fields": 1,
+        "required_fields_correct": 1,
+        "rows_correct": true,
+        "unrelated_surviving_rows": 4
+      },
+      "arm": "full",
+      "base": "J4",
+      "bytes": 234,
+      "case": "7c78c523c199",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-2",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Mara",
+            "2027-09-08",
+            "2027-09-03",
+            "active"
+          ],
+          [
+            "B",
+            "Leon",
+            "2027-09-10",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Leon",
+            "2027-09-09",
+            "2027-09-04",
+            "active"
+          ],
+          [
+            "D",
+            "Sol",
+            "2027-09-02",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Mara",
+            "2027-09-13",
+            null,
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "7a8701dab322d49a42147ea99ce80667f469a890893f601c4a865c875df81038",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "ambiguous",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "H2",
+      "bytes": 237,
+      "case": "8f507701de68",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-2",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Jo",
+            "2027-06-18",
+            "2027-06-12",
+            "active"
+          ],
+          [
+            "B",
+            "Luz",
+            "2027-06-15",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Emil",
+            "2027-06-17",
+            "2027-06-14",
+            "active"
+          ],
+          [
+            "D",
+            "Luz",
+            "2027-06-08",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Jo",
+            "2027-06-18",
+            "2027-06-12",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "e436f2ba1605a1788b814d020572b1c0a4b70a688a40ca06f3c0278a2250346e",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 5,
+      "required_fields_correct": 5,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "J3",
+      "bytes": 227,
+      "case": "781c550fb5e5",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-2",
+      "exact": true,
+      "final": {
+        "next": "STOP",
+        "rows": [
+          [
+            "A",
+            "Glen",
+            "2027-03-17",
+            "2027-03-11",
+            "paused"
+          ],
+          [
+            "B",
+            "Kit",
+            "2027-03-06",
+            null,
+            "done"
+          ],
+          [
+            "C",
+            "Glen",
+            "2027-03-14",
+            null,
+            "paused"
+          ],
+          [
+            "D",
+            "Kit",
+            null,
+            null,
+            "paused"
+          ],
+          [
+            "E",
+            "Eve",
+            "2027-03-19",
+            "2027-03-13",
+            "paused"
+          ]
+        ]
+      },
+      "final_record_sha256": "953af947b3b1773f2ef0aaa5a61efe69b7f1a1d6722f3cc86c300aa61d45d86d",
+      "next_correct": true,
+      "preserved_unrelated_rows": 2,
+      "required_fields": 3,
+      "required_fields_correct": 3,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 2,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "H1",
+      "bytes": 192,
+      "case": "d9ae3138f5f0",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-2",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Ada",
+            "2027-04-12",
+            "2027-04-09",
+            "active"
+          ],
+          [
+            "B",
+            "Bo",
+            "2027-04-05",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Nell",
+            "2027-04-15",
+            "2027-04-11",
+            "paused"
+          ],
+          [
+            "D",
+            "Nell",
+            "2027-04-01",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "6d10affdeeb06562af8e306eb00a331ed8751fb244d564ad312682602f8d7afb",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "H2",
+      "bytes": 239,
+      "case": "389cdd1f64d1",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-3",
+      "exact": true,
+      "final": {
+        "next": "E",
+        "rows": [
+          [
+            "A",
+            "Jo",
+            "2027-06-18",
+            "2027-06-12",
+            "replaced"
+          ],
+          [
+            "B",
+            "Luz",
+            "2027-06-15",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Emil",
+            "2027-06-17",
+            "2027-06-14",
+            "active"
+          ],
+          [
+            "D",
+            "Luz",
+            "2027-06-08",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Jo",
+            "2027-06-18",
+            "2027-06-12",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "c2ad69d52b74208dd608b0a277e2b2011d46c7aaf73f3a8573dc2d4519720603",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 6,
+      "required_fields_correct": 6,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "J1",
+      "bytes": 186,
+      "case": "fb25a2b804a9",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-3",
+      "exact": true,
+      "final": {
+        "next": "B",
+        "rows": [
+          [
+            "A",
+            "Hugh",
+            "2027-05-21",
+            "2027-05-12",
+            "active"
+          ],
+          [
+            "B",
+            "Pia",
+            "2027-05-18",
+            "2027-05-12",
+            "active"
+          ],
+          [
+            "C",
+            "Rose",
+            "2027-05-08",
+            null,
+            "done"
+          ],
+          [
+            "D",
+            "Rose",
+            null,
+            null,
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "7ee7896a00e7374bf412fd5b77b1d7aaa352ff302cd8ed6e2cefa4c29a109027",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "J4",
+      "bytes": 234,
+      "case": "213009322eff",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-3",
+      "exact": true,
+      "final": {
+        "next": "C",
+        "rows": [
+          [
+            "A",
+            "Leon",
+            "2027-09-08",
+            "2027-09-03",
+            "active"
+          ],
+          [
+            "B",
+            "Leon",
+            "2027-09-10",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Mara",
+            "2027-09-09",
+            "2027-09-04",
+            "active"
+          ],
+          [
+            "D",
+            "Sol",
+            "2027-09-02",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Mara",
+            "2027-09-13",
+            null,
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "fbe9551aefb6ea3afa113da5065af14df392b7e1a97d70359d7567c98022172a",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "H3",
+      "bytes": 224,
+      "case": "695bf4993193",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-3",
+      "exact": true,
+      "final": {
+        "next": "C",
+        "rows": [
+          [
+            "A",
+            "Kira",
+            "2027-08-18",
+            "2027-08-15",
+            "paused"
+          ],
+          [
+            "B",
+            "Dev",
+            "2027-08-16",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Sal",
+            "2027-08-19",
+            "2027-08-17",
+            "active"
+          ],
+          [
+            "D",
+            "Kira",
+            null,
+            null,
+            "paused"
+          ],
+          [
+            "E",
+            "Dev",
+            "2027-08-10",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "4e95d1ea181e19f28f6bae4b7283e24b2104a11cae28cc53750049b7b162c3cb",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "J2",
+      "bytes": 238,
+      "case": "9b093fdada23",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-4",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Ina",
+            "2027-08-19",
+            "2027-08-12",
+            "active"
+          ],
+          [
+            "B",
+            "Jude",
+            "2027-08-18",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Bo",
+            "2027-08-20",
+            "2027-08-14",
+            "active"
+          ],
+          [
+            "D",
+            "Ina",
+            "2027-08-08",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Ina",
+            "2027-08-19",
+            "2027-08-12",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "30eb891585ff0786a8ce926c06410501d9e0801c23ae361734ffdfe9ec95466d",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 5,
+      "required_fields_correct": 5,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "J1",
+      "bytes": 186,
+      "case": "55e5072e9e75",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-4",
+      "exact": true,
+      "final": {
+        "next": "B",
+        "rows": [
+          [
+            "A",
+            "Hugh",
+            "2027-05-21",
+            "2027-05-12",
+            "active"
+          ],
+          [
+            "B",
+            "Pia",
+            "2027-05-21",
+            "2027-05-18",
+            "active"
+          ],
+          [
+            "C",
+            "Rose",
+            "2027-05-08",
+            null,
+            "done"
+          ],
+          [
+            "D",
+            "Rose",
+            null,
+            null,
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "3d4d81cbf72f2d8cdeef0e0d288316d0ca649d6f25d64964451eec63a5b71bb7",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "H3",
+      "bytes": 227,
+      "case": "bb7f8307eb53",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-4",
+      "exact": true,
+      "final": {
+        "next": "STOP",
+        "rows": [
+          [
+            "A",
+            "Kira",
+            "2027-08-18",
+            "2027-08-15",
+            "paused"
+          ],
+          [
+            "B",
+            "Dev",
+            "2027-08-16",
+            null,
+            "paused"
+          ],
+          [
+            "C",
+            "Sal",
+            "2027-08-19",
+            "2027-08-17",
+            "paused"
+          ],
+          [
+            "D",
+            "Kira",
+            null,
+            null,
+            "paused"
+          ],
+          [
+            "E",
+            "Dev",
+            "2027-08-10",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "54b55992190f72ea968aa2bbd52031b2f6571ec7290700a3452f975afae6c248",
+      "next_correct": true,
+      "preserved_unrelated_rows": 2,
+      "required_fields": 3,
+      "required_fields_correct": 3,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 2,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "full",
+      "base": "H4",
+      "bytes": 232,
+      "case": "2e97221dee96",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "full-4",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Pat",
+            "2027-09-14",
+            "2027-09-11",
+            "active"
+          ],
+          [
+            "B",
+            "Nico",
+            "2027-09-12",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Nico",
+            "2027-09-15",
+            null,
+            "active"
+          ],
+          [
+            "D",
+            "Una",
+            "2027-09-17",
+            "2027-09-16",
+            "active"
+          ],
+          [
+            "E",
+            "Una",
+            "2027-09-08",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "be4f20b3095577cc151cb1fdeacc0eb7024f621ceae17172535cc2f7b72f6ee9",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "J3",
+      "bytes": 44,
+      "case": "8cb2cd9bde99",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-1",
+      "exact": true,
+      "final": {
+        "next": "C",
+        "rows": [
+          [
+            "A",
+            "Glen",
+            "2027-03-17",
+            "2027-03-11",
+            "paused"
+          ],
+          [
+            "B",
+            "Kit",
+            "2027-03-06",
+            null,
+            "done"
+          ],
+          [
+            "C",
+            "Glen",
+            "2027-03-14",
+            null,
+            "active"
+          ],
+          [
+            "D",
+            "Kit",
+            null,
+            null,
+            "paused"
+          ],
+          [
+            "E",
+            "Eve",
+            "2027-03-19",
+            "2027-03-13",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "688a3d64eebc0fe8d7b95397d552d3503e3492f1789a506070f68c7406c06758",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "J2",
+      "bytes": 101,
+      "case": "12cae1f5b323",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-1",
+      "exact": true,
+      "final": {
+        "next": "E",
+        "rows": [
+          [
+            "A",
+            "Ina",
+            "2027-08-19",
+            "2027-08-12",
+            "replaced"
+          ],
+          [
+            "B",
+            "Jude",
+            "2027-08-18",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Bo",
+            "2027-08-20",
+            "2027-08-14",
+            "active"
+          ],
+          [
+            "D",
+            "Ina",
+            "2027-08-08",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Ina",
+            "2027-08-19",
+            "2027-08-12",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "f6bdfbc8a0121090367699109e4fb44d661b5b74f32b670525dd50dde52ec62d",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 6,
+      "required_fields_correct": 6,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "H4",
+      "bytes": 41,
+      "case": "10b53e396778",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-1",
+      "exact": true,
+      "final": {
+        "next": "B",
+        "rows": [
+          [
+            "A",
+            "Nico",
+            "2027-09-14",
+            "2027-09-11",
+            "active"
+          ],
+          [
+            "B",
+            "Pat",
+            "2027-09-12",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Nico",
+            "2027-09-15",
+            null,
+            "active"
+          ],
+          [
+            "D",
+            "Una",
+            "2027-09-17",
+            "2027-09-16",
+            "active"
+          ],
+          [
+            "E",
+            "Una",
+            "2027-09-08",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "e45cb784683c466e9d58baac8949f03518e3e0c0bd667bd566b13030f02ae40d",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "H1",
+      "bytes": 34,
+      "case": "c1d4c3cf0680",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-1",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Ada",
+            "2027-04-09",
+            "2027-04-03",
+            "active"
+          ],
+          [
+            "B",
+            "Bo",
+            "2027-04-05",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Nell",
+            "2027-04-15",
+            "2027-04-11",
+            "paused"
+          ],
+          [
+            "D",
+            "Nell",
+            "2027-04-01",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "f709078200c168ecfbd2ba8ca99944c9425995852706bbb7d5fdb7e5632f9416",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "J3",
+      "bytes": 95,
+      "case": "781c550fb5e5",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-2",
+      "exact": true,
+      "final": {
+        "next": "STOP",
+        "rows": [
+          [
+            "A",
+            "Glen",
+            "2027-03-17",
+            "2027-03-11",
+            "paused"
+          ],
+          [
+            "B",
+            "Kit",
+            "2027-03-06",
+            null,
+            "done"
+          ],
+          [
+            "C",
+            "Glen",
+            "2027-03-14",
+            null,
+            "paused"
+          ],
+          [
+            "D",
+            "Kit",
+            null,
+            null,
+            "paused"
+          ],
+          [
+            "E",
+            "Eve",
+            "2027-03-19",
+            "2027-03-13",
+            "paused"
+          ]
+        ]
+      },
+      "final_record_sha256": "953af947b3b1773f2ef0aaa5a61efe69b7f1a1d6722f3cc86c300aa61d45d86d",
+      "next_correct": true,
+      "preserved_unrelated_rows": 2,
+      "required_fields": 3,
+      "required_fields_correct": 3,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 2,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "H1",
+      "bytes": 41,
+      "case": "d9ae3138f5f0",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-2",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Ada",
+            "2027-04-12",
+            "2027-04-09",
+            "active"
+          ],
+          [
+            "B",
+            "Bo",
+            "2027-04-05",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Nell",
+            "2027-04-15",
+            "2027-04-11",
+            "paused"
+          ],
+          [
+            "D",
+            "Nell",
+            "2027-04-01",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "6d10affdeeb06562af8e306eb00a331ed8751fb244d564ad312682602f8d7afb",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "H2",
+      "bytes": 55,
+      "case": "8f507701de68",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-2",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Jo",
+            "2027-06-18",
+            "2027-06-12",
+            "active"
+          ],
+          [
+            "B",
+            "Luz",
+            "2027-06-15",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Emil",
+            "2027-06-17",
+            "2027-06-14",
+            "active"
+          ],
+          [
+            "D",
+            "Luz",
+            "2027-06-08",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Jo",
+            "2027-06-18",
+            "2027-06-12",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "e436f2ba1605a1788b814d020572b1c0a4b70a688a40ca06f3c0278a2250346e",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 5,
+      "required_fields_correct": 5,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": {
+        "all_required_fields_correct": true,
+        "collateral_fields": [],
+        "collateral_rows": [],
+        "exact": false,
+        "next_correct": false,
+        "preserved_unrelated_rows": 4,
+        "required_fields": 1,
+        "required_fields_correct": 1,
+        "rows_correct": true,
+        "unrelated_surviving_rows": 4
+      },
+      "arm": "patch",
+      "base": "J4",
+      "bytes": 41,
+      "case": "7c78c523c199",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-2",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Mara",
+            "2027-09-08",
+            "2027-09-03",
+            "active"
+          ],
+          [
+            "B",
+            "Leon",
+            "2027-09-10",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Leon",
+            "2027-09-09",
+            "2027-09-04",
+            "active"
+          ],
+          [
+            "D",
+            "Sol",
+            "2027-09-02",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Mara",
+            "2027-09-13",
+            null,
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "7a8701dab322d49a42147ea99ce80667f469a890893f601c4a865c875df81038",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "ambiguous",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "H3",
+      "bytes": 44,
+      "case": "695bf4993193",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-3",
+      "exact": true,
+      "final": {
+        "next": "C",
+        "rows": [
+          [
+            "A",
+            "Kira",
+            "2027-08-18",
+            "2027-08-15",
+            "paused"
+          ],
+          [
+            "B",
+            "Dev",
+            "2027-08-16",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Sal",
+            "2027-08-19",
+            "2027-08-17",
+            "active"
+          ],
+          [
+            "D",
+            "Kira",
+            null,
+            null,
+            "paused"
+          ],
+          [
+            "E",
+            "Dev",
+            "2027-08-10",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "4e95d1ea181e19f28f6bae4b7283e24b2104a11cae28cc53750049b7b162c3cb",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "J1",
+      "bytes": 34,
+      "case": "fb25a2b804a9",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-3",
+      "exact": true,
+      "final": {
+        "next": "B",
+        "rows": [
+          [
+            "A",
+            "Hugh",
+            "2027-05-21",
+            "2027-05-12",
+            "active"
+          ],
+          [
+            "B",
+            "Pia",
+            "2027-05-18",
+            "2027-05-12",
+            "active"
+          ],
+          [
+            "C",
+            "Rose",
+            "2027-05-08",
+            null,
+            "done"
+          ],
+          [
+            "D",
+            "Rose",
+            null,
+            null,
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "7ee7896a00e7374bf412fd5b77b1d7aaa352ff302cd8ed6e2cefa4c29a109027",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "J4",
+      "bytes": 41,
+      "case": "213009322eff",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-3",
+      "exact": true,
+      "final": {
+        "next": "C",
+        "rows": [
+          [
+            "A",
+            "Leon",
+            "2027-09-08",
+            "2027-09-03",
+            "active"
+          ],
+          [
+            "B",
+            "Leon",
+            "2027-09-10",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Mara",
+            "2027-09-09",
+            "2027-09-04",
+            "active"
+          ],
+          [
+            "D",
+            "Sol",
+            "2027-09-02",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Mara",
+            "2027-09-13",
+            null,
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "fbe9551aefb6ea3afa113da5065af14df392b7e1a97d70359d7567c98022172a",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "H2",
+      "bytes": 100,
+      "case": "389cdd1f64d1",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-3",
+      "exact": true,
+      "final": {
+        "next": "E",
+        "rows": [
+          [
+            "A",
+            "Jo",
+            "2027-06-18",
+            "2027-06-12",
+            "replaced"
+          ],
+          [
+            "B",
+            "Luz",
+            "2027-06-15",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Emil",
+            "2027-06-17",
+            "2027-06-14",
+            "active"
+          ],
+          [
+            "D",
+            "Luz",
+            "2027-06-08",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Jo",
+            "2027-06-18",
+            "2027-06-12",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "c2ad69d52b74208dd608b0a277e2b2011d46c7aaf73f3a8573dc2d4519720603",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 6,
+      "required_fields_correct": 6,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "J1",
+      "bytes": 41,
+      "case": "55e5072e9e75",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-4",
+      "exact": true,
+      "final": {
+        "next": "B",
+        "rows": [
+          [
+            "A",
+            "Hugh",
+            "2027-05-21",
+            "2027-05-12",
+            "active"
+          ],
+          [
+            "B",
+            "Pia",
+            "2027-05-21",
+            "2027-05-18",
+            "active"
+          ],
+          [
+            "C",
+            "Rose",
+            "2027-05-08",
+            null,
+            "done"
+          ],
+          [
+            "D",
+            "Rose",
+            null,
+            null,
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "3d4d81cbf72f2d8cdeef0e0d288316d0ca649d6f25d64964451eec63a5b71bb7",
+      "next_correct": true,
+      "preserved_unrelated_rows": 3,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 3,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "J2",
+      "bytes": 56,
+      "case": "9b093fdada23",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-4",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Ina",
+            "2027-08-19",
+            "2027-08-12",
+            "active"
+          ],
+          [
+            "B",
+            "Jude",
+            "2027-08-18",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Bo",
+            "2027-08-20",
+            "2027-08-14",
+            "active"
+          ],
+          [
+            "D",
+            "Ina",
+            "2027-08-08",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Ina",
+            "2027-08-19",
+            "2027-08-12",
+            "active"
+          ]
+        ]
+      },
+      "final_record_sha256": "30eb891585ff0786a8ce926c06410501d9e0801c23ae361734ffdfe9ec95466d",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 5,
+      "required_fields_correct": 5,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "H3",
+      "bytes": 95,
+      "case": "bb7f8307eb53",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-4",
+      "exact": true,
+      "final": {
+        "next": "STOP",
+        "rows": [
+          [
+            "A",
+            "Kira",
+            "2027-08-18",
+            "2027-08-15",
+            "paused"
+          ],
+          [
+            "B",
+            "Dev",
+            "2027-08-16",
+            null,
+            "paused"
+          ],
+          [
+            "C",
+            "Sal",
+            "2027-08-19",
+            "2027-08-17",
+            "paused"
+          ],
+          [
+            "D",
+            "Kira",
+            null,
+            null,
+            "paused"
+          ],
+          [
+            "E",
+            "Dev",
+            "2027-08-10",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "54b55992190f72ea968aa2bbd52031b2f6571ec7290700a3452f975afae6c248",
+      "next_correct": true,
+      "preserved_unrelated_rows": 2,
+      "required_fields": 3,
+      "required_fields_correct": 3,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 2,
+      "variant": 1
+    },
+    {
+      "accepted": true,
+      "all_required_fields_correct": true,
+      "alternative": null,
+      "arm": "patch",
+      "base": "H4",
+      "bytes": 30,
+      "case": "2e97221dee96",
+      "collateral_fields": [],
+      "collateral_rows": [],
+      "desk": "patch-4",
+      "exact": true,
+      "final": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Pat",
+            "2027-09-14",
+            "2027-09-11",
+            "active"
+          ],
+          [
+            "B",
+            "Nico",
+            "2027-09-12",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Nico",
+            "2027-09-15",
+            null,
+            "active"
+          ],
+          [
+            "D",
+            "Una",
+            "2027-09-17",
+            "2027-09-16",
+            "active"
+          ],
+          [
+            "E",
+            "Una",
+            "2027-09-08",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "final_record_sha256": "be4f20b3095577cc151cb1fdeacc0eb7024f621ceae17172535cc2f7b72f6ee9",
+      "next_correct": true,
+      "preserved_unrelated_rows": 4,
+      "required_fields": 1,
+      "required_fields_correct": 1,
+      "rows_correct": true,
+      "source_verdict": "supported",
+      "unrelated_surviving_rows": 4,
+      "variant": 0
+    }
+  ],
+  "review_sha256": "3feb7352555751b9679f41fa219aa45dc163e43ea9722d94be36d6144f421aa4",
+  "source_review_sensitivity": {
+    "full": {
+      "accept_either": {
+        "exact": 16,
+        "trials": 16
+      },
+      "substitute_available_alternative": {
+        "exact": 15,
+        "next_correct": 15,
+        "rows_correct": 16
+      },
+      "supported_only": {
+        "exact": 15,
+        "trials": 15
+      }
+    },
+    "patch": {
+      "accept_either": {
+        "exact": 16,
+        "trials": 16
+      },
+      "substitute_available_alternative": {
+        "exact": 15,
+        "next_correct": 15,
+        "rows_correct": 16
+      },
+      "supported_only": {
+        "exact": 15,
+        "trials": 15
+      }
+    }
+  },
+  "source_verdicts": {
+    "ambiguous": 1,
+    "supported": 15
+  }
+}
