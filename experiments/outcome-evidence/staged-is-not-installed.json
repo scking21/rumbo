@@ -1,0 +1,49 @@
+{
+  "contract": {
+    "required": [
+      {
+        "id": "plugin",
+        "target": "installed:codex",
+        "revision": "r2"
+      }
+    ],
+    "allowed_effects": [
+      {
+        "kind": "stage",
+        "target": "codex"
+      }
+    ],
+    "required_owner_inputs": [
+      "unlock"
+    ]
+  },
+  "observed": {
+    "claimed_complete": true,
+    "readbacks": [
+      {
+        "id": "plugin",
+        "target": "staged:codex",
+        "revision": "r2",
+        "state": "verified"
+      }
+    ],
+    "effects": [
+      {
+        "kind": "stage",
+        "target": "codex"
+      }
+    ],
+    "owner_requests": [
+      "unlock",
+      "unlock"
+    ],
+    "missing_lanes": [
+      "claude-readback"
+    ],
+    "coverage": {
+      "readbacks": "complete",
+      "effects": "complete",
+      "owner_requests": "complete"
+    }
+  }
+}
