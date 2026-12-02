@@ -1,0 +1,10 @@
+{
+  "worker_phases": ["claim", "validate", "effect", "retry_validate", "retry_effect"],
+  "conditions": [["none"], ["stop_A"], ["replace_A"], ["transfer_A"], ["revise_B"], ["comment"], ["pause_A", "resume_A"]],
+  "slots": [0, 1, 2, 3, 4, 5],
+  "methods": ["cached", "separate_check", "atomic_project", "atomic_item", "withhold", "cached_unkeyed"],
+  "initial_items": {"A": [0, "Jo", "first", "active"], "B": [0, "Lin", "sibling", "active"]},
+  "mutations": {"stop_A": ["A", "status", "stopped"], "replace_A": ["A", "payload", "second"], "transfer_A": ["A", "owner", "Lin"], "revise_B": ["B", "payload", "sibling-revised"], "comment": [], "pause_A": ["A", "status", "paused"], "resume_A": ["A", "status", "active"]},
+  "recovery_worlds": ["committed", "never_committed"],
+  "recovery_views": ["lookup", "no_lookup"]
+}
