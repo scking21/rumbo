@@ -1,0 +1,2406 @@
+[
+  {
+    "topic_id": 8,
+    "facet_id": "F0985",
+    "scores": {
+      "no_question": 0.2960819109658653,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.2960819109658653,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.7653606369886218,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 8,
+    "facet_id": "F0986",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 8,
+    "facet_id": "F0987",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 8,
+    "facet_id": "F0988",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 18,
+    "facet_id": "F0331",
+    "scores": {
+      "no_question": 0.2960819109658653,
+      "learned_answer": 0.2960819109658653,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.7039180890341348,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.2960819109658653,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 1.0,
+      "stopping": 0.2960819109658653
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 18,
+    "facet_id": "F0332",
+    "scores": {
+      "no_question": 0.2960819109658653,
+      "learned_answer": 0.2960819109658653,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 1.0,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 1.0,
+      "stopping": 0.2960819109658653
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 18,
+    "facet_id": "F0333",
+    "scores": {
+      "no_question": 0.2960819109658653,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.2960819109658653,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.5307212739772434,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 18,
+    "facet_id": "F0334",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 7,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 18,
+    "facet_id": "F0335",
+    "scores": {
+      "no_question": 0.2960819109658653,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.46927872602275655,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.7039180890341348,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 1.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 20,
+    "facet_id": "F0410",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.5307212739772434,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.7653606369886218,
+      "stopping": 0.5307212739772434
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 6,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 20,
+    "facet_id": "F0411",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 20,
+    "facet_id": "F0412",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.7653606369886218,
+      "bm25_no_answer": 0.23463936301137828,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.7653606369886218,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 9,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 20,
+    "facet_id": "F0413",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 8,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 24,
+    "facet_id": "F0554",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.46927872602275655,
+      "bm25_no_answer": 0.2960819109658653,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 1.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 24,
+    "facet_id": "F0555",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 7,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 24,
+    "facet_id": "F0556",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.2960819109658653,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 24,
+    "facet_id": "F0557",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 25,
+    "facet_id": "F0587",
+    "scores": {
+      "no_question": 0.2960819109658653,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.5307212739772434,
+      "bm25_no_answer": 0.5307212739772434,
+      "generic_answer": 1.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 25,
+    "facet_id": "F0588",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 25,
+    "facet_id": "F0589",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.2960819109658653,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.46927872602275655,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 0.46927872602275655,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 35,
+    "facet_id": "F0791",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.46927872602275655,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.2960819109658653,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.46927872602275655,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 35,
+    "facet_id": "F0792",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 35,
+    "facet_id": "F0793",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 35,
+    "facet_id": "F0794",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 35,
+    "facet_id": "F0795",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 4
+    }
+  },
+  {
+    "topic_id": 35,
+    "facet_id": "F0796",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 37,
+    "facet_id": "F0799",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 37,
+    "facet_id": "F0800",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 37,
+    "facet_id": "F0801",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 37,
+    "facet_id": "F0802",
+    "scores": {
+      "no_question": 0.2960819109658653,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.2960819109658653,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 0.2960819109658653,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 45,
+    "facet_id": "F0835",
+    "scores": {
+      "no_question": 0.46927872602275655,
+      "learned_answer": 0.46927872602275655,
+      "learned_no_answer": 0.46927872602275655,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.5307212739772434,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 0.7653606369886218,
+      "stopping": 0.46927872602275655
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 45,
+    "facet_id": "F0836",
+    "scores": {
+      "no_question": 0.46927872602275655,
+      "learned_answer": 0.46927872602275655,
+      "learned_no_answer": 0.46927872602275655,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.7653606369886218,
+      "generic_no_answer": 0.7039180890341348,
+      "facet_oracle": 0.7653606369886218,
+      "stopping": 0.46927872602275655
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 45,
+    "facet_id": "F0837",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 51,
+    "facet_id": "F0858",
+    "scores": {
+      "no_question": 1.0,
+      "learned_answer": 1.0,
+      "learned_no_answer": 1.0,
+      "bm25_answer": 0.23463936301137828,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 1.0,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 1.0,
+      "stopping": 1.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 51,
+    "facet_id": "F0859",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.23463936301137828,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.23463936301137828,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 51,
+    "facet_id": "F0860",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.23463936301137828,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.46927872602275655,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 0.46927872602275655,
+      "stopping": 0.23463936301137828
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 51,
+    "facet_id": "F0861",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 51,
+    "facet_id": "F0862",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.46927872602275655,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 1.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.46927872602275655,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 1.0,
+      "stopping": 0.46927872602275655
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 71,
+    "facet_id": "F0949",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.46927872602275655,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.2960819109658653,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.2960819109658653,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.46927872602275655,
+      "stopping": 0.46927872602275655
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 71,
+    "facet_id": "F0950",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 71,
+    "facet_id": "F0951",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.7039180890341348,
+      "learned_no_answer": 0.46927872602275655,
+      "bm25_answer": 0.46927872602275655,
+      "bm25_no_answer": 0.2960819109658653,
+      "generic_answer": 0.7653606369886218,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 0.7039180890341348
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 71,
+    "facet_id": "F0952",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 74,
+    "facet_id": "F0960",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.23463936301137828,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 74,
+    "facet_id": "F0961",
+    "scores": {
+      "no_question": 0.5307212739772434,
+      "learned_answer": 0.5307212739772434,
+      "learned_no_answer": 0.23463936301137828,
+      "bm25_answer": 0.5307212739772434,
+      "bm25_no_answer": 0.23463936301137828,
+      "generic_answer": 0.2960819109658653,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.5307212739772434,
+      "stopping": 0.5307212739772434
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 74,
+    "facet_id": "F0962",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.23463936301137828,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.2960819109658653,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 79,
+    "facet_id": "F0981",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 79,
+    "facet_id": "F0982",
+    "scores": {
+      "no_question": 0.5307212739772434,
+      "learned_answer": 1.0,
+      "learned_no_answer": 0.23463936301137828,
+      "bm25_answer": 0.7653606369886218,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 1.0,
+      "generic_no_answer": 0.5307212739772434,
+      "facet_oracle": 1.0,
+      "stopping": 1.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 79,
+    "facet_id": "F0983",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 5
+    }
+  },
+  {
+    "topic_id": 79,
+    "facet_id": "F0984",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 83,
+    "facet_id": "F0998",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.5307212739772434,
+      "generic_no_answer": 0.5307212739772434,
+      "facet_oracle": 0.5307212739772434,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 83,
+    "facet_id": "F0999",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 83,
+    "facet_id": "F1000",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.23463936301137828,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 4
+    }
+  },
+  {
+    "topic_id": 85,
+    "facet_id": "F1004",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 85,
+    "facet_id": "F1005",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 85,
+    "facet_id": "F1006",
+    "scores": {
+      "no_question": 0.46927872602275655,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.46927872602275655,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.7653606369886218,
+      "generic_no_answer": 0.7653606369886218,
+      "facet_oracle": 1.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 85,
+    "facet_id": "F1007",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 101,
+    "facet_id": "F0010",
+    "scores": {
+      "no_question": 0.46927872602275655,
+      "learned_answer": 0.46927872602275655,
+      "learned_no_answer": 0.46927872602275655,
+      "bm25_answer": 0.46927872602275655,
+      "bm25_no_answer": 0.46927872602275655,
+      "generic_answer": 0.46927872602275655,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 0.46927872602275655,
+      "stopping": 0.46927872602275655
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 101,
+    "facet_id": "F0011",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 101,
+    "facet_id": "F0012",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 101,
+    "facet_id": "F0013",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 106,
+    "facet_id": "F0028",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 106,
+    "facet_id": "F0029",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 106,
+    "facet_id": "F0030",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 107,
+    "facet_id": "F0031",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.19004688335796716,
+      "learned_no_answer": 0.19004688335796716,
+      "bm25_answer": 0.09502344167898358,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.19004688335796716,
+      "generic_no_answer": 0.19004688335796716,
+      "facet_oracle": 0.42985934992609853,
+      "stopping": 0.19004688335796716
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 107,
+    "facet_id": "F0032",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 107,
+    "facet_id": "F0033",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 107,
+    "facet_id": "F0034",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 107,
+    "facet_id": "F0035",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 107,
+    "facet_id": "F0036",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 110,
+    "facet_id": "F0050",
+    "scores": {
+      "no_question": 0.11731968150568914,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.14804095548293264,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": null
+  },
+  {
+    "topic_id": 110,
+    "facet_id": "F0051",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.23463936301137828,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.23463936301137828,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.23463936301137828,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 110,
+    "facet_id": "F0052",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.39873897394409374,
+      "learned_no_answer": 0.16771752171325524,
+      "bm25_answer": 0.43354350434265104,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.43354350434265104,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.43354350434265104,
+      "stopping": 0.39873897394409374
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 4
+    }
+  },
+  {
+    "topic_id": 114,
+    "facet_id": "F0063",
+    "scores": {
+      "no_question": 0.23463936301137828,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.23463936301137828,
+      "generic_answer": 0.14804095548293264,
+      "generic_no_answer": 0.11731968150568914,
+      "facet_oracle": 0.5865984075284456,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 114,
+    "facet_id": "F0064",
+    "scores": {
+      "no_question": 0.319393943239799,
+      "learned_answer": 0.319393943239799,
+      "learned_no_answer": 0.319393943239799,
+      "bm25_answer": 0.5209090851403014,
+      "bm25_no_answer": 0.47909091485969857,
+      "generic_answer": 0.36121211352040195,
+      "generic_no_answer": 0.36121211352040195,
+      "facet_oracle": 0.6806060567602009,
+      "stopping": 0.319393943239799
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 114,
+    "facet_id": "F0065",
+    "scores": {
+      "no_question": 0.23463936301137828,
+      "learned_answer": 0.23463936301137828,
+      "learned_no_answer": 0.23463936301137828,
+      "bm25_answer": 0.3826803184943109,
+      "bm25_no_answer": 0.23463936301137828,
+      "generic_answer": 0.23463936301137828,
+      "generic_no_answer": 0.2653606369886217,
+      "facet_oracle": 0.3826803184943109,
+      "stopping": 0.23463936301137828
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 8,
+      "in_reply": 5
+    }
+  },
+  {
+    "topic_id": 118,
+    "facet_id": "F0078",
+    "scores": {
+      "no_question": 0.46927872602275655,
+      "learned_answer": 0.7653606369886218,
+      "learned_no_answer": 0.46927872602275655,
+      "bm25_answer": 0.5865984075284456,
+      "bm25_no_answer": 0.5865984075284456,
+      "generic_answer": 0.7039180890341348,
+      "generic_no_answer": 0.7039180890341348,
+      "facet_oracle": 0.7653606369886218,
+      "stopping": 0.7653606369886218
+    },
+    "residual_facet_words_in_answer": null
+  },
+  {
+    "topic_id": 118,
+    "facet_id": "F0079",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.26582598262939583,
+      "bm25_no_answer": 0.26582598262939583,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.3354350434265105,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 118,
+    "facet_id": "F0080",
+    "scores": {
+      "no_question": 0.23463936301137828,
+      "learned_answer": 0.8519590445170674,
+      "learned_no_answer": 0.7039180890341348,
+      "bm25_answer": 1.0,
+      "bm25_no_answer": 1.0,
+      "generic_answer": 1.0,
+      "generic_no_answer": 0.8519590445170674,
+      "facet_oracle": 1.0,
+      "stopping": 0.8519590445170674
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 118,
+    "facet_id": "F0081",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.5,
+      "learned_no_answer": 0.3519590445170674,
+      "bm25_answer": 0.3826803184943109,
+      "bm25_no_answer": 0.5,
+      "generic_answer": 0.6173196815056892,
+      "generic_no_answer": 0.6173196815056892,
+      "facet_oracle": 0.6173196815056892,
+      "stopping": 0.5
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 6,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 123,
+    "facet_id": "F0100",
+    "scores": {
+      "no_question": 0.5307212739772434,
+      "learned_answer": 0.4134015924715544,
+      "learned_no_answer": 0.7653606369886218,
+      "bm25_answer": 0.4134015924715544,
+      "bm25_no_answer": 0.7653606369886218,
+      "generic_answer": 0.23463936301137828,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.7039180890341348,
+      "stopping": 0.4134015924715544
+    },
+    "residual_facet_words_in_answer": null
+  },
+  {
+    "topic_id": 123,
+    "facet_id": "F0101",
+    "scores": {
+      "no_question": 0.5307212739772434,
+      "learned_answer": 0.5307212739772434,
+      "learned_no_answer": 0.7653606369886218,
+      "bm25_answer": 0.5307212739772434,
+      "bm25_no_answer": 0.7653606369886218,
+      "generic_answer": 0.5307212739772434,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.7039180890341348,
+      "stopping": 0.5307212739772434
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 123,
+    "facet_id": "F0102",
+    "scores": {
+      "no_question": 0.5307212739772434,
+      "learned_answer": 0.5307212739772434,
+      "learned_no_answer": 0.7653606369886218,
+      "bm25_answer": 0.5307212739772434,
+      "bm25_no_answer": 0.7653606369886218,
+      "generic_answer": 0.2960819109658653,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.7039180890341348,
+      "stopping": 0.5307212739772434
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 126,
+    "facet_id": "F0110",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 126,
+    "facet_id": "F0111",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.23463936301137828,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 5
+    }
+  },
+  {
+    "topic_id": 128,
+    "facet_id": "F0114",
+    "scores": {
+      "no_question": 0.2960819109658653,
+      "learned_answer": 0.7039180890341348,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.7039180890341348,
+      "bm25_no_answer": 0.14804095548293264,
+      "generic_answer": 0.5307212739772434,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 0.7039180890341348
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 128,
+    "facet_id": "F0115",
+    "scores": {
+      "no_question": 0.2960819109658653,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.7653606369886218,
+      "bm25_no_answer": 0.14804095548293264,
+      "generic_answer": 0.5,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.7653606369886218,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 6,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 128,
+    "facet_id": "F0116",
+    "scores": {
+      "no_question": 0.14804095548293264,
+      "learned_answer": 0.2653606369886217,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.2653606369886217,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.11731968150568914,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.5,
+      "stopping": 0.2653606369886217
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 133,
+    "facet_id": "F0134",
+    "scores": {
+      "no_question": 1.0,
+      "learned_answer": 1.0,
+      "learned_no_answer": 1.0,
+      "bm25_answer": 1.0,
+      "bm25_no_answer": 0.7653606369886218,
+      "generic_answer": 0.23463936301137828,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 1.0,
+      "stopping": 1.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 133,
+    "facet_id": "F0135",
+    "scores": {
+      "no_question": 0.6806060567602009,
+      "learned_answer": 1.0,
+      "learned_no_answer": 1.0,
+      "bm25_answer": 1.0,
+      "bm25_no_answer": 0.7224242270408039,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 1.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 133,
+    "facet_id": "F0136",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 133,
+    "facet_id": "F0137",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.6131471927654585,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 4
+    }
+  },
+  {
+    "topic_id": 133,
+    "facet_id": "F0138",
+    "scores": {
+      "no_question": 1.0,
+      "learned_answer": 1.0,
+      "learned_no_answer": 1.0,
+      "bm25_answer": 1.0,
+      "bm25_no_answer": 0.7653606369886218,
+      "generic_answer": 0.5307212739772434,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 1.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 139,
+    "facet_id": "F0156",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.11731968150568914,
+      "learned_no_answer": 0.2653606369886217,
+      "bm25_answer": 0.5307212739772434,
+      "bm25_no_answer": 0.4134015924715544,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.7653606369886218,
+      "stopping": 0.11731968150568914
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 139,
+    "facet_id": "F0157",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 139,
+    "facet_id": "F0158",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.46927872602275655,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.2960819109658653,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.46927872602275655,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 142,
+    "facet_id": "F0170",
+    "scores": {
+      "no_question": 0.46927872602275655,
+      "learned_answer": 1.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.23463936301137828,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 1.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 142,
+    "facet_id": "F0171",
+    "scores": {
+      "no_question": 0.7653606369886218,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 142,
+    "facet_id": "F0172",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.5307212739772434,
+      "learned_no_answer": 0.23463936301137828,
+      "bm25_answer": 0.7653606369886218,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.7653606369886218,
+      "generic_no_answer": 0.7039180890341348,
+      "facet_oracle": 1.0,
+      "stopping": 0.5307212739772434
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 152,
+    "facet_id": "F0206",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 152,
+    "facet_id": "F0207",
+    "scores": {
+      "no_question": 1.0,
+      "learned_answer": 1.0,
+      "learned_no_answer": 0.7039180890341348,
+      "bm25_answer": 0.46927872602275655,
+      "bm25_no_answer": 0.46927872602275655,
+      "generic_answer": 1.0,
+      "generic_no_answer": 0.7039180890341348,
+      "facet_oracle": 1.0,
+      "stopping": 1.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 152,
+    "facet_id": "F0208",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.05865984075284457,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.07402047774146632,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 152,
+    "facet_id": "F0209",
+    "scores": {
+      "no_question": 1.0,
+      "learned_answer": 0.5307212739772434,
+      "learned_no_answer": 0.7039180890341348,
+      "bm25_answer": 1.0,
+      "bm25_no_answer": 0.46927872602275655,
+      "generic_answer": 0.2960819109658653,
+      "generic_no_answer": 0.7039180890341348,
+      "facet_oracle": 1.0,
+      "stopping": 0.5307212739772434
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 164,
+    "facet_id": "F0259",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.46927872602275655,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 164,
+    "facet_id": "F0260",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 164,
+    "facet_id": "F0261",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.23463936301137828,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.5307212739772434,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 164,
+    "facet_id": "F0262",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.38685280723454163,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.6131471927654585,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 165,
+    "facet_id": "F0263",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 165,
+    "facet_id": "F0264",
+    "scores": {
+      "no_question": 0.19134015924715544,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.19134015924715544
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 165,
+    "facet_id": "F0265",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.23463936301137828,
+      "learned_no_answer": 0.46927872602275655,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.23463936301137828,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 165,
+    "facet_id": "F0266",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 166,
+    "facet_id": "F0267",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 166,
+    "facet_id": "F0268",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 166,
+    "facet_id": "F0269",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 166,
+    "facet_id": "F0270",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 166,
+    "facet_id": "F0271",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.11731968150568914,
+      "bm25_no_answer": 0.07402047774146632,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.23463936301137828,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 169,
+    "facet_id": "F0283",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.1596969716198995,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 169,
+    "facet_id": "F0284",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 169,
+    "facet_id": "F0285",
+    "scores": {
+      "no_question": 0.23463936301137828,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.5307212739772434,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 169,
+    "facet_id": "F0286",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.46927872602275655,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.46927872602275655,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 191,
+    "facet_id": "F0377",
+    "scores": {
+      "no_question": 0.23463936301137828,
+      "learned_answer": 0.05865984075284457,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.05865984075284457,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.5432992037642229,
+      "generic_no_answer": 0.46927872602275655,
+      "facet_oracle": 0.7779385667756011,
+      "stopping": 0.05865984075284457
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 191,
+    "facet_id": "F0378",
+    "scores": {
+      "no_question": 0.25,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.46927872602275655,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 191,
+    "facet_id": "F0379",
+    "scores": {
+      "no_question": 0.7653606369886218,
+      "learned_answer": 1.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 1.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 1.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 1.0,
+      "stopping": 1.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 4,
+      "in_reply": 3
+    }
+  },
+  {
+    "topic_id": 191,
+    "facet_id": "F0380",
+    "scores": {
+      "no_question": 0.3902092967110381,
+      "learned_answer": 0.6394702686417726,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.6394702686417726,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.6394702686417726,
+      "generic_no_answer": 0.07863308179762012,
+      "facet_oracle": 0.6394702686417726,
+      "stopping": 0.6394702686417726
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 2
+    }
+  },
+  {
+    "topic_id": 200,
+    "facet_id": "F0414",
+    "scores": {
+      "no_question": 0.30063051302795313,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.566456495657349,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.566456495657349,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 2,
+      "in_reply": 1
+    }
+  },
+  {
+    "topic_id": 200,
+    "facet_id": "F0415",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.25,
+      "learned_no_answer": 0.25,
+      "bm25_answer": 0.25,
+      "bm25_no_answer": 0.19134015924715544,
+      "generic_answer": 0.25,
+      "generic_no_answer": 0.25,
+      "facet_oracle": 0.25,
+      "stopping": 0.25
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 3,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 200,
+    "facet_id": "F0416",
+    "scores": {
+      "no_question": 0.3826803184943109,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.5,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 5,
+      "in_reply": 0
+    }
+  },
+  {
+    "topic_id": 200,
+    "facet_id": "F0417",
+    "scores": {
+      "no_question": 0.0,
+      "learned_answer": 0.0,
+      "learned_no_answer": 0.0,
+      "bm25_answer": 0.0,
+      "bm25_no_answer": 0.0,
+      "generic_answer": 0.0,
+      "generic_no_answer": 0.0,
+      "facet_oracle": 0.0,
+      "stopping": 0.0
+    },
+    "residual_facet_words_in_answer": {
+      "residual": 1,
+      "in_reply": 0
+    }
+  }
+]

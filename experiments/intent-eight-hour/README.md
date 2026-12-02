@@ -20,6 +20,10 @@ A caller test found that the shipped lookup already recovered 44 of 48 complete 
 
 In 24,000 generated dispatch conversations, replacing one turn with familiar wording improved exact decisions by 3.43 percentage points under a scope-aware rule. Fewer unnecessary reviews explained most of the gain. Wrong assertions changed by −0.07 points, with an approximate 95% interval from −0.22 to +0.08. [Single-turn intervention and negative controls](longitudinal/diagnostic/RESULTS.md)
 
+On 33 held-out search topics, a learned selector of clarifying questions achieved 0.1688 on the official top-three document ranking metric. A generic-style question selector reached 0.2074. Including the real user reply improved the learned selector's result by 0.0593 over withholding the reply to that same question. An independent wrong-answer control had too few judged documents to establish how much depended on the reply being the right one. [External clarification outcomes](clarification-outcomes/README.md)
+
 ## Evidence during the run
+
+[Hour 1 results, time measurements and GitHub proof](hourly/01.md)
 
 The eight-hour window ends at 11:53:57 a.m. Central on December 2. Each hourly checkpoint will include the work actually completed, its main limitations, and the input or commit used to obtain it. The live CLI workload tests whether adding warnings changes the other information actually visible to callers at four character budgets. The separate synthetic study traces changes in ownership and in the support offered by individual conversation turns. [Work plan and upstream check](RUN.md) · [Real CLI pressure tests](budget-pressure/README.md) · [Initial paired receipts](budget-pressure/checkpoints/1006/audit.json) · [Counterfactual stress protocol](longitudinal/PROTOCOL.md)

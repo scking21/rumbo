@@ -1,0 +1,366 @@
+{
+  "all_dev_topics_missing_catalog_index": [
+    214,
+    219,
+    229,
+    250,
+    252,
+    256,
+    262,
+    283,
+    287,
+    292,
+    293
+  ],
+  "decisions": [
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "00f43da3bfed4c655357ec87af6cea08a8d58e32163d3132368e6766d4a1faec",
+      "index_docs": 10000,
+      "official_docs": 10000,
+      "pool_sha256": "fd2c0f0bed3c2e604c16db89bb931a5117995a1b00e3780716ead5b5c47b9498",
+      "shared_docs": 10000,
+      "status": "selected",
+      "topic_id": 79
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "011d7c0da2fbaba50d9b9778c38469e261e80ea0c3a5c67ef87ea912caa34b2e",
+      "status": "outside_parent_choices",
+      "topic_id": 193
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "019bdd27acd16291fba45a107d06d8968c7b023ea430f5dd385aefd3a4cce1a0",
+      "index_docs": 10000,
+      "official_docs": 10000,
+      "pool_sha256": "2878f961c7433919dd5d925beaa139c83aa229372b0244c59242f59f4a06b687",
+      "shared_docs": 10000,
+      "status": "selected",
+      "topic_id": 191
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "056caafa39ed2496111e737cfd7cc2a96eab65458c7ee100940cdd883e5cf631",
+      "status": "outside_parent_choices",
+      "topic_id": 27
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "057f5dac29aa9fd3ced0008ece601a59129e9a135b8f0bce8c8ab1c735c4a0c9",
+      "index_docs": 10000,
+      "official_docs": 10000,
+      "pool_sha256": "b9339a5df91b1cb23e03eff1aa0958ea451dc61860ad75977c42e80e7d6b9d3e",
+      "shared_docs": 10000,
+      "status": "selected",
+      "topic_id": 164
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "131c993a8b410d38faee40f6b3e54d2d98197f00aca8d0b05fd48db532b12941",
+      "index_docs": 10000,
+      "official_docs": 10000,
+      "pool_sha256": "0b2e84c7e367b8384bd096bde71b97decd65cf928c0895f85b9da13db04757ee",
+      "shared_docs": 10000,
+      "status": "selected",
+      "topic_id": 71
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "1427aa86d6cd16cd6cda99784322fe389b45f8bf3177ba9bcfd8745701506c05",
+      "index_docs": 10000,
+      "official_docs": 10000,
+      "pool_sha256": "dc16310a76280bdbaa7498c5b5cce8269f049a5e7eee710306c14b860755b157",
+      "shared_docs": 10000,
+      "status": "selected",
+      "topic_id": 123
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "15533c4ef38fa7367dcadff758679fe4451b32c0d052bdf268376f1b2a17c5fd",
+      "status": "outside_parent_choices",
+      "topic_id": 262
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "201716043a2127296e6de162bd68441f7802a2b96affa8149f5df75b66f3d87f",
+      "index_docs": 10000,
+      "official_docs": 10000,
+      "pool_sha256": "90c14d44375a91b93d8eddb679db278640e6f7a6da82fc8ac7120203abcad992",
+      "shared_docs": 10000,
+      "status": "selected",
+      "topic_id": 118
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "25eda091603d752cd1f2b9a3cba26b70a574dfba5c94982e8d0cb69e6f602a38",
+      "status": "outside_parent_choices",
+      "topic_id": 214
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "28ac0fc277737f6702fbb727e0a0e9720879ff8084cd0cc03fa02a5644d819be",
+      "index_docs": 10000,
+      "official_docs": 10000,
+      "pool_sha256": "52e7750900a49fe970ae82aaa507bcb2a82907127fa88808e089bc1182fba6b1",
+      "shared_docs": 10000,
+      "status": "selected",
+      "topic_id": 45
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "2a5956dcba615075d91b8a909742234721440c95fdb4849870386b925256662c",
+      "index_docs": 10000,
+      "official_docs": 10000,
+      "pool_sha256": "33a0859a72018ae466bafd5bf6a478135f682e330146237a577d423b08eb7b60",
+      "shared_docs": 10000,
+      "status": "selected",
+      "topic_id": 83
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "2d6618a4680c60bae0f7dccddabb5b7de85618fb6ec2237fce900e75048cf10a",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 139
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "34299eb9305991720c552aaf85ff4d2f128ccd6cbc46b9209dd491f5e029c1f0",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 174
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "38ad2a1076b4beaaa59ee6eeca3888f05c6272c43e0e1e38d55bb0908cb939b8",
+      "status": "outside_parent_choices",
+      "topic_id": 287
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "3e0c0dc1b0ff67540960fca2de6bc39484f7703bd0d5b1c4c68b1dfe72bc742f",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 107
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "3f634b7a65194f3512d59893bb8ebb7f32772ad682ab4d235c9997602190a221",
+      "status": "outside_parent_choices",
+      "topic_id": 292
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "402c39aad8e5c421efd9807a3ea1f0adfbbe81ccb0fe26211bda718128671586",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 128
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "434db8d4a0354c812a485f907428f461665cc9c7e05befe51538b87d06c20c1a",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 106
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "44c76e97225e03dc3d5e8dc0280e0ccacff647e00fe9ca74f1f09ea89d995c9e",
+      "status": "outside_parent_choices",
+      "topic_id": 229
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "514ce740a29fb167c46839d7763c160a147585ce0b2dd91d2e0310ff7ae8da8d",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 85
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "5474da0dd69d002a6b009f2efe39f65d5d6a530226ba5aae71c9925bf81810b2",
+      "status": "outside_parent_choices",
+      "topic_id": 256
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "5c2a20acb5a9c498b3bdc09225e434c291bba68492c77ab034fda89050da2964",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 200
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "5d55c2cb3539dc84913e98fbfcb0e26ea4addc57cae2a2654ca7f46c19e44602",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 25
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "6788703abe24423ccc07f070f970e923b1334d71170b4938120a54b385b61930",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 195
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "6806470da4a4a29ce7453fe69ca9d7f3fd60384a99803134db4653dd14145a3e",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 166
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "6981f12b72e67142e129a05bf09c5cf7a1cc0d9f1dbf81ce3970f32928e43921",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 35
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "6c6818df3afe9ad0f479bb15020561068289a79cb76b26b785d8bedc82d1866b",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 101
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "6de8594b6fe7d27d2aa8ed83641b4e4d2b5537bd7fac485653053dabdac6980b",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 8
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "7202b7136ff6ac04ef119a7c6fc50e70b76855004bf4adbf2c71f72f9fefba69",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 142
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "7290608c597616622b83d37a26a5c6c63375b5c6288d78ee18baaebbd02d243b",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 51
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "7f413d2c128f315314458889570f1ab02be1c6b1247fc916ee65f9d549f92f51",
+      "status": "outside_parent_choices",
+      "topic_id": 44
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "82d8f4ae0f378712eb2ad35c6adaec97beda2bbeb5bb87ee9a001eceb0d7c9b3",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 114
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "8610cca8186845aa7ab42b0387ece36564ae4c38323c35d67aae035e7fa105b8",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 133
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "86bf74ff8a3d8f198cf1fe86d3ea86a2a749aba20705eec12521ea96274acc8a",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 190
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "903ef82be08a09e73b6a8d19652a970ce85acb9868f6d3104dcdaebe8de307f4",
+      "status": "outside_parent_choices",
+      "topic_id": 293
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "90c8b046717b69170fe73c626a8cf9c7e22b8c279de77b1a0b17bbaa24303328",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 37
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "91e32a9e5bec5f36c13fbdecf888e4287d59c87d206accc232947d7273250133",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 24
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "9c5da78051cd60d1956490deaf1eb8c9063d87551a8ea67a81e1169511bf603c",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 152
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "9dab27f01cab1c8a6d5446cbaef9e6694833fda092224fe0835972463b20205d",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 126
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "a03b2469deee18ae5a1e73bc8fac3fa535707e56d80a97d87ae476ba032ac4b5",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 169
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "a5d520bade9b5955d1f9b442fe9c98830a834440d84d08e1e7c215d57c77f287",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 74
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "a60447e9c4984b4ccf869f026f3f97e8b156d7ac14a97199fac0a24550fba844",
+      "status": "outside_parent_choices",
+      "topic_id": 283
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "ac989c5f91944da1e4fa37dfa33b36fe09c37b3c7518ebb33bccb139e4fb5c7e",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 165
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "bc912268a39e855b1025d54c7edb628a561d29e786d006cc2dc76bdd6f10a89d",
+      "status": "outside_parent_choices",
+      "topic_id": 219
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "bef091363f349047e5a55d801cfc46ad288cb7cf2e8c48d6facde332fbacea05",
+      "status": "outside_parent_choices",
+      "topic_id": 250
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "cfff295f1b4952e7b40448445b748dd3dfc5d620e81b276ae20bbdb040c80829",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 110
+    },
+    {
+      "catalog_has_archive": false,
+      "hash_order_key": "e5afb72f84d323fb4aaa8787a0f50065b32d47bf40db6cbe2c2aebc0f168d8b1",
+      "status": "outside_parent_choices",
+      "topic_id": 252
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "ed5f7382b3dc035739b41c430926cde08c74d1b5eb9521957ccc7aeb50d31c28",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 18
+    },
+    {
+      "catalog_has_archive": true,
+      "hash_order_key": "fa16e54cc93183452c925edfa8550ed487c97261acb4d985f9f693ac33077222",
+      "status": "after_sample_cap_pool_unchecked",
+      "topic_id": 20
+    }
+  ],
+  "dev_topics": 50,
+  "parent_choices": 36,
+  "selected": [
+    79,
+    191,
+    164,
+    71,
+    123,
+    118,
+    45,
+    83
+  ],
+  "status_counts": {
+    "after_sample_cap_pool_unchecked": 28,
+    "outside_parent_choices": 14,
+    "selected": 8
+  }
+}
