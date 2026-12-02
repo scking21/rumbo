@@ -192,8 +192,12 @@ def directories(output):
 def verify(output):
     summary = empty()
     dirs = directories(output)
+    previous_name = None
     for d in dirs:
+        m = read(d / 'manifest.json')
+        check(m['label'] == d.name and m['previous_checkpoint'] == previous_name, 'checkpoint lineage mismatch')
         audit_archive(d, summary)
+        previous_name = d.name
     return {k: summary[k] for k in ('completed_units', 'real_calls', 'chain')} | {'verified_increments': len(dirs)}
 
 
@@ -229,6 +233,9 @@ class Observer:
             return 'worker lock held'
         if time.time() >= instant('17:48:45'):
             return 'worker period closed'
+        stopped = self.state / 'stopped.json'
+        if stopped.exists() and read(stopped).get('reason') == 'queue_exhausted':
+            return 'registered work queue exhausted'
         if time.time() < instant('12:20:00') and not main_count(self.state):
             return 'initial setup grace'
         source = self.source / 'worker.py'
@@ -297,6 +304,7 @@ class Observer:
                         'row_file_sha256': filehash(folder / 'rows.jsonl.gz'), 'summary_sha256': filehash(folder / 'summary.json'),
                         'worker_progress_as_observed_after_export': progress_observed, 'observer_recoveries_so_far': recoveries}
             frames = [read(path) for path in sorted(self.state.glob('frame-*.json'))]
+            manifest['worker_lock_held_after_export'] = locked(self.state / 'worker.lock')
             manifest['queues_as_observed'] = [{**frame, 'remaining_at_archived_prefix': frame['size'] - before['phase_counts'].get(frame['phase'], 0)} for frame in frames]
             write(folder / 'manifest.json', manifest)
             audit_archive(folder, read(previous / 'summary.json') if previous else empty())
@@ -325,6 +333,15 @@ class Observer:
                           self.git('show', '-s', '--format=%s', head) == f'Publish continuous-state {label}' and
                           set(self.git('diff', '--name-only', remote, head).splitlines()) <= set(paths),
                           'remote and checkout await reconciliation by the owning publisher')
+            if label != 'observer-registration':
+                remote_checkpoints = set(self.git('ls-tree', '-r', '--name-only', remote, '--', PREFIX / 'checkpoints').splitlines())
+                changed = set(self.git('diff', '--name-only', remote, '--', PREFIX / 'checkpoints').splitlines())
+                check(not (remote_checkpoints & changed), 'an immutable remote checkpoint differs from local files')
+                existing = remote_checkpoints.intersection(paths)
+                check(not existing or existing == set(paths), 'partial remote checkpoint exists')
+                for path in existing:
+                    check(self.git('hash-object', '--', path) == self.git('rev-parse', f'{remote}:{path}'),
+                          'an immutable remote checkpoint differs from local files')
             # Immutable ordinary files only; all housekeeping and credentials stay out of the branch.
             for path in paths:
                 check((self.repo / path).is_file() and not (self.repo / path).is_symlink(), 'invalid publish path')
@@ -346,7 +363,10 @@ class Observer:
         return result
 
     def checkpoint(self, label):
+        existed = (self.output / label / 'manifest.json').exists()
         folder = self.capture(label)
+        if existed:
+            verify(self.output)
         return self.publish(label, [folder / name for name in ('rows.jsonl.gz', 'summary.json', 'manifest.json')])
 
     def run(self):
@@ -372,9 +392,9 @@ class Observer:
                         self.checkpoint(folder.name)
                 if count >= 40 and not (self.output / 'launch' / 'manifest.json').exists():
                     self.checkpoint('launch')
-                elif count and now >= instant('17:49:00') and not locked(self.state / 'worker.lock'):
+                elif count and now >= instant('17:49:00') and (not locked(self.state / 'worker.lock') or now >= instant('17:49:20')):
                     self.checkpoint('1749')
-                    self.event('final_remote_complete')
+                    self.event('final_remote_complete', worker_lock_held=locked(self.state / 'worker.lock'))
                     return
                 elif (self.output / 'launch' / 'manifest.json').exists():
                     latest = directories(self.output)[-1]
@@ -399,10 +419,10 @@ def main():
         cmds.add_parser(name)
     cmds.add_parser('checkpoint').add_argument('label')
     args = ap.parse_args()
-    obs = Observer(args.repo.resolve(), args.state.resolve())
     if args.action == 'verify':
-        result = verify(obs.output)
+        result = verify(args.repo.resolve() / PREFIX / 'checkpoints')
     else:
+        obs = Observer(args.repo.resolve(), args.state.resolve())
         with lock(obs.controls / 'observer.lock'):
             if args.action == 'registration':
                 result = obs.publish('observer-registration', [obs.source / 'observe.py', obs.source / 'OPERATIONS.md'])
