@@ -34,6 +34,6 @@ Checking one full quotation for a warning cost about 11 additional microseconds 
 
 ## Evidence during the run
 
-[Hour 1 results, time measurements and GitHub proof](hourly/01.md)
+[Hour 1 results and measured time](hourly/01.md) · [Hour 2 results and measured time](hourly/02.md)
 
 The eight-hour window ends at 11:53:57 a.m. Central on December 2. Each hourly checkpoint will include the work actually completed, its main limitations, and the input or commit used to obtain it. The live CLI workload tests whether adding warnings changes the other information actually visible to callers at four character budgets. The separate synthetic study traces changes in ownership and in the support offered by individual conversation turns. [Work plan and upstream check](RUN.md) · [Real CLI pressure tests](budget-pressure/README.md) · [Initial paired receipts](budget-pressure/checkpoints/1006/audit.json) · [Counterfactual stress protocol](longitudinal/PROTOCOL.md)

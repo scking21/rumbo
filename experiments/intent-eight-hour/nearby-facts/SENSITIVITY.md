@@ -1,0 +1,5 @@
+# Earlier passages in the ordinary-control arm
+
+A source-only check at 11:20 UTC found that 183 of the 778 ordinary controls draw a sentence from a paragraph represented in the earlier SQuAD2 comparison. The original registration excludes overlap in the target question ID or target paragraph and keeps 630 triples. Excluding earlier donor paragraphs as well keeps 492. The fixed model learned nothing from either evaluation run, but repeated public passages narrow the interpretation of “fresh.” The primary 778 have 778 distinct question strings, 638 original paragraphs, 48 original articles and 356 distinct donor paragraphs.
+
+Retain the primary and registered target-disjoint results. Also report the smaller subgroup disjoint from earlier target IDs, target paragraphs and donors, and donor-cluster intervals for the full primary comparison. These are additional sensitivity analyses. The study worker was running when this check was added. No prediction offsets, margins, span texts or accuracy outcomes had been inspected. The added check uses only frozen item IDs and paragraph hashes.

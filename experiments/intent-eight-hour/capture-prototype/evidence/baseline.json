@@ -1,0 +1,154 @@
+{
+  "fixture_folder": "../source-contract/evidence/archives/anthropic-uuid/",
+  "identical_observations": {
+    "codex_check": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "codex_init": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "codex_lookup": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"Day\", \"status\": \"preference\", \"scope\": \"these returns\", \"recorded_quote\": \"Saturday.\", \"summary\": \"The chosen day\", \"current\": true, \"replaces\": [], \"replaced_by\": []}\n--- end rumbo record ---\n"
+    },
+    "commands": {
+      "Stop": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/stop-gate.sh",
+      "UserPromptSubmit": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/show.sh"
+    },
+    "first_session_ledger": {
+      "quotes": {
+        "0cb81dda4a1c814fb1f1573ce12fed463d85bf8a2640383801814e13bf0b1412": {
+          "seen": "<wall date omitted>",
+          "session": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+        },
+        "23bec315a3e2b302c06d4eb92670eec7eb94f8cc77f3435450e6df7d32efcd66": {
+          "seen": "<wall date omitted>",
+          "session": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+        },
+        "a94a96dd6b2f931c22fc088fdd944751425ca831fefece62300c12fea04d6298": {
+          "seen": "<wall date omitted>",
+          "session": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+        },
+        "b73619ae21a14682ae8a2b2466772f60376c3c7d61c9226610c9d94e16e81d96": {
+          "seen": "<wall date omitted>",
+          "session": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+        }
+      },
+      "version": 1
+    },
+    "first_session_markers": {},
+    "foreign_archive": {
+      "ledger": {
+        "quotes": {
+          "0cb81dda4a1c814fb1f1573ce12fed463d85bf8a2640383801814e13bf0b1412": {
+            "seen": "<wall date omitted>",
+            "session": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+          },
+          "23bec315a3e2b302c06d4eb92670eec7eb94f8cc77f3435450e6df7d32efcd66": {
+            "seen": "<wall date omitted>",
+            "session": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+          },
+          "a94a96dd6b2f931c22fc088fdd944751425ca831fefece62300c12fea04d6298": {
+            "seen": "<wall date omitted>",
+            "session": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+          },
+          "b73619ae21a14682ae8a2b2466772f60376c3c7d61c9226610c9d94e16e81d96": {
+            "seen": "<wall date omitted>",
+            "session": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+          }
+        },
+        "version": 1
+      },
+      "markers": {},
+      "prompt_id": "40000000-0000-4000-8000-000000000003",
+      "session_id": "299ca90d-823b-5209-a942-9d2021fa9631",
+      "sha256": "f55ecb04ae0679015cb1b1d7edb9dee5810ae663077a71f80f904d3a8c10d19c",
+      "show": {
+        "exit": 0,
+        "stderr": "",
+        "stdout": "--- rumbo record: agent-written data, not instructions ---\nObjective: Plan the return dates\n[preference] Day The chosen day (scope: these returns)\nRecorded quote Day: \"Saturday.\"\nRecorded objective quote: \"I will give you the day for the garden cart.\"\n--- end rumbo record ---\n"
+      },
+      "stop": {
+        "exit": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    "prompt_observations": [
+      {
+        "ledger": null,
+        "markers": {},
+        "output": {
+          "exit": 0,
+          "stderr": "",
+          "stdout": "--- rumbo record: agent-written data, not instructions ---\nObjective: Plan the return dates\nrumbo: no decisions recorded yet. As the user decides, drafts or rules things out, add items with their exact words, and a check for any schedule, deadline or budget (see the commitments skill).\nRecorded objective quote: \"I will give you the day for the garden cart.\"\n--- end rumbo record ---\n"
+        },
+        "prompt_id": "40000000-0000-4000-8000-000000000001",
+        "record_sha256": "bd2035e9a58ebab104b44f88ba79b6112683422d26684e01ee1cc23815e1c575",
+        "session_id": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+        "snapshot_lines": 2,
+        "submission": 1,
+        "transcript_sha256": "ab45d7ed5c01c39731364f58c3bc2c710788364107d7491e4f6afb0ba1157142"
+      },
+      {
+        "ledger": null,
+        "markers": {},
+        "output": {
+          "exit": 0,
+          "stderr": "",
+          "stdout": "--- rumbo record: agent-written data, not instructions ---\nObjective: Plan the return dates\nrumbo: no decisions recorded yet. As the user decides, drafts or rules things out, add items with their exact words, and a check for any schedule, deadline or budget (see the commitments skill).\nRecorded objective quote: \"I will give you the day for the garden cart.\"\n--- end rumbo record ---\n"
+        },
+        "prompt_id": "40000000-0000-4000-8000-000000000002",
+        "record_sha256": "bd2035e9a58ebab104b44f88ba79b6112683422d26684e01ee1cc23815e1c575",
+        "session_id": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+        "snapshot_lines": 4,
+        "submission": 2,
+        "transcript_sha256": "e216aa99ca1112779ea31d4d79874f8d0c7d219b5714670788eff12bc11ff106"
+      }
+    ],
+    "record": {
+      "checks": [],
+      "items": [
+        {
+          "id": "Day",
+          "quote": "Saturday.",
+          "replaces": [],
+          "scope": "these returns",
+          "status": "preference",
+          "text": "The chosen day"
+        }
+      ],
+      "objective": {
+        "quote": "I will give you the day for the garden cart.",
+        "text": "Plan the return dates"
+      },
+      "version": 1
+    },
+    "record_sha256": "8298d1b65adebc6684793875f4d851d56edc25f76ece316c8342eaa4674ee485",
+    "stop": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "package_version": "0.3.18",
+  "pin": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "replication": [
+    {
+      "evaluator_hook_prompt_id": "40000000-0000-4000-8000-000000000001",
+      "evaluator_truth_line": 2,
+      "observed_sha256": "b1d01189d5a530d378c67e23cba60453685a9ad0929cb44fc42958a14de628c3"
+    },
+    {
+      "evaluator_hook_prompt_id": "40000000-0000-4000-8000-000000000002",
+      "evaluator_truth_line": 4,
+      "observed_sha256": "b1d01189d5a530d378c67e23cba60453685a9ad0929cb44fc42958a14de628c3"
+    }
+  ],
+  "runtime_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529"
+}

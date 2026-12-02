@@ -1,0 +1,64 @@
+{
+  "all": {
+    "authored": {
+      "any_complete_normalized_annotated_answer_in_addition": 50,
+      "any_shared_question_content_word": 2413,
+      "median_added_model_tokens": 13,
+      "median_distinct_shared_question_content_words": 3,
+      "min_max_added_model_tokens": [
+        5,
+        60
+      ]
+    },
+    "control": {
+      "any_complete_normalized_annotated_answer_in_addition": 0,
+      "any_shared_question_content_word": 0,
+      "median_added_model_tokens": 13,
+      "median_distinct_shared_question_content_words": 0,
+      "min_max_added_model_tokens": [
+        7,
+        60
+      ]
+    },
+    "control_minus_authored_tokens": {
+      "0": 2499,
+      "1": 26,
+      "2": 8
+    },
+    "variants": 2533
+  },
+  "earlier_article_overlap": {
+    "earlier_articles": 35,
+    "primary_articles": 48,
+    "primary_questions_in_shared_articles": 432,
+    "shared_articles": 35
+  },
+  "primary": {
+    "authored": {
+      "any_complete_normalized_annotated_answer_in_addition": 10,
+      "any_shared_question_content_word": 738,
+      "median_added_model_tokens": 13.0,
+      "median_distinct_shared_question_content_words": 3.0,
+      "min_max_added_model_tokens": [
+        5,
+        36
+      ]
+    },
+    "control": {
+      "any_complete_normalized_annotated_answer_in_addition": 0,
+      "any_shared_question_content_word": 0,
+      "median_added_model_tokens": 13.0,
+      "median_distinct_shared_question_content_words": 0.0,
+      "min_max_added_model_tokens": [
+        7,
+        36
+      ]
+    },
+    "control_minus_authored_tokens": {
+      "0": 769,
+      "1": 8,
+      "2": 1
+    },
+    "variants": 778
+  }
+}

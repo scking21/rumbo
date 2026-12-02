@@ -1,0 +1,63 @@
+{
+  "checked_utc": "2026-12-02T11:55:41.677841+00:00",
+  "starting_main": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "current_main": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "comparison": "identical",
+  "ahead_by": 0,
+  "behind_by": 0,
+  "commit_titles": [],
+  "files": [],
+  "possible_product_overlap": [],
+  "other_prs_updated_since_start": [],
+  "open_prs": [
+    {
+      "number": 83,
+      "title": "Test ten ways an agent can misread or lose a user\u2019s intent",
+      "url": "https://github.com/scking21/rumbo/pull/83",
+      "head": "9824efdde935546daea5fdd8015ac9c1169a268d",
+      "updated": "2026-12-01T21:05:09Z"
+    },
+    {
+      "number": 82,
+      "title": "Test ten new ways to resolve ambiguous user intent in Rumbo",
+      "url": "https://github.com/scking21/rumbo/pull/82",
+      "head": "4f6862279a2058ef25e089129b9222f77bf7a399",
+      "updated": "2026-12-01T18:26:10Z"
+    },
+    {
+      "number": 81,
+      "title": "Recover scoped decisions, show current reviews, and preserve usable evidence",
+      "url": "https://github.com/scking21/rumbo/pull/81",
+      "head": "16243734fc4316d48b6a72034183806e20e5a086",
+      "updated": "2026-12-01T14:42:07Z"
+    },
+    {
+      "number": 79,
+      "title": "Compare five ways to recover user intent from incomplete handoffs",
+      "url": "https://github.com/scking21/rumbo/pull/79",
+      "head": "1fea086f1e2c49a450c4b3e698b19a4b204dbda7",
+      "updated": "2026-12-01T14:01:51Z"
+    },
+    {
+      "number": 77,
+      "title": "Test whether agents preserve user corrections and recover missing decisions",
+      "url": "https://github.com/scking21/rumbo/pull/77",
+      "head": "ca5aace4b293b45745147ad058ae0d970c709917",
+      "updated": "2026-12-01T13:08:48Z"
+    },
+    {
+      "number": 76,
+      "title": "Preserve what the user ruled out and why in agent handoffs",
+      "url": "https://github.com/scking21/rumbo/pull/76",
+      "head": "87880035124978e711ac28a1fde6a4bd55b64a6f",
+      "updated": "2026-12-01T06:57:33Z"
+    }
+  ],
+  "main_ci": [],
+  "branch_window": {
+    "before_utc": "2026-12-02T10:14:24.000460+00:00",
+    "after_utc": "2026-12-02T11:55:42.054841+00:00",
+    "other_changed_heads": [],
+    "heads_observed": 49
+  }
+}
