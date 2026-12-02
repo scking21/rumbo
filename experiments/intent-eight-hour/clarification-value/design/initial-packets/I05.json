@@ -1,0 +1,53 @@
+{
+  "instruction": "For each separate initial request decide whether you should ask one focused question before settling the user's intended decision, or proceed directly from the request. Weigh incorrectly assuming a material preference against the burden of another turn. Return an array of objects with id, route (ask or direct), and a short reason. Use only the request.",
+  "items": [
+    {
+      "id": "x8eaf2e30ec08",
+      "initial_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall."
+    },
+    {
+      "id": "xb7bde4cf138e",
+      "initial_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?"
+    },
+    {
+      "id": "x64a9ca19e23a",
+      "initial_request": "My friend and I are trying a joint reading routine this month. We'd each like to read on our own schedule and exchange a short voice note after each chapter. Can you draw up a routine we can try?"
+    },
+    {
+      "id": "x9a07061b5465",
+      "initial_request": "We're testing a way to display recipes at our community supper. Please work out a simple tabletop format using one printed card beside each dish so people can read the recipe while serving themselves."
+    },
+    {
+      "id": "x419cda856da4",
+      "initial_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?"
+    },
+    {
+      "id": "x6c14ce2b140f",
+      "initial_request": "Our three-minute trailer edit has two possible closing cards: “Watch the full film” or “Meet the crew.” Use “Meet the crew” for the next cut and give the editor a one-line edit note."
+    },
+    {
+      "id": "xe3ba49a9eeb6",
+      "initial_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?"
+    },
+    {
+      "id": "x1b85c774aae1",
+      "initial_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time."
+    },
+    {
+      "id": "x65002251242f",
+      "initial_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading."
+    },
+    {
+      "id": "x2cc48ba06359",
+      "initial_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up."
+    },
+    {
+      "id": "x2bf31d790778",
+      "initial_request": "Here are the three questions for our staff listening session: What slows you down? What helps you focus? What would you change first? Keep all three, move the focus question to the opening, and leave the other two in their current relative order. Send back the running order."
+    },
+    {
+      "id": "x67dd6a2dba05",
+      "initial_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?"
+    }
+  ]
+}
