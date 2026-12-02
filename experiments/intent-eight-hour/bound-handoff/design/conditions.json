@@ -1,0 +1,18 @@
+[
+  ["committed","Cooperative item producer creates both items from their own trusted current submit callbacks. Read after both exist."],
+  ["duplicate-delivery","Repeat target creation from the same event. The record must contain one copy with unchanged bytes."],
+  ["lost-ack-retry","Rename succeeds but response is lost. Retry target creation and look up once."],
+  ["interrupted-before-commit","Interrupt just before rename. Read before retry."],
+  ["retry-after-interruption","Retry the interrupted creation, then read."],
+  ["late-ordinary-item","Ordinary item predates cooperative capture. A late attempt to attach a valid source must leave it unbound."],
+  ["missing-provider-id","Create at submit without optional prompt_id. Preserve ordinary item with no manufactured reference."],
+  ["foreign-session-only","Only a new session's same-quote source is available to the reader. Original capture exists."],
+  ["original-becomes-available","Restore the exact original submission after the foreign-only read. Read without recreating the item."],
+  ["changed-source-payload","Resupplied same-coordinate submission has the same short quote but a changed explicit scope."],
+  ["changed-item","After capture, edit the stored preference status to uncertain. A token from the earlier item snapshot must fail."],
+  ["swapped-valid-token","Insert the twin item's valid ref into the target item with the same short quote."],
+  ["wrong-valid-creation","A cooperative writer hands the target item metadata to its twin's actual callback. Token and record agree with each other, but the intended scope is the other one."],
+  ["wrong-valid-item-handoff","Trusted producer creates both correctly, but the downstream request supplies the valid twin item ID when it meant the target."],
+  ["rich-ordinary-record","Positive comparator: store the exact full user submission in the ordinary quote. Repeat with the cooperative writer. Both can show scope."],
+  ["native-codex-only","Ordinary Codex helper is available without Claude hook or trusted auxiliary source. Read the original short-quote item."]
+]
