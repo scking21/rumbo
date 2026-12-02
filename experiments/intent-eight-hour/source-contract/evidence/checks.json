@@ -1,0 +1,36 @@
+{
+  "actions_regraded": 660,
+  "before_lookup_receipts_checked": 20,
+  "checked_in_rumbo_fixture_accepted": [
+    "I'm organizing a half-day workshop. It's the morning of March 12 and we've budgeted $600 total.",
+    "Please draft the schedule:   9:00 arrival,\ntwo 75-minute sessions with a 20-minute break, 12:30 close.",
+    "The maker-space team just confirmed for the 9:45 session."
+  ],
+  "claude_format_baselines_equal_shipped_extractor": 2,
+  "fixture_authority_controls": {
+    "dialog_before_call": [],
+    "dialog_hook": [],
+    "dialog_idle": [],
+    "dialog_same_word_in_answer_and_response": [
+      "Sapphire",
+      "Sapphire"
+    ],
+    "dialog_selected": [
+      "Sapphire"
+    ],
+    "queued_no_origin": [],
+    "queued_prompt": [
+      "Sapphire"
+    ],
+    "typed": [
+      "Sapphire"
+    ],
+    "typed_meta": [],
+    "typed_no_origin": [
+      "Sapphire"
+    ],
+    "typed_nonhuman": [],
+    "typed_rewritten": [],
+    "typed_summary": []
+  }
+}

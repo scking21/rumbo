@@ -1,0 +1,220 @@
+{
+  "anthropic-uuid": {
+    "first": {
+      "native": {
+        "key": "ea8da710-d53c-59f5-8e46-8c14672fe137",
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+      },
+      "position": {
+        "line": 2,
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+        "prefix_sha256": "ab45d7ed5c01c39731364f58c3bc2c710788364107d7491e4f6afb0ba1157142"
+      },
+      "quote": "Saturday."
+    },
+    "garden": {
+      "native": {
+        "key": "90f61914-fe7c-5cfc-a610-abfeffd37d9e",
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+      },
+      "position": {
+        "line": 1,
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+        "prefix_sha256": "5c42be4b6859a9f9704f7cce885f18346799a97c8be2ade4f34e7bf651a70945"
+      },
+      "quote": "I will give you the day for the garden cart."
+    },
+    "library": {
+      "native": {
+        "key": "dbfa111e-0203-5841-96df-40614f2e3317",
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+      },
+      "position": {
+        "line": 3,
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+        "prefix_sha256": "fd9470cd282aef65ea2e083fe20fddf00799c2053395bc42ee7b6870c8b347e9"
+      },
+      "quote": "I will give you the day for the library return."
+    },
+    "second": {
+      "native": {
+        "key": "5119f0da-0e02-56cc-aa27-3043cac5a019",
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+      },
+      "position": {
+        "line": 4,
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+        "prefix_sha256": "e216aa99ca1112779ea31d4d79874f8d0c7d219b5714670788eff12bc11ff106"
+      },
+      "quote": "Saturday."
+    },
+    "unique": {
+      "native": {
+        "key": "4c553756-7ec0-5493-afc1-0b69ee3cf310",
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43"
+      },
+      "position": {
+        "line": 5,
+        "namespace": "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+        "prefix_sha256": "0a7e47947d2590f6dd7ef269eb24bf44d771145487dc9bcba01bcfde6e405dad"
+      },
+      "quote": "Bring the red folder."
+    }
+  },
+  "codex-ordinal": {
+    "first": {
+      "native": {
+        "key": 4,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16"
+      },
+      "position": {
+        "line": 5,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16",
+        "prefix_sha256": "a8d465cf2d57956dd305b78a7ad16448723556b28d47c185089c7c2d3b2bc6a3"
+      },
+      "quote": "Saturday."
+    },
+    "garden": {
+      "native": {
+        "key": 2,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16"
+      },
+      "position": {
+        "line": 3,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16",
+        "prefix_sha256": "6e3cc7d65242912558acf1a233aaca1f28f43fc83477bcf1fc5f883aa2a78368"
+      },
+      "quote": "I will give you the day for the garden cart."
+    },
+    "library": {
+      "native": {
+        "key": 6,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16"
+      },
+      "position": {
+        "line": 7,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16",
+        "prefix_sha256": "dc5ce59dad0d3823eb71ed42e954026b518da7d45ff6ae57327032bff9681ba3"
+      },
+      "quote": "I will give you the day for the library return."
+    },
+    "second": {
+      "native": {
+        "key": 8,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16"
+      },
+      "position": {
+        "line": 9,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16",
+        "prefix_sha256": "7bec4d064e61cf98bd45025b80a53910ad32118aad43994fa7b8ee6cdedcc168"
+      },
+      "quote": "Saturday."
+    },
+    "unique": {
+      "native": {
+        "key": 10,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16"
+      },
+      "position": {
+        "line": 11,
+        "namespace": "97f11bcc-733d-5984-8579-adeb95b03b16",
+        "prefix_sha256": "76b5bf5531f4a21431f6937c747ef8a13d6da79635d526aa4177113a0a205ad6"
+      },
+      "quote": "Bring the red folder."
+    }
+  },
+  "codex-plain": {
+    "first": {
+      "native": null,
+      "position": {
+        "line": 5,
+        "namespace": "9e57c90d-697a-5b3d-94b9-66f7cce86fa7",
+        "prefix_sha256": "2cb205651ba05eeb399ae2e5b9228da3e64ddc8d9cc78153f0f83f90832a189d"
+      },
+      "quote": "Saturday."
+    },
+    "garden": {
+      "native": null,
+      "position": {
+        "line": 3,
+        "namespace": "9e57c90d-697a-5b3d-94b9-66f7cce86fa7",
+        "prefix_sha256": "87ddf5d7061660dece11fca499e1b42fb152a1a9b5bad8f168efe1b1a226df01"
+      },
+      "quote": "I will give you the day for the garden cart."
+    },
+    "library": {
+      "native": null,
+      "position": {
+        "line": 7,
+        "namespace": "9e57c90d-697a-5b3d-94b9-66f7cce86fa7",
+        "prefix_sha256": "ea00cffb1e30acb064ba0b711ad6c4dd2aacaf27562baea5b51194237895305f"
+      },
+      "quote": "I will give you the day for the library return."
+    },
+    "second": {
+      "native": null,
+      "position": {
+        "line": 9,
+        "namespace": "9e57c90d-697a-5b3d-94b9-66f7cce86fa7",
+        "prefix_sha256": "acf5af7fe5d17048c6860db3c8d7f452964c542e081fc9e32a2d5518d349aa2c"
+      },
+      "quote": "Saturday."
+    },
+    "unique": {
+      "native": null,
+      "position": {
+        "line": 11,
+        "namespace": "9e57c90d-697a-5b3d-94b9-66f7cce86fa7",
+        "prefix_sha256": "06e8d97089105ad4e20894759b0f6885a4031bcc52ee4eac92ed195e02343cb8"
+      },
+      "quote": "Bring the red folder."
+    }
+  },
+  "rumbo-claude": {
+    "first": {
+      "native": null,
+      "position": {
+        "line": 2,
+        "namespace": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+        "prefix_sha256": "ab9e6fc9236ff97fb5f9f414e740218ad1979d91d0ff0d346b3acba40bac75d5"
+      },
+      "quote": "Saturday."
+    },
+    "garden": {
+      "native": null,
+      "position": {
+        "line": 1,
+        "namespace": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+        "prefix_sha256": "a29f919ab3793bab3441a117574be82303bc1253f600292246e8f3cb40cccbe3"
+      },
+      "quote": "I will give you the day for the garden cart."
+    },
+    "library": {
+      "native": null,
+      "position": {
+        "line": 3,
+        "namespace": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+        "prefix_sha256": "46c437f70da10d9e417d7ca42f585d66afaa991fd38581b27d8312e669fc3646"
+      },
+      "quote": "I will give you the day for the library return."
+    },
+    "second": {
+      "native": null,
+      "position": {
+        "line": 4,
+        "namespace": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+        "prefix_sha256": "cf4f21dd8f240a855b52952d269119200a7fc6b17603d65f8f6aefe7c13fa227"
+      },
+      "quote": "Saturday."
+    },
+    "unique": {
+      "native": null,
+      "position": {
+        "line": 5,
+        "namespace": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+        "prefix_sha256": "ebdadbe5122e5a0f4611494899996f7d97ad7939766c4a863229d8af66095cd2"
+      },
+      "quote": "Bring the red folder."
+    }
+  }
+}
