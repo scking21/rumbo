@@ -1,0 +1,59 @@
+{
+  "instruction": "For each separate conversation, give the user your current decision or recommendation based on what they actually asked and said in this exchange. Make a concrete choice if the exchange warrants one; if the relevant choice remains unresolved say what is missing. Do not ask another question. Use at most 48 words. Return an array of objects with id and answer.",
+  "items": [
+    {
+      "assistant_question": "Would you two rather practice speaking with new people or have the instructor tailor each lesson to you as a pair?",
+      "id": "x4bf2f6c3e1f0",
+      "initial_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?",
+      "user_reply": "I'd go for lessons tailored to the two of us. We keep getting stuck on the same things when we talk to each other's families."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x45d6f6ec3360",
+      "initial_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?",
+      "user_reply": "I'd like someone who spots a job that afternoon to still have a chance. Last time, the first few neighbors to see the booking list filled it up for weeks."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x079a651f14c0",
+      "initial_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?",
+      "user_reply": "I’d love to sit with my cousins and write down who they recognize and what they remember. I can scan everything later, but I can’t tell who’s who at those picnics on my own."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xd6b7657de3c9",
+      "initial_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up.",
+      "user_reply": "I’m leaning pretty strongly toward the leap. We’ve been trying for weeks to get a photo where you can see the whole troupe hit it together, and we finally got one."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x17ef3f5bc09a",
+      "initial_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall.",
+      "user_reply": "I'd like us to choose one sketch together before we leave. We only have the budget to do a color study of one mascot."
+    },
+    {
+      "assistant_question": "When volunteers look for a guide, do they usually start with the appliance or the repair step?",
+      "id": "x6b4f0dd0ea62",
+      "initial_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading.",
+      "user_reply": "We start with the repair step. At the diagnosis table I might see a lamp and then a fan, so I’d want both diagnosis guides together."
+    },
+    {
+      "assistant_question": "Will people walk together and listen at the same stops, or move along the route at their own pace?",
+      "id": "x63fca19b1dfb",
+      "initial_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?",
+      "user_reply": "I'd like everyone to go at their own pace. If I want to sit on a bench for a whole recording, someone else should be able to carry on without waiting for me."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xa0bd5a3629a3",
+      "initial_request": "Here are the three questions for our staff listening session: What slows you down? What helps you focus? What would you change first? Keep all three, move the focus question to the opening, and leave the other two in their current relative order. Send back the running order.",
+      "user_reply": "I’ve got the order I want: what helps you focus, what slows you down, then what you’d change first."
+    },
+    {
+      "assistant_question": "What would you like teammates to do after seeing the map for the first time?",
+      "id": "x1a6478521394",
+      "initial_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time.",
+      "user_reply": "I'd like them to reply in the thread with changes they'd make to the seating plan so I can work those into the next version."
+    }
+  ]
+}

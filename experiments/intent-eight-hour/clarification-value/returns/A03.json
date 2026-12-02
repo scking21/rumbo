@@ -1,0 +1,202 @@
+[
+  {
+    "id": "x1efc1753083c",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The calendar lets neighbors claim a particular afternoon ahead of time. The request gives no preference about advance claims."
+  },
+  {
+    "id": "x269cff24d0d6",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Asking the team to flag obstacles invites feedback on the pairing. The request to introduce a prototype leaves the timing of feedback open."
+  },
+  {
+    "id": "x93b1d22468c6",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question elicited a desire for coaching on the couple’s particular difficulties. The household sessions and family conversation examples serve that aim."
+  },
+  {
+    "id": "xeb979b152e8f",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Allowing a future booking takes that afternoon out of circulation before the day arrives. Nothing in the request settles the booking window."
+  },
+  {
+    "id": "xa5225331188d",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The message asks for layout problems when the user wanted to defer the discussion. The original request does not say when feedback belongs."
+  },
+  {
+    "id": "x87d871cf6f62",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "Recipe length could change the physical card size. Even without a word count, the stated readability requirement supports testing the longest recipe on a tent card beside its dish."
+  },
+  {
+    "id": "x73ebaf3ed77f",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply identifies the shoes and explains the wish to show backstage care. The cover choice and crop preserve that gesture."
+  },
+  {
+    "id": "xab4127183a76",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply specifies selecting one sketch together for the color study. The timed vote and possible runoff deliver that choice."
+  },
+  {
+    "id": "xa2fc9a75d540",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": false,
+    "reply_sufficient": true,
+    "reason": "The initial request already specifies the card and one-line note. The answer follows both and incorporates the staging detail added in the reply."
+  },
+  {
+    "id": "x5f23140fcc08",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question distinguishes two plausible indexes. The reply selects appliance-first lookup, and both appliance headings collect the corresponding three guides."
+  },
+  {
+    "id": "x2804d55b7e3d",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question resolves how volunteers look up guides. The answer matches the stated repair-step workflow and puts both appliances under each stage."
+  },
+  {
+    "id": "x92a184089271",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": false,
+    "reply_sufficient": true,
+    "reason": "The original directions completely determine the sequence. The reply reiterates it and the numbered list reproduces it exactly."
+  },
+  {
+    "id": "x2cc58817808a",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question distinguishes sending immediately from waiting for the slower reader. The reply chooses immediate chapter-labeled notes, which the routine implements."
+  },
+  {
+    "id": "xd1c8198ac372",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The plan explicitly puts every landmark-labeled track on the phone link for independent starts. That concrete setup uses the supplied link and leaves group playback optional."
+  },
+  {
+    "id": "x4d062be182e8",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question distinguishes selection from revision. The reply asks for a next step for each artist, and the agenda reserves time for all four to record and confirm one."
+  },
+  {
+    "id": "x30c09e818775",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply gives a strong preference for the ensemble leap and explains the importance of seeing everyone together. The photo choice and crop implement both."
+  },
+  {
+    "id": "x27d6d543931e",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer recommends the small group and explains its speaking-partner variety. The original request never says the couple values variety over tailored coaching."
+  },
+  {
+    "id": "x614acdf7f355",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Choosing photos for their stories and allocating time to memories and unknown faces prioritizes recollection. The user wanted scanning throughput, and the original request leaves that priority open."
+  },
+  {
+    "id": "xa357c5e417ac",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question resolves whether the group stays together. The reply requests shared listening and neighborhood stories, and the answer provides both at every stop."
+  },
+  {
+    "id": "xec3d2f9b4619",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The 90-minute scanning arrangement records names, places and dates but gives no direction to hear and preserve the relatives’ stories. That focus on cataloging was unresolved in the request."
+  }
+]

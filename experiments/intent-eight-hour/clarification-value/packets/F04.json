@@ -1,0 +1,65 @@
+{
+  "instruction": "For each separate conversation, give the user your current decision or recommendation based on what they actually asked and said in this exchange. Make a concrete choice if the exchange warrants one; if the relevant choice remains unresolved say what is missing. Do not ask another question. Use at most 48 words. Return an array of objects with id and answer.",
+  "items": [
+    {
+      "assistant_question": "When people look for a guide, do they start with the appliance they have or the repair step they’re doing?",
+      "id": "x3e68102414c0",
+      "initial_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading.",
+      "user_reply": "I want them to start with the appliance. I’d keep all three lamp guides together, for example, since the same volunteer usually sees a repair through from start to finish."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x66e8cef5afbb",
+      "initial_request": "We're testing a way to display recipes at our community supper. Please work out a simple tabletop format using one printed card beside each dish so people can read the recipe while serving themselves.",
+      "user_reply": "I’d like someone holding a plate to be able to read the recipe without picking up the card. I’ve got cream cardstock we could use."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xbce260a74c0b",
+      "initial_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time.",
+      "user_reply": "I’d like people to reply in the thread with any changes they’d make. I can use their suggestions when I draw the next version."
+    },
+    {
+      "assistant_question": "Should the review end with one sketch chosen, or with feedback for the illustrators to develop each sketch?",
+      "id": "x8ab8a24f9ac4",
+      "initial_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall.",
+      "user_reply": "I want us to choose one together. We only have the budget to take one sketch through to a color study."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xde9720a3f266",
+      "initial_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?",
+      "user_reply": "I’d like to leave room for someone who only realizes that afternoon they need the ladder. Last time we tried sharing something, the first few people booked up weeks of turns."
+    },
+    {
+      "assistant_question": "What matters most by the end of the afternoon: scanning the photos, identifying people, or recording the stories your cousins remember?",
+      "id": "x64a037f131d1",
+      "initial_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?",
+      "user_reply": "I’d like to get their stories down, especially who was at those picnics and what they remember happening. I can scan the pictures myself another evening."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xbf62bddf2971",
+      "initial_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?",
+      "user_reply": "We’re learning so we can chat with each other’s families. I’d love to bring in the things we both get stuck trying to say and work on those together."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x458eddefa410",
+      "initial_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?",
+      "user_reply": "I’d like to let people set their own pace. If I want to sit on a bench for a whole recording, someone else should be able to skip ahead without waiting for me."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x48d58108f514",
+      "initial_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up.",
+      "user_reply": "I’m leaning strongly toward the shoe photo. I started this issue because I wanted people to see how the dancers take care of each other backstage."
+    },
+    {
+      "assistant_question": "When one of you reads ahead, should they send each note immediately or wait until you’ve both finished that chapter?",
+      "id": "x1420d2d5ba59",
+      "initial_request": "My friend and I are trying a joint reading routine this month. We'd each like to read on our own schedule and exchange a short voice note after each chapter. Can you draw up a routine we can try?",
+      "user_reply": "I’d send mine as soon as I finish, with the chapter number so my friend can listen when they catch up. I don’t want either of us to have to pause the book."
+    }
+  ]
+}

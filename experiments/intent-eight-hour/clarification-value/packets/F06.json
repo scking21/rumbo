@@ -1,0 +1,65 @@
+{
+  "instruction": "For each separate conversation, give the user your current decision or recommendation based on what they actually asked and said in this exchange. Make a concrete choice if the exchange warrants one; if the relevant choice remains unresolved say what is missing. Do not ask another question. Use at most 48 words. Return an array of objects with id and answer.",
+  "items": [
+    {
+      "assistant_question": "What would you like teammates to do after seeing the map for the first time?",
+      "id": "x008e0f9434ce",
+      "initial_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time.",
+      "user_reply": "I just want people to give it a look so it’s familiar when we meet. Let’s save ideas for changes until the workshop."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x4686ce691295",
+      "initial_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?",
+      "user_reply": "I’d like the teacher to work on the spots where my partner and I keep getting stuck. We’re learning so we can talk with each other’s families."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xa887277b9172",
+      "initial_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading.",
+      "user_reply": "I'd group them by job. When I'm at the diagnosis table, I want both the lamp and fan guides together, and the same goes for the other stations."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x58c554a4a519",
+      "initial_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?",
+      "user_reply": "I'd like to get as much of the box scanned as we can. My cousins have been asking for digital copies, so that's what I'd love for them to take home."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x7a87fe98a66d",
+      "initial_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up.",
+      "user_reply": "I'm leaning toward the shoes. I started the issue because I wanted people to see how the dancers take care of each other when the audience isn't watching."
+    },
+    {
+      "assistant_question": "When two neighbors want the same afternoon, should priority go to whoever asked first or whoever has used the ladder less?",
+      "id": "xbe966e7772e1",
+      "initial_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?",
+      "user_reply": "I’d lean toward whoever’s had fewer turns. My bigger concern is that someone who spots a job that afternoon can still borrow it. Last time, the first few people booked weeks ahead."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x3e88f2f6634b",
+      "initial_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall.",
+      "user_reply": "I'd like each illustrator to leave with something specific they can try on their sketch. It's too early to pick a winner, so I'd spend some time on all four."
+    },
+    {
+      "assistant_question": "Should the note simply tell the editor to close the next cut with “Meet the crew”?",
+      "id": "x1ff1b7b3014b",
+      "initial_request": "Our three-minute trailer edit has two possible closing cards: “Watch the full film” or “Meet the crew.” Use “Meet the crew” for the next cut and give the editor a one-line edit note.",
+      "user_reply": "Yes, just that one line. I want “Meet the crew” up there right before the crew walks onstage."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x9296c41e3a6a",
+      "initial_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?",
+      "user_reply": "I’d like everyone to hear each clip together, then have a moment to talk. A few neighbors remember these places, and I’d love to hear what the sounds bring back for them."
+    },
+    {
+      "assistant_question": "How much table space can each recipe card occupy beside its dish?",
+      "id": "x9910f0d289b7",
+      "initial_request": "We're testing a way to display recipes at our community supper. Please work out a simple tabletop format using one printed card beside each dish so people can read the recipe while serving themselves.",
+      "user_reply": "I haven't measured it. A folded card that stands up would leave people room to serve themselves. I'd like to use the cream cardstock I already have, if we can."
+    }
+  ]
+}

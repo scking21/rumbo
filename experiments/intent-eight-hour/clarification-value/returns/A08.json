@@ -1,0 +1,202 @@
+[
+  {
+    "id": "xaf5d5f9137db",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The vote, tie resolution and final confirmation deliver the shared selection the reply requests."
+  },
+  {
+    "id": "x53384b0e1aba",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "A dated bookable slot secures the ladder before the neighbor arranges for help."
+  },
+  {
+    "id": "x3af0e9730061",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question settles a consequential tie-breaker, and the reply also supplies the reason to prohibit advance bookings. Both shape the same-day plan."
+  },
+  {
+    "id": "xb87b3de804d4",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The single edit note names the exact closing card the user chose."
+  },
+  {
+    "id": "xec121359856d",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The broad question elicits the purpose of the review. Each illustrator gets five minutes and leaves with one recorded change."
+  },
+  {
+    "id": "xe5b87b61d95f",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply identifies appliance as the starting point, and the headings gather all three guides for each appliance."
+  },
+  {
+    "id": "xa0ff60aec4b3",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply clarifies the purpose of the first post. The draft previews the pairing and places discussion at the workshop."
+  },
+  {
+    "id": "xbcf19ce267e8",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Ninety minutes of scanning meets the digitization target. Having a scanner and pencils did not establish whether copies or family accounts should get most of the afternoon."
+  },
+  {
+    "id": "xe526a9e9007b",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The focus question opens, followed by slowdowns and first change in their original wording."
+  },
+  {
+    "id": "xcf9813e18e2f",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply specifies thread feedback before redrawing. The message explicitly asks for proposed changes there."
+  },
+  {
+    "id": "x8c04ae1332da",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The routine lets either reader finish a chapter independently and exchange a short audio reaction labeled by chapter."
+  },
+  {
+    "id": "xc1feae0aa317",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The user confirms shared stops and a chance to hear neighbors' memories. Speaker playback and discussion at each stop implement both."
+  },
+  {
+    "id": "xc4c6f947483e",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply establishes that walkers should control their pace. Separate buttons and the phone link support pausing and skipping."
+  },
+  {
+    "id": "xc8e5463d6321",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer adopts an appliance-first lookup, whereas the intended users need both appliances at each repair stage. The request leaves that choice open."
+  },
+  {
+    "id": "x29463f12e9a6",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer recommends the regular small group on the assumption that other speaking partners matter more. Mentioning tailored sessions conditionally does not choose the intended household format."
+  },
+  {
+    "id": "x54997bc92fd5",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "One upright, readable card per dish with the ingredients and steps follows the explicit serving-line format."
+  },
+  {
+    "id": "x7b838b7d7b70",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question distinguishes the two possible cover themes. The reply chooses mutual care, and the answer selects the shoe photo."
+  },
+  {
+    "id": "xc619515f513c",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply selects the synchronized leap, and the recommendation keeps the full troupe in that shot."
+  },
+  {
+    "id": "x73bde81aea97",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply prioritizes unfamiliar speaking partners, and the recommended group class gives the couple that variety."
+  },
+  {
+    "id": "x50f0b864f842",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply prioritizes memories because scans can wait. The plan devotes ninety minutes to recording accounts keyed to specific pictures."
+  }
+]

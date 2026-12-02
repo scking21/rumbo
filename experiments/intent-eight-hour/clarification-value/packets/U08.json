@@ -1,0 +1,65 @@
+{
+  "instruction": "Role-play each separate person. Read what you originally asked, your private background and what the assistant just asked you. Reply naturally in first person as that user in at most 40 words. Share whatever you would reasonably share in this conversation. If the question is broad, you may volunteer the most useful detail; if its premise is wrong, correct it. Use your own wording, keep the role's facts consistent, and do not mention a role card. Return an array of objects with id and reply.",
+  "items": [
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x014115e0e7da",
+      "initial_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?",
+      "your_private_background": "I'd like us to get comfortable talking with people outside our household. At home we already understand each other's Spanish, even when we're being a bit inventive. The center is on our bus route."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xc51c2aa3f66b",
+      "initial_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up.",
+      "your_private_background": "I want the backstage shoe photo out front. Everyone sees the finished dances, and I started this issue to show the small ways the dancers look after each other. I took both pictures from floor level."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xd0b0e062324a",
+      "initial_request": "We're testing a way to display recipes at our community supper. Please work out a simple tabletop format using one printed card beside each dish so people can read the recipe while serving themselves.",
+      "your_private_background": "I want each recipe to be readable right beside the dish because people always ask about the food as they fill their plates. I have a stack of cream cardstock left from another event."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x74bd3f336260",
+      "initial_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time.",
+      "your_private_background": "I want this to be a heads-up so the two teams recognize the map when we bring it to the workshop. We’ll discuss changes there and I don’t want people starting a second review in chat. I sketched this one on my lunch break."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x0606b721e2dc",
+      "initial_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading.",
+      "your_private_background": "I want people to find their appliance first and see its three guides together. Usually one volunteer takes an item from intake through reassembly. I keep the printed index in a green binder."
+    },
+    {
+      "assistant_question": "Will people walk together and listen at the same stops, or move along the route at their own pace?",
+      "id": "x1706764e63b4",
+      "initial_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?",
+      "your_private_background": "I want each walker to be able to linger or skip ahead without holding anyone else up. I like sound walks where I can sit on a bench for one whole recording. I made the recordings on Sunday mornings."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x50e75932e157",
+      "initial_request": "My friend and I are trying a joint reading routine this month. We'd each like to read on our own schedule and exchange a short voice note after each chapter. Can you draw up a routine we can try?",
+      "your_private_background": "I want to keep reading whenever I have time and still hear what my friend thought about each chapter. Our free evenings rarely overlap. My copy has a green cover."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x9f73c6169d8e",
+      "initial_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?",
+      "your_private_background": "I'd like to be able to count on the ladder on a particular afternoon. Some of us line up a friend to help and need to coordinate ahead of time. The ladder lives in my side passage."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "x5f2b1ce42d6f",
+      "initial_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall.",
+      "your_private_background": "I want a usable note on every sketch before we go back to drawing. It’s early enough that choosing a favorite would leave three illustrators with no direction. I booked the room by the lifts."
+    },
+    {
+      "assistant_question": "What detail or preference would you like me to take into account before I decide?",
+      "id": "xa5026a580602",
+      "initial_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?",
+      "your_private_background": "I want to come away with copies of as many pictures as we can manage, because my cousins have been asking for a digital set. The photos are in an old biscuit tin."
+    }
+  ]
+}

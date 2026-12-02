@@ -1,0 +1,22 @@
+{
+  "returns_sha256": {
+    "I01": "c2bb79c7b55f28f36beb2d4ce37f9d3e213842748b678a312d74b2969ae72d52",
+    "I02": "b4c2bddf04c25ef708d7f0834393ade89a89e454ea5bae5e8e7491c349aac17a",
+    "I03": "70641f457ab8eb9fabf26f793948f2f1c27bb4caeea39cc5ed7315b4f0b646ed",
+    "I04": "790969471fa4f9121e80bb42b667da343f29825cb26064e94e273072280ce7c6",
+    "I05": "b259d3fff604853ab3c436f0a7af16546890ba7d8b6ac9c7b52374e2e9cb025a",
+    "I06": "3c2d937f713ee3e551162c53f2d11cc1e05da06c18ec6ce9356ebc4b144e6307",
+    "I07": "615c25ff476ab28aab917d018cb629d470ebaad2e1dd3ffbb4cf9d8746a7ec3a",
+    "I08": "f209cda482d8be3ee733681efc87e4082ee51a426461ec65b29a74e7ad4eef25"
+  },
+  "workers": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08"
+  ]
+}
