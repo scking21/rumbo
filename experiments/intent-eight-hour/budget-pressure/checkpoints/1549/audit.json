@@ -1,0 +1,51 @@
+{
+  "actual_cli_calls": 11492,
+  "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "by_budget": {
+    "1600": {
+      "n": 1437,
+      "target_full": 1414,
+      "target_missing": 23
+    },
+    "200": {
+      "n": 1451,
+      "target_missing": 1451
+    },
+    "400": {
+      "n": 1434,
+      "target_full": 1384,
+      "target_missing": 50
+    },
+    "800": {
+      "n": 1424,
+      "target_full": 1380,
+      "target_missing": 44
+    }
+  },
+  "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+  "chain": "ce5f0e1523b311e4775f62054e0c1741c83a7757fadba492f58c4cc7965d0695",
+  "cli_child_cpu_seconds": 2157.8630149999995,
+  "cli_wall_seconds": 2209.594259163685,
+  "complete_pairs": 5746,
+  "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+  "first_utc": "2026-12-02T10:05:33.113106+00:00",
+  "flags": {
+    "target_full": 4178,
+    "target_missing": 1568
+  },
+  "last_utc": "2026-12-02T15:50:19.607168+00:00",
+  "planned_pairs": 7104,
+  "sampled_replay": [
+    0,
+    1,
+    17,
+    101,
+    300,
+    790,
+    1190,
+    1880,
+    2711,
+    4101,
+    5201
+  ]
+}
