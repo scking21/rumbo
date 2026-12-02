@@ -1,0 +1,19 @@
+{
+  "generated": {
+    "evidence/first-actions.json": "4d98edeb67238e7a2d722220be8bf8f0112906fa6aec9572bb341be87a659fa2",
+    "packets/second/ash.json": "6f0b132454d5638b277be40b2b6d36a30ac0e5870e180e1f33e3dd9e69888f5a",
+    "packets/second/clay.json": "8c47ece8601906f81eefac832d0043202ccc055e2e9a8b398f421661c2a8fd54",
+    "packets/second/gold.json": "c56c9b93045f6c6b6c98d2a37e88719ded7bad71b2561e74c5e43bc6e96f842c",
+    "packets/second/lake.json": "a1bb55709c21d27752d9193ad0cae01ecef8821b6cb0910d5ab97364304ddca5",
+    "packets/second/mint.json": "86791b7e9d184bc5a8d31151237eb75428a5ce5cc2246fafca0b450f4a92c9ac",
+    "packets/second/pine.json": "76afe5b05f6be53b16d833d7e630ce32182ac420fd156aafdaeb640eb9fc7822",
+    "packets/second/reed.json": "d5fcc328ba161799fb36b626a9ba92f4bd407e56d2395971a26a3a4c509a44ad",
+    "packets/second/sand.json": "d719e288b7afe860b97b2d5f75f92434041ee4f7f9ca151ffbebf7bc18da30f2"
+  },
+  "return_hashes": {
+    "birch": "ee8ed4942e8bcef19da212bce2e65313b1a5daabcee37768d2312a521283b496",
+    "copper": "12a0ec41d2d44a59000f256d761dd0c718ba21dbce936a3a7c7c546e1ea5b35f",
+    "linen": "36951dd5ee466106bae04c4c30a47538d93c0aaa292a777615fc50a4aa0b07f3",
+    "slate": "1b5d6bb951ad15a2dfe42229991838ec3457c6b9250fca1eea58535ebae48c5b"
+  }
+}
