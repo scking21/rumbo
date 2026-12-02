@@ -1,0 +1,16 @@
+{
+  "accepted": 19,
+  "candidate_effect_counts": {
+    "-1": 10,
+    "0": 17,
+    "1": 15
+  },
+  "expected_net_under_random_filter": 2.261904761904762,
+  "fallback_candidates": 42,
+  "fraction_at_least_observed": 0.09603647785096006,
+  "independently_verified_policy_decisions": 990,
+  "observed_net_exact_gain": 6,
+  "possible_subsets": "446775310800",
+  "subsets_at_least_observed": "42906727240",
+  "verified_count_tables": 36
+}

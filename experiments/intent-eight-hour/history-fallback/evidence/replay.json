@@ -1,0 +1,15 @@
+{
+  "cases": [
+    "train|39_00125|8|Banks_1|account_type",
+    "train|87_00021|14|RideSharing_2|ride_type",
+    "train|35_00037|6|Homes_1|number_of_beds",
+    "train|4_00089|6|Events_2|category",
+    "train|4_00082|10|Events_2|date"
+  ],
+  "decision_sha256": "a139d33cb8a62c0cbc676f5cb628c56c2fa27f0ade84f96b26a8c1c7bb7b502f",
+  "end_utc": "2026-12-02T12:21:32.696944+00:00",
+  "real_calls": 15,
+  "regenerated_views": 15,
+  "rescored_units": 165,
+  "start_utc": "2026-12-02T12:21:23.817352+00:00"
+}
