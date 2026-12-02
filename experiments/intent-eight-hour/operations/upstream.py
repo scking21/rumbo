@@ -8,6 +8,8 @@ import subprocess
 import sys
 import tempfile
 
+from upstream_branches import snapshot, changes as branch_changes
+
 BASE='38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a'
 CAND='fbe37eb821f1b5be944548f9ade056c4cfa24141'
 LAB=Path(__file__).resolve().parents[1]
@@ -41,6 +43,10 @@ def experiments(sha):
 def inspect(sample):
     utc=datetime.now(timezone.utc).isoformat()
     main=api('git/ref/heads/main')['object']['sha']
+    branch_window=None
+    before=LAB/'registration/branch-heads-before-check.json'
+    if before.is_file():
+        branch_window=branch_changes(json.loads(before.read_text()),snapshot())
     compare=api(f'compare/{BASE}...{main}')
     changes=[r['filename'] for r in compare.get('files',[])]
     relevant=[x for x in changes if x.startswith(('rumbo/','openai-plugin/','scripts/','schemas/','tests/'))]
@@ -48,6 +54,8 @@ def inspect(sample):
     recent=[{'number':p['number'],'title':p['title'],'url':p['html_url'],'base':p['base']['ref'],'head':p['head']['sha'],'updated':p['updated_at'],'merged':p['merged_at'],'state':p['state'],'draft':p['draft']} for p in prs if p['number']!=86 and p['updated_at']>=SINCE]
     open_prs=[{'number':p['number'],'title':p['title'],'url':p['html_url'],'head':p['head']['sha'],'updated':p['updated_at']} for p in prs if p['state']=='open' and p['number']!=86]
     result={'checked_utc':utc,'starting_main':BASE,'current_main':main,'comparison':compare['status'],'ahead_by':compare['ahead_by'],'behind_by':compare['behind_by'],'commit_titles':[{'sha':c['sha'],'title':c['commit']['message'].splitlines()[0]} for c in compare['commits']],'files':changes,'possible_product_overlap':relevant,'other_prs_updated_since_start':recent,'open_prs':open_prs,'main_ci':statuses(main)}
+    if branch_window is not None:
+        result['branch_window']=branch_window
     if sample and relevant and main!=BASE:
         git('fetch','--quiet','origin','main')
         result['compatibility_lookup']=experiments(main)
