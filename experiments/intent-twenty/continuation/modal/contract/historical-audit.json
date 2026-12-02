@@ -1,0 +1,26 @@
+{
+  "desk-01": {
+    "raw_sha256": "1704a6eb8095414d97c79302fa451925d91f2f8f9cb05e89285b8533adc0b57e",
+    "normalized_sha256": "c4624775c819a289cb8fb279c4314102aa0cae881d51153546d213f58152d70e",
+    "expected": 14,
+    "issues": []
+  },
+  "desk-02": {
+    "raw_sha256": "11a65961dd459dfe304785cd124601f258535f8584aa74233cb45661b33b73af",
+    "normalized_sha256": "8cad95042521ba32dfc3f22a6089eab09c7d1ba609ce5678488d9e44c5d916be",
+    "expected": 14,
+    "issues": []
+  },
+  "desk-03": {
+    "raw_sha256": "ecd78f7e805dca3b75aa7cbc23b555fe1a5fcfb58c33c93421a71605929bbb32",
+    "normalized_sha256": "17f48f7b918653d6dce539837b13ad400321510eee00773efe5449c6d6239219",
+    "expected": 13,
+    "issues": []
+  },
+  "desk-04": {
+    "raw_sha256": "d833a09217a35bc7efe459268ecad0f167675b8c93dddef4298db1f84c9a3b07",
+    "normalized_sha256": "136e111073fc3a467e70008b71439bde25b411d3202f3531a0f243e5424cb474",
+    "expected": 13,
+    "issues": []
+  }
+}

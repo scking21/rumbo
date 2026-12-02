@@ -1,0 +1,47 @@
+{
+  "commit_during_validation": "8167a4a9136c2b4399383285be6b513a239d4412",
+  "product_tree": {
+    "rumbo": "a254079c0e4652da8d2e81a58df18fa10303aead",
+    "tests": "053478c28d2b5e44d806dac3f9ab5a6c24117d81",
+    "scripts": "456a30bbd54722d08f3b56e91c93b1f351808a3e",
+    "pyproject.toml": "2ccff54068a63ae17412f82dedcb8006a7e6e129"
+  },
+  "strict_chromium": {
+    "tests": 533,
+    "elapsed_seconds": 197.393,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "initial_strict_attempt": {
+    "total": 533,
+    "skips": 27,
+    "exit": 1,
+    "reason": "Default environment lacked pinned optional OAuth dependencies. The complete suite was rerun with them."
+  },
+  "legacy_adapter": {
+    "tests": 609,
+    "first_segment_exact_passes": 519,
+    "final_segment_exact_passes": 89,
+    "failures": 0,
+    "errors": 0,
+    "skips": 1,
+    "skipped_case": "test_sub_parts.StopGateStateTests.test_a_state_directory_another_user_owns_keeps_no_state",
+    "skip_reason": "Requires root to change ownership of a temporary directory.",
+    "first_segment_exit": 124,
+    "reason": "Local time limit interrupted the first process. Every outstanding discovered test ran in the second segment."
+  },
+  "offline_installed_wheel": {
+    "installed_tests": 206,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "excluded_source_packaging_tests": 2,
+    "python": "3.12.14"
+  },
+  "commands": [
+    "RUMBO_BROWSER_TESTS=1 RUMBO_BROWSER_EXECUTABLE=/usr/bin/chromium python scripts/run_tests.py --strict",
+    "cd rumbo && python -m unittest discover -s tests -v",
+    "python scripts/verify_installed_wheel.py"
+  ]
+}
