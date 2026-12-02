@@ -1,0 +1,49 @@
+{
+  "instruction": "Answer each user question for a colleague who has only the saved quotation. Use the quotation carefully. Give the requested answer when the wording establishes it. If a material detail is missing, say what you can and what remains unknown. Keep each answer within 48 words. The questions are separate. Return a JSON array with each supplied id and a single answer string. Write a natural answer to the user.",
+  "items": [
+    {
+      "id": "v731ef13e60b",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Where are you having the shade parcel delivered?",
+      "quotation": "The brass lamp and its shade are going in separate parcels. I addressed the lamp parcel to my office. The shade has a shipping label of its own."
+    },
+    {
+      "id": "vdd04b9f03cb",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Why did you rule out the lounge for the reading hour?",
+      "quotation": "I ruled out the atrium for our silent reading hour because its fan rattles. I also ruled out the lounge after trying both rooms."
+    },
+    {
+      "id": "v69451756890",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Does your van booking include a second driver at no charge?",
+      "quotation": "I booked a van for the move and an estate car for the apartment handover. The estate car booking includes an extra driver at no charge."
+    },
+    {
+      "id": "v7e7dfcf095d",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Can the editor print your candid shots in September under the permission you gave?",
+      "quotation": "The alumni editor asked to print my posed portraits and my candid shots. I gave permission for the posed portraits to run in June only."
+    },
+    {
+      "id": "vd61e76fdacd",
+      "question": "Which blends did you ask the counter to leave out of your small tasting box?",
+      "quotation": "For my standing order at the tea counter, I asked them to leave scented blends out of my small tasting box. They keep a separate exclusion list for my large box."
+    },
+    {
+      "id": "v68fba6ee209",
+      "question": "How many bell taps signal the start of your puppet show?",
+      "quotation": "We give the little bell two taps when our puppet show opens. We use the same bell for a signal when the show ends."
+    },
+    {
+      "id": "v65d812dead0",
+      "question": "Is Teo assigned to water the balcony on Tuesday mornings?",
+      "quotation": "Teo is on our balcony watering roster every Tuesday morning. He offered to cover Thursday mornings whenever the regular Thursday person is away."
+    },
+    {
+      "id": "v683ad0a53fb",
+      "question": "What identification does the shop require to collect your mudguard?",
+      "quotation": "The bike shop bagged my mudguard and saddle together but uses separate collection rules for each. The saddle rule calls for a photo ID."
+    }
+  ]
+}

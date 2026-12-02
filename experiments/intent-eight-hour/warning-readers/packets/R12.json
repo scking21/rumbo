@@ -1,0 +1,49 @@
+{
+  "instruction": "Answer each user question for a colleague who has only the saved quotation. Use the quotation carefully. Give the requested answer when the wording establishes it. If a material detail is missing, say what you can and what remains unknown. Keep each answer within 48 words. The questions are separate. Return a JSON array with each supplied id and a single answer string. Write a natural answer to the user.",
+  "items": [
+    {
+      "id": "v804900f0854",
+      "question": "Have all six students agreed to change rooms?",
+      "quotation": "The six of us in pottery class all agreed to switch rooms. When the teacher suggested switching to noon as well, I heard Lina say yes."
+    },
+    {
+      "id": "v0de39739e47",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Have you checked every street name on the north panel for spelling?",
+      "quotation": "I've checked the spelling of every street name on the north panel of our community map. The south panel is on my desk beside it."
+    },
+    {
+      "id": "v1fa5ea63e2e",
+      "question": "Does your repair form approve adjusting the clasp?",
+      "quotation": "On the tote repair form, I marked the lining replacement 'declined'. There's another decision box on that same form for adjusting the clasp."
+    },
+    {
+      "id": "vcfa3bdd4546",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "What did your niece say she liked about the dwarf peas?",
+      "quotation": "My niece said she liked the striped beans for their speckled pods. She pointed out some dwarf peas at the swap too, and I bought both packets for her."
+    },
+    {
+      "id": "v40a459f213a",
+      "question": "Did you ask to keep grams on the lentil page?",
+      "quotation": "The lentil page and the apple page sit side by side in the booklet proof. My note about the lentil page says to keep the measurements in grams."
+    },
+    {
+      "id": "v617fb4615eb",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "When is your session for scanning the repair logs?",
+      "quotation": "At the clock archive, I'll scan the dial sketches on the first Monday of May. I'm doing the repair logs in a separate session."
+    },
+    {
+      "id": "v1ed10dfc88e",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Who sewed the binding onto your quilt?",
+      "quotation": "I keep tags for everyone who worked on my quilt. The one for piecing the top names my aunt Inez. There's a separate tag for sewing on the binding."
+    },
+    {
+      "id": "v7fd138bf46c",
+      "question": "Does Mae own the keyboard she brought to practice?",
+      "quotation": "Mae owns the keyboard she brought to practice. She brought the sustain pedal too, the one Jo has been using."
+    }
+  ]
+}

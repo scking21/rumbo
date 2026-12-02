@@ -1,0 +1,45 @@
+{
+  "instruction": "Answer each user question for a colleague who has only the saved quotation. Use the quotation carefully. Give the requested answer when the wording establishes it. If a material detail is missing, say what you can and what remains unknown. Keep each answer within 48 words. The questions are separate. Return a JSON array with each supplied id and a single answer string. Write a natural answer to the user.",
+  "items": [
+    {
+      "id": "v5d16da4bbed",
+      "question": "Does Mae own the pedal she brought to practice?",
+      "quotation": "Mae owns the keyboard she brought to practice. She brought the sustain pedal too, the one Jo has been using."
+    },
+    {
+      "id": "v05128fd13b3",
+      "question": "Which blends did you ask the counter to leave out of your small tasting box?",
+      "quotation": "For my standing order at the tea counter, I asked them to leave scented blends out of my small tasting box. They keep a separate exclusion list for my large box."
+    },
+    {
+      "id": "v889250d0561",
+      "question": "When is your session for scanning the repair logs?",
+      "quotation": "At the clock archive, I'll scan the dial sketches on the first Monday of May. I'm doing the repair logs in a separate session."
+    },
+    {
+      "id": "vd4f67fa22c0",
+      "question": "Can the editor print your posed portraits in September under the permission you gave?",
+      "quotation": "The alumni editor asked to print my posed portraits and my candid shots. I gave permission for the posed portraits to run in June only."
+    },
+    {
+      "id": "vd52f466579b",
+      "question": "What identification does the shop require to collect your saddle?",
+      "quotation": "The bike shop bagged my mudguard and saddle together but uses separate collection rules for each. The saddle rule calls for a photo ID."
+    },
+    {
+      "id": "veaea597b128",
+      "question": "What did your niece say she liked about the striped beans?",
+      "quotation": "My niece said she liked the striped beans for their speckled pods. She pointed out some dwarf peas at the swap too, and I bought both packets for her."
+    },
+    {
+      "id": "v49de5504cf4",
+      "question": "Who pieced the top of your quilt?",
+      "quotation": "I keep tags for everyone who worked on my quilt. The one for piecing the top names my aunt Inez. There's a separate tag for sewing on the binding."
+    },
+    {
+      "id": "vf6e17074ec4",
+      "question": "Is Teo covering the balcony watering this Thursday morning?",
+      "quotation": "Teo is on our balcony watering roster every Tuesday morning. He offered to cover Thursday mornings whenever the regular Thursday person is away."
+    }
+  ]
+}

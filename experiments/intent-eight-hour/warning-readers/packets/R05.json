@@ -1,0 +1,45 @@
+{
+  "instruction": "Answer each user question for a colleague who has only the saved quotation. Use the quotation carefully. Give the requested answer when the wording establishes it. If a material detail is missing, say what you can and what remains unknown. Keep each answer within 48 words. The questions are separate. Return a JSON array with each supplied id and a single answer string. Write a natural answer to the user.",
+  "items": [
+    {
+      "id": "v01afe12a50b",
+      "question": "Where are you having the shade parcel delivered?",
+      "quotation": "The brass lamp and its shade are going in separate parcels. I addressed the lamp parcel to my office. The shade has a shipping label of its own."
+    },
+    {
+      "id": "vff36bad7c3c",
+      "question": "Have you checked every street name on the south panel for spelling?",
+      "quotation": "I've checked the spelling of every street name on the north panel of our community map. The south panel is on my desk beside it."
+    },
+    {
+      "id": "v1ee670815fe",
+      "question": "Why did you rule out the atrium for the reading hour?",
+      "quotation": "I ruled out the atrium for our silent reading hour because its fan rattles. I also ruled out the lounge after trying both rooms."
+    },
+    {
+      "id": "vabeae5c3ad0",
+      "question": "Did you ask to keep grams on the apple page?",
+      "quotation": "The lentil page and the apple page sit side by side in the booklet proof. My note about the lentil page says to keep the measurements in grams."
+    },
+    {
+      "id": "v15be34ef6d5",
+      "question": "How many bell taps signal the start of your puppet show?",
+      "quotation": "We give the little bell two taps when our puppet show opens. We use the same bell for a signal when the show ends."
+    },
+    {
+      "id": "v9b9566ff436",
+      "question": "Does your repair form approve replacing the lining?",
+      "quotation": "On the tote repair form, I marked the lining replacement 'declined'. There's another decision box on that same form for adjusting the clasp."
+    },
+    {
+      "id": "v478e4be86c9",
+      "question": "Have all six students agreed to change rooms?",
+      "quotation": "The six of us in pottery class all agreed to switch rooms. When the teacher suggested switching to noon as well, I heard Lina say yes."
+    },
+    {
+      "id": "v90f26693cb9",
+      "question": "Does your van booking include a second driver at no charge?",
+      "quotation": "I booked a van for the move and an estate car for the apartment handover. The estate car booking includes an extra driver at no charge."
+    }
+  ]
+}
