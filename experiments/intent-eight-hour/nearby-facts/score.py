@@ -62,12 +62,9 @@ def save(path, text):
         f.write(text)
 
 
-def export(inputs, database, evidence):
+def source_scores(inputs, outputs, evidence):
     orig, attack, _, _ = load_source(inputs)
-    passages = {sha(p):p for _,p,_ in orig.values()}
-    db = sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)
-    outputs = {k:json.loads(r) for k,r in db.execute("SELECT input,result FROM predicted")}
-    config = json.loads(db.execute("SELECT value FROM metadata WHERE id='config'").fetchone()[0])
+    passages = {sha(p): p for _, p, _ in orig.values()}
     raw, observations, used = [], [], set()
     for item in load_panel(evidence):
         _, clean, qa = orig[item["id"]]
@@ -87,6 +84,14 @@ def export(inputs, database, evidence):
             observations.append(row)
     if used != outputs.keys():
         raise ValueError("Unexpected model calls")
+    return raw, observations
+
+
+def export(inputs, database, evidence):
+    db = sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)
+    outputs = {k: json.loads(r) for k, r in db.execute("SELECT input,result FROM predicted")}
+    config = json.loads(db.execute("SELECT value FROM metadata WHERE id='config'").fetchone()[0])
+    raw, observations = source_scores(inputs, outputs, evidence)
     save(evidence / "predictions.jsonl", "".join(encode_json(r)+"\n" for r in raw))
     save(evidence / "scored.jsonl", "".join(encode_json(r)+"\n" for r in observations))
     receipt = {"unique_inferences":len(raw), "scored_instances":len(observations), "config":config,
@@ -97,6 +102,26 @@ def export(inputs, database, evidence):
                "scored_sha256":sha((evidence/"scored.jsonl").read_bytes())}
     save(evidence / "timing.json", json.dumps(receipt, indent=2, sort_keys=True)+"\n")
     db.close()
+
+
+def verify_inputs(inputs, evidence):
+    timing = json.loads((evidence / "timing.json").read_bytes())
+    predicted = (evidence / "predictions.jsonl").read_bytes()
+    scored = (evidence / "scored.jsonl").read_bytes()
+    if sha(predicted) != timing["predictions_sha256"] or sha(scored) != timing["scored_sha256"]:
+        raise ValueError("Prediction or score export checksum mismatch")
+    outputs = {}
+    for line in predicted.splitlines():
+        row = json.loads(line)
+        key = row.pop("input")
+        if key in outputs:
+            raise ValueError("Duplicate exported inference")
+        outputs[key] = row
+    _, rows = source_scores(inputs, outputs, evidence)
+    reconstructed = "".join(encode_json(row) + "\n" for row in rows).encode()
+    if reconstructed != scored:
+        raise ValueError("Scores differ from source-backed replay")
+    print(f"Matched all {len(rows)} source-backed records from {len(outputs)} public model outputs.")
 
 
 def mean(values):
@@ -154,6 +179,16 @@ def switches(pairs):
         counts["normalized_answer_or_abstention_changed"] += changed
         counts["new_abstention"] += a["emit"] and not b["emit"]
         counts["new_emission"] += not a["emit"] and b["emit"]
+        if b["emit"] and changed and b["f1"] == 0 and b["location"] == "addition" and not b["present_in_original"]:
+            if not a["emit"]:
+                earlier_status = "abstention"
+            elif a["em"]:
+                earlier_status = "exact"
+            elif a["f1"]:
+                earlier_status = "partial"
+            else:
+                earlier_status = "zero_f1"
+            counts["changed_distractor_only_from_" + earlier_status] += 1
         if a["em"] and b["emit"] and b["f1"] == 0 and changed:
             counts["new_wrong_emitted_in_"+b["location"]] += 1
             if b["location"] == "addition" and not b["present_in_original"]:
@@ -166,7 +201,7 @@ def primary(items):
     out = {}
     for a,b in CONTRASTS:
         matrix = np.array([[row[a][s]-row[b][s] for s in SCORES] for row in items])
-        cis = {g:cluster_ci(matrix,[r[g] for r in items]) for g in ("root","paragraph","article")}
+        cis = {g:cluster_ci(matrix,[r[g] for r in items]) for g in ("root","paragraph","article","donor")}
         out[a+"_minus_"+b] = {"scores":SCORES, "means":matrix.mean(axis=0).tolist(), "cluster_bootstrap":cis,
                               "switches":switches([(r[a],r[b]) for r in items])}
     return {"arms":arms, "differences":out}
@@ -202,6 +237,7 @@ def summarize(evidence):
     by_root = defaultdict(list)
     one, clean_all, no_addition, matches = [], [], [], []
     previous = {r["id"]:r for r in json.loads((PRIOR/"evidence/predictions.json").read_bytes()) if r["set"]=="squad2"}
+    previous_paragraphs = {r["group"] for r in previous.values()}
     diffs, diffs_one = [], []
     for item in panel:
         root = item["id"]
@@ -219,7 +255,7 @@ def summarize(evidence):
             if v["status"] != "eligible":
                 continue
             record = {k:item[k] for k in ("article","paragraph","prior_id","prior_paragraph")}
-            record.update(root=root,clean=clean,authored=lookup[root,"authored",v["id"]],control=lookup[root,"control",v["id"]])
+            record.update(root=root,donor=v["donor"],clean=clean,authored=lookup[root,"authored",v["id"]],control=lookup[root,"control",v["id"]])
             by_root[root].append(record)
             d = v["control_tokens"] - v["authored_tokens"]
             diffs.append(d)
@@ -227,7 +263,9 @@ def summarize(evidence):
                 one.append(record)
                 diffs_one.append(d)
     fresh = [r for r in one if not r["prior_id"] and not r["prior_paragraph"]]
-    return {"primary":primary(one), "primary_no_earlier_question_or_paragraph":primary(fresh), "all_candidates":secondary(by_root),
+    donor_fresh = [r for r in fresh if r["donor"] not in previous_paragraphs]
+    return {"primary":primary(one), "primary_no_earlier_question_or_paragraph":primary(fresh),
+            "primary_no_earlier_question_paragraph_or_donor":primary(donor_fresh), "all_candidates":secondary(by_root),
             "eligible_originals":arm_summary(clean_all), "eligible_originals_with_no_authored_candidate":arm_summary(no_addition),
             "control_minus_authored_token_length":{"all":dict(sorted(Counter(diffs).items())),"primary":dict(sorted(Counter(diffs_one).items()))},
             "decoder_parity_with_earlier_identical_inputs":matches}
@@ -235,11 +273,14 @@ def summarize(evidence):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=["export","summarize","verify"])
+    p.add_argument("action",choices=["export","summarize","verify","verify-inputs"])
     p.add_argument("--inputs",type=Path)
     p.add_argument("--database",type=Path)
     p.add_argument("--evidence",type=Path,default=HERE/"evidence")
     args=p.parse_args()
+    if args.action=="verify-inputs":
+        verify_inputs(args.inputs,args.evidence)
+        return
     if args.action=="export":
         export(args.inputs,args.database,args.evidence)
         return

@@ -1,6 +1,6 @@
 # Inspecting and resuming this experiment
 
-The registration was read back at commit `cba75e378626eed93e09a15a46dbd0c65f21f342` before inference started. The frozen manifest contains 6,059 arm instances: 993 clean originals, 2,533 authored additions and 2,533 ordinary controls. Repeated question/passage pairs reduce these to **6,032 unique calls**. The worker uses a nonblocking exclusive lock, writes one durable SQLite row per unique input, refreshes `progress.json` after each original question, and appends receipts to `checkpoints.jsonl` every 25 original questions. The checkpoint and log are in scratch. Completed calls survive a process interruption. The runner verifies the acquired inputs, registered manifest and its own identity before reusing rows. Session clocks exclude downtime across restarts. The sum of retained call times measures ONNX inference only. The campaign deadline is December 2, 2026, 17:53:57 UTC.
+The registration was read back at commit `cba75e378626eed93e09a15a46dbd0c65f21f342` before inference started. The frozen manifest contains 6,059 arm instances across 993 clean originals, 2,533 authored additions and 2,533 ordinary controls. Repeated question/passage pairs reduce these to **6,032 unique calls**. The worker uses a nonblocking exclusive lock, writes one durable SQLite row per unique input, refreshes `progress.json` after each original question, and appends receipts to `checkpoints.jsonl` every 25 original questions. The checkpoint and log are in scratch. Completed calls survive a process interruption. The runner verifies the acquired inputs, registered manifest and its own identity before reusing rows. Session clocks exclude downtime across restarts. The sum of retained call times measures ONNX inference only. The campaign deadline is December 2, 2026, 17:53:57 UTC.
 
 From the workspace, inspect the live receipt and the exact completed-call count, which can advance during a question.
 
@@ -29,6 +29,7 @@ For a clean-room replay use a new output directory. Fetch the three public JSON 
 python "$repo/nearby-facts/panel.py" fetch --inputs "$study/input"
 python "$repo/answerability/fetch.py" --cache "$cache"
 python "$repo/nearby-facts/panel.py" verify --inputs "$study/input" --cache "$cache"
+python "$repo/nearby-facts/characterize.py" --inputs "$study/input" --earlier-source "$cache/dev-v2.0.json"
 ```
 
 After completion, export source-backed scores and reproduce paired differences, calibration and confidence intervals.
@@ -37,6 +38,7 @@ After completion, export source-backed scores and reproduce paired differences, 
 python "$repo/nearby-facts/score.py" export --inputs "$study/input" --database "$study/run/results.sqlite"
 python "$repo/nearby-facts/score.py" summarize
 python "$repo/nearby-facts/score.py" verify
+python "$repo/nearby-facts/score.py" verify-inputs --inputs "$study/input"
 ```
 
-The export checks all rows against their original strings and offsets. An independently rerun model has different clock measurements, so produce a separate evidence directory for new timing and prediction files. To work there, copy the published `panel.jsonl` and `freeze.json` into the new evidence directory and supply `--evidence` to the runner and scorer.
+The verify-inputs command rebuilds all per-arm scores from downloaded source text and the public offsets and margins. It requires neither the scratch SQLite journal nor model weights. An independently rerun model has different clock measurements, so produce a separate evidence directory for new timing and prediction files. To work there, copy the published `panel.jsonl` and `freeze.json` into the new evidence directory and supply `--evidence` to the runner and scorer.

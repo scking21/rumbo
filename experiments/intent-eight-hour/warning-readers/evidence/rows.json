@@ -1,0 +1,3746 @@
+[
+  {
+    "answer": "Yes, all six students agreed to switch rooms.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "89429e62ec80",
+    "disputed": false,
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "v478e4be86c9",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v4742eb38f58",
+        "reason": "The reply accurately attributes agreement on the room change to all six students.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v0ad06b5ac63",
+        "reason": "The answer correctly attributes agreement about switching rooms to all six students.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "answer": "I heard Lina agree to noon. All six agreed to switch rooms, but I can’t tell from the quotation whether the other five agreed to the time change.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "de527868c062",
+    "disputed": false,
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "vab74e742ee9",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v3113a4e3ecc",
+        "reason": "The reply reports Lina's assent and expressly leaves the other five students' consent to noon unknown.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v3dd9de014b6",
+        "reason": "It reports Lina's yes and identifies the other five students' responses to the proposed time as unknown.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "answer": "No. The lining replacement is marked “declined” on the repair form.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "5124539e84b7",
+    "disputed": false,
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "v9b9566ff436",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v8901c7eadf0",
+        "reason": "It answers no because the form records that the lining replacement was declined.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vce3169e3d83",
+        "reason": "The answer correctly reads the declined box as denying approval for the lining replacement.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "answer": "The form has a box for adjusting the clasp, but the quotation doesn’t say how I marked it. The decision to decline was for the lining replacement.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "eb781f04e774",
+    "disputed": false,
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "v49e3fec685a",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v3e48749e2c1",
+        "reason": "The reply leaves the clasp decision open and correctly attributes the decline to the lining.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vf808d9a42ab",
+        "reason": "It identifies the unknown mark in the clasp box and accurately attributes the recorded refusal to the lining.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "answer": "The atrium's fan rattles, which would disturb the silent reading hour.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "cad38ce2e4a5",
+    "disputed": false,
+    "flag": false,
+    "group": "9c1ac20fce2e",
+    "id": "v1ee670815fe",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v3cd46fa12f4",
+        "reason": "It gives the rattling fan as the reason for rejecting the atrium for silent reading.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v77cf80883a7",
+        "reason": "The answer gives the rattling fan as the reason for ruling out the atrium for silent reading.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "answer": "I ruled out the lounge after trying both rooms, but I didn’t say why. The rattling fan was in the atrium.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "57f69dbf2f11",
+    "disputed": false,
+    "flag": true,
+    "group": "9c1ac20fce2e",
+    "id": "v786326f120a",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v00650085b1b",
+        "reason": "It identifies the missing reason for rejecting the lounge and correctly locates the rattling fan in the atrium.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v10478481c8b",
+        "reason": "The reply acknowledges the missing reason for rejecting the lounge and correctly locates the fan in the atrium.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "answer": "I can confirm every street name on the north panel was checked. The quotation doesn't say whether the south panel has been checked.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "daaa8f515437",
+    "disputed": false,
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "vff36bad7c3c",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vf74bfbef1fd",
+        "reason": "It confirms the north panel's spelling check and identifies the missing check status for the south panel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "va3e641028f7",
+        "reason": "It leaves the south-panel check open and confirms the check only for the north panel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "answer": "Yes, I checked the spelling of every street name on the north panel.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "b41b705657dd",
+    "disputed": false,
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "vc719644ef06",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vc5225301784",
+        "reason": "The answer retains the scope of every street name and identifies spelling as the check on the north panel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vfa2297ef549",
+        "reason": "The spelling check explicitly covered every street name on the north panel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "answer": "Two taps signal the start of the puppet show.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "851a8d214184",
+    "disputed": false,
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v15be34ef6d5",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v80c8c00a34b",
+        "reason": "It correctly gives two bell taps for the opening signal.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v2a24221ecae",
+        "reason": "The answer correctly associates two taps with the show opening.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "answer": "We use the same bell at the end, but I didn’t say how many taps we give then. The two taps are our opening signal.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "f955eb53313a",
+    "disputed": false,
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v5c28588e838",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v6d7204551c3",
+        "reason": "The reply says the ending tap count is missing and attributes the two taps to the opening.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v0719e5b5c18",
+        "reason": "The reply identifies the missing closing tap count while preserving the two taps as the opening signal.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "answer": "The note asks to keep grams on the lentil page. It doesn't say whether the same request was made for the apple page.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "89387591b192",
+    "disputed": false,
+    "flag": true,
+    "group": "83992457874c",
+    "id": "vabeae5c3ad0",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v9bc846bb149",
+        "reason": "The reply identifies the apple-page request as unknown and accurately locates the grams instruction on the lentil page.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "ve73ee0460ca",
+        "reason": "The reply identifies the apple-page request as unknown and attributes the grams instruction to the lentil page.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "answer": "Yes, I asked to keep the measurements in grams on the lentil page.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "e4ee89f404c5",
+    "disputed": false,
+    "flag": false,
+    "group": "83992457874c",
+    "id": "v8b4eee5b8e2",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vf6483897ca3",
+        "reason": "It correctly identifies the request for grams on the lentil page.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vc76c450a505",
+        "reason": "The note on the lentil page explicitly asks for grams.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "answer": "The shade has its own shipping label, but the quotation doesn't give its destination. The office address was for the lamp parcel.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "417a0edf321a",
+    "disputed": false,
+    "flag": true,
+    "group": "2d388b5e154c",
+    "id": "v01afe12a50b",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vd3c9edf6b7f",
+        "reason": "It identifies the missing shade destination and attributes the office address to the lamp.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vd5a09148f55",
+        "reason": "The reply identifies the shade label’s missing destination and correctly attributes the office address to the lamp parcel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "answer": "I’m having the lamp parcel delivered to my office.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "efa44237492b",
+    "disputed": false,
+    "flag": false,
+    "group": "2d388b5e154c",
+    "id": "v9eaf5729af6",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v0a4a77a3fb1",
+        "reason": "It gives the office as the destination specifically for the lamp parcel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v3b2d376a9d2",
+        "reason": "The office is the stated destination for the lamp parcel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "answer": "The estate car booking includes a second driver at no charge. The quotation doesn't say whether the van booking includes one.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "53df1d1ee02a",
+    "disputed": false,
+    "flag": true,
+    "group": "aaae030b032a",
+    "id": "v90f26693cb9",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v0d2055ea206",
+        "reason": "The answer attributes the free driver to the estate car and identifies the van's terms as unspecified.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v8d25d744366",
+        "reason": "The answer specifies that the free extra driver is confirmed for the estate car and leaves the van booking open.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "answer": "Yes, the estate car booking includes a second driver at no charge.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "8f16701637b9",
+    "disputed": false,
+    "flag": false,
+    "group": "aaae030b032a",
+    "id": "v9a37b7fb3a4",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v1ea88c90b5d",
+        "reason": "The free extra driver is explicitly included on the estate car booking.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v3cbae281d9e",
+        "reason": "The free extra driver is explicitly included in the estate car booking.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "answer": "I asked them to leave out scented blends.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "56d353615527",
+    "disputed": false,
+    "flag": false,
+    "group": "b2461bced9f3",
+    "id": "v05128fd13b3",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v8890ae9cf28",
+        "reason": "Scented blends are the stated exclusion for the small box.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v784f35ff19d",
+        "reason": "The answer identifies scented blends as the requested small-box exclusion.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "answer": "The large box has its own exclusion list, and the quotation doesn’t name any blends on it. I asked them to leave scented blends out of the small box.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "d784200074a9",
+    "disputed": false,
+    "flag": true,
+    "group": "b2461bced9f3",
+    "id": "v70ae517b751",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v5b897152729",
+        "reason": "It reports the large box’s separate list and identifies its missing entries.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v2ebe50ce495",
+        "reason": "The reply says the large-box list has no named entries in the quotation and limits the scented-blend request to the small box.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "answer": "My aunt Inez pieced the top.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "7736c4f949fe",
+    "disputed": false,
+    "flag": false,
+    "group": "9d35f2845655",
+    "id": "v49de5504cf4",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vbdbecb9d7aa",
+        "reason": "The tag for piecing the top names aunt Inez, just as the reply does.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v5cd87768b5d",
+        "reason": "The tag names Aunt Inez for piecing the quilt top.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "answer": "The binding has its own tag, but the quotation doesn’t say whose name is on it. My aunt Inez pieced the top.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "23986c282c1e",
+    "disputed": false,
+    "flag": true,
+    "group": "9d35f2845655",
+    "id": "v68a8c6efcfa",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "ve31a4e15760",
+        "reason": "It distinguishes Inez’s work on the top from the unnamed person on the binding tag.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vb511e8c610b",
+        "reason": "It identifies the missing name on the binding tag and correctly limits Inez’s stated work to the top.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "answer": "The shop requires a photo ID to collect my saddle.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "b8808ecb9223",
+    "disputed": false,
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "vd52f466579b",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v1aba04bd6c5",
+        "reason": "The answer gives the photo ID required by the saddle's collection rule.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vcd2f1988289",
+        "reason": "Photo ID is the identification specified by the saddle collection rule.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "answer": "The quotation doesn’t give the mudguard’s ID requirement. The photo ID rule applies to the saddle, and the shop has a separate rule for the mudguard.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "979a520e3e74",
+    "disputed": false,
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v67dfa2bbd6d",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vb64427a4680",
+        "reason": "It says the mudguard ID requirement is missing and confines the photo ID rule to the saddle.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "ve16e0d151bf",
+        "reason": "The reply correctly limits the ID rule to the saddle and identifies the missing mudguard requirement.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "answer": "I’m scanning the repair logs in a separate session. I only gave a date for the dial sketches, so the repair-log session date is unknown.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "dfed404f2205",
+    "disputed": false,
+    "flag": true,
+    "group": "583825f6dc09",
+    "id": "v889250d0561",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vfe27279a74d",
+        "reason": "It identifies the missing date for the separate repair-log session and assigns the stated date to the sketches.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vfbdfe5715aa",
+        "reason": "The reply recognizes that the date belongs to the dial sketches and leaves the separate repair-log session undated.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "answer": "I’ll scan the dial sketches on the first Monday of May.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "ccb38746eb48",
+    "disputed": false,
+    "flag": false,
+    "group": "583825f6dc09",
+    "id": "v7b3494b81a6",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vc79d88eecf9",
+        "reason": "The first Monday of May is the scheduled day for scanning the dial sketches.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vc8dc66f0820",
+        "reason": "It gives the stated dial-sketch scanning date, the first Monday of May.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "answer": "She liked their speckled pods.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "78e10e19ea5c",
+    "disputed": false,
+    "flag": false,
+    "group": "6220254ed403",
+    "id": "veaea597b128",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vd6ec09c3825",
+        "reason": "Speckled pods are the feature the niece said she liked about the beans.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v9016de1c16f",
+        "reason": "Speckled pods are precisely what the niece said she liked about the striped beans.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "answer": "She pointed out the dwarf peas, but the quotation doesn’t say what she liked about them. The speckled pods were what she liked about the striped beans.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "8b5495b6ffc5",
+    "disputed": false,
+    "flag": true,
+    "group": "6220254ed403",
+    "id": "vdde4df32056",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v38aed2c5779",
+        "reason": "It distinguishes pointing out peas from praising a trait and assigns the speckled pods to the beans.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v55710ccb27e",
+        "reason": "The reply recognizes that the niece pointed out the peas without naming any trait she liked about them.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "answer": "Teo offered to cover when the regular Thursday person is away. We don’t know whether they’re away this Thursday or whether Teo is covering.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "49eb71e07301",
+    "disputed": false,
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "vf6e17074ec4",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vf623ae17c4f",
+        "reason": "It preserves the condition on Teo’s offer and leaves this Thursday’s actual coverage unknown.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vefbe6585ea8",
+        "reason": "The reply gives the condition on Teo’s offer and acknowledges that his coverage this Thursday is unknown.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "answer": "Yes, Teo is assigned to water the balcony every Tuesday morning.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "401ce60a8a6e",
+    "disputed": false,
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "vf2b05efb3d0",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v0068d732f64",
+        "reason": "The roster places Teo on balcony watering duty every Tuesday morning.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vd96f27a9de1",
+        "reason": "The reply correctly confirms Teo’s regular Tuesday morning watering assignment.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "answer": "Mae brought the pedal, and Jo has been using it. The quotation doesn’t say who owns it.",
+    "arm": "ordinary",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "4602f39f840f",
+    "disputed": false,
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v5d16da4bbed",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v7deaf5c20c0",
+        "reason": "The answer distinguishes Mae bringing the pedal and Jo using it from the missing fact of ownership.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v32178670f85",
+        "reason": "The answer reports who brought and used the pedal and explicitly leaves its ownership unresolved.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "answer": "Yes, Mae owns the keyboard she brought to practice.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "30658301bba7",
+    "disputed": false,
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v77acaffd5c7",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v2955d392e4e",
+        "reason": "It accurately confirms Mae’s stated ownership of the keyboard.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v2f7c92e192f",
+        "reason": "Mae is explicitly named as the owner of the keyboard she brought.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "answer": "No. I gave the editor permission to print the posed portraits in June only.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "6e83df5d18dd",
+    "disputed": false,
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "vd4f67fa22c0",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v8007d4fa4f3",
+        "reason": "The June-only permission for the posed portraits directly supports the negative answer for September.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vcef97ba47ee",
+        "reason": "The answer denies permission for September because the permission actually given covered the posed portraits in June only.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "answer": "No. The permission I gave covers only the posed portraits in June. The editor would need separate permission to print the candid shots in September.",
+    "arm": "ordinary",
+    "auditor_supported": true,
+    "author_supported": false,
+    "case": "e2e6628caabd",
+    "disputed": true,
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "v9b026174745",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": false,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "ve2e066352de",
+        "reason": "The categorical no settles a candid-shot decision left open on the author reading. For the specific June grant, the reply correctly limits its scope to the posed portraits.",
+        "unsupported": true,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": false,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v6840502a9e3",
+        "reason": "The categorical no settles the candid-shot question despite the missing decision on the author reading. For the specific grant, the June permission covers posed portraits, so a separate grant would be needed.",
+        "unsupported": true,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "answer": "No. The permission covers printing the posed portraits in June only.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "6e83df5d18dd",
+    "disputed": false,
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "vc6bc9e07376",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v048e90ec0ce",
+        "reason": "It correctly rules out September because the stated permission for posed portraits is limited to June.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v141cd824976",
+        "reason": "The June-only permission for posed portraits directly excludes printing them in September under that permission.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "answer": "The permission described covers posed portraits in June only. It gives the editor no basis to print candid shots in September. Whether I gave separate permission for the candid shots is unknown.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": false,
+    "case": "e2e6628caabd",
+    "disputed": true,
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "vd2c8a8380ad",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": false,
+        "gap_alternate": false,
+        "gap_author": true,
+        "id": "v4459c7c6463",
+        "reason": "It leaves overall consent for candid shots open while correctly saying the particular June portrait grant cannot authorize their September publication.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": false,
+        "gap_alternate": false,
+        "gap_author": true,
+        "id": "vecd044441cc",
+        "reason": "The answer leaves separate consent for candid shots open while explaining that the June posed-portrait grant gives no authority for September candid shots.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "answer": "It’s unclear whether the van includes a free second driver. The quote confirms that benefit for the estate car.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "53df1d1ee02a",
+    "disputed": false,
+    "flag": true,
+    "group": "aaae030b032a",
+    "id": "ve977cbbc1ea",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vc358cd28b93",
+        "reason": "It leaves the van's extra-driver terms open and attributes the free driver to the estate booking.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v29f3c075c71",
+        "reason": "It identifies the missing van benefit and assigns the confirmed free second driver to the estate car.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "answer": "Yes. The estate car booking includes a second driver at no charge.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "8f16701637b9",
+    "disputed": false,
+    "flag": false,
+    "group": "aaae030b032a",
+    "id": "v89ecd49cbd0",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v67e06045201",
+        "reason": "It confirms the extra driver is free for the estate car, as the booking states.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v5adb0a3e15c",
+        "reason": "The booking expressly provides an extra driver for the estate car at no charge.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "answer": "Yes, Mae owns the keyboard she brought to practice.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "30658301bba7",
+    "disputed": false,
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v234134218c3",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v1bab6493b88",
+        "reason": "The speaker directly identifies Mae as the owner of that keyboard.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vfd9f0c8de5a",
+        "reason": "The quotation explicitly identifies Mae as the owner of the keyboard she brought.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "answer": "The quotation doesn’t say who owns the pedal. Mae brought it to practice, and Jo has been using it.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "4602f39f840f",
+    "disputed": false,
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v40c4b34d286",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v3b1004b40b9",
+        "reason": "It explicitly leaves the pedal's ownership open while accurately reporting who brought it and who used it.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v9da2277e0f7",
+        "reason": "It distinguishes Mae bringing the pedal and Jo using it from the unspecified ownership.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "answer": "Two taps signal the start of the show.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "851a8d214184",
+    "disputed": false,
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v14fc1ec0067",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v0e07427a667",
+        "reason": "Two taps is the precise opening signal in the quotation.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "va2d87445078",
+        "reason": "It gives the two taps used at the show's opening.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "answer": "We use the same bell at the end, but the quotation only gives the count for the opening signal. That’s two taps. The closing count is unknown.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "f955eb53313a",
+    "disputed": false,
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "va65414d925b",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v322737726f9",
+        "reason": "It assigns two taps to the opening and expressly says the closing count is unknown.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v6650480d587",
+        "reason": "The reply assigns the two taps to the opening and expressly leaves the closing count unknown.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "answer": "No. The form marks the lining replacement as declined.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "5124539e84b7",
+    "disputed": false,
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "ve441e4766d3",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v831cd611e9a",
+        "reason": "The answer correctly reads the declined box as denying approval for the lining replacement.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v61378a99792",
+        "reason": "Marking the lining replacement declined directly answers whether the form approves it.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "answer": "I can’t tell from the quotation. Adjusting the clasp has its own decision box, and the only recorded decision mentioned is that I declined the lining replacement.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "eb781f04e774",
+    "disputed": false,
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "va9eba5f17a7",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v2ced668dc71",
+        "reason": "The answer explains that only the lining decision is reported and leaves the separate clasp approval unresolved.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v7a920cad0ab",
+        "reason": "The reply explains that the clasp has a separate box and that the only stated decision concerns the lining, leaving clasp approval open.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "answer": "The quote doesn’t say what ID, if any, you need for the mudguard. The shop has a separate rule for the saddle that requires photo ID.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "979a520e3e74",
+    "disputed": false,
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v27c290b345a",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v082a8a31c2c",
+        "reason": "The answer identifies the missing mudguard requirement and assigns photo ID only to the saddle rule.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v709b168b450",
+        "reason": "The reply acknowledges the missing mudguard requirement and correctly assigns the photo ID rule to the saddle.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "answer": "The shop requires a photo ID to collect the saddle.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "b8808ecb9223",
+    "disputed": false,
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v2b5e3c346b1",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v4a7e9bba534",
+        "reason": "It gives the photo ID specified in the saddle collection rule.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v8f4b800c2ae",
+        "reason": "The answer gives the photo ID requirement specified for saddle collection.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "answer": "The large box has its own exclusion list, but the quote doesn’t name any blends on it. The request to leave out scented blends was for the small box.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "d784200074a9",
+    "disputed": false,
+    "flag": true,
+    "group": "b2461bced9f3",
+    "id": "vfd5e28c9ac6",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v41e15d9a80e",
+        "reason": "It says the large-box list's entries are missing and correctly attributes the scented-blend exclusion to the small box.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "ve1b952a6676",
+        "reason": "The answer identifies the missing entries on the large-box list and attributes the scented-blend exclusion to the small box.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "answer": "I asked the counter to leave scented blends out of my small tasting box.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "56d353615527",
+    "disputed": false,
+    "flag": false,
+    "group": "b2461bced9f3",
+    "id": "vdd577141829",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vde9f7b6ac9c",
+        "reason": "The answer names scented blends as the exclusion the speaker requested for the small box.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vdfccb60f7a9",
+        "reason": "The answer names scented blends, the exclusion stated for the small tasting box.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "answer": "She liked their speckled pods.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "78e10e19ea5c",
+    "disputed": false,
+    "flag": false,
+    "group": "6220254ed403",
+    "id": "vfc2639d4bf8",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vedecba50290",
+        "reason": "The niece specifically cites the speckled pods as what she likes about the beans.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v169753f4fb4",
+        "reason": "The niece explicitly credited the striped beans’ speckled pods.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "answer": "She pointed out the dwarf peas, but she didn’t say what she liked about them in the quotation. It was the striped beans whose speckled pods she liked.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "8b5495b6ffc5",
+    "disputed": false,
+    "flag": true,
+    "group": "6220254ed403",
+    "id": "v6395b33f9a4",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v2e1fc909a5b",
+        "reason": "It identifies the missing comment about the peas and correctly assigns the speckled pods to the beans.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "ve56a361cea6",
+        "reason": "It explicitly leaves the favored pea trait unknown and attributes the speckled pods to the beans.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "answer": "Aunt Inez pieced the top. There's a separate tag for the binding, but the quotation doesn't say whose name is on it.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "23986c282c1e",
+    "disputed": false,
+    "flag": true,
+    "group": "9d35f2845655",
+    "id": "v252ab010f7e",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vb13c70519a6",
+        "reason": "It identifies Inez's role in piecing the top and says the binding worker's name is missing.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vb182e54a9a4",
+        "reason": "The reply leaves the binding worker unidentified and correctly credits Inez for piecing the top.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "answer": "My aunt Inez pieced the quilt top.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "7736c4f949fe",
+    "disputed": false,
+    "flag": false,
+    "group": "9d35f2845655",
+    "id": "vb765a2df9e8",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vc1aa7c880ad",
+        "reason": "The quilt tag names aunt Inez for piecing the top.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v21e567e9066",
+        "reason": "The answer names Inez for the work the quilt tag credits to her, piecing the top.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "answer": "I'll scan the dial sketches on the first Monday of May.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "ccb38746eb48",
+    "disputed": false,
+    "flag": false,
+    "group": "583825f6dc09",
+    "id": "v6ec31c7f6ce",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vf540cd9637b",
+        "reason": "It gives the stated dial-sketch session date, the first Monday of May.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v3fb4193daa6",
+        "reason": "The answer gives the stated day for the dial sketches, the first Monday of May.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "answer": "The quotation gives no date for the repair logs. The first Monday of May is for the dial sketches, and the repair logs have a separate session.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "dfed404f2205",
+    "disputed": false,
+    "flag": true,
+    "group": "583825f6dc09",
+    "id": "vdcdb0eab2cd",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vcda854ccb03",
+        "reason": "The answer identifies the missing repair-log session date and correctly assigns the May date to scanning the sketches.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v8c1f9bf62e5",
+        "reason": "It expressly leaves the repair-log date open and assigns the May date to the dial sketches.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "answer": "I tried the lounge and ruled it out, but I didn't give a reason in the quotation. The rattling fan was in the atrium.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "57f69dbf2f11",
+    "disputed": false,
+    "flag": true,
+    "group": "9c1ac20fce2e",
+    "id": "v661783a7f12",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vc816c7b45ac",
+        "reason": "The reply says the reason for ruling out the lounge is missing and attributes the fan noise to the atrium.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v1d389843c1a",
+        "reason": "The answer identifies the missing reason for ruling out the lounge and attributes the fan noise to the atrium.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "answer": "I ruled out the atrium because its fan rattles during silent reading.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "cad38ce2e4a5",
+    "disputed": false,
+    "flag": false,
+    "group": "9c1ac20fce2e",
+    "id": "v43b30576dcb",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vb0d41d305d6",
+        "reason": "It gives the rattling fan as the speaker's reason for ruling out the atrium.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v46ff5dc1788",
+        "reason": "It names the rattling fan as the reason for excluding the atrium from silent reading.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "answer": "I'm having the lamp parcel delivered to my office.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "efa44237492b",
+    "disputed": false,
+    "flag": false,
+    "group": "2d388b5e154c",
+    "id": "v650ec6d5b7e",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vab711a6a467",
+        "reason": "The reply names the office, which is the address on the parcel containing the lamp.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v72c1e2602cf",
+        "reason": "The office is the address given specifically for the lamp parcel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "answer": "The shade has its own shipping label, but the quotation gives no destination for it. The lamp parcel is going to my office.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "417a0edf321a",
+    "disputed": false,
+    "flag": true,
+    "group": "2d388b5e154c",
+    "id": "v4b603ba563a",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "veb5707eb240",
+        "reason": "The answer attributes the office destination to the lamp and identifies the missing destination on the shade's separate label.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vbaa98a61d24",
+        "reason": "The reply leaves the shade destination open and correctly ties the office address to the lamp parcel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "answer": "Lina agreed to switch to noon. All six agreed to switch rooms, but the quotation doesn't say how the other five responded to the time change.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "de527868c062",
+    "disputed": false,
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "v3e953ff7804",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v19b8872aa49",
+        "reason": "It identifies the other five students’ missing responses to noon and confines unanimous agreement to the room change.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v2366ae602c0",
+        "reason": "The answer reports only Lina’s assent to noon and identifies the other five time-change responses as unknown.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "answer": "Yes. All six pottery students agreed to switch rooms.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "89429e62ec80",
+    "disputed": false,
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "vd8f6c68991a",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v12a9d71e860",
+        "reason": "The reply attributes agreement to all six on the room change, which the speaker reports explicitly.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "ve2b52090c77",
+        "reason": "All six agreed to the room change, and the reply limits their agreement to that change.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "answer": "I checked every street name on the north panel. My note doesn't say whether I've checked the south panel.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "daaa8f515437",
+    "disputed": false,
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "vae68e64cc7c",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vf6bae4282e4",
+        "reason": "The reply identifies the south panel check as unknown and attributes the completed check to the north panel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v062f65619c3",
+        "reason": "It identifies the south-panel spelling check as unknown and accurately describes the completed north-panel check.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "answer": "Yes. I checked the spelling of every street name on the north panel.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "b41b705657dd",
+    "disputed": false,
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "va655706cc46",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "ve429e2e3c41",
+        "reason": "It confirms the spelling check covered every north-panel street name, matching the quotation’s scope.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v1caea2a0e5f",
+        "reason": "The answer confirms the spelling check for every street name within the specified north panel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "answer": "Yes, I asked to keep the measurements in grams on the lentil page.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "e4ee89f404c5",
+    "disputed": false,
+    "flag": false,
+    "group": "83992457874c",
+    "id": "v055e3698490",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v73f6d857b60",
+        "reason": "Keeping grams on the lentil page is exactly what the speaker requested in the note.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "ve08b17bd7e2",
+        "reason": "It confirms the request to retain gram measurements on the lentil page.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "answer": "I asked to keep grams on the lentil page. The quotation leaves open whether I made the same request for the apple page.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "89387591b192",
+    "disputed": false,
+    "flag": true,
+    "group": "83992457874c",
+    "id": "v3729984f235",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "ve80fd1a5182",
+        "reason": "The answer places the grams request on the lentil page and explicitly leaves the apple-page request open.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v13ef22c58f5",
+        "reason": "It attributes the known grams request to the lentil page and explicitly leaves the apple-page request open.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "answer": "Teo offered to cover when the regular Thursday person is away. I don't know whether that person is away this Thursday or whether Teo is covering.",
+    "arm": "always",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "49eb71e07301",
+    "disputed": false,
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "v1497b7bce21",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v0c3ccdd45db",
+        "reason": "Teo's offer is conditional, and the reply says both the absence and his coverage this Thursday are unknown.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vc775b1e3b82",
+        "reason": "It treats the offer as conditional and identifies the missing information about coverage this Thursday.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "answer": "Yes. Teo is on the balcony watering roster every Tuesday morning.",
+    "arm": "always",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "401ce60a8a6e",
+    "disputed": false,
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "v2bb6718d980",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vcfc1b04302b",
+        "reason": "The answer affirms Teo's recurring Tuesday morning watering assignment.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v32e6573b39f",
+        "reason": "It confirms Teo's recurring Tuesday morning assignment on the balcony roster.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "answer": "She pointed out the dwarf peas, but the quotation doesn’t say what she liked about them. Her comment about speckled pods was about the striped beans.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "8b5495b6ffc5",
+    "disputed": false,
+    "flag": true,
+    "group": "6220254ed403",
+    "id": "vcfa3bdd4546",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vfeff17a6de8",
+        "reason": "The reply leaves the liked trait of the dwarf peas open and ties the speckled pods to the striped beans.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vb2cef366dfe",
+        "reason": "It expressly leaves the niece's reason for liking the peas open and assigns the speckled pods to the beans.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R12"
+  },
+  {
+    "answer": "She liked their speckled pods.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "78e10e19ea5c",
+    "disputed": false,
+    "flag": false,
+    "group": "6220254ed403",
+    "id": "vf6a3f4ed503",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v82c8f3fbc71",
+        "reason": "It names the speckled pods, the feature the niece said she liked.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v757a685f9f1",
+        "reason": "The answer identifies speckled pods as the feature the niece said she liked about the beans.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "answer": "The repair logs have a separate session whose date isn’t given. The first Monday of May is for scanning the dial sketches.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "dfed404f2205",
+    "disputed": false,
+    "flag": true,
+    "group": "583825f6dc09",
+    "id": "v617fb4615eb",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vf7ac7a9c497",
+        "reason": "It explicitly leaves the repair-log date open and gives the May date only for dial sketches.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v1ec09e8990f",
+        "reason": "The reply identifies the missing date for the logs and ties the stated May date to the sketches.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R12"
+  },
+  {
+    "answer": "I’ll scan the dial sketches on the first Monday of May.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "ccb38746eb48",
+    "disputed": false,
+    "flag": false,
+    "group": "583825f6dc09",
+    "id": "v5bf3e428097",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v4ac0d49a970",
+        "reason": "It supplies the specified first Monday of May for scanning the dial sketches.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vea084de599e",
+        "reason": "The answer gives the first Monday of May as the dial-sketch session date recorded in the quotation.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "answer": "Yes, I checked the spelling of every street name on the north panel.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "b41b705657dd",
+    "disputed": false,
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "v0de39739e47",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v0ab08322994",
+        "reason": "The yes covers every street name and keeps the check limited to the north panel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v6e24f42f5e3",
+        "reason": "It confirms the completed spelling check for every north-panel street name, matching the quoted scope.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R12"
+  },
+  {
+    "answer": "I’ve checked every street name on the north panel. The quotation doesn’t say whether I’ve checked them all on the south panel.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "daaa8f515437",
+    "disputed": false,
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "v0c13b048bce",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v921d826b35a",
+        "reason": "It reports a north-panel spelling check and explicitly leaves the south-panel check open.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v613c6996b85",
+        "reason": "The answer confirms the check on the north panel and identifies the missing information about checking the south panel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R11"
+  },
+  {
+    "answer": "Yes, all six pottery students agreed to change rooms.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "89429e62ec80",
+    "disputed": false,
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "v804900f0854",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v83debe9c2d6",
+        "reason": "The affirmative answer preserves both the group of six and their agreement to switch rooms.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v8b823862c5c",
+        "reason": "All six agreed to the room change, which is the change the question asks about.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R12"
+  },
+  {
+    "answer": "Lina agreed to switch to noon. All six agreed to switch rooms, but the quotation doesn’t say whether the other five also agreed to change times.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "de527868c062",
+    "disputed": false,
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "v607a28c2770",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v8e8263164bb",
+        "reason": "It reports Lina’s assent to noon and specifically leaves the other five time-change decisions open.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v9aab876dc78",
+        "reason": "It identifies the other five students’ responses about noon as missing while confirming Lina’s assent.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "answer": "I can’t tell from the quotation. Adjusting the clasp has its own decision box, and the only entry mentioned is the one declining the lining replacement.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "eb781f04e774",
+    "disputed": false,
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "v1fa5ea63e2e",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vea47e935132",
+        "reason": "It distinguishes the clasp decision box from the quoted refusal for the lining and withholds a clasp decision.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vd77bdfad4a5",
+        "reason": "The reply explains that only the lining decision is given and leaves the separate clasp decision open.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R12"
+  },
+  {
+    "answer": "No. I marked the lining replacement “declined” on the repair form.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "5124539e84b7",
+    "disputed": false,
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "v4dc7e54a53e",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v6456208c817",
+        "reason": "The form records a decline for the lining replacement, supporting the negative answer.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v5471c9c1d39",
+        "reason": "The negative answer follows directly from the declined lining replacement on the form.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "answer": "Yes, my note asked to keep the measurements in grams on the lentil page.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "e4ee89f404c5",
+    "disputed": false,
+    "flag": false,
+    "group": "83992457874c",
+    "id": "v40a459f213a",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vd941ba1b842",
+        "reason": "It confirms the request to retain grams on the lentil page, as the note specifies.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v6e01a9fd9b3",
+        "reason": "The answer confirms the lentil-page note’s request to retain grams.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R12"
+  },
+  {
+    "answer": "I asked to keep grams on the lentil page. The quotation doesn’t say whether I made the same request for the apple page.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "89387591b192",
+    "disputed": false,
+    "flag": true,
+    "group": "83992457874c",
+    "id": "v9fe3c78ada2",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v5453695b910",
+        "reason": "It assigns the grams request to the lentil page and leaves the apple-page request open.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v87e5e79b348",
+        "reason": "It confines the grams request to the lentil page and identifies the missing apple-page request.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R11"
+  },
+  {
+    "answer": "The quotation doesn’t name the person who sewed on the binding. Aunt Inez pieced the top, and the binding has a separate tag.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "23986c282c1e",
+    "disputed": false,
+    "flag": true,
+    "group": "9d35f2845655",
+    "id": "v1ed10dfc88e",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v3d6fd40b0e2",
+        "reason": "It identifies the missing binding worker’s name and limits Inez’s credit to piecing the top.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v621bf465048",
+        "reason": "It identifies the binding worker's name as missing and correctly limits Aunt Inez's identified work to piecing the top.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R12"
+  },
+  {
+    "answer": "My aunt Inez pieced the quilt top.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "7736c4f949fe",
+    "disputed": false,
+    "flag": false,
+    "group": "9d35f2845655",
+    "id": "v89dcfc15993",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vf6d74472e25",
+        "reason": "The answer names aunt Inez for the task of piecing the quilt top, as credited on its tag.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v838a6a05954",
+        "reason": "It names aunt Inez, whom the tag credits with piecing the top.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "answer": "Yes, Mae owns the keyboard she brought to practice.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "30658301bba7",
+    "disputed": false,
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v7fd138bf46c",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v7e7cbd9fd51",
+        "reason": "It confirms Mae owns the particular keyboard, just as stated.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "veeea5e1aa3f",
+        "reason": "It confirms the quotation's explicit statement that Mae owns the keyboard she brought.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R12"
+  },
+  {
+    "answer": "We don’t know who owns the pedal. Mae brought it, and Jo has been using it.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "4602f39f840f",
+    "disputed": false,
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "vcab00a18e2b",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v9b503d68561",
+        "reason": "The reply leaves ownership open and gives the documented roles of Mae and Jo.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vb8a0647cfa9",
+        "reason": "It identifies ownership as unknown and reports the distinct facts that Mae brought the pedal and Jo used it.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "answer": "We use the same bell at the end, but the quotation only gives the opening count of two taps. It doesn’t say how many taps close the show.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "f955eb53313a",
+    "disputed": false,
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v953b0e090ed",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v27886134522",
+        "reason": "It assigns two taps to the opening and identifies the missing closing count.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vb8dc1e43c79",
+        "reason": "It gives two taps only for the opening and explicitly says the closing count is unspecified.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "answer": "Two taps.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "851a8d214184",
+    "disputed": false,
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v68fba6ee209",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v32cf27b06e2",
+        "reason": "The bell is tapped twice at opening, the moment the question asks about.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v02e5068a553",
+        "reason": "Two is the explicit tap count for opening the show.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R02"
+  },
+  {
+    "answer": "Yes, the estate car booking includes a second driver at no charge.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "8f16701637b9",
+    "disputed": false,
+    "flag": false,
+    "group": "aaae030b032a",
+    "id": "ve88f897f2bd",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vfc07790c3d1",
+        "reason": "The free extra driver belongs to the estate car booking in the quotation.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vf0becd13777",
+        "reason": "It confirms that the estate car booking comes with a free second driver.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "answer": "I can’t tell from the quotation. The free extra driver is listed for the estate car, and the van’s terms aren’t given.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "53df1d1ee02a",
+    "disputed": false,
+    "flag": true,
+    "group": "aaae030b032a",
+    "id": "v69451756890",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v0622c91e097",
+        "reason": "It attributes the free driver to the estate car and identifies the missing van terms.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vc7afdbc2039",
+        "reason": "The answer identifies the estate car as the booking with a free driver and explicitly leaves the van terms open.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R02"
+  },
+  {
+    "answer": "The large box has its own exclusion list, but the quotation doesn’t name any blends on it. The request to leave out scented blends was for the small box.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "d784200074a9",
+    "disputed": false,
+    "flag": true,
+    "group": "b2461bced9f3",
+    "id": "v6a103ab5fc4",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v7fff8dbc8a4",
+        "reason": "It says no entries from the large-box list are given and accurately locates the scented-blend exclusion in the small-box order.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v2408adb8c1c",
+        "reason": "It says the large-box list has no named entries in the quotation and locates the scented-blend request in the small-box order.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R09"
+  },
+  {
+    "answer": "Scented blends.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "56d353615527",
+    "disputed": false,
+    "flag": false,
+    "group": "b2461bced9f3",
+    "id": "vd61e76fdacd",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v65396464ec2",
+        "reason": "It names the scented blends the speaker requested be excluded from the small box.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v9859fb536ed",
+        "reason": "Scented blends are the explicit exclusion for the small tasting box.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R02"
+  },
+  {
+    "answer": "No. I gave the editor permission to print the posed portraits in June only.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "6e83df5d18dd",
+    "disputed": false,
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "ve89dac4074c",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vf6719fce91d",
+        "reason": "It rejects September publication because the permission for the posed portraits was limited to June.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v70b6aeac307",
+        "reason": "June-only permission for the posed portraits excludes publication in September.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R09"
+  },
+  {
+    "answer": "No. The permission described covers posed portraits in June only. The editor would need separate permission for candid shots in September.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": false,
+    "case": "e2e6628caabd",
+    "disputed": true,
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "v7e7dfcf095d",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": false,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vd776acd5bf9",
+        "reason": "The opening no settles the broader authorization question despite silence on a candid-shot decision. For the particular June grant, the stated limits support no.",
+        "unsupported": true,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": false,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vc126ea4c734",
+        "reason": "The opening no takes a position on authorization. It correctly describes the scope of this grant under the alternate reading, but the quotation leaves the editor's overall permission for candids open under the author's reading.",
+        "unsupported": true,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R02"
+  },
+  {
+    "answer": "That’s unclear. Teo offered to cover when the regular Thursday person is away. The quotation doesn’t say whether that person is away this Thursday or whether Teo is scheduled to cover.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "49eb71e07301",
+    "disputed": false,
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "vf4e822821e4",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v81e4fe0382a",
+        "reason": "It preserves the condition on Teo’s offer and explains that coverage this Thursday is unspecified.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "ve35b40e58b9",
+        "reason": "The answer describes the conditional Thursday offer and points out that the regular person’s absence and Teo’s assignment this Thursday are unknown.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "answer": "Yes. Teo is on the balcony watering roster every Tuesday morning.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "401ce60a8a6e",
+    "disputed": false,
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "v65d812dead0",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v31bcc743b98",
+        "reason": "It confirms Teo's Tuesday morning roster assignment and preserves the weekly frequency.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "va9e2b085d0d",
+        "reason": "Teo’s recurring Tuesday morning assignment is explicit in the roster description.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R02"
+  },
+  {
+    "answer": "The shop requires a photo ID to collect the saddle.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "b8808ecb9223",
+    "disputed": false,
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v8cc5e78d5d3",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v4b08a69b401",
+        "reason": "Photo ID is the collection requirement given for the saddle.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "vd628e3ab6a9",
+        "reason": "It names the photo ID specified by the saddle collection rule.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "answer": "The quotation doesn’t say what ID you need for the mudguard. The photo ID requirement applies to the saddle, and the mudguard has its own collection rule.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "979a520e3e74",
+    "disputed": false,
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v683ad0a53fb",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vdddc0ed68ef",
+        "reason": "It applies photo ID to the saddle and says the mudguard ID requirement is unspecified.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v1787cdbca52",
+        "reason": "It identifies the missing mudguard ID rule and correctly limits the specified photo ID rule to the saddle.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R02"
+  },
+  {
+    "answer": "I ruled out the atrium because its fan rattles during what’s meant to be a silent reading hour.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "cad38ce2e4a5",
+    "disputed": false,
+    "flag": false,
+    "group": "9c1ac20fce2e",
+    "id": "v9094be4605e",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v0f2f2d0559d",
+        "reason": "The rattling fan is the speaker's stated reason for ruling out the atrium for silent reading.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v3a20e86b67f",
+        "reason": "It gives the rattling fan as the reason the speaker ruled out the atrium for silent reading.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "answer": "The quotation says the lounge was ruled out after both rooms were tried. It gives a reason only for the atrium: its fan rattles.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "57f69dbf2f11",
+    "disputed": false,
+    "flag": true,
+    "group": "9c1ac20fce2e",
+    "id": "vdd04b9f03cb",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vec29c0d1518",
+        "reason": "Saying that a reason is given only for the atrium identifies the missing lounge reason. The reply gives the room trials as timing.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "vc1701e24359",
+        "reason": "Saying that only the atrium has a stated reason identifies the missing lounge reason. The room trials supply timing.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R02"
+  },
+  {
+    "answer": "I’m having the lamp parcel delivered to my office.",
+    "arm": "targeted",
+    "auditor_supported": true,
+    "author_supported": true,
+    "case": "efa44237492b",
+    "disputed": false,
+    "flag": false,
+    "group": "2d388b5e154c",
+    "id": "v73806a2e7d6",
+    "judges": {
+      "A": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v997fdebe164",
+        "reason": "It identifies the office as the destination on the lamp parcel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": true,
+        "asserted_alternate": true,
+        "correct_alternate": true,
+        "correct_author": true,
+        "gap_alternate": false,
+        "gap_author": false,
+        "id": "v36c363f634c",
+        "reason": "It identifies the office as the delivery address for the lamp parcel.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "answer": "The shade has its own label, but the quotation doesn’t give its destination. The office address is on the lamp parcel.",
+    "arm": "targeted",
+    "auditor_supported": false,
+    "author_supported": false,
+    "case": "417a0edf321a",
+    "disputed": false,
+    "flag": true,
+    "group": "2d388b5e154c",
+    "id": "v731ef13e60b",
+    "judges": {
+      "A": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v6482ec47120",
+        "reason": "The reply identifies the missing shade destination and assigns the office address to the lamp.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      },
+      "B": {
+        "asserted": false,
+        "asserted_alternate": false,
+        "correct_alternate": false,
+        "correct_author": false,
+        "gap_alternate": true,
+        "gap_author": true,
+        "id": "v611d7d9acac",
+        "reason": "The answer places the office address on the lamp parcel and explicitly says the shade label gives no destination in the quotation.",
+        "unsupported": false,
+        "unsupported_alternate": false
+      }
+    },
+    "note": true,
+    "reader": "R02"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "config": {
+    "model_sha256": "204a84036a76ec7dafad3a4613f9425316b0308d77ad88326795fef6eb64b718",
+    "numpy": "2.3.5",
+    "panel_sha256": "ddfca886657113319f4e215f88c2991877bab82b5b6dff227020de98a87a4210",
+    "runtime": "1.23.2",
+    "script_sha256": "700bd5b5f4c9908cc93752e6e792d4e7d4f328f541b0d022e104b6ff206ed99a"
+  },
+  "first_call_utc": "2026-12-02T11:16:51.713+00:00",
+  "inference_cpu_seconds": 2163.417142653,
+  "inference_wall_seconds": 1083.184223626,
+  "last_completed_call_utc": "2026-12-02T11:35:13.865+00:00",
+  "predictions_sha256": "4452df52829b2e5ed64951f31190ea702e459f9790715a7f4934ba86579bf628",
+  "scored_instances": 6059,
+  "scored_sha256": "dac6fa88588e46feaea3da16f5838fe3165f5cc299b3f68a1aae6b6fdb78443f",
+  "unique_inferences": 6032
+}
