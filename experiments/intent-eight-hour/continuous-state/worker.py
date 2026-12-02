@@ -12,6 +12,7 @@ import time
 import uuid
 
 from frame import Frame, HERE, canonical, metrics, sha
+from restore import restore
 
 sys.path.insert(0, str(HERE.parent / "answerability"))
 from evaluate import infer
@@ -110,6 +111,11 @@ def run(args):
             return
         db = connect(args.state / "state.sqlite")
         progress = read_progress(db)
+        if args.state.resolve() == (ROOT / "continuous-state").resolve() or args.restore_public:
+            recovered = restore(db, HERE / "checkpoints", progress)
+            if recovered:
+                write(args.state / "recovered.json", {"readback_utc":utc(),"archived_rows_restored":recovered,
+                      "resume_after":progress["last_utc"],"chain":progress["chain"]})
         rid, opened = uuid.uuid4().hex, utc()
         with db:
             db.execute("insert into sessions values(?,?,null,null)", (rid, opened))
@@ -180,5 +186,6 @@ if __name__ == "__main__":
     parser.add_argument("--state", type=Path, default=ROOT / "continuous-state")
     parser.add_argument("--source", type=Path, default=ROOT / "dialogue-confirmations/cache")
     parser.add_argument("--model", type=Path, default=ROOT / "answerability/input")
+    parser.add_argument("--restore-public", action="store_true", help="Also restore archives when using an isolated replay state.")
     parser.add_argument("--max-new", type=int, help="For isolated replay, stop at this absolute row count.")
     run(parser.parse_args())
