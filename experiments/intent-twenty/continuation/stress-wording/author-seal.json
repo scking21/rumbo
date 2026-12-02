@@ -1,0 +1,7 @@
+{
+  "author": "R02 from independent compression arm; prior task assessed unrelated source/handoff comparisons",
+  "attestation": "Saw only blind-input.json for this arm and had no prior exposure to its policies, oracle, case templates beyond the supplied transcripts, or performance results.",
+  "observed_utc": "2026-12-01T23:54:03.055088+00:00",
+  "first_sha256": "76fd238252bc9601837eda687e6fb32b9f86627d2c2969693e92b37e42cd4f70",
+  "judge_input_sha256": "335045d15565f2fb241fdfd8cfd46cc7a70fe85881cc496c4ff8aafa964107ac"
+}

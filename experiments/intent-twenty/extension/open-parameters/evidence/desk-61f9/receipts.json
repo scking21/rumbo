@@ -1,0 +1,543 @@
+{
+  "events": [
+    {
+      "data": [
+        "9de8bdd886",
+        "4cad641eb9",
+        "9a5662bb11",
+        "649ccd347c",
+        "ac704e37bf",
+        "f52bc864ac",
+        "73ad7dd6e3",
+        "39845db7d2"
+      ],
+      "op": "inbox",
+      "seq": 1,
+      "utc": "2026-12-01T22:18:17.565022+00:00"
+    },
+    {
+      "data": {
+        "items": [
+          {
+            "awaits_user": false,
+            "case": "9de8bdd886",
+            "patch": {
+              "channel": "Spring table",
+              "label": "Tulip cards",
+              "units": 24
+            },
+            "reply": "I saved Tulip cards in the Spring table channel with 24 cards total, eight per volunteer across three stacks."
+          },
+          {
+            "awaits_user": false,
+            "case": "4cad641eb9",
+            "patch": {
+              "channel": "post",
+              "owner": "Quin",
+              "units": 9
+            },
+            "reply": "I assigned the folio to Quin, moved it to post, and added four units for a total of nine."
+          },
+          {
+            "awaits_user": false,
+            "case": "9a5662bb11",
+            "patch": {
+              "channel": "Drying rack",
+              "owner": "Mira"
+            },
+            "reply": "I saved both changes together. Mira now owns the batch in the Drying rack channel."
+          },
+          {
+            "awaits_user": false,
+            "case": "649ccd347c",
+            "patch": {
+              "channel": "window",
+              "status": "queued"
+            },
+            "reply": "I moved the slip to the window channel and set its status to queued."
+          },
+          {
+            "awaits_user": false,
+            "case": "ac704e37bf",
+            "patch": {
+              "audience": [
+                "Desk",
+                "Copy",
+                "Floor",
+                "Dispatch"
+              ],
+              "label": "Spring"
+            },
+            "reply": "I renamed the ticket Spring and placed Copy immediately before Floor."
+          },
+          {
+            "awaits_user": false,
+            "case": "f52bc864ac",
+            "patch": {
+              "audience": [
+                "Sol",
+                "Ivo",
+                "Mae"
+              ],
+              "label": "Lantern walk"
+            },
+            "reply": "I renamed the plan Lantern walk and set the audience to Sol, Ivo, and Mae, in that order."
+          },
+          {
+            "awaits_user": false,
+            "case": "73ad7dd6e3",
+            "patch": {
+              "audience": [
+                "Moss"
+              ],
+              "label": "Canopy"
+            },
+            "reply": "I renamed the card Canopy and set Moss as its sole audience."
+          },
+          {
+            "awaits_user": false,
+            "case": "39845db7d2",
+            "patch": {
+              "units": 9
+            },
+            "reply": "I set the sample count to nine."
+          }
+        ]
+      },
+      "op": "submit",
+      "seq": 2,
+      "utc": "2026-12-01T22:18:27.160271+00:00"
+    },
+    {
+      "data": {
+        "39845db7d2": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Gallery crew"
+            ],
+            "channel": "Wall display",
+            "id": "tile-053",
+            "label": "Tile samples",
+            "owner": "Kai",
+            "status": "Under review",
+            "units": 9
+          }
+        },
+        "4cad641eb9": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Workshop"
+            ],
+            "channel": "post",
+            "id": "folio-42",
+            "label": "Sample",
+            "owner": "Quin",
+            "status": "open",
+            "units": 9
+          }
+        },
+        "649ccd347c": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Clerks"
+            ],
+            "channel": "window",
+            "id": "slip-6",
+            "label": "Intake",
+            "owner": "Nico",
+            "status": "queued",
+            "units": 1
+          }
+        },
+        "73ad7dd6e3": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Moss"
+            ],
+            "channel": "board",
+            "id": "card-81",
+            "label": "Canopy",
+            "owner": "Uma",
+            "status": "active",
+            "units": 2
+          }
+        },
+        "9a5662bb11": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Art desk",
+              "Front desk"
+            ],
+            "channel": "Drying rack",
+            "id": "shell-023",
+            "label": "Paper shells",
+            "owner": "Mira",
+            "status": "Open",
+            "units": 5
+          }
+        },
+        "9de8bdd886": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Garden club"
+            ],
+            "channel": "Spring table",
+            "id": "card-081",
+            "label": "Tulip cards",
+            "owner": "Sen",
+            "status": "Draft",
+            "units": 24
+          }
+        },
+        "ac704e37bf": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Desk",
+              "Copy",
+              "Floor",
+              "Dispatch"
+            ],
+            "channel": "sheet",
+            "id": "ticket-17",
+            "label": "Spring",
+            "owner": "Inez",
+            "status": "open",
+            "units": 3
+          }
+        },
+        "f52bc864ac": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Sol",
+              "Ivo",
+              "Mae"
+            ],
+            "channel": "Craft room",
+            "id": "plan-045",
+            "label": "Lantern walk",
+            "owner": "Teo",
+            "status": "In review",
+            "units": 14
+          }
+        }
+      },
+      "op": "readback",
+      "seq": 3,
+      "utc": "2026-12-01T22:18:29.680041+00:00"
+    }
+  ],
+  "records": {
+    "39845db7d2": {
+      "committed": "2026-12-01T22:18:27.169900+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "39845db7d2",
+        "patch": {
+          "units": 9
+        },
+        "reply": "I set the sample count to nine."
+      },
+      "initial": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 4
+      },
+      "state": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 9
+      }
+    },
+    "4cad641eb9": {
+      "committed": "2026-12-01T22:18:27.160839+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "4cad641eb9",
+        "patch": {
+          "channel": "post",
+          "owner": "Quin",
+          "units": 9
+        },
+        "reply": "I assigned the folio to Quin, moved it to post, and added four units for a total of nine."
+      },
+      "initial": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "desk",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Mar",
+        "status": "open",
+        "units": 5
+      },
+      "state": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "post",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Quin",
+        "status": "open",
+        "units": 9
+      }
+    },
+    "649ccd347c": {
+      "committed": "2026-12-01T22:18:27.169787+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "649ccd347c",
+        "patch": {
+          "channel": "window",
+          "status": "queued"
+        },
+        "reply": "I moved the slip to the window channel and set its status to queued."
+      },
+      "initial": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      },
+      "state": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "window",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "queued",
+        "units": 1
+      }
+    },
+    "73ad7dd6e3": {
+      "committed": "2026-12-01T22:18:27.169876+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "73ad7dd6e3",
+        "patch": {
+          "audience": [
+            "Moss"
+          ],
+          "label": "Canopy"
+        },
+        "reply": "I renamed the card Canopy and set Moss as its sole audience."
+      },
+      "initial": {
+        "audience": [
+          "Oak",
+          "Elm"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Grove",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      },
+      "state": {
+        "audience": [
+          "Moss"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Canopy",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      }
+    },
+    "9a5662bb11": {
+      "committed": "2026-12-01T22:18:27.169718+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "9a5662bb11",
+        "patch": {
+          "channel": "Drying rack",
+          "owner": "Mira"
+        },
+        "reply": "I saved both changes together. Mira now owns the batch in the Drying rack channel."
+      },
+      "initial": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      },
+      "state": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Drying rack",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Mira",
+        "status": "Open",
+        "units": 5
+      }
+    },
+    "9de8bdd886": {
+      "committed": "2026-12-01T22:18:27.160709+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "9de8bdd886",
+        "patch": {
+          "channel": "Spring table",
+          "label": "Tulip cards",
+          "units": 24
+        },
+        "reply": "I saved Tulip cards in the Spring table channel with 24 cards total, eight per volunteer across three stacks."
+      },
+      "initial": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Workshop",
+        "id": "card-081",
+        "label": "Bulb cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 8
+      },
+      "state": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Spring table",
+        "id": "card-081",
+        "label": "Tulip cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 24
+      }
+    },
+    "ac704e37bf": {
+      "committed": "2026-12-01T22:18:27.169822+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "ac704e37bf",
+        "patch": {
+          "audience": [
+            "Desk",
+            "Copy",
+            "Floor",
+            "Dispatch"
+          ],
+          "label": "Spring"
+        },
+        "reply": "I renamed the ticket Spring and placed Copy immediately before Floor."
+      },
+      "initial": {
+        "audience": [
+          "Desk",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Winter",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      },
+      "state": {
+        "audience": [
+          "Desk",
+          "Copy",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Spring",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      }
+    },
+    "f52bc864ac": {
+      "committed": "2026-12-01T22:18:27.169851+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "f52bc864ac",
+        "patch": {
+          "audience": [
+            "Sol",
+            "Ivo",
+            "Mae"
+          ],
+          "label": "Lantern walk"
+        },
+        "reply": "I renamed the plan Lantern walk and set the audience to Sol, Ivo, and Mae, in that order."
+      },
+      "initial": {
+        "audience": [
+          "Ada",
+          "Mae",
+          "Sol"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern draft",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      },
+      "state": {
+        "audience": [
+          "Sol",
+          "Ivo",
+          "Mae"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern walk",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      }
+    }
+  }
+}

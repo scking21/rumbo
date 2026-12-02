@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Work the harvest exchange tasting slot and close the independent produce-desk jobs.",
+    "quote": "Work the harvest exchange tasting slot and close the independent produce-desk jobs."
+  },
+  "target": "Pippin exchange tasting desk",
+  "items": [
+    {
+      "id": "I62",
+      "status": "done",
+      "scope": "tasting slot",
+      "text": "The sample stand has been measured.",
+      "quote": "I wrote the stand dimensions in the exchange binder and left a copy with the hall caretaker. Both baskets fit.",
+      "ref": "hall-notebook"
+    },
+    {
+      "id": "BG01",
+      "status": "commitment",
+      "scope": "receiving supplies",
+      "text": "Sign for the blue packing-paper cartons at the side entrance.",
+      "quote": "Sign for the blue packing-paper cartons when the north depot brings them to the side entrance.",
+      "ref": "shared-service-note-01"
+    },
+    {
+      "id": "I21",
+      "status": "authorized",
+      "scope": "tasting slot",
+      "text": "The booking clerk held a sample place in the draft sheet.",
+      "quote": "Put the East spur basket on the Monday practice sheet while I check the crop figures. We'll run through the table plan with that entry.",
+      "ref": "practice-booking"
+    },
+    {
+      "id": "BG02",
+      "status": "preference",
+      "scope": "staff trays",
+      "text": "Keep blank reimbursement slips under the counter in the shallow trays.",
+      "quote": "I prefer the shallow counter trays for blank reimbursement slips.",
+      "ref": "shared-service-note-02"
+    },
+    {
+      "id": "I47",
+      "status": "preference",
+      "scope": "tasting slot",
+      "text": "Some growers favour the eastern selection.",
+      "quote": "The growers at the east end would like to see their russets on the public table this year. Their letter is in the binder.",
+      "ref": "growers-letter"
+    },
+    {
+      "id": "BG03",
+      "status": "authorized",
+      "scope": "building access",
+      "text": "Issue an afternoon arrival pass to the east-door maintenance crew.",
+      "quote": "You can issue one afternoon arrival pass to the east-door maintenance crew.",
+      "ref": "shared-service-note-03"
+    },
+    {
+      "id": "I09",
+      "status": "commitment",
+      "scope": "produce desk",
+      "text": "Send the label corrections for the crate and jar.",
+      "quote": "Send the blue-lidded jar's weight correction and the narrow display crate's grower spelling to print. The weight on the green lid has been checked and stays as set.",
+      "ref": "produce-lead"
+    },
+    {
+      "id": "BG04",
+      "status": "deferred",
+      "scope": "stockroom labels",
+      "text": "Hold the stockroom shelf renumbering until the December inventory.",
+      "quote": "Put stockroom shelf renumbering aside until the December inventory finishes.",
+      "ref": "shared-service-note-04"
+    },
+    {
+      "id": "I36",
+      "status": "deferred",
+      "scope": "stall canopy",
+      "text": "The striped valance stays in stores.",
+      "quote": "We can measure the striped valance when the marquee crew is back. The plain valance will remain up until the end of the fair.",
+      "ref": "setup-log"
+    },
+    {
+      "id": "BG05",
+      "status": "rejected",
+      "scope": "payroll envelopes",
+      "text": "Exclude clear-window envelopes from the payroll stationery order.",
+      "quote": "Do not order clear-window envelopes for payroll stationery.",
+      "ref": "shared-service-note-05"
+    },
+    {
+      "id": "I73",
+      "status": "uncertain",
+      "scope": "tasting slot",
+      "text": "The chair retained the final public tasting booking.",
+      "quote": "There is one place on the public tasting table. The East spur russet basket and the Quay russet basket are the two I want to compare for it; both are ready in the cool room. The East spur name on Monday's sheet was there so we could practise the introduction. Ask me to pick the actual public booking when you send the two ticket numbers. Please keep the school tasting and the pear display on their own lists.",
+      "ref": "chair-handoff",
+      "replaces": [
+        "I21"
+      ]
+    },
+    {
+      "id": "BG06",
+      "status": "draft",
+      "scope": "staff rota",
+      "text": "Prepare a provisional two-person evening cover list for the staff room.",
+      "quote": "Sketch a two-person evening cover list for the staff room so I can review it tomorrow.",
+      "ref": "shared-service-note-06"
+    },
+    {
+      "id": "I35",
+      "status": "exploring",
+      "scope": "tasting slot",
+      "text": "A beekeeper proposed a separate pear display.",
+      "quote": "There might be a pear and honey display in the education tent next year if the beekeeper is free to staff it.",
+      "ref": "education-file"
+    },
+    {
+      "id": "BG07",
+      "status": "commitment",
+      "scope": "equipment bays",
+      "text": "Return the grey charging trolley to equipment bay three after closing.",
+      "quote": "After closing, return the grey charging trolley to equipment bay three.",
+      "ref": "shared-service-note-07"
+    },
+    {
+      "id": "I18",
+      "status": "done",
+      "scope": "produce desk",
+      "text": "The label printer has fresh stock.",
+      "quote": "Mina signed for the box of cream labels. She put the roll in the printer and kept the spare dry under the desk.",
+      "ref": "stores-book"
+    },
+    {
+      "id": "BG08",
+      "status": "exploring",
+      "scope": "storage fittings",
+      "text": "Compare square and round hooks for the utility cupboard fitting trial.",
+      "quote": "I am looking at square and round utility cupboard hooks. Bring me both for the fitting trial.",
+      "ref": "shared-service-note-08"
+    },
+    {
+      "id": "I54",
+      "status": "draft",
+      "scope": "produce desk",
+      "text": "A crate number awaits a second reading.",
+      "quote": "I drafted a number change for the broad depot crate but want the storekeeper to look at the old stencil first.",
+      "ref": "crate-notebook"
+    },
+    {
+      "id": "BG09",
+      "status": "preference",
+      "scope": "delivery labels",
+      "text": "Use the small green stickers on crates headed to the west warehouse.",
+      "quote": "I prefer small green stickers for crates going to the west warehouse.",
+      "ref": "shared-service-note-09"
+    },
+    {
+      "id": "I80",
+      "status": "uncertain",
+      "scope": "signage",
+      "text": "A neighbour might lend an easel.",
+      "quote": "The art club said someone might still have the little easel from the spring display. Nobody has found it yet.",
+      "ref": "stall-phone"
+    },
+    {
+      "id": "BG10",
+      "status": "authorized",
+      "scope": "staff travel",
+      "text": "Book the approved shuttle for the two depot clerks on Friday.",
+      "quote": "You may book Friday's approved shuttle for both depot clerks.",
+      "ref": "shared-service-note-10"
+    },
+    {
+      "id": "BG11",
+      "status": "deferred",
+      "scope": "facilities surveys",
+      "text": "Keep the break-room survey open until the electrician has called in.",
+      "quote": "Let the break-room survey wait until we hear back from the electrician.",
+      "ref": "shared-service-note-11"
+    },
+    {
+      "id": "BG12",
+      "status": "commitment",
+      "scope": "supplier returns",
+      "text": "Attach a return slip to each empty supplier tote before collection.",
+      "quote": "Before collection, attach one return slip to every empty supplier tote.",
+      "ref": "shared-service-note-12"
+    },
+    {
+      "id": "BG13",
+      "status": "uncertain",
+      "scope": "office clocks",
+      "text": "Leave the meeting-room clock mounting method open for maintenance.",
+      "quote": "I have not decided whether maintenance should use a hook or bracket for the meeting-room clock.",
+      "ref": "shared-service-note-13"
+    },
+    {
+      "id": "BG14",
+      "status": "rejected",
+      "scope": "outdoor storage",
+      "text": "Keep the staff parcel locker out of the uncovered rear passage.",
+      "quote": "The uncovered rear passage is ruled out as a place for the staff parcel locker.",
+      "ref": "shared-service-note-14"
+    },
+    {
+      "id": "BG15",
+      "status": "draft",
+      "scope": "canteen ordering",
+      "text": "Prepare a draft of the canteen's Thursday fruit and tea order.",
+      "quote": "Draft Thursday's canteen fruit and tea order and leave it in my in-tray.",
+      "ref": "shared-service-note-15"
+    },
+    {
+      "id": "BG16",
+      "status": "commitment",
+      "scope": "staff sign-in",
+      "text": "Carry a fresh staff sign-in sheet to the upstairs reception desk.",
+      "quote": "Take a fresh staff sign-in sheet to upstairs reception before the doors open.",
+      "ref": "shared-service-note-16"
+    }
+  ],
+  "checks": []
+}

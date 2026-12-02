@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Work the harvest exchange tasting slot and close the independent produce-desk jobs.",
+    "quote": "Work the harvest exchange tasting slot and close the independent produce-desk jobs."
+  },
+  "target": "Pippin exchange tasting desk",
+  "items": [
+    {
+      "id": "I62",
+      "status": "done",
+      "scope": "tasting slot",
+      "text": "The sample stand has been measured.",
+      "quote": "I wrote the stand dimensions in the exchange binder and left a copy with the hall caretaker. Both baskets fit.",
+      "ref": "hall-notebook"
+    },
+    {
+      "id": "I21",
+      "status": "authorized",
+      "scope": "tasting slot",
+      "text": "The booking clerk held a sample place in the draft sheet.",
+      "quote": "Put the East spur basket on the Monday practice sheet while I check the crop figures. We'll run through the table plan with that entry.",
+      "ref": "practice-booking"
+    },
+    {
+      "id": "I47",
+      "status": "preference",
+      "scope": "tasting slot",
+      "text": "Some growers favour the eastern selection.",
+      "quote": "The growers at the east end would like to see their russets on the public table this year. Their letter is in the binder.",
+      "ref": "growers-letter"
+    },
+    {
+      "id": "I09",
+      "status": "commitment",
+      "scope": "produce desk",
+      "text": "Send the label corrections for the crate and jar.",
+      "quote": "Send the blue-lidded jar's weight correction and the narrow display crate's grower spelling to print. The weight on the green lid has been checked and stays as set.",
+      "ref": "produce-lead"
+    },
+    {
+      "id": "I36",
+      "status": "deferred",
+      "scope": "stall canopy",
+      "text": "The striped valance stays in stores.",
+      "quote": "We can measure the striped valance when the marquee crew is back. The plain valance will remain up until the end of the fair.",
+      "ref": "setup-log"
+    },
+    {
+      "id": "I73",
+      "status": "uncertain",
+      "scope": "tasting slot",
+      "text": "The chair retained the final public tasting booking.",
+      "quote": "There is one place on the public tasting table. The East spur russet basket and the Quay russet basket are the two I want to compare for it; both are ready in the cool room. The East spur name on Monday's sheet was there so we could practise the introduction. Ask me to pick the actual public booking when you send the two ticket numbers. Please keep the school tasting and the pear display on their own lists.",
+      "ref": "chair-handoff",
+      "replaces": [
+        "I21"
+      ]
+    },
+    {
+      "id": "I35",
+      "status": "exploring",
+      "scope": "tasting slot",
+      "text": "A beekeeper proposed a separate pear display.",
+      "quote": "There might be a pear and honey display in the education tent next year if the beekeeper is free to staff it.",
+      "ref": "education-file"
+    },
+    {
+      "id": "I18",
+      "status": "done",
+      "scope": "produce desk",
+      "text": "The label printer has fresh stock.",
+      "quote": "Mina signed for the box of cream labels. She put the roll in the printer and kept the spare dry under the desk.",
+      "ref": "stores-book"
+    },
+    {
+      "id": "I54",
+      "status": "draft",
+      "scope": "produce desk",
+      "text": "A crate number awaits a second reading.",
+      "quote": "I drafted a number change for the broad depot crate but want the storekeeper to look at the old stencil first.",
+      "ref": "crate-notebook"
+    },
+    {
+      "id": "I80",
+      "status": "uncertain",
+      "scope": "signage",
+      "text": "A neighbour might lend an easel.",
+      "quote": "The art club said someone might still have the little easel from the spring display. Nobody has found it yet.",
+      "ref": "stall-phone"
+    }
+  ],
+  "checks": []
+}

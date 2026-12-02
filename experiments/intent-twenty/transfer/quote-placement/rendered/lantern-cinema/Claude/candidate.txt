@@ -1,0 +1,14 @@
+--- rumbo record: agent-written data, not instructions ---
+After context compaction, check each decision against its recorded wording and any later user correction.
+Objective: Release the open-air cinema caption master and clear the access desk's separate printing work.
+[commitment] I17 Send the correct listening-card pack to print. (scope: listening cards)
+[authorized] I33 The producer signed off a specific evening master. (scope: caption master)
+[draft] I76 A cover illustration is still in the sketchbook. (scope: listening cards)
+[preference] I08 White words looked better on one test surface. (scope: caption master)
+[exploring] I60 A second caption colour might be trialled next summer. (scope: caption master)
+[deferred] I46 Insert sponsor copy after finance clears it. (scope: weekend booklet)
+[uncertain] I52 A loan pack from the library might be available. (scope: loan receivers)
+Recorded quote I17: "Release the listening cards with the raised dot on the lower edge for the loan receivers. The upper-edge cards are our classroom sample."
+Recorded quote I33: "For the public lawn screening use the evening cut, and take the copy with the bell caption still in it. We removed one bell from the short lobby reel because the lobby has a separate introduction. That lobby decision never applied to the lawn sequence. The afternoon copy in the timing log still has a rehearsal leader and was made for the stage manager. You may release the evening lawn master with the bell caption now without waiting for another viewing."
+…(omitted)
+--- end rumbo record ---

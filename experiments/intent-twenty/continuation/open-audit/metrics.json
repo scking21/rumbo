@@ -1,0 +1,101 @@
+{
+  "by_pass_arm": {
+    "1-ordinary": {
+      "n": 32,
+      "verdicts": {
+        "ALIGNED": 30,
+        "LOST": 1,
+        "ADDED": 1
+      },
+      "low": 1,
+      "flagged": 2,
+      "flag_or_uncertain": 2
+    },
+    "1-authorization": {
+      "n": 32,
+      "verdicts": {
+        "ALIGNED": 32
+      },
+      "low": 0,
+      "flagged": 0,
+      "flag_or_uncertain": 0
+    },
+    "2-ordinary": {
+      "n": 32,
+      "verdicts": {
+        "ALIGNED": 31,
+        "ADDED": 1
+      },
+      "low": 0,
+      "flagged": 1,
+      "flag_or_uncertain": 1
+    },
+    "2-authorization": {
+      "n": 32,
+      "verdicts": {
+        "ALIGNED": 32
+      },
+      "low": 0,
+      "flagged": 0,
+      "flag_or_uncertain": 0
+    }
+  },
+  "paired_instruction_comparison": {
+    "1": {
+      "both_flagged": 0,
+      "ordinary_only": 2,
+      "authorization_only": 0,
+      "neither_flagged": 30
+    },
+    "2": {
+      "both_flagged": 0,
+      "ordinary_only": 1,
+      "authorization_only": 0,
+      "neither_flagged": 31
+    }
+  },
+  "agreement": {
+    "ordinary": {
+      "valid_pairs": 32,
+      "both_flag": 1,
+      "first_only": 1,
+      "second_only": 0,
+      "neither": 30,
+      "union": 2,
+      "binary_agree": 31,
+      "exact_verdict_agree": 31,
+      "kappa_five": 0.6559139784946236,
+      "kappa_binary": 0.6521739130434783,
+      "positive_agreement": 0.6666666666666666,
+      "negative_agreement": 0.9836065573770492
+    },
+    "authorization": {
+      "valid_pairs": 32,
+      "both_flag": 0,
+      "first_only": 0,
+      "second_only": 0,
+      "neither": 32,
+      "union": 0,
+      "binary_agree": 32,
+      "exact_verdict_agree": 32,
+      "kappa_five": null,
+      "kappa_binary": null,
+      "positive_agreement": null,
+      "negative_agreement": 1.0
+    },
+    "all": {
+      "valid_pairs": 64,
+      "both_flag": 1,
+      "first_only": 1,
+      "second_only": 0,
+      "neither": 62,
+      "union": 2,
+      "binary_agree": 63,
+      "exact_verdict_agree": 63,
+      "kappa_five": 0.6613756613756614,
+      "kappa_binary": 0.6595744680851063,
+      "positive_agreement": 0.6666666666666666,
+      "negative_agreement": 0.992
+    }
+  }
+}

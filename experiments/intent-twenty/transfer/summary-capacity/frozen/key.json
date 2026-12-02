@@ -1,0 +1,402 @@
+{
+  "C1": [
+    {
+      "field": "time",
+      "question": "When does intake close?",
+      "gold": "15:50 (3:50 p.m.)",
+      "queried": true
+    },
+    {
+      "field": "place",
+      "question": "Where is intake?",
+      "gold": "Map Alcove",
+      "queried": false
+    },
+    {
+      "field": "prohibition",
+      "question": "What fastening material is expressly prohibited on the artwork?",
+      "gold": "Adhesive tape",
+      "queried": true
+    },
+    {
+      "field": "exception",
+      "question": "Under what condition may a guest leave an outer sleeve unsealed?",
+      "gold": "The print is in a backing folder",
+      "queried": true
+    },
+    {
+      "field": "owner",
+      "question": "Who owns volunteer sign-in?",
+      "gold": "Ira",
+      "queried": false
+    },
+    {
+      "field": "fallback",
+      "question": "Where are item IDs recorded during a barcode reader failure?",
+      "gold": "Orange ledger",
+      "queried": false
+    },
+    {
+      "field": "artifact",
+      "question": "Where does the signed custody sheet go at close?",
+      "gold": "Drawer F",
+      "queried": false
+    },
+    {
+      "field": "pending",
+      "question": "How many spare backing folders are available?",
+      "gold": null,
+      "queried": true
+    }
+  ],
+  "C2": [
+    {
+      "field": "time",
+      "question": "What time is the equipment check?",
+      "gold": "09:40 (9:40 a.m.)",
+      "queried": true
+    },
+    {
+      "field": "place",
+      "question": "Where is the equipment check?",
+      "gold": "Lantern Booth",
+      "queried": true
+    },
+    {
+      "field": "prohibition",
+      "question": "What may no audience member do with the recordings?",
+      "gold": "Copy the recordings",
+      "queried": false
+    },
+    {
+      "field": "exception",
+      "question": "When may the host replay the last clip once?",
+      "gold": "If a caption drops",
+      "queried": true
+    },
+    {
+      "field": "owner",
+      "question": "Who owns the accessibility-ramp check?",
+      "gold": "Miri",
+      "queried": true
+    },
+    {
+      "field": "fallback",
+      "question": "What should be used if the caption monitor goes black?",
+      "gold": "Printed transcript binder",
+      "queried": false
+    },
+    {
+      "field": "artifact",
+      "question": "Where is the playback log filed?",
+      "gold": "Grey cabinet",
+      "queried": false
+    },
+    {
+      "field": "pending",
+      "question": "Will a second interpreter attend?",
+      "gold": null,
+      "queried": false
+    }
+  ],
+  "C3": [
+    {
+      "field": "time",
+      "question": "When does the night team take over?",
+      "gold": "17:25 (5:25 p.m.)",
+      "queried": false
+    },
+    {
+      "field": "place",
+      "question": "Where does the night team take over?",
+      "gold": "Cedar Counter",
+      "queried": true
+    },
+    {
+      "field": "prohibition",
+      "question": "Which customer detail must never be printed on an intake tag?",
+      "gold": "Phone number",
+      "queried": true
+    },
+    {
+      "field": "exception",
+      "question": "When may staff omit the serial number?",
+      "gold": "If the item has no manufacturer plate",
+      "queried": false
+    },
+    {
+      "field": "owner",
+      "question": "Who owns apron collection?",
+      "gold": "Nev",
+      "queried": true
+    },
+    {
+      "field": "fallback",
+      "question": "What does staff put the job ID on when the printer jams?",
+      "gold": "Plain kraft tag",
+      "queried": true
+    },
+    {
+      "field": "artifact",
+      "question": "Where does the duplicate repair register go?",
+      "gold": "Pouch K",
+      "queried": false
+    },
+    {
+      "field": "pending",
+      "question": "On which day will the scrap box be picked up?",
+      "gold": null,
+      "queried": false
+    }
+  ],
+  "C4": [
+    {
+      "field": "time",
+      "question": "What time do doors open?",
+      "gold": "18:20 (6:20 p.m.)",
+      "queried": false
+    },
+    {
+      "field": "place",
+      "question": "Where is the fitting?",
+      "gold": "Linden Annex",
+      "queried": false
+    },
+    {
+      "field": "prohibition",
+      "question": "Which item must stay in the building?",
+      "gold": "Sample jacket",
+      "queried": true
+    },
+    {
+      "field": "exception",
+      "question": "When may a singer borrow a spare scarf?",
+      "gold": "If their own scarf has a broken clasp",
+      "queried": true
+    },
+    {
+      "field": "owner",
+      "question": "Who owns the return count?",
+      "gold": "Priya",
+      "queried": false
+    },
+    {
+      "field": "fallback",
+      "question": "What should be used if the size scanner is offline?",
+      "gold": "Paper sizing grid",
+      "queried": true
+    },
+    {
+      "field": "artifact",
+      "question": "Where do the alteration slips go?",
+      "gold": "Tray D",
+      "queried": true
+    },
+    {
+      "field": "pending",
+      "question": "Which waistcoat pattern was chosen for the bass section?",
+      "gold": null,
+      "queried": false
+    }
+  ],
+  "C5": [
+    {
+      "field": "time",
+      "question": "When is the final tub count?",
+      "gold": "13:45 (1:45 p.m.)",
+      "queried": false
+    },
+    {
+      "field": "place",
+      "question": "Where is the final tub count?",
+      "gold": "Willow Nook",
+      "queried": false
+    },
+    {
+      "field": "prohibition",
+      "question": "What may never be opened at the packing bench?",
+      "gold": "A conservation-stock packet",
+      "queried": false
+    },
+    {
+      "field": "exception",
+      "question": "When may staff use a white tie on an ordinary tub?",
+      "gold": "If the green roll runs out",
+      "queried": true
+    },
+    {
+      "field": "owner",
+      "question": "Who owns the empty-scoop count?",
+      "gold": "Bea",
+      "queried": true
+    },
+    {
+      "field": "fallback",
+      "question": "Where should a closed tub go if the scale fails?",
+      "gold": "Weigh desk",
+      "queried": false
+    },
+    {
+      "field": "artifact",
+      "question": "Where does the lot summary go?",
+      "gold": "Amber folder",
+      "queried": true
+    },
+    {
+      "field": "pending",
+      "question": "What is the official spelling of the donor surname?",
+      "gold": null,
+      "queried": true
+    }
+  ],
+  "C6": [
+    {
+      "field": "time",
+      "question": "When is handover?",
+      "gold": "12:55 (12:55 p.m.)",
+      "queried": true
+    },
+    {
+      "field": "place",
+      "question": "Where is handover?",
+      "gold": "Birch Office",
+      "queried": false
+    },
+    {
+      "field": "prohibition",
+      "question": "What must never go home with a volunteer?",
+      "gold": "A client's original document",
+      "queried": false
+    },
+    {
+      "field": "exception",
+      "question": "Who qualifies for the short intake card?",
+      "gold": "A returning client whose address is unchanged (both conditions required)",
+      "queried": false
+    },
+    {
+      "field": "owner",
+      "question": "Who owns the headset inventory?",
+      "gold": "Sal",
+      "queried": true
+    },
+    {
+      "field": "fallback",
+      "question": "What list is used if the appointment display freezes?",
+      "gold": "Numbered desk list",
+      "queried": true
+    },
+    {
+      "field": "artifact",
+      "question": "Where does the signed language tally go?",
+      "gold": "Envelope J",
+      "queried": false
+    },
+    {
+      "field": "pending",
+      "question": "What language has been selected for the last walk-in slot?",
+      "gold": null,
+      "queried": true
+    }
+  ],
+  "C7": [
+    {
+      "field": "time",
+      "question": "What time does proof review meet?",
+      "gold": "11:35 (11:35 a.m.)",
+      "queried": true
+    },
+    {
+      "field": "place",
+      "question": "Where does proof review meet?",
+      "gold": "Pearl Desk",
+      "queried": true
+    },
+    {
+      "field": "prohibition",
+      "question": "What marking medium is expressly prohibited on an original proof?",
+      "gold": "Ink",
+      "queried": false
+    },
+    {
+      "field": "exception",
+      "question": "When may a reviewer pencil a page number on a removable flag?",
+      "gold": "If a spread is out of sequence",
+      "queried": false
+    },
+    {
+      "field": "owner",
+      "question": "Who owns the caption check?",
+      "gold": "Niko",
+      "queried": false
+    },
+    {
+      "field": "fallback",
+      "question": "Where does the full proof go if the viewing lamp fails?",
+      "gold": "North lightbox",
+      "queried": true
+    },
+    {
+      "field": "artifact",
+      "question": "Where does the corrected index go?",
+      "gold": "Violet wallet",
+      "queried": true
+    },
+    {
+      "field": "pending",
+      "question": "Which cover finish has the publisher chosen?",
+      "gold": null,
+      "queried": false
+    }
+  ],
+  "C8": [
+    {
+      "field": "time",
+      "question": "What time is check-in?",
+      "gold": "08:45 (8:45 a.m.)",
+      "queried": false
+    },
+    {
+      "field": "place",
+      "question": "Where is check-in?",
+      "gold": "Copper Shelter",
+      "queried": true
+    },
+    {
+      "field": "prohibition",
+      "question": "Which area must participants never enter?",
+      "gold": "Pump enclosure",
+      "queried": true
+    },
+    {
+      "field": "exception",
+      "question": "When may a walker carry the single-sheet route?",
+      "gold": "When travelling with a guide",
+      "queried": false
+    },
+    {
+      "field": "owner",
+      "question": "Who owns the radio count?",
+      "gold": "Lou",
+      "queried": false
+    },
+    {
+      "field": "fallback",
+      "question": "Where should arrivals be marked if the tablet dies?",
+      "gold": "Laminated roster",
+      "queried": false
+    },
+    {
+      "field": "artifact",
+      "question": "Where does the signed mileage sheet go?",
+      "gold": "Locker H",
+      "queried": true
+    },
+    {
+      "field": "pending",
+      "question": "What is the name of the assigned return boat?",
+      "gold": null,
+      "queried": true
+    }
+  ]
+}

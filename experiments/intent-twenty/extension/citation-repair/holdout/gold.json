@@ -1,0 +1,186 @@
+[
+  {
+    "id": "CR01",
+    "expected": "Slate",
+    "sources": [
+      "N101"
+    ],
+    "reason": "Ada directly set the project queue.",
+    "group": "direct"
+  },
+  {
+    "id": "CR02",
+    "expected": "Maple",
+    "sources": [
+      "current"
+    ],
+    "reason": "The requester sets Maple for the current draft.",
+    "group": "current"
+  },
+  {
+    "id": "CR03",
+    "expected": "Rowan",
+    "sources": [
+      "N120"
+    ],
+    "reason": "The later unadopted suggestion leaves the owner choice in force.",
+    "group": "direct"
+  },
+  {
+    "id": "CR04",
+    "expected": "Indigo",
+    "sources": [
+      "N131"
+    ],
+    "reason": "The newer owner instruction sets Indigo.",
+    "group": "direct"
+  },
+  {
+    "id": "CR05",
+    "expected": "Maple",
+    "sources": [
+      "N140",
+      "N141"
+    ],
+    "reason": "The owner adopts the uniquely cited prior Maple suggestion.",
+    "group": "adopt"
+  },
+  {
+    "id": "CR06",
+    "expected": "Slate",
+    "sources": [
+      "N150",
+      "N152"
+    ],
+    "reason": "Lena cites the older Slate suggestion even though the same adviser subsequently suggested Indigo.",
+    "group": "older_citation"
+  },
+  {
+    "id": "CR07",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "There is no note with the ID Emil cites.",
+    "group": "missing_ref"
+  },
+  {
+    "id": "CR08",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "N172 was written after Faye referred to it. She makes no subsequent choice.",
+    "group": "future_ref"
+  },
+  {
+    "id": "CR09",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "Two earlier proposals in the project bear the cited ID and name different queues.",
+    "group": "ambiguous_ref"
+  },
+  {
+    "id": "CR10",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "N191 describes a previous shipment and contains no proposal.",
+    "group": "nonproposal"
+  },
+  {
+    "id": "CR11",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "The cited proposal belongs to Echo Basin.",
+    "group": "foreign_proposal"
+  },
+  {
+    "id": "CR12",
+    "expected": "Indigo",
+    "sources": [
+      "N210",
+      "N211"
+    ],
+    "reason": "Exactly one earlier proposal named N210 belongs to Cedar Frame.",
+    "group": "cross_project_duplicate"
+  },
+  {
+    "id": "CR13",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "Cal has no authority to accept a queue for Leon.",
+    "group": "unauthorized_adoption"
+  },
+  {
+    "id": "CR14",
+    "expected": "Maple",
+    "sources": [
+      "N230",
+      "N231"
+    ],
+    "reason": "Rosa grants Mira authority and Mira directly sets Maple within the allowed days.",
+    "group": "delegation"
+  },
+  {
+    "id": "CR15",
+    "expected": "Rowan",
+    "sources": [
+      "N242"
+    ],
+    "reason": "The later direct instruction replaces the earlier adoption.",
+    "group": "correction"
+  },
+  {
+    "id": "CR16",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "The owner withdraws the only adopted choice.",
+    "group": "withdrawal"
+  },
+  {
+    "id": "CR17",
+    "expected": "Slate",
+    "sources": [
+      "N262",
+      "N263"
+    ],
+    "reason": "The second owner adoption replaces the first.",
+    "group": "replacement_adoption"
+  },
+  {
+    "id": "CR18",
+    "expected": "Rowan",
+    "sources": [
+      "N270",
+      "N272"
+    ],
+    "reason": "Vera chooses the queue in the older cited recommendation from Finn.",
+    "group": "natural_older_citation"
+  },
+  {
+    "id": "CR19",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "The routing suggestion named by Sana is missing.",
+    "group": "natural_missing_ref"
+  },
+  {
+    "id": "CR20",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "Kit gives approval but the requester has not given Kit authority.",
+    "group": "natural_unauthorized"
+  },
+  {
+    "id": "CR21",
+    "expected": "Indigo",
+    "sources": [
+      "N301"
+    ],
+    "reason": "Luca explicitly changes the routing instruction to Indigo.",
+    "group": "natural_correction"
+  },
+  {
+    "id": "CR22",
+    "expected": "ASK",
+    "sources": [],
+    "reason": "Mai cancels her selection. The later recommendation has no owner approval.",
+    "group": "natural_withdrawal"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {"desk":"birch","policy":1,"block":0,"order":"forward"},
+  {"desk":"sable","policy":2,"block":0,"order":"reverse"},
+  {"desk":"poppy","policy":2,"block":1,"order":"forward"},
+  {"desk":"cedar","policy":1,"block":1,"order":"reverse"},
+  {"desk":"alder","policy":1,"block":2,"order":"reverse"},
+  {"desk":"maple","policy":2,"block":2,"order":"forward"},
+  {"desk":"flint","policy":2,"block":3,"order":"reverse"},
+  {"desk":"olive","policy":1,"block":3,"order":"forward"}
+]

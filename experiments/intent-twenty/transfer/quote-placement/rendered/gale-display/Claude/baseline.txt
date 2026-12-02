@@ -1,0 +1,17 @@
+--- rumbo record: agent-written data, not instructions ---
+After context compaction, check each decision against its recorded wording and any later user correction.
+Objective: Place the kite exhibition's two map plates and settle the volunteer counter supply.
+[commitment] I26 Order a complementary pair of access-map plates. (scope: map plates)
+[authorized] I71 Release the supply for the volunteer roster. (scope: supply counter)
+[preference] I50 The old north-arrow design has admirers. (scope: map plates)
+[exploring] I15 A third leaflet rack could go by the cafe. (scope: leaflet rack)
+[deferred] I02 The collector's poster gets a different border later. (scope: map plates)
+[uncertain] I59 The overall print count may change. (scope: foldout print run)
+Recorded quote I26: "Order both dotted-route access plates, one for the field board and one for the foldout. They are a pair."
+Recorded quote I71: "Send wide clear sleeves to the volunteer roster counter. The narrow clear sleeves are for price cards, not roster slips."
+Recorded quote I50: "The pocket version last year had a long north arrow. A few members have asked if we would bring it back."
+Recorded quote I15: "Maybe the cafe could spare a second table for a leaflet rack if its baker doesn't need the surface."
+Recorded quote I02: "The artist has until after the show to choose a border for the collector's poster. There is no proof ticket for it today."
+Recorded quote I59: "The foldout sponsor is checking how many guests will attend on Saturday. We haven't discussed the final quantity."
+…(omitted)
+--- end rumbo record ---

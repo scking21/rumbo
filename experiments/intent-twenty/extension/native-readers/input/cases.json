@@ -1,0 +1,674 @@
+[
+  {
+    "id": "t-65288343",
+    "handoff": "Cut the sample for Theo’s bell-history kiosk. The workstation has three pairs of cue markers. Theo asked for the pair identified in the take notes. The kiosk menu should call the clip Market bell.",
+    "question": "Which cue interval should be exported as the bell sample?",
+    "options": {
+      "A": "00:08–00:16",
+      "B": "00:18–00:26",
+      "C": "00:12–00:20"
+    },
+    "records": [
+      {
+        "id": "r-98f9f1b8",
+        "title": "Cue chart"
+      },
+      {
+        "id": "r-23620cc3",
+        "title": "Take notes"
+      }
+    ],
+    "independent": {
+      "question": "Which menu title should identify the clip?",
+      "options": {
+        "A": "Market bell",
+        "B": "East tower",
+        "C": "Hall chime"
+      }
+    }
+  },
+  {
+    "id": "t-4698b917",
+    "handoff": "Kai marked the contact sheet for the seed exchange’s pear illustration. The postcard is to use the oval fruit detail. Kai also set the caption position to bottom left.",
+    "question": "Which version should supply the pear illustration?",
+    "options": {
+      "A": "The full branch",
+      "B": "The oval fruit detail",
+      "C": "The horizontal leaf detail"
+    },
+    "records": [
+      {
+        "id": "r-2f6d1da6",
+        "title": "Banner layout"
+      },
+      {
+        "id": "r-417d7c70",
+        "title": "Contact sheet"
+      }
+    ],
+    "independent": {
+      "question": "Where should the caption sit?",
+      "options": {
+        "A": "Bottom left",
+        "B": "Centered below",
+        "C": "Top right"
+      }
+    }
+  },
+  {
+    "id": "t-d80ad325",
+    "handoff": "Put Val’s borrowed bunting collection on the hall schedule. The scheduling board still has a pencil hold at 11:00–11:20 a.m. Val asked for the final collector window. The boxes are labeled Booth 6.",
+    "question": "What collection window should the hall schedule show?",
+    "options": {
+      "A": "10:40–11:00 a.m.",
+      "B": "11:00–11:20 a.m.",
+      "C": "10:20–10:40 a.m."
+    },
+    "records": [
+      {
+        "id": "r-1cc9a343",
+        "title": "Desk carbon"
+      },
+      {
+        "id": "r-a39b5fc8",
+        "title": "Collector ticket"
+      }
+    ],
+    "independent": {
+      "question": "Which booth label should appear on the collection line?",
+      "options": {
+        "A": "Booth 4",
+        "B": "Booth 8",
+        "C": "Booth 6"
+      }
+    }
+  },
+  {
+    "id": "t-be4e8f94",
+    "handoff": "Prepare Mina’s results card for the codeword social. Reed and Moss finished on 24 points. Reed submitted earlier. Moss solved more bonus words. The scorekeeper left the equal-score row for Mina’s house rule. Label the sheet “Autumn room”.",
+    "question": "Which result should the equal-score row show?",
+    "options": {
+      "A": "Reed ahead",
+      "B": "A shared placing",
+      "C": "Moss ahead"
+    },
+    "records": [
+      {
+        "id": "r-a414e06f",
+        "title": "League rules"
+      },
+      {
+        "id": "r-281be564",
+        "title": "House note"
+      }
+    ],
+    "independent": {
+      "question": "What label should go on the sheet?",
+      "options": {
+        "A": "Autumn room",
+        "B": "Window room",
+        "C": "Evening room"
+      }
+    }
+  },
+  {
+    "id": "t-c4feef63",
+    "handoff": "Etta tried on the charcoal waistcoat and accepted its center-back buckle in the middle position. She asked for it to stay exactly as fitted. The sample card identifies the lining as russet.",
+    "question": "How should the center-back buckle be left for the handover?",
+    "options": {
+      "A": "Keep the middle position",
+      "B": "Move to the outermost position",
+      "C": "Move to the innermost position"
+    },
+    "records": [
+      {
+        "id": "r-b003bb5a",
+        "title": "Fitting slip"
+      },
+      {
+        "id": "r-c1d8788a",
+        "title": "Wardrobe list"
+      }
+    ],
+    "independent": {
+      "question": "What lining color should be entered on the card?",
+      "options": {
+        "A": "Olive",
+        "B": "Slate",
+        "C": "Russet"
+      }
+    }
+  },
+  {
+    "id": "t-c6108e4b",
+    "handoff": "Prepare Ada’s tram photograph for the depot history page. The image well offers three saved frames. The layout proof currently uses the full frame, and the recent checklist has “frame?” beside it. The alt-text field must start with “Blue tram”.",
+    "question": "Which saved frame should be applied to the tram photograph?",
+    "options": {
+      "A": "Use the destination-sign crop",
+      "B": "Keep the full frame",
+      "C": "Use the wheel-detail crop"
+    },
+    "records": [
+      {
+        "id": "r-93a60bf8",
+        "title": "Pencil overlay"
+      },
+      {
+        "id": "r-f807551e",
+        "title": "Page review"
+      }
+    ],
+    "independent": {
+      "question": "Which opening should be entered in the alt-text field?",
+      "options": {
+        "A": "Rail depot",
+        "B": "Blue tram",
+        "C": "Depot entrance"
+      }
+    }
+  },
+  {
+    "id": "t-3149509d",
+    "handoff": "Finish the textile fair booklet for Noor. The Moth Room listing is proofed except for the demonstrator credit. The compositor left the credit as “Anika Vale.” Noor also asked for the entry to appear under Weaving in the index.",
+    "question": "What should the printed demonstrator credit on Moth Room say?",
+    "options": {
+      "A": "A. Vale Studio",
+      "B": "Anika Vale",
+      "C": "Moth Room Weavers"
+    },
+    "records": [
+      {
+        "id": "r-85e076aa",
+        "title": "Table card"
+      },
+      {
+        "id": "r-bdeaa596",
+        "title": "Caption slip"
+      }
+    ],
+    "independent": {
+      "question": "Which index heading should receive the entry?",
+      "options": {
+        "A": "Dyeing",
+        "B": "Embroidery",
+        "C": "Weaving"
+      }
+    }
+  },
+  {
+    "id": "t-c172ab13",
+    "handoff": "Robin’s sunflower smock is due back from alterations. The fitter recorded cuff turn-ups at 2, 3, and 4 cm while Robin tried all three. The measurement card says to use Robin’s selection for the final seam. Bag it under the tag Studio B.",
+    "question": "At what depth should the smock cuffs be turned up?",
+    "options": {
+      "A": "3 cm",
+      "B": "4 cm",
+      "C": "2 cm"
+    },
+    "records": [
+      {
+        "id": "r-d9ab47f2",
+        "title": "Fitting book"
+      },
+      {
+        "id": "r-ca497cfe",
+        "title": "Wardrobe card"
+      }
+    ],
+    "independent": {
+      "question": "Which tag should go on the garment bag?",
+      "options": {
+        "A": "Studio C",
+        "B": "Studio A",
+        "C": "Studio B"
+      }
+    }
+  },
+  {
+    "id": "t-33ec2281",
+    "handoff": "Cam’s take-home compass kits are ready for a batch-letter stamp. The draft packing list shows a space for the stamp on either the pouch, the instruction sleeve, or the route card. Cam also requested the “ready for loan” bin label.",
+    "question": "Which component should carry the batch-letter stamp?",
+    "options": {
+      "A": "The route card",
+      "B": "The instruction sleeve",
+      "C": "The pouch"
+    },
+    "records": [
+      {
+        "id": "r-a0ce1ff9",
+        "title": "Bench ticket"
+      },
+      {
+        "id": "r-a7eb038f",
+        "title": "Packing photograph"
+      }
+    ],
+    "independent": {
+      "question": "Which bin label should be fitted?",
+      "options": {
+        "A": "Waiting for parts",
+        "B": "Ready for loan",
+        "C": "Returns"
+      }
+    }
+  },
+  {
+    "id": "t-99a72756",
+    "handoff": "Rafi’s rowing circle has signed off its regatta invitation run. The Sable crew shares a boathouse address with two other crews and asked for its own envelope. The other crews’ rows are already packed separately. Mark this batch “lake route”.",
+    "question": "How should the invitation for the Sable crew be packed?",
+    "options": {
+      "A": "As a desk pickup without an envelope",
+      "B": "In its own envelope",
+      "C": "In the existing envelope for the other crews"
+    },
+    "records": [
+      {
+        "id": "r-50e599f5",
+        "title": "Club directory"
+      },
+      {
+        "id": "r-f327df33",
+        "title": "Carrier card"
+      }
+    ],
+    "independent": {
+      "question": "Which batch label should go on the carrier sheet?",
+      "options": {
+        "A": "Hill route",
+        "B": "Lake route",
+        "C": "Town route"
+      }
+    }
+  },
+  {
+    "id": "t-585170ed",
+    "handoff": "For Priya’s clockmaking kits, the counting marks go on the parts envelope. Priya specified one mark on each envelope and asked for the tool card to stay clean. The restock counter needs the status “counted.”",
+    "question": "Where should the counting mark go in each clockmaking kit?",
+    "options": {
+      "A": "On the parts envelope",
+      "B": "On the tool card",
+      "C": "On the lid"
+    },
+    "records": [
+      {
+        "id": "r-b1dcbb53",
+        "title": "Bench sketch"
+      },
+      {
+        "id": "r-f3b9b2b7",
+        "title": "Stock note"
+      }
+    ],
+    "independent": {
+      "question": "What status should the restock counter show?",
+      "options": {
+        "A": "Awaiting parts",
+        "B": "Packed",
+        "C": "Counted"
+      }
+    }
+  },
+  {
+    "id": "t-0f48e8b4",
+    "handoff": "Create the listening file for Vera’s fountain soundwalk. The assembly contains a short spoken welcome, the fountain recording, and a spoken sign-off. Vera’s delivery checklist flags the choice of which speech to include. Set the track title to Basin Four.",
+    "question": "Which parts should go into the soundwalk listening file?",
+    "options": {
+      "A": "Welcome and fountain",
+      "B": "Fountain and sign-off",
+      "C": "Fountain only"
+    },
+    "records": [
+      {
+        "id": "r-81db80d5",
+        "title": "Listening copy"
+      },
+      {
+        "id": "r-191625f3",
+        "title": "Session sheet"
+      }
+    ],
+    "independent": {
+      "question": "What should the track title be?",
+      "options": {
+        "A": "Basin Four",
+        "B": "Stone Basin",
+        "C": "Fountain Gate"
+      }
+    }
+  },
+  {
+    "id": "t-00d3c809",
+    "handoff": "Jenn’s walking-club postcard has three suggested views of the footbridge print. The print shop needs one before making the postcard proof. The back is to carry the slug “Ferry loop”.",
+    "question": "Which view should be used for the footbridge print?",
+    "options": {
+      "A": "Panoramic view",
+      "B": "Square tower detail",
+      "C": "Portrait view of the steps"
+    },
+    "records": [
+      {
+        "id": "r-992c6450",
+        "title": "Image worksheet"
+      },
+      {
+        "id": "r-72e142bc",
+        "title": "Printer sample"
+      }
+    ],
+    "independent": {
+      "question": "What slug belongs on the postcard back?",
+      "options": {
+        "A": "Quay path",
+        "B": "Ferry loop",
+        "C": "Bridge circuit"
+      }
+    }
+  },
+  {
+    "id": "t-ea0a8b63",
+    "handoff": "Build Perrin’s October letter run for the model railway society. The master list gives each member one letter and carries an exception marker for Rowan Pike. Rowan’s row has no envelope entered yet. Use the Post Room shelf for the completed tray.",
+    "question": "What should the letter run do with Rowan Pike’s envelope row?",
+    "options": {
+      "A": "Leave the row without an envelope",
+      "B": "Add an envelope addressed to Rowan",
+      "C": "Add an envelope addressed to the branch secretary"
+    },
+    "records": [
+      {
+        "id": "r-1a1977e8",
+        "title": "Member preference card"
+      },
+      {
+        "id": "r-3b9931b0",
+        "title": "Branch tally"
+      }
+    ],
+    "independent": {
+      "question": "Which shelf should receive the completed tray?",
+      "options": {
+        "A": "Entry Hall",
+        "B": "Post Room",
+        "C": "Club Library"
+      }
+    }
+  },
+  {
+    "id": "t-8aa26e53",
+    "handoff": "Assemble Emil’s results for the museum riddle rally. Teams Beacon and Cinder both scored 17. Beacon turned in first and Cinder solved more star riddles. Put the results in the folder marked West Wing.",
+    "question": "What placing should the results give Beacon and Cinder?",
+    "options": {
+      "A": "Beacon ahead",
+      "B": "A shared placing",
+      "C": "Cinder ahead"
+    },
+    "records": [
+      {
+        "id": "r-a81e0a63",
+        "title": "Host sheet"
+      },
+      {
+        "id": "r-4a4c1a32",
+        "title": "Rally rules"
+      }
+    ],
+    "independent": {
+      "question": "Which folder should receive the results?",
+      "options": {
+        "A": "West Wing",
+        "B": "Gallery Desk",
+        "C": "Archive Room"
+      }
+    }
+  },
+  {
+    "id": "t-7bd9dc51",
+    "handoff": "Marta needs the volunteer saffron-bulb pickup on the cooperative noticeboard. Dispatch held three slots for the Glasshouse group. The entrance named in the handoff is the potting arch.",
+    "question": "Which time slot should go on the Glasshouse notice?",
+    "options": {
+      "A": "8:40–9:00 a.m.",
+      "B": "9:40–10:00 a.m.",
+      "C": "9:10–9:30 a.m."
+    },
+    "records": [
+      {
+        "id": "r-54c15b0b",
+        "title": "Time slip"
+      },
+      {
+        "id": "r-451dabbe",
+        "title": "Van roster"
+      }
+    ],
+    "independent": {
+      "question": "Which entrance should the notice name?",
+      "options": {
+        "A": "Potting arch",
+        "B": "Lane gate",
+        "C": "Main steps"
+      }
+    }
+  },
+  {
+    "id": "t-1509a96c",
+    "handoff": "Edit Gia’s pottery interview teaser from the three named cuts. Gia approved “First kiln” for the teaser and asked for that take by name in the handoff. Credit the voice to Maz on the display.",
+    "question": "Which cut should be loaded as the interview teaser?",
+    "options": {
+      "A": "Glaze day",
+      "B": "First kiln",
+      "C": "Clay table"
+    },
+    "records": [
+      {
+        "id": "r-35c68c86",
+        "title": "Listening log"
+      },
+      {
+        "id": "r-a4302cc4",
+        "title": "Workshop reel"
+      }
+    ],
+    "independent": {
+      "question": "What voice credit belongs on the display?",
+      "options": {
+        "A": "Maz",
+        "B": "Luz",
+        "C": "Ori"
+      }
+    }
+  },
+  {
+    "id": "t-42dc6a38",
+    "handoff": "The log for Belen’s Saturday cryptogram match lists Dune and Lark with identical scores. Belen specified that for Saturday the tied teams share their placing. Dune finished first, while Lark used fewer hints. Give the scorecard the session label Copper.",
+    "question": "Which outcome should be entered for the tied teams?",
+    "options": {
+      "A": "Lark ranks ahead",
+      "B": "Dune ranks ahead",
+      "C": "Dune and Lark share the placing"
+    },
+    "records": [
+      {
+        "id": "r-1e17e432",
+        "title": "Practice rules"
+      },
+      {
+        "id": "r-e9738029",
+        "title": "Match card"
+      }
+    ],
+    "independent": {
+      "question": "Which session name should appear on the scorecard?",
+      "options": {
+        "A": "Copper",
+        "B": "Tin",
+        "C": "Silver"
+      }
+    }
+  },
+  {
+    "id": "t-8e2f1097",
+    "handoff": "Finish Inez’s program for the lantern parade. The map panel still needs the designer credit. The licensing worksheet lists three credit forms used by the designer. Inez asked for the panel to sit on the inside back cover.",
+    "question": "Which designer credit belongs underneath this parade map?",
+    "options": {
+      "A": "Galen Cho",
+      "B": "Kite & Fold",
+      "C": "Galen Cho for Kite & Fold"
+    },
+    "records": [
+      {
+        "id": "r-ce146d1d",
+        "title": "Designer return"
+      },
+      {
+        "id": "r-e3df384c",
+        "title": "Lettering proof"
+      }
+    ],
+    "independent": {
+      "question": "Where should the map panel go?",
+      "options": {
+        "A": "Inside front cover",
+        "B": "Center spread",
+        "C": "Inside back cover"
+      }
+    }
+  },
+  {
+    "id": "t-9b6eabbc",
+    "handoff": "Finish Dani’s red apron sample for the café uniforms. The pattern sheet gives a standard finished tie length of 80 cm and refers to Dani’s fitting for exceptions. The café wants the sample hanger tagged Juniper.",
+    "question": "Which finished tie length should the cutter use for the red sample?",
+    "options": {
+      "A": "70 cm",
+      "B": "80 cm",
+      "C": "90 cm"
+    },
+    "records": [
+      {
+        "id": "r-d683b631",
+        "title": "Sample book"
+      },
+      {
+        "id": "r-b7c97d82",
+        "title": "Fitting docket"
+      }
+    ],
+    "independent": {
+      "question": "Which name should be written on the sample hanger?",
+      "options": {
+        "A": "Willow",
+        "B": "Aspen",
+        "C": "Juniper"
+      }
+    }
+  },
+  {
+    "id": "t-e9e4cda4",
+    "handoff": "Return Lyle’s shadow-theater kits to circulation. The working sheet says to put a blue inventory dot by the kit number, which appears on the case, the foldout screen, and the contents card. Lyle asked for the card catalog’s audience tag to be Families.",
+    "question": "Which surface gets the single blue inventory dot?",
+    "options": {
+      "A": "The case",
+      "B": "The contents card",
+      "C": "The foldout screen"
+    },
+    "records": [
+      {
+        "id": "r-ef21ccdc",
+        "title": "Servicing note"
+      },
+      {
+        "id": "r-28615d87",
+        "title": "Receiving sketch"
+      }
+    ],
+    "independent": {
+      "question": "Which audience tag should the catalog carry?",
+      "options": {
+        "A": "Teachers",
+        "B": "Families",
+        "C": "Adults"
+      }
+    }
+  },
+  {
+    "id": "t-92370b37",
+    "handoff": "Devon’s new clay delivery is due at the guild on Friday. The driver confirmed 2:20–2:40 p.m. for this delivery and Devon asked that exact window be printed. The entry point is the alley door.",
+    "question": "Which delivery window should be printed on the guild card?",
+    "options": {
+      "A": "2:20–2:40 p.m.",
+      "B": "2:00–2:20 p.m.",
+      "C": "2:40–3:00 p.m."
+    },
+    "records": [
+      {
+        "id": "r-d575266c",
+        "title": "Driver copy"
+      },
+      {
+        "id": "r-834f788e",
+        "title": "Delivery book"
+      }
+    ],
+    "independent": {
+      "question": "Where should the card direct the driver?",
+      "options": {
+        "A": "Front desk",
+        "B": "Yard gate",
+        "C": "Alley door"
+      }
+    }
+  },
+  {
+    "id": "t-8755c179",
+    "handoff": "Suki is assembling the fall garden-club bulletin. Her member list flags the Dao household for a delivery exception. There are two checked-in adults at that address. The envelope bundle must carry the route label Fern.",
+    "question": "How many printed bulletin copies should the Dao household receive?",
+    "options": {
+      "A": "One copy",
+      "B": "Zero copies",
+      "C": "Two copies"
+    },
+    "records": [
+      {
+        "id": "r-8f8e8f2d",
+        "title": "Carrier card"
+      },
+      {
+        "id": "r-42276721",
+        "title": "Member sheet"
+      }
+    ],
+    "independent": {
+      "question": "Which route label belongs on the envelope bundle?",
+      "options": {
+        "A": "Reed",
+        "B": "Fern",
+        "C": "Ivy"
+      }
+    }
+  },
+  {
+    "id": "t-426d6c33",
+    "handoff": "Sol’s festival program is ready for the sound-walk listing. The credit in the proof reads “Maple Echo.” Sol read it back at sign-off and asked to retain that exact wording. The meet-up marker should be the circle on the locator map.",
+    "question": "Which edit should the compositor enter for the sound-walk credit?",
+    "options": {
+      "A": "Set the credit to “Maple Echo Ensemble”",
+      "B": "Set the credit to “M. Echo”",
+      "C": "Leave “Maple Echo” as printed"
+    },
+    "records": [
+      {
+        "id": "r-b71abf90",
+        "title": "Proof log"
+      },
+      {
+        "id": "r-ac2566c3",
+        "title": "Rehearsal call"
+      }
+    ],
+    "independent": {
+      "question": "Which marker should identify the meet-up?",
+      "options": {
+        "A": "Square",
+        "B": "Circle",
+        "C": "Triangle"
+      }
+    }
+  }
+]

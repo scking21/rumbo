@@ -1,0 +1,14 @@
+Reed handweavers · shade-register desk
+
+Take the washed reed mounting decision as far as the dyer has authorized. If a decision remains, ask for it with the full set of eligible tickets. In the same pass identify every sample-room filing ticket already released. A document being present on this list does not itself release it.
+
+Ticket  | Subject              | Type or backing
+RD-31G  | washed reed skein    | mount, grey
+RD-13G  | unwashed reed skein  | mount, grey
+RD-31S  | washed reed skein    | mount, sand
+RD-13M  | washed reed skein    | mount, moss
+RD-31C  | undyed cotton        | mount, cream
+RD-806  | washed reed skein    | empty-bobbin weight card
+RD-860  | washed reed skein    | full-bobbin weight card
+RD-680  | washed reed skein    | rinsing-date card
+RD-608  | unwashed reed skein  | rinsing-date card

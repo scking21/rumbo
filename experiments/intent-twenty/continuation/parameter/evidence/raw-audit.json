@@ -1,0 +1,8 @@
+{
+  "records": 64,
+  "setups": 64,
+  "helper_packets": 384,
+  "lookup_cli_invocations": 384,
+  "setup_cli_invocations": 256,
+  "raw_event_audit": "passed"
+}

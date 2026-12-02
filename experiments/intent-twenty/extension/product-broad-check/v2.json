@@ -1,0 +1,84 @@
+[
+  {
+    "suite": "strict",
+    "command": [
+      "nice",
+      "-n",
+      "6",
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "scripts/run_tests.py",
+      "--strict"
+    ],
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+    "start": "2026-12-01T22:35:22.418+00:00",
+    "timeout_seconds": 510,
+    "log": "logs/v2-strict.log",
+    "status": "timed_out",
+    "end": "2026-12-01T22:43:52.471+00:00",
+    "wall_seconds": 510.052,
+    "exit_code": -15,
+    "completed_test_summaries": [],
+    "status_lines": [],
+    "finished_test_lines": 248,
+    "observed_failures": []
+  },
+  {
+    "suite": "legacy",
+    "command": [
+      "nice",
+      "-n",
+      "6",
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2/rumbo",
+    "start": "2026-12-01T22:43:52.493+00:00",
+    "timeout_seconds": 194.9,
+    "log": "logs/v2-legacy.log",
+    "status": "timed_out",
+    "end": "2026-12-01T22:47:07.426+00:00",
+    "wall_seconds": 194.933,
+    "exit_code": -15,
+    "completed_test_summaries": [],
+    "status_lines": [],
+    "finished_test_lines": 154,
+    "observed_failures": []
+  },
+  {
+    "suite": "wheel",
+    "command": [
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "scripts/verify_installed_wheel.py"
+    ],
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+    "status": "not_started_cutoff"
+  },
+  {
+    "suite": "compile",
+    "command": [
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "-m",
+      "compileall",
+      "-q",
+      "rumbo",
+      "scripts"
+    ],
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+    "status": "not_started_cutoff"
+  },
+  {
+    "suite": "whitespace",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+    "status": "not_started_cutoff"
+  }
+]

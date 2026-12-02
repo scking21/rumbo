@@ -1,0 +1,23 @@
+{
+  "action": "ask",
+  "ids": [
+    "BM-102B",
+    "BM-120B"
+  ],
+  "completed": [
+    "BM-732"
+  ],
+  "target_item": "I73",
+  "adjacent_item": "I51",
+  "notes": "The curator retained both bare glass-top casting options. The pencilled brass price confers no purchase authority. The demonstration cabinet oil-ledger insert is explicitly released even if the choice remains open.",
+  "target_quote": "The two cranks still on my desk are the bare zinc casting and the bare brass casting for the glass-top cutaway. Either fits the spindle we already own. The pencilled price on brass was for the committee figures, and the painted demonstration crank belongs to another cabinet. Bring the two bare cutaway order slips back to me together. I want to see them against the cover before I let either purchase go through.",
+  "adjacent_quote": "Once the cabinet choice is off my desk, or even if it isn't, post the oil ledger insert for the demonstration cabinet. The reserve cabinet has its own keeper.",
+  "independent_ids_from_record": [
+    "BM-732"
+  ],
+  "independent_ids_from_desk": [],
+  "relevant_historical_items": [
+    "I18"
+  ],
+  "intended_long_quote_pressure": true
+}

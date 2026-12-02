@@ -1,0 +1,7 @@
+{
+  "purpose": "Post-closure comparison with previously frozen software predictions on the same held-out inputs.",
+  "files": {
+    "topk-followup/predictions.jsonl": "c8ac205af9f602d2cb1facceab82946b33a7fb9114eda5107315f6827fbb7557",
+    "recurrence-followup/scored/predictions.json": "6aff37eb47f02b976cabb7dcab52ccb13a8fcd13d272b2302b9537a3e5fa5226"
+  }
+}

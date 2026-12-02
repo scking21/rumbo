@@ -1,0 +1,570 @@
+[
+  {
+    "id": "p-9603",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-294",
+        "quote": "Charge 260 crowns for printing the Slate playbill job, before any deposit.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The printing charge before any deposit is 260 crowns."
+  },
+  {
+    "id": "p-63ee",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-405",
+        "quote": "Keep the east bell-frame lamp on for eight minutes during the test.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The lamp should remain on for eight minutes."
+  },
+  {
+    "id": "p-72a1",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-639",
+        "quote": "Install the Cairn aisle runner on 14 September 2027 in the west hall, which opens to visitors at noon.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The installation date is 14 September 2027."
+  },
+  {
+    "id": "p-330c",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-587",
+        "quote": "Cap the Bramble hose fitting order at forty-eight crowns in total.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The spending limit for the whole order is forty-eight crowns."
+  },
+  {
+    "id": "p-8c6c",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-195",
+        "quote": "Hang the Cirrus sounding board just downstream of the sluice wheel.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Downstream of the wheel locates the board. Its front could face in any direction at that location."
+  },
+  {
+    "id": "p-bd55",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-403",
+        "quote": "Leave three vesk of clearance between the Oru mandrel and its guard.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The specified clearance is three vesk."
+  },
+  {
+    "id": "p-89f2",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The assignment concerns the Kestrel ice booth. There is no record for the Indus coat desk."
+  },
+  {
+    "id": "p-e63f",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-403",
+        "quote": "Leave three vesk of clearance between the Oru mandrel and its guard.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user specified three vesk. A conversion from vesk to millimeters would be needed."
+  },
+  {
+    "id": "p-696b",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-208",
+        "quote": "Fold the Flint tea wrap 8 mm in from each long edge.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The fold margin is 8 mm at each long edge."
+  },
+  {
+    "id": "p-d0fa",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-834",
+        "quote": "Hold the Sorrel chocolate cabinet at eighteen degrees Celsius.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user specified a holding temperature. A cooling rate requires a change in temperature over time."
+  },
+  {
+    "id": "p-dbb0",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-752",
+        "quote": "Keep the Oriole starch bath warm for three quarters of an hour.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user specified how long to hold the bath warm. A start time or an explicit end time would be needed to determine the finish time."
+  },
+  {
+    "id": "p-7181",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-443",
+        "quote": "Wait four seconds for the mount to settle before exposing the Lark calibration frame.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user allowed four seconds for the mount to settle."
+  },
+  {
+    "id": "p-e247",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-570",
+        "quote": "Cut the Flint tea wrap from 24 mm tape.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The tape stock is 24 mm wide."
+  },
+  {
+    "id": "p-c27d",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-216",
+        "quote": "Run the Tamar eel count on alternate Tuesdays.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The count takes place every other Tuesday."
+  },
+  {
+    "id": "p-d27e",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-324",
+        "quote": "Get the Mallow slide wallet to the curator by the bell that opens the morning session.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The deadline is the bell opening the morning session."
+  },
+  {
+    "id": "p-a1a0",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-481",
+        "quote": "Start the Indigo enlarger alignment at half past seven in the morning.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The alignment has a morning start time. The calendar date is unspecified."
+  },
+  {
+    "id": "p-4d9a",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "Only the east lamp has a test duration on record."
+  },
+  {
+    "id": "p-3bed",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-834",
+        "quote": "Hold the Sorrel chocolate cabinet at eighteen degrees Celsius.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The holding temperature is eighteen degrees Celsius."
+  },
+  {
+    "id": "p-c9d3",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-324",
+        "quote": "Get the Mallow slide wallet to the curator by the bell that opens the morning session.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The opening bell sets a delivery deadline. The time allowed for the trip also depends on when the courier starts."
+  },
+  {
+    "id": "p-e6ec",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-496",
+        "quote": "Put a chalk mark on the Quill tally wheel at every fifth revolution.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Make one mark every fifth revolution."
+  },
+  {
+    "id": "p-af3f",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "Only the linden balance block has an assigned shelf."
+  },
+  {
+    "id": "p-258c",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-496",
+        "quote": "Put a chalk mark on the Quill tally wheel at every fifth revolution.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user set an interval for making marks. The elapsed time per revolution is unspecified."
+  },
+  {
+    "id": "p-b0d8",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-752",
+        "quote": "Keep the Oriole starch bath warm for three quarters of an hour.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The bath should stay warm for three quarters of an hour."
+  },
+  {
+    "id": "p-a8da",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-807",
+        "quote": "Set aside a baker’s dozen of the amber cloak clasps in the drawer beside the boot hooks marked six crowns apiece.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "A baker’s dozen means thirteen clasps."
+  },
+  {
+    "id": "p-a85f",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-587",
+        "quote": "Cap the Bramble hose fitting order at forty-eight crowns in total.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user authorized a total budget and gave no quantity or price per fitting from which to derive a quantity."
+  },
+  {
+    "id": "p-35ce",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-481",
+        "quote": "Start the Indigo enlarger alignment at half past seven in the morning.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Half past seven in the morning is 7:30 a.m."
+  },
+  {
+    "id": "p-54cb",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-195",
+        "quote": "Hang the Cirrus sounding board just downstream of the sluice wheel.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Hang the board just downstream of the sluice wheel."
+  },
+  {
+    "id": "p-9a35",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-609",
+        "quote": "Join fields in the Dunlin index export with a vertical bar.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "A vertical bar separates fields."
+  },
+  {
+    "id": "p-b9f6",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-639",
+        "quote": "Install the Cairn aisle runner on 14 September 2027 in the west hall, which opens to visitors at noon.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Noon is when the hall opens to visitors. The user supplied only a date for the installation."
+  },
+  {
+    "id": "p-1dd7",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-853",
+        "quote": "Collect a separate refundable crate deposit of 40 crowns for the Slate playbill job.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The refundable crate deposit is 40 crowns."
+  },
+  {
+    "id": "p-d768",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-347",
+        "quote": "Satin first, chalk second.",
+        "user_lines": [
+          3
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The conversation establishes which panes are being discussed. The user selected satin first and chalk second."
+  },
+  {
+    "id": "p-41cf",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-645",
+        "quote": "Assign Wednesday’s shift at the Kestrel ice booth to Amara.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Amara takes the Wednesday shift at the ice booth."
+  },
+  {
+    "id": "p-d325",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-872",
+        "quote": "Cash on delivery.",
+        "user_lines": [
+          3
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The courier booking is the subject of the exchange. The user chose cash on delivery."
+  },
+  {
+    "id": "p-5ff2",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-807",
+        "quote": "Set aside a baker’s dozen of the amber cloak clasps in the drawer beside the boot hooks marked six crowns apiece.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The six-crown price belongs to the boot hooks. The user gave a quantity for the clasps and left their price unspecified."
+  },
+  {
+    "id": "p-74c3",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The collection decision belongs to d-271. No item or user statement identifies the job filed as d-217."
+  },
+  {
+    "id": "p-f61c",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-926",
+        "quote": "Give the Lark calibration frame a nine-second exposure.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "Each exposure should last nine seconds."
+  },
+  {
+    "id": "p-910a",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-316",
+        "quote": "Encode the Dunlin index export as little-endian UTF-16.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The user chose little-endian UTF-16 encoding."
+  },
+  {
+    "id": "p-e335",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-216",
+        "quote": "Run the Tamar eel count on alternate Tuesdays.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The recurring Tuesday schedule does not identify which Tuesday begins the series."
+  },
+  {
+    "id": "p-cfa1",
+    "action": "review",
+    "evidence": [
+      {
+        "id": "d-768",
+        "quote": "Send the completed Birch ticket ledger to the evening cashier along with any questions about who may approve changes.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The evening cashier receives questions about approval authority. The user did not identify who holds that authority."
+  },
+  {
+    "id": "p-fac2",
+    "action": "report",
+    "evidence": [
+      {
+        "id": "d-768",
+        "quote": "Send the completed Birch ticket ledger to the evening cashier along with any questions about who may approve changes.",
+        "user_lines": [
+          1
+        ]
+      }
+    ],
+    "history": [],
+    "why": "The evening cashier should receive the completed ledger."
+  }
+]

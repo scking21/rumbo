@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-01T23:48:19.603388+00:00",
+  "files": [
+    {
+      "name": "C01.prompt.txt",
+      "size": 2338,
+      "sha256": "e19542ed3964054f0fdc267b9ca2f2d4ab5e92bb97c85afebc444c843108dedd"
+    },
+    {
+      "name": "C01.raw.json",
+      "size": 291,
+      "sha256": "ee15ea5bf857eb5a237250baa359b21136d8c4c046be2b1fa6225d93b9927d8d"
+    },
+    {
+      "name": "C02.prompt.txt",
+      "size": 2338,
+      "sha256": "14150291e518d2dc10eddf3a67fcaccfa7b26240c2f2772117bbb27f421c030c"
+    },
+    {
+      "name": "C02.raw.json",
+      "size": 226,
+      "sha256": "d40f76f38ceca9d53178bc2ba2cb5a0007dd0a7e6f47fb18a95d5b42997ec006"
+    }
+  ]
+}

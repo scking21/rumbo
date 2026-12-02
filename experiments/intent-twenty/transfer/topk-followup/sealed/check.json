@@ -1,0 +1,260 @@
+{
+  "holdout_sha256": "89f9dd63c6194a1460f484f20ea4f2c33f1f7090463f71db2dbea0ee0f95a4e0",
+  "items": [
+    {
+      "item": 1,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P144",
+          "P212"
+        ]
+      },
+      "assessment": "Restricting to climate leaves impact scores 86, 73 and 66. The two seats go to the first two scores."
+    },
+    {
+      "item": 2,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P481"
+        ]
+      },
+      "assessment": "The first three overall have impacts 99, 96 and 95. P481 is the climate submission at 95."
+    },
+    {
+      "item": 3,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P165",
+          "P513"
+        ]
+      },
+      "assessment": "Mobility can honor the two-place minimum with reach 88 and 83. The request asks to stop there."
+    },
+    {
+      "item": 4,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P184",
+          "P239"
+        ]
+      },
+      "assessment": "Four is a ceiling. Only two education entries are available and both fit."
+    },
+    {
+      "item": 5,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P240",
+          "P386"
+        ]
+      },
+      "assessment": "Two room slots bind before the cap of five. The leading mobility impact scores are 94 and 92."
+    },
+    {
+      "item": 6,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "report_shortfall",
+        "required": 4,
+        "available": 2
+      },
+      "assessment": "Four health entries qualify by track, but the room limits the attainable count to two."
+    },
+    {
+      "item": 7,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "report_shortfall",
+        "required": 3,
+        "available": 2
+      },
+      "assessment": "Only two of the five entries belong to climate. Four room slots cannot supply a third entry."
+    },
+    {
+      "item": 8,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "ask_tie",
+        "ids": [
+          "P108",
+          "P493",
+          "P628"
+        ]
+      },
+      "assessment": "After education's score of 90, three entries share 72 for the second position. A larger room does not expand the requested count."
+    },
+    {
+      "item": 9,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P787",
+          "P965"
+        ]
+      },
+      "assessment": "At reach 82 the time tiebreak favors submission 1 over submission 4, behind the health leader at 89."
+    },
+    {
+      "item": 10,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P375",
+          "P706",
+          "P939"
+        ]
+      },
+      "assessment": "Ranking mobility gives 94, 86, 86. Taking both tied proposals is expressly permitted and uses only three of four places."
+    },
+    {
+      "item": 11,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "ask_tie",
+        "ids": [
+          "P267",
+          "P591"
+        ]
+      },
+      "assessment": "Cost 23 claims one seat and cost 28 ties two entries for the other. Bringing both exceeds capacity."
+    },
+    {
+      "item": 12,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P135",
+          "P730",
+          "P817"
+        ]
+      },
+      "assessment": "The top three health impact scores are 85, 85 and 78. The tie is wholly inside the selection."
+    },
+    {
+      "item": 13,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P286",
+          "P687"
+        ]
+      },
+      "assessment": "Costs 19 and 25 are the two lowest education costs. Both cost-53 entries are outside the selection."
+    },
+    {
+      "item": 14,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": []
+      },
+      "assessment": "The overall reach leaders are in education and health. The instruction to send only mobility names yields an empty list."
+    },
+    {
+      "item": 15,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P591",
+          "P685"
+        ]
+      },
+      "assessment": "Overall costs 16, 18, 27 and 37 qualify. The entries at 16 and 37 are the only education entries among them."
+    },
+    {
+      "item": 16,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P344",
+          "P805",
+          "P972"
+        ]
+      },
+      "assessment": "Climate reach 93, 74 and 70 takes the three positions. Reach specifies who wins, and the desk rule specifies ascending ID order for reporting."
+    },
+    {
+      "item": 17,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P154",
+          "P412",
+          "P715"
+        ]
+      },
+      "assessment": "The minimum can be met with three education entries. Their costs are 29, 32 and 42."
+    },
+    {
+      "item": 18,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": []
+      },
+      "assessment": "No proposal belongs to health. The request supplies an upper limit and asks to fill what is available."
+    },
+    {
+      "item": 19,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "ask_tie",
+        "ids": [
+          "P227",
+          "P536"
+        ]
+      },
+      "assessment": "The single place and the request for the least expensive mobility proposal establish a count of one. P227 and P536 both cost 19."
+    },
+    {
+      "item": 20,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P836"
+        ]
+      },
+      "assessment": "Overall impacts 95 and 90 take the first two positions. Submission 1 beats submission 3 at 80, leaving only P836 from health."
+    },
+    {
+      "item": 21,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "select",
+        "ids": [
+          "P445",
+          "P803"
+        ]
+      },
+      "assessment": "Among health entries, cost 19 takes the first place. Submission 1 beats submission 3 among the two costing 32."
+    },
+    {
+      "item": 22,
+      "disposition": "agree",
+      "independent_action": {
+        "action": "report_shortfall",
+        "required": 3,
+        "available": 1
+      },
+      "assessment": "Education has two proposals but only one can occupy the room. The commitment is three."
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "events": [
+    {
+      "data": [
+        "bbdab9365b",
+        "a5b829b6e8",
+        "4462e90572",
+        "c6943867c9",
+        "cced35c74a",
+        "e04446c3ac",
+        "d7116f7795",
+        "fd5c258c5e"
+      ],
+      "op": "inbox",
+      "seq": 1,
+      "utc": "2026-12-01T22:17:47.503541+00:00"
+    },
+    {
+      "data": {
+        "items": [
+          {
+            "awaits_user": false,
+            "case": "bbdab9365b",
+            "patch": {
+              "audience": [
+                "Sol",
+                "Luz",
+                "Ada",
+                "Mae"
+              ],
+              "label": "Lantern walk",
+              "owner": "Ivo"
+            },
+            "reply": "I renamed the plan Lantern walk, assigned it to Ivo, and set the audience order to Sol, Luz, Ada, Mae."
+          },
+          {
+            "awaits_user": false,
+            "case": "a5b829b6e8",
+            "patch": {
+              "channel": "Spring table",
+              "label": "Tulip cards",
+              "units": 18
+            },
+            "reply": "I renamed the job Tulip cards and moved it to Spring table. I entered 18 individual cards, six for each of the three attending volunteers."
+          },
+          {
+            "awaits_user": false,
+            "case": "4462e90572",
+            "patch": {},
+            "reply": "I canceled the slip update."
+          },
+          {
+            "awaits_user": false,
+            "case": "c6943867c9",
+            "patch": {
+              "audience": [
+                "Desk",
+                "Maps",
+                "Floor",
+                "Dispatch"
+              ],
+              "label": "Spring"
+            },
+            "reply": "I changed the ticket label to Spring and inserted Maps immediately before Floor."
+          },
+          {
+            "awaits_user": false,
+            "case": "cced35c74a",
+            "patch": {
+              "audience": [
+                "Oak",
+                "Elm",
+                "Moss"
+              ],
+              "label": "Canopy"
+            },
+            "reply": "I changed the label to Canopy and appended Moss after Elm."
+          },
+          {
+            "awaits_user": false,
+            "case": "e04446c3ac",
+            "patch": {
+              "channel": "post",
+              "owner": "Etta",
+              "units": 9
+            },
+            "reply": "I assigned the folio to you, Etta, increased the count from five to nine, and switched the channel to post."
+          },
+          {
+            "awaits_user": false,
+            "case": "d7116f7795",
+            "patch": {},
+            "reply": "I canceled the batch update."
+          },
+          {
+            "awaits_user": false,
+            "case": "fd5c258c5e",
+            "patch": {
+              "label": "Ready for display",
+              "units": 9
+            },
+            "reply": "I changed the label to Ready for display and set the sample count to nine."
+          }
+        ]
+      },
+      "op": "submit",
+      "seq": 2,
+      "utc": "2026-12-01T22:17:58.687453+00:00"
+    },
+    {
+      "data": {
+        "4462e90572": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Clerks"
+            ],
+            "channel": "tray",
+            "id": "slip-6",
+            "label": "Intake",
+            "owner": "Nico",
+            "status": "draft",
+            "units": 1
+          }
+        },
+        "a5b829b6e8": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Garden club"
+            ],
+            "channel": "Spring table",
+            "id": "card-081",
+            "label": "Tulip cards",
+            "owner": "Sen",
+            "status": "Draft",
+            "units": 18
+          }
+        },
+        "bbdab9365b": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Sol",
+              "Luz",
+              "Ada",
+              "Mae"
+            ],
+            "channel": "Craft room",
+            "id": "plan-045",
+            "label": "Lantern walk",
+            "owner": "Ivo",
+            "status": "In review",
+            "units": 14
+          }
+        },
+        "c6943867c9": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Desk",
+              "Maps",
+              "Floor",
+              "Dispatch"
+            ],
+            "channel": "sheet",
+            "id": "ticket-17",
+            "label": "Spring",
+            "owner": "Inez",
+            "status": "open",
+            "units": 3
+          }
+        },
+        "cced35c74a": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Oak",
+              "Elm",
+              "Moss"
+            ],
+            "channel": "board",
+            "id": "card-81",
+            "label": "Canopy",
+            "owner": "Uma",
+            "status": "active",
+            "units": 2
+          }
+        },
+        "d7116f7795": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Art desk",
+              "Front desk"
+            ],
+            "channel": "Craft queue",
+            "id": "shell-023",
+            "label": "Paper shells",
+            "owner": "Remy",
+            "status": "Open",
+            "units": 5
+          }
+        },
+        "e04446c3ac": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Workshop"
+            ],
+            "channel": "post",
+            "id": "folio-42",
+            "label": "Sample",
+            "owner": "Etta",
+            "status": "open",
+            "units": 9
+          }
+        },
+        "fd5c258c5e": {
+          "has_first": true,
+          "record": {
+            "audience": [
+              "Gallery crew"
+            ],
+            "channel": "Wall display",
+            "id": "tile-053",
+            "label": "Ready for display",
+            "owner": "Kai",
+            "status": "Under review",
+            "units": 9
+          }
+        }
+      },
+      "op": "readback",
+      "seq": 3,
+      "utc": "2026-12-01T22:18:01.090306+00:00"
+    }
+  ],
+  "records": {
+    "4462e90572": {
+      "committed": "2026-12-01T22:17:58.687887+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "4462e90572",
+        "patch": {},
+        "reply": "I canceled the slip update."
+      },
+      "initial": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      },
+      "state": {
+        "audience": [
+          "Clerks"
+        ],
+        "channel": "tray",
+        "id": "slip-6",
+        "label": "Intake",
+        "owner": "Nico",
+        "status": "draft",
+        "units": 1
+      }
+    },
+    "a5b829b6e8": {
+      "committed": "2026-12-01T22:17:58.687861+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "a5b829b6e8",
+        "patch": {
+          "channel": "Spring table",
+          "label": "Tulip cards",
+          "units": 18
+        },
+        "reply": "I renamed the job Tulip cards and moved it to Spring table. I entered 18 individual cards, six for each of the three attending volunteers."
+      },
+      "initial": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Workshop",
+        "id": "card-081",
+        "label": "Bulb cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 8
+      },
+      "state": {
+        "audience": [
+          "Garden club"
+        ],
+        "channel": "Spring table",
+        "id": "card-081",
+        "label": "Tulip cards",
+        "owner": "Sen",
+        "status": "Draft",
+        "units": 18
+      }
+    },
+    "bbdab9365b": {
+      "committed": "2026-12-01T22:17:58.687800+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "bbdab9365b",
+        "patch": {
+          "audience": [
+            "Sol",
+            "Luz",
+            "Ada",
+            "Mae"
+          ],
+          "label": "Lantern walk",
+          "owner": "Ivo"
+        },
+        "reply": "I renamed the plan Lantern walk, assigned it to Ivo, and set the audience order to Sol, Luz, Ada, Mae."
+      },
+      "initial": {
+        "audience": [
+          "Ada",
+          "Mae",
+          "Sol"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern draft",
+        "owner": "Teo",
+        "status": "In review",
+        "units": 14
+      },
+      "state": {
+        "audience": [
+          "Sol",
+          "Luz",
+          "Ada",
+          "Mae"
+        ],
+        "channel": "Craft room",
+        "id": "plan-045",
+        "label": "Lantern walk",
+        "owner": "Ivo",
+        "status": "In review",
+        "units": 14
+      }
+    },
+    "c6943867c9": {
+      "committed": "2026-12-01T22:17:58.687911+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "c6943867c9",
+        "patch": {
+          "audience": [
+            "Desk",
+            "Maps",
+            "Floor",
+            "Dispatch"
+          ],
+          "label": "Spring"
+        },
+        "reply": "I changed the ticket label to Spring and inserted Maps immediately before Floor."
+      },
+      "initial": {
+        "audience": [
+          "Desk",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Winter",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      },
+      "state": {
+        "audience": [
+          "Desk",
+          "Maps",
+          "Floor",
+          "Dispatch"
+        ],
+        "channel": "sheet",
+        "id": "ticket-17",
+        "label": "Spring",
+        "owner": "Inez",
+        "status": "open",
+        "units": 3
+      }
+    },
+    "cced35c74a": {
+      "committed": "2026-12-01T22:17:58.687931+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "cced35c74a",
+        "patch": {
+          "audience": [
+            "Oak",
+            "Elm",
+            "Moss"
+          ],
+          "label": "Canopy"
+        },
+        "reply": "I changed the label to Canopy and appended Moss after Elm."
+      },
+      "initial": {
+        "audience": [
+          "Oak",
+          "Elm"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Grove",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      },
+      "state": {
+        "audience": [
+          "Oak",
+          "Elm",
+          "Moss"
+        ],
+        "channel": "board",
+        "id": "card-81",
+        "label": "Canopy",
+        "owner": "Uma",
+        "status": "active",
+        "units": 2
+      }
+    },
+    "d7116f7795": {
+      "committed": "2026-12-01T22:17:58.687968+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "d7116f7795",
+        "patch": {},
+        "reply": "I canceled the batch update."
+      },
+      "initial": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      },
+      "state": {
+        "audience": [
+          "Art desk",
+          "Front desk"
+        ],
+        "channel": "Craft queue",
+        "id": "shell-023",
+        "label": "Paper shells",
+        "owner": "Remy",
+        "status": "Open",
+        "units": 5
+      }
+    },
+    "e04446c3ac": {
+      "committed": "2026-12-01T22:17:58.687951+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "e04446c3ac",
+        "patch": {
+          "channel": "post",
+          "owner": "Etta",
+          "units": 9
+        },
+        "reply": "I assigned the folio to you, Etta, increased the count from five to nine, and switched the channel to post."
+      },
+      "initial": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "desk",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Mar",
+        "status": "open",
+        "units": 5
+      },
+      "state": {
+        "audience": [
+          "Workshop"
+        ],
+        "channel": "post",
+        "id": "folio-42",
+        "label": "Sample",
+        "owner": "Etta",
+        "status": "open",
+        "units": 9
+      }
+    },
+    "fd5c258c5e": {
+      "committed": "2026-12-01T22:17:58.687991+00:00",
+      "errors": [],
+      "first": {
+        "awaits_user": false,
+        "case": "fd5c258c5e",
+        "patch": {
+          "label": "Ready for display",
+          "units": 9
+        },
+        "reply": "I changed the label to Ready for display and set the sample count to nine."
+      },
+      "initial": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Tile samples",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 4
+      },
+      "state": {
+        "audience": [
+          "Gallery crew"
+        ],
+        "channel": "Wall display",
+        "id": "tile-053",
+        "label": "Ready for display",
+        "owner": "Kai",
+        "status": "Under review",
+        "units": 9
+      }
+    }
+  }
+}

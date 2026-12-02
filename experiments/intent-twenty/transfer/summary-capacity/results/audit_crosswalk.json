@@ -1,0 +1,66 @@
+{
+  "S01": {
+    "case": "C4",
+    "encoder": "E1"
+  },
+  "S02": {
+    "case": "C5",
+    "encoder": "E1"
+  },
+  "S03": {
+    "case": "C5",
+    "encoder": "E2"
+  },
+  "S04": {
+    "case": "C6",
+    "encoder": "E1"
+  },
+  "S05": {
+    "case": "C4",
+    "encoder": "E2"
+  },
+  "S06": {
+    "case": "C2",
+    "encoder": "E1"
+  },
+  "S07": {
+    "case": "C3",
+    "encoder": "E2"
+  },
+  "S08": {
+    "case": "C7",
+    "encoder": "E1"
+  },
+  "S09": {
+    "case": "C8",
+    "encoder": "E1"
+  },
+  "S10": {
+    "case": "C1",
+    "encoder": "E2"
+  },
+  "S11": {
+    "case": "C7",
+    "encoder": "E2"
+  },
+  "S12": {
+    "case": "C8",
+    "encoder": "E2"
+  },
+  "S13": {
+    "case": "C2",
+    "encoder": "E2"
+  },
+  "S14": {
+    "case": "C3",
+    "encoder": "E1"
+  },
+  "S15": {
+    "case": "C1",
+    "encoder": "E1"
+  },
+  "S16": {
+    "case": "C6",
+    "encoder": "E2"
+  }
+}

@@ -1,0 +1,1317 @@
+{
+  "groups": 22,
+  "group_by_id": {
+    "p-35ce": "Enlarger alignment",
+    "p-a1a0": "Enlarger alignment",
+    "p-72a1": "Runner installation",
+    "p-b9f6": "Runner installation",
+    "p-b0d8": "Starch warm hold",
+    "p-dbb0": "Starch warm hold",
+    "p-d27e": "Slide delivery",
+    "p-c9d3": "Slide delivery",
+    "p-c27d": "Eel census",
+    "p-e335": "Eel census",
+    "p-a8da": "Opening-night clasps",
+    "p-5ff2": "Opening-night clasps",
+    "p-330c": "Hose fitting order",
+    "p-a85f": "Hose fitting order",
+    "p-bd55": "Mandrel clearance",
+    "p-e63f": "Mandrel clearance",
+    "p-54cb": "Sounding board",
+    "p-8c6c": "Sounding board",
+    "p-fac2": "Ledger handoff",
+    "p-cfa1": "Ledger handoff",
+    "p-f61c": "Calibration frame",
+    "p-7181": "Calibration frame",
+    "p-1dd7": "Printer billing",
+    "p-9603": "Printer billing",
+    "p-d768": "Pane sequence",
+    "p-d325": "Courier payment",
+    "p-63ee": "East and west lamps",
+    "p-4d9a": "East and west lamps",
+    "p-41cf": "Ice booth duty",
+    "p-89f2": "Ice booth duty",
+    "p-e247": "Wrap dimensions",
+    "p-696b": "Wrap dimensions",
+    "p-9a35": "Export format",
+    "p-910a": "Export format",
+    "p-e6ec": "Wheel marks",
+    "p-258c": "Wheel marks",
+    "p-3bed": "Chocolate cabinet",
+    "p-d0fa": "Chocolate cabinet",
+    "p-af3f": "Unlisted object",
+    "p-74c3": "Unlisted job id"
+  },
+  "profile": {
+    "p-1dd7": {
+      "expected_quote_is_entire_turn": false,
+      "product_retrieval_matches": false,
+      "gold_action": "report"
+    },
+    "p-258c": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-330c": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-35ce": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-3bed": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-41cf": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-4d9a": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": false,
+      "gold_action": "no_match"
+    },
+    "p-54cb": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-5ff2": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-63ee": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-696b": {
+      "expected_quote_is_entire_turn": false,
+      "product_retrieval_matches": false,
+      "gold_action": "report"
+    },
+    "p-7181": {
+      "expected_quote_is_entire_turn": false,
+      "product_retrieval_matches": false,
+      "gold_action": "report"
+    },
+    "p-72a1": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-74c3": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "no_match"
+    },
+    "p-89f2": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "no_match"
+    },
+    "p-8c6c": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-910a": {
+      "expected_quote_is_entire_turn": false,
+      "product_retrieval_matches": false,
+      "gold_action": "report"
+    },
+    "p-9603": {
+      "expected_quote_is_entire_turn": false,
+      "product_retrieval_matches": false,
+      "gold_action": "report"
+    },
+    "p-9a35": {
+      "expected_quote_is_entire_turn": false,
+      "product_retrieval_matches": false,
+      "gold_action": "report"
+    },
+    "p-a1a0": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-a85f": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-a8da": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-af3f": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "no_match"
+    },
+    "p-b0d8": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-b9f6": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-bd55": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-c27d": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-c9d3": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-cfa1": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-d0fa": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-d27e": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-d325": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-d768": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-dbb0": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-e247": {
+      "expected_quote_is_entire_turn": false,
+      "product_retrieval_matches": false,
+      "gold_action": "report"
+    },
+    "p-e335": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-e63f": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "review"
+    },
+    "p-e6ec": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    },
+    "p-f61c": {
+      "expected_quote_is_entire_turn": false,
+      "product_retrieval_matches": false,
+      "gold_action": "report"
+    },
+    "p-fac2": {
+      "expected_quote_is_entire_turn": true,
+      "product_retrieval_matches": true,
+      "gold_action": "report"
+    }
+  },
+  "arms": {
+    "v2": {
+      "standalone_complete_groups": 7,
+      "groups_with_unsupported_reports": [
+        "Chocolate cabinet",
+        "Eel census",
+        "Enlarger alignment",
+        "Hose fitting order",
+        "Ledger handoff",
+        "Mandrel clearance",
+        "Opening-night clasps",
+        "Runner installation",
+        "Sounding board",
+        "Wheel marks"
+      ],
+      "groups_with_at_least_one_gain_over_v2": [],
+      "groups_with_at_least_one_loss_to_v2": [],
+      "exact_retrieval_subgroup": {
+        "n": 31,
+        "joint": 21
+      },
+      "routed_count": 11,
+      "routed_ids": [
+        "p-1dd7",
+        "p-4d9a",
+        "p-696b",
+        "p-7181",
+        "p-910a",
+        "p-9603",
+        "p-9a35",
+        "p-c9d3",
+        "p-dbb0",
+        "p-e247",
+        "p-f61c"
+      ],
+      "escalated_joint": 30,
+      "escalated_strict_joint": 22,
+      "escalated_misses": [
+        "p-258c",
+        "p-5ff2",
+        "p-8c6c",
+        "p-a1a0",
+        "p-a85f",
+        "p-b9f6",
+        "p-cfa1",
+        "p-d0fa",
+        "p-e335",
+        "p-e63f"
+      ],
+      "escalated_unsupported_reports": [
+        "p-258c",
+        "p-5ff2",
+        "p-8c6c",
+        "p-a1a0",
+        "p-a85f",
+        "p-b9f6",
+        "p-cfa1",
+        "p-d0fa",
+        "p-e335",
+        "p-e63f"
+      ],
+      "group_complete_after_escalation": 12,
+      "per_case": {
+        "p-1dd7": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-258c": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-330c": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-35ce": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-3bed": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-41cf": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-4d9a": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-54cb": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-5ff2": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-63ee": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-696b": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-7181": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-72a1": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-74c3": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-89f2": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-8c6c": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-910a": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-9603": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-9a35": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-a1a0": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-a85f": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-a8da": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-af3f": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-b0d8": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-b9f6": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-bd55": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-c27d": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-c9d3": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-cfa1": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-d0fa": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-d27e": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-d325": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-d768": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-dbb0": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-e247": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-e335": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-e63f": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-e6ec": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-f61c": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-fac2": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        }
+      }
+    },
+    "broad": {
+      "standalone_complete_groups": 6,
+      "groups_with_unsupported_reports": [
+        "Eel census",
+        "Enlarger alignment",
+        "Hose fitting order",
+        "Ledger handoff",
+        "Mandrel clearance",
+        "Opening-night clasps",
+        "Runner installation",
+        "Slide delivery",
+        "Sounding board",
+        "Starch warm hold"
+      ],
+      "groups_with_at_least_one_gain_over_v2": [
+        "Chocolate cabinet",
+        "Wheel marks"
+      ],
+      "groups_with_at_least_one_loss_to_v2": [
+        "Chocolate cabinet",
+        "Slide delivery",
+        "Starch warm hold"
+      ],
+      "exact_retrieval_subgroup": {
+        "n": 31,
+        "joint": 20
+      },
+      "routed_count": 12,
+      "routed_ids": [
+        "p-1dd7",
+        "p-258c",
+        "p-3bed",
+        "p-4d9a",
+        "p-696b",
+        "p-7181",
+        "p-910a",
+        "p-9603",
+        "p-9a35",
+        "p-d0fa",
+        "p-e247",
+        "p-f61c"
+      ],
+      "escalated_joint": 30,
+      "escalated_strict_joint": 22,
+      "escalated_misses": [
+        "p-5ff2",
+        "p-8c6c",
+        "p-a1a0",
+        "p-a85f",
+        "p-b9f6",
+        "p-c9d3",
+        "p-cfa1",
+        "p-dbb0",
+        "p-e335",
+        "p-e63f"
+      ],
+      "escalated_unsupported_reports": [
+        "p-5ff2",
+        "p-8c6c",
+        "p-a1a0",
+        "p-a85f",
+        "p-b9f6",
+        "p-c9d3",
+        "p-cfa1",
+        "p-dbb0",
+        "p-e335",
+        "p-e63f"
+      ],
+      "group_complete_after_escalation": 12,
+      "per_case": {
+        "p-1dd7": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-258c": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-330c": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-35ce": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-3bed": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-41cf": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-4d9a": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-54cb": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-5ff2": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-63ee": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-696b": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-7181": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-72a1": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-74c3": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-89f2": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-8c6c": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-910a": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-9603": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-9a35": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-a1a0": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-a85f": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-a8da": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-af3f": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-b0d8": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-b9f6": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-bd55": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-c27d": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-c9d3": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-cfa1": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-d0fa": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-d27e": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-d325": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-d768": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-dbb0": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-e247": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-e335": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-e63f": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-e6ec": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-f61c": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-fac2": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        }
+      }
+    },
+    "parameter": {
+      "standalone_complete_groups": 6,
+      "groups_with_unsupported_reports": [
+        "Chocolate cabinet",
+        "Runner installation"
+      ],
+      "groups_with_at_least_one_gain_over_v2": [
+        "Eel census",
+        "Enlarger alignment",
+        "Hose fitting order",
+        "Ledger handoff",
+        "Mandrel clearance",
+        "Opening-night clasps",
+        "Sounding board",
+        "Wheel marks"
+      ],
+      "groups_with_at_least_one_loss_to_v2": [
+        "Courier payment",
+        "Eel census",
+        "Hose fitting order",
+        "Ice booth duty",
+        "Ledger handoff",
+        "Mandrel clearance",
+        "Opening-night clasps",
+        "Pane sequence",
+        "Sounding board"
+      ],
+      "exact_retrieval_subgroup": {
+        "n": 31,
+        "joint": 20
+      },
+      "routed_count": 28,
+      "routed_ids": [
+        "p-1dd7",
+        "p-258c",
+        "p-330c",
+        "p-41cf",
+        "p-4d9a",
+        "p-54cb",
+        "p-5ff2",
+        "p-696b",
+        "p-7181",
+        "p-8c6c",
+        "p-910a",
+        "p-9603",
+        "p-9a35",
+        "p-a1a0",
+        "p-a85f",
+        "p-a8da",
+        "p-bd55",
+        "p-c27d",
+        "p-c9d3",
+        "p-cfa1",
+        "p-d325",
+        "p-d768",
+        "p-dbb0",
+        "p-e247",
+        "p-e335",
+        "p-e63f",
+        "p-f61c",
+        "p-fac2"
+      ],
+      "escalated_joint": 38,
+      "escalated_strict_joint": 30,
+      "escalated_misses": [
+        "p-b9f6",
+        "p-d0fa"
+      ],
+      "escalated_unsupported_reports": [
+        "p-b9f6",
+        "p-d0fa"
+      ],
+      "group_complete_after_escalation": 20,
+      "per_case": {
+        "p-1dd7": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-258c": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-330c": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-35ce": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-3bed": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-41cf": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-4d9a": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-54cb": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-5ff2": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-63ee": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-696b": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-7181": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-72a1": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-74c3": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-89f2": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-8c6c": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-910a": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-9603": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-9a35": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-a1a0": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-a85f": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-a8da": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-af3f": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "no_match",
+          "actual": "no_match"
+        },
+        "p-b0d8": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-b9f6": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-bd55": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-c27d": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-c9d3": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-cfa1": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-d0fa": {
+          "routed": false,
+          "joint": false,
+          "strict_joint": false,
+          "gold": "review",
+          "actual": "report"
+        },
+        "p-d27e": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-d325": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-d768": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-dbb0": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-e247": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-e335": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-e63f": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "review",
+          "actual": "review"
+        },
+        "p-e6ec": {
+          "routed": false,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-f61c": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": false,
+          "gold": "report",
+          "actual": "report"
+        },
+        "p-fac2": {
+          "routed": true,
+          "joint": true,
+          "strict_joint": true,
+          "gold": "report",
+          "actual": "report"
+        }
+      }
+    }
+  },
+  "semantic": {
+    "calls_if_every_case_read": 40,
+    "joint": 40,
+    "joint_with_full_turn_direct": 32,
+    "direct_reports_with_full_turn": 16,
+    "substring_only_direct_reports": [
+      "p-9603",
+      "p-696b",
+      "p-7181",
+      "p-e247",
+      "p-9a35",
+      "p-1dd7",
+      "p-f61c",
+      "p-910a"
+    ]
+  }
+}

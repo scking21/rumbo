@@ -1,0 +1,17 @@
+topic_id,stratum,R,W,R_rows,W_rows,delta,lex_R,lex_W,lex_delta
+13,unrestricted,2,0,2,2,1.0,2,0,1.0
+21,collision,1,0,2,2,0.5,1,0,0.5
+27,unrestricted,2,1,2,2,0.5,1,0,0.5
+29,unrestricted,1,0,2,2,0.5,0,0,0.0
+31,unrestricted,2,0,2,2,1.0,2,0,1.0
+43,unrestricted,1,1,2,2,0.0,1,1,0.0
+44,unrestricted,0,0,2,2,0.0,1,0,0.5
+58,collision,0,0,2,2,0.0,0,0,0.0
+59,unrestricted,2,0,2,2,1.0,1,1,0.0
+65,unrestricted,1,0,2,2,0.5,1,0,0.5
+69,collision,1,1,2,2,0.0,0,0,0.0
+76,unrestricted,0,0,2,2,0.0,1,1,0.0
+80,collision,1,1,2,2,0.0,1,1,0.0
+157,unrestricted,2,0,2,2,1.0,1,0,0.5
+183,unrestricted,2,0,2,2,1.0,2,0,1.0
+193,unrestricted,2,1,2,2,0.5,1,1,0.0

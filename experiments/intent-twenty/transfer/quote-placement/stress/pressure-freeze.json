@@ -1,0 +1,14 @@
+{
+  "registered_utc": "2026-12-01T20:20:03.507909+00:00",
+  "primary_completed_renders_known": true,
+  "primary_reader_results_known": false,
+  "high_load_generated": false,
+  "source_sha256": {
+    "pressure.py": "65562fa79ea471cfdca341c68beed58db1cb1635fbce7d9c1ad77c7e4980db2b",
+    "STRESS-PROTOCOL.md": "265fe3ed491fbb42e1887e3612523ee74882ea1515bcdb1e894ebdae22a79475",
+    "candidate.py": "187849a08b931f4334f1c108cb3fe0cc68cfe995814ca1e939b1933d58e1f8f0",
+    "freeze.json": "90713fb248e4e5946d38c1e81d03e9f8d4c736a1018a8f76cfa2492ac382731e",
+    "allocate.py": "be0d2294107b6ee21561cbeab207d3c3e221a2af074649515663f32717266e34",
+    "score.py": "53e1962f5055570ca4dbf36f56d8fb94434fc2119f2466ab36579747d2473a74"
+  }
+}

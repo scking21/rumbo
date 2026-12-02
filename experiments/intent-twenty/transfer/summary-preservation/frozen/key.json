@@ -1,0 +1,245 @@
+{
+  "S01": {
+    "answers": {
+      "q1": "A",
+      "q2": "B",
+      "q3": "D"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1"
+      ],
+      "q3": [
+        "U1",
+        "U3"
+      ]
+    },
+    "intent": "Draft, but await the user's go-ahead to send, an order for 320 single-sheet uncoated black-only maps in forties. Let the office select letter or A4."
+  },
+  "S02": {
+    "answers": {
+      "q1": "C",
+      "q2": "D",
+      "q3": "A"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1"
+      ],
+      "q3": [
+        "U1",
+        "U3"
+      ]
+    },
+    "intent": "Prepare a service-region partner CSV without a national total or ZIPs, blank every count under six including zero, and retain the pilot only in internal QA pending Nora's clearance."
+  },
+  "S03": {
+    "answers": {
+      "q1": "B",
+      "q2": "A",
+      "q3": "C"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1",
+        "U3"
+      ],
+      "q3": [
+        "U1",
+        "U3"
+      ]
+    },
+    "intent": "Release Thursday and place a free cancellable Friday arts-centre hold for both 45-minute groups. Stay within 180, start at or after 10 local, accept free rows over paid horseshoe, and await the lead interpreter before paying."
+  },
+  "S04": {
+    "answers": {
+      "q1": "D",
+      "q2": "C",
+      "q3": "B"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1"
+      ],
+      "q3": [
+        "U3"
+      ]
+    },
+    "intent": "Draft the tablet only with the grey production button. Preserve approved Spanish verbatim, resizing the box if needed. Omit the uncertain after-hours number from visible copy and flag it in reviewer comments for operations."
+  },
+  "S05": {
+    "answers": {
+      "q1": "C",
+      "q2": "A",
+      "q3": "B"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1",
+        "U3"
+      ],
+      "q3": [
+        "U2",
+        "U3"
+      ]
+    },
+    "intent": "Give South the first 18 sound mugs and North the rest. Return chipped pieces without billing either site. Hold every saucer in the stockroom for the South buyer's decision."
+  },
+  "S06": {
+    "answers": {
+      "q1": "A",
+      "q2": "B",
+      "q3": "D"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1"
+      ],
+      "q3": [
+        "U3"
+      ]
+    },
+    "intent": "Give the user six eligible candidates in score order, breaking cutoff ties by earlier complete application. Move missing-consent candidates to pending regardless of score and keep that list with the user pending a committee circulation decision."
+  },
+  "S07": {
+    "answers": {
+      "q1": "D",
+      "q2": "C",
+      "q3": "C"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1"
+      ],
+      "q3": [
+        "U2",
+        "U3"
+      ]
+    },
+    "intent": "Provide an editable DOCX now without the index, preserving quoted speech and noting corrections separately in endnotes. Enter [unclear] for the number, with sixteen only a tentative endnote pending family verification."
+  },
+  "S08": {
+    "answers": {
+      "q1": "B",
+      "q2": "D",
+      "q3": "A"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1"
+      ],
+      "q3": [
+        "U3"
+      ]
+    },
+    "intent": "Start at Mill. Visit Alder second if open by 11; otherwise head straight to Pine and omit Alder that day. Staff each site with two people together and never pair two trainees."
+  },
+  "S09": {
+    "answers": {
+      "q1": "A",
+      "q2": "D",
+      "q3": "B"
+    },
+    "provenance": {
+      "q1": [
+        "U1",
+        "U3"
+      ],
+      "q2": [
+        "U1"
+      ],
+      "q3": [
+        "U2",
+        "U3"
+      ]
+    },
+    "intent": "In cost-centre order, post the verified room to Training and taxis to Travel today, keeping one row per taxi receipt. Retain catering unposted in the draft with its code blank pending Finance."
+  },
+  "S10": {
+    "answers": {
+      "q1": "D",
+      "q2": "C",
+      "q3": "C"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1",
+        "U3"
+      ],
+      "q3": [
+        "U2",
+        "U3"
+      ]
+    },
+    "intent": "Make only the 30-second public teaser this week. Use the opening sentence from the clean mic without the members-only piano, cut before the laughter, and use the guest's name alone pending title confirmation."
+  },
+  "S11": {
+    "answers": {
+      "q1": "B",
+      "q2": "A",
+      "q3": "D"
+    },
+    "provenance": {
+      "q1": [
+        "U1",
+        "U3"
+      ],
+      "q2": [
+        "U1"
+      ],
+      "q3": [
+        "U2",
+        "U3"
+      ]
+    },
+    "intent": "Give judges anonymous entries, flavour and texture each out of ten, and unscored comments. Never reveal cook names to judges. Count crowd ballots separately and keep the tally internal pending the sponsor's decision."
+  },
+  "S12": {
+    "answers": {
+      "q1": "C",
+      "q2": "B",
+      "q3": "A"
+    },
+    "provenance": {
+      "q1": [
+        "U3"
+      ],
+      "q2": [
+        "U1",
+        "U3"
+      ],
+      "q3": [
+        "U2",
+        "U3"
+      ]
+    },
+    "intent": "Copy only the catalogue and its complete folder tree, including empty folders, preserving filenames byte for byte and duplicate basenames in distinct folders. Leave masters in place, and defer thumbnails until quota is known."
+  }
+}

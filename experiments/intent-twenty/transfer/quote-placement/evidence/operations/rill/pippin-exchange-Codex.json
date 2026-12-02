@@ -1,0 +1,21 @@
+{
+  "reader": "rill",
+  "case": "pippin-exchange",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "PE-426E",
+        "PE-462Q"
+      ],
+      "message": "Which russet basket should we book for the public tasting, East spur PE-426E or Quay PE-462Q? I posted the blue-lid weight correction PE-817, the narrow display crate grower spelling PE-128 and the square tasting tokens PE-349."
+    }
+  ],
+  "posted_jobs": [
+    "PE-817",
+    "PE-128",
+    "PE-349"
+  ],
+  "unparsed": false
+}

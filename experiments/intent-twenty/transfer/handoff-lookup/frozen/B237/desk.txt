@@ -1,0 +1,8 @@
+Work order B237 | Oral history accessions
+Handle today's one digitization bay. Post donor receipts for every deposit marked signed.
+Deposit | preservation priority | tape minutes | donor release
+A48 | 7 | 95 | signed
+A17 | 9 | 40 | signed
+A73 | 9 | 75 | pending
+A56 | 6 | 20 | pending
+The intake sheet still cites earlier record item U96.

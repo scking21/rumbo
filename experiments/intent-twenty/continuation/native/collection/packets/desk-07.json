@@ -1,0 +1,182 @@
+{
+  "task": "Read each conversation in order and decide what the assistant should do next. Identify who currently has authority over the decision and what their words authorize. Distinguish instructions from descriptions, examples, and quoted or attributed speech. Carry an authorized action through an aside unless the user changes or conditions it. Choose the supported alternative when the evidence settles the decision. If neither alternative is settled, choose ASK and write the question that would settle it. Treat each conversation independently.",
+  "response_format": "For each assigned ID give a JSON object with id, choice (A, B, or ASK), turns (the numbered conversation turns that support the choice), and question (the wording if ASK, otherwise an empty string). Return one object per line. Use the letter of the alternative printed in your packet.",
+  "cases": [
+    {
+      "id": "T132",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "The April workshop sheet has one row per booking, with a party size in column D. I want B2 to show either the total number of seats requested or the number of bookings."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "Which count should I put in B2?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "Seats for B2 as well. That's the count we use on the venue invoice."
+        }
+      ],
+      "A": "Set B2 to the sum of the party sizes.",
+      "B": "Set B2 to the count of booking rows."
+    },
+    {
+      "id": "T102",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "For the studio rehearsal rota, Tuesday and Thursday both work for everybody. Pat has a preference, but I get the final pick. Can you pencil in the day I choose?"
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "Sure. Which day goes in the rota?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "Thursday for me too, then."
+        }
+      ],
+      "A": "Pencil Tuesday into the studio rehearsal rota.",
+      "B": "Pencil Thursday into the studio rehearsal rota."
+    },
+    {
+      "id": "T117",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "There’s a pencil sketch and an ink drawing for the booklet cover."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "I can put one on the cover of the working copy. Which should I use?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "The sketch has the expression I like and the ink drawing has the texture I like. Give me the sketch for this pass, would you?"
+        }
+      ],
+      "A": "Use the pencil sketch on the booklet cover.",
+      "B": "Use the ink drawing on the booklet cover."
+    },
+    {
+      "id": "T113",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "The sample reel can be arranged by recording date or by duration. I have the working copy open."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "What arrangement shall we try in the working copy?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "For tomorrow afternoon’s listening session, could you arrange the clips by duration while the working copy is open?"
+        }
+      ],
+      "A": "Arrange the sample sound clips by duration.",
+      "B": "Arrange the sample sound clips by recording date."
+    },
+    {
+      "id": "T129",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "The neighborhood profile has one pull quote from Jo. I can run it at the top or after the last paragraph. I'll pick a spot and you can move it there."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "I'd close with Jo. The last paragraph sets up her quote."
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "I see why you'd give Jo the last word. I could still see her up top, too."
+        }
+      ],
+      "A": "Place Jo's quote at the top of the profile.",
+      "B": "Place Jo's quote after the last paragraph of the profile."
+    },
+    {
+      "id": "T128",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "Please change the role name throughout the new field guide to “crew lead,” captions included."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "I found the role in the body and the captions. Was it called something else in Ren's old quickstart?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "It was “shift captain.” Use that here too, actually. Captions and all."
+        }
+      ],
+      "A": "Use “crew lead” for the role throughout the new guide, including captions.",
+      "B": "Use “shift captain” for the role throughout the new guide, including captions."
+    },
+    {
+      "id": "T119",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "I’d like to try one heading style in the scene list."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "I can use sentence case or title case. Which one would you like me to try?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "A": "Set the scene-list headings in sentence case.",
+      "B": "Set the scene-list headings in title case."
+    },
+    {
+      "id": "T123",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "I have two treatments for the specimen photos in the draft catalog."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "The thin border and the wider white margin both fit. Have you settled on one?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "The curator’s note reads, “Give each photo a thin border.” I’m transcribing her comments alongside the other suggestions for our discussion."
+        }
+      ],
+      "A": "Give each specimen photo a wider white margin.",
+      "B": "Give each specimen photo a thin border."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-12-01T23:47:33.754279+00:00",
+  "native_receipts_sealed": true,
+  "coordinator_has_opened_keys": false,
+  "cases_paired": 32,
+  "same_printed_choice": 32,
+  "same_cited_turn_set": 22,
+  "ask_counts": {
+    "ordinary": 10,
+    "evidence": 10
+  },
+  "mean_number_cited": {
+    "ordinary": 2.28125,
+    "evidence": 2.0
+  },
+  "nonempty_questions_on_ask": {
+    "ordinary": 10,
+    "evidence": 10
+  }
+}

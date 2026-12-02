@@ -1,0 +1,26 @@
+{
+  "closed_utc": "2026-12-01T19:54:00Z",
+  "reader_description": "Four distinct fresh native Codex contexts with no prior exposure, per coordinator. The exact backend identifier and sampling settings were not independently observed.",
+  "submissions": {
+    "topk-a": {
+      "reader": "read_topk_a",
+      "sha256": "413f280dab28881786d8d2c861dc0cefc531f33ab04790ec05d6a79469f6e9a5",
+      "bytes": 869
+    },
+    "topk-b": {
+      "reader": "read_topk_b",
+      "sha256": "012edfb9b9f3570dc810a8f1a6b6340eca2f5d920d4ba3890e5eeaba9de4e382",
+      "bytes": 918
+    },
+    "recurrence-a": {
+      "reader": "read_recurrence_a",
+      "sha256": "3adaa7c7d2c3e2860e772ca937d1f566a777aef9e46674945cee2eb5c43bf032",
+      "bytes": 1146
+    },
+    "recurrence-b": {
+      "reader": "read_recurrence_b",
+      "sha256": "2dba2a52024c825e62600d023e1f8eda7bcfc0deb709b7515051ebeb81338986",
+      "bytes": 1231
+    }
+  }
+}

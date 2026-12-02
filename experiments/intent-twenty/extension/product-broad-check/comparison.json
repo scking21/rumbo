@@ -1,0 +1,293 @@
+{
+  "metadata": {
+    "present": true,
+    "sha256": "93913d7869af23f8e797b9f85a7e72de9eb7570dd5550bd03e8a5ced862036ed",
+    "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+    "patch_sha256": "b0c00759599406daf16d2b0148496ad50e516d3545aaf51d83d0e5f5fc1119a8"
+  },
+  "errors": [],
+  "scope": "The verifier reparses retained output. Process exit codes and timestamps are runner-reported. A consistent receipt can describe a failing or incomplete run.",
+  "lanes": {
+    "base": {
+      "receipt_sha256": "77225e81fbaa7b121b14e26d8f071cdc090d784c9a7214bf07653697e896648e",
+      "suites": {
+        "strict": {
+          "state": "timed_out",
+          "log": {
+            "sha256": "deb4189ecfbe709fd7d1434bdcc46fa166484b5edf3357520d183a80d19b949e",
+            "bytes": 38758,
+            "completed_test_summaries": [],
+            "status_lines": [],
+            "finished_test_lines": 248,
+            "observed_failures": [],
+            "unique_verbose_completed_ids": 248,
+            "maximum_summarized_tests": null,
+            "verbose_outcome_counts": {
+              "ok": 248
+            },
+            "observed_ids": {
+              "FAIL": [],
+              "ERROR": [],
+              "skipped": []
+            }
+          },
+          "receipt_exit_code": -15
+        },
+        "legacy": {
+          "state": "timed_out",
+          "log": {
+            "sha256": "9aa4303981b00ba4799ad9de45c52276351fef0cd51428096c7cdf664fc249d1",
+            "bytes": 22161,
+            "completed_test_summaries": [],
+            "status_lines": [],
+            "finished_test_lines": 154,
+            "observed_failures": [],
+            "unique_verbose_completed_ids": 155,
+            "maximum_summarized_tests": null,
+            "verbose_outcome_counts": {
+              "ok": 153,
+              "FAIL": 2
+            },
+            "observed_ids": {
+              "FAIL": [
+                "test_false_alarms.FalseAlarmTests.test_long_messages_stay_fast",
+                "test_gate_scale.GateScaleTests.test_a_large_record_in_a_long_session_stays_well_inside_the_hook_timeout"
+              ],
+              "ERROR": [],
+              "skipped": []
+            }
+          },
+          "receipt_exit_code": -15
+        },
+        "wheel": {
+          "state": "not_started_cutoff"
+        },
+        "compile": {
+          "state": "not_started_cutoff"
+        },
+        "whitespace": {
+          "state": "not_started_cutoff"
+        }
+      }
+    },
+    "v2": {
+      "receipt_sha256": "a46fd66a14882cd6f4a52bfdb031984ddeb9460ccdcd0b7d0e502c03f7da4bfb",
+      "suites": {
+        "strict": {
+          "state": "timed_out",
+          "log": {
+            "sha256": "deb4189ecfbe709fd7d1434bdcc46fa166484b5edf3357520d183a80d19b949e",
+            "bytes": 38758,
+            "completed_test_summaries": [],
+            "status_lines": [],
+            "finished_test_lines": 248,
+            "observed_failures": [],
+            "unique_verbose_completed_ids": 248,
+            "maximum_summarized_tests": null,
+            "verbose_outcome_counts": {
+              "ok": 248
+            },
+            "observed_ids": {
+              "FAIL": [],
+              "ERROR": [],
+              "skipped": []
+            }
+          },
+          "receipt_exit_code": -15
+        },
+        "legacy": {
+          "state": "timed_out",
+          "log": {
+            "sha256": "dc6a1e0ead10381a90a91882c8af650acd47a415a4ae6dbbd32c8900e720d2c2",
+            "bytes": 22296,
+            "completed_test_summaries": [],
+            "status_lines": [],
+            "finished_test_lines": 154,
+            "observed_failures": [],
+            "unique_verbose_completed_ids": 155,
+            "maximum_summarized_tests": null,
+            "verbose_outcome_counts": {
+              "ok": 153,
+              "FAIL": 2
+            },
+            "observed_ids": {
+              "FAIL": [
+                "test_false_alarms.FalseAlarmTests.test_long_messages_stay_fast",
+                "test_gate_scale.GateScaleTests.test_a_large_record_in_a_long_session_stays_well_inside_the_hook_timeout"
+              ],
+              "ERROR": [],
+              "skipped": []
+            }
+          },
+          "receipt_exit_code": -15
+        },
+        "wheel": {
+          "state": "not_started_cutoff"
+        },
+        "compile": {
+          "state": "not_started_cutoff"
+        },
+        "whitespace": {
+          "state": "not_started_cutoff"
+        }
+      }
+    }
+  },
+  "comparison": {
+    "strict": {
+      "base_state": "timed_out",
+      "v2_state": "timed_out",
+      "both_complete": false,
+      "maximum_summarized_tests": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      },
+      "finished_test_lines": {
+        "base": 248,
+        "v2": 248,
+        "equal": true
+      },
+      "unique_verbose_completed_ids": {
+        "base": 248,
+        "v2": 248,
+        "equal": true
+      },
+      "observed_id_comparison": {
+        "FAIL": {
+          "base_only": [],
+          "v2_only": [],
+          "common": []
+        },
+        "ERROR": {
+          "base_only": [],
+          "v2_only": [],
+          "common": []
+        },
+        "skipped": {
+          "base_only": [],
+          "v2_only": [],
+          "common": []
+        }
+      }
+    },
+    "legacy": {
+      "base_state": "timed_out",
+      "v2_state": "timed_out",
+      "both_complete": false,
+      "maximum_summarized_tests": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      },
+      "finished_test_lines": {
+        "base": 154,
+        "v2": 154,
+        "equal": true
+      },
+      "unique_verbose_completed_ids": {
+        "base": 155,
+        "v2": 155,
+        "equal": true
+      },
+      "observed_id_comparison": {
+        "FAIL": {
+          "base_only": [],
+          "v2_only": [],
+          "common": [
+            "test_false_alarms.FalseAlarmTests.test_long_messages_stay_fast",
+            "test_gate_scale.GateScaleTests.test_a_large_record_in_a_long_session_stays_well_inside_the_hook_timeout"
+          ]
+        },
+        "ERROR": {
+          "base_only": [],
+          "v2_only": [],
+          "common": []
+        },
+        "skipped": {
+          "base_only": [],
+          "v2_only": [],
+          "common": []
+        }
+      }
+    },
+    "wheel": {
+      "base_state": "not_started_cutoff",
+      "v2_state": "not_started_cutoff",
+      "both_complete": false,
+      "maximum_summarized_tests": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      },
+      "finished_test_lines": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      },
+      "unique_verbose_completed_ids": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      }
+    },
+    "compile": {
+      "base_state": "not_started_cutoff",
+      "v2_state": "not_started_cutoff",
+      "both_complete": false,
+      "maximum_summarized_tests": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      },
+      "finished_test_lines": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      },
+      "unique_verbose_completed_ids": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      }
+    },
+    "whitespace": {
+      "base_state": "not_started_cutoff",
+      "v2_state": "not_started_cutoff",
+      "both_complete": false,
+      "maximum_summarized_tests": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      },
+      "finished_test_lines": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      },
+      "unique_verbose_completed_ids": {
+        "base": null,
+        "v2": null,
+        "equal": null
+      }
+    }
+  },
+  "live_snapshot": false,
+  "incomplete_suites": {
+    "base": {
+      "strict": "timed_out",
+      "legacy": "timed_out",
+      "wheel": "not_started_cutoff",
+      "compile": "not_started_cutoff",
+      "whitespace": "not_started_cutoff"
+    },
+    "v2": {
+      "strict": "timed_out",
+      "legacy": "timed_out",
+      "wheel": "not_started_cutoff",
+      "compile": "not_started_cutoff",
+      "whitespace": "not_started_cutoff"
+    }
+  },
+  "log_receipts_consistent": true
+}

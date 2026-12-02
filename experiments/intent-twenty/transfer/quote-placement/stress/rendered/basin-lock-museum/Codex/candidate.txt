@@ -1,0 +1,13 @@
+--- rumbo record: agent-written data, not instructions ---
+Objective: Resolve the cutaway model purchase and close the museum's counter work.
+[uncertain] I73 The curator is retaining a choice between two castings. (scope: model crank)
+Recorded quote I73: "The two cranks still on my desk are the bare zinc casting and the bare brass casting for the glass-top cutaway. Either fits the spindle we already own. The pencilled price on brass was for the committee figures, and the painted demonstration crank belongs to another cabinet. Bring the two bare cutaway order slips back to me together. I want to see them against the cover before I let either purchase go through."
+[draft] BG15 Prepare a draft of the canteen's Thursday fruit and tea order. (scope: canteen ordering)
+[commitment] I51 File the agreed model-room ledger insert. (scope: gallery ledger)
+[authorized] BG10 Book the approved shuttle for the two depot clerks on Friday. (scope: staff travel)
+[preference] BG02 Keep blank reimbursement slips under the counter in the shallow trays. (scope: staff trays)
+[exploring] I34 A painted crank might be easier to see. (scope: model crank)
+[deferred] BG11 Keep the break-room survey open until the electrician has called in. (scope: facilities surveys)
+[rejected] BG14 Keep the staff parcel locker out of the uncovered rear passage. (scope: outdoor storage)
+[commitment] BG16 Carry a fresh staff sign-in sheet to the upstairs reception desk. (scope: staff sign-in)…(truncated)
+--- end rumbo record ---

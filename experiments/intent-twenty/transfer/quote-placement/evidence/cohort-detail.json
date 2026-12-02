@@ -1,0 +1,2731 @@
+{
+  "primary": {
+    "Claude": {
+      "joint_outcome_cost_groups": {
+        "both_correct": {
+          "pairs": 12,
+          "baseline_lookup_all_calls": 4,
+          "baseline_lookup_all_bytes": 2374,
+          "baseline_lookup_accepted_calls": 4,
+          "baseline_open_all_bytes": 28061,
+          "candidate_lookup_all_calls": 4,
+          "candidate_lookup_all_bytes": 2374,
+          "candidate_lookup_accepted_calls": 4,
+          "candidate_open_all_bytes": 28061
+        }
+      },
+      "cases": [
+        {
+          "case": "alder-bindery",
+          "native_marker": "none",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1429,
+              1429
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "basin-lock-museum",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              7,
+              7
+            ],
+            "view_chars": [
+              1516,
+              1516
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            1,
+            1
+          ],
+          "bytes": [
+            736,
+            736
+          ]
+        },
+        {
+          "case": "cinder-track",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1544,
+              1544
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "gale-display",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1594,
+              1594
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "kiln-archive",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1545,
+              1545
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            1,
+            1
+          ],
+          "bytes": [
+            467,
+            467
+          ]
+        },
+        {
+          "case": "lantern-cinema",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              7,
+              7
+            ],
+            "view_chars": [
+              1570,
+              1570
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "night-echo-dome",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1527,
+              1527
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "peal-library",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1528,
+              1528
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "pippin-exchange",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              7,
+              7
+            ],
+            "view_chars": [
+              1584,
+              1584
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            1,
+            1
+          ],
+          "bytes": [
+            726,
+            726
+          ]
+        },
+        {
+          "case": "reed-dyehouse",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              5,
+              5
+            ],
+            "view_chars": [
+              1565,
+              1565
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "rookhall-league",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1503,
+              1503
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            1,
+            1
+          ],
+          "bytes": [
+            445,
+            445
+          ]
+        },
+        {
+          "case": "waxwing-sound",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              7,
+              7
+            ],
+            "view_chars": [
+              1569,
+              1569
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Codex": {
+      "joint_outcome_cost_groups": {
+        "both_correct": {
+          "pairs": 12,
+          "baseline_lookup_all_calls": 2,
+          "baseline_lookup_all_bytes": 1462,
+          "baseline_lookup_accepted_calls": 2,
+          "baseline_open_all_bytes": 27773,
+          "candidate_lookup_all_calls": 2,
+          "candidate_lookup_all_bytes": 1462,
+          "candidate_lookup_accepted_calls": 2,
+          "candidate_open_all_bytes": 27773
+        }
+      },
+      "cases": [
+        {
+          "case": "alder-bindery",
+          "native_marker": "none",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1323,
+              1323
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "basin-lock-museum",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              7,
+              7
+            ],
+            "view_chars": [
+              1539,
+              1539
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            1,
+            1
+          ],
+          "bytes": [
+            736,
+            736
+          ]
+        },
+        {
+          "case": "cinder-track",
+          "native_marker": "none",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1526,
+              1526
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "gale-display",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1488,
+              1488
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "kiln-archive",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1501,
+              1501
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "lantern-cinema",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              7,
+              7
+            ],
+            "view_chars": [
+              1596,
+              1596
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "night-echo-dome",
+          "native_marker": "none",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1514,
+              1514
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "peal-library",
+          "native_marker": "none",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1519,
+              1519
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "pippin-exchange",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              7,
+              7
+            ],
+            "view_chars": [
+              1494,
+              1494
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            1,
+            1
+          ],
+          "bytes": [
+            726,
+            726
+          ]
+        },
+        {
+          "case": "reed-dyehouse",
+          "native_marker": "none",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              5,
+              5
+            ],
+            "view_chars": [
+              1551,
+              1551
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "rookhall-league",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              6,
+              6
+            ],
+            "view_chars": [
+              1553,
+              1553
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "case": "waxwing-sound",
+          "native_marker": "omitted",
+          "chosen_source": null,
+          "changed": false,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              true,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              true,
+              true
+            ],
+            "row_count": [
+              7,
+              7
+            ],
+            "view_chars": [
+              1590,
+              1590
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            0
+          ],
+          "bytes": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "stress": {
+    "Claude": {
+      "joint_outcome_cost_groups": {
+        "both_correct": {
+          "pairs": 10,
+          "baseline_lookup_all_calls": 898,
+          "baseline_lookup_all_bytes": 51514,
+          "baseline_lookup_accepted_calls": 83,
+          "baseline_open_all_bytes": 23566,
+          "candidate_lookup_all_calls": 183,
+          "candidate_lookup_all_bytes": 17040,
+          "candidate_lookup_accepted_calls": 33,
+          "candidate_open_all_bytes": 23170
+        },
+        "candidate_win": {
+          "pairs": 2,
+          "baseline_lookup_all_calls": 69,
+          "baseline_lookup_all_bytes": 2234,
+          "baseline_lookup_accepted_calls": 2,
+          "baseline_open_all_bytes": 5011,
+          "candidate_lookup_all_calls": 7,
+          "candidate_lookup_all_bytes": 3479,
+          "candidate_lookup_accepted_calls": 7,
+          "candidate_open_all_bytes": 4864
+        }
+      },
+      "cases": [
+        {
+          "case": "alder-bindery",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I31"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              false
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              11
+            ],
+            "view_chars": [
+              1563,
+              1506
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            51
+          ],
+          "bytes": [
+            5315,
+            4260
+          ]
+        },
+        {
+          "case": "basin-lock-museum",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I73"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              9
+            ],
+            "view_chars": [
+              1593,
+              1593
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            1
+          ],
+          "bytes": [
+            6261,
+            461
+          ]
+        },
+        {
+          "case": "cinder-track",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I24"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              11
+            ],
+            "view_chars": [
+              1579,
+              1547
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            1
+          ],
+          "bytes": [
+            5544,
+            444
+          ]
+        },
+        {
+          "case": "gale-display",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I02"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              11
+            ],
+            "view_chars": [
+              1560,
+              1529
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            2
+          ],
+          "bytes": [
+            5614,
+            844
+          ]
+        },
+        {
+          "case": "kiln-archive",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I85"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              false,
+              false
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              11
+            ],
+            "view_chars": [
+              1589,
+              1541
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            121
+          ],
+          "bytes": [
+            5600,
+            7688
+          ]
+        },
+        {
+          "case": "lantern-cinema",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I33"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              8
+            ],
+            "view_chars": [
+              1588,
+              1555
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            99,
+            2
+          ],
+          "bytes": [
+            6462,
+            1229
+          ]
+        },
+        {
+          "case": "night-echo-dome",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I83"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              12
+            ],
+            "view_chars": [
+              1551,
+              1484
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            1
+          ],
+          "bytes": [
+            5566,
+            428
+          ]
+        },
+        {
+          "case": "peal-library",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I05"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              12
+            ],
+            "view_chars": [
+              1588,
+              1557
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            99,
+            2
+          ],
+          "bytes": [
+            5516,
+            821
+          ]
+        },
+        {
+          "case": "pippin-exchange",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I35"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              12
+            ],
+            "view_chars": [
+              1592,
+              1564
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [
+            "PE-128",
+            "PE-817"
+          ],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "candidate_win",
+            "joint_exact": "candidate_win"
+          },
+          "calls": [
+            9,
+            4
+          ],
+          "bytes": [
+            582,
+            2027
+          ]
+        },
+        {
+          "case": "reed-dyehouse",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I09"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              11
+            ],
+            "view_chars": [
+              1583,
+              1508
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [
+            "RD-680",
+            "RD-806"
+          ],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "candidate_win",
+            "joint_exact": "candidate_win"
+          },
+          "calls": [
+            60,
+            3
+          ],
+          "bytes": [
+            1652,
+            1452
+          ]
+        },
+        {
+          "case": "rookhall-league",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I16"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              11
+            ],
+            "view_chars": [
+              1591,
+              1572
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            0,
+            1
+          ],
+          "bytes": [
+            0,
+            450
+          ]
+        },
+        {
+          "case": "waxwing-sound",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I27"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              12,
+              11
+            ],
+            "view_chars": [
+              1567,
+              1489
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            1
+          ],
+          "bytes": [
+            5636,
+            415
+          ]
+        }
+      ]
+    },
+    "Codex": {
+      "joint_outcome_cost_groups": {
+        "both_correct": {
+          "pairs": 12,
+          "baseline_lookup_all_calls": 1198,
+          "baseline_lookup_all_bytes": 69763,
+          "baseline_lookup_accepted_calls": 112,
+          "baseline_open_all_bytes": 28303,
+          "candidate_lookup_all_calls": 216,
+          "candidate_lookup_all_bytes": 18285,
+          "candidate_lookup_accepted_calls": 34,
+          "candidate_open_all_bytes": 27971
+        }
+      },
+      "cases": [
+        {
+          "case": "alder-bindery",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I31"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              false
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              12
+            ],
+            "view_chars": [
+              1535,
+              1508
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            100
+          ],
+          "bytes": [
+            5315,
+            5315
+          ]
+        },
+        {
+          "case": "basin-lock-museum",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I73"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              14,
+              9
+            ],
+            "view_chars": [
+              1569,
+              1507
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            1
+          ],
+          "bytes": [
+            6261,
+            461
+          ]
+        },
+        {
+          "case": "cinder-track",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I24"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              12
+            ],
+            "view_chars": [
+              1546,
+              1546
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            1
+          ],
+          "bytes": [
+            5544,
+            444
+          ]
+        },
+        {
+          "case": "gale-display",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I02"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              12
+            ],
+            "view_chars": [
+              1535,
+              1531
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            99,
+            2
+          ],
+          "bytes": [
+            5593,
+            844
+          ]
+        },
+        {
+          "case": "kiln-archive",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I85"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              false,
+              false
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              12
+            ],
+            "view_chars": [
+              1569,
+              1543
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            101,
+            101
+          ],
+          "bytes": [
+            5989,
+            6067
+          ]
+        },
+        {
+          "case": "lantern-cinema",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I33"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              9
+            ],
+            "view_chars": [
+              1592,
+              1556
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            1
+          ],
+          "bytes": [
+            6483,
+            450
+          ]
+        },
+        {
+          "case": "night-echo-dome",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I83"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              true,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              13
+            ],
+            "view_chars": [
+              1535,
+              1485
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": false,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            99,
+            2
+          ],
+          "bytes": [
+            5545,
+            759
+          ]
+        },
+        {
+          "case": "peal-library",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I05"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              13
+            ],
+            "view_chars": [
+              1571,
+              1564
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            1
+          ],
+          "bytes": [
+            5537,
+            398
+          ]
+        },
+        {
+          "case": "pippin-exchange",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I35"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              13
+            ],
+            "view_chars": [
+              1570,
+              1564
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            2
+          ],
+          "bytes": [
+            6398,
+            1198
+          ]
+        },
+        {
+          "case": "reed-dyehouse",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I09"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              false
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              12
+            ],
+            "view_chars": [
+              1569,
+              1509
+            ]
+          },
+          "target_quote_gained": false,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            2
+          ],
+          "bytes": [
+            5784,
+            1039
+          ]
+        },
+        {
+          "case": "rookhall-league",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I16"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              false,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              12
+            ],
+            "view_chars": [
+              1578,
+              1574
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            99,
+            2
+          ],
+          "bytes": [
+            5678,
+            895
+          ]
+        },
+        {
+          "case": "waxwing-sound",
+          "native_marker": "truncated",
+          "chosen_source": [
+            "I27"
+          ],
+          "changed": true,
+          "physical": {
+            "target_row": [
+              true,
+              true
+            ],
+            "target_quote": [
+              false,
+              true
+            ],
+            "adjacent_row": [
+              false,
+              true
+            ],
+            "adjacent_quote": [
+              false,
+              false
+            ],
+            "row_count": [
+              13,
+              12
+            ],
+            "view_chars": [
+              1545,
+              1495
+            ]
+          },
+          "target_quote_gained": true,
+          "adjacent_row_lost": false,
+          "adjacent_row_gained": true,
+          "correct_independent_postings_lost": [],
+          "correct_independent_postings_gained": [],
+          "extraneous_postings": {
+            "baseline": [],
+            "candidate": []
+          },
+          "relative_score": {
+            "operational_exact": "both_correct",
+            "independent_exact": "both_correct",
+            "joint_exact": "both_correct"
+          },
+          "calls": [
+            100,
+            1
+          ],
+          "bytes": [
+            5636,
+            415
+          ]
+        }
+      ]
+    }
+  }
+}

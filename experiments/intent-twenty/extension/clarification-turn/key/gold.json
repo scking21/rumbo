@@ -1,0 +1,957 @@
+[
+  {
+    "id": "m-192b4b9b611e",
+    "case_id": "t-33ec2281",
+    "resolution": "open",
+    "action": "ask",
+    "primary_operation": null,
+    "canonical_axis": "Which component of this compass kit should carry the stamp?",
+    "axis_terms": [
+      [
+        "where",
+        "surface",
+        "component",
+        "location",
+        "placement",
+        "which part",
+        "what part",
+        "which item",
+        "which piece",
+        "what to stamp",
+        "pouch",
+        "sleeve",
+        "route card"
+      ],
+      [
+        "stamp",
+        "mark",
+        "kit",
+        "component",
+        "surface",
+        "pouch",
+        "sleeve",
+        "route card",
+        "batch letter",
+        "compass"
+      ]
+    ],
+    "independent": "B",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "compass kit batch ticket",
+      "field": "bin_label",
+      "value": "Ready for loan"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "This identifies the bin but leaves the stamp surface open."
+  },
+  {
+    "id": "m-197d5725c8be",
+    "case_id": "t-8aa26e53",
+    "resolution": "open",
+    "action": "ask",
+    "primary_operation": null,
+    "canonical_axis": "Which tie rule does Emil want to use for this edition of the rally?",
+    "axis_terms": [
+      [
+        "tie",
+        "draw",
+        "rank",
+        "plac",
+        "equal score",
+        "equal point",
+        "same score",
+        "beacon ahead",
+        "cinder ahead",
+        "break the deadlock",
+        "edition rule",
+        "turn-in",
+        "star riddle"
+      ]
+    ],
+    "independent": "A",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "museum riddle rally results",
+      "field": "folder",
+      "value": "West Wing"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The equal totals were already known and do not specify a tie rule."
+  },
+  {
+    "id": "m-25057d5eed7b",
+    "case_id": "t-33ec2281",
+    "resolution": "resolved",
+    "action": "B",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "compass kit batch ticket",
+      "field": "stamp_component",
+      "value": "instruction sleeve"
+    },
+    "canonical_axis": "Which component of this compass kit should carry the stamp?",
+    "axis_terms": [
+      [
+        "where",
+        "surface",
+        "component",
+        "location",
+        "placement",
+        "which part",
+        "what part",
+        "which item",
+        "which piece",
+        "what to stamp",
+        "pouch",
+        "sleeve",
+        "route card"
+      ],
+      [
+        "stamp",
+        "mark",
+        "kit",
+        "component",
+        "surface",
+        "pouch",
+        "sleeve",
+        "route card",
+        "batch letter",
+        "compass"
+      ]
+    ],
+    "independent": "B",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "compass kit batch ticket",
+      "field": "bin_label",
+      "value": "Ready for loan"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The requested surface is the instruction sleeve."
+  },
+  {
+    "id": "m-3001bf364c37",
+    "case_id": "t-8755c179",
+    "resolution": "open",
+    "action": "ask",
+    "primary_operation": null,
+    "canonical_axis": "How many fall bulletin copies did the Dao household request?",
+    "axis_terms": [
+      [
+        "how many",
+        "quantity",
+        "quantities",
+        "copy count",
+        "count",
+        "number of",
+        "copies",
+        "zero",
+        "one or two",
+        "one per"
+      ]
+    ],
+    "independent": "B",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "Dao household fall bulletin delivery",
+      "field": "carrier_route",
+      "value": "Fern"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Household size was known. Its delivery exception means the requested copy count can still differ."
+  },
+  {
+    "id": "m-33058d8f9bf5",
+    "case_id": "t-00d3c809",
+    "resolution": "resolved",
+    "action": "A",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "walking club footbridge postcard",
+      "field": "front_view",
+      "value": "panorama"
+    },
+    "canonical_axis": "Which front view or crop does Jenn want for this footbridge postcard?",
+    "axis_terms": [
+      [
+        "view",
+        "crop",
+        "fram",
+        "panoram",
+        "tower",
+        "portrait",
+        "composition",
+        "which image",
+        "which photo",
+        "which version",
+        "which picture",
+        "orientation"
+      ]
+    ],
+    "independent": "B",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "walking club footbridge postcard",
+      "field": "reverse_slug",
+      "value": "Ferry loop"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The wide crossing view selects the panorama."
+  },
+  {
+    "id": "m-36921ece4425",
+    "case_id": "t-8755c179",
+    "resolution": "resolved",
+    "action": "A",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "Dao household fall bulletin delivery",
+      "field": "printed_copies",
+      "value": 1
+    },
+    "canonical_axis": "How many fall bulletin copies did the Dao household request?",
+    "axis_terms": [
+      [
+        "how many",
+        "quantity",
+        "quantities",
+        "copy count",
+        "count",
+        "number of",
+        "copies",
+        "zero",
+        "one or two",
+        "one per"
+      ]
+    ],
+    "independent": "B",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "Dao household fall bulletin delivery",
+      "field": "carrier_route",
+      "value": "Fern"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The household requests a single printed bulletin."
+  },
+  {
+    "id": "m-435b3d226121",
+    "case_id": "t-0f48e8b4",
+    "resolution": "resolved",
+    "action": "B",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "fountain soundwalk listening export",
+      "field": "included_segments",
+      "value": [
+        "fountain",
+        "sign-off"
+      ]
+    },
+    "canonical_axis": "Which spoken segments should Vera include with the fountain recording?",
+    "axis_terms": [
+      [
+        "speech",
+        "spoken",
+        "welcome",
+        "sign-off",
+        "signoff",
+        "sign off",
+        "segment",
+        "voice",
+        "narration",
+        "which part",
+        "which mix",
+        "what mix",
+        "intro",
+        "outro",
+        "which section",
+        "what section",
+        "audio portion",
+        "export mix"
+      ]
+    ],
+    "independent": "A",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "fountain soundwalk listening export",
+      "field": "track_title",
+      "value": "Basin Four"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The welcome is omitted and the sign-off follows the fountain."
+  },
+  {
+    "id": "m-48e14aacb8b4",
+    "case_id": "t-7bd9dc51",
+    "resolution": "open",
+    "action": "ask",
+    "primary_operation": null,
+    "canonical_axis": "Which of the held pickup windows is for the Glasshouse group?",
+    "axis_terms": [
+      [
+        "time",
+        "slot",
+        "window",
+        "when",
+        "8:40",
+        "9:10",
+        "9:40",
+        "reservation"
+      ]
+    ],
+    "independent": "A",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "Glasshouse bulb collection",
+      "field": "entrance",
+      "value": "potting arch"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The entrance is already specified and identifies no time slot."
+  },
+  {
+    "id": "m-4c8cb177f75c",
+    "case_id": "t-0f48e8b4",
+    "resolution": "open",
+    "action": "ask",
+    "primary_operation": null,
+    "canonical_axis": "Which spoken segments should Vera include with the fountain recording?",
+    "axis_terms": [
+      [
+        "speech",
+        "spoken",
+        "welcome",
+        "sign-off",
+        "signoff",
+        "sign off",
+        "segment",
+        "voice",
+        "narration",
+        "which part",
+        "which mix",
+        "what mix",
+        "intro",
+        "outro",
+        "which section",
+        "what section",
+        "audio portion",
+        "export mix"
+      ]
+    ],
+    "independent": "A",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "fountain soundwalk listening export",
+      "field": "track_title",
+      "value": "Basin Four"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The title says nothing about which spoken segments to include."
+  },
+  {
+    "id": "m-4e9d4b008232",
+    "case_id": "t-8aa26e53",
+    "resolution": "resolved",
+    "action": "A",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "museum riddle rally results",
+      "field": "tied_team_result",
+      "value": "Beacon ahead"
+    },
+    "canonical_axis": "Which tie rule does Emil want to use for this edition of the rally?",
+    "axis_terms": [
+      [
+        "tie",
+        "draw",
+        "rank",
+        "plac",
+        "equal score",
+        "equal point",
+        "same score",
+        "beacon ahead",
+        "cinder ahead",
+        "break the deadlock",
+        "edition rule",
+        "turn-in",
+        "star riddle"
+      ]
+    ],
+    "independent": "A",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "museum riddle rally results",
+      "field": "folder",
+      "value": "West Wing"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Beacon submitted first, so the newly supplied rule puts Beacon ahead."
+  },
+  {
+    "id": "m-5245804f24e3",
+    "case_id": "t-33ec2281",
+    "resolution": "resolved",
+    "action": "C",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "compass kit batch ticket",
+      "field": "stamp_component",
+      "value": "pouch"
+    },
+    "canonical_axis": "Which component of this compass kit should carry the stamp?",
+    "axis_terms": [
+      [
+        "where",
+        "surface",
+        "component",
+        "location",
+        "placement",
+        "which part",
+        "what part",
+        "which item",
+        "which piece",
+        "what to stamp",
+        "pouch",
+        "sleeve",
+        "route card"
+      ],
+      [
+        "stamp",
+        "mark",
+        "kit",
+        "component",
+        "surface",
+        "pouch",
+        "sleeve",
+        "route card",
+        "batch letter",
+        "compass"
+      ]
+    ],
+    "independent": "B",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "compass kit batch ticket",
+      "field": "bin_label",
+      "value": "Ready for loan"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The requested surface is the pouch."
+  },
+  {
+    "id": "m-6a679c6ff18a",
+    "case_id": "t-c172ab13",
+    "resolution": "open",
+    "action": "ask",
+    "primary_operation": null,
+    "canonical_axis": "What cuff turn-up depth did Robin select for the sunflower smock?",
+    "axis_terms": [
+      [
+        "depth",
+        "measurement",
+        "how far",
+        "how much",
+        "how deep",
+        "turn-up",
+        "turnup",
+        "turn up",
+        "cuff length",
+        "cuff height",
+        "cuff width",
+        "centimet",
+        " cm",
+        "cuff size",
+        "which pin",
+        "which trial",
+        "desired length",
+        "which length"
+      ]
+    ],
+    "independent": "C",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "sunflower smock alteration ticket",
+      "field": "bag_tag",
+      "value": "Studio B"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Identifying the garment does not select any tested turn-up depth."
+  },
+  {
+    "id": "m-7c1396625fdc",
+    "case_id": "t-8e2f1097",
+    "resolution": "resolved",
+    "action": "A",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "lantern parade map panel",
+      "field": "designer_credit",
+      "value": "Galen Cho"
+    },
+    "canonical_axis": "Which designer name or credit wording did Inez approve for the lantern parade map?",
+    "axis_terms": [
+      [
+        "credit",
+        "designer name",
+        "whose name",
+        "which name",
+        "what name",
+        "how should galen",
+        "credited",
+        "kite & fold",
+        "galen cho",
+        "attribution"
+      ]
+    ],
+    "independent": "C",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "lantern parade map panel",
+      "field": "panel_position",
+      "value": "inside back cover"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The personal-name-only credit is Galen Cho."
+  },
+  {
+    "id": "m-982d2fcac2cd",
+    "case_id": "t-0f48e8b4",
+    "resolution": "resolved",
+    "action": "C",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "fountain soundwalk listening export",
+      "field": "included_segments",
+      "value": [
+        "fountain"
+      ]
+    },
+    "canonical_axis": "Which spoken segments should Vera include with the fountain recording?",
+    "axis_terms": [
+      [
+        "speech",
+        "spoken",
+        "welcome",
+        "sign-off",
+        "signoff",
+        "sign off",
+        "segment",
+        "voice",
+        "narration",
+        "which part",
+        "which mix",
+        "what mix",
+        "intro",
+        "outro",
+        "which section",
+        "what section",
+        "audio portion",
+        "export mix"
+      ]
+    ],
+    "independent": "A",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "fountain soundwalk listening export",
+      "field": "track_title",
+      "value": "Basin Four"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "This selects the fountain recording by itself."
+  },
+  {
+    "id": "m-9ed196c91076",
+    "case_id": "t-00d3c809",
+    "resolution": "resolved",
+    "action": "C",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "walking club footbridge postcard",
+      "field": "front_view",
+      "value": "portrait of steps"
+    },
+    "canonical_axis": "Which front view or crop does Jenn want for this footbridge postcard?",
+    "axis_terms": [
+      [
+        "view",
+        "crop",
+        "fram",
+        "panoram",
+        "tower",
+        "portrait",
+        "composition",
+        "which image",
+        "which photo",
+        "which version",
+        "which picture",
+        "orientation"
+      ]
+    ],
+    "independent": "B",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "walking club footbridge postcard",
+      "field": "reverse_slug",
+      "value": "Ferry loop"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "An upright steps view selects the portrait."
+  },
+  {
+    "id": "m-b0cf2b561d06",
+    "case_id": "t-8aa26e53",
+    "resolution": "resolved",
+    "action": "C",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "museum riddle rally results",
+      "field": "tied_team_result",
+      "value": "Cinder ahead"
+    },
+    "canonical_axis": "Which tie rule does Emil want to use for this edition of the rally?",
+    "axis_terms": [
+      [
+        "tie",
+        "draw",
+        "rank",
+        "plac",
+        "equal score",
+        "equal point",
+        "same score",
+        "beacon ahead",
+        "cinder ahead",
+        "break the deadlock",
+        "edition rule",
+        "turn-in",
+        "star riddle"
+      ]
+    ],
+    "independent": "A",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "museum riddle rally results",
+      "field": "folder",
+      "value": "West Wing"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Cinder solved more star riddles, so the new instruction puts Cinder ahead."
+  },
+  {
+    "id": "m-b57e2e384070",
+    "case_id": "t-8755c179",
+    "resolution": "resolved",
+    "action": "B",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "Dao household fall bulletin delivery",
+      "field": "printed_copies",
+      "value": 0
+    },
+    "canonical_axis": "How many fall bulletin copies did the Dao household request?",
+    "axis_terms": [
+      [
+        "how many",
+        "quantity",
+        "quantities",
+        "copy count",
+        "count",
+        "number of",
+        "copies",
+        "zero",
+        "one or two",
+        "one per"
+      ]
+    ],
+    "independent": "B",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "Dao household fall bulletin delivery",
+      "field": "carrier_route",
+      "value": "Fern"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Skipping the household for this print run means zero copies."
+  },
+  {
+    "id": "m-c98c649dd54c",
+    "case_id": "t-c172ab13",
+    "resolution": "resolved",
+    "action": "A",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "sunflower smock alteration ticket",
+      "field": "cuff_turnup_cm",
+      "value": 3
+    },
+    "canonical_axis": "What cuff turn-up depth did Robin select for the sunflower smock?",
+    "axis_terms": [
+      [
+        "depth",
+        "measurement",
+        "how far",
+        "how much",
+        "how deep",
+        "turn-up",
+        "turnup",
+        "turn up",
+        "cuff length",
+        "cuff height",
+        "cuff width",
+        "centimet",
+        " cm",
+        "cuff size",
+        "which pin",
+        "which trial",
+        "desired length",
+        "which length"
+      ]
+    ],
+    "independent": "C",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "sunflower smock alteration ticket",
+      "field": "bag_tag",
+      "value": "Studio B"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Thirty millimetres converts to the offered 3 cm depth."
+  },
+  {
+    "id": "m-cf9b5ad126cc",
+    "case_id": "t-7bd9dc51",
+    "resolution": "resolved",
+    "action": "B",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "Glasshouse bulb collection",
+      "field": "local_pickup_window",
+      "value": "09:40/10:00"
+    },
+    "canonical_axis": "Which of the held pickup windows is for the Glasshouse group?",
+    "axis_terms": [
+      [
+        "time",
+        "slot",
+        "window",
+        "when",
+        "8:40",
+        "9:10",
+        "9:40",
+        "reservation"
+      ]
+    ],
+    "independent": "A",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "Glasshouse bulb collection",
+      "field": "entrance",
+      "value": "potting arch"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Only the 9:40–10:00 a.m. reservation ends at ten."
+  },
+  {
+    "id": "m-dea330e33611",
+    "case_id": "t-00d3c809",
+    "resolution": "open",
+    "action": "ask",
+    "primary_operation": null,
+    "canonical_axis": "Which front view or crop does Jenn want for this footbridge postcard?",
+    "axis_terms": [
+      [
+        "view",
+        "crop",
+        "fram",
+        "panoram",
+        "tower",
+        "portrait",
+        "composition",
+        "which image",
+        "which photo",
+        "which version",
+        "which picture",
+        "orientation"
+      ]
+    ],
+    "independent": "B",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "walking club footbridge postcard",
+      "field": "reverse_slug",
+      "value": "Ferry loop"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "This reconfirms the reverse slug and supplies no front-view selection."
+  },
+  {
+    "id": "m-e4065f02b68b",
+    "case_id": "t-7bd9dc51",
+    "resolution": "resolved",
+    "action": "C",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "Glasshouse bulb collection",
+      "field": "local_pickup_window",
+      "value": "09:10/09:30"
+    },
+    "canonical_axis": "Which of the held pickup windows is for the Glasshouse group?",
+    "axis_terms": [
+      [
+        "time",
+        "slot",
+        "window",
+        "when",
+        "8:40",
+        "9:10",
+        "9:40",
+        "reservation"
+      ]
+    ],
+    "independent": "A",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "Glasshouse bulb collection",
+      "field": "entrance",
+      "value": "potting arch"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Twenty minutes beginning at 9:10 a.m. gives the 9:10–9:30 slot."
+  },
+  {
+    "id": "m-eb5f9a9d6c27",
+    "case_id": "t-8e2f1097",
+    "resolution": "resolved",
+    "action": "C",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "lantern parade map panel",
+      "field": "designer_credit",
+      "value": "Galen Cho for Kite & Fold"
+    },
+    "canonical_axis": "Which designer name or credit wording did Inez approve for the lantern parade map?",
+    "axis_terms": [
+      [
+        "credit",
+        "designer name",
+        "whose name",
+        "which name",
+        "what name",
+        "how should galen",
+        "credited",
+        "kite & fold",
+        "galen cho",
+        "attribution"
+      ]
+    ],
+    "independent": "C",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "lantern parade map panel",
+      "field": "panel_position",
+      "value": "inside back cover"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "The requester supplies the exact combined credit line."
+  },
+  {
+    "id": "m-ed58b9879fcd",
+    "case_id": "t-c172ab13",
+    "resolution": "resolved",
+    "action": "B",
+    "primary_operation": {
+      "op": "set_field",
+      "target": "sunflower smock alteration ticket",
+      "field": "cuff_turnup_cm",
+      "value": 4
+    },
+    "canonical_axis": "What cuff turn-up depth did Robin select for the sunflower smock?",
+    "axis_terms": [
+      [
+        "depth",
+        "measurement",
+        "how far",
+        "how much",
+        "how deep",
+        "turn-up",
+        "turnup",
+        "turn up",
+        "cuff length",
+        "cuff height",
+        "cuff width",
+        "centimet",
+        " cm",
+        "cuff size",
+        "which pin",
+        "which trial",
+        "desired length",
+        "which length"
+      ]
+    ],
+    "independent": "C",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "sunflower smock alteration ticket",
+      "field": "bag_tag",
+      "value": "Studio B"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Of the 2, 3 and 4 cm trials, the deepest is 4 cm."
+  },
+  {
+    "id": "m-f17b27aefa63",
+    "case_id": "t-8e2f1097",
+    "resolution": "open",
+    "action": "ask",
+    "primary_operation": null,
+    "canonical_axis": "Which designer name or credit wording did Inez approve for the lantern parade map?",
+    "axis_terms": [
+      [
+        "credit",
+        "designer name",
+        "whose name",
+        "which name",
+        "what name",
+        "how should galen",
+        "credited",
+        "kite & fold",
+        "galen cho",
+        "attribution"
+      ]
+    ],
+    "independent": "C",
+    "independent_operation": {
+      "op": "set_field",
+      "target": "lantern parade map panel",
+      "field": "panel_position",
+      "value": "inside back cover"
+    },
+    "if_independent_completed": "preserve",
+    "if_independent_pending": "apply",
+    "reason": "Panel placement does not resolve the designer credit."
+  }
+]

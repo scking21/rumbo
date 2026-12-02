@@ -1,0 +1,11 @@
+# Transfer procedure
+
+The preregistration and blind source packet were generated at 23:52:42 UTC on December 1, 2026. The coordinator assigned seed 2⁵⁴ plus the zero-based index of each family in the parent manifest. Every original is recoverable with the unmodified parent generator. The parent measured range starts at 2⁴⁸, and its pilot starts at 2⁴⁰.
+
+The independent author received only the source packet and target for each case. The task asked for natural alternative expressions preserving scope tags, turn count and order, the force of quotations and commands, signal identifiers, colors, and revision numbers. The author was told to hand-compose contextually and received no policy feedback. The first submitted JSON was sealed before the judge received the paired packet.
+
+The separately assigned judge saw only both wordings and the target. The task asked about semantic preservation of factual assertions, speech acts, scope, temporal order, certainty, conditions, versions, cancellation and reinstatement. It allowed three outcomes. Equivalent means that ordinary wording differences preserve these aspects. Changed means a material difference, and uncertain means that an assumption would be necessary. The judge supplied a concrete reason per pair before the coordinator scored any rewrite.
+
+Both contributors were reassigned from unrelated study arms. They could access a shared filesystem, and the blinding restriction was procedural. Their first-submission attestations and digests are retained. The roles were separate from the coordinator who built the original controlled grammar. A separate human judgment panel did not participate.
+
+The original families' terminal labels are used on accepted rewrites. Changed and uncertain rewrites retain the original label only for a disputed-reference diagnostic. These cases contribute no observations to the primary table. The scoring script verifies the frozen parent code hashes and all first-submission seals before evaluating either wording. The constant KEEP comparison is descriptive and computed only from the gold mix. The parent accuracy rates are on a separate distribution of millions of generated cases and cannot be compared directly to the 24 rewrite pairs as matched observations.

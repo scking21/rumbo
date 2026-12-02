@@ -1,0 +1,11 @@
+# Resolving a version request
+
+A deterministic reader selects, keeps, declines or asks which deployed minor to target. The public input contains the request, selection policy, installed versions, current date and runtime, and a shuffled 12-row catalog. Publication order can diverge from version order when maintainers backport patches. Deprecated, future, out-of-runtime and beta releases compete with viable choices. The numeric control puts a two-digit patch above a single-digit patch within the same minor.
+
+Both readers parse numeric version components, rank RC serials numerically, filter catalog status and apply recognized constraints. The baseline handles explicit comparisons, ordinary before/by dates, literal patch requests and explicit fallback. The candidate also interprets prose and interval endpoints, patch-line paraphrases, inclusive and exclusive date language, and conditional preview exceptions. They share the same selection engine. The oracle separately enumerates eligible typed records from generator facts. It then resolves stable preference, publication recency, version and exact action. A match requires identical action and parameters, including the requested clarification field.
+
+Smoke evaluation used seeds 0–2499 with exact repeated-trial verification. All 2,500 public inputs were distinct. Baseline scored 1,296/2,500, candidate 2,379/2,500. Gold actions comprised 2,108 selections, 91 keeps, 181 no-matches and 120 clarifications. The candidate resolved 123/244 historical idiom cases. In the other 121, “an upload on [date] already missed the boat” implies an exclusive boundary that the candidate asks the user to clarify. Six separately hand-keyed cases checked 2.5.10 versus 2.5.9, before versus through, RC.10 versus RC.2, stable precedence and multiple installed minor lines.
+
+This benchmark models stable, beta and RC labels with simple numeric components, whole-day dates and one runtime axis. It samples authored English formulations and synthetic registries. Its exact action scores describe this generated distribution. A real package manager may also consider transitive dependencies, peer requirements, yanks, aliases and repository-specific preview rules.
+
+Authored and locally checked by the version-resolution lane agent.

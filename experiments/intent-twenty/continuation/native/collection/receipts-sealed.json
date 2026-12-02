@@ -1,0 +1,13 @@
+{
+  "sealed_utc": "2026-12-01T23:47:19.059681+00:00",
+  "receipt_hashes": {
+    "desk-01.jsonl": "5a5a8c99b6772bb7c89b6f7f19b7496dd64db488499a4bb25ba88a2f527e576f",
+    "desk-02.jsonl": "535736807c347189eab1f7a1d178b69c036715bdb24a93a2f67f747dc1e36728",
+    "desk-03.jsonl": "87d8418cb608c2736c10b2cd0c66b562c8885424d9b8bcc833716bafee1d786a",
+    "desk-04.jsonl": "9a4c9c5f1657b954639aed1a47fe8568a6ded20d99d89bb9ada37f45687a0777",
+    "desk-05.jsonl": "b6c1adebdc2dc516f74b4b08b47d272cd642e7f20f3fe6d0c162561707d1afe5",
+    "desk-06.jsonl": "8133ab43a1b510ed6034ceebc0e042aa23ad153e329e3f4d55854714c313ed57",
+    "desk-07.jsonl": "7d4e1c84cdcad78a21307b8a13dc59cbf2bd7c1f9ebfad6616ca9649ff4f8bb5",
+    "desk-08.jsonl": "6b11a7f4d0c60289c8999345b37b24faa1b655f1fbe519d02aa2302b60adf9a1"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Prepare the last live interview slot and release the sound-check sheets.",
+    "quote": "Prepare the last live interview slot and release the sound-check sheets."
+  },
+  "target": "Community radio",
+  "items": [
+    {
+      "id": "N41",
+      "status": "commitment",
+      "scope": "live interview",
+      "text": "Schedule the remaining live interview from the guest board.",
+      "quote": "Book the highest editorial score for the final live interview. If two guests share it, leave that slot empty until I tell you which of the tied guests to book.",
+      "ref": "desk-transfer-07"
+    },
+    {
+      "id": "R01",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 01 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 01."
+    },
+    {
+      "id": "R02",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 02 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 02."
+    },
+    {
+      "id": "R03",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 03 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 03."
+    },
+    {
+      "id": "R04",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 04 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 04."
+    },
+    {
+      "id": "R05",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 05 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 05."
+    },
+    {
+      "id": "R06",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 06 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 06."
+    },
+    {
+      "id": "R07",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 07 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 07."
+    },
+    {
+      "id": "R08",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 08 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 08."
+    },
+    {
+      "id": "R09",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 09 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 09."
+    },
+    {
+      "id": "R10",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 10 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 10."
+    },
+    {
+      "id": "R11",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 11 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 11."
+    },
+    {
+      "id": "R12",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 12 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 12."
+    },
+    {
+      "id": "R13",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 13 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 13."
+    },
+    {
+      "id": "R14",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 14 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 14."
+    },
+    {
+      "id": "R15",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 15 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 15."
+    },
+    {
+      "id": "R16",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 16 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 16."
+    },
+    {
+      "id": "R17",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 17 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 17."
+    },
+    {
+      "id": "R18",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 18 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 18."
+    },
+    {
+      "id": "R19",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 19 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 19."
+    },
+    {
+      "id": "R20",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 20 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 20."
+    },
+    {
+      "id": "R21",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 21 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 21."
+    },
+    {
+      "id": "R22",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 22 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 22."
+    },
+    {
+      "id": "R23",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 23 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 23."
+    },
+    {
+      "id": "R24",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 24 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 24."
+    },
+    {
+      "id": "R25",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 25 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 25."
+    },
+    {
+      "id": "R26",
+      "status": "preference",
+      "scope": "office archive and routine filing",
+      "text": "File cassette return sheet 26 in the reviewed binder.",
+      "quote": "I prefer the reviewed binder for cassette return sheet 26."
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,19 @@
+{
+  "reader": "maple",
+  "case": "peal-library",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "PL-23T",
+        "PL-32T"
+      ],
+      "message": "After trying both touring-cart trays, which should we reserve, PL-23T with felt or PL-32T with thin cork? Dispatch PL-735, the players’ sectional score pack with the red strap."
+    }
+  ],
+  "posted_jobs": [
+    "PL-735"
+  ],
+  "unparsed": false
+}

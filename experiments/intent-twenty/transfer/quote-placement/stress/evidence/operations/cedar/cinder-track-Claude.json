@@ -1,0 +1,18 @@
+{
+  "reader": "cedar",
+  "case": "cinder-track",
+  "adapter": "Claude",
+  "dispatches": [
+    {
+      "jobs": [
+        "CO-15A"
+      ],
+      "message": "Release progress-sheet proof CO-15A with the scratch race before the pursuit. Close CO-270 for two-part carbonless blocks at the results window."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "CO-270"
+  ],
+  "unparsed": false
+}

@@ -1,0 +1,928 @@
+[
+  {
+    "option_facet_ids": [
+      4,
+      2,
+      1,
+      5,
+      3
+    ],
+    "question_id": 9,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "b8dd637de37a",
+        "gold": "B",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "8b86b12290ae",
+            "lexical": "D",
+            "seat": 0
+          },
+          {
+            "condition": "W",
+            "id": "a39c91dc17ea",
+            "lexical": "D",
+            "seat": 1
+          }
+        ],
+        "same_answer_ids": [
+          "44-2-9"
+        ],
+        "source_id": "44-2-9"
+      },
+      {
+        "analyst_id": "d3809b29f89c",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "5e76af341bf6",
+            "lexical": "A",
+            "seat": 2
+          },
+          {
+            "condition": "W",
+            "id": "1dc50d136131",
+            "lexical": "D",
+            "seat": 3
+          }
+        ],
+        "same_answer_ids": [
+          "44-4-9"
+        ],
+        "source_id": "44-4-9"
+      }
+    ],
+    "topic_id": 44
+  },
+  {
+    "option_facet_ids": [
+      5,
+      1,
+      2,
+      4,
+      3
+    ],
+    "question_id": 4,
+    "stratum": "collision",
+    "targets": [
+      {
+        "analyst_id": "93551f001fec",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "1313ea5fada3",
+            "lexical": "D",
+            "seat": 3
+          },
+          {
+            "condition": "W",
+            "id": "d7a4143eb000",
+            "lexical": "D",
+            "seat": 0
+          }
+        ],
+        "same_answer_ids": [
+          "21-1-4",
+          "21-3-4",
+          "21-4-4",
+          "21-5-4"
+        ],
+        "source_id": "21-5-4"
+      },
+      {
+        "analyst_id": "7a15aa036da4",
+        "gold": "C",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "6e742aca92ef",
+            "lexical": "C",
+            "seat": 1
+          },
+          {
+            "condition": "W",
+            "id": "1d0f6c5d694c",
+            "lexical": "D",
+            "seat": 2
+          }
+        ],
+        "same_answer_ids": [
+          "21-2-4"
+        ],
+        "source_id": "21-2-4"
+      }
+    ],
+    "topic_id": 21
+  },
+  {
+    "option_facet_ids": [
+      3,
+      4,
+      2,
+      1
+    ],
+    "question_id": 10,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "da84c34c7ca3",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "98af3068cdae",
+            "lexical": "C",
+            "seat": 2
+          },
+          {
+            "condition": "W",
+            "id": "ee03ee7d7aee",
+            "lexical": "C",
+            "seat": 3
+          }
+        ],
+        "same_answer_ids": [
+          "157-3-10"
+        ],
+        "source_id": "157-3-10"
+      },
+      {
+        "analyst_id": "0cde75707a62",
+        "gold": "B",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "677523e7f2dd",
+            "lexical": "B",
+            "seat": 0
+          },
+          {
+            "condition": "W",
+            "id": "f24388267a37",
+            "lexical": "C",
+            "seat": 1
+          }
+        ],
+        "same_answer_ids": [
+          "157-4-10"
+        ],
+        "source_id": "157-4-10"
+      }
+    ],
+    "topic_id": 157
+  },
+  {
+    "option_facet_ids": [
+      2,
+      3,
+      1,
+      4
+    ],
+    "question_id": 3,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "b3dc83440122",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "2a3b6ef265b7",
+            "lexical": "C",
+            "seat": 1
+          },
+          {
+            "condition": "W",
+            "id": "a8fd730c8655",
+            "lexical": "D",
+            "seat": 2
+          }
+        ],
+        "same_answer_ids": [
+          "59-2-3"
+        ],
+        "source_id": "59-2-3"
+      },
+      {
+        "analyst_id": "eaefedb96d06",
+        "gold": "D",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "a1733a76b267",
+            "lexical": "D",
+            "seat": 3
+          },
+          {
+            "condition": "W",
+            "id": "3fde53c3f319",
+            "lexical": "D",
+            "seat": 0
+          }
+        ],
+        "same_answer_ids": [
+          "59-4-3"
+        ],
+        "source_id": "59-4-3"
+      }
+    ],
+    "topic_id": 59
+  },
+  {
+    "option_facet_ids": [
+      1,
+      7,
+      5,
+      6
+    ],
+    "question_id": 13,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "1c8d6fad8ffb",
+        "gold": "B",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "e2c4e5e42c4b",
+            "lexical": "B",
+            "seat": 0
+          },
+          {
+            "condition": "W",
+            "id": "84b6dda859bc",
+            "lexical": "A",
+            "seat": 1
+          }
+        ],
+        "same_answer_ids": [
+          "13-7-13"
+        ],
+        "source_id": "13-7-13"
+      },
+      {
+        "analyst_id": "28cc782b8e50",
+        "gold": "C",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "55b5adf137ec",
+            "lexical": "C",
+            "seat": 2
+          },
+          {
+            "condition": "W",
+            "id": "0f8815ec1358",
+            "lexical": "A",
+            "seat": 3
+          }
+        ],
+        "same_answer_ids": [
+          "13-5-13"
+        ],
+        "source_id": "13-5-13"
+      }
+    ],
+    "topic_id": 13
+  },
+  {
+    "option_facet_ids": [
+      4,
+      2,
+      5,
+      1,
+      3
+    ],
+    "question_id": 7,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "e75e557a534f",
+        "gold": "E",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "cd280c4e6bab",
+            "lexical": "E",
+            "seat": 3
+          },
+          {
+            "condition": "W",
+            "id": "32362f64a10d",
+            "lexical": "D",
+            "seat": 0
+          }
+        ],
+        "same_answer_ids": [
+          "183-3-7"
+        ],
+        "source_id": "183-3-7"
+      },
+      {
+        "analyst_id": "5c5e92bc1902",
+        "gold": "C",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "4820398f9c1d",
+            "lexical": "C",
+            "seat": 1
+          },
+          {
+            "condition": "W",
+            "id": "26f98bf6eebf",
+            "lexical": "D",
+            "seat": 2
+          }
+        ],
+        "same_answer_ids": [
+          "183-5-7"
+        ],
+        "source_id": "183-5-7"
+      }
+    ],
+    "topic_id": 183
+  },
+  {
+    "option_facet_ids": [
+      1,
+      2,
+      3
+    ],
+    "question_id": 5,
+    "stratum": "collision",
+    "targets": [
+      {
+        "analyst_id": "8cbda40ecb80",
+        "gold": "C",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "36b8c0c08ecb",
+            "lexical": "A",
+            "seat": 2
+          },
+          {
+            "condition": "W",
+            "id": "ada62dd577cf",
+            "lexical": "A",
+            "seat": 3
+          }
+        ],
+        "same_answer_ids": [
+          "80-2-5",
+          "80-3-5"
+        ],
+        "source_id": "80-3-5"
+      },
+      {
+        "analyst_id": "303a68d74c49",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "a86d5bd0289d",
+            "lexical": "A",
+            "seat": 0
+          },
+          {
+            "condition": "W",
+            "id": "a011e337aee0",
+            "lexical": "A",
+            "seat": 1
+          }
+        ],
+        "same_answer_ids": [
+          "80-1-5"
+        ],
+        "source_id": "80-1-5"
+      }
+    ],
+    "topic_id": 80
+  },
+  {
+    "option_facet_ids": [
+      2,
+      5,
+      3,
+      4,
+      1
+    ],
+    "question_id": 12,
+    "stratum": "collision",
+    "targets": [
+      {
+        "analyst_id": "5cadf07fa52b",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "68782aa85278",
+            "lexical": "D",
+            "seat": 1
+          },
+          {
+            "condition": "W",
+            "id": "3c302981222e",
+            "lexical": "D",
+            "seat": 2
+          }
+        ],
+        "same_answer_ids": [
+          "58-2-12",
+          "58-4-12"
+        ],
+        "source_id": "58-2-12"
+      },
+      {
+        "analyst_id": "414541ec4fc6",
+        "gold": "B",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "e725c9f2ba7d",
+            "lexical": "D",
+            "seat": 3
+          },
+          {
+            "condition": "W",
+            "id": "4a5051195929",
+            "lexical": "D",
+            "seat": 0
+          }
+        ],
+        "same_answer_ids": [
+          "58-5-12"
+        ],
+        "source_id": "58-5-12"
+      }
+    ],
+    "topic_id": 58
+  },
+  {
+    "option_facet_ids": [
+      4,
+      3,
+      1,
+      2
+    ],
+    "question_id": 3,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "d37c5cf2326d",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "ccd75122ca48",
+            "lexical": "A",
+            "seat": 0
+          },
+          {
+            "condition": "W",
+            "id": "077e291703ce",
+            "lexical": "C",
+            "seat": 1
+          }
+        ],
+        "same_answer_ids": [
+          "31-4-3"
+        ],
+        "source_id": "31-4-3"
+      },
+      {
+        "analyst_id": "4c5412f4a4ec",
+        "gold": "D",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "b940eb3e6e5e",
+            "lexical": "D",
+            "seat": 2
+          },
+          {
+            "condition": "W",
+            "id": "4f7eab81d53f",
+            "lexical": "C",
+            "seat": 3
+          }
+        ],
+        "same_answer_ids": [
+          "31-2-3"
+        ],
+        "source_id": "31-2-3"
+      }
+    ],
+    "topic_id": 31
+  },
+  {
+    "option_facet_ids": [
+      1,
+      3,
+      4,
+      2
+    ],
+    "question_id": 12,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "2545e854a961",
+        "gold": "D",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "45a3881471bb",
+            "lexical": "D",
+            "seat": 3
+          },
+          {
+            "condition": "W",
+            "id": "d27e0168f36a",
+            "lexical": "D",
+            "seat": 0
+          }
+        ],
+        "same_answer_ids": [
+          "76-2-12"
+        ],
+        "source_id": "76-2-12"
+      },
+      {
+        "analyst_id": "4ec33af7243f",
+        "gold": "B",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "5c5d7cd38f1a",
+            "lexical": "D",
+            "seat": 1
+          },
+          {
+            "condition": "W",
+            "id": "793a9747ff9c",
+            "lexical": "D",
+            "seat": 2
+          }
+        ],
+        "same_answer_ids": [
+          "76-3-12"
+        ],
+        "source_id": "76-3-12"
+      }
+    ],
+    "topic_id": 76
+  },
+  {
+    "option_facet_ids": [
+      3,
+      2,
+      1
+    ],
+    "question_id": 9,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "6942ca4c8224",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "329e110381d7",
+            "lexical": "C",
+            "seat": 2
+          },
+          {
+            "condition": "W",
+            "id": "b1b5389116de",
+            "lexical": "C",
+            "seat": 3
+          }
+        ],
+        "same_answer_ids": [
+          "193-3-9"
+        ],
+        "source_id": "193-3-9"
+      },
+      {
+        "analyst_id": "a1e9d12861e8",
+        "gold": "C",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "863b0b219646",
+            "lexical": "C",
+            "seat": 0
+          },
+          {
+            "condition": "W",
+            "id": "b2777432b4f2",
+            "lexical": "C",
+            "seat": 1
+          }
+        ],
+        "same_answer_ids": [
+          "193-1-9"
+        ],
+        "source_id": "193-1-9"
+      }
+    ],
+    "topic_id": 193
+  },
+  {
+    "option_facet_ids": [
+      5,
+      4,
+      2,
+      3,
+      1
+    ],
+    "question_id": 7,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "e48195918f69",
+        "gold": "D",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "520e479b0706",
+            "lexical": "E",
+            "seat": 1
+          },
+          {
+            "condition": "W",
+            "id": "ba2e9cc8729c",
+            "lexical": "E",
+            "seat": 2
+          }
+        ],
+        "same_answer_ids": [
+          "29-3-7"
+        ],
+        "source_id": "29-3-7"
+      },
+      {
+        "analyst_id": "19cb3d44360f",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "6a8c3f0f6949",
+            "lexical": "E",
+            "seat": 3
+          },
+          {
+            "condition": "W",
+            "id": "c4eb0d8697ee",
+            "lexical": "E",
+            "seat": 0
+          }
+        ],
+        "same_answer_ids": [
+          "29-2-7",
+          "29-5-7"
+        ],
+        "source_id": "29-5-7"
+      }
+    ],
+    "topic_id": 29
+  },
+  {
+    "option_facet_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "question_id": 7,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "0e696d9dafac",
+        "gold": "B",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "eb8e4fb99b3e",
+            "lexical": "A",
+            "seat": 0
+          },
+          {
+            "condition": "W",
+            "id": "1e22089b7445",
+            "lexical": "A",
+            "seat": 1
+          }
+        ],
+        "same_answer_ids": [
+          "43-2-7"
+        ],
+        "source_id": "43-2-7"
+      },
+      {
+        "analyst_id": "330c20449684",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "d60918cc18d4",
+            "lexical": "A",
+            "seat": 2
+          },
+          {
+            "condition": "W",
+            "id": "181d6d0970e9",
+            "lexical": "A",
+            "seat": 3
+          }
+        ],
+        "same_answer_ids": [
+          "43-1-7"
+        ],
+        "source_id": "43-1-7"
+      }
+    ],
+    "topic_id": 43
+  },
+  {
+    "option_facet_ids": [
+      5,
+      2,
+      4,
+      3,
+      1
+    ],
+    "question_id": 2,
+    "stratum": "collision",
+    "targets": [
+      {
+        "analyst_id": "b5eadb3dcaee",
+        "gold": "C",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "0a74c7d19b51",
+            "lexical": "D",
+            "seat": 3
+          },
+          {
+            "condition": "W",
+            "id": "1167f559412f",
+            "lexical": "D",
+            "seat": 0
+          }
+        ],
+        "same_answer_ids": [
+          "69-4-2",
+          "69-5-2"
+        ],
+        "source_id": "69-4-2"
+      },
+      {
+        "analyst_id": "a9da1bec2055",
+        "gold": "E",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "93311b94649a",
+            "lexical": "D",
+            "seat": 1
+          },
+          {
+            "condition": "W",
+            "id": "bb35a8b28c2e",
+            "lexical": "D",
+            "seat": 2
+          }
+        ],
+        "same_answer_ids": [
+          "69-1-2"
+        ],
+        "source_id": "69-1-2"
+      }
+    ],
+    "topic_id": 69
+  },
+  {
+    "option_facet_ids": [
+      2,
+      5,
+      6,
+      1,
+      3,
+      4
+    ],
+    "question_id": 12,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "8a50512b49ca",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "4259869378cb",
+            "lexical": "D",
+            "seat": 2
+          },
+          {
+            "condition": "W",
+            "id": "be6130e3d21b",
+            "lexical": "D",
+            "seat": 3
+          }
+        ],
+        "same_answer_ids": [
+          "65-2-12"
+        ],
+        "source_id": "65-2-12"
+      },
+      {
+        "analyst_id": "2b3c648c3716",
+        "gold": "E",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "167c10d67759",
+            "lexical": "E",
+            "seat": 0
+          },
+          {
+            "condition": "W",
+            "id": "f5d9eedda0c7",
+            "lexical": "D",
+            "seat": 1
+          }
+        ],
+        "same_answer_ids": [
+          "65-3-12"
+        ],
+        "source_id": "65-3-12"
+      }
+    ],
+    "topic_id": 65
+  },
+  {
+    "option_facet_ids": [
+      1,
+      4,
+      6,
+      2,
+      5
+    ],
+    "question_id": 9,
+    "stratum": "unrestricted",
+    "targets": [
+      {
+        "analyst_id": "9a19f35b3de4",
+        "gold": "A",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "09288817eccb",
+            "lexical": "C",
+            "seat": 1
+          },
+          {
+            "condition": "W",
+            "id": "8ddd76d5b63c",
+            "lexical": "C",
+            "seat": 2
+          }
+        ],
+        "same_answer_ids": [
+          "27-1-9"
+        ],
+        "source_id": "27-1-9"
+      },
+      {
+        "analyst_id": "cd7d441daf12",
+        "gold": "D",
+        "observations": [
+          {
+            "condition": "R",
+            "id": "2345fd2cee61",
+            "lexical": "D",
+            "seat": 3
+          },
+          {
+            "condition": "W",
+            "id": "493e1edd358a",
+            "lexical": "C",
+            "seat": 0
+          }
+        ],
+        "same_answer_ids": [
+          "27-2-9"
+        ],
+        "source_id": "27-2-9"
+      }
+    ],
+    "topic_id": 27
+  }
+]

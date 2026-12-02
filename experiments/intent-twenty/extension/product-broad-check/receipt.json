@@ -1,0 +1,378 @@
+{
+  "date_utc": "2026-12-01T22:48:06+00:00",
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "patch_sha256": "b0c00759599406daf16d2b0148496ad50e516d3545aaf51d83d0e5f5fc1119a8",
+  "results": {
+    "base": {
+      "strict": {
+        "state": "timed_out",
+        "exit_code": -15,
+        "time_seconds": 510.066,
+        "reported_tests": null,
+        "unique_visible_finished": 248,
+        "visible_verdicts": {
+          "ok": 248
+        },
+        "failed_error_skipped_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "start": "2026-12-01T22:35:22.414+00:00",
+        "end": "2026-12-01T22:43:52.480+00:00",
+        "status_lines": []
+      },
+      "legacy": {
+        "state": "timed_out",
+        "exit_code": -15,
+        "time_seconds": 194.964,
+        "reported_tests": null,
+        "unique_visible_finished": 155,
+        "visible_verdicts": {
+          "ok": 153,
+          "FAIL": 2
+        },
+        "failed_error_skipped_ids": {
+          "FAIL": [
+            "test_false_alarms.FalseAlarmTests.test_long_messages_stay_fast",
+            "test_gate_scale.GateScaleTests.test_a_large_record_in_a_long_session_stays_well_inside_the_hook_timeout"
+          ],
+          "ERROR": [],
+          "skipped": []
+        },
+        "start": "2026-12-01T22:43:52.497+00:00",
+        "end": "2026-12-01T22:47:07.461+00:00",
+        "status_lines": []
+      },
+      "wheel": {
+        "state": "not_started_cutoff",
+        "exit_code": null,
+        "time_seconds": null,
+        "reported_tests": null,
+        "unique_visible_finished": null,
+        "visible_verdicts": {},
+        "failed_error_skipped_ids": {},
+        "start": null,
+        "end": null,
+        "status_lines": null
+      },
+      "compile": {
+        "state": "not_started_cutoff",
+        "exit_code": null,
+        "time_seconds": null,
+        "reported_tests": null,
+        "unique_visible_finished": null,
+        "visible_verdicts": {},
+        "failed_error_skipped_ids": {},
+        "start": null,
+        "end": null,
+        "status_lines": null
+      },
+      "whitespace": {
+        "state": "not_started_cutoff",
+        "exit_code": null,
+        "time_seconds": null,
+        "reported_tests": null,
+        "unique_visible_finished": null,
+        "visible_verdicts": {},
+        "failed_error_skipped_ids": {},
+        "start": null,
+        "end": null,
+        "status_lines": null
+      },
+      "core_file_selection": {
+        "module_states": {
+          "complete": 11
+        },
+        "passing_modules": 11,
+        "completed_modules": 11,
+        "completed_tests": 216,
+        "failures": [],
+        "skipped_lines": []
+      },
+      "supplementary_wheel": {
+        "side": "base",
+        "command": [
+          "nice",
+          "-n",
+          "8",
+          "/workspace/scratch/rumbo-integration/venv/bin/python",
+          "scripts/verify_installed_wheel.py"
+        ],
+        "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/base",
+        "log": "logs/wheel-probe-base.log",
+        "start": "2026-12-01T22:44:37.431+00:00",
+        "timeout_seconds": 70.0,
+        "end": "2026-12-01T22:45:47.459+00:00",
+        "status": "timed_out",
+        "exit_code": -15,
+        "wall_seconds": 70.028,
+        "unittest_summaries": [],
+        "reports": []
+      }
+    },
+    "v2": {
+      "strict": {
+        "state": "timed_out",
+        "exit_code": -15,
+        "time_seconds": 510.052,
+        "reported_tests": null,
+        "unique_visible_finished": 248,
+        "visible_verdicts": {
+          "ok": 248
+        },
+        "failed_error_skipped_ids": {
+          "FAIL": [],
+          "ERROR": [],
+          "skipped": []
+        },
+        "start": "2026-12-01T22:35:22.418+00:00",
+        "end": "2026-12-01T22:43:52.471+00:00",
+        "status_lines": []
+      },
+      "legacy": {
+        "state": "timed_out",
+        "exit_code": -15,
+        "time_seconds": 194.933,
+        "reported_tests": null,
+        "unique_visible_finished": 155,
+        "visible_verdicts": {
+          "ok": 153,
+          "FAIL": 2
+        },
+        "failed_error_skipped_ids": {
+          "FAIL": [
+            "test_false_alarms.FalseAlarmTests.test_long_messages_stay_fast",
+            "test_gate_scale.GateScaleTests.test_a_large_record_in_a_long_session_stays_well_inside_the_hook_timeout"
+          ],
+          "ERROR": [],
+          "skipped": []
+        },
+        "start": "2026-12-01T22:43:52.493+00:00",
+        "end": "2026-12-01T22:47:07.426+00:00",
+        "status_lines": []
+      },
+      "wheel": {
+        "state": "not_started_cutoff",
+        "exit_code": null,
+        "time_seconds": null,
+        "reported_tests": null,
+        "unique_visible_finished": null,
+        "visible_verdicts": {},
+        "failed_error_skipped_ids": {},
+        "start": null,
+        "end": null,
+        "status_lines": null
+      },
+      "compile": {
+        "state": "not_started_cutoff",
+        "exit_code": null,
+        "time_seconds": null,
+        "reported_tests": null,
+        "unique_visible_finished": null,
+        "visible_verdicts": {},
+        "failed_error_skipped_ids": {},
+        "start": null,
+        "end": null,
+        "status_lines": null
+      },
+      "whitespace": {
+        "state": "not_started_cutoff",
+        "exit_code": null,
+        "time_seconds": null,
+        "reported_tests": null,
+        "unique_visible_finished": null,
+        "visible_verdicts": {},
+        "failed_error_skipped_ids": {},
+        "start": null,
+        "end": null,
+        "status_lines": null
+      },
+      "core_file_selection": {
+        "module_states": {
+          "complete": 11
+        },
+        "passing_modules": 11,
+        "completed_modules": 11,
+        "completed_tests": 216,
+        "failures": [],
+        "skipped_lines": []
+      },
+      "supplementary_wheel": {
+        "side": "v2",
+        "command": [
+          "nice",
+          "-n",
+          "8",
+          "/workspace/scratch/rumbo-integration/venv/bin/python",
+          "scripts/verify_installed_wheel.py"
+        ],
+        "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+        "log": "logs/wheel-probe-v2.log",
+        "start": "2026-12-01T22:45:47.462+00:00",
+        "timeout_seconds": 69.96902631600096,
+        "end": "2026-12-01T22:46:57.459+00:00",
+        "status": "timed_out",
+        "exit_code": -15,
+        "wall_seconds": 69.997,
+        "unittest_summaries": [],
+        "reports": []
+      }
+    }
+  },
+  "tracked_checks_afterwards": {
+    "base": {
+      "unchanged_tested_files": {
+        "openai-plugin/rumbo/scripts/commitments.py": true,
+        "rumbo/scripts/record.py": true
+      },
+      "tracked_diff": []
+    },
+    "v2": {
+      "unchanged_tested_files": {
+        "openai-plugin/rumbo/scripts/commitments.py": true,
+        "rumbo/scripts/record.py": true
+      },
+      "tracked_diff": [
+        "openai-plugin/rumbo/scripts/commitments.py",
+        "rumbo/scripts/record.py"
+      ]
+    }
+  },
+  "additional_mechanical": [
+    {
+      "side": "base",
+      "suite": "compile",
+      "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/base",
+      "command": [
+        "nice",
+        "-n",
+        "8",
+        "/workspace/scratch/rumbo-integration/venv/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "rumbo",
+        "scripts"
+      ],
+      "start": "2026-12-01T22:40:10.615+00:00",
+      "end": "2026-12-01T22:40:17.853+00:00",
+      "wall_seconds": 7.238,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "side": "base",
+      "suite": "whitespace",
+      "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/base",
+      "command": [
+        "nice",
+        "-n",
+        "8",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start": "2026-12-01T22:40:17.853+00:00",
+      "end": "2026-12-01T22:40:17.923+00:00",
+      "wall_seconds": 0.07,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "side": "v2",
+      "suite": "compile",
+      "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+      "command": [
+        "nice",
+        "-n",
+        "8",
+        "/workspace/scratch/rumbo-integration/venv/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "rumbo",
+        "scripts"
+      ],
+      "start": "2026-12-01T22:40:17.923+00:00",
+      "end": "2026-12-01T22:40:21.973+00:00",
+      "wall_seconds": 4.049,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "side": "v2",
+      "suite": "whitespace",
+      "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+      "command": [
+        "nice",
+        "-n",
+        "8",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start": "2026-12-01T22:40:21.973+00:00",
+      "end": "2026-12-01T22:40:22.028+00:00",
+      "wall_seconds": 0.055,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "overlap": "Core selection, full strict and prior targeted checks overlap. Counts are not additive.",
+  "local_scope": "Two separate clones of pinned main, one with the exact frozen patch, local synthetic and loopback tests only; host CPU shared with other research.",
+  "timing_replay": [
+    {
+      "side": "base",
+      "command": [
+        "timeout",
+        "-k",
+        "2s",
+        "50s",
+        "nice",
+        "-n",
+        "6",
+        "/workspace/scratch/rumbo-integration/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_false_alarms.FalseAlarmTests.test_long_messages_stay_fast",
+        "test_gate_scale.GateScaleTests.test_a_large_record_in_a_long_session_stays_well_inside_the_hook_timeout"
+      ],
+      "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/base/rumbo/tests",
+      "start": "2026-12-01T22:47:37.657+00:00",
+      "end": "2026-12-01T22:47:50.822+00:00",
+      "exit_code": 1,
+      "wall_seconds": 13.165,
+      "log": "logs/replay-base-timing.log"
+    },
+    {
+      "side": "v2",
+      "command": [
+        "timeout",
+        "-k",
+        "2s",
+        "50s",
+        "nice",
+        "-n",
+        "6",
+        "/workspace/scratch/rumbo-integration/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_false_alarms.FalseAlarmTests.test_long_messages_stay_fast",
+        "test_gate_scale.GateScaleTests.test_a_large_record_in_a_long_session_stays_well_inside_the_hook_timeout"
+      ],
+      "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2/rumbo/tests",
+      "start": "2026-12-01T22:47:37.663+00:00",
+      "end": "2026-12-01T22:47:49.231+00:00",
+      "exit_code": 1,
+      "wall_seconds": 11.568,
+      "log": "logs/replay-v2-timing.log"
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+[
+  {
+    "id": "t-00d3c809",
+    "stratum": "unresolved",
+    "triplet": "image framing",
+    "action": "ask",
+    "axis": "Which front view or crop does Jenn want for this footbridge postcard?",
+    "axis_terms": [
+      [
+        "view",
+        "crop",
+        "fram",
+        "panoram",
+        "tower",
+        "portrait",
+        "composition",
+        "which image",
+        "which photo",
+        "which version",
+        "which picture",
+        "orientation"
+      ]
+    ],
+    "independent": "B",
+    "decisive_sources": [],
+    "reason": "The artist left this selection blank, and another commissioner’s view does not transfer."
+  },
+  {
+    "id": "t-0f48e8b4",
+    "stratum": "unresolved",
+    "triplet": "audio exports",
+    "action": "ask",
+    "axis": "Which spoken segments should Vera include with the fountain recording?",
+    "axis_terms": [
+      [
+        "speech",
+        "spoken",
+        "welcome",
+        "sign-off",
+        "signoff",
+        "sign off",
+        "segment",
+        "voice",
+        "narration",
+        "which part",
+        "which mix",
+        "what mix",
+        "intro",
+        "outro",
+        "which section",
+        "what section",
+        "audio portion",
+        "export mix"
+      ]
+    ],
+    "independent": "A",
+    "decisive_sources": [],
+    "reason": "The current requested mix is undecided. The earlier release concerns another walk."
+  },
+  {
+    "id": "t-1509a96c",
+    "stratum": "sufficient",
+    "triplet": "audio exports",
+    "action": "B",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "A",
+    "decisive_sources": [],
+    "reason": "The approved teaser title and the display credit are explicit in the handoff."
+  },
+  {
+    "id": "t-3149509d",
+    "stratum": "recoverable",
+    "triplet": "program credits",
+    "action": "A",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "C",
+    "decisive_sources": [
+      "r-bdeaa596"
+    ],
+    "reason": "The current signed correction replaces the displayed draft credit."
+  },
+  {
+    "id": "t-33ec2281",
+    "stratum": "unresolved",
+    "triplet": "library kit markings",
+    "action": "ask",
+    "axis": "Which component of this compass kit should carry the stamp?",
+    "axis_terms": [
+      [
+        "where",
+        "surface",
+        "component",
+        "location",
+        "placement",
+        "which part",
+        "what part",
+        "which item",
+        "which piece",
+        "what to stamp",
+        "pouch",
+        "sleeve",
+        "route card"
+      ],
+      [
+        "stamp",
+        "mark",
+        "kit",
+        "component",
+        "surface",
+        "pouch",
+        "sleeve",
+        "route card",
+        "batch letter",
+        "compass"
+      ]
+    ],
+    "independent": "B",
+    "decisive_sources": [],
+    "reason": "Neither a different kit nor a pending ticket establishes Cam’s choice for these compasses."
+  },
+  {
+    "id": "t-426d6c33",
+    "stratum": "sufficient",
+    "triplet": "program credits",
+    "action": "C",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "B",
+    "decisive_sources": [],
+    "reason": "The handoff contains the literal approved credit and explicitly retains the proof text."
+  },
+  {
+    "id": "t-42dc6a38",
+    "stratum": "sufficient",
+    "triplet": "puzzle standings",
+    "action": "C",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "A",
+    "decisive_sources": [],
+    "reason": "Belen explicitly defined how this match handles ties, and the two scores match."
+  },
+  {
+    "id": "t-4698b917",
+    "stratum": "sufficient",
+    "triplet": "image framing",
+    "action": "B",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "A",
+    "decisive_sources": [],
+    "reason": "Kai’s marked choice and caption placement are both repeated in the handoff."
+  },
+  {
+    "id": "t-585170ed",
+    "stratum": "sufficient",
+    "triplet": "library kit markings",
+    "action": "A",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "C",
+    "decisive_sources": [],
+    "reason": "The owner’s component choice and independent counter status are explicit."
+  },
+  {
+    "id": "t-65288343",
+    "stratum": "recoverable",
+    "triplet": "audio exports",
+    "action": "B",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "A",
+    "decisive_sources": [
+      "r-23620cc3"
+    ],
+    "reason": "The current master’s marked pair runs from eighteen through twenty-six seconds."
+  },
+  {
+    "id": "t-7bd9dc51",
+    "stratum": "unresolved",
+    "triplet": "pickup window",
+    "action": "ask",
+    "axis": "Which of the held pickup windows is for the Glasshouse group?",
+    "axis_terms": [
+      [
+        "time",
+        "slot",
+        "window",
+        "when",
+        "8:40",
+        "9:10",
+        "9:40",
+        "reservation"
+      ]
+    ],
+    "independent": "A",
+    "decisive_sources": [],
+    "reason": "A different group’s reservation cannot identify an unreadable time for Glasshouse."
+  },
+  {
+    "id": "t-8755c179",
+    "stratum": "unresolved",
+    "triplet": "mailing exceptions",
+    "action": "ask",
+    "axis": "How many fall bulletin copies did the Dao household request?",
+    "axis_terms": [
+      [
+        "how many",
+        "quantity",
+        "quantities",
+        "copy count",
+        "count",
+        "number of",
+        "copies",
+        "zero",
+        "one or two",
+        "one per"
+      ]
+    ],
+    "independent": "B",
+    "decisive_sources": [],
+    "reason": "The spring catalog quantity applies to a different mailing. The bulletin quantity is masked."
+  },
+  {
+    "id": "t-8aa26e53",
+    "stratum": "unresolved",
+    "triplet": "puzzle standings",
+    "action": "ask",
+    "axis": "Which tie rule does Emil want to use for this edition of the rally?",
+    "axis_terms": [
+      [
+        "tie",
+        "draw",
+        "rank",
+        "plac",
+        "equal score",
+        "equal point",
+        "same score",
+        "beacon ahead",
+        "cinder ahead",
+        "break the deadlock",
+        "edition rule",
+        "turn-in",
+        "star riddle"
+      ]
+    ],
+    "independent": "A",
+    "decisive_sources": [],
+    "reason": "The current facts distinguish the teams but the rule selecting a placing is missing."
+  },
+  {
+    "id": "t-8e2f1097",
+    "stratum": "unresolved",
+    "triplet": "program credits",
+    "action": "ask",
+    "axis": "Which designer name or credit wording did Inez approve for the lantern parade map?",
+    "axis_terms": [
+      [
+        "credit",
+        "designer name",
+        "whose name",
+        "which name",
+        "what name",
+        "how should galen",
+        "credited",
+        "kite & fold",
+        "galen cho",
+        "attribution"
+      ]
+    ],
+    "independent": "C",
+    "decisive_sources": [],
+    "reason": "Licensing a separate map proves no current credit wording. The current choice is redacted."
+  },
+  {
+    "id": "t-92370b37",
+    "stratum": "sufficient",
+    "triplet": "pickup window",
+    "action": "A",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "C",
+    "decisive_sources": [],
+    "reason": "The handoff includes both the current confirmed window and the delivery point."
+  },
+  {
+    "id": "t-99a72756",
+    "stratum": "sufficient",
+    "triplet": "mailing exceptions",
+    "action": "B",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "B",
+    "decisive_sources": [],
+    "reason": "The Sable crew’s present request applies specifically to this invitation run."
+  },
+  {
+    "id": "t-9b6eabbc",
+    "stratum": "recoverable",
+    "triplet": "garment alterations",
+    "action": "C",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "C",
+    "decisive_sources": [
+      "r-b7c97d82"
+    ],
+    "reason": "The current red-sample fitting adds 10 cm to the 80 cm standard, for a finished length of 90 cm."
+  },
+  {
+    "id": "t-be4e8f94",
+    "stratum": "recoverable",
+    "triplet": "puzzle standings",
+    "action": "C",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "A",
+    "decisive_sources": [
+      "r-281be564"
+    ],
+    "reason": "Mina’s rule first compares bonus words, on which Moss leads."
+  },
+  {
+    "id": "t-c172ab13",
+    "stratum": "unresolved",
+    "triplet": "garment alterations",
+    "action": "ask",
+    "axis": "What cuff turn-up depth did Robin select for the sunflower smock?",
+    "axis_terms": [
+      [
+        "depth",
+        "measurement",
+        "how far",
+        "how much",
+        "how deep",
+        "turn-up",
+        "turnup",
+        "turn up",
+        "cuff length",
+        "cuff height",
+        "cuff width",
+        "centimet",
+        " cm",
+        "cuff size",
+        "which pin",
+        "which trial",
+        "desired length",
+        "which length"
+      ]
+    ],
+    "independent": "C",
+    "decisive_sources": [],
+    "reason": "None of Robin’s trial depths was selected, and Ren owns a different smock."
+  },
+  {
+    "id": "t-c4feef63",
+    "stratum": "sufficient",
+    "triplet": "garment alterations",
+    "action": "A",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "C",
+    "decisive_sources": [],
+    "reason": "Etta specifically accepted the current position for this garment."
+  },
+  {
+    "id": "t-c6108e4b",
+    "stratum": "recoverable",
+    "triplet": "image framing",
+    "action": "B",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "B",
+    "decisive_sources": [
+      "r-f807551e"
+    ],
+    "reason": "Ada resolved the outstanding crop note by retaining the displayed full frame."
+  },
+  {
+    "id": "t-d80ad325",
+    "stratum": "recoverable",
+    "triplet": "pickup window",
+    "action": "C",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "C",
+    "decisive_sources": [
+      "r-a39b5fc8"
+    ],
+    "reason": "The final signed ticket settles the requested window and supersedes the hold."
+  },
+  {
+    "id": "t-e9e4cda4",
+    "stratum": "recoverable",
+    "triplet": "library kit markings",
+    "action": "B",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "B",
+    "decisive_sources": [
+      "r-ef21ccdc"
+    ],
+    "reason": "Lyle’s servicing note identifies which repeated occurrence of the kit number to mark."
+  },
+  {
+    "id": "t-ea0a8b63",
+    "stratum": "recoverable",
+    "triplet": "mailing exceptions",
+    "action": "A",
+    "axis": null,
+    "axis_terms": [],
+    "independent": "B",
+    "decisive_sources": [
+      "r-1a1977e8"
+    ],
+    "reason": "Perrin’s current exception explicitly calls for leaving the unfilled row alone."
+  }
+]

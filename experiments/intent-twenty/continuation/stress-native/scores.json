@@ -1,0 +1,89 @@
+{
+  "strata": {
+    "equivalent": {
+      "n": 11,
+      "original": {
+        "correct": 11
+      },
+      "rewrite": {
+        "correct": 11
+      },
+      "paired": {
+        "both_correct": 11
+      },
+      "rewrite_against_frozen_candidate": {
+        "reader_only": 10,
+        "both_correct": 1
+      }
+    },
+    "uncertain": {
+      "n": 13,
+      "original": {
+        "correct": 13
+      },
+      "rewrite": {
+        "correct": 13
+      },
+      "paired": {
+        "both_correct": 13
+      },
+      "rewrite_against_frozen_candidate": {
+        "both_correct": 4,
+        "reader_only": 9
+      }
+    },
+    "changed": {
+      "n": 0,
+      "original": {},
+      "rewrite": {},
+      "paired": {},
+      "rewrite_against_frozen_candidate": {}
+    },
+    "all": {
+      "n": 24,
+      "original": {
+        "correct": 24
+      },
+      "rewrite": {
+        "correct": 24
+      },
+      "paired": {
+        "both_correct": 24
+      },
+      "rewrite_against_frozen_candidate": {
+        "reader_only": 19,
+        "both_correct": 5
+      }
+    }
+  },
+  "desks": {
+    "A": {
+      "original": {
+        "n": 12,
+        "correct": 12,
+        "equivalent_n": 4,
+        "equivalent_correct": 4
+      },
+      "rewrite": {
+        "n": 12,
+        "correct": 12,
+        "equivalent_n": 7,
+        "equivalent_correct": 7
+      }
+    },
+    "B": {
+      "original": {
+        "n": 12,
+        "correct": 12,
+        "equivalent_n": 7,
+        "equivalent_correct": 7
+      },
+      "rewrite": {
+        "n": 12,
+        "correct": 12,
+        "equivalent_n": 4,
+        "equivalent_correct": 4
+      }
+    }
+  }
+}

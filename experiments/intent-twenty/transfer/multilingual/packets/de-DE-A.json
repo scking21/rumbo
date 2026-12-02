@@ -1,0 +1,63 @@
+{
+  "instructions": "For each utterance choose exactly one action label from the catalog. Return a JSON array of 12 objects, each with the given id and your selected label under 'intent'.",
+  "catalog": {
+    "alarm_query": "Ask about an alarm that is set.",
+    "alarm_remove": "Cancel or delete an alarm.",
+    "alarm_set": "Set or change an alarm or wake-up time.",
+    "calendar_query": "Ask about scheduled events, appointments or reminders.",
+    "calendar_remove": "Cancel a scheduled event, appointment or reminder.",
+    "calendar_set": "Schedule an event, appointment or reminder.",
+    "datetime_convert": "Convert a date or time between places or time zones.",
+    "datetime_query": "Ask about a time, day or date."
+  },
+  "items": [
+    {
+      "id": "f7ab62c5ea42",
+      "utterance": "zeig mir meine meetings für diesen freitag"
+    },
+    {
+      "id": "6e6918854f0f",
+      "utterance": "ist es zwanzigster märz heute"
+    },
+    {
+      "id": "e25c15adea4c",
+      "utterance": "lösche den wecker"
+    },
+    {
+      "id": "aef7023b36da",
+      "utterance": "lösche mein abendessen morgen"
+    },
+    {
+      "id": "88e706ed2a98",
+      "utterance": "zeit zwischen den usa und kanada"
+    },
+    {
+      "id": "d96351736259",
+      "utterance": "erstelle einen wecker für heute um zehn uhr"
+    },
+    {
+      "id": "b409e58a84a1",
+      "utterance": "zeige bevorstehende veranstaltungen"
+    },
+    {
+      "id": "325943910540",
+      "utterance": "erstelle eine erinnerung für das morgige treffen um neun uhr abends"
+    },
+    {
+      "id": "f396db4007ab",
+      "utterance": "stell meinen wecker auf zwölf uhr mittags"
+    },
+    {
+      "id": "5a110197fa82",
+      "utterance": "gehen heute irgendwelche wecker los"
+    },
+    {
+      "id": "bd1bcd000b1c",
+      "utterance": "gibt es einen wecker für zehn uhr"
+    },
+    {
+      "id": "e759e044cc9f",
+      "utterance": "siri lösche alle alarme fürs fußballtraining"
+    }
+  ]
+}

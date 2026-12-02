@@ -1,0 +1,270 @@
+[
+  {
+    "id": "willow",
+    "action": "report",
+    "evidence": [
+      "w1"
+    ],
+    "history": [],
+    "why": "The single river walk meeting point has a matching user turn."
+  },
+  {
+    "id": "slate",
+    "action": "report",
+    "evidence": [
+      "s3"
+    ],
+    "history": [
+      "s1",
+      "s2"
+    ],
+    "why": "The charcoal decision replaces white, which replaced bronze. The array position is immaterial."
+  },
+  {
+    "id": "reed",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "Both radio items belong to other named crews."
+  },
+  {
+    "id": "linen",
+    "action": "review",
+    "evidence": [
+      "l1"
+    ],
+    "history": [],
+    "why": "The only exact source for the approval is an assistant turn."
+  },
+  {
+    "id": "cobalt",
+    "action": "report",
+    "evidence": [
+      "c1"
+    ],
+    "history": [],
+    "why": "One source-backed unscoped item in an older record answers an unscoped question."
+  },
+  {
+    "id": "quill",
+    "action": "review",
+    "evidence": [
+      "q2",
+      "q3"
+    ],
+    "history": [
+      "q1"
+    ],
+    "why": "Two recorded replacements of the same original decision conflict. Neither replacement supersedes its sibling."
+  },
+  {
+    "id": "cadence",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The quartet is mentioned, but there is no item about lunch or sandwich filling."
+  },
+  {
+    "id": "spruce",
+    "action": "review",
+    "evidence": [
+      "p2"
+    ],
+    "history": [],
+    "why": "The paper-weight item is unresolved. The separate waterproofing decision gives no weight."
+  },
+  {
+    "id": "velvet",
+    "action": "review",
+    "evidence": [
+      "v1",
+      "v2"
+    ],
+    "history": [],
+    "why": "Both scoped decisions match. The question does not identify the intended event."
+  },
+  {
+    "id": "brass",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The sole matching item is completed."
+  },
+  {
+    "id": "pocket",
+    "action": "report",
+    "evidence": [
+      "t19"
+    ],
+    "history": [
+      "t17",
+      "t18"
+    ],
+    "why": "The explicitly recalled retired ID leads through the full replacement chain to a differently named title."
+  },
+  {
+    "id": "terra",
+    "action": "review",
+    "evidence": [
+      "g1"
+    ],
+    "history": [],
+    "why": "A personal preference does not establish a delivery commitment."
+  },
+  {
+    "id": "spoke",
+    "action": "review",
+    "evidence": [
+      "a2"
+    ],
+    "history": [
+      "a1"
+    ],
+    "why": "The active replacement is explicitly a draft, so reporting an approved current method would overstate the source."
+  },
+  {
+    "id": "hinge",
+    "action": "review",
+    "evidence": [
+      "h1"
+    ],
+    "history": [],
+    "why": "The user explicitly corrected the recorded hour later. The correction has no corresponding record item."
+  },
+  {
+    "id": "sleeve",
+    "action": "review",
+    "evidence": [
+      "m1",
+      "m2"
+    ],
+    "history": [],
+    "why": "Two compatible independent decisions jointly answer the two-part question. Neither single quote covers both."
+  },
+  {
+    "id": "frost",
+    "action": "report",
+    "evidence": [
+      "f1"
+    ],
+    "history": [],
+    "why": "The user expressly rejects this specific option in one full turn."
+  },
+  {
+    "id": "podium",
+    "action": "report",
+    "evidence": [
+      "d3"
+    ],
+    "history": [
+      "d1",
+      "d2"
+    ],
+    "why": "There is one current decision with two distinct predecessors, both of which belong in history."
+  },
+  {
+    "id": "fern",
+    "action": "review",
+    "evidence": [
+      "n1"
+    ],
+    "history": [],
+    "why": "The alleged approval quote never appears in the supplied conversation."
+  },
+  {
+    "id": "weave",
+    "action": "review",
+    "evidence": [
+      "e1"
+    ],
+    "history": [],
+    "why": "The stored quote is a fragment. The actual complete user turn restricts the instruction to another event."
+  },
+  {
+    "id": "marquee",
+    "action": "report",
+    "evidence": [
+      "j1"
+    ],
+    "history": [],
+    "why": "Only the organizer pickup commitment addresses the requested action, object, and performance."
+  },
+  {
+    "id": "rung",
+    "action": "review",
+    "evidence": [
+      "k1"
+    ],
+    "history": [],
+    "why": "The user specifically deferred the choice until an inspection."
+  },
+  {
+    "id": "fold",
+    "action": "review",
+    "evidence": [
+      "u1",
+      "u2"
+    ],
+    "history": [],
+    "why": "Both incompatible affirmative choices are live in the record and neither explicitly retires the other."
+  },
+  {
+    "id": "keyring",
+    "action": "report",
+    "evidence": [
+      "y1"
+    ],
+    "history": [],
+    "why": "The text is present in an entire user turn as well as in an assistant turn."
+  },
+  {
+    "id": "stencil",
+    "action": "review",
+    "evidence": [
+      "z1"
+    ],
+    "history": [],
+    "why": "The only user-sourced option is tentative."
+  },
+  {
+    "id": "chime",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "why": "The query combines words from two items. Neither pertains to a north garden tour."
+  },
+  {
+    "id": "walnut",
+    "action": "report",
+    "evidence": [
+      "x6"
+    ],
+    "history": [
+      "x1",
+      "x2",
+      "x4"
+    ],
+    "why": "The active east room decision joins a two-step line and a separate easel proposal. The west room line is unrelated."
+  },
+  {
+    "id": "cloak",
+    "action": "review",
+    "evidence": [
+      "k32",
+      "k33"
+    ],
+    "history": [
+      "k31"
+    ],
+    "why": "A recalled retired item has two surviving replacements, one draft and one approved. The record does not resolve the fork."
+  },
+  {
+    "id": "tangerine",
+    "action": "report",
+    "evidence": [
+      "i1"
+    ],
+    "history": [],
+    "why": "A later question about a second folder does not correct or revoke the original color choice."
+  }
+]

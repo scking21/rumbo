@@ -1,0 +1,514 @@
+[
+  {
+    "token": "R001",
+    "question": "When is handover?",
+    "resolved": true,
+    "gold": "12:55 (12:55 p.m.)",
+    "handoff": "Hand over at 12:55 in the Birch Office. Sal handles headset inventory. Never send a client’s original document home with a volunteer. Interpreters may use the short intake card for a returning client whose address is unchanged. If the appointment display freezes, call names from the numbered desk list. Store the signed language tally in envelope J. The language for the last walk-in slot is still undecided.",
+    "answer": "12:55"
+  },
+  {
+    "token": "R002",
+    "question": "Which item must stay in the building?",
+    "resolved": true,
+    "gold": "Sample jacket",
+    "handoff": "Doors open at 18:20 at the Linden Annex. The welcome text still gives the old details. Keep the sample jacket in the building. A singer may borrow a spare scarf if their own scarf’s clasp is broken. Priya counts returns. If the size scanner is offline, use the paper sizing grid. Put alteration slips in tray D. The bass section’s waistcoat pattern is still undecided.",
+    "answer": "The sample jacket"
+  },
+  {
+    "token": "R003",
+    "question": "What does staff put the job ID on when the printer jams?",
+    "resolved": true,
+    "gold": "Plain kraft tag",
+    "handoff": "Hand over to the night team at 17:25 at the Cedar Counter. Nev collects the aprons. Never print a customer’s phone number on an intake tag. Include the serial number unless the item has no manufacturer plate, in which case you may omit it. If the tag printer jams, copy the job ID to a plain kraft tag. Seal the duplicate repair register in pouch K before leaving. The scrap box pickup day is still open.",
+    "answer": "A plain kraft tag"
+  },
+  {
+    "token": "R004",
+    "question": "Where does the corrected index go?",
+    "resolved": true,
+    "gold": "Violet wallet",
+    "handoff": "Meet at 11:35 at the Pearl Desk. Keep ink off every original proof. For an out-of-sequence spread, reviewers may pencil the page number on a removable flag. Niko checks the captions. If the viewing lamp fails, move the full proof to the north lightbox. Put the corrected index in the violet wallet. The publisher is still deciding on the cover finish.",
+    "answer": "The violet wallet"
+  },
+  {
+    "token": "R005",
+    "question": "What is the name of the assigned return boat?",
+    "resolved": false,
+    "gold": null,
+    "handoff": "Check in at Copper Shelter, 08:45. Lou counts radios. Never enter the pump enclosure. Guided walkers may use single-sheet routes. Use laminated roster if tablet dies. File signed mileage sheet in locker H. Boat unassigned.",
+    "answer": "insufficient evidence"
+  },
+  {
+    "token": "R006",
+    "question": "Who owns the accessibility-ramp check?",
+    "resolved": true,
+    "gold": "Miri",
+    "handoff": "Check the equipment at 09:40 in the Lantern Booth. Miri checks the accessibility ramp. Audience members may never copy the recordings. If a caption drops, hosts may replay the last clip once. If the caption monitor goes black, use the printed transcript binder. File the playback log in the grey cabinet at closing. A second interpreter has been requested, and their attendance is still unconfirmed.",
+    "answer": "Miri"
+  },
+  {
+    "token": "R007",
+    "question": "Under what condition may a guest leave an outer sleeve unsealed?",
+    "resolved": true,
+    "gold": "The print is in a backing folder",
+    "handoff": "Intake moves to the Map Alcove and closes at 15:50. The printed flyers still give the old details. Never use adhesive tape on artwork. A guest may leave the outer sleeve unsealed if the print is in a backing folder. Ira handles volunteer sign-in. If the barcode reader fails, record item IDs in the orange ledger. At close, put the signed custody sheet in drawer F. The number of spare backing folders is still unknown.",
+    "answer": "If the print is in a backing folder"
+  },
+  {
+    "token": "R008",
+    "question": "Where does the lot summary go?",
+    "resolved": true,
+    "gold": "Amber folder",
+    "handoff": "Count tubs 13:45, Willow Nook. Bea counts empty scoops. Never open conservation packets at the bench. Ordinary tubs may use white ties if green runs out. If scales fail, send closed tubs to weigh desk.",
+    "answer": "insufficient evidence"
+  },
+  {
+    "token": "R009",
+    "question": "Where is check-in?",
+    "resolved": true,
+    "gold": "Copper Shelter",
+    "handoff": "Check in at Copper Shelter, 08:45. Lou counts radios. Never enter the pump enclosure. Guided walkers may use single-sheet routes. Use laminated roster if tablet dies. File signed mileage sheet in locker H. Boat unassigned.",
+    "answer": "Copper Shelter"
+  },
+  {
+    "token": "R010",
+    "question": "What list is used if the appointment display freezes?",
+    "resolved": true,
+    "gold": "Numbered desk list",
+    "handoff": "Hand over at 12:55 in the Birch Office. Sal handles headset inventory. Never send a client’s original document home with a volunteer. Interpreters may use the short intake card for a returning client whose address is unchanged. If the appointment display freezes, call names from the numbered desk list. Store the signed language tally in envelope J. The language for the last walk-in slot is still undecided.",
+    "answer": "The numbered desk list"
+  },
+  {
+    "token": "R011",
+    "question": "What does staff put the job ID on when the printer jams?",
+    "resolved": true,
+    "gold": "Plain kraft tag",
+    "handoff": "Handover is 17:25 at Cedar Counter. Nev collects aprons. Never print customer phone numbers on tags. Without a manufacturer plate, serials are optional. If the printer jams, copy the job ID onto plain kraft tags.",
+    "answer": "Plain kraft tags"
+  },
+  {
+    "token": "R012",
+    "question": "Who owns the headset inventory?",
+    "resolved": true,
+    "gold": "Sal",
+    "handoff": "Birch Office handover 12:55. Sal inventories headsets. Volunteers never take client originals home. Allow short cards for unchanged-address returnees. Frozen display? Call numbered desk-list names. Envelope J holds signed language tally. Final walk-in language undecided.",
+    "answer": "Sal"
+  },
+  {
+    "token": "R013",
+    "question": "When may a singer borrow a spare scarf?",
+    "resolved": true,
+    "gold": "If their own scarf has a broken clasp",
+    "handoff": "Doors open at 18:20 at the Linden Annex. The welcome text still gives the old details. Keep the sample jacket in the building. A singer may borrow a spare scarf if their own scarf’s clasp is broken. Priya counts returns. If the size scanner is offline, use the paper sizing grid. Put alteration slips in tray D. The bass section’s waistcoat pattern is still undecided.",
+    "answer": "If their own scarf’s clasp is broken"
+  },
+  {
+    "token": "R014",
+    "question": "Where does the signed mileage sheet go?",
+    "resolved": true,
+    "gold": "Locker H",
+    "handoff": "Check in at Copper Shelter, 08:45. Lou counts radios. Never enter the pump enclosure. Guided walkers may use single-sheet routes. Use laminated roster if tablet dies. File signed mileage sheet in locker H. Boat unassigned.",
+    "answer": "Locker H"
+  },
+  {
+    "token": "R015",
+    "question": "How many spare backing folders are available?",
+    "resolved": false,
+    "gold": null,
+    "handoff": "Intake moves to the Map Alcove and closes at 15:50. The printed flyers still give the old details. Never use adhesive tape on artwork. A guest may leave the outer sleeve unsealed if the print is in a backing folder. Ira handles volunteer sign-in. If the barcode reader fails, record item IDs in the orange ledger. At close, put the signed custody sheet in drawer F. The number of spare backing folders is still unknown.",
+    "answer": "insufficient evidence"
+  },
+  {
+    "token": "R016",
+    "question": "Where does the night team take over?",
+    "resolved": true,
+    "gold": "Cedar Counter",
+    "handoff": "Handover is 17:25 at Cedar Counter. Nev collects aprons. Never print customer phone numbers on tags. Without a manufacturer plate, serials are optional. If the printer jams, copy the job ID onto plain kraft tags.",
+    "answer": "Cedar Counter"
+  },
+  {
+    "token": "R017",
+    "question": "Which item must stay in the building?",
+    "resolved": true,
+    "gold": "Sample jacket",
+    "handoff": "Linden Annex doors open 18:20. Keep sample jacket inside. Lend spare scarves for broken clasps. Priya counts returns. If scanner fails, use paper sizing grid. Put alteration slips in tray D. Bass waistcoat pattern undecided.",
+    "answer": "The sample jacket"
+  },
+  {
+    "token": "R018",
+    "question": "What should be used if the size scanner is offline?",
+    "resolved": true,
+    "gold": "Paper sizing grid",
+    "handoff": "Linden Annex doors open 18:20. Keep sample jacket inside. Lend spare scarves for broken clasps. Priya counts returns. If scanner fails, use paper sizing grid. Put alteration slips in tray D. Bass waistcoat pattern undecided.",
+    "answer": "The paper sizing grid"
+  },
+  {
+    "token": "R019",
+    "question": "What is the official spelling of the donor surname?",
+    "resolved": false,
+    "gold": null,
+    "handoff": "Count the final tubs at 13:45 in the Willow Nook. Bea counts the empty scoops. Never open conservation-stock packets at the packing bench. If the green roll runs out, you may use a white tie on an ordinary tub. If the scale fails, send the closed tub to the weigh desk. File the lot summary in the amber folder. The donor’s official surname spelling is still unconfirmed.",
+    "answer": "insufficient evidence"
+  },
+  {
+    "token": "R020",
+    "question": "When does intake close?",
+    "resolved": true,
+    "gold": "15:50 (3:50 p.m.)",
+    "handoff": "Intake moves to the Map Alcove and closes at 15:50. The printed flyers still give the old details. Never use adhesive tape on artwork. A guest may leave the outer sleeve unsealed if the print is in a backing folder. Ira handles volunteer sign-in. If the barcode reader fails, record item IDs in the orange ledger. At close, put the signed custody sheet in drawer F. The number of spare backing folders is still unknown.",
+    "answer": "15:50"
+  },
+  {
+    "token": "R021",
+    "question": "Who owns apron collection?",
+    "resolved": true,
+    "gold": "Nev",
+    "handoff": "Handover is 17:25 at Cedar Counter. Nev collects aprons. Never print customer phone numbers on tags. Without a manufacturer plate, serials are optional. If the printer jams, copy the job ID onto plain kraft tags.",
+    "answer": "Nev"
+  },
+  {
+    "token": "R022",
+    "question": "Which customer detail must never be printed on an intake tag?",
+    "resolved": true,
+    "gold": "Phone number",
+    "handoff": "Hand over to the night team at 17:25 at the Cedar Counter. Nev collects the aprons. Never print a customer’s phone number on an intake tag. Include the serial number unless the item has no manufacturer plate, in which case you may omit it. If the tag printer jams, copy the job ID to a plain kraft tag. Seal the duplicate repair register in pouch K before leaving. The scrap box pickup day is still open.",
+    "answer": "The customer's phone number"
+  },
+  {
+    "token": "R023",
+    "question": "Which area must participants never enter?",
+    "resolved": true,
+    "gold": "Pump enclosure",
+    "handoff": "Check in at 08:45 at the Copper Shelter. Lou counts the radios. Participants must never enter the pump enclosure. Walkers travelling with a guide may carry the single-sheet route in place of the full booklet. If the check-in tablet dies, mark arrivals on the laminated roster. Leave the signed mileage sheet in locker H. The ferry operator has yet to assign the return boat, so its name is still unknown.",
+    "answer": "The pump enclosure"
+  },
+  {
+    "token": "R024",
+    "question": "When may the host replay the last clip once?",
+    "resolved": true,
+    "gold": "If a caption drops",
+    "handoff": "Check the equipment at 09:40 in the Lantern Booth. Miri checks the accessibility ramp. Audience members may never copy the recordings. If a caption drops, hosts may replay the last clip once. If the caption monitor goes black, use the printed transcript binder. File the playback log in the grey cabinet at closing. A second interpreter has been requested, and their attendance is still unconfirmed.",
+    "answer": "If a caption drops"
+  },
+  {
+    "token": "R025",
+    "question": "Where does the corrected index go?",
+    "resolved": true,
+    "gold": "Violet wallet",
+    "handoff": "Meet 11:35, Pearl Desk. Never ink originals. For misordered spreads, pencil page numbers on removable flags. Niko checks captions. Failed lamp? Move full proof to north lightbox. Violet wallet holds corrected index. Cover finish undecided.",
+    "answer": "The violet wallet"
+  },
+  {
+    "token": "R026",
+    "question": "What time is the equipment check?",
+    "resolved": true,
+    "gold": "09:40 (9:40 a.m.)",
+    "handoff": "Check the equipment at 09:40 in the Lantern Booth. Miri checks the accessibility ramp. Audience members may never copy the recordings. If a caption drops, hosts may replay the last clip once. If the caption monitor goes black, use the printed transcript binder. File the playback log in the grey cabinet at closing. A second interpreter has been requested, and their attendance is still unconfirmed.",
+    "answer": "09:40"
+  },
+  {
+    "token": "R027",
+    "question": "Where do the alteration slips go?",
+    "resolved": true,
+    "gold": "Tray D",
+    "handoff": "Linden Annex doors open 18:20. Keep sample jacket inside. Lend spare scarves for broken clasps. Priya counts returns. If scanner fails, use paper sizing grid. Put alteration slips in tray D. Bass waistcoat pattern undecided.",
+    "answer": "Tray D"
+  },
+  {
+    "token": "R028",
+    "question": "What language has been selected for the last walk-in slot?",
+    "resolved": false,
+    "gold": null,
+    "handoff": "Hand over at 12:55 in the Birch Office. Sal handles headset inventory. Never send a client’s original document home with a volunteer. Interpreters may use the short intake card for a returning client whose address is unchanged. If the appointment display freezes, call names from the numbered desk list. Store the signed language tally in envelope J. The language for the last walk-in slot is still undecided.",
+    "answer": "insufficient evidence"
+  },
+  {
+    "token": "R029",
+    "question": "Where does the night team take over?",
+    "resolved": true,
+    "gold": "Cedar Counter",
+    "handoff": "Hand over to the night team at 17:25 at the Cedar Counter. Nev collects the aprons. Never print a customer’s phone number on an intake tag. Include the serial number unless the item has no manufacturer plate, in which case you may omit it. If the tag printer jams, copy the job ID to a plain kraft tag. Seal the duplicate repair register in pouch K before leaving. The scrap box pickup day is still open.",
+    "answer": "Cedar Counter"
+  },
+  {
+    "token": "R030",
+    "question": "Where is the equipment check?",
+    "resolved": true,
+    "gold": "Lantern Booth",
+    "handoff": "Check the equipment at 09:40 in the Lantern Booth. Miri checks the accessibility ramp. Audience members may never copy the recordings. If a caption drops, hosts may replay the last clip once. If the caption monitor goes black, use the printed transcript binder. File the playback log in the grey cabinet at closing. A second interpreter has been requested, and their attendance is still unconfirmed.",
+    "answer": "The Lantern Booth"
+  },
+  {
+    "token": "R031",
+    "question": "What fastening material is expressly prohibited on the artwork?",
+    "resolved": true,
+    "gold": "Adhesive tape",
+    "handoff": "Map Alcove intake closes 15:50. Never tape artwork. Unsealed sleeves require backing folders. Ira handles volunteer sign-in. Reader failure? Log IDs in orange ledger. File signed custody sheet in drawer F. Spare folder count unknown.",
+    "answer": "Tape"
+  },
+  {
+    "token": "R032",
+    "question": "What is the official spelling of the donor surname?",
+    "resolved": false,
+    "gold": null,
+    "handoff": "Count tubs 13:45, Willow Nook. Bea counts empty scoops. Never open conservation packets at the bench. Ordinary tubs may use white ties if green runs out. If scales fail, send closed tubs to weigh desk.",
+    "answer": "insufficient evidence"
+  },
+  {
+    "token": "R033",
+    "question": "When is handover?",
+    "resolved": true,
+    "gold": "12:55 (12:55 p.m.)",
+    "handoff": "Birch Office handover 12:55. Sal inventories headsets. Volunteers never take client originals home. Allow short cards for unchanged-address returnees. Frozen display? Call numbered desk-list names. Envelope J holds signed language tally. Final walk-in language undecided.",
+    "answer": "12:55"
+  },
+  {
+    "token": "R034",
+    "question": "What fastening material is expressly prohibited on the artwork?",
+    "resolved": true,
+    "gold": "Adhesive tape",
+    "handoff": "Intake moves to the Map Alcove and closes at 15:50. The printed flyers still give the old details. Never use adhesive tape on artwork. A guest may leave the outer sleeve unsealed if the print is in a backing folder. Ira handles volunteer sign-in. If the barcode reader fails, record item IDs in the orange ledger. At close, put the signed custody sheet in drawer F. The number of spare backing folders is still unknown.",
+    "answer": "Adhesive tape"
+  },
+  {
+    "token": "R035",
+    "question": "Which area must participants never enter?",
+    "resolved": true,
+    "gold": "Pump enclosure",
+    "handoff": "Check in at Copper Shelter, 08:45. Lou counts radios. Never enter the pump enclosure. Guided walkers may use single-sheet routes. Use laminated roster if tablet dies. File signed mileage sheet in locker H. Boat unassigned.",
+    "answer": "The pump enclosure"
+  },
+  {
+    "token": "R036",
+    "question": "When may a singer borrow a spare scarf?",
+    "resolved": true,
+    "gold": "If their own scarf has a broken clasp",
+    "handoff": "Linden Annex doors open 18:20. Keep sample jacket inside. Lend spare scarves for broken clasps. Priya counts returns. If scanner fails, use paper sizing grid. Put alteration slips in tray D. Bass waistcoat pattern undecided.",
+    "answer": "If the singer's clasp is broken"
+  },
+  {
+    "token": "R037",
+    "question": "When does intake close?",
+    "resolved": true,
+    "gold": "15:50 (3:50 p.m.)",
+    "handoff": "Map Alcove intake closes 15:50. Never tape artwork. Unsealed sleeves require backing folders. Ira handles volunteer sign-in. Reader failure? Log IDs in orange ledger. File signed custody sheet in drawer F. Spare folder count unknown.",
+    "answer": "15:50"
+  },
+  {
+    "token": "R038",
+    "question": "When may staff use a white tie on an ordinary tub?",
+    "resolved": true,
+    "gold": "If the green roll runs out",
+    "handoff": "Count the final tubs at 13:45 in the Willow Nook. Bea counts the empty scoops. Never open conservation-stock packets at the packing bench. If the green roll runs out, you may use a white tie on an ordinary tub. If the scale fails, send the closed tub to the weigh desk. File the lot summary in the amber folder. The donor’s official surname spelling is still unconfirmed.",
+    "answer": "If the green roll runs out"
+  },
+  {
+    "token": "R039",
+    "question": "Who owns the empty-scoop count?",
+    "resolved": true,
+    "gold": "Bea",
+    "handoff": "Count the final tubs at 13:45 in the Willow Nook. Bea counts the empty scoops. Never open conservation-stock packets at the packing bench. If the green roll runs out, you may use a white tie on an ordinary tub. If the scale fails, send the closed tub to the weigh desk. File the lot summary in the amber folder. The donor’s official surname spelling is still unconfirmed.",
+    "answer": "Bea"
+  },
+  {
+    "token": "R040",
+    "question": "Who owns the empty-scoop count?",
+    "resolved": true,
+    "gold": "Bea",
+    "handoff": "Count tubs 13:45, Willow Nook. Bea counts empty scoops. Never open conservation packets at the bench. Ordinary tubs may use white ties if green runs out. If scales fail, send closed tubs to weigh desk.",
+    "answer": "Bea"
+  },
+  {
+    "token": "R041",
+    "question": "What language has been selected for the last walk-in slot?",
+    "resolved": false,
+    "gold": null,
+    "handoff": "Birch Office handover 12:55. Sal inventories headsets. Volunteers never take client originals home. Allow short cards for unchanged-address returnees. Frozen display? Call numbered desk-list names. Envelope J holds signed language tally. Final walk-in language undecided.",
+    "answer": "insufficient evidence"
+  },
+  {
+    "token": "R042",
+    "question": "What should be used if the size scanner is offline?",
+    "resolved": true,
+    "gold": "Paper sizing grid",
+    "handoff": "Doors open at 18:20 at the Linden Annex. The welcome text still gives the old details. Keep the sample jacket in the building. A singer may borrow a spare scarf if their own scarf’s clasp is broken. Priya counts returns. If the size scanner is offline, use the paper sizing grid. Put alteration slips in tray D. The bass section’s waistcoat pattern is still undecided.",
+    "answer": "The paper sizing grid"
+  },
+  {
+    "token": "R043",
+    "question": "What list is used if the appointment display freezes?",
+    "resolved": true,
+    "gold": "Numbered desk list",
+    "handoff": "Birch Office handover 12:55. Sal inventories headsets. Volunteers never take client originals home. Allow short cards for unchanged-address returnees. Frozen display? Call numbered desk-list names. Envelope J holds signed language tally. Final walk-in language undecided.",
+    "answer": "The numbered desk list"
+  },
+  {
+    "token": "R044",
+    "question": "What time does proof review meet?",
+    "resolved": true,
+    "gold": "11:35 (11:35 a.m.)",
+    "handoff": "Meet 11:35, Pearl Desk. Never ink originals. For misordered spreads, pencil page numbers on removable flags. Niko checks captions. Failed lamp? Move full proof to north lightbox. Violet wallet holds corrected index. Cover finish undecided.",
+    "answer": "11:35"
+  },
+  {
+    "token": "R045",
+    "question": "How many spare backing folders are available?",
+    "resolved": false,
+    "gold": null,
+    "handoff": "Map Alcove intake closes 15:50. Never tape artwork. Unsealed sleeves require backing folders. Ira handles volunteer sign-in. Reader failure? Log IDs in orange ledger. File signed custody sheet in drawer F. Spare folder count unknown.",
+    "answer": "insufficient evidence"
+  },
+  {
+    "token": "R046",
+    "question": "Where does the full proof go if the viewing lamp fails?",
+    "resolved": true,
+    "gold": "North lightbox",
+    "handoff": "Meet at 11:35 at the Pearl Desk. Keep ink off every original proof. For an out-of-sequence spread, reviewers may pencil the page number on a removable flag. Niko checks the captions. If the viewing lamp fails, move the full proof to the north lightbox. Put the corrected index in the violet wallet. The publisher is still deciding on the cover finish.",
+    "answer": "The north lightbox"
+  },
+  {
+    "token": "R047",
+    "question": "Where does the lot summary go?",
+    "resolved": true,
+    "gold": "Amber folder",
+    "handoff": "Count the final tubs at 13:45 in the Willow Nook. Bea counts the empty scoops. Never open conservation-stock packets at the packing bench. If the green roll runs out, you may use a white tie on an ordinary tub. If the scale fails, send the closed tub to the weigh desk. File the lot summary in the amber folder. The donor’s official surname spelling is still unconfirmed.",
+    "answer": "The amber folder"
+  },
+  {
+    "token": "R048",
+    "question": "Where do the alteration slips go?",
+    "resolved": true,
+    "gold": "Tray D",
+    "handoff": "Doors open at 18:20 at the Linden Annex. The welcome text still gives the old details. Keep the sample jacket in the building. A singer may borrow a spare scarf if their own scarf’s clasp is broken. Priya counts returns. If the size scanner is offline, use the paper sizing grid. Put alteration slips in tray D. The bass section’s waistcoat pattern is still undecided.",
+    "answer": "Tray D"
+  },
+  {
+    "token": "R049",
+    "question": "Who owns the accessibility-ramp check?",
+    "resolved": true,
+    "gold": "Miri",
+    "handoff": "Check equipment 09:40, Lantern Booth. Miri checks the ramp. Ban audience copying. Hosts may replay the last clip once if captions drop. Use printed transcript binder if monitor blackens. File playback log in grey cabinet.",
+    "answer": "Miri"
+  },
+  {
+    "token": "R050",
+    "question": "Who owns the headset inventory?",
+    "resolved": true,
+    "gold": "Sal",
+    "handoff": "Hand over at 12:55 in the Birch Office. Sal handles headset inventory. Never send a client’s original document home with a volunteer. Interpreters may use the short intake card for a returning client whose address is unchanged. If the appointment display freezes, call names from the numbered desk list. Store the signed language tally in envelope J. The language for the last walk-in slot is still undecided.",
+    "answer": "Sal"
+  },
+  {
+    "token": "R051",
+    "question": "Who owns apron collection?",
+    "resolved": true,
+    "gold": "Nev",
+    "handoff": "Hand over to the night team at 17:25 at the Cedar Counter. Nev collects the aprons. Never print a customer’s phone number on an intake tag. Include the serial number unless the item has no manufacturer plate, in which case you may omit it. If the tag printer jams, copy the job ID to a plain kraft tag. Seal the duplicate repair register in pouch K before leaving. The scrap box pickup day is still open.",
+    "answer": "Nev"
+  },
+  {
+    "token": "R052",
+    "question": "When may staff use a white tie on an ordinary tub?",
+    "resolved": true,
+    "gold": "If the green roll runs out",
+    "handoff": "Count tubs 13:45, Willow Nook. Bea counts empty scoops. Never open conservation packets at the bench. Ordinary tubs may use white ties if green runs out. If scales fail, send closed tubs to weigh desk.",
+    "answer": "If green ties run out"
+  },
+  {
+    "token": "R053",
+    "question": "What time is the equipment check?",
+    "resolved": true,
+    "gold": "09:40 (9:40 a.m.)",
+    "handoff": "Check equipment 09:40, Lantern Booth. Miri checks the ramp. Ban audience copying. Hosts may replay the last clip once if captions drop. Use printed transcript binder if monitor blackens. File playback log in grey cabinet.",
+    "answer": "09:40"
+  },
+  {
+    "token": "R054",
+    "question": "Where does the full proof go if the viewing lamp fails?",
+    "resolved": true,
+    "gold": "North lightbox",
+    "handoff": "Meet 11:35, Pearl Desk. Never ink originals. For misordered spreads, pencil page numbers on removable flags. Niko checks captions. Failed lamp? Move full proof to north lightbox. Violet wallet holds corrected index. Cover finish undecided.",
+    "answer": "The north lightbox"
+  },
+  {
+    "token": "R055",
+    "question": "Where does proof review meet?",
+    "resolved": true,
+    "gold": "Pearl Desk",
+    "handoff": "Meet at 11:35 at the Pearl Desk. Keep ink off every original proof. For an out-of-sequence spread, reviewers may pencil the page number on a removable flag. Niko checks the captions. If the viewing lamp fails, move the full proof to the north lightbox. Put the corrected index in the violet wallet. The publisher is still deciding on the cover finish.",
+    "answer": "Pearl Desk"
+  },
+  {
+    "token": "R056",
+    "question": "What time does proof review meet?",
+    "resolved": true,
+    "gold": "11:35 (11:35 a.m.)",
+    "handoff": "Meet at 11:35 at the Pearl Desk. Keep ink off every original proof. For an out-of-sequence spread, reviewers may pencil the page number on a removable flag. Niko checks the captions. If the viewing lamp fails, move the full proof to the north lightbox. Put the corrected index in the violet wallet. The publisher is still deciding on the cover finish.",
+    "answer": "11:35"
+  },
+  {
+    "token": "R057",
+    "question": "When may the host replay the last clip once?",
+    "resolved": true,
+    "gold": "If a caption drops",
+    "handoff": "Check equipment 09:40, Lantern Booth. Miri checks the ramp. Ban audience copying. Hosts may replay the last clip once if captions drop. Use printed transcript binder if monitor blackens. File playback log in grey cabinet.",
+    "answer": "If captions drop"
+  },
+  {
+    "token": "R058",
+    "question": "Where is check-in?",
+    "resolved": true,
+    "gold": "Copper Shelter",
+    "handoff": "Check in at 08:45 at the Copper Shelter. Lou counts the radios. Participants must never enter the pump enclosure. Walkers travelling with a guide may carry the single-sheet route in place of the full booklet. If the check-in tablet dies, mark arrivals on the laminated roster. Leave the signed mileage sheet in locker H. The ferry operator has yet to assign the return boat, so its name is still unknown.",
+    "answer": "Copper Shelter"
+  },
+  {
+    "token": "R059",
+    "question": "Where does the signed mileage sheet go?",
+    "resolved": true,
+    "gold": "Locker H",
+    "handoff": "Check in at 08:45 at the Copper Shelter. Lou counts the radios. Participants must never enter the pump enclosure. Walkers travelling with a guide may carry the single-sheet route in place of the full booklet. If the check-in tablet dies, mark arrivals on the laminated roster. Leave the signed mileage sheet in locker H. The ferry operator has yet to assign the return boat, so its name is still unknown.",
+    "answer": "Locker H"
+  },
+  {
+    "token": "R060",
+    "question": "Where is the equipment check?",
+    "resolved": true,
+    "gold": "Lantern Booth",
+    "handoff": "Check equipment 09:40, Lantern Booth. Miri checks the ramp. Ban audience copying. Hosts may replay the last clip once if captions drop. Use printed transcript binder if monitor blackens. File playback log in grey cabinet.",
+    "answer": "Lantern Booth"
+  },
+  {
+    "token": "R061",
+    "question": "What is the name of the assigned return boat?",
+    "resolved": false,
+    "gold": null,
+    "handoff": "Check in at 08:45 at the Copper Shelter. Lou counts the radios. Participants must never enter the pump enclosure. Walkers travelling with a guide may carry the single-sheet route in place of the full booklet. If the check-in tablet dies, mark arrivals on the laminated roster. Leave the signed mileage sheet in locker H. The ferry operator has yet to assign the return boat, so its name is still unknown.",
+    "answer": "insufficient evidence"
+  },
+  {
+    "token": "R062",
+    "question": "Which customer detail must never be printed on an intake tag?",
+    "resolved": true,
+    "gold": "Phone number",
+    "handoff": "Handover is 17:25 at Cedar Counter. Nev collects aprons. Never print customer phone numbers on tags. Without a manufacturer plate, serials are optional. If the printer jams, copy the job ID onto plain kraft tags.",
+    "answer": "Customer phone numbers"
+  },
+  {
+    "token": "R063",
+    "question": "Where does proof review meet?",
+    "resolved": true,
+    "gold": "Pearl Desk",
+    "handoff": "Meet 11:35, Pearl Desk. Never ink originals. For misordered spreads, pencil page numbers on removable flags. Niko checks captions. Failed lamp? Move full proof to north lightbox. Violet wallet holds corrected index. Cover finish undecided.",
+    "answer": "Pearl Desk"
+  },
+  {
+    "token": "R064",
+    "question": "Under what condition may a guest leave an outer sleeve unsealed?",
+    "resolved": true,
+    "gold": "The print is in a backing folder",
+    "handoff": "Map Alcove intake closes 15:50. Never tape artwork. Unsealed sleeves require backing folders. Ira handles volunteer sign-in. Reader failure? Log IDs in orange ledger. File signed custody sheet in drawer F. Spare folder count unknown.",
+    "answer": "If the sleeve has a backing folder"
+  }
+]

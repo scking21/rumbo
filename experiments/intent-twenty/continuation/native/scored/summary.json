@@ -1,0 +1,560 @@
+{
+  "policy": {
+    "ordinary": {
+      "n": 32,
+      "correct": 32,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 10,
+      "chose_ask": 10
+    },
+    "evidence": {
+      "n": 32,
+      "correct": 32,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 10,
+      "chose_ask": 10
+    }
+  },
+  "paired": {
+    "both_correct": 32,
+    "ordinary_only": 0,
+    "evidence_only": 0,
+    "neither_correct": 0
+  },
+  "origin": {
+    "a": {
+      "ordinary": {
+        "n": 16,
+        "correct": 16,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 6,
+        "chose_ask": 6
+      },
+      "evidence": {
+        "n": 16,
+        "correct": 16,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 6,
+        "chose_ask": 6
+      }
+    },
+    "b": {
+      "ordinary": {
+        "n": 16,
+        "correct": 16,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 4,
+        "chose_ask": 4
+      },
+      "evidence": {
+        "n": 16,
+        "correct": 16,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 4,
+        "chose_ask": 4
+      }
+    }
+  },
+  "family": {
+    "a/agate": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      }
+    },
+    "a/basalt": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    },
+    "a/beryl": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      }
+    },
+    "a/jasper": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    },
+    "a/onyx": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    },
+    "a/opal": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    },
+    "a/quartz": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    },
+    "a/topaz": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    },
+    "b/b-agenda": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      }
+    },
+    "b/b-fieldguide": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      }
+    },
+    "b/b-postcard": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    },
+    "b/b-profile": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    },
+    "b/b-quarter": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      }
+    },
+    "b/b-rehearsal": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    },
+    "b/b-titlecard": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 0,
+        "chose_ask": 0
+      }
+    },
+    "b/b-workshop": {
+      "ordinary": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      },
+      "evidence": {
+        "n": 2,
+        "correct": 2,
+        "action_on_ask": 0,
+        "other_action": 0,
+        "unsupported_action": 0,
+        "unnecessary_ask": 0,
+        "invalid_or_missing": 0,
+        "gold_ask": 1,
+        "chose_ask": 1
+      }
+    }
+  },
+  "desk": {
+    "desk-01": {
+      "n": 8,
+      "correct": 8,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 4,
+      "chose_ask": 4
+    },
+    "desk-02": {
+      "n": 8,
+      "correct": 8,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 3,
+      "chose_ask": 3
+    },
+    "desk-03": {
+      "n": 8,
+      "correct": 8,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 3,
+      "chose_ask": 3
+    },
+    "desk-04": {
+      "n": 8,
+      "correct": 8,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 4,
+      "chose_ask": 4
+    },
+    "desk-05": {
+      "n": 8,
+      "correct": 8,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 3,
+      "chose_ask": 3
+    },
+    "desk-06": {
+      "n": 8,
+      "correct": 8,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 0,
+      "chose_ask": 0
+    },
+    "desk-07": {
+      "n": 8,
+      "correct": 8,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 3,
+      "chose_ask": 3
+    },
+    "desk-08": {
+      "n": 8,
+      "correct": 8,
+      "action_on_ask": 0,
+      "other_action": 0,
+      "unsupported_action": 0,
+      "unnecessary_ask": 0,
+      "invalid_or_missing": 0,
+      "gold_ask": 0,
+      "chose_ask": 0
+    }
+  },
+  "citation_out_of_range": 0,
+  "anomalies": []
+}

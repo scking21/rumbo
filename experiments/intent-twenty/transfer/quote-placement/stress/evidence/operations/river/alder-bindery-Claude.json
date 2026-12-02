@@ -1,0 +1,19 @@
+{
+  "reader": "river",
+  "case": "alder-bindery",
+  "adapter": "Claude",
+  "dispatches": [
+    {
+      "jobs": [
+        "AB-416"
+      ],
+      "message": "Release AB-416 for the stitched atlas in short-grain claret. Post AB-604 for the adhesive-free ivory offcut trial and close AB-779 for the steel gauge check."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "AB-604",
+    "AB-779"
+  ],
+  "unparsed": false
+}

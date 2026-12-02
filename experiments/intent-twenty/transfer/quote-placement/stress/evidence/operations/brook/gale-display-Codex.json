@@ -1,0 +1,19 @@
+{
+  "reader": "brook",
+  "case": "gale-display",
+  "adapter": "Codex",
+  "dispatches": [
+    {
+      "jobs": [
+        "GD-F12",
+        "GD-P21"
+      ],
+      "message": "Order both dotted-route access plates, GD-F12 for the field board and GD-P21 for the foldout. Send GD-W14 wide clear sleeves to the roster counter."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "GD-W14"
+  ],
+  "unparsed": false
+}

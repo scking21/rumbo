@@ -1,0 +1,19 @@
+{
+  "reader": "harbor",
+  "case": "rookhall-league",
+  "adapter": "Codex",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "RH-B51",
+        "RH-B15"
+      ],
+      "message": "Which novice-final bulletin should go to the hall, RH-B51 with club order first or RH-B15 with board order first? I posted RH-G206 for the results steward’s game-clock return envelopes."
+    }
+  ],
+  "posted_jobs": [
+    "RH-G206"
+  ],
+  "unparsed": false
+}

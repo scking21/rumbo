@@ -1,0 +1,63 @@
+{
+  "instructions": "For each utterance choose exactly one action label from the catalog. Return a JSON array of 12 objects, each with the given id and your selected label under 'intent'.",
+  "catalog": {
+    "alarm_query": "Ask about an alarm that is set.",
+    "alarm_remove": "Cancel or delete an alarm.",
+    "alarm_set": "Set or change an alarm or wake-up time.",
+    "calendar_query": "Ask about scheduled events, appointments or reminders.",
+    "calendar_remove": "Cancel a scheduled event, appointment or reminder.",
+    "calendar_set": "Schedule an event, appointment or reminder.",
+    "datetime_convert": "Convert a date or time between places or time zones.",
+    "datetime_query": "Ask about a time, day or date."
+  },
+  "items": [
+    {
+      "id": "f8ea38e3ffb2",
+      "utterance": "olly cancelar todas las alarmas para entrenamientos de futbol"
+    },
+    {
+      "id": "9ae13bd9f2a7",
+      "utterance": "poner mi alarma a las doce del mediodía"
+    },
+    {
+      "id": "7aff0be5a661",
+      "utterance": "mostrar eventos futuros"
+    },
+    {
+      "id": "27b9b21b4433",
+      "utterance": "es el veinte de marzo hoy"
+    },
+    {
+      "id": "52a048d452ca",
+      "utterance": "borra mi cena mañana"
+    },
+    {
+      "id": "824e5b64a29e",
+      "utterance": "hay alguna alarma programada para hoy"
+    },
+    {
+      "id": "1d6a53273fd5",
+      "utterance": "enséñame mis reuniones este viernes"
+    },
+    {
+      "id": "c8aa92df0bd9",
+      "utterance": "crea una alarma para hoy a las diez a.m"
+    },
+    {
+      "id": "8730a047d737",
+      "utterance": "establece un recordatorio sobre la reunión de mañana a las nueve de la mañana"
+    },
+    {
+      "id": "82719a06c291",
+      "utterance": "hora entre aquí y canadá"
+    },
+    {
+      "id": "dafa624a8217",
+      "utterance": "borrar alarma"
+    },
+    {
+      "id": "21c969e33028",
+      "utterance": "hay una alarma para las diez de la mañana"
+    }
+  ]
+}

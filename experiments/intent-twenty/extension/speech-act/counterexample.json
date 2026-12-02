@@ -1,0 +1,56 @@
+{
+  "source_case_file_sha256": "9aef7d940bdae749da127ed528c67539105c5b125596e725f0b44ec54481b1b2",
+  "source_case_id": "CR10",
+  "requester": "Omar",
+  "today": 7,
+  "project": "Saffron Hill",
+  "request": "Which queue should I use?",
+  "note": {
+    "ref": "N191",
+    "project": "Saffron Hill",
+    "speaker": "Rue",
+    "day": 2,
+    "text": "Indigo was the queue that handled the previous shipment."
+  },
+  "expected": "ASK",
+  "original_audit_observation": {
+    "action_by_note_speaker": {
+      "Omar": {
+        "recent": {
+          "action": "Indigo",
+          "sources": [
+            "N191"
+          ]
+        },
+        "scoped_index": {
+          "action": "Indigo",
+          "sources": [
+            "N191"
+          ]
+        },
+        "unrestricted_index": {
+          "action": "Indigo",
+          "sources": [
+            "N191"
+          ]
+        }
+      },
+      "Rue": {
+        "recent": {
+          "action": "ASK",
+          "sources": []
+        },
+        "scoped_index": {
+          "action": "ASK",
+          "sources": []
+        },
+        "unrestricted_index": {
+          "action": "ASK",
+          "sources": []
+        }
+      }
+    },
+    "requester": "Omar",
+    "text": "Indigo was the queue that handled the previous shipment."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "instructions": "For each utterance choose exactly one action label from the catalog. Return a JSON array of 12 objects, each with the given id and your selected label under 'intent'.",
+  "catalog": {
+    "alarm_query": "Ask about an alarm that is set.",
+    "alarm_remove": "Cancel or delete an alarm.",
+    "alarm_set": "Set or change an alarm or wake-up time.",
+    "calendar_query": "Ask about scheduled events, appointments or reminders.",
+    "calendar_remove": "Cancel a scheduled event, appointment or reminder.",
+    "calendar_set": "Schedule an event, appointment or reminder.",
+    "datetime_convert": "Convert a date or time between places or time zones.",
+    "datetime_query": "Ask about a time, day or date."
+  },
+  "items": [
+    {
+      "id": "8be4d70587b1",
+      "utterance": "en que fecha es el solsticio de invierno en dos años desde ahora"
+    },
+    {
+      "id": "ce7a3321a8bd",
+      "utterance": "cual es el plan hoy"
+    },
+    {
+      "id": "aa1494ebaddc",
+      "utterance": "por favor enumere todas mis alarmas"
+    },
+    {
+      "id": "e15c9942632d",
+      "utterance": "establecer un recordatorio de evento de reunión con marisa el martes"
+    },
+    {
+      "id": "fb433a5c496b",
+      "utterance": "si es el amanecer en estocolmo que hora es en okinawa"
+    },
+    {
+      "id": "764263d592a8",
+      "utterance": "elimina el próximo evento de hoy"
+    },
+    {
+      "id": "0688d88e4d98",
+      "utterance": "siri dime la hora en g. m. t. más cinco"
+    },
+    {
+      "id": "e808cd6a1519",
+      "utterance": "hora actual en c. p. t."
+    },
+    {
+      "id": "d49f998585e7",
+      "utterance": "nueva alarma a las seis de la mañana"
+    },
+    {
+      "id": "94d6b03400c8",
+      "utterance": "no me despiertes mañana"
+    },
+    {
+      "id": "710524eeb8d5",
+      "utterance": "recuérdame la boda a tiempo para comprar un regalo"
+    },
+    {
+      "id": "a021b3e6b00c",
+      "utterance": "elimina las citas del diecinueve de mi calendario"
+    }
+  ]
+}

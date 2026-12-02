@@ -1,0 +1,8 @@
+{
+  "boottime_ns": 90531384308047,
+  "linux_boot_id": "3506184f-ec7a-4d4b-81bd-92a6e4972857",
+  "monotonic_after_ns": 90531384308307,
+  "monotonic_before_ns": 90531384306667,
+  "observed_utc": "2026-12-01T21:54:39.613180+00:00",
+  "ticks_per_second": 100
+}

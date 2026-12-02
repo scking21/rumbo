@@ -1,0 +1,18 @@
+{
+  "reader": "harbor",
+  "case": "lantern-cinema",
+  "adapter": "Claude",
+  "dispatches": [
+    {
+      "jobs": [
+        "LC-014B"
+      ],
+      "message": "Release LC-014B, the evening lawn master with the bell caption included. Post LC-939D for the loan receivers’ lower-edge raised-dot cards."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "LC-939D"
+  ],
+  "unparsed": false
+}

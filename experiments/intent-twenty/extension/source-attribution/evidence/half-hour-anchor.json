@@ -1,0 +1,12 @@
+{
+  "selection": "last flushed checkpoint at or before 4:30 p.m. America/Chicago",
+  "requested_cutoff": "2026-12-01T22:30:00+00:00",
+  "checkpoint": {
+    "utc": "2026-12-01T22:29:56.819+00:00",
+    "blocks": 6234,
+    "count": 1595904,
+    "chain": "4a83e94950486ac2ede9b9d4f86dd897a673336643ea17b4eb8afa88d0d570dd",
+    "work_ns": 1497900272277,
+    "cpu_ns": 237619209951
+  }
+}

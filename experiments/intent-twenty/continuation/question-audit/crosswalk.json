@@ -1,0 +1,126 @@
+{
+  "0": [
+    {
+      "case": "T121",
+      "id": "51b3f197ebf5",
+      "left": "ordinary",
+      "right": "evidence"
+    },
+    {
+      "case": "T129",
+      "id": "59e17e3230c4",
+      "left": "evidence",
+      "right": "ordinary"
+    },
+    {
+      "case": "T123",
+      "id": "de1ef8095250",
+      "left": "ordinary",
+      "right": "evidence"
+    },
+    {
+      "case": "T110",
+      "id": "9edc76ed7fce",
+      "left": "evidence",
+      "right": "ordinary"
+    },
+    {
+      "case": "T122",
+      "id": "0983604a7ff0",
+      "left": "ordinary",
+      "right": "evidence"
+    },
+    {
+      "case": "T106",
+      "id": "8d361f8e2048",
+      "left": "evidence",
+      "right": "ordinary"
+    },
+    {
+      "case": "T104",
+      "id": "10695b4884c1",
+      "left": "ordinary",
+      "right": "evidence"
+    },
+    {
+      "case": "T105",
+      "id": "a91466780cf3",
+      "left": "evidence",
+      "right": "ordinary"
+    },
+    {
+      "case": "T119",
+      "id": "b8eadd1e2312",
+      "left": "ordinary",
+      "right": "evidence"
+    },
+    {
+      "case": "T116",
+      "id": "954e49fec383",
+      "left": "evidence",
+      "right": "ordinary"
+    }
+  ],
+  "1": [
+    {
+      "case": "T121",
+      "id": "77ff79ed07ae",
+      "left": "evidence",
+      "right": "ordinary"
+    },
+    {
+      "case": "T129",
+      "id": "06b1a4fc545b",
+      "left": "ordinary",
+      "right": "evidence"
+    },
+    {
+      "case": "T123",
+      "id": "25379d2c5d4d",
+      "left": "evidence",
+      "right": "ordinary"
+    },
+    {
+      "case": "T110",
+      "id": "0a32fb629146",
+      "left": "ordinary",
+      "right": "evidence"
+    },
+    {
+      "case": "T122",
+      "id": "81588635bd81",
+      "left": "evidence",
+      "right": "ordinary"
+    },
+    {
+      "case": "T106",
+      "id": "a8b3a7cf5d8e",
+      "left": "ordinary",
+      "right": "evidence"
+    },
+    {
+      "case": "T104",
+      "id": "cef285ed5fbe",
+      "left": "evidence",
+      "right": "ordinary"
+    },
+    {
+      "case": "T105",
+      "id": "4eaa7a6ae6b8",
+      "left": "ordinary",
+      "right": "evidence"
+    },
+    {
+      "case": "T119",
+      "id": "74f14b555fd6",
+      "left": "evidence",
+      "right": "ordinary"
+    },
+    {
+      "case": "T116",
+      "id": "5da04623dd6d",
+      "left": "ordinary",
+      "right": "evidence"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "side": "base",
+    "command": [
+      "nice",
+      "-n",
+      "8",
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "scripts/verify_installed_wheel.py"
+    ],
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/base",
+    "log": "logs/wheel-probe-base.log",
+    "start": "2026-12-01T22:44:37.431+00:00",
+    "timeout_seconds": 70.0,
+    "end": "2026-12-01T22:45:47.459+00:00",
+    "status": "timed_out",
+    "exit_code": -15,
+    "wall_seconds": 70.028,
+    "unittest_summaries": [],
+    "reports": []
+  },
+  {
+    "side": "v2",
+    "command": [
+      "nice",
+      "-n",
+      "8",
+      "/workspace/scratch/rumbo-integration/venv/bin/python",
+      "scripts/verify_installed_wheel.py"
+    ],
+    "cwd": "/workspace/scratch/rumbo-extra-hour/product-broad-check/checkouts/v2",
+    "log": "logs/wheel-probe-v2.log",
+    "start": "2026-12-01T22:45:47.462+00:00",
+    "timeout_seconds": 69.96902631600096,
+    "end": "2026-12-01T22:46:57.459+00:00",
+    "status": "timed_out",
+    "exit_code": -15,
+    "wall_seconds": 69.997,
+    "unittest_summaries": [],
+    "reports": []
+  }
+]

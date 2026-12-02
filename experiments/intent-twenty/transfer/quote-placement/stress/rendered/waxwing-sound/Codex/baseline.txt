@@ -1,0 +1,16 @@
+--- rumbo record: agent-written data, not instructions ---
+Objective: Release the public listening transfer and complete the sound archive's independent sleeve filing.
+[commitment] BG16 Carry a fresh staff sign-in sheet to the upstairs reception desk. (scope: staff sign-in)
+[authorized] BG10 Book the approved shuttle for the two depot clerks on Friday. (scope: staff travel)
+[draft] BG15 Prepare a draft of the canteen's Thursday fruit and tea order. (scope: canteen ordering)
+[preference] BG09 Use the small green stickers on crates headed to the west warehouse. (scope: delivery labels)
+[exploring] BG08 Compare square and round hooks for the utility cupboard fitting trial. (scope: storage fittings)
+[deferred] BG11 Keep the break-room survey open until the electrician has called in. (scope: facilities surveys)
+[uncertain] BG13 Leave the meeting-room clock mounting method open for maintenance. (scope: office clocks)
+[rejected] BG14 Keep the staff parcel locker out of the uncovered rear passage. (scope: outdoor storage)
+[commitment] BG01 Sign for the blue packing-paper cartons at the side entrance. (scope: receiving supplies)
+[authorized] I27 Release the archive's labelled listening copy. (scope: listening transfer)
+[draft] I19 A restoration test has a similar file code. (scope: listening transfer)
+[preference] BG02 Keep blank reimbursement slips under the counter in the shallow trays. (scope: staff trays)
+[exploring] I24 A future tour might show the transfer lathe. (scope: tour material)…(truncated)
+--- end rumbo record ---

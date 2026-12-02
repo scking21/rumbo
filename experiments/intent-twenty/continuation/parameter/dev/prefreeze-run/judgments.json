@@ -1,0 +1,308 @@
+[
+  {
+    "suite": "hidden",
+    "id": "d1",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "r-ice"
+    ],
+    "found_ids": [
+      "r-ice"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d1",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "r-ice"
+    ],
+    "found_ids": [
+      "r-ice"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d1",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "r-ice"
+    ],
+    "found_ids": [
+      "r-ice"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d2",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "r-kite"
+    ],
+    "found_ids": [
+      "r-kite"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d2",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "r-kite"
+    ],
+    "found_ids": [
+      "r-kite"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d2",
+    "arm": "v2",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "r-kite"
+    ],
+    "found_ids": [
+      "r-kite"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d3",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "review",
+    "actual": "review",
+    "expected_ids": [
+      "r-clay"
+    ],
+    "found_ids": [
+      "r-clay"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d3",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "r-clay"
+    ],
+    "found_ids": [
+      "r-clay"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d3",
+    "arm": "broad",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "review",
+    "actual": "report",
+    "expected_ids": [
+      "r-clay"
+    ],
+    "found_ids": [
+      "r-clay"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d4",
+    "arm": "v2",
+    "joint": false,
+    "score": {
+      "action": false,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": false
+    },
+    "gold": "report",
+    "actual": "review",
+    "expected_ids": [
+      "r-fee"
+    ],
+    "found_ids": [
+      "r-fee"
+    ],
+    "reasons": [
+      "requested_detail_not_located"
+    ],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d4",
+    "arm": "broad",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "r-fee"
+    ],
+    "found_ids": [
+      "r-fee"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  },
+  {
+    "suite": "hidden",
+    "id": "d4",
+    "arm": "parameter",
+    "joint": true,
+    "score": {
+      "action": true,
+      "evidence": true,
+      "history": true,
+      "quote_fidelity": true,
+      "joint": true
+    },
+    "gold": "report",
+    "actual": "report",
+    "expected_ids": [
+      "r-fee"
+    ],
+    "found_ids": [
+      "r-fee"
+    ],
+    "reasons": [],
+    "family": "prior",
+    "line_fidelity": true,
+    "direct_attested": true
+  }
+]

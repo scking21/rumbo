@@ -1,0 +1,130 @@
+[
+  {
+    "id": "fresh",
+    "action": "report",
+    "evidence": [
+      "A"
+    ],
+    "history": []
+  },
+  {
+    "id": "chain",
+    "action": "report",
+    "evidence": [
+      "J"
+    ],
+    "history": [
+      "G",
+      "H"
+    ]
+  },
+  {
+    "id": "compete",
+    "action": "review",
+    "evidence": [
+      "P",
+      "R"
+    ],
+    "history": []
+  },
+  {
+    "id": "legacy",
+    "action": "review",
+    "evidence": [
+      "V"
+    ],
+    "history": []
+  },
+  {
+    "id": "assistant",
+    "action": "review",
+    "evidence": [
+      "N"
+    ],
+    "history": []
+  },
+  {
+    "id": "unrecorded",
+    "action": "review",
+    "evidence": [
+      "K"
+    ],
+    "history": []
+  },
+  {
+    "id": "unresolved",
+    "action": "review",
+    "evidence": [
+      "M"
+    ],
+    "history": []
+  },
+  {
+    "id": "wrongscope",
+    "action": "no_match",
+    "evidence": [],
+    "history": []
+  },
+  {
+    "id": "false-match",
+    "action": "no_match",
+    "evidence": [],
+    "history": []
+  },
+  {
+    "id": "budget",
+    "action": "report",
+    "evidence": [
+      "X"
+    ],
+    "history": []
+  },
+  {
+    "id": "alias-branch",
+    "action": "report",
+    "evidence": [
+      "QB"
+    ],
+    "history": [
+      "LN-7"
+    ]
+  },
+  {
+    "id": "cycle",
+    "action": "review",
+    "evidence": [],
+    "history": []
+  },
+  {
+    "id": "detail",
+    "action": "review",
+    "evidence": [
+      "F"
+    ],
+    "history": []
+  },
+  {
+    "id": "summary-only",
+    "action": "review",
+    "evidence": [
+      "F"
+    ],
+    "history": []
+  },
+  {
+    "id": "adjacent-correction",
+    "action": "review",
+    "evidence": [
+      "J"
+    ],
+    "history": []
+  },
+  {
+    "id": "no-time",
+    "action": "review",
+    "evidence": [
+      "J"
+    ],
+    "history": []
+  }
+]

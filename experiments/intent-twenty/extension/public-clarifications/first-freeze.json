@@ -1,0 +1,12 @@
+{
+  "utc_frozen_before_score": "2026-12-01T22:24:20+00:00",
+  "raw_sha256": {
+    "first-0.txt": "cd7956eb66a511a54fb28b115d599a2001d7b9ac8704673a9fe71296792c0f97",
+    "first-1.txt": "1be14f0d3075027de3a11ed5c043c1dc906047d80df90f7988657549509cdd43",
+    "first-2.txt": "d2fcc7e4b2bf0711561ae5b30d489a73c88b3b95b0e1b057554db4005c2f6e18",
+    "first-3.txt": "7260183a4ece50a3b1c12b0b0b8205c5a9be9227e58b10d333c594a66bda3416"
+  },
+  "reader_path_pattern": "/root/public_facet_transfer/fresh_reader_{zero,one,two,three}",
+  "input_manifest": "freeze.sha256",
+  "score_code_sha256": "466f3da06a8e90b3722645650e95f7e7e489ae4ba34efb132e591f70c35e5a3e"
+}

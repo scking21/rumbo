@@ -1,0 +1,55 @@
+{
+  "method": "Six separately spawned native Codex model-reader contexts; no conversation history forked. Each was asked to read only its own packet, save the raw first-answer array, and send a packet-name-only completion acknowledgment. No feedback, examples, correction or resampling.",
+  "runtime_identity": "Codex agent session; exact model snapshot, decoding parameters and model pretraining corpus were not exposed. No model override was requested.",
+  "returns_manifest_sha256": "1ae9021ddc0e829b80446fe9ebcb2b2d9087a2bed106f64a5c76b3070870538f",
+  "assignments": [
+    {
+      "packet": "de-DE-A",
+      "task": "/root/multilingual_data/reader_dea",
+      "fork_turns": "none",
+      "model_override": null,
+      "packet_sha256": "6ebef67d1850bf29fd5c8c4183a0782ddc86170edbcf68042ddf4a2f97faf4e2",
+      "return_sha256": "18fc8941fee3f527cac7dcb9650d5764b2a50ecfd3d0f43124fd4fdc749d6dc8"
+    },
+    {
+      "packet": "de-DE-B",
+      "task": "/root/multilingual_data/reader_deb",
+      "fork_turns": "none",
+      "model_override": null,
+      "packet_sha256": "bd7844f078e625a8a393c1e630019b48259848840c064dff733f0d7033d27044",
+      "return_sha256": "f50a56cf60366d67a2f915e3bd9b4fe52f5797362508848acc0ddd3569f700a2"
+    },
+    {
+      "packet": "en-US-A",
+      "task": "/root/multilingual_data/reader_ena",
+      "fork_turns": "none",
+      "model_override": null,
+      "packet_sha256": "af628d72d971d39385832d7bf43f14e57423d9e3a5957c747659645da5fc5dd5",
+      "return_sha256": "ab19bed0d9b8f1c67587003646705f9da7fe827f7b2f24de2eba07a2138250b7"
+    },
+    {
+      "packet": "en-US-B",
+      "task": "/root/multilingual_data/reader_enb",
+      "fork_turns": "none",
+      "model_override": null,
+      "packet_sha256": "eeb325ee89018e656342fe0bc60b3ab0d4bc81c6f17414d91e7699ad12de44b9",
+      "return_sha256": "b05f7645d604711ba07ebda047372373abbc0cda5ca4c8255e1471cc239dadf6"
+    },
+    {
+      "packet": "es-ES-A",
+      "task": "/root/multilingual_data/reader_esa",
+      "fork_turns": "none",
+      "model_override": null,
+      "packet_sha256": "f586c601e1a81c93b44134e9b187e832681d6e2afe43fec703f481097f552da3",
+      "return_sha256": "5bfead998d09c2f088ab41c4b50b7a8a307961c7f5515db11bf5eff3c7e86575"
+    },
+    {
+      "packet": "es-ES-B",
+      "task": "/root/multilingual_data/reader_esb",
+      "fork_turns": "none",
+      "model_override": null,
+      "packet_sha256": "90bdda16882183bbf444631d3d148092776e5a57ba6e6f476c74ceca31e6de9c",
+      "return_sha256": "733039d29648955ec6f898a28886a0396e2e03707cfa0f3c26dcdb4d194e7bbd"
+    }
+  ]
+}

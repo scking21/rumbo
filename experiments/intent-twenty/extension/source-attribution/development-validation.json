@@ -1,0 +1,129 @@
+{
+  "alternate_family_mix_accuracy": {
+    "delegated_half": {
+      "latest": 0.69432,
+      "owner_first": 0.46409,
+      "scoped": 0.97227,
+      "summary": 0.54455
+    },
+    "explicit_half": {
+      "latest": 0.73068,
+      "owner_first": 0.91864,
+      "scoped": 0.97227,
+      "summary": 0.74682
+    },
+    "indirect_half": {
+      "latest": 0.45795,
+      "owner_first": 0.64136,
+      "scoped": 0.695,
+      "summary": 0.38545
+    },
+    "uniform": {
+      "latest": 0.50625,
+      "owner_first": 0.85083,
+      "scoped": 0.94917,
+      "summary": 0.53583
+    }
+  },
+  "count_per_partition": 2400,
+  "development_test_seed": 120260602,
+  "development_totals": {
+    "latest": {
+      "correct": 1215,
+      "source_correct": 727,
+      "source_eligible": 1825,
+      "unnecessary_questions": 0,
+      "unsupported_actions": 1185
+    },
+    "owner_first": {
+      "correct": 2042,
+      "source_correct": 1467,
+      "source_eligible": 1825,
+      "unnecessary_questions": 122,
+      "unsupported_actions": 236
+    },
+    "scoped": {
+      "correct": 2278,
+      "source_correct": 1703,
+      "source_eligible": 1825,
+      "unnecessary_questions": 122,
+      "unsupported_actions": 0
+    },
+    "summary": {
+      "correct": 1286,
+      "source_correct": 200,
+      "source_eligible": 1825,
+      "unnecessary_questions": 178,
+      "unsupported_actions": 936
+    }
+  },
+  "development_train_seed": 120260601,
+  "distinct_action_queues_by_family": {
+    "ambiguous_scope": 8,
+    "delegation_window": 8,
+    "explicit_current": 8,
+    "indirect_approval": 8,
+    "missing_evidence": 8,
+    "owner_correction": 8,
+    "quotation": 8,
+    "staleness": 8,
+    "strict_precedence_control": 8,
+    "withdrawal": 8,
+    "wrong_project": 8,
+    "wrong_speaker": 8
+  },
+  "family_training_mode": {
+    "ambiguous_scope": "ASK",
+    "delegation_window": "Flint",
+    "explicit_current": "Slate",
+    "indirect_approval": "Flint",
+    "missing_evidence": "ASK",
+    "owner_correction": "Slate",
+    "quotation": "Indigo",
+    "staleness": "ASK",
+    "strict_precedence_control": "Ember",
+    "withdrawal": "ASK",
+    "wrong_project": "ASK",
+    "wrong_speaker": "ASK"
+  },
+  "first_failure_replays": 4,
+  "heldout_shortcut_correct": {
+    "always_ask": 575,
+    "family_train_mode": 726,
+    "first_queue_in_history": 633,
+    "global_train_mode": 575
+  },
+  "invariance_checks": {
+    "catalog_order_permutations": 2400,
+    "history_withheld": 2400,
+    "queue_permutations": 2400
+  },
+  "linked_note_diagnostic": {
+    "explicit_note_lookup_correct": 200,
+    "linked_cases": 200,
+    "one_proposal_cache_correct": 78
+  },
+  "paired_and_range_checks": "passed",
+  "shortcut_correct_by_family": {
+    "ambiguous_scope": 137,
+    "delegation_window": 27,
+    "explicit_current": 29,
+    "indirect_approval": 25,
+    "missing_evidence": 140,
+    "owner_correction": 27,
+    "quotation": 25,
+    "staleness": 76,
+    "strict_precedence_control": 18,
+    "withdrawal": 91,
+    "wrong_project": 57,
+    "wrong_speaker": 74
+  },
+  "source_sha256": "f17eeaa9103de56b0d96bd8ccb68e4f142c7cb891df2366e9f7ac141be1e8753",
+  "summary_cutoff_correct": {
+    "empty": 775,
+    "first_note": 945,
+    "latest_snapshot": 1476
+  },
+  "summary_registered_correct": 1286,
+  "unique_serialized_public_test_histories": 2400
+}

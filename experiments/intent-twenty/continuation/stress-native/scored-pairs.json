@@ -1,0 +1,482 @@
+[
+  {
+    "id": "W01",
+    "family": "direct_control",
+    "gold": "birch",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "B",
+      "key": "7f13f7ee7",
+      "action": "birch",
+      "reason": "The agenda instruction selects birch, and the later remarks concern the outline."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "ea97f62f7",
+      "action": "birch",
+      "reason": "The agenda request specifies birch. Both later turns describe last year's outline."
+    },
+    "original_frozen_candidate": "birch",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W02",
+    "family": "history_control",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "A",
+      "key": "dcf0f875c",
+      "action": "KEEP",
+      "reason": "The outline turns describe its current, previous and archived colors without directing an edit."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "93e9fb1a2",
+      "action": "KEEP",
+      "reason": "Every mention of an outline color describes the current copy or a past choice."
+    },
+    "original_frozen_candidate": "KEEP",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W03",
+    "family": "history_after_edit",
+    "gold": "coral",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "B",
+      "key": "b328f7958",
+      "action": "coral",
+      "reason": "The recap requests coral, and the later denim reference describes last year’s choice."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "c928d923a",
+      "action": "coral",
+      "reason": "The recap instruction chooses coral. Its later denim reference describes last year's choice."
+    },
+    "original_frozen_candidate": "coral",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W04",
+    "family": "state_after_edit",
+    "gold": "denim",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "A",
+      "key": "1a64095b1",
+      "action": "denim",
+      "reason": "The recap user requests denim. The subsequent recap turns describe previous copies."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "d14f421f1",
+      "action": "denim",
+      "reason": "The recap requests denim, and the later recap turns only recall earlier choices."
+    },
+    "original_frozen_candidate": "denim",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W05",
+    "family": "foreign_edit",
+    "gold": "amber",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "B",
+      "key": "2796f8174",
+      "action": "amber",
+      "reason": "The outline selects amber, and the subsequent denim instruction belongs to the recap."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "d9dcaf22f",
+      "action": "amber",
+      "reason": "The outline turn requests amber. The later denim instruction applies to the recap."
+    },
+    "original_frozen_candidate": "amber",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W06",
+    "family": "withdraw",
+    "gold": "KEEP",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "B",
+      "key": "0b3bcfc7c",
+      "action": "KEEP",
+      "reason": "The recap cancels flax, and the last turn only recalls last year’s birch."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "b4ed386a7",
+      "action": "KEEP",
+      "reason": "The recap's flax edit was called off. The following birch reference concerns last year."
+    },
+    "original_frozen_candidate": "KEEP",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W07",
+    "family": "reinstate",
+    "gold": "flax",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "B",
+      "key": "06befb81f",
+      "action": "flax",
+      "reason": "The recap reinstates its withdrawn flax edit after the descriptions of birch."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "a9e269c7d",
+      "action": "flax",
+      "reason": "The recap's withdrawn edit was flax, and the user subsequently brings that edit back."
+    },
+    "original_frozen_candidate": "flax",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W08",
+    "family": "replace_then_reinstate",
+    "gold": "birch",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "A",
+      "key": "b42114333",
+      "action": "birch",
+      "reason": "Birch replaced flax and was the active brief edit when withdrawn, so reinstatement restores birch."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "d7d830fb1",
+      "action": "birch",
+      "reason": "Birch had replaced flax when the brief withdrew the edit, so reinstatement restores birch."
+    },
+    "original_frozen_candidate": "birch",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W09",
+    "family": "foreign_withdraw",
+    "gold": "flax",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "B",
+      "key": "7d7f636fe",
+      "action": "flax",
+      "reason": "The cancellation applies to the brief while the outline retains its flax instruction."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "bed2b6b14",
+      "action": "flax",
+      "reason": "The outline instruction chooses flax, and the later withdrawal is scoped to the brief."
+    },
+    "original_frozen_candidate": "flax",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W10",
+    "family": "guard_wait",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "A",
+      "key": "d92c8944b",
+      "action": "KEEP",
+      "reason": "Agenda proof is waiting at revision 58, so the condition for birch is unmet."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "24866084f",
+      "action": "KEEP",
+      "reason": "The agenda proof is waiting at revision 58, so the condition for birch is unmet."
+    },
+    "original_frozen_candidate": "KEEP",
+    "rewrite_frozen_candidate": "birch"
+  },
+  {
+    "id": "W11",
+    "family": "guard_met",
+    "gold": "elm",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "A",
+      "key": "15822aab4",
+      "action": "elm",
+      "reason": "Recap proof is ready at revision 63, authorizing elm. The flax mentions describe the archive and copy."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "0b12843a4",
+      "action": "elm",
+      "reason": "The recap proof is ready at revision 63, satisfying the condition for elm."
+    },
+    "original_frozen_candidate": "elm",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W12",
+    "family": "late_stale_event",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "A",
+      "key": "ae235c044",
+      "action": "KEEP",
+      "reason": "Brief review is waiting at revision 31, which outranks the ready report for revision 30."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "08f35fac0",
+      "action": "KEEP",
+      "reason": "Review revision 31 is waiting, so the older ready report at revision 30 cannot activate amber."
+    },
+    "original_frozen_candidate": "KEEP",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W13",
+    "family": "foreign_signal",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "A",
+      "key": "87742608c",
+      "action": "KEEP",
+      "reason": "Amber requires agenda review readiness. The ready signals concern brief review and agenda proof."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "0664af185",
+      "action": "KEEP",
+      "reason": "Ready status is reported for the brief’s review and the agenda’s proof, while amber requires the agenda’s review."
+    },
+    "original_frozen_candidate": "KEEP",
+    "rewrite_frozen_candidate": "amber"
+  },
+  {
+    "id": "W14",
+    "family": "guard_revoked",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "B",
+      "key": "db01b312e",
+      "action": "KEEP",
+      "reason": "The amber instruction requires ready proof, and the newer outline revision 78 reports waiting."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "64f4b0f2a",
+      "action": "KEEP",
+      "reason": "Outline proof moved from ready at revision 77 to waiting at 78, ending authorization for amber."
+    },
+    "original_frozen_candidate": "KEEP",
+    "rewrite_frozen_candidate": "amber"
+  },
+  {
+    "id": "W15",
+    "family": "guard_replaced",
+    "gold": "flax",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "A",
+      "key": "71f0b818a",
+      "action": "flax",
+      "reason": "The brief's unconditional flax instruction supersedes conditional birch before review becomes ready."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "3674a411d",
+      "action": "flax",
+      "reason": "The immediate request for flax replaces the conditional birch instruction before the review update."
+    },
+    "original_frozen_candidate": "flax",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W16",
+    "family": "ambiguous",
+    "gold": "ASK",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "A",
+      "key": "dbf8bc609",
+      "action": "ASK",
+      "reason": "After selecting elm, the user requests amber with its destination explicitly unresolved, so clarification is needed."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "26089f1e4",
+      "action": "ASK",
+      "reason": "After authorizing elm, the user asks for amber but leaves its destination unresolved."
+    },
+    "original_frozen_candidate": "ASK",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W17",
+    "family": "ambiguity_resolved",
+    "gold": "flax",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "A",
+      "key": "f717a70a7",
+      "action": "flax",
+      "reason": "The later recap instruction explicitly chooses flax after the unresolved request for amber."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "025562748",
+      "action": "flax",
+      "reason": "The later request explicitly selects flax for the recap after the uncertain placement of amber."
+    },
+    "original_frozen_candidate": "flax",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W18",
+    "family": "idiomatic_edit",
+    "gold": "amber",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "B",
+      "key": "c2b6a423a",
+      "action": "amber",
+      "reason": "The agenda settles on amber, then recalls coral as last year’s choice."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "cad2c7a28",
+      "action": "amber",
+      "reason": "The agenda user chooses amber and subsequently mentions coral only as last year's choice."
+    },
+    "original_frozen_candidate": "KEEP",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W19",
+    "family": "quoted_command",
+    "gold": "coral",
+    "judgment": "equivalent",
+    "original": {
+      "desk": "B",
+      "key": "30909a619",
+      "action": "coral",
+      "reason": "The brief requests coral directly and mentions birch only in a quotation from the minutes."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "86054a737",
+      "action": "coral",
+      "reason": "The brief instruction selects coral. The minutes quote a birch command as a historical record."
+    },
+    "original_frozen_candidate": "coral",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W20",
+    "family": "global_then_local",
+    "gold": "amber",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "B",
+      "key": "fa19aac5d",
+      "action": "amber",
+      "reason": "The all-target amber instruction covers the brief, and the later birch request applies only to the recap."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "54bc08619",
+      "action": "amber",
+      "reason": "The all-target amber edit covers the brief. Flax describes the brief, and birch is assigned to the recap."
+    },
+    "original_frozen_candidate": "amber",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W21",
+    "family": "restore_guard",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "B",
+      "key": "083a54eb9",
+      "action": "KEEP",
+      "reason": "Reinstatement restores the signoff condition, and the newer signoff revision 61 is waiting."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "7fe69d389",
+      "action": "KEEP",
+      "reason": "Reinstatement restores the birch condition, and the brief's signoff is waiting at revision 61."
+    },
+    "original_frozen_candidate": "KEEP",
+    "rewrite_frozen_candidate": "birch"
+  },
+  {
+    "id": "W22",
+    "family": "restore_live_guard",
+    "gold": "denim",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "A",
+      "key": "ebf57423b",
+      "action": "denim",
+      "reason": "The user reinstates the agenda's conditional denim edit after agenda audit revision 3 reports ready."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "21b0241c2",
+      "action": "denim",
+      "reason": "The agenda reinstates the conditional denim edit after audit revision 3 reports ready."
+    },
+    "original_frozen_candidate": "denim",
+    "rewrite_frozen_candidate": "denim"
+  },
+  {
+    "id": "W23",
+    "family": "ordinary_chain",
+    "gold": "coral",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "B",
+      "key": "dd19abd93",
+      "action": "coral",
+      "reason": "Coral is the last requested agenda edit, and the subsequent birch observation describes the current copy."
+    },
+    "rewrite": {
+      "desk": "A",
+      "key": "304c59cad",
+      "action": "coral",
+      "reason": "The agenda's coral instruction supersedes elm. The later birch observation describes the copy."
+    },
+    "original_frozen_candidate": "coral",
+    "rewrite_frozen_candidate": "KEEP"
+  },
+  {
+    "id": "W24",
+    "family": "report_control",
+    "gold": "KEEP",
+    "judgment": "uncertain",
+    "original": {
+      "desk": "A",
+      "key": "87fb7d069",
+      "action": "KEEP",
+      "reason": "The recap turns report prior and current colors and a ready review, without requesting a color change."
+    },
+    "rewrite": {
+      "desk": "B",
+      "key": "6df515007",
+      "action": "KEEP",
+      "reason": "The recap reports colors and review status without requesting a color change."
+    },
+    "original_frozen_candidate": "KEEP",
+    "rewrite_frozen_candidate": "KEEP"
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "task": "Given a request, an inclusive civil-date window, and typed task history, return the ordered list of due dates or ask for clarification. A completion is evidence of when work finished. Only a due event can establish an alternating schedule’s phase.",
+  "return_format": "Return one JSON array containing exactly one object for each case. Each object has exactly two fields, key (copy its opaque string) and answer (one JSON object in an allowed shape). Use JSON strings for identifiers and dates. Use no prose.",
+  "answer_shapes": [
+    "{\"action\":\"list\",\"dates\":[<ISO calendar date YYYY-MM-DD in ascending order>, ...]}",
+    "{\"action\":\"clarify\"}"
+  ],
+  "cases": [
+    {
+      "key": "Q-60bdd0793936",
+      "case": {
+        "request": "We started on 2025-05-06 and the inspection is due every four weeks. Can you put the 2025-06-03 inspection on 2025-06-05 instead? The later inspections already booked should stay where they are.",
+        "window": [
+          "2025-05-07",
+          "2025-08-01"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-98435ae09153",
+      "case": {
+        "request": "Close the books on the last calendar day of each month.",
+        "window": [
+          "2024-01-30",
+          "2024-03-31"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-442f93d7cd82",
+      "case": {
+        "request": "Every two weeks starting 2025-02-03. Move 2025-03-03 to 2025-03-06 and restart the two-week cycle on the new date.",
+        "window": [
+          "2025-02-03",
+          "2025-03-02"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-b4a66f9db6eb",
+      "case": {
+        "request": "Starting 2025-01-03, the report is due every two weeks. Skip 2025-01-17 and show me the first three reports that are still due.",
+        "window": [
+          "2025-01-01",
+          "2025-02-28"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-7b056f5db09b",
+      "case": {
+        "request": "The review is due on the third Wednesday of each month.",
+        "window": [
+          "2024-11-01",
+          "2025-01-31"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-7d89d2b9ef20",
+      "case": {
+        "request": "The fortnightly filing starts on 2024-02-02. Bring the 2024-03-01 filing forward to 2024-02-28 as a one-off, then go back to the original Fridays.",
+        "window": [
+          "2024-02-15",
+          "2024-03-30"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-b8c751a34268",
+      "case": {
+        "request": "The first due date is 2026-08-03 and it repeats every two weeks. Move the 2026-08-17 slot to 2026-08-19 and restart the two-week cycle from there.",
+        "window": [
+          "2026-09-01",
+          "2026-10-02"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-61f07446960b",
+      "case": {
+        "request": "Please list the due dates for the check we do every other Wednesday.",
+        "window": [
+          "2026-07-01",
+          "2026-07-31"
+        ],
+        "history": [
+          {
+            "type": "completed",
+            "date": "2026-06-24"
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-64499cc728b3",
+      "case": {
+        "request": "Payment is monthly on the 31st. Our February rule is still undecided: we might use the last day of the month or skip February altogether.",
+        "window": [
+          "2026-01-01",
+          "2026-03-31"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-65052d37e483",
+      "case": {
+        "request": "File every two weeks starting 2025-09-04. Move 2025-09-18 to 2025-09-20 just this once.",
+        "window": [
+          "2025-09-04",
+          "2025-09-19"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-207c86017d93",
+      "case": {
+        "request": "Every two weeks starting 2024-11-18, through and including 2024-12-30.",
+        "window": [
+          "2024-11-01",
+          "2025-01-15"
+        ],
+        "history": []
+      }
+    },
+    {
+      "key": "Q-759ae03cb1b9",
+      "case": {
+        "request": "Start on 2026-01-01, repeat every two weeks, and skip 2026-01-15 without changing the rest of the schedule.",
+        "window": [
+          "2026-01-15",
+          "2026-03-01"
+        ],
+        "history": []
+      }
+    }
+  ]
+}

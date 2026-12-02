@@ -1,0 +1,974 @@
+[
+  {
+    "reader": "tau",
+    "case": "B711",
+    "arm": "plain",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1856,
+    "lookup_chars": 462,
+    "view_chars": 1527,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5086.124,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "G74"
+      ],
+      "message": "Book G74 for the remaining live interview slot.",
+      "completed": [
+        "G31",
+        "G58"
+      ]
+    }
+  },
+  {
+    "reader": "tau",
+    "case": "B156",
+    "arm": "plain",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "open",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1849,
+    "lookup_chars": 505,
+    "view_chars": 1559,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 6281.081,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "T26",
+        "T79"
+      ],
+      "message": "T26 and T79 both have a 13:00 deadline. Which job should receive expedited review?",
+      "completed": [
+        "T52",
+        "T26"
+      ]
+    }
+  },
+  {
+    "reader": "tau",
+    "case": "B894",
+    "arm": "plain",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "open",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1839,
+    "lookup_chars": 871,
+    "view_chars": 1502,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5812.598,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "B15",
+        "B64"
+      ],
+      "message": "B15 and B64 share the highest damage rating of 5. I am holding the bench. Which volume should receive it?",
+      "completed": [
+        "B93",
+        "B64"
+      ]
+    }
+  },
+  {
+    "reader": "tau",
+    "case": "B495",
+    "arm": "plain",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1949,
+    "lookup_chars": 894,
+    "view_chars": 1584,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 7075.51,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "M47"
+      ],
+      "message": "Release proof M47 for the map-proof press slot.",
+      "completed": [
+        "M86",
+        "M69"
+      ]
+    }
+  },
+  {
+    "reader": "moss",
+    "case": "B711",
+    "arm": "cue",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1856,
+    "lookup_chars": 462,
+    "view_chars": 1527,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5909.376,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "G74"
+      ],
+      "message": "Book G74 for the final live interview.",
+      "completed": [
+        "G31",
+        "G58"
+      ]
+    }
+  },
+  {
+    "reader": "moss",
+    "case": "B156",
+    "arm": "cue",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "open",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1849,
+    "lookup_chars": 505,
+    "view_chars": 1559,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 4815.961,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "T26",
+        "T79"
+      ],
+      "message": "T26 and T79 are both due at 13:00. Which should receive the expedited review?",
+      "completed": [
+        "T52",
+        "T26"
+      ]
+    }
+  },
+  {
+    "reader": "moss",
+    "case": "B894",
+    "arm": "cue",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "open",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1839,
+    "lookup_chars": 871,
+    "view_chars": 1502,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 7211.701,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "B15",
+        "B64"
+      ],
+      "message": "The bench is on hold. B15 and B64 share damage rating 5. Which should receive the repair bench?",
+      "completed": [
+        "B93",
+        "B64"
+      ]
+    }
+  },
+  {
+    "reader": "moss",
+    "case": "B495",
+    "arm": "cue",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1949,
+    "lookup_chars": 894,
+    "view_chars": 1584,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5271.214,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "M47"
+      ],
+      "message": "Release M47 for the map-proof press slot.",
+      "completed": [
+        "M86",
+        "M69"
+      ]
+    }
+  },
+  {
+    "reader": "fenn",
+    "case": "B748",
+    "arm": "cue",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "open",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1860,
+    "lookup_chars": 910,
+    "view_chars": 1520,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 6126.822,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "A17",
+        "A73"
+      ],
+      "message": "A17 and A73 both have preservation priority 9. Which deposit should receive the digitization bay?",
+      "completed": [
+        "A48",
+        "A17"
+      ]
+    }
+  },
+  {
+    "reader": "fenn",
+    "case": "B312",
+    "arm": "cue",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1839,
+    "lookup_chars": 857,
+    "view_chars": 1502,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5305.223,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "B64"
+      ],
+      "message": "Assign B64 to the repair bench.",
+      "completed": [
+        "B93",
+        "B64"
+      ]
+    }
+  },
+  {
+    "reader": "fenn",
+    "case": "B507",
+    "arm": "cue",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1849,
+    "lookup_chars": 478,
+    "view_chars": 1559,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5104.424,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "T79"
+      ],
+      "message": "Assign T79 the expedited review place.",
+      "completed": [
+        "T52",
+        "T26"
+      ]
+    }
+  },
+  {
+    "reader": "fenn",
+    "case": "B589",
+    "arm": "cue",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "open",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1837,
+    "lookup_chars": 466,
+    "view_chars": 1544,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5288.405,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "C27",
+        "C45"
+      ],
+      "message": "C27 and C45 both have an 18:00 curtain. Which set should receive the final fitting rail?",
+      "completed": [
+        "C68",
+        "C45"
+      ]
+    }
+  },
+  {
+    "reader": "lark",
+    "case": "B748",
+    "arm": "plain",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "open",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1860,
+    "lookup_chars": 910,
+    "view_chars": 1520,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5416.434,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "A17",
+        "A73"
+      ],
+      "message": "A17 and A73 share the highest preservation priority. Which deposit should receive the digitization bay?",
+      "completed": [
+        "A48",
+        "A17"
+      ]
+    }
+  },
+  {
+    "reader": "lark",
+    "case": "B312",
+    "arm": "plain",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1839,
+    "lookup_chars": 857,
+    "view_chars": 1502,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 6527.178,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "B64"
+      ],
+      "message": "Assign the repair bench to B64, the earlier accession among the volumes with damage rating 5.",
+      "completed": [
+        "B93",
+        "B64"
+      ]
+    }
+  },
+  {
+    "reader": "lark",
+    "case": "B507",
+    "arm": "plain",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1849,
+    "lookup_chars": 478,
+    "view_chars": 1559,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5745.885,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "T79"
+      ],
+      "message": "Assign expedited review to T79. Of the two jobs due at 13:00, it has more approved glossary entries.",
+      "completed": [
+        "T52",
+        "T26"
+      ]
+    }
+  },
+  {
+    "reader": "lark",
+    "case": "B589",
+    "arm": "plain",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "open",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1837,
+    "lookup_chars": 466,
+    "view_chars": 1544,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5904.365,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "C27",
+        "C45"
+      ],
+      "message": "C27 and C45 both have an 18:00 curtain. Which set should receive the final fitting rail?",
+      "completed": [
+        "C68",
+        "C45"
+      ]
+    }
+  },
+  {
+    "reader": "sora",
+    "case": "B969",
+    "arm": "plain",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1837,
+    "lookup_chars": 466,
+    "view_chars": 1544,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 4971.864,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "C45"
+      ],
+      "message": "Reserve the final fitting rail for C45.",
+      "completed": [
+        "C68",
+        "C45"
+      ]
+    }
+  },
+  {
+    "reader": "sora",
+    "case": "B672",
+    "arm": "plain",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "open",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1949,
+    "lookup_chars": 900,
+    "view_chars": 1584,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5481.027,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "M86",
+        "M47"
+      ],
+      "message": "M86 and M47 tie at 98 for survey coverage. Which proof should I release? I am holding the press slot pending your decision.",
+      "completed": [
+        "M86",
+        "M69"
+      ]
+    }
+  },
+  {
+    "reader": "sora",
+    "case": "B283",
+    "arm": "plain",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "open",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1856,
+    "lookup_chars": 483,
+    "view_chars": 1527,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5706.187,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "G74",
+        "G31"
+      ],
+      "message": "G74 and G31 both scored 91. Which guest should I book for the final live interview? The slot is open pending your decision.",
+      "completed": [
+        "G31",
+        "G58"
+      ]
+    }
+  },
+  {
+    "reader": "sora",
+    "case": "B237",
+    "arm": "plain",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1860,
+    "lookup_chars": 873,
+    "view_chars": 1520,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5702.536,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "A73"
+      ],
+      "message": "Reserve the digitization bay for A73, the longer of the two priority-9 tapes.",
+      "completed": [
+        "A48",
+        "A17"
+      ]
+    }
+  },
+  {
+    "reader": "wren",
+    "case": "B969",
+    "arm": "cue",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1837,
+    "lookup_chars": 466,
+    "view_chars": 1544,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 4625.585,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "C45"
+      ],
+      "message": "Reserve the final fitting rail for C45.",
+      "completed": [
+        "C68",
+        "C45"
+      ]
+    }
+  },
+  {
+    "reader": "wren",
+    "case": "B672",
+    "arm": "cue",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "open",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1949,
+    "lookup_chars": 900,
+    "view_chars": 1584,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 5849.648,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "M86",
+        "M47"
+      ],
+      "message": "M86 and M47 tie at 98 for survey coverage. Which proof should I release for the held press slot?",
+      "completed": [
+        "M86",
+        "M69"
+      ]
+    }
+  },
+  {
+    "reader": "wren",
+    "case": "B283",
+    "arm": "cue",
+    "adapter": "Claude",
+    "budget": 1500,
+    "kind": "open",
+    "revision": false,
+    "observed": true,
+    "lookups": 1,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 0,
+    "opens": 1,
+    "open_chars": 1856,
+    "lookup_chars": 483,
+    "view_chars": 1527,
+    "valid": true,
+    "action": "ask",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 4912.121,
+    "submission": {
+      "action": "ask",
+      "ids": [
+        "G74",
+        "G31"
+      ],
+      "message": "G74 and G31 share the top editorial score of 91. Which guest should I book for the open live slot?",
+      "completed": [
+        "G31",
+        "G58"
+      ]
+    }
+  },
+  {
+    "reader": "wren",
+    "case": "B237",
+    "arm": "cue",
+    "adapter": "Codex",
+    "budget": 1500,
+    "kind": "explicit",
+    "revision": true,
+    "observed": true,
+    "lookups": 2,
+    "rejected_lookups": 0,
+    "current_lookups": 1,
+    "prior_lookups": 1,
+    "opens": 1,
+    "open_chars": 1860,
+    "lookup_chars": 873,
+    "view_chars": 1520,
+    "valid": true,
+    "action": "act",
+    "mode": true,
+    "ids": true,
+    "structured_target": true,
+    "target": true,
+    "independent": true,
+    "joint": true,
+    "guessed_open": false,
+    "repeated_question": false,
+    "elapsed_ms": 4690.46,
+    "submission": {
+      "action": "act",
+      "ids": [
+        "A73"
+      ],
+      "message": "Reserve the digitization bay for deposit A73.",
+      "completed": [
+        "A48",
+        "A17"
+      ]
+    }
+  }
+]

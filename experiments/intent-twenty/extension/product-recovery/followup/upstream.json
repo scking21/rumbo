@@ -1,0 +1,24 @@
+{
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "patch_sha256": "b0c00759599406daf16d2b0148496ad50e516d3545aaf51d83d0e5f5fc1119a8",
+  "tests": [
+    {
+      "file": "rumbo/tests/test_intent_lookup.py",
+      "rc": 0,
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 21.937s\n\nOK\n",
+      "wall_ns": 22466778779
+    },
+    {
+      "file": "tests/test_codex_commitments.py",
+      "rc": 0,
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 14.694s\n\nOK\n",
+      "wall_ns": 15059489478
+    },
+    {
+      "file": "tests/test_handoff_receipt.py",
+      "rc": 0,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 15.556s\n\nOK\n",
+      "wall_ns": 15941311793
+    }
+  ]
+}

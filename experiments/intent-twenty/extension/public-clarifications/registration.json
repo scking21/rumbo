@@ -1,0 +1,7 @@
+{
+  "stage": "before any reader assignments",
+  "utc": "2026-12-01T22:23:11+00:00",
+  "registration_kind": "locally recorded, not a third-party timestamp",
+  "commit": "89d156280b75b2107bec9d719bfcbab76e54ce96",
+  "qulac_json_sha256": "da3c775efcb88e0cb48a530445812ee2a896d36b443459c7847cfdcef8024838"
+}

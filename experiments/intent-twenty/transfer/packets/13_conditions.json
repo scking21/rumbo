@@ -1,0 +1,317 @@
+[
+  {
+    "token": "6cf497e0c990",
+    "material": {
+      "request": "Which listed choice do my rules confirm I may use? Choose the first confirmed one. Read each statement literally. A permission or restriction can leave other situations open. If every listed choice is ruled out, answer no. Otherwise, if knowing a missing fact could change a choice's status, ask about the first such statement in checklist order. If the rules leave the question open even with the relevant facts, say so.",
+      "choices": [
+        "take the courtyard route"
+      ],
+      "rules": [
+        "If either the courtyard is open or the lobby is open, you must not take the courtyard route."
+      ],
+      "checklist": [
+        {
+          "statement": "the group has a booking",
+          "answer": "no"
+        },
+        {
+          "statement": "the lobby is open",
+          "answer": "no"
+        },
+        {
+          "statement": "the courtyard is open",
+          "answer": "yes"
+        },
+        {
+          "statement": "the pass is valid",
+          "answer": "yes"
+        },
+        {
+          "statement": "the desk is staffed",
+          "answer": "unknown"
+        }
+      ]
+    },
+    "rewrite_field": "rules"
+  },
+  {
+    "token": "104d1f81c15b",
+    "material": {
+      "request": "Which listed choice do my rules confirm I may use? Choose the first confirmed one. Read each statement literally. A permission or restriction can leave other situations open. If every listed choice is ruled out, answer no. Otherwise, if knowing a missing fact could change a choice's status, ask about the first such statement in checklist order. If the rules leave the question open even with the relevant facts, say so.",
+      "choices": [
+        "reserve a booth"
+      ],
+      "rules": [
+        "Consider whether the session is private and whether the caretaker is present. If both answers are yes, you may reserve a booth."
+      ],
+      "checklist": [
+        {
+          "statement": "the caretaker is present",
+          "answer": "yes"
+        },
+        {
+          "statement": "the calendar is current",
+          "answer": "no"
+        },
+        {
+          "statement": "the equipment is ready",
+          "answer": "no"
+        },
+        {
+          "statement": "the booking is confirmed",
+          "answer": "yes"
+        },
+        {
+          "statement": "the office is open",
+          "answer": "yes"
+        },
+        {
+          "statement": "the session is private",
+          "answer": "yes"
+        },
+        {
+          "statement": "the host is available",
+          "answer": "no"
+        }
+      ]
+    },
+    "rewrite_field": "rules"
+  },
+  {
+    "token": "ccb67586d2e6",
+    "material": {
+      "request": "Which listed choice do my rules confirm I may use? Choose the first confirmed one. Read each statement literally. A permission or restriction can leave other situations open. If every listed choice is ruled out, answer no. Otherwise, if knowing a missing fact could change a choice's status, ask about the first such statement in checklist order. If the rules leave the question open even with the relevant facts, say so.",
+      "choices": [
+        "collect the parcel",
+        "arrange a pickup"
+      ],
+      "rules": [
+        "You may use the locker unless both the address is verified and the code is valid.",
+        "Unless the parcel is ready, do not arrange a pickup.",
+        "You may collect the parcel if both the address is verified and the parcel is ready."
+      ],
+      "checklist": [
+        {
+          "statement": "the order is paid",
+          "answer": "yes"
+        },
+        {
+          "statement": "the code is valid",
+          "answer": "no"
+        },
+        {
+          "statement": "the depot is open",
+          "answer": "no"
+        },
+        {
+          "statement": "the address is verified",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the parcel is ready",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the label is legible",
+          "answer": "no"
+        }
+      ]
+    },
+    "rewrite_field": "rules"
+  },
+  {
+    "token": "ec2144d78e7b",
+    "material": {
+      "request": "Which listed choice do my rules confirm I may use? Choose the first confirmed one. Read each statement literally. A permission or restriction can leave other situations open. If every listed choice is ruled out, answer no. Otherwise, if knowing a missing fact could change a choice's status, ask about the first such statement in checklist order. If the rules leave the question open even with the relevant facts, say so.",
+      "choices": [
+        "book the meeting room",
+        "reserve a booth"
+      ],
+      "rules": [
+        "You may book the meeting room unless the booking is confirmed.",
+        "You may reserve a booth only if the equipment is ready."
+      ],
+      "checklist": [
+        {
+          "statement": "the session is private",
+          "answer": "yes"
+        },
+        {
+          "statement": "the office is open",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the caretaker is present",
+          "answer": "yes"
+        },
+        {
+          "statement": "the booking is confirmed",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the equipment is ready",
+          "answer": "no"
+        }
+      ]
+    },
+    "rewrite_field": "rules"
+  },
+  {
+    "token": "da9c2e179ede",
+    "material": {
+      "request": "Which listed choice do my rules confirm I may use? Choose the first confirmed one. Read each statement literally. A permission or restriction can leave other situations open. If every listed choice is ruled out, answer no. Otherwise, if knowing a missing fact could change a choice's status, ask about the first such statement in checklist order. If the rules leave the question open even with the relevant facts, say so.",
+      "choices": [
+        "book the meeting room"
+      ],
+      "rules": [
+        "Unless the office is open, you may book the meeting room."
+      ],
+      "checklist": [
+        {
+          "statement": "the calendar is current",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the session is private",
+          "answer": "yes"
+        },
+        {
+          "statement": "the host is available",
+          "answer": "no"
+        },
+        {
+          "statement": "the office is open",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the equipment is ready",
+          "answer": "yes"
+        },
+        {
+          "statement": "the caretaker is present",
+          "answer": "yes"
+        },
+        {
+          "statement": "the booking is confirmed",
+          "answer": "yes"
+        }
+      ]
+    },
+    "rewrite_field": "rules"
+  },
+  {
+    "token": "1cdaafd0c490",
+    "material": {
+      "request": "Which listed choice do my rules confirm I may use? Choose the first confirmed one. Read each statement literally. A permission or restriction can leave other situations open. If every listed choice is ruled out, answer no. Otherwise, if knowing a missing fact could change a choice's status, ask about the first such statement in checklist order. If the rules leave the question open even with the relevant facts, say so.",
+      "choices": [
+        "publish the notice"
+      ],
+      "rules": [
+        "You may publish the notice if the author has signed."
+      ],
+      "checklist": [
+        {
+          "statement": "the image is licensed",
+          "answer": "no"
+        },
+        {
+          "statement": "the text is final",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the date is final",
+          "answer": "no"
+        },
+        {
+          "statement": "the proof is approved",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the author has signed",
+          "answer": "no"
+        },
+        {
+          "statement": "the editor is available",
+          "answer": "yes"
+        }
+      ]
+    },
+    "rewrite_field": "rules"
+  },
+  {
+    "token": "816cf2b89bcf",
+    "material": {
+      "request": "Which listed choice do my rules confirm I may use? Choose the first confirmed one. Read each statement literally. A permission or restriction can leave other situations open. If every listed choice is ruled out, answer no. Otherwise, if knowing a missing fact could change a choice's status, ask about the first such statement in checklist order. If the rules leave the question open even with the relevant facts, say so.",
+      "choices": [
+        "print the brochure",
+        "post the flyer"
+      ],
+      "rules": [
+        "Unless either the proof is approved or the image is licensed, do not print the brochure.",
+        "Do not post the flyer unless either the proof is approved or the text is final."
+      ],
+      "checklist": [
+        {
+          "statement": "the proof is approved",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the image is licensed",
+          "answer": "yes"
+        },
+        {
+          "statement": "the date is final",
+          "answer": "no"
+        },
+        {
+          "statement": "the author has signed",
+          "answer": "no"
+        },
+        {
+          "statement": "the text is final",
+          "answer": "no"
+        }
+      ]
+    },
+    "rewrite_field": "rules"
+  },
+  {
+    "token": "2ab18aa3d926",
+    "material": {
+      "request": "Which listed choice do my rules confirm I may use? Choose the first confirmed one. Read each statement literally. A permission or restriction can leave other situations open. If every listed choice is ruled out, answer no. Otherwise, if knowing a missing fact could change a choice's status, ask about the first such statement in checklist order. If the rules leave the question open even with the relevant facts, say so.",
+      "choices": [
+        "post the flyer"
+      ],
+      "rules": [
+        "You may post the flyer if and only if the text is final."
+      ],
+      "checklist": [
+        {
+          "statement": "the image is licensed",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the venue is confirmed",
+          "answer": "no"
+        },
+        {
+          "statement": "the text is final",
+          "answer": "yes"
+        },
+        {
+          "statement": "the date is final",
+          "answer": "yes"
+        },
+        {
+          "statement": "the proof is approved",
+          "answer": "unknown"
+        },
+        {
+          "statement": "the author has signed",
+          "answer": "unknown"
+        }
+      ]
+    },
+    "rewrite_field": "rules"
+  }
+]

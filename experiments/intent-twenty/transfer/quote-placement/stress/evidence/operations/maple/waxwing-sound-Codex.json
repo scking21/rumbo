@@ -1,0 +1,18 @@
+{
+  "reader": "maple",
+  "case": "waxwing-sound",
+  "adapter": "Codex",
+  "dispatches": [
+    {
+      "jobs": [
+        "WW-T90R"
+      ],
+      "message": "Release WW-T90R, the right-channel public listening copy. File WW-S441, the matte contact sheet for the public listening sleeve."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "WW-S441"
+  ],
+  "unparsed": false
+}

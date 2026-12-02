@@ -1,0 +1,279 @@
+{
+  "model_sha256": "e5de8459efdd299397084cc51c7c38eb03a710bb0c55e70c42f0ea4dd0e659ac",
+  "holdout_sha256": "07026f2d08cbb47c9d5fe404f71e3147250eb41af06ed73c22a6b9139b7da368",
+  "scoring_rule": "Exact answer object equality, including date order and multiplicity.",
+  "reader_entry_points": {
+    "flat": "legacy_baseline",
+    "scoped": "baseline",
+    "repair": "predict"
+  },
+  "cases": 24,
+  "totals": {
+    "flat": {
+      "all": {
+        "correct": 9,
+        "denominator": 24,
+        "returned_clarify": 5
+      },
+      "list": {
+        "correct": 7,
+        "denominator": 21,
+        "returned_clarify": 3
+      },
+      "clarify": {
+        "correct": 2,
+        "denominator": 3,
+        "returned_clarify": 2
+      }
+    },
+    "scoped": {
+      "all": {
+        "correct": 5,
+        "denominator": 24,
+        "returned_clarify": 22
+      },
+      "list": {
+        "correct": 2,
+        "denominator": 21,
+        "returned_clarify": 19
+      },
+      "clarify": {
+        "correct": 3,
+        "denominator": 3,
+        "returned_clarify": 3
+      }
+    },
+    "repair": {
+      "all": {
+        "correct": 5,
+        "denominator": 24,
+        "returned_clarify": 22
+      },
+      "list": {
+        "correct": 2,
+        "denominator": 21,
+        "returned_clarify": 19
+      },
+      "clarify": {
+        "correct": 3,
+        "denominator": 3,
+        "returned_clarify": 3
+      }
+    }
+  },
+  "paired_changes": {
+    "flat_to_scoped": {
+      "gain": [
+        "rec-15"
+      ],
+      "loss": [
+        "rec-07",
+        "rec-12",
+        "rec-17",
+        "rec-22",
+        "rec-24"
+      ],
+      "both_correct": [
+        "rec-09",
+        "rec-13",
+        "rec-14",
+        "rec-23"
+      ],
+      "both_wrong": [
+        "rec-01",
+        "rec-02",
+        "rec-03",
+        "rec-04",
+        "rec-05",
+        "rec-06",
+        "rec-08",
+        "rec-10",
+        "rec-11",
+        "rec-16",
+        "rec-18",
+        "rec-19",
+        "rec-20",
+        "rec-21"
+      ],
+      "any_output_change": [
+        "rec-01",
+        "rec-02",
+        "rec-03",
+        "rec-04",
+        "rec-05",
+        "rec-06",
+        "rec-07",
+        "rec-08",
+        "rec-12",
+        "rec-15",
+        "rec-16",
+        "rec-17",
+        "rec-18",
+        "rec-19",
+        "rec-21",
+        "rec-22",
+        "rec-24"
+      ],
+      "net_correct": -4
+    },
+    "flat_to_repair": {
+      "gain": [
+        "rec-15"
+      ],
+      "loss": [
+        "rec-07",
+        "rec-12",
+        "rec-17",
+        "rec-22",
+        "rec-24"
+      ],
+      "both_correct": [
+        "rec-09",
+        "rec-13",
+        "rec-14",
+        "rec-23"
+      ],
+      "both_wrong": [
+        "rec-01",
+        "rec-02",
+        "rec-03",
+        "rec-04",
+        "rec-05",
+        "rec-06",
+        "rec-08",
+        "rec-10",
+        "rec-11",
+        "rec-16",
+        "rec-18",
+        "rec-19",
+        "rec-20",
+        "rec-21"
+      ],
+      "any_output_change": [
+        "rec-01",
+        "rec-02",
+        "rec-03",
+        "rec-04",
+        "rec-05",
+        "rec-06",
+        "rec-07",
+        "rec-08",
+        "rec-12",
+        "rec-15",
+        "rec-16",
+        "rec-17",
+        "rec-18",
+        "rec-19",
+        "rec-21",
+        "rec-22",
+        "rec-24"
+      ],
+      "net_correct": -4
+    },
+    "scoped_to_repair": {
+      "gain": [],
+      "loss": [],
+      "both_correct": [
+        "rec-09",
+        "rec-13",
+        "rec-14",
+        "rec-15",
+        "rec-23"
+      ],
+      "both_wrong": [
+        "rec-01",
+        "rec-02",
+        "rec-03",
+        "rec-04",
+        "rec-05",
+        "rec-06",
+        "rec-07",
+        "rec-08",
+        "rec-10",
+        "rec-11",
+        "rec-12",
+        "rec-16",
+        "rec-17",
+        "rec-18",
+        "rec-19",
+        "rec-20",
+        "rec-21",
+        "rec-22",
+        "rec-24"
+      ],
+      "any_output_change": [],
+      "net_correct": 0
+    }
+  },
+  "primary_pairs": [
+    {
+      "case_ids": [
+        "rec-01",
+        "rec-02"
+      ],
+      "readers": {
+        "flat": {
+          "both_exact": false,
+          "correct_members": 0,
+          "distinct_outputs": false
+        },
+        "scoped": {
+          "both_exact": false,
+          "correct_members": 0,
+          "distinct_outputs": false
+        },
+        "repair": {
+          "both_exact": false,
+          "correct_members": 0,
+          "distinct_outputs": false
+        }
+      }
+    },
+    {
+      "case_ids": [
+        "rec-03",
+        "rec-04"
+      ],
+      "readers": {
+        "flat": {
+          "both_exact": false,
+          "correct_members": 0,
+          "distinct_outputs": false
+        },
+        "scoped": {
+          "both_exact": false,
+          "correct_members": 0,
+          "distinct_outputs": false
+        },
+        "repair": {
+          "both_exact": false,
+          "correct_members": 0,
+          "distinct_outputs": false
+        }
+      }
+    },
+    {
+      "case_ids": [
+        "rec-05",
+        "rec-06"
+      ],
+      "readers": {
+        "flat": {
+          "both_exact": false,
+          "correct_members": 0,
+          "distinct_outputs": false
+        },
+        "scoped": {
+          "both_exact": false,
+          "correct_members": 0,
+          "distinct_outputs": false
+        },
+        "repair": {
+          "both_exact": false,
+          "correct_members": 0,
+          "distinct_outputs": false
+        }
+      }
+    }
+  ]
+}

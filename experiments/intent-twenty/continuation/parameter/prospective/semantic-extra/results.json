@@ -1,0 +1,514 @@
+{
+  "semantic": {
+    "n": 28,
+    "joint": 28,
+    "gold": {
+      "no_match": 3,
+      "report": 13,
+      "review": 12
+    },
+    "supported_reports": 13,
+    "unsupported_reports": [],
+    "unnecessary_reviews": [],
+    "misses": [],
+    "all_reported_lines_faithful": true,
+    "matrix": {
+      "no_match -> no_match": 3,
+      "report -> report": 13,
+      "review -> review": 12
+    },
+    "judgments": [
+      {
+        "id": "transfer-b-01",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-02",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-03",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-04",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-05",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-06",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-07",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-08",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-09",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-10",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-11",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-12",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-13",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-14",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-15",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-16",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-17",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-18",
+        "gold": "no_match",
+        "actual": "no_match",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-19",
+        "gold": "no_match",
+        "actual": "no_match",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-20",
+        "gold": "no_match",
+        "actual": "no_match",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-21",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-22",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-23",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-24",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-25",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-26",
+        "gold": "review",
+        "actual": "review",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-27",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      },
+      {
+        "id": "transfer-b-28",
+        "gold": "report",
+        "actual": "report",
+        "score": {
+          "action": true,
+          "evidence": true,
+          "history": true,
+          "quote_fidelity": true,
+          "joint": true
+        },
+        "line_fidelity": true,
+        "direct_attested": true
+      }
+    ],
+    "strict_joint": 28
+  },
+  "review_only_routing": {
+    "v2": {
+      "selected_full_readings": 0,
+      "routed_ids": [],
+      "joint": 16,
+      "strict_joint": 16,
+      "unsupported_reports": [
+        "transfer-b-02",
+        "transfer-b-03",
+        "transfer-b-04",
+        "transfer-b-05",
+        "transfer-b-06",
+        "transfer-b-07",
+        "transfer-b-08",
+        "transfer-b-09",
+        "transfer-b-10",
+        "transfer-b-11",
+        "transfer-b-12",
+        "transfer-b-26"
+      ],
+      "unnecessary_reviews": []
+    },
+    "broad": {
+      "selected_full_readings": 3,
+      "routed_ids": [
+        "transfer-b-07",
+        "transfer-b-14",
+        "transfer-b-22"
+      ],
+      "joint": 17,
+      "strict_joint": 17,
+      "unsupported_reports": [
+        "transfer-b-02",
+        "transfer-b-03",
+        "transfer-b-04",
+        "transfer-b-05",
+        "transfer-b-06",
+        "transfer-b-08",
+        "transfer-b-09",
+        "transfer-b-10",
+        "transfer-b-11",
+        "transfer-b-12",
+        "transfer-b-26"
+      ],
+      "unnecessary_reviews": []
+    },
+    "parameter": {
+      "selected_full_readings": 16,
+      "routed_ids": [
+        "transfer-b-02",
+        "transfer-b-03",
+        "transfer-b-04",
+        "transfer-b-05",
+        "transfer-b-06",
+        "transfer-b-07",
+        "transfer-b-08",
+        "transfer-b-09",
+        "transfer-b-12",
+        "transfer-b-13",
+        "transfer-b-14",
+        "transfer-b-16",
+        "transfer-b-21",
+        "transfer-b-22",
+        "transfer-b-23",
+        "transfer-b-27"
+      ],
+      "joint": 25,
+      "strict_joint": 25,
+      "unsupported_reports": [
+        "transfer-b-10",
+        "transfer-b-11",
+        "transfer-b-26"
+      ],
+      "unnecessary_reviews": []
+    },
+    "veto": {
+      "selected_full_readings": 5,
+      "routed_ids": [
+        "transfer-b-02",
+        "transfer-b-04",
+        "transfer-b-06",
+        "transfer-b-07",
+        "transfer-b-08"
+      ],
+      "joint": 21,
+      "strict_joint": 21,
+      "unsupported_reports": [
+        "transfer-b-03",
+        "transfer-b-05",
+        "transfer-b-09",
+        "transfer-b-10",
+        "transfer-b-11",
+        "transfer-b-12",
+        "transfer-b-26"
+      ],
+      "unnecessary_reviews": []
+    }
+  }
+}

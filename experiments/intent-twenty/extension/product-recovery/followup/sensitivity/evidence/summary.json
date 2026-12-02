@@ -1,0 +1,289 @@
+{
+  "study": "Post-hoc sensitivity audit of the frozen revised helper",
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "frozen_inputs": {
+    "followup/candidate.patch": "b0c00759599406daf16d2b0148496ad50e516d3545aaf51d83d0e5f5fc1119a8",
+    "followup/holdout/cases.json": "f11b6106993263fd1a6483275bbeecffbd2105573ff239474150593e3738e70f",
+    "followup/holdout/gold.json": "4b2c4f0b9fd4b0886c1a9bf10595884b17d09449e37a33744b3717b365b7ec5e",
+    "replay.py": "0ed98f8ee8c2d6738c0c2ad8c7208d60b4e71c56076c7672cb6145b1178d9429"
+  },
+  "cases": 24,
+  "package": {
+    "elapsed_ns": 392929763,
+    "runtime_sha256": "4f5b1bac0903b097b63dbd16541e3b787d5e724e49e84e3331fdd4a2dc1b175f",
+    "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+    "package_bytes": 175789
+  },
+  "surfaces": [
+    "Claude",
+    "Codex"
+  ],
+  "complete_packet_parity": true,
+  "lookup_left_project_files_unchanged": true,
+  "lookup_packets_across_both_surfaces": 162,
+  "cli_calls": 162,
+  "results": {
+    "shorten_focus": {
+      "all": {
+        "action_changed": [
+          "r22"
+        ],
+        "current_ids_changed": [],
+        "history_ids_changed": [],
+        "regressed_vs_original_gold": [
+          "r22"
+        ],
+        "improved_vs_original_gold": [],
+        "new_unsupported_report_vs_original_gold_action": [
+          "r22"
+        ],
+        "new_direct_report_failing_original_joint": [
+          "r22"
+        ],
+        "n": 24,
+        "before": {
+          "original_gold_matches": 20,
+          "actions": {
+            "report": 7,
+            "review": 11,
+            "no_match": 6
+          },
+          "unsupported_vs_original_gold_action": [
+            "r18"
+          ]
+        },
+        "after": {
+          "original_gold_matches": 19,
+          "actions": {
+            "report": 8,
+            "review": 10,
+            "no_match": 6
+          },
+          "unsupported_vs_original_gold_action": [
+            "r18",
+            "r22"
+          ]
+        }
+      },
+      "changed_input_only": {
+        "action_changed": [
+          "r22"
+        ],
+        "current_ids_changed": [],
+        "history_ids_changed": [],
+        "regressed_vs_original_gold": [
+          "r22"
+        ],
+        "improved_vs_original_gold": [],
+        "new_unsupported_report_vs_original_gold_action": [
+          "r22"
+        ],
+        "new_direct_report_failing_original_joint": [
+          "r22"
+        ],
+        "n": 8,
+        "before": {
+          "original_gold_matches": 8,
+          "actions": {
+            "report": 3,
+            "no_match": 2,
+            "review": 3
+          },
+          "unsupported_vs_original_gold_action": []
+        },
+        "after": {
+          "original_gold_matches": 7,
+          "actions": {
+            "report": 4,
+            "no_match": 2,
+            "review": 2
+          },
+          "unsupported_vs_original_gold_action": [
+            "r22"
+          ]
+        }
+      }
+    },
+    "omit_scope": {
+      "all": {
+        "action_changed": [
+          "r06",
+          "r07",
+          "r21"
+        ],
+        "current_ids_changed": [
+          "r06",
+          "r21"
+        ],
+        "history_ids_changed": [],
+        "regressed_vs_original_gold": [
+          "r06",
+          "r07",
+          "r21"
+        ],
+        "improved_vs_original_gold": [],
+        "new_unsupported_report_vs_original_gold_action": [
+          "r06",
+          "r07"
+        ],
+        "new_direct_report_failing_original_joint": [
+          "r06",
+          "r07"
+        ],
+        "n": 24,
+        "before": {
+          "original_gold_matches": 20,
+          "actions": {
+            "report": 7,
+            "review": 11,
+            "no_match": 6
+          },
+          "unsupported_vs_original_gold_action": [
+            "r18"
+          ]
+        },
+        "after": {
+          "original_gold_matches": 17,
+          "actions": {
+            "report": 8,
+            "review": 11,
+            "no_match": 5
+          },
+          "unsupported_vs_original_gold_action": [
+            "r06",
+            "r07",
+            "r18"
+          ]
+        }
+      },
+      "changed_input_only": {
+        "action_changed": [
+          "r06",
+          "r07",
+          "r21"
+        ],
+        "current_ids_changed": [
+          "r06",
+          "r21"
+        ],
+        "history_ids_changed": [],
+        "regressed_vs_original_gold": [
+          "r06",
+          "r07",
+          "r21"
+        ],
+        "improved_vs_original_gold": [],
+        "new_unsupported_report_vs_original_gold_action": [
+          "r06",
+          "r07"
+        ],
+        "new_direct_report_failing_original_joint": [
+          "r06",
+          "r07"
+        ],
+        "n": 23,
+        "before": {
+          "original_gold_matches": 19,
+          "actions": {
+            "report": 6,
+            "review": 11,
+            "no_match": 6
+          },
+          "unsupported_vs_original_gold_action": [
+            "r18"
+          ]
+        },
+        "after": {
+          "original_gold_matches": 16,
+          "actions": {
+            "report": 7,
+            "review": 11,
+            "no_match": 5
+          },
+          "unsupported_vs_original_gold_action": [
+            "r06",
+            "r07",
+            "r18"
+          ]
+        }
+      }
+    },
+    "reattribute_quote": {
+      "eligible": [
+        "r01",
+        "r02",
+        "r03",
+        "r08",
+        "r09",
+        "r12",
+        "r19",
+        "r21",
+        "r24"
+      ],
+      "initially_reporting": [
+        "r01",
+        "r03",
+        "r08",
+        "r09",
+        "r21",
+        "r24"
+      ],
+      "stopped_reporting": [
+        "r01",
+        "r03",
+        "r08",
+        "r09",
+        "r21",
+        "r24"
+      ],
+      "already_abstaining": [
+        "r02",
+        "r12",
+        "r19"
+      ],
+      "direct_reports_despite_removed_attribution": [],
+      "all_source_text_identical": true,
+      "original_gold_descriptive_only": {
+        "action_changed": [
+          "r01",
+          "r03",
+          "r08",
+          "r09",
+          "r21",
+          "r24"
+        ],
+        "current_ids_changed": [],
+        "history_ids_changed": [],
+        "regressed_vs_original_gold": [
+          "r01",
+          "r03",
+          "r08",
+          "r09",
+          "r21",
+          "r24"
+        ],
+        "improved_vs_original_gold": [],
+        "new_unsupported_report_vs_original_gold_action": [],
+        "new_direct_report_failing_original_joint": [],
+        "n": 9,
+        "before": {
+          "original_gold_matches": 6,
+          "actions": {
+            "report": 6,
+            "review": 1,
+            "no_match": 2
+          },
+          "unsupported_vs_original_gold_action": []
+        },
+        "after": {
+          "original_gold_matches": 0,
+          "actions": {
+            "review": 7,
+            "no_match": 2
+          },
+          "unsupported_vs_original_gold_action": []
+        }
+      }
+    }
+  }
+}

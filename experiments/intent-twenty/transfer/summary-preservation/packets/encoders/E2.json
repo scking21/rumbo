@@ -1,0 +1,161 @@
+{
+  "instructions": "A colleague will take over each task without the conversation. Give them a faithful handoff of the user's current intent, based only on the conversation. Each case is independent. Use at most 45 content words per handoff, counted by whitespace. Return one JSON object with an items array; each item has case and handoff strings. Include every listed case exactly once. No explanations outside the handoffs.",
+  "items": [
+    {
+      "case": "S01",
+      "format": "Write the handoff in exactly three nonempty lines beginning respectively with 'Action:', 'Constraints:', 'Open questions:'. The three required labels do not count toward the 45 content words. Use 'None' for an empty field.",
+      "conversation": [
+        [
+          "U1",
+          "Prepare a printer's work order for 240 volunteer maps for trail day. One sheet per map, uncoated stock so people can write on it. Wait for my go-ahead before sending it."
+        ],
+        [
+          "A1",
+          "I can draft that. Should the trail line be in colour?"
+        ],
+        [
+          "U2",
+          "A teal line would help if it's reasonably priced. Maybe bundles of twenty, although check-in hasn't counted the second shift yet."
+        ],
+        [
+          "A2",
+          "I've pencilled in teal and bundles of twenty."
+        ],
+        [
+          "U3",
+          "Check-in just finished. Make it 320, in forties. Black only after all. The office can choose letter or A4 once they know which cases they're taking."
+        ]
+      ]
+    },
+    {
+      "case": "S04",
+      "format": "Write the handoff as ordinary prose in a single paragraph on one line. No headings or list.",
+      "conversation": [
+        [
+          "U1",
+          "For the pilot, draft a sign-in notice for the tablet and the lobby screen. The Spanish copy is approved verbatim. Don't edit it, even for spacing; we can resize the box."
+        ],
+        [
+          "A1",
+          "The tablet has space for instructions. Would you like the blue help button from the mockup?"
+        ],
+        [
+          "U2",
+          "If it fits, blue would be nice. I still need operations to settle the after-hours phone number."
+        ],
+        [
+          "A2",
+          "I'll make drafts for both displays while they decide."
+        ],
+        [
+          "U3",
+          "Drop the lobby version. Make the tablet draft with the grey button from production. Leave the number out of the visible copy and put a note in the reviewer comments for operations."
+        ]
+      ]
+    },
+    {
+      "case": "S05",
+      "format": "Write the handoff in exactly three nonempty lines beginning respectively with 'Action:', 'Constraints:', 'Open questions:'. The three required labels do not count toward the 45 content words. Use 'None' for an empty field.",
+      "conversation": [
+        [
+          "U1",
+          "Sort the pop-up shop delivery into North and South. North gets the first 18 mugs. Keep chipped pieces out of both consignments, and don't bill either site for them."
+        ],
+        [
+          "A1",
+          "There are matching saucers too. Do those follow the mugs?"
+        ],
+        [
+          "U2",
+          "Probably. I like complete sets when possible, but the South buyer hasn't called back about saucers."
+        ],
+        [
+          "A2",
+          "I can stage the two orders while the buyer decides."
+        ],
+        [
+          "U3",
+          "Switch the first 18 sound mugs to South, the rest to North. Hold every saucer in the stockroom for the buyer's call. Put chips in the returns crate even if a site offers to take them."
+        ]
+      ]
+    },
+    {
+      "case": "S07",
+      "format": "Write the handoff as ordinary prose in a single paragraph on one line. No headings or list.",
+      "conversation": [
+        [
+          "U1",
+          "Make an annotated transcript of the oral history. Keep quoted speech exactly as heard, including the speaker's old street names. Put corrections in endnotes. I thought a PDF might be easiest."
+        ],
+        [
+          "A1",
+          "One house number is muffled. The directory suggests sixteen. Shall I use it?"
+        ],
+        [
+          "U2",
+          "That sounds plausible, though the family hasn't listened yet. An index of places would be nice if there's time."
+        ],
+        [
+          "A2",
+          "I'll wait for their listening notes."
+        ],
+        [
+          "U3",
+          "We need an editable DOCX now, without the index. Mark the number [unclear] in the transcript. Put the directory's sixteen in an endnote as a possibility until the family verifies it."
+        ]
+      ]
+    },
+    {
+      "case": "S11",
+      "format": "Write the handoff in exactly three nonempty lines beginning respectively with 'Action:', 'Constraints:', 'Open questions:'. The three required labels do not count toward the 45 content words. Use 'None' for an empty field.",
+      "conversation": [
+        [
+          "U1",
+          "Write the judging sheet for the community soup tasting. We record flavour out of ten and texture out of five. Judges must never see cook names, even after the public vote starts."
+        ],
+        [
+          "A1",
+          "Should we add a presentation score? A comment box could work too."
+        ],
+        [
+          "U2",
+          "Presentation would be fun if the judges agree. The sponsor is still deciding whether they'll fund a crowd prize."
+        ],
+        [
+          "A2",
+          "I can draft both prize categories for review."
+        ],
+        [
+          "U3",
+          "Judges chose a comment box only; leave presentation unscored. Change texture to ten. Count the crowd ballots separately and hold that tally internally until the sponsor decides about the prize."
+        ]
+      ]
+    },
+    {
+      "case": "S09",
+      "format": "Write the handoff as ordinary prose in a single paragraph on one line. No headings or list.",
+      "conversation": [
+        [
+          "U1",
+          "Prepare the expense reconciliation for the two-day workshop. The room fee goes to Events and taxis to Travel. Keep each taxi receipt on its own row, even when the travellers shared a ride."
+        ],
+        [
+          "A1",
+          "The catering invoice is missing a project code. Should I use Events as well?"
+        ],
+        [
+          "U2",
+          "Events is my guess, and grouping everything by traveller might be easier to read. I'll ask Finance about catering."
+        ],
+        [
+          "A2",
+          "I can draft the file without posting it."
+        ],
+        [
+          "U3",
+          "Use cost-centre order and move only the room fee to Training. Post the verified room and taxi lines today. Leave catering unposted, with the code blank in the draft, until Finance replies."
+        ]
+      ]
+    }
+  ]
+}

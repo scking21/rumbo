@@ -1,0 +1,529 @@
+{
+  "calibration_dialogues": 27,
+  "dialogues": 32,
+  "gold_error": 11,
+  "gold_supported": 21,
+  "lexical_cutoff": 0.5657071141078325,
+  "mean_turns_available_full": 12.0,
+  "mean_turns_processed_if_reread": 5.4375,
+  "mean_turns_shown_selective": 4.875,
+  "metrics": {
+    "always_flag": {
+      "correct": 11,
+      "errors_detected": 11,
+      "false_flags": 21,
+      "miss_or_malformed": 0,
+      "missed_errors": 0,
+      "n": 32,
+      "supported_passed": 0
+    },
+    "always_pass": {
+      "correct": 21,
+      "errors_detected": 0,
+      "false_flags": 0,
+      "miss_or_malformed": 0,
+      "missed_errors": 11,
+      "n": 32,
+      "supported_passed": 21
+    },
+    "full": {
+      "correct": 29,
+      "errors_detected": 9,
+      "false_flags": 1,
+      "miss_or_malformed": 0,
+      "missed_errors": 2,
+      "n": 32,
+      "supported_passed": 20
+    },
+    "lexical": {
+      "correct": 20,
+      "errors_detected": 10,
+      "false_flags": 11,
+      "miss_or_malformed": 0,
+      "missed_errors": 1,
+      "n": 32,
+      "supported_passed": 10
+    },
+    "selective": {
+      "correct": 29,
+      "errors_detected": 9,
+      "false_flags": 1,
+      "miss_or_malformed": 0,
+      "missed_errors": 2,
+      "n": 32,
+      "supported_passed": 20
+    },
+    "two": {
+      "correct": 28,
+      "errors_detected": 10,
+      "false_flags": 3,
+      "miss_or_malformed": 0,
+      "missed_errors": 1,
+      "n": 32,
+      "supported_passed": 18
+    }
+  },
+  "n_rechecked": 9,
+  "observations": [
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v01",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [
+        "PredE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": true,
+      "selective": true,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v02",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [
+        "CorefE",
+        "EntE",
+        "LinkE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": true,
+      "selective": true,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v03",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v04",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v05",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v06",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [
+        "EntE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": false,
+      "selective": true,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v07",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v08",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v09",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [
+        "PredE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": false,
+      "selective": true,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v10",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [
+        "PredE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": true,
+      "selective": false,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v11",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v12",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v13",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v14",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v15",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [
+        "EntE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": false,
+      "selective": true,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v16",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v17",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": true,
+      "selective": false,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v18",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v19",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [
+        "CirE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": true,
+      "selective": true,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v20",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [
+        "EntE"
+      ],
+      "human_error": true,
+      "lexical": false,
+      "review_requested": true,
+      "selective": true,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v21",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": true,
+      "selective": false,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v22",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v23",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v24",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v25",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v26",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v27",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [
+        "EntE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": false,
+      "selective": true,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v28",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": true,
+      "review_requested": true,
+      "selective": true,
+      "two": true
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v29",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v30",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [],
+      "human_error": false,
+      "lexical": false,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v31",
+      "full": false,
+      "full_review_requested": false,
+      "human_classes": [
+        "EntE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": false,
+      "selective": false,
+      "two": false
+    },
+    {
+      "always_flag": true,
+      "always_pass": false,
+      "case": "v32",
+      "full": true,
+      "full_review_requested": false,
+      "human_classes": [
+        "EntE"
+      ],
+      "human_error": true,
+      "lexical": true,
+      "review_requested": true,
+      "selective": true,
+      "two": true
+    }
+  ],
+  "paired": {
+    "lexical/two": {
+      "both_correct": 17,
+      "both_wrong": 1,
+      "first_only": 3,
+      "second_only": 11
+    },
+    "two/full": {
+      "both_correct": 27,
+      "both_wrong": 2,
+      "first_only": 1,
+      "second_only": 2
+    },
+    "two/selective": {
+      "both_correct": 27,
+      "both_wrong": 2,
+      "first_only": 1,
+      "second_only": 2
+    }
+  }
+}

@@ -1,0 +1,967 @@
+[
+  {
+    "id": "rec-01",
+    "case": {
+      "request": "The job is due every two weeks starting 2026-01-05. Move the 2026-01-19 due date to 2026-01-22. This change is for that occurrence only.",
+      "window": [
+        "2026-01-04",
+        "2026-03-03"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2026-01-05",
+        "2026-01-22",
+        "2026-02-02",
+        "2026-02-16",
+        "2026-03-02"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2026-01-05",
+          "2026-01-19",
+          "2026-02-02",
+          "2026-02-16",
+          "2026-03-02"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-02",
+    "case": {
+      "request": "The job is due every two weeks starting 2026-01-05. Move the 2026-01-19 due date to 2026-01-22. Count each two-week interval after that from the new date.",
+      "window": [
+        "2026-01-04",
+        "2026-03-03"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2026-01-05",
+        "2026-01-22",
+        "2026-02-05",
+        "2026-02-19"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2026-01-05",
+          "2026-01-19",
+          "2026-02-02",
+          "2026-02-16",
+          "2026-03-02"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-03",
+    "case": {
+      "request": "We started on 2025-05-06 and the inspection is due every four weeks. Can you put the 2025-06-03 inspection on 2025-06-05 instead? The later inspections already booked should stay where they are.",
+      "window": [
+        "2025-05-07",
+        "2025-08-01"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-06-05",
+        "2025-07-01",
+        "2025-07-29"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2025-06-03",
+          "2025-07-01",
+          "2025-07-29"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-04",
+    "case": {
+      "request": "We started on 2025-05-06 and the inspection is due every four weeks. Can you put the 2025-06-03 inspection on 2025-06-05 instead? Give us a full four weeks from that new date before the next inspection, and keep going every four weeks.",
+      "window": [
+        "2025-05-07",
+        "2025-08-01"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-06-05",
+        "2025-07-03",
+        "2025-07-31"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2025-06-03",
+          "2025-07-01",
+          "2025-07-29"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-05",
+    "case": {
+      "request": "The fortnightly filing starts on 2024-02-02. Bring the 2024-03-01 filing forward to 2024-02-28 as a one-off, then go back to the original Fridays.",
+      "window": [
+        "2024-02-15",
+        "2024-03-30"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-16",
+        "2024-02-28",
+        "2024-03-15",
+        "2024-03-29"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2024-02-16",
+          "2024-03-01",
+          "2024-03-15",
+          "2024-03-29"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-06",
+    "case": {
+      "request": "The fortnightly filing starts on 2024-02-02. Bring the 2024-03-01 filing forward to 2024-02-28, then use that Wednesday as the start of the new fortnightly cycle.",
+      "window": [
+        "2024-02-15",
+        "2024-03-30"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-02-16",
+        "2024-02-28",
+        "2024-03-13",
+        "2024-03-27"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2024-02-16",
+          "2024-03-01",
+          "2024-03-15",
+          "2024-03-29"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-07",
+    "case": {
+      "request": "File every two weeks starting 2025-09-04. Move 2025-09-18 to 2025-09-20 just this once.",
+      "window": [
+        "2025-09-04",
+        "2025-09-19"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-09-04"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2025-09-04"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": true,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-08",
+    "case": {
+      "request": "The first due date is 2026-08-03 and it repeats every two weeks. Move the 2026-08-17 slot to 2026-08-19 and restart the two-week cycle from there.",
+      "window": [
+        "2026-09-01",
+        "2026-10-02"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2026-09-02",
+        "2026-09-16",
+        "2026-09-30"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2026-09-14",
+          "2026-09-28"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-09",
+    "case": {
+      "request": "The review is due on the third Wednesday of each month.",
+      "window": [
+        "2024-11-01",
+        "2025-01-31"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-11-20",
+        "2024-12-18",
+        "2025-01-15"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2024-11-20",
+          "2024-12-18",
+          "2025-01-15"
+        ]
+      },
+      "scoped": {
+        "action": "list",
+        "dates": [
+          "2024-11-20",
+          "2024-12-18",
+          "2025-01-15"
+        ]
+      },
+      "repair": {
+        "action": "list",
+        "dates": [
+          "2024-11-20",
+          "2024-12-18",
+          "2025-01-15"
+        ]
+      }
+    },
+    "exact": {
+      "flat": true,
+      "scoped": true,
+      "repair": true
+    }
+  },
+  {
+    "id": "rec-10",
+    "case": {
+      "request": "Close the books on the last calendar day of each month.",
+      "window": [
+        "2024-01-30",
+        "2024-03-31"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-01-31",
+        "2024-02-29",
+        "2024-03-31"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "clarify"
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-11",
+    "case": {
+      "request": "Bill on the 31st of each month. If the month has no 31st, bill on its last calendar day.",
+      "window": [
+        "2025-04-01",
+        "2025-06-30"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-04-30",
+        "2025-05-31",
+        "2025-06-30"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "clarify"
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-12",
+    "case": {
+      "request": "Run the check every four weeks starting 2025-10-10.",
+      "window": [
+        "2025-11-01",
+        "2026-01-02"
+      ],
+      "history": [
+        {
+          "type": "completed",
+          "date": "2025-10-08"
+        }
+      ]
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-11-07",
+        "2025-12-05",
+        "2026-01-02"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2025-11-07",
+          "2025-12-05",
+          "2026-01-02"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": true,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-13",
+    "case": {
+      "request": "This is due every other Tuesday. Use the last scheduled due date in the log to work out which Tuesdays.",
+      "window": [
+        "2025-04-15",
+        "2025-05-20"
+      ],
+      "history": [
+        {
+          "type": "due",
+          "date": "2025-04-08"
+        },
+        {
+          "type": "completed",
+          "date": "2025-04-15"
+        }
+      ]
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-04-22",
+        "2025-05-06",
+        "2025-05-20"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2025-04-22",
+          "2025-05-06",
+          "2025-05-20"
+        ]
+      },
+      "scoped": {
+        "action": "list",
+        "dates": [
+          "2025-04-22",
+          "2025-05-06",
+          "2025-05-20"
+        ]
+      },
+      "repair": {
+        "action": "list",
+        "dates": [
+          "2025-04-22",
+          "2025-05-06",
+          "2025-05-20"
+        ]
+      }
+    },
+    "exact": {
+      "flat": true,
+      "scoped": true,
+      "repair": true
+    }
+  },
+  {
+    "id": "rec-14",
+    "case": {
+      "request": "Please list the due dates for the check we do every other Wednesday.",
+      "window": [
+        "2026-07-01",
+        "2026-07-31"
+      ],
+      "history": [
+        {
+          "type": "completed",
+          "date": "2026-06-24"
+        }
+      ]
+    },
+    "gold": {
+      "action": "clarify"
+    },
+    "predictions": {
+      "flat": {
+        "action": "clarify"
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": true,
+      "scoped": true,
+      "repair": true
+    }
+  },
+  {
+    "id": "rec-15",
+    "case": {
+      "request": "Every two weeks starting 2026-02-03. Move 2026-03-03 to 2026-03-05. Whether this shifts the later deadlines too is still up in the air.",
+      "window": [
+        "2026-03-01",
+        "2026-03-31"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "clarify"
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2026-03-05",
+          "2026-03-17",
+          "2026-03-31"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": true,
+      "repair": true
+    }
+  },
+  {
+    "id": "rec-16",
+    "case": {
+      "request": "Starting 2025-01-03, the report is due every two weeks. Skip 2025-01-17 and show me the first three reports that are still due.",
+      "window": [
+        "2025-01-01",
+        "2025-02-28"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-01-03",
+        "2025-01-31",
+        "2025-02-14"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2025-01-03",
+          "2025-01-31",
+          "2025-02-14",
+          "2025-02-28"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-17",
+    "case": {
+      "request": "Start on 2026-01-01, repeat every two weeks, and skip 2026-01-15 without changing the rest of the schedule.",
+      "window": [
+        "2026-01-15",
+        "2026-03-01"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2026-01-29",
+        "2026-02-12",
+        "2026-02-26"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2026-01-29",
+          "2026-02-12",
+          "2026-02-26"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": true,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-18",
+    "case": {
+      "request": "Every two weeks starting 2024-11-18, through and including 2024-12-30.",
+      "window": [
+        "2024-11-01",
+        "2025-01-15"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-11-18",
+        "2024-12-02",
+        "2024-12-16",
+        "2024-12-30"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2024-11-18",
+          "2024-12-02",
+          "2024-12-16",
+          "2024-12-30",
+          "2025-01-13"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-19",
+    "case": {
+      "request": "Every two weeks starting 2024-11-18, stopping before 2024-12-30.",
+      "window": [
+        "2024-11-01",
+        "2025-01-15"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-11-18",
+        "2024-12-02",
+        "2024-12-16"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2024-11-18",
+          "2024-12-02",
+          "2024-12-16",
+          "2024-12-30",
+          "2025-01-13"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-20",
+    "case": {
+      "request": "Charge on the 30th of each month. Skip a month if it doesn't have a 30th.",
+      "window": [
+        "2024-01-30",
+        "2024-03-30"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2024-01-30",
+        "2024-03-30"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "clarify"
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-21",
+    "case": {
+      "request": "Pay every two weeks starting 2025-03-04. Pay the 2025-03-18 instalment on 2025-03-21 instead, without moving the remaining instalments.",
+      "window": [
+        "2025-03-20",
+        "2025-04-15"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-03-21",
+        "2025-04-01",
+        "2025-04-15"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2025-04-01",
+          "2025-04-15"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": false,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-22",
+    "case": {
+      "request": "Every two weeks starting 2025-02-03. Move 2025-03-03 to 2025-03-06 and restart the two-week cycle on the new date.",
+      "window": [
+        "2025-02-03",
+        "2025-03-02"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-02-03",
+        "2025-02-17"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2025-02-03",
+          "2025-02-17"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": true,
+      "scoped": false,
+      "repair": false
+    }
+  },
+  {
+    "id": "rec-23",
+    "case": {
+      "request": "Payment is monthly on the 31st. Our February rule is still undecided: we might use the last day of the month or skip February altogether.",
+      "window": [
+        "2026-01-01",
+        "2026-03-31"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "clarify"
+    },
+    "predictions": {
+      "flat": {
+        "action": "clarify"
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": true,
+      "scoped": true,
+      "repair": true
+    }
+  },
+  {
+    "id": "rec-24",
+    "case": {
+      "request": "Every two weeks starting 2025-02-03. Move 2025-03-03 to 2025-03-06. We haven't settled how to space the dates after the move yet.",
+      "window": [
+        "2025-02-03",
+        "2025-03-02"
+      ],
+      "history": []
+    },
+    "gold": {
+      "action": "list",
+      "dates": [
+        "2025-02-03",
+        "2025-02-17"
+      ]
+    },
+    "predictions": {
+      "flat": {
+        "action": "list",
+        "dates": [
+          "2025-02-03",
+          "2025-02-17"
+        ]
+      },
+      "scoped": {
+        "action": "clarify"
+      },
+      "repair": {
+        "action": "clarify"
+      }
+    },
+    "exact": {
+      "flat": true,
+      "scoped": false,
+      "repair": false
+    }
+  }
+]

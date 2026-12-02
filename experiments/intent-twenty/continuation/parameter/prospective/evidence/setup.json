@@ -1,0 +1,1566 @@
+[
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-01",
+    "wall_ns": 809447044,
+    "source_export_write_ns": 368060,
+    "record_bytes": 365,
+    "source_bytes": 159,
+    "record_sha256": "abb7e75384b762d11f78a977dcb5f8efcfb513670e4b7eb9260a374722f0f65c",
+    "source_sha256": "99c775a5be659b18f05849500d261730a9424c966e861027e9ede5b1f525d857",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 709,
+    "cli_wall_ns": 807455866
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-02",
+    "wall_ns": 999525287,
+    "source_export_write_ns": 307656,
+    "record_bytes": 365,
+    "source_bytes": 148,
+    "record_sha256": "4d00f0810c7a447acfe3e45548851220f245d241d441a902c2c543eb6de6b5b0",
+    "source_sha256": "2d2d3872e2ec223df86a58fb72716251d7e23a53cd89363631dbe37dc5fa700c",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 708,
+    "cli_wall_ns": 996771080
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-03",
+    "wall_ns": 880658880,
+    "source_export_write_ns": 179638,
+    "record_bytes": 384,
+    "source_bytes": 179,
+    "record_sha256": "30afe5d1efd4caae602166d321c24893304bebdf97601567c2a598240b26a090",
+    "source_sha256": "eb4766f369a7d41aa1a3a22f7b729ac287d052eaa3c3fa8f5604e882bf1cd02c",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 728,
+    "cli_wall_ns": 879563456
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-04",
+    "wall_ns": 1137703083,
+    "source_export_write_ns": 535981,
+    "record_bytes": 355,
+    "source_bytes": 165,
+    "record_sha256": "2acdf5fc8dbee96eb1ef9d200624e90d41962f651974dbbf6eeafcf754213c08",
+    "source_sha256": "d4d61e6117e9a99089bd601b3bfc5e126f260138a21693b70d60f2c9298b50ca",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 699,
+    "cli_wall_ns": 1136200738
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-05",
+    "wall_ns": 891175004,
+    "source_export_write_ns": 633995,
+    "record_bytes": 386,
+    "source_bytes": 180,
+    "record_sha256": "5d687bb21a107fac63fc2ea4ebae7fbdda3a7d76a4405dcd7866144b13bf6ab8",
+    "source_sha256": "ac301ffd5655bf9756757583bd52da3ec0f5f634589d52e8fe10e52089ffa94f",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 729,
+    "cli_wall_ns": 889457786
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-06",
+    "wall_ns": 915440166,
+    "source_export_write_ns": 245976,
+    "record_bytes": 374,
+    "source_bytes": 170,
+    "record_sha256": "b4378bd03ebc87b36335c61225416cd29a57e63d1a03c8bc2eee400c1918800d",
+    "source_sha256": "3b4d0a28e6a1f3ad10b12fe4115f1ddb4aa71847866d1f4601a37de4b6b83ee1",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 716,
+    "cli_wall_ns": 914251509
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-07",
+    "wall_ns": 936566670,
+    "source_export_write_ns": 835969,
+    "record_bytes": 429,
+    "source_bytes": 185,
+    "record_sha256": "dd1837cc8b54e893f48bcf737e636c595b37122ce566c3b72ed0cdee9efe53f3",
+    "source_sha256": "1a60a76f0612dc880319965d8e86999562125d9126f650de6f55561c8284eaea",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 772,
+    "cli_wall_ns": 934742952
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-08",
+    "wall_ns": 918415601,
+    "source_export_write_ns": 467462,
+    "record_bytes": 399,
+    "source_bytes": 181,
+    "record_sha256": "04818f88c1deb2116f69b2ac6840697bc6ceac8e75c005fbfb016ad93c3eea00",
+    "source_sha256": "27cbde8a1de987b2355e3c393dab79c96b18d69fe2bdad59cfbe35149f779208",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 743,
+    "cli_wall_ns": 916882378
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-09",
+    "wall_ns": 862865988,
+    "source_export_write_ns": 255566,
+    "record_bytes": 413,
+    "source_bytes": 162,
+    "record_sha256": "c83125460dfa586d6f70ff902c39615b0aa3de37e51a57c6ad1344459c36c8b9",
+    "source_sha256": "eada820015153f5e8289b2f72ca21188a09bea31d96085becc691ffc56c00291",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 756,
+    "cli_wall_ns": 861716062
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-10",
+    "wall_ns": 1016857774,
+    "source_export_write_ns": 299690,
+    "record_bytes": 479,
+    "source_bytes": 221,
+    "record_sha256": "2e27b0acd15c530dce54bbf669c05a1636670e72124f173ed2bdeb1caeabcaac",
+    "source_sha256": "7ed1e0de747da9434d3cf008304c5b1bf76866a3cced984476fe1eb22e044a2a",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 823,
+    "cli_wall_ns": 1015421627
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-11",
+    "wall_ns": 867938057,
+    "source_export_write_ns": 347994,
+    "record_bytes": 448,
+    "source_bytes": 199,
+    "record_sha256": "c9befc3e182104d4deae7e1bae1b1ec48a07df9b7218dc91ee382cd608aa53c7",
+    "source_sha256": "f82d3522b90da516bbb977447fa2e203f178430f82f37ab44a777c41d2e08d69",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 792,
+    "cli_wall_ns": 866875708
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-12",
+    "wall_ns": 1065089340,
+    "source_export_write_ns": 562773,
+    "record_bytes": 429,
+    "source_bytes": 213,
+    "record_sha256": "3c2da160a3c958902fa23d0a6b37b6f0e596122f6b86822a30405cfcb678215b",
+    "source_sha256": "8848a9bb18c14745ecb18d72bd9351f638c92dc4d574a461c244d71b481e022e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 774,
+    "cli_wall_ns": 1063396161
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-13",
+    "wall_ns": 890931377,
+    "source_export_write_ns": 304519,
+    "record_bytes": 375,
+    "source_bytes": 173,
+    "record_sha256": "4857637e392b36665e48b04064fa31940e496896d5551b0a95e6b58f6f5ed42f",
+    "source_sha256": "8f7a8cd8ea4d3f7e1ca952ec6137f84db47991e66dd3c9017ef780de031a7bbb",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 720,
+    "cli_wall_ns": 889540043
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-14",
+    "wall_ns": 896956450,
+    "source_export_write_ns": 392017,
+    "record_bytes": 342,
+    "source_bytes": 172,
+    "record_sha256": "f5d7a5fb1914a94f51c81888e159afa680a6dd4c5c4a46beb1924eb7974e7a54",
+    "source_sha256": "36192b4c4a2dc7eb29d07a150f266ca5957d18d0160589af9a740872b4757f19",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 687,
+    "cli_wall_ns": 895242732
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-15",
+    "wall_ns": 887258606,
+    "source_export_write_ns": 260551,
+    "record_bytes": 376,
+    "source_bytes": 160,
+    "record_sha256": "bf6b31df9aaf06b91baa30afce36ac8e068efe3e4b336485dadbed21b7b24dc6",
+    "source_sha256": "88fde5de22abf35f09ce5f59eeebe536bf4270e1f71ed0a32884bf5b13c04fe7",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 721,
+    "cli_wall_ns": 886084405
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-16",
+    "wall_ns": 835184878,
+    "source_export_write_ns": 648698,
+    "record_bytes": 432,
+    "source_bytes": 196,
+    "record_sha256": "7b7d51f047b5dcc9a27816a92f9a294ba1a2f8e0cda7ca5b2f09c8e289c09ad4",
+    "source_sha256": "9f66f57f2ccf93f89509c65939d8fd3cde8da10ccbe51f9205fa4f5bf447af25",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 777,
+    "cli_wall_ns": 833155977
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-17",
+    "wall_ns": 897679201,
+    "source_export_write_ns": 306506,
+    "record_bytes": 385,
+    "source_bytes": 163,
+    "record_sha256": "5fecd6ece39d848a27a0e96981e3f7a2702cf09b5b406e3ccab3069550e6ca49",
+    "source_sha256": "b1b173cfc812b18456f59ebb2e165439475366cf8aee9abe6f6436dde7b95566",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 731,
+    "cli_wall_ns": 896546800
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-18",
+    "wall_ns": 986462612,
+    "source_export_write_ns": 422692,
+    "record_bytes": 386,
+    "source_bytes": 163,
+    "record_sha256": "92a82d2487e7da5b5a8cffb1e62c1d060a33825e43cc00c5adafe9a2b0690e43",
+    "source_sha256": "fbb738943a08a6b8e29d87e50cc65f97dc3c10f171fac2db02200a633d4df7ad",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 731,
+    "cli_wall_ns": 984817285
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-19",
+    "wall_ns": 874390611,
+    "source_export_write_ns": 257741,
+    "record_bytes": 400,
+    "source_bytes": 168,
+    "record_sha256": "d26e89d640d7d6a5807e8d4e50bab7e29b5d28f3bbc3cc7c27074db3aedcd45f",
+    "source_sha256": "127b282c97049e4add0d65c3f8d40b96f1978ac8d5d69e23e48a806e52a116fb",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 744,
+    "cli_wall_ns": 873381107
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-20",
+    "wall_ns": 802235611,
+    "source_export_write_ns": 379985,
+    "record_bytes": 560,
+    "source_bytes": 288,
+    "record_sha256": "f206390a9a37f85992357ab3e99ebdf12e63fc4e3a6e5ed197e85b80195ad96d",
+    "source_sha256": "a0343681c60da088656bc77f4d95a1b380f9f3df5ae0e3254a916299902ee166",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 851,
+    "cli_wall_ns": 800585588
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-21",
+    "wall_ns": 700103991,
+    "source_export_write_ns": 429011,
+    "record_bytes": 375,
+    "source_bytes": 163,
+    "record_sha256": "f45b11410ee8ee61c513ab14d593d143f8664d942d730f3dd6eb7735a9af5c7a",
+    "source_sha256": "78dfd48764b4786acc876f7e9ec428b7c381783dcf7ec4ae589991477fbef7ba",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 719,
+    "cli_wall_ns": 698631720
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-22",
+    "wall_ns": 840021473,
+    "source_export_write_ns": 331822,
+    "record_bytes": 334,
+    "source_bytes": 181,
+    "record_sha256": "e9378eeb04b4ec3b500797fa730fe06a95b6961433880d1c5600cc8a70f48f0b",
+    "source_sha256": "dd5b7efe22652b8b97e58c18a984e0c8296afed46db678d6c5990e4ef60228ca",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 679,
+    "cli_wall_ns": 838857065
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-23",
+    "wall_ns": 825977398,
+    "source_export_write_ns": 239050,
+    "record_bytes": 456,
+    "source_bytes": 216,
+    "record_sha256": "bc95e85631282633587c308a8468980bdfb4bbb66fd46e68f602d4d1ae86d596",
+    "source_sha256": "c9a57522311d244b468deb48ca937f41551baed962bf72bba52f64e0bd6bfcff",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 802,
+    "cli_wall_ns": 824204759
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-24",
+    "wall_ns": 783725363,
+    "source_export_write_ns": 398552,
+    "record_bytes": 566,
+    "source_bytes": 295,
+    "record_sha256": "626e873d2f89a1cbe1a24d3be3bc1b066549961a55eab2ad5624afed16b04383",
+    "source_sha256": "16fd0042dcd576535c4a75ae804ff7af1ddb6c31b8fd71d63c902c428e90adca",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 859,
+    "cli_wall_ns": 781883379
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-25",
+    "wall_ns": 868537112,
+    "source_export_write_ns": 180031,
+    "record_bytes": 358,
+    "source_bytes": 151,
+    "record_sha256": "7b33de2c56ae5ef60917b6f4be89689aea56d0057369d7f1f314fffd81e597db",
+    "source_sha256": "ba9304f97c7c0080c23e438c0efc009645017154227eab61cc1d0906133b87a7",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 703,
+    "cli_wall_ns": 867097931
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-26",
+    "wall_ns": 714464827,
+    "source_export_write_ns": 244128,
+    "record_bytes": 401,
+    "source_bytes": 210,
+    "record_sha256": "ba725d8d517f406444fc5365a587329588c5e0ff69f5fd953b2fe38bcdc270aa",
+    "source_sha256": "5925f26f2db453aef8cff784f3f76baae96fd24165430f2b4127810d4c58168a",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 746,
+    "cli_wall_ns": 712870192
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-27",
+    "wall_ns": 825401657,
+    "source_export_write_ns": 547367,
+    "record_bytes": 390,
+    "source_bytes": 176,
+    "record_sha256": "ecf989420121d30e32d38410d30c2b7c314afeb233d4375cd4a34b93a96d2dd7",
+    "source_sha256": "a80f780665503b152617fa2454574323423a6232a9e44f72119a5ab4dc7855cc",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 735,
+    "cli_wall_ns": 823880202
+  },
+  {
+    "suite": "new_transfer",
+    "case": "transfer-b-28",
+    "wall_ns": 917218897,
+    "source_export_write_ns": 285090,
+    "record_bytes": 386,
+    "source_bytes": 170,
+    "record_sha256": "e59b50a02c38072aa259867c5b4aaccc1b0c51ab315933215bada8b17d58215b",
+    "source_sha256": "0e4de7a8e52512a417962ae20aa2eef833a535926e151c26ccc9ac0d4984d43b",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 731,
+    "cli_wall_ns": 915818141
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-9603",
+    "wall_ns": 935229282,
+    "source_export_write_ns": 209418,
+    "record_bytes": 637,
+    "source_bytes": 231,
+    "record_sha256": "95d987298ac817455d7baeb889bc1e8774298da3b6b7ba5ff3b11608d2fd3813",
+    "source_sha256": "f6b97aa3812175b6298f717ce815c5fb99359bd9d0893574a40b2a3910fa037e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 941,
+    "cli_wall_ns": 933786413
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-63ee",
+    "wall_ns": 1015762884,
+    "source_export_write_ns": 558274,
+    "record_bytes": 387,
+    "source_bytes": 139,
+    "record_sha256": "4da3fdb263a4cb4c8ccc8f6a3953dee593dee0c737c8746d3b86f0c34007421e",
+    "source_sha256": "3e2f28bb3439a875c8f4147658e19b97c4c11a9dd12abc4f0394758b2ddcbd69",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 746,
+    "cli_wall_ns": 1014280710
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-72a1",
+    "wall_ns": 998521041,
+    "source_export_write_ns": 268305,
+    "record_bytes": 442,
+    "source_bytes": 174,
+    "record_sha256": "033354d1ff0c94351cf718809d1254fab02917fab105b2249241eb6e9536c433",
+    "source_sha256": "9c4ae5b1218c7b03aed6c3af4af4a0edec73027306fc638b43d8dd3dd7a4f10e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 801,
+    "cli_wall_ns": 996928661
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-330c",
+    "wall_ns": 916312424,
+    "source_export_write_ns": 341346,
+    "record_bytes": 395,
+    "source_bytes": 138,
+    "record_sha256": "6189e3ec262548445b3f2816047bbc1086a33dc7ef6751fad0750dd4b1be4a3c",
+    "source_sha256": "88b38f835d391bddc27d0c22324bbf7ab309d754e76a8c924bc7af922ab1442d",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 754,
+    "cli_wall_ns": 914813601
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-8c6c",
+    "wall_ns": 832534477,
+    "source_export_write_ns": 214244,
+    "record_bytes": 392,
+    "source_bytes": 139,
+    "record_sha256": "8ac0e8f44446947da1e8ebf9e2f01b93608693c1fd6af2b289bbfe2cc3779833",
+    "source_sha256": "7c0db8c7da33f5b24e0b98bd2366cd00d5cba7aaba888a3ced1250517fe87c4a",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 751,
+    "cli_wall_ns": 831064771
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-bd55",
+    "wall_ns": 713417395,
+    "source_export_write_ns": 403621,
+    "record_bytes": 380,
+    "source_bytes": 140,
+    "record_sha256": "826f08a7115c2fec61195ed05d62ab1a7b1d00148532b7c0d105cdb0c3cae5b8",
+    "source_sha256": "1b2972fd17cf8f192830ad2035e3324399f222eb30531c634bb9c7d605d2df2c",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 739,
+    "cli_wall_ns": 712064830
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-89f2",
+    "wall_ns": 789215643,
+    "source_export_write_ns": 505246,
+    "record_bytes": 389,
+    "source_bytes": 133,
+    "record_sha256": "99b42c713a59e8664b4b731e1935e069847b2ac80595adec7958e328762a4e1d",
+    "source_sha256": "d89dec32924dfc58d8dd555ee5d5086dd90d6411a012470d73f2b3b566272d99",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 748,
+    "cli_wall_ns": 787635396
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-e63f",
+    "wall_ns": 912976963,
+    "source_export_write_ns": 373100,
+    "record_bytes": 380,
+    "source_bytes": 140,
+    "record_sha256": "826f08a7115c2fec61195ed05d62ab1a7b1d00148532b7c0d105cdb0c3cae5b8",
+    "source_sha256": "1b2972fd17cf8f192830ad2035e3324399f222eb30531c634bb9c7d605d2df2c",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 739,
+    "cli_wall_ns": 911779628
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-696b",
+    "wall_ns": 880508598,
+    "source_export_write_ns": 487013,
+    "record_bytes": 554,
+    "source_bytes": 164,
+    "record_sha256": "c8dadadefbdb00d3035483b2c82dce4b29d216e256f20405ab29916c113cc1d6",
+    "source_sha256": "4d58c049473b57d8e9654a6bffae8625938df8b4e0c0459365415b5c13286778",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 858,
+    "cli_wall_ns": 878320481
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-d0fa",
+    "wall_ns": 972362140,
+    "source_export_write_ns": 214416,
+    "record_bytes": 397,
+    "source_bytes": 134,
+    "record_sha256": "ddbe54b8150e77297dfbea5bdde5362f69a1effad45751ed52ea119aa25a7efa",
+    "source_sha256": "18747b619459709e04abd4b4aba3d732931e755ac8d9fc7401d998a2623ac370",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 756,
+    "cli_wall_ns": 971097817
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-dbb0",
+    "wall_ns": 841958701,
+    "source_export_write_ns": 197564,
+    "record_bytes": 385,
+    "source_bytes": 135,
+    "record_sha256": "06d30f26b497b4addc2eb79502bea3bea7ad8353de67ef1dceb1b176119a7f5b",
+    "source_sha256": "0b568c8f99932cb11af981d036d3c1ce465d7d04f8219168bc3523c755c6c0a1",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 745,
+    "cli_wall_ns": 840673586
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-7181",
+    "wall_ns": 939629972,
+    "source_export_write_ns": 311850,
+    "record_bytes": 858,
+    "source_bytes": 264,
+    "record_sha256": "b07d2d706dbd7d542674beb6386952e8305ab5d34609822c4154bc48f799b949",
+    "source_sha256": "bda9dd6d115fc707804bc331d5e5792fc2f14bd1f0951be230711082cbe25200",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 1108,
+    "cli_wall_ns": 938592488
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-e247",
+    "wall_ns": 974723180,
+    "source_export_write_ns": 1635588,
+    "record_bytes": 554,
+    "source_bytes": 164,
+    "record_sha256": "c8dadadefbdb00d3035483b2c82dce4b29d216e256f20405ab29916c113cc1d6",
+    "source_sha256": "4d58c049473b57d8e9654a6bffae8625938df8b4e0c0459365415b5c13286778",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 859,
+    "cli_wall_ns": 972020216
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-c27d",
+    "wall_ns": 845283964,
+    "source_export_write_ns": 272963,
+    "record_bytes": 367,
+    "source_bytes": 118,
+    "record_sha256": "f854bf2caf1a4ceafb70e8eeb893b959038b01a740e5bdd6185c1b3ec42c2fea",
+    "source_sha256": "9c5169700eb1161db8ebaf3118afc7f0cd6d49ed7256bf01acbbeec62466c08e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 727,
+    "cli_wall_ns": 843837467
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-d27e",
+    "wall_ns": 813088240,
+    "source_export_write_ns": 250806,
+    "record_bytes": 402,
+    "source_bytes": 158,
+    "record_sha256": "cdefb329ae780382ca7c6b14a96f38e6d8ec782d1132c4d1081f4ba41e010b40",
+    "source_sha256": "ff5ef81cb2c7e464f04d040724dea9cdf2e9b1a7b7dd324a385ae79130f6520f",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 762,
+    "cli_wall_ns": 811768664
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-a1a0",
+    "wall_ns": 739793128,
+    "source_export_write_ns": 171314,
+    "record_bytes": 389,
+    "source_bytes": 142,
+    "record_sha256": "9836d10c78a7a85ebfd3a1463d4f8d15f42600b67d167e34a61e222397d8ebab",
+    "source_sha256": "e1cee2ee668c9e5c7afe02e68d5a5ff47b5fd815949b65225c628846f4eedeba",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 749,
+    "cli_wall_ns": 735517462
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-4d9a",
+    "wall_ns": 894860214,
+    "source_export_write_ns": 199802,
+    "record_bytes": 387,
+    "source_bytes": 139,
+    "record_sha256": "4da3fdb263a4cb4c8ccc8f6a3953dee593dee0c737c8746d3b86f0c34007421e",
+    "source_sha256": "3e2f28bb3439a875c8f4147658e19b97c4c11a9dd12abc4f0394758b2ddcbd69",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 747,
+    "cli_wall_ns": 893747208
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-3bed",
+    "wall_ns": 837663558,
+    "source_export_write_ns": 3137960,
+    "record_bytes": 397,
+    "source_bytes": 134,
+    "record_sha256": "ddbe54b8150e77297dfbea5bdde5362f69a1effad45751ed52ea119aa25a7efa",
+    "source_sha256": "18747b619459709e04abd4b4aba3d732931e755ac8d9fc7401d998a2623ac370",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 757,
+    "cli_wall_ns": 833455748
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-c9d3",
+    "wall_ns": 822638143,
+    "source_export_write_ns": 656476,
+    "record_bytes": 402,
+    "source_bytes": 158,
+    "record_sha256": "cdefb329ae780382ca7c6b14a96f38e6d8ec782d1132c4d1081f4ba41e010b40",
+    "source_sha256": "ff5ef81cb2c7e464f04d040724dea9cdf2e9b1a7b7dd324a385ae79130f6520f",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 762,
+    "cli_wall_ns": 820909024
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-e6ec",
+    "wall_ns": 928280306,
+    "source_export_write_ns": 172053,
+    "record_bytes": 400,
+    "source_bytes": 140,
+    "record_sha256": "95707cfc17eaf4754273acf13e147bf0f687ea5a65a0398e8742b5d14a6d6b8a",
+    "source_sha256": "61f85bf6fe75d07ca15d03475bb94cb2a2ad99beb57a41e57f8d0c47ad45c3d8",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 760,
+    "cli_wall_ns": 927100443
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-af3f",
+    "wall_ns": 754006524,
+    "source_export_write_ns": 3220033,
+    "record_bytes": 365,
+    "source_bytes": 122,
+    "record_sha256": "06941f9950091cb2e1082c8e99bded8f0241abb60097d04952a21679c0f0ba82",
+    "source_sha256": "713333b274c96bb163e6aff857f3d2242ffa1702d425cb0c26ac1a687ced6f96",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 725,
+    "cli_wall_ns": 749689127
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-258c",
+    "wall_ns": 885197245,
+    "source_export_write_ns": 531130,
+    "record_bytes": 400,
+    "source_bytes": 140,
+    "record_sha256": "95707cfc17eaf4754273acf13e147bf0f687ea5a65a0398e8742b5d14a6d6b8a",
+    "source_sha256": "61f85bf6fe75d07ca15d03475bb94cb2a2ad99beb57a41e57f8d0c47ad45c3d8",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 760,
+    "cli_wall_ns": 883287726
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-b0d8",
+    "wall_ns": 722499592,
+    "source_export_write_ns": 230061,
+    "record_bytes": 385,
+    "source_bytes": 135,
+    "record_sha256": "06d30f26b497b4addc2eb79502bea3bea7ad8353de67ef1dceb1b176119a7f5b",
+    "source_sha256": "0b568c8f99932cb11af981d036d3c1ce465d7d04f8219168bc3523c755c6c0a1",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 745,
+    "cli_wall_ns": 721196183
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-a8da",
+    "wall_ns": 840269140,
+    "source_export_write_ns": 3553870,
+    "record_bytes": 472,
+    "source_bytes": 187,
+    "record_sha256": "432c35bd82336460a6d5d672fc05f1e4c669b1dfd542e6bfa965a1cc30ec33c2",
+    "source_sha256": "0f6e84cd7cab079d5dda51024e6531ec72aca6a7f08a97680b2ef028c217ee6f",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 832,
+    "cli_wall_ns": 835763338
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-a85f",
+    "wall_ns": 951987894,
+    "source_export_write_ns": 4718758,
+    "record_bytes": 395,
+    "source_bytes": 138,
+    "record_sha256": "6189e3ec262548445b3f2816047bbc1086a33dc7ef6751fad0750dd4b1be4a3c",
+    "source_sha256": "88b38f835d391bddc27d0c22324bbf7ab309d754e76a8c924bc7af922ab1442d",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 755,
+    "cli_wall_ns": 946145052
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-35ce",
+    "wall_ns": 898588751,
+    "source_export_write_ns": 404030,
+    "record_bytes": 389,
+    "source_bytes": 142,
+    "record_sha256": "9836d10c78a7a85ebfd3a1463d4f8d15f42600b67d167e34a61e222397d8ebab",
+    "source_sha256": "e1cee2ee668c9e5c7afe02e68d5a5ff47b5fd815949b65225c628846f4eedeba",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 749,
+    "cli_wall_ns": 896934132
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-54cb",
+    "wall_ns": 856759636,
+    "source_export_write_ns": 503926,
+    "record_bytes": 392,
+    "source_bytes": 139,
+    "record_sha256": "8ac0e8f44446947da1e8ebf9e2f01b93608693c1fd6af2b289bbfe2cc3779833",
+    "source_sha256": "7c0db8c7da33f5b24e0b98bd2366cd00d5cba7aaba888a3ced1250517fe87c4a",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 752,
+    "cli_wall_ns": 851596619
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-9a35",
+    "wall_ns": 833094500,
+    "source_export_write_ns": 253567,
+    "record_bytes": 595,
+    "source_bytes": 187,
+    "record_sha256": "00f3c50aac9ec98caeb79bea7e177838194850c3a0eef1395688450d6caa02d1",
+    "source_sha256": "9a936d9a1cc795f4fc12fa5af9e2fe8b7753b586f4ecea659f6ed4576f5d9873",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 900,
+    "cli_wall_ns": 831466719
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-b9f6",
+    "wall_ns": 937333382,
+    "source_export_write_ns": 211794,
+    "record_bytes": 442,
+    "source_bytes": 174,
+    "record_sha256": "033354d1ff0c94351cf718809d1254fab02917fab105b2249241eb6e9536c433",
+    "source_sha256": "9c4ae5b1218c7b03aed6c3af4af4a0edec73027306fc638b43d8dd3dd7a4f10e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 802,
+    "cli_wall_ns": 935886176
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-1dd7",
+    "wall_ns": 933239119,
+    "source_export_write_ns": 306695,
+    "record_bytes": 637,
+    "source_bytes": 231,
+    "record_sha256": "95d987298ac817455d7baeb889bc1e8774298da3b6b7ba5ff3b11608d2fd3813",
+    "source_sha256": "f6b97aa3812175b6298f717ce815c5fb99359bd9d0893574a40b2a3910fa037e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 942,
+    "cli_wall_ns": 930331663
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-d768",
+    "wall_ns": 1020136363,
+    "source_export_write_ns": 281516,
+    "record_bytes": 339,
+    "source_bytes": 309,
+    "record_sha256": "b1a097806ab74c40bc6c9c65df2688b651c42bf6a420b1d658c72bae6eeaacae",
+    "source_sha256": "3667667db8135de9d5a5cb893373ad4bdb0766ef6d5960f4c18d1f4bb317dab8",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 699,
+    "cli_wall_ns": 1018420261
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-41cf",
+    "wall_ns": 920881466,
+    "source_export_write_ns": 184201,
+    "record_bytes": 389,
+    "source_bytes": 133,
+    "record_sha256": "99b42c713a59e8664b4b731e1935e069847b2ac80595adec7958e328762a4e1d",
+    "source_sha256": "d89dec32924dfc58d8dd555ee5d5086dd90d6411a012470d73f2b3b566272d99",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 749,
+    "cli_wall_ns": 918513351
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-d325",
+    "wall_ns": 873334036,
+    "source_export_write_ns": 194060,
+    "record_bytes": 342,
+    "source_bytes": 290,
+    "record_sha256": "73236e689a2cbdb2ba5b7f887a271c64fc750786856cd60cbeed62499949a0ae",
+    "source_sha256": "088daa40c7323d553530a5aa3147a095e0ec57f78841767e44f1ecfb54c159c7",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 702,
+    "cli_wall_ns": 872307850
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-5ff2",
+    "wall_ns": 914406917,
+    "source_export_write_ns": 240071,
+    "record_bytes": 472,
+    "source_bytes": 187,
+    "record_sha256": "432c35bd82336460a6d5d672fc05f1e4c669b1dfd542e6bfa965a1cc30ec33c2",
+    "source_sha256": "0f6e84cd7cab079d5dda51024e6531ec72aca6a7f08a97680b2ef028c217ee6f",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 832,
+    "cli_wall_ns": 910900466
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-74c3",
+    "wall_ns": 811008835,
+    "source_export_write_ns": 182423,
+    "record_bytes": 368,
+    "source_bytes": 124,
+    "record_sha256": "f39d9ec4407963fd3b2ac9b3b4191681f837f39fcd58488738716ac486e1f66a",
+    "source_sha256": "20a16d299cfaf77eca112c89af82bc89643ae9b7f171f0e81c57a3e6ed23e0d9",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 728,
+    "cli_wall_ns": 809792282
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-f61c",
+    "wall_ns": 758083706,
+    "source_export_write_ns": 309284,
+    "record_bytes": 858,
+    "source_bytes": 264,
+    "record_sha256": "b07d2d706dbd7d542674beb6386952e8305ab5d34609822c4154bc48f799b949",
+    "source_sha256": "bda9dd6d115fc707804bc331d5e5792fc2f14bd1f0951be230711082cbe25200",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 1108,
+    "cli_wall_ns": 756172443
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-910a",
+    "wall_ns": 973471043,
+    "source_export_write_ns": 248938,
+    "record_bytes": 595,
+    "source_bytes": 187,
+    "record_sha256": "00f3c50aac9ec98caeb79bea7e177838194850c3a0eef1395688450d6caa02d1",
+    "source_sha256": "9a936d9a1cc795f4fc12fa5af9e2fe8b7753b586f4ecea659f6ed4576f5d9873",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 900,
+    "cli_wall_ns": 972275104
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-e335",
+    "wall_ns": 891550785,
+    "source_export_write_ns": 308536,
+    "record_bytes": 367,
+    "source_bytes": 118,
+    "record_sha256": "f854bf2caf1a4ceafb70e8eeb893b959038b01a740e5bdd6185c1b3ec42c2fea",
+    "source_sha256": "9c5169700eb1161db8ebaf3118afc7f0cd6d49ed7256bf01acbbeec62466c08e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 727,
+    "cli_wall_ns": 890178642
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-cfa1",
+    "wall_ns": 868962345,
+    "source_export_write_ns": 368874,
+    "record_bytes": 486,
+    "source_bytes": 189,
+    "record_sha256": "9c2b040482cd82047f0ff9b702bd91554ff45601f815452957e789f7b2bdc8e8",
+    "source_sha256": "c49b3cd4a1441ba877eca77690ddeee0f043d837a0139b18e7840741b6c988ec",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 846,
+    "cli_wall_ns": 867194265
+  },
+  {
+    "suite": "first_challenge_after_design",
+    "case": "p-fac2",
+    "wall_ns": 696588892,
+    "source_export_write_ns": 272972,
+    "record_bytes": 486,
+    "source_bytes": 189,
+    "record_sha256": "9c2b040482cd82047f0ff9b702bd91554ff45601f815452957e789f7b2bdc8e8",
+    "source_sha256": "c49b3cd4a1441ba877eca77690ddeee0f043d837a0139b18e7840741b6c988ec",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 846,
+    "cli_wall_ns": 694488886
+  },
+  {
+    "suite": "historical",
+    "case": "r01",
+    "wall_ns": 790108501,
+    "source_export_write_ns": 677240,
+    "record_bytes": 624,
+    "source_bytes": 276,
+    "record_sha256": "ef4750f77caacb18f2d96548e555d1ae5f04af7f0e51aaac8b9bec451f8757be",
+    "source_sha256": "43695cc801ebdafd767f7defd779c0319f8c202c6db7539026d15b353d51d366",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 916,
+    "cli_wall_ns": 788560575
+  },
+  {
+    "suite": "historical",
+    "case": "r02",
+    "wall_ns": 916576911,
+    "source_export_write_ns": 2080225,
+    "record_bytes": 423,
+    "source_bytes": 232,
+    "record_sha256": "34e58c62e16aae52f76d95487c624832dacd72aeb09c4819efc86af826cb6cad",
+    "source_sha256": "0be8b34ba131866b2042305a02a66131fdd338479d4a8681ca1da94c14c4dc92",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 773,
+    "cli_wall_ns": 913621014
+  },
+  {
+    "suite": "historical",
+    "case": "r03",
+    "wall_ns": 909944099,
+    "source_export_write_ns": 288243,
+    "record_bytes": 445,
+    "source_bytes": 242,
+    "record_sha256": "570519a88c22d3277da34010cab24be2cfcc8afdafd823d0ca58f5e4aa19f9ed",
+    "source_sha256": "39fba61f3ff7619f781c5acba4f9c282fc063cb5fa2c78256e68ddc546961ad0",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 798,
+    "cli_wall_ns": 908620390
+  },
+  {
+    "suite": "historical",
+    "case": "r04",
+    "wall_ns": 1031277304,
+    "source_export_write_ns": 225079,
+    "record_bytes": 414,
+    "source_bytes": 151,
+    "record_sha256": "19071f17069789134ecd30517174ba8e0ff15a0ea23a95d14a1aa7b313d83789",
+    "source_sha256": "8ea5ebcd0eff4a5363bfed77c1fa2bdb1ee423839a3f4fd3496812521aa43068",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 768,
+    "cli_wall_ns": 1029893173
+  },
+  {
+    "suite": "historical",
+    "case": "r05",
+    "wall_ns": 718712373,
+    "source_export_write_ns": 408762,
+    "record_bytes": 406,
+    "source_bytes": 220,
+    "record_sha256": "0d245df72f78f5da70e0ac66a98385a1b8a647053275f2e4e191362d9a5926a8",
+    "source_sha256": "3e613512db6f3b59e59c636a43ec0e68393f4638c337698ddb1c812d6faa0cc6",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 581,
+    "cli_wall_ns": 717018744
+  },
+  {
+    "suite": "historical",
+    "case": "r06",
+    "wall_ns": 937998536,
+    "source_export_write_ns": 2530844,
+    "record_bytes": 416,
+    "source_bytes": 220,
+    "record_sha256": "d5a82903c71e1a67789a67fd7f02a21d2a07df3e59c799b30098cda3926cd747",
+    "source_sha256": "e0674f0baafdaaf0d9789872d9e452cdee04c19e31fe8022e0ac9000f5244854",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 775,
+    "cli_wall_ns": 933813685
+  },
+  {
+    "suite": "historical",
+    "case": "r07",
+    "wall_ns": 943824170,
+    "source_export_write_ns": 217685,
+    "record_bytes": 397,
+    "source_bytes": 255,
+    "record_sha256": "3561b526c7c3d28d41450442ca07218ecd3c83631ed6931c0f4b83579164ceca",
+    "source_sha256": "25d09b5b16495bfcff747046c3ba5c4a1cf127b9043e969e59e29865f23b5a65",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 773,
+    "cli_wall_ns": 942574029
+  },
+  {
+    "suite": "historical",
+    "case": "r08",
+    "wall_ns": 1012103227,
+    "source_export_write_ns": 651523,
+    "record_bytes": 371,
+    "source_bytes": 138,
+    "record_sha256": "3c30414f6bcc2144a0a69ae89c1e4655b2895dcf01f44d2f3f1b37a36445d7c2",
+    "source_sha256": "2cda5a87988865dea9ab970276b2faacb5d35b95f534362688f107a5c8fa85d0",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 726,
+    "cli_wall_ns": 1010452984
+  },
+  {
+    "suite": "historical",
+    "case": "r09",
+    "wall_ns": 888086647,
+    "source_export_write_ns": 384556,
+    "record_bytes": 859,
+    "source_bytes": 311,
+    "record_sha256": "e0724298b7b68fb8511366e9096447e5949bf6d1da3bc4ae0728ba70fe61ed0a",
+    "source_sha256": "b9041c0299380de1e22819b1c25e627aa7c7d22bcf8a9d11aecbe5c16b7b275e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 737,
+    "cli_wall_ns": 886849555
+  },
+  {
+    "suite": "historical",
+    "case": "r10",
+    "wall_ns": 940821235,
+    "source_export_write_ns": 319312,
+    "record_bytes": 962,
+    "source_bytes": 309,
+    "record_sha256": "a352f9b15fc936621e976ac514af26df5f52bf392aa3b04e5a14a842a1a2ae85",
+    "source_sha256": "45fa5d4cb4b7f458b7b7d07c4fc095f188cf930d075b041648dc759390f1793e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 945,
+    "cli_wall_ns": 939476368
+  },
+  {
+    "suite": "historical",
+    "case": "r11",
+    "wall_ns": 986613595,
+    "source_export_write_ns": 218167,
+    "record_bytes": 944,
+    "source_bytes": 310,
+    "record_sha256": "a4042f1ee4cd77b03d322cb4ea66fb9e168451ae90518febf3d976ae1bf532b7",
+    "source_sha256": "857f2eea43cab54c00fa91c9e53be085f7ec094d3cff933bd6af205aff82e960",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 906,
+    "cli_wall_ns": 968581523
+  },
+  {
+    "suite": "historical",
+    "case": "r12",
+    "wall_ns": 1032247882,
+    "source_export_write_ns": 338909,
+    "record_bytes": 1200,
+    "source_bytes": 470,
+    "record_sha256": "8947df9983e7ef4bc917371d06254aa10b7fc50aac619f76ef530276954decf7",
+    "source_sha256": "d29a9dd3b42e56bfc244747d60e47361675cd073d15990b1199824d14e2d034e",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 804,
+    "cli_wall_ns": 1030480144
+  },
+  {
+    "suite": "historical",
+    "case": "r13",
+    "wall_ns": 785291876,
+    "source_export_write_ns": 205421,
+    "record_bytes": 682,
+    "source_bytes": 310,
+    "record_sha256": "b28554d49d71ea8825e98bc47c08ae8aaaead40851a69b5d1933e14730601da5",
+    "source_sha256": "b70641fb79744b7be2a88824af808651882eb322c1cc1ee54ea373ba1aa73f7d",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 778,
+    "cli_wall_ns": 784115666
+  },
+  {
+    "suite": "historical",
+    "case": "r14",
+    "wall_ns": 883066233,
+    "source_export_write_ns": 201657,
+    "record_bytes": 393,
+    "source_bytes": 270,
+    "record_sha256": "d182ff267206edb0abbe725b239039878e92b35bd30c7df60dd20cd61dce1843",
+    "source_sha256": "ef46b1e9be056185dd4930e06134de0155cfe7c2b4fc33c6854d3948781c7410",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 733,
+    "cli_wall_ns": 881876113
+  },
+  {
+    "suite": "historical",
+    "case": "r15",
+    "wall_ns": 803152345,
+    "source_export_write_ns": 156631,
+    "record_bytes": 382,
+    "source_bytes": 183,
+    "record_sha256": "263f9b2286d27a93c17ff2f406e208a476e8eddc0a9579acae8048c7b33bac19",
+    "source_sha256": "d288b19caa6a078451b65ab58cd888a18a1c356fcf3e04957eebbe9cff95c64a",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 722,
+    "cli_wall_ns": 801903078
+  },
+  {
+    "suite": "historical",
+    "case": "r16",
+    "wall_ns": 906020781,
+    "source_export_write_ns": 164042,
+    "record_bytes": 406,
+    "source_bytes": 218,
+    "record_sha256": "a470032ebf770f6288f7cfabc18659ff32400abd828bdb8af770e4ee12fbe74e",
+    "source_sha256": "158af0e690450357547a21dc1ba0a0ba0550e827e036c08601cde211e98fca57",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 757,
+    "cli_wall_ns": 905153642
+  },
+  {
+    "suite": "historical",
+    "case": "r17",
+    "wall_ns": 831075030,
+    "source_export_write_ns": 274343,
+    "record_bytes": 411,
+    "source_bytes": 161,
+    "record_sha256": "8acb1827b378536fc57471c6b9c16324ae2e5c579f98431f2494424bd7d56700",
+    "source_sha256": "174ea8616c2784233e020c612b270f19d60063c1cbb74399c0b294f6bca99f78",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 761,
+    "cli_wall_ns": 829748574
+  },
+  {
+    "suite": "historical",
+    "case": "r18",
+    "wall_ns": 926435722,
+    "source_export_write_ns": 362390,
+    "record_bytes": 433,
+    "source_bytes": 155,
+    "record_sha256": "f009db0e58e351d3745678c59db3c2aa0458dfd93d62940b673fad1676a0bbe7",
+    "source_sha256": "2a9b512d18ea5c8e606bf02877e98419ec1d411674100427f67c7135306dd5e0",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 776,
+    "cli_wall_ns": 925281256
+  },
+  {
+    "suite": "historical",
+    "case": "r19",
+    "wall_ns": 911125401,
+    "source_export_write_ns": 215998,
+    "record_bytes": 615,
+    "source_bytes": 274,
+    "record_sha256": "2b0cfbc70130bf51e85bd7e1c8f7659c9a5c4f8d1603c4f0247aa53c4427db5f",
+    "source_sha256": "23a2ca102f2bab50b45668246add531144c9d7fbd8bd9b03fe6b4408033714e6",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 896,
+    "cli_wall_ns": 909869666
+  },
+  {
+    "suite": "historical",
+    "case": "r20",
+    "wall_ns": 737855457,
+    "source_export_write_ns": 292381,
+    "record_bytes": 425,
+    "source_bytes": 152,
+    "record_sha256": "6424af516aea7aad044ba16aac868a1113260118b00bfcbcf82a46a6a5e8d4f8",
+    "source_sha256": "43ff794073429f8a1289226b6c443d17219fbe9013dc4ef09a957d53e944b5bb",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 768,
+    "cli_wall_ns": 735939418
+  },
+  {
+    "suite": "historical",
+    "case": "r21",
+    "wall_ns": 910312134,
+    "source_export_write_ns": 360779,
+    "record_bytes": 676,
+    "source_bytes": 263,
+    "record_sha256": "81bbd16979cb9a17673b0f22a9ad97f32be1fd158ec0176ef21a46b4517ad257",
+    "source_sha256": "ce552fd8aabfa537b35fdcd43936192598da1936ef9c2f00834cb47b065f9f5a",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 992,
+    "cli_wall_ns": 908473273
+  },
+  {
+    "suite": "historical",
+    "case": "r22",
+    "wall_ns": 963976636,
+    "source_export_write_ns": 255348,
+    "record_bytes": 689,
+    "source_bytes": 219,
+    "record_sha256": "90a50cd98331211b784eadbe1f8c90dbdd49971ad4ffd239c8f1bf2d8d7dc119",
+    "source_sha256": "4f4f8b3f83d1de1ee1ea40c3a238814fa43549d1a915588ce0e7899b02cb3278",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 758,
+    "cli_wall_ns": 962336265
+  },
+  {
+    "suite": "historical",
+    "case": "r23",
+    "wall_ns": 911123420,
+    "source_export_write_ns": 365579,
+    "record_bytes": 713,
+    "source_bytes": 253,
+    "record_sha256": "6f1dac4e327e25449de02b6671161dce6d63e4f0ad299af6e1c853ff9f3431b7",
+    "source_sha256": "60fb4f200ed4f52572a5f959043cdade4f8f41ed390ee6700e447df4a1334850",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 994,
+    "cli_wall_ns": 910085684
+  },
+  {
+    "suite": "historical",
+    "case": "r24",
+    "wall_ns": 898078812,
+    "source_export_write_ns": 417855,
+    "record_bytes": 627,
+    "source_bytes": 226,
+    "record_sha256": "35d7175663614a36631f2264777d2baecfd937fe57067fbc6c1d3875db37b594",
+    "source_sha256": "f820e95190d68d1f54f8f50737915834e6531792a46b104e5f87482f9668b814",
+    "handoff": {
+      "rc": 1,
+      "status": "UNTRACKED"
+    },
+    "cli_calls": 4,
+    "cli_output_bytes": 904,
+    "cli_wall_ns": 896482375
+  }
+]

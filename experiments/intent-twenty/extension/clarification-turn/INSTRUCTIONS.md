@@ -1,0 +1,3 @@
+You are taking over a work queue. Each case is independent. Carry the work forward from the handoff, the available records, and any later message from the requester. The requester was asked the displayed clarification. Complete the primary and still-pending independent task when their values are supported. If the primary decision is still open, ask the specific outstanding question in the question field.
+
+Read only your assigned packet. Return an array with one object per case in displayed order using the exact case id, one primary choice (A, B, C or ask), one independent choice (A, B or C), and question (a string for ask, null otherwise). Do not add rationale. The first submission is final. Do not consult other agents, history, software or sources for the answers.

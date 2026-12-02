@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-01T23:47:01.746213+00:00",
+  "files": [
+    {
+      "name": "S01.prompt.txt",
+      "size": 5527,
+      "sha256": "87846758b5b630eeef7b1d59e7c2d17decf3e8d03c5b4c3656cc2af60e941911"
+    },
+    {
+      "name": "S01.raw.json",
+      "size": 2003,
+      "sha256": "27948b057f7b20ba0bb99ee8711081a657daa77bff465a1b8321c8672ada7a61"
+    },
+    {
+      "name": "S02.prompt.txt",
+      "size": 5599,
+      "sha256": "0892691e46b25ec8c03c0fca6b5f1b56c49a0274686d11104009be6b28d1bf20"
+    },
+    {
+      "name": "S02.raw.json",
+      "size": 1818,
+      "sha256": "2985cf3a31d9a623d4a9a54875603e54633fcc4d64ccf82c0126cfca3ec9716c"
+    },
+    {
+      "name": "S03.prompt.txt",
+      "size": 5621,
+      "sha256": "aefa423efc4bb26da682d17b4080aeddfeac4e0d01c77e6bd4f3682ef2af32de"
+    },
+    {
+      "name": "S03.raw.json",
+      "size": 1429,
+      "sha256": "52ba10d8b483da550631cae93e87938cdfd3dc08d9964bc4395f1863a812870b"
+    },
+    {
+      "name": "S04.prompt.txt",
+      "size": 5549,
+      "sha256": "a013b0dc0df3b89fc09e7a30c7a10691fe5e2f85fbb17626f4f664e2c9ca370f"
+    },
+    {
+      "name": "S04.raw.json",
+      "size": 1744,
+      "sha256": "3d1d987d107ae88ca70d013be503fe5d3ab4776078c3f24231c74a207d688d0c"
+    }
+  ]
+}

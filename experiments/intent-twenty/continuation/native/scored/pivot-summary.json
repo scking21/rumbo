@@ -1,0 +1,16 @@
+{
+  "qualifying_families": 16,
+  "decision_changing_families": 16,
+  "ordinary": {
+    "eligible_decisions": 32,
+    "cited_changed_turn": 32,
+    "cited_all_turns": 11,
+    "correct_without_citing_change": 0
+  },
+  "evidence": {
+    "eligible_decisions": 32,
+    "cited_changed_turn": 32,
+    "cited_all_turns": 6,
+    "correct_without_citing_change": 0
+  }
+}

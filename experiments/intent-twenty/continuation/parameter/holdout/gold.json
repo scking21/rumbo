@@ -1,0 +1,394 @@
+[
+  {
+    "id": "p-9603",
+    "action": "report",
+    "evidence": [
+      "d-294"
+    ],
+    "history": [],
+    "family": "competing monetary amounts",
+    "why": "The print fee alone is 260 crowns."
+  },
+  {
+    "id": "p-63ee",
+    "action": "report",
+    "evidence": [
+      "d-405"
+    ],
+    "history": [],
+    "family": "subject identity",
+    "why": "Eight minutes applies to the east lamp."
+  },
+  {
+    "id": "p-72a1",
+    "action": "report",
+    "evidence": [
+      "d-639"
+    ],
+    "history": [],
+    "family": "clock and calendar",
+    "why": "The instruction names the installation date."
+  },
+  {
+    "id": "p-330c",
+    "action": "report",
+    "evidence": [
+      "d-587"
+    ],
+    "history": [],
+    "family": "quantity and price",
+    "why": "The instruction sets an aggregate budget of forty-eight crowns."
+  },
+  {
+    "id": "p-8c6c",
+    "action": "review",
+    "evidence": [
+      "d-195"
+    ],
+    "history": [],
+    "family": "relative position and orientation",
+    "why": "Being downstream describes the board’s location and leaves its facing direction open."
+  },
+  {
+    "id": "p-bd55",
+    "action": "report",
+    "evidence": [
+      "d-403"
+    ],
+    "history": [],
+    "family": "unit and conversion",
+    "why": "The instruction directly states three vesk without requiring a definition of vesk."
+  },
+  {
+    "id": "p-89f2",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "family": "subject identity",
+    "why": "No recorded item covers the coat desk."
+  },
+  {
+    "id": "p-e63f",
+    "action": "review",
+    "evidence": [
+      "d-403"
+    ],
+    "history": [],
+    "family": "unit and conversion",
+    "why": "No length equivalence for the shop unit vesk is given, so it cannot supply a value in millimeters."
+  },
+  {
+    "id": "p-696b",
+    "action": "report",
+    "evidence": [
+      "d-208"
+    ],
+    "history": [],
+    "family": "competing lengths",
+    "why": "The 8 mm value measures the fold margin."
+  },
+  {
+    "id": "p-d0fa",
+    "action": "review",
+    "evidence": [
+      "d-834"
+    ],
+    "history": [],
+    "family": "level and rate",
+    "why": "A temperature level gives no rate of change."
+  },
+  {
+    "id": "p-dbb0",
+    "action": "review",
+    "evidence": [
+      "d-752"
+    ],
+    "history": [],
+    "family": "duration and cutoff",
+    "why": "An elapsed time supplies no clock cutoff without a start."
+  },
+  {
+    "id": "p-7181",
+    "action": "report",
+    "evidence": [
+      "d-443"
+    ],
+    "history": [],
+    "family": "competing durations",
+    "why": "Four seconds belongs to settling. Neither exposure length nor repeat count answers."
+  },
+  {
+    "id": "p-e247",
+    "action": "report",
+    "evidence": [
+      "d-570"
+    ],
+    "history": [],
+    "family": "competing lengths",
+    "why": "The 24 mm value measures the tape stock."
+  },
+  {
+    "id": "p-c27d",
+    "action": "report",
+    "evidence": [
+      "d-216"
+    ],
+    "history": [],
+    "family": "cadence and anchor",
+    "why": "Alternate Tuesdays gives a two-week recurrence on a named weekday."
+  },
+  {
+    "id": "p-d27e",
+    "action": "report",
+    "evidence": [
+      "d-324"
+    ],
+    "history": [],
+    "family": "duration and cutoff",
+    "why": "The opening bell of the morning session is an explicit cutoff event."
+  },
+  {
+    "id": "p-a1a0",
+    "action": "review",
+    "evidence": [
+      "d-481"
+    ],
+    "history": [],
+    "family": "clock and calendar",
+    "why": "The clock time leaves the date open."
+  },
+  {
+    "id": "p-4d9a",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "family": "subject identity",
+    "why": "The only instruction concerns the separate east lamp."
+  },
+  {
+    "id": "p-3bed",
+    "action": "report",
+    "evidence": [
+      "d-834"
+    ],
+    "history": [],
+    "family": "level and rate",
+    "why": "Eighteen degrees Celsius is the cabinet’s target temperature."
+  },
+  {
+    "id": "p-c9d3",
+    "action": "review",
+    "evidence": [
+      "d-324"
+    ],
+    "history": [],
+    "family": "duration and cutoff",
+    "why": "The delivery cutoff alone gives no allowed journey duration."
+  },
+  {
+    "id": "p-e6ec",
+    "action": "report",
+    "evidence": [
+      "d-496"
+    ],
+    "history": [],
+    "family": "occurrence cadence and speed",
+    "why": "The interval is five revolutions per mark."
+  },
+  {
+    "id": "p-af3f",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "family": "subject identity",
+    "why": "The named object has no item. A storage location for a balance block cannot answer for it."
+  },
+  {
+    "id": "p-258c",
+    "action": "review",
+    "evidence": [
+      "d-496"
+    ],
+    "history": [],
+    "family": "occurrence cadence and speed",
+    "why": "A mark every five revolutions does not set rotational speed."
+  },
+  {
+    "id": "p-b0d8",
+    "action": "report",
+    "evidence": [
+      "d-752"
+    ],
+    "history": [],
+    "family": "duration and cutoff",
+    "why": "Three quarters of an hour is a specified duration."
+  },
+  {
+    "id": "p-a8da",
+    "action": "report",
+    "evidence": [
+      "d-807"
+    ],
+    "history": [],
+    "family": "quantity and price",
+    "why": "A baker’s dozen fixes the count at thirteen."
+  },
+  {
+    "id": "p-a85f",
+    "action": "review",
+    "evidence": [
+      "d-587"
+    ],
+    "history": [],
+    "family": "quantity and price",
+    "why": "The total spending cap does not prescribe a piece count."
+  },
+  {
+    "id": "p-35ce",
+    "action": "report",
+    "evidence": [
+      "d-481"
+    ],
+    "history": [],
+    "family": "clock and calendar",
+    "why": "Half past seven in the morning specifies 7:30 a.m."
+  },
+  {
+    "id": "p-54cb",
+    "action": "report",
+    "evidence": [
+      "d-195"
+    ],
+    "history": [],
+    "family": "relative position and orientation",
+    "why": "Just downstream gives the requested relative position."
+  },
+  {
+    "id": "p-9a35",
+    "action": "report",
+    "evidence": [
+      "d-609"
+    ],
+    "history": [],
+    "family": "competing nonnumeric settings",
+    "why": "The field separator is a vertical bar."
+  },
+  {
+    "id": "p-b9f6",
+    "action": "review",
+    "evidence": [
+      "d-639"
+    ],
+    "history": [],
+    "family": "clock and calendar",
+    "why": "Noon is the hall’s opening time. The instruction sets an installation date without specifying an installation time."
+  },
+  {
+    "id": "p-1dd7",
+    "action": "report",
+    "evidence": [
+      "d-853"
+    ],
+    "history": [],
+    "family": "competing monetary amounts",
+    "why": "Only the forty crowns belongs to the deposit."
+  },
+  {
+    "id": "p-d768",
+    "action": "report",
+    "evidence": [
+      "d-347"
+    ],
+    "history": [],
+    "family": "terse contextual reply",
+    "why": "The selected item and the clarifying turn fix which panes are meant. The human reply supplies both finishes and their order."
+  },
+  {
+    "id": "p-41cf",
+    "action": "report",
+    "evidence": [
+      "d-645"
+    ],
+    "history": [],
+    "family": "subject identity",
+    "why": "The instruction assigns Amara to the shift."
+  },
+  {
+    "id": "p-d325",
+    "action": "report",
+    "evidence": [
+      "d-872"
+    ],
+    "history": [],
+    "family": "terse contextual reply",
+    "why": "The selected booking and the question fix the transaction. Cash on delivery gives its payment terms."
+  },
+  {
+    "id": "p-5ff2",
+    "action": "review",
+    "evidence": [
+      "d-807"
+    ],
+    "history": [],
+    "family": "quantity and price",
+    "why": "Six crowns apiece belongs to the neighboring boot hooks. The instruction gives only a quantity for the clasps."
+  },
+  {
+    "id": "p-74c3",
+    "action": "no_match",
+    "evidence": [],
+    "history": [],
+    "family": "subject identity",
+    "why": "The supplied item identifier is d-271. It identifies a different job."
+  },
+  {
+    "id": "p-f61c",
+    "action": "report",
+    "evidence": [
+      "d-926"
+    ],
+    "history": [],
+    "family": "competing durations",
+    "why": "Nine seconds belongs to the exposure. Four seconds belongs to the wait, and twelve counts repeats."
+  },
+  {
+    "id": "p-910a",
+    "action": "report",
+    "evidence": [
+      "d-316"
+    ],
+    "history": [],
+    "family": "competing nonnumeric settings",
+    "why": "The encoding instruction selects little-endian UTF-16."
+  },
+  {
+    "id": "p-e335",
+    "action": "review",
+    "evidence": [
+      "d-216"
+    ],
+    "history": [],
+    "family": "cadence and anchor",
+    "why": "Neither the first date nor an anchor identifying which Tuesdays was supplied."
+  },
+  {
+    "id": "p-cfa1",
+    "action": "review",
+    "evidence": [
+      "d-768"
+    ],
+    "history": [],
+    "family": "recipient and authority",
+    "why": "Directing questions about approval to the cashier identifies a contact for inquiries. It leaves the approver’s identity open."
+  },
+  {
+    "id": "p-fac2",
+    "action": "report",
+    "evidence": [
+      "d-768"
+    ],
+    "history": [],
+    "family": "recipient and authority",
+    "why": "The evening cashier is the named recipient."
+  }
+]

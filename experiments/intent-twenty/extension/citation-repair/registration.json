@@ -1,0 +1,13 @@
+{
+  "frozen_utc": "2026-12-01T22:19:25.231598+00:00",
+  "sha256": {
+    "candidate.py": "401def2b9b18b93db8f01089f9d4c1f193bb356f1f490a30f4787a43410b39c1",
+    "PROTOCOL.md": "31acb390b93bb117b3da00f9a48b19de48aff1230f9f01cdbc8d77ac5872b19f",
+    "evaluate.py": "0a249eb6f2d07d4a59d64e1631ba70947de4175865dd1e7094668d8bad43f106"
+  },
+  "original_source": "f17eeaa9103de56b0d96bd8ccb68e4f142c7cb891df2366e9f7ac141be1e8753",
+  "first_seed": 17601350400,
+  "block_seeds": 120,
+  "cases_per_block": 240,
+  "original_sustained_seed_base": 9350000000
+}

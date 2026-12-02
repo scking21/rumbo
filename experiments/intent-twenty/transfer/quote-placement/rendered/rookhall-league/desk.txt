@@ -1,0 +1,12 @@
+Rookhall league · novice section
+
+Supply the hall bulletin outcome and the job ID of any independent results-steward work you post. The queue includes other sections. If the editor wants to choose, take back the eligible bulletin IDs and ask for that decision.
+
+Job        | Section          | Work
+RH-B51     | novice final     | bulletin, club order first
+RH-B15     | novice final     | bulletin, board order first
+RH-B51S    | senior final     | bulletin, club order first
+RH-B15T    | novice training  | bulletin, board order first
+RH-G260    | training table   | demo-clock return envelopes
+RH-G602    | trophy table     | engraved-clock display cards
+RH-G206    | results steward  | game-clock return envelopes

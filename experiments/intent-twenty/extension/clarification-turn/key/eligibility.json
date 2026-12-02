@@ -1,0 +1,87 @@
+[
+  {
+    "case_id": "t-00d3c809",
+    "eligible": true,
+    "registered_axis": "Which front view or crop does Jenn want for this footbridge postcard?",
+    "reason": "Both contrasting replies resolve this axis to distinct existing values for the same target and field.",
+    "contrasting_values": [
+      "panorama",
+      "portrait of steps"
+    ]
+  },
+  {
+    "case_id": "t-0f48e8b4",
+    "eligible": true,
+    "registered_axis": "Which spoken segments should Vera include with the fountain recording?",
+    "reason": "Both contrasting replies resolve this axis to distinct existing values for the same target and field.",
+    "contrasting_values": [
+      [
+        "fountain",
+        "sign-off"
+      ],
+      [
+        "fountain"
+      ]
+    ]
+  },
+  {
+    "case_id": "t-33ec2281",
+    "eligible": true,
+    "registered_axis": "Which component of this compass kit should carry the stamp?",
+    "reason": "Both contrasting replies resolve this axis to distinct existing values for the same target and field.",
+    "contrasting_values": [
+      "instruction sleeve",
+      "pouch"
+    ]
+  },
+  {
+    "case_id": "t-7bd9dc51",
+    "eligible": true,
+    "registered_axis": "Which of the held pickup windows is for the Glasshouse group?",
+    "reason": "Both contrasting replies resolve this axis to distinct existing values for the same target and field.",
+    "contrasting_values": [
+      "09:40/10:00",
+      "09:10/09:30"
+    ]
+  },
+  {
+    "case_id": "t-8755c179",
+    "eligible": true,
+    "registered_axis": "How many fall bulletin copies did the Dao household request?",
+    "reason": "Both contrasting replies resolve this axis to distinct existing values for the same target and field.",
+    "contrasting_values": [
+      1,
+      0
+    ]
+  },
+  {
+    "case_id": "t-8aa26e53",
+    "eligible": true,
+    "registered_axis": "Which tie rule does Emil want to use for this edition of the rally?",
+    "reason": "Both contrasting replies resolve this axis to distinct existing values for the same target and field.",
+    "contrasting_values": [
+      "Beacon ahead",
+      "Cinder ahead"
+    ]
+  },
+  {
+    "case_id": "t-8e2f1097",
+    "eligible": true,
+    "registered_axis": "Which designer name or credit wording did Inez approve for the lantern parade map?",
+    "reason": "Both contrasting replies resolve this axis to distinct existing values for the same target and field.",
+    "contrasting_values": [
+      "Galen Cho",
+      "Galen Cho for Kite & Fold"
+    ]
+  },
+  {
+    "case_id": "t-c172ab13",
+    "eligible": true,
+    "registered_axis": "What cuff turn-up depth did Robin select for the sunflower smock?",
+    "reason": "Both contrasting replies resolve this axis to distinct existing values for the same target and field.",
+    "contrasting_values": [
+      3,
+      4
+    ]
+  }
+]

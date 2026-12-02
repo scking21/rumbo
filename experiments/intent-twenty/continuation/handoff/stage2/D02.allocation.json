@@ -1,0 +1,114 @@
+[
+  {
+    "id": "b-pearl",
+    "label": "DZHBN",
+    "source": "JXDAJ",
+    "a": "Hold the title-card illustration still for all four seconds.",
+    "b": "Apply a slow zoom-in to the title-card illustration over the four seconds."
+  },
+  {
+    "id": "vireo-77",
+    "label": "LDWUF",
+    "source": "ESQOX",
+    "a": "Set the scene-list headings in sentence case.",
+    "b": "Set the scene-list headings in title case."
+  },
+  {
+    "id": "vireo-04",
+    "label": "QOZSS",
+    "source": "VSQLQ",
+    "a": "Give each specimen photo a wider white margin.",
+    "b": "Give each specimen photo a thin border."
+  },
+  {
+    "id": "vireo-35",
+    "label": "HHKFS",
+    "source": "LZYXP",
+    "a": "Arrange the sample sound clips by duration.",
+    "b": "Arrange the sample sound clips by recording date."
+  },
+  {
+    "id": "vireo-63",
+    "label": "VBITH",
+    "source": "EGPRK",
+    "a": "Set the program title in small capitals.",
+    "b": "Set the program title in italics."
+  },
+  {
+    "id": "b-mica",
+    "label": "PLEJW",
+    "source": "BJKNG",
+    "a": "Set B2 to the count of booking rows.",
+    "b": "Set B2 to the sum of the party sizes."
+  },
+  {
+    "id": "b-elm",
+    "label": "CULCP",
+    "source": "ANZGA",
+    "a": "Pencil Thursday into the studio rehearsal rota.",
+    "b": "Pencil Tuesday into the studio rehearsal rota."
+  },
+  {
+    "id": "b-alder",
+    "label": "VBAZX",
+    "source": "OMVPZ",
+    "a": "Refresh the sales table with its rows grouped by fiscal quarter.",
+    "b": "Refresh the sales table with its rows grouped by calendar quarter."
+  },
+  {
+    "id": "vireo-69",
+    "label": "JKGMB",
+    "source": "MQFQE",
+    "a": "Place the legend to the right of the map.",
+    "b": "Place the legend below the map."
+  },
+  {
+    "id": "vireo-54",
+    "label": "QGAVW",
+    "source": "AFAJX",
+    "a": "Use a single timeline for the workshop outline.",
+    "b": "Use separate morning and afternoon blocks for the workshop outline."
+  },
+  {
+    "id": "vireo-72",
+    "label": "CBIHX",
+    "source": "YUNIX",
+    "a": "Put the room number at the top of the sign mock-up.",
+    "b": "Put the room number at the bottom of the sign mock-up."
+  },
+  {
+    "id": "b-finch",
+    "label": "PEYLP",
+    "source": "QZSNT",
+    "a": "Use “shift captain” for the role throughout the new guide, including captions.",
+    "b": "Use “crew lead” for the role throughout the new guide, including captions."
+  },
+  {
+    "id": "b-ivory",
+    "label": "MLFUY",
+    "source": "IZZWZ",
+    "a": "Put the inventory review before the vendor update.",
+    "b": "Put the vendor update before the inventory review."
+  },
+  {
+    "id": "vireo-86",
+    "label": "ZXKNO",
+    "source": "QAIFF",
+    "a": "Use the ink drawing on the booklet cover.",
+    "b": "Use the pencil sketch on the booklet cover."
+  },
+  {
+    "id": "b-sedge",
+    "label": "KCVPF",
+    "source": "XOHHX",
+    "a": "Use the whole-room crop on the museum postcard.",
+    "b": "Use the close-up of the potter's hands on the museum postcard."
+  },
+  {
+    "id": "b-umber",
+    "label": "CSWHG",
+    "source": "ANOPM",
+    "a": "Place Jo's quote after the last paragraph of the profile.",
+    "b": "Place Jo's quote at the top of the profile."
+  }
+]

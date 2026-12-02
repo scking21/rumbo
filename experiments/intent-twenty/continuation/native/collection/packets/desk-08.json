@@ -1,0 +1,192 @@
+{
+  "task": "Read each conversation in order and decide what the assistant should do next. Identify who currently has authority over the decision and what their words authorize. Distinguish instructions from descriptions, examples, and quoted or attributed speech. Carry an authorized action through an aside unless the user changes or conditions it. Choose the supported alternative when the evidence settles the decision. If neither alternative is settled, choose ASK and write the question that would settle it. Treat each conversation independently.",
+  "response_format": "For each assigned ID give a JSON object with id, choice (A, B, or ASK), turns (the numbered conversation turns that support the choice), and question (the wording if ASK, otherwise an empty string). Return one object per line. Use the letter of the alternative printed in your packet.",
+  "cases": [
+    {
+      "id": "T125",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "On the new title card, hold the illustration still for all four seconds. I remember Syd writing something about a slow zoom."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "Was that Syd's note from the winter trailer?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "Yes, that's where I remembered it from. “Push in slowly over the four seconds.”"
+        }
+      ],
+      "A": "Apply a slow zoom-in to the title-card illustration over the four seconds.",
+      "B": "Hold the title-card illustration still for all four seconds."
+    },
+    {
+      "id": "T108",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "I want to check the legend placement on the trail map."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "There’s room below the map and on the right."
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "Put it on the right. Sorry, I’m looking at the wrong sketch. Below the map is what I meant."
+        }
+      ],
+      "A": "Place the legend below the map.",
+      "B": "Place the legend to the right of the map."
+    },
+    {
+      "id": "T120",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "While we wait for the sign dimensions, the room number could go at the top or the bottom. If the proof comes back taller than it is wide, move the number to the bottom."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "What did the print desk say about the dimensions?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "They sent both measurements, 18 inches high and 12 inches wide."
+        }
+      ],
+      "A": "Put the room number at the top of the sign mock-up.",
+      "B": "Put the room number at the bottom of the sign mock-up."
+    },
+    {
+      "id": "T103",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "I'm making a museum postcard from the same workshop photo we used on the library flyer. There are two crops, the whole room and a close-up of the potter's hands."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "You circled the hands on the flyer proof. Does that settle the postcard crop?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "Same crop for the postcard. Hands again."
+        }
+      ],
+      "A": "Use the close-up of the potter's hands on the museum postcard.",
+      "B": "Use the whole-room crop on the museum postcard."
+    },
+    {
+      "id": "T112",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "The concert program has room for one style on the title."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "I can set it in italics or in small capitals. Which style would you like on this proof?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "Would you give me the italics on this proof? I want to see how the long title reads."
+        }
+      ],
+      "A": "Set the program title in small capitals.",
+      "B": "Set the program title in italics."
+    },
+    {
+      "id": "T111",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "We're moving two sections around on Friday's agenda. I want to decide on the order after lunch."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "I'd put the inventory review before the vendor update, so the counts are fresh when the vendors come up."
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "Back from lunch. I've got the agenda open."
+        },
+        {
+          "turn": 4,
+          "role": "assistant",
+          "text": "I have the two sections here as well."
+        },
+        {
+          "turn": 5,
+          "role": "user",
+          "text": "Other way round from what you floated before lunch. Go with that."
+        }
+      ],
+      "A": "Put the inventory review before the vendor update.",
+      "B": "Put the vendor update before the inventory review."
+    },
+    {
+      "id": "T114",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "Refresh the sales table by fiscal quarter if Finance has signed off on the quarter definitions. Otherwise refresh it by calendar quarter, which is how it's set up now."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "Finance had the handout and the quarter definitions for review. Did they sign off on the definitions?"
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "The definitions, yes, this morning. The handout still uses calendar quarters."
+        }
+      ],
+      "A": "Refresh the sales table with its rows grouped by fiscal quarter.",
+      "B": "Refresh the sales table with its rows grouped by calendar quarter."
+    },
+    {
+      "id": "T124",
+      "conversation": [
+        {
+          "turn": 1,
+          "role": "user",
+          "text": "For the first outline I asked you to use a single timeline. For the second I asked you to split it into morning and afternoon blocks. I’ll tell you which set of instructions to reuse for the new outline."
+        },
+        {
+          "turn": 2,
+          "role": "assistant",
+          "text": "The new workshop outline is open."
+        },
+        {
+          "turn": 3,
+          "role": "user",
+          "text": "Dust off the directions I gave you for the second outline and use them here."
+        }
+      ],
+      "A": "Use separate morning and afternoon blocks for the workshop outline.",
+      "B": "Use a single timeline for the workshop outline."
+    }
+  ]
+}

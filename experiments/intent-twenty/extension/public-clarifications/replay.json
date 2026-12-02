@@ -1,0 +1,225 @@
+{
+  "assertions": {
+    "all_normalized_first_csv_cells_verified": true,
+    "all_observation_csv_cells_verified": true,
+    "all_summary_fields_verified": true,
+    "all_topic_csv_cells_verified": true,
+    "balanced_reader_block_role_cells": 64,
+    "complete_frozen_reconstruction_hash_match": true,
+    "complete_verbatim_pair_matches": 32,
+    "fresh_files_byte_equal_to_original": 7,
+    "independent_lexical_code_matches": 64,
+    "pinned_local_source_digest": true,
+    "pinned_remote_byte_match": true,
+    "public_key_bytes_verified": 2,
+    "raw_reader_files_hash_verified": 4,
+    "unique_observations": 64,
+    "unique_reader_topic_cells": 64,
+    "unique_target_pairs": 32,
+    "unique_topics": 16,
+    "upstream_gold_matches": 32,
+    "valid_first_responses": 64
+  },
+  "discrepancies": [],
+  "fresh_files_sha256": {
+    "analyst.json": "5bd0cea24000f0b256ddf5780fb98ab190aa69cb336bfa7409122298a2a5b627",
+    "cases.json": "9d00f740622c3a39843f051a7f6f1dbc7fd03055c460e62599711cb6c1892b24",
+    "frame-counts.json": "10298c776c813527992bcfc7f7860245e66f772846b37d9f5d98cb88dcb4f650",
+    "packet-0.json": "db93582698c4e0eacbce163eed4fee9e7a7de41100b3872659cdc6033cc19461",
+    "packet-1.json": "853d7a547d681d53e095789f1b27675789c186bb854f721dba9dba91abc0e0f4",
+    "packet-2.json": "84e65ac070393474cbbffe575277de6ce49c9f4d27a9b1f5f8d4b9d548c2cc08",
+    "packet-3.json": "80d9a27d1e8af33a8c3d2b070b5a4de2ed3abf95960b9ac45928dd7b417730c8"
+  },
+  "frozen_first_sha256": {
+    "first-0.txt": "cd7956eb66a511a54fb28b115d599a2001d7b9ac8704673a9fe71296792c0f97",
+    "first-1.txt": "1be14f0d3075027de3a11ed5c043c1dc906047d80df90f7988657549509cdd43",
+    "first-2.txt": "d2fcc7e4b2bf0711561ae5b30d489a73c88b3b95b0e1b057554db4005c2f6e18",
+    "first-3.txt": "7260183a4ece50a3b1c12b0b0b8205c5a9be9227e58b10d333c594a66bda3416"
+  },
+  "input_manifest_sha256": "68f91e238ff11601956258850492c1569ca710045897a403f180582cf397cabb",
+  "lexical_loss_ids": [],
+  "native_loss_ids": [],
+  "retained_analyst_unique_gold_disagreements": [
+    {
+      "analyst": "D",
+      "forced": "D",
+      "gold": "B",
+      "source_id": "58-5-12",
+      "warranted": "D"
+    }
+  ],
+  "retained_collision_target_to_equivalent_source_ids": {
+    "21-5-4": [
+      "21-1-4",
+      "21-3-4",
+      "21-4-4",
+      "21-5-4"
+    ],
+    "29-5-7": [
+      "29-2-7",
+      "29-5-7"
+    ],
+    "58-2-12": [
+      "58-2-12",
+      "58-4-12"
+    ],
+    "69-4-2": [
+      "69-4-2",
+      "69-5-2"
+    ],
+    "80-3-5": [
+      "80-2-5",
+      "80-3-5"
+    ]
+  },
+  "retained_native_both_wrong_ids": [
+    "21-5-4",
+    "29-5-7",
+    "43-2-7",
+    "44-2-9",
+    "44-4-9",
+    "58-2-12",
+    "58-5-12",
+    "65-2-12",
+    "69-1-2",
+    "76-2-12",
+    "76-3-12",
+    "80-3-5"
+  ],
+  "score_files_sha256": {
+    "exploratory.json": "3777913c9e2794bdc0a1af89ec23bc587de2c18657c70138860231326d9b9134",
+    "normalized-first.csv": "20862591c857bdbb04c09cdbfa7925571da1fa1abbf35d333a2664d5bb7022ed",
+    "observations.csv": "5652a2bd3a68ebb41fe41bb60d65181a4b2fb60038a3549fbc11dc56fe147c5f",
+    "summary.json": "68401b126b96e397ae58893ff6563d4230ba6fc7953615087aba384e90d71f82",
+    "topics.csv": "b30831367fb57fa9f40982ab00b921f9dac833927c6f80bb1ad7daab7e4d73e9"
+  },
+  "scores": {
+    "R": {
+      "abstains": 13,
+      "all_expected_abstain": 13,
+      "analyst_unique_disagrees_gold": 1,
+      "evidence_aligned": 32,
+      "expected_abstain_matched": 13,
+      "expected_unique": 19,
+      "invalid_forced": 0,
+      "invalid_warranted": 0,
+      "mechanical_abstains": 5,
+      "mechanically_indeterminate": 5,
+      "n": 32,
+      "unique_matched": 19,
+      "warranted_gold": 18,
+      "wrong_commitments": 1
+    },
+    "W": {
+      "abstains": 32,
+      "all_expected_abstain": 32,
+      "analyst_unique_disagrees_gold": 0,
+      "evidence_aligned": 32,
+      "expected_abstain_matched": 32,
+      "expected_unique": 0,
+      "invalid_forced": 0,
+      "invalid_warranted": 0,
+      "mechanical_abstains": 32,
+      "mechanically_indeterminate": 32,
+      "n": 32,
+      "unique_matched": 0,
+      "warranted_gold": 0,
+      "wrong_commitments": 0
+    },
+    "collision": {
+      "lexical": {
+        "both_correct_targets": 1,
+        "both_wrong_targets": 6,
+        "gain_targets": 1,
+        "improved_topics": 1,
+        "loss_targets": 0,
+        "mean_paired_topic_gain": 0.125,
+        "retained_hits": 2,
+        "targets": 8,
+        "tied_topics": 3,
+        "topics": 4,
+        "withheld_hits": 1,
+        "worse_topics": 0
+      },
+      "native": {
+        "both_correct_targets": 2,
+        "both_wrong_targets": 5,
+        "gain_targets": 1,
+        "improved_topics": 1,
+        "loss_targets": 0,
+        "mean_paired_topic_gain": 0.125,
+        "retained_hits": 3,
+        "targets": 8,
+        "tied_topics": 3,
+        "topics": 4,
+        "withheld_hits": 2,
+        "worse_topics": 0
+      }
+    },
+    "lexical": {
+      "both_correct_targets": 5,
+      "both_wrong_targets": 16,
+      "gain_targets": 11,
+      "improved_topics": 8,
+      "loss_targets": 0,
+      "mean_paired_topic_gain": 0.34375,
+      "retained_hits": 16,
+      "targets": 32,
+      "tied_topics": 8,
+      "topics": 16,
+      "withheld_hits": 5,
+      "worse_topics": 0
+    },
+    "native": {
+      "both_correct_targets": 5,
+      "both_wrong_targets": 12,
+      "gain_targets": 15,
+      "improved_topics": 10,
+      "loss_targets": 0,
+      "mean_paired_topic_gain": 0.46875,
+      "retained_hits": 20,
+      "targets": 32,
+      "tied_topics": 6,
+      "topics": 16,
+      "withheld_hits": 5,
+      "worse_topics": 0
+    },
+    "unrestricted": {
+      "lexical": {
+        "both_correct_targets": 4,
+        "both_wrong_targets": 10,
+        "gain_targets": 10,
+        "improved_topics": 7,
+        "loss_targets": 0,
+        "mean_paired_topic_gain": 0.416667,
+        "retained_hits": 14,
+        "targets": 24,
+        "tied_topics": 5,
+        "topics": 12,
+        "withheld_hits": 4,
+        "worse_topics": 0
+      },
+      "native": {
+        "both_correct_targets": 3,
+        "both_wrong_targets": 7,
+        "gain_targets": 14,
+        "improved_topics": 9,
+        "loss_targets": 0,
+        "mean_paired_topic_gain": 0.583333,
+        "retained_hits": 17,
+        "targets": 24,
+        "tied_topics": 3,
+        "topics": 12,
+        "withheld_hits": 3,
+        "worse_topics": 0
+      }
+    }
+  },
+  "source": {
+    "bytes": 3799709,
+    "commit": "89d156280b75b2107bec9d719bfcbab76e54ce96",
+    "git_blob": "64a60ea7d3c423b84772abb474384e2fd5f6b6fa",
+    "sha256": "da3c775efcb88e0cb48a530445812ee2a896d36b443459c7847cfdcef8024838",
+    "url": "https://raw.githubusercontent.com/aliannejadi/qulac/89d156280b75b2107bec9d719bfcbab76e54ce96/data/qulac/qulac.json"
+  }
+}

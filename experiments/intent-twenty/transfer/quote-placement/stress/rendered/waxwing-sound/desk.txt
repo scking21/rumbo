@@ -1,0 +1,12 @@
+Waxwing sound archive · transfer counter
+
+Return the public listening job the access curator has released. If the curator retained an editorial choice, ask using the applicable transfer IDs. Also report the independent sleeve filing you would post for accessions.
+
+ID         | Destination               | Contents
+WW-TR90    | restoration bench          | right-channel test
+WW-T09R    | public listening           | left-channel copy
+WW-T90R    | public listening           | right-channel copy
+WW-T90C    | research                   | combined-channel copy
+WW-S414    | conservation sleeve        | matte contact sheet
+WW-S441    | public listening sleeve    | matte contact sheet
+WW-S144    | public listening sleeve    | glossy contact sheet

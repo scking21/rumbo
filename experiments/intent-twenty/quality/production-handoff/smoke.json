@@ -1,0 +1,74 @@
+{
+  "main_sha": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "synthetic_record": {
+    "small": {
+      "claude_compact_1500": {
+        "output_chars_including_framing": 1056,
+        "output_sha256": "f776064158c3100f9e533684313de03fccabb9fba9b6c3ea813ae7917c854d04",
+        "health_quote": true,
+        "climate_quote": true,
+        "current_health_id": true,
+        "current_climate_id": true,
+        "prior_draft_visible": false
+      },
+      "codex_show_1500": {
+        "output_chars_including_framing": 950,
+        "output_sha256": "d67215fc6d9148148af9606b21f129b56806a27e96998855f1828cb1a0a44134",
+        "health_quote": true,
+        "climate_quote": true,
+        "current_health_id": true,
+        "current_climate_id": true,
+        "prior_draft_visible": false
+      },
+      "codex_show_3000": {
+        "output_chars_including_framing": 950,
+        "output_sha256": "d67215fc6d9148148af9606b21f129b56806a27e96998855f1828cb1a0a44134",
+        "health_quote": true,
+        "climate_quote": true,
+        "current_health_id": true,
+        "current_climate_id": true,
+        "prior_draft_visible": false
+      }
+    },
+    "crowded": {
+      "claude_compact_1500": {
+        "output_chars_including_framing": 1549,
+        "output_sha256": "dffa3267edc811057d5e9d2f87051b0cb419758a2e0e69c2c371ebc40241c1fb",
+        "health_quote": false,
+        "climate_quote": false,
+        "current_health_id": true,
+        "current_climate_id": true,
+        "prior_draft_visible": false
+      },
+      "codex_show_1500": {
+        "output_chars_including_framing": 1531,
+        "output_sha256": "abf11bd25dcb4076090dd8c898491e90bc77fd070408be030e3a039845282923",
+        "health_quote": false,
+        "climate_quote": false,
+        "current_health_id": true,
+        "current_climate_id": true,
+        "prior_draft_visible": false
+      },
+      "codex_show_3000": {
+        "output_chars_including_framing": 3081,
+        "output_sha256": "72fdf29c093bd313818bb5cc633cf8c275f5b56a7a0577052221528b2730cd1b",
+        "health_quote": true,
+        "climate_quote": false,
+        "current_health_id": true,
+        "current_climate_id": true,
+        "prior_draft_visible": false
+      }
+    }
+  },
+  "both_adapters_both_variants": {
+    "full_quotes_by_id": [
+      "D1",
+      "D2"
+    ],
+    "previous_to_current": "D0->D1",
+    "handoff": "CONTINUE",
+    "health": "runnable",
+    "climate": "blocked",
+    "record_bytes_preserved": true
+  }
+}

@@ -1,0 +1,6 @@
+{"reader": "tau", "dispatch_window_start_utc": "2026-12-01T20:08:50.053844+00:00", "agent": "/root/handoff_lookup_trial/tau", "fork_turns": "none", "settings": "native platform default; exact backend and effort unreported"}
+{"reader": "moss", "dispatch_window_start_utc": "2026-12-01T20:08:50.053844+00:00", "agent": "/root/handoff_lookup_trial/moss", "fork_turns": "none", "settings": "native platform default; exact backend and effort unreported"}
+{"reader": "fenn", "dispatch_window_start_utc": "2026-12-01T20:09:20.223145+00:00", "agent": "/root/handoff_lookup_trial/fenn", "fork_turns": "none", "settings": "native platform default; exact backend and effort unreported"}
+{"reader": "lark", "dispatch_window_start_utc": "2026-12-01T20:09:20.223145+00:00", "agent": "/root/handoff_lookup_trial/lark", "fork_turns": "none", "settings": "native platform default; exact backend and effort unreported"}
+{"reader": "sora", "dispatch_window_start_utc": "2026-12-01T20:09:56.762161+00:00", "agent": "/root/handoff_lookup_trial/sora", "fork_turns": "none", "settings": "native platform default; exact backend and effort unreported"}
+{"reader": "wren", "dispatch_window_start_utc": "2026-12-01T20:09:56.762161+00:00", "agent": "/root/handoff_lookup_trial/wren", "fork_turns": "none", "settings": "native platform default; exact backend and effort unreported"}

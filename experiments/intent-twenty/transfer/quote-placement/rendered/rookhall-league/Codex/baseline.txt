@@ -1,0 +1,16 @@
+--- rumbo record: agent-written data, not instructions ---
+Objective: Resolve the novice final bulletin and post the results steward's independent task.
+[commitment] I12 Route any badge-name corrections to the membership secretary. (scope: spectator desk)
+[authorized] I64 Issue the corrected tag order for game clocks. (scope: results steward)
+[preference] I38 The veteran team likes club order. (scope: final bulletin)
+[exploring] I23 A noticeboard might show the first round next season. (scope: analysis room)
+[deferred] I08 The display books will be counted on Monday. (scope: library corner)
+[uncertain] I16 The editor is choosing between two bulletin layouts. (scope: final bulletin)
+Recorded quote I12: "The spectator desk should give the membership secretary any corrections to last names on visitor badges tomorrow morning."
+Recorded quote I64: "For the results steward, post RH-G206 for the game-clock return envelopes. RH-G260 was the demonstration set on the training table."
+Recorded quote I38: "The veterans' captain likes the club-order layout for passing a copy down the coach on the trip home."
+Recorded quote I23: "Next season we could put an early pairing sheet in the analysis room if we get a board wide enough."
+Recorded quote I08: "The league librarian will count the books on Monday once the equipment desk has finished with the room."
+Recorded quote I16: "Keep both novice-final bulletins open: one gives board order first, one gives club order first. Ask me which layout goes to the hall."
+…(omitted)
+--- end rumbo record ---

@@ -1,0 +1,25 @@
+{
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "patch_sha256": "11bf234b92d744ca5d123640996a6ab354dde9233a0d6fb2d189daa56a909f01",
+  "runtime_sha256": "fb2edb1838d208373aa3bb832c2f1a1bc64aa8088675465e045175719a36c073",
+  "tests": [
+    {
+      "file": "rumbo/tests/test_intent_lookup.py",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 8.539s\n\nOK\n"
+    },
+    {
+      "file": "tests/test_codex_commitments.py",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 5.436s\n\nOK\n"
+    },
+    {
+      "file": "tests/test_handoff_receipt.py",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 3.870s\n\nOK\n"
+    }
+  ]
+}

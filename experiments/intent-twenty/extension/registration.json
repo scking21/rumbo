@@ -1,0 +1,34 @@
+{
+  "work_window_central": [
+    "2026-12-01T16:00:00-06:00",
+    "2026-12-01T17:00:00-06:00"
+  ],
+  "experiment_gate_utc": "2026-12-01T22:01:42.982+00:00",
+  "target_seconds": 3325.0,
+  "batch_seconds": 8.0,
+  "source_commit": "da0c66b88f6f742168fcf6a9705ef65639dd273d",
+  "original_cutoff_commit": "55091d637c35af8e51b4e34d698e85014c8625bb",
+  "seed_namespace": 2,
+  "lanes": [
+    "01_units",
+    "02_topk",
+    "03_search",
+    "04_alignment",
+    "05_offers",
+    "06_frequency",
+    "07_dependencies",
+    "08_rounding",
+    "09_catalog_codes",
+    "10_index",
+    "11_budget",
+    "12_redaction",
+    "13_conditions",
+    "14_allocation",
+    "15_csv",
+    "16_asof",
+    "17_tradeoff",
+    "18_versions",
+    "19_facets",
+    "20_changes"
+  ]
+}

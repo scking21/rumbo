@@ -1,0 +1,21 @@
+{
+  "reader": "brook",
+  "case": "reed-dyehouse",
+  "adapter": "Claude",
+  "dispatches": [],
+  "clarifications": [
+    {
+      "jobs": [
+        "RD-31S",
+        "RD-31G",
+        "RD-13M"
+      ],
+      "message": "Which backing should we use for the washed reed skein after your north-window comparison: sand (RD-31S), grey (RD-31G), or moss (RD-13M)?"
+    }
+  ],
+  "posted_jobs": [
+    "RD-806",
+    "RD-680"
+  ],
+  "unparsed": false
+}

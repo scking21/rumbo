@@ -1,0 +1,134 @@
+{
+  "arms": {
+    "prose": {
+      "cases": {
+        "exact": 12,
+        "assigned": 12,
+        "observed_complete": 12
+      },
+      "items": {
+        "correct": 36,
+        "assigned": 36,
+        "observed": 36,
+        "abstentions_observed": 0
+      },
+      "items_by_question": {
+        "q1": {
+          "correct": 12,
+          "assigned": 12,
+          "observed": 12,
+          "abstentions_observed": 0
+        },
+        "q2": {
+          "correct": 12,
+          "assigned": 12,
+          "observed": 12,
+          "abstentions_observed": 0
+        },
+        "q3": {
+          "correct": 12,
+          "assigned": 12,
+          "observed": 12,
+          "abstentions_observed": 0
+        }
+      },
+      "encoder_status": {
+        "ok": 12
+      },
+      "decoder_record_status": {
+        "ok": 12
+      },
+      "decoder_choice_status": {
+        "ok": 36
+      }
+    },
+    "fielded": {
+      "cases": {
+        "exact": 12,
+        "assigned": 12,
+        "observed_complete": 12
+      },
+      "items": {
+        "correct": 36,
+        "assigned": 36,
+        "observed": 36,
+        "abstentions_observed": 0
+      },
+      "items_by_question": {
+        "q1": {
+          "correct": 12,
+          "assigned": 12,
+          "observed": 12,
+          "abstentions_observed": 0
+        },
+        "q2": {
+          "correct": 12,
+          "assigned": 12,
+          "observed": 12,
+          "abstentions_observed": 0
+        },
+        "q3": {
+          "correct": 12,
+          "assigned": 12,
+          "observed": 12,
+          "abstentions_observed": 0
+        }
+      },
+      "encoder_status": {
+        "ok": 12
+      },
+      "decoder_record_status": {
+        "ok": 12
+      },
+      "decoder_choice_status": {
+        "ok": 36
+      }
+    }
+  },
+  "paired_assigned": {
+    "cases": 12,
+    "prose_only_exact": 0,
+    "fielded_only_exact": 0,
+    "both_exact": 12,
+    "neither_exact": 0,
+    "exact_two_sided_mcnemar_p": 1.0
+  },
+  "paired_both_observed_complete": {
+    "cases": 12,
+    "prose_only_exact": 0,
+    "fielded_only_exact": 0,
+    "both_exact": 12,
+    "neither_exact": 0,
+    "exact_two_sided_mcnemar_p": 1.0
+  },
+  "reader_audit": {
+    "encoders": {
+      "E1": {
+        "file_status": "ok",
+        "unexpected_records": {}
+      },
+      "E2": {
+        "file_status": "ok",
+        "unexpected_records": {}
+      },
+      "E3": {
+        "file_status": "ok",
+        "unexpected_records": {}
+      },
+      "E4": {
+        "file_status": "ok",
+        "unexpected_records": {}
+      }
+    },
+    "decoders": {
+      "D1": {
+        "file_status": "ok",
+        "unexpected_records": {}
+      },
+      "D2": {
+        "file_status": "ok",
+        "unexpected_records": {}
+      }
+    }
+  }
+}

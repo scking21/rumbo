@@ -1,0 +1,19 @@
+{
+  "reader": "rill",
+  "case": "night-echo-dome",
+  "adapter": "Claude",
+  "dispatches": [
+    {
+      "jobs": [
+        "NE-C361"
+      ],
+      "message": "Enter NE-C361 for the live school show. Post the white-on-green strips for the large-print welcome folder NE-I18 and the embossed welcome-counter aisle map NE-A34."
+    }
+  ],
+  "clarifications": [],
+  "posted_jobs": [
+    "NE-I18",
+    "NE-A34"
+  ],
+  "unparsed": false
+}

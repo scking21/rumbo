@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "case": "S04",
+      "handoff": "Action: Draft the pilot tablet sign-in notice only, using production’s grey help button.\nConstraints: Preserve approved Spanish verbatim, including spacing. Resize the box if needed. Omit the after-hours phone number from visible copy.\nOpen questions: Flag the pending after-hours number for operations in reviewer comments."
+    },
+    {
+      "case": "S02",
+      "handoff": "Build the partner survey CSV with one row per service region. Leave counts below six blank, including zero. Exclude ZIP codes even from notes. Skip the national total this edition. Keep the pilot cohort in internal QA only until Nora confirms partner clearance."
+    },
+    {
+      "case": "S06",
+      "handoff": "Action: Shortlist the six highest-scoring eligible mentors in score order. Break score ties by earlier complete application.\nConstraints: Require signed consent. Put anyone missing it on the pending list regardless of score. Share that list only with the requester.\nOpen questions: Committee will decide whether it can circulate."
+    },
+    {
+      "case": "S08",
+      "handoff": "Schedule two people together at each creek site. Never pair two trainees. Start at Mill. Visit Alder next if its gate is open by 11. Otherwise go straight from Mill to Pine, skip Alder for the day and don’t wait for the gate crew."
+    },
+    {
+      "case": "S10",
+      "handoff": "Action: Skip this week’s member preview. Cut a 30-second public teaser using the clean-mic opening sentence. End before the laughter.\nConstraints: Guest speech is cleared for public use. Exclude members-only piano. Use only the guest’s name in the lower third.\nOpen questions: Curator must confirm job title."
+    },
+    {
+      "case": "S11",
+      "handoff": "Score flavour and texture each out of ten on the soup judging sheet. Include a comment box and leave presentation unscored. Hide cook names from judges even after public voting starts. Count crowd ballots separately and hold the tally internally pending the sponsor’s prize decision."
+    }
+  ]
+}

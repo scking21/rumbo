@@ -1,0 +1,1368 @@
+{
+  "pin": "33e4da4068c4a71cf58c879240cd188bbf48e7ea",
+  "patch_sha256": "ec6ea3907df5c3fad1fa15838d1d8dedb4b145d7be3c8c303302923244231ee1",
+  "upstream": [
+    {
+      "test_file": "rumbo/tests/test_intent_lookup.py",
+      "rc": 0,
+      "log": ".............\n----------------------------------------------------------------------\nRan 13 tests in 21.484s\n\nOK\n",
+      "wall_ns": 21705656760
+    },
+    {
+      "test_file": "tests/test_codex_commitments.py",
+      "rc": 0,
+      "log": ".............\n----------------------------------------------------------------------\nRan 13 tests in 12.637s\n\nOK\n",
+      "wall_ns": 13013340996
+    },
+    {
+      "test_file": "tests/test_handoff_receipt.py",
+      "rc": 0,
+      "log": "....\n----------------------------------------------------------------------\nRan 4 tests in 10.894s\n\nOK\n",
+      "wall_ns": 11282577309
+    }
+  ],
+  "cases": [
+    {
+      "case": "fresh",
+      "surface": "Claude",
+      "packet": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "A",
+            "status": "authorized",
+            "scope": "matinée",
+            "recorded_quote": "Pack the stage lens for the matinée.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "chain",
+      "surface": "Claude",
+      "packet": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "J",
+            "status": "rejected",
+            "scope": "archive",
+            "recorded_quote": "Leave the crate sealed in the archive.",
+            "user_lines": [
+              4
+            ]
+          }
+        ],
+        "history": [
+          {
+            "id": "G",
+            "replaced_by": [
+              "H"
+            ]
+          },
+          {
+            "id": "H",
+            "replaced_by": [
+              "J"
+            ]
+          }
+        ],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "compete",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "multiple_current_items"
+        ],
+        "evidence": [
+          {
+            "id": "P",
+            "status": "authorized",
+            "scope": "bay 4",
+            "recorded_quote": "Open the hatch for calibration.",
+            "user_lines": [
+              2
+            ]
+          },
+          {
+            "id": "R",
+            "status": "rejected",
+            "scope": "bay 4",
+            "recorded_quote": "Keep the calibration hatch closed.",
+            "user_lines": [
+              3
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "legacy",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "scope_unrecorded"
+        ],
+        "evidence": [
+          {
+            "id": "V",
+            "status": "commitment",
+            "scope": null,
+            "recorded_quote": "Archive the bundle on Wednesday.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "assistant",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "whole_user_turn_unverified"
+        ],
+        "evidence": [
+          {
+            "id": "N",
+            "status": "authorized",
+            "scope": null,
+            "recorded_quote": "Send the full print roster to reception.",
+            "user_lines": []
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "unrecorded",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "matching_user_turn_outside_record"
+        ],
+        "evidence": [
+          {
+            "id": "K",
+            "status": "authorized",
+            "scope": "loading",
+            "recorded_quote": "Leave the parking key in the drawer.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": [
+          {
+            "line": 3,
+            "quote": "Correction: return the parking key to me after unloading."
+          }
+        ]
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "unresolved",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "open_record_status",
+          "wording_needs_context"
+        ],
+        "evidence": [
+          {
+            "id": "M",
+            "status": "uncertain",
+            "scope": "roof",
+            "recorded_quote": "I haven't decided the meter estimate yet.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "wrongscope",
+      "surface": "Claude",
+      "packet": {
+        "action": "no_match",
+        "reasons": [
+          "different_scope"
+        ],
+        "evidence": [],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "false-match",
+      "surface": "Claude",
+      "packet": {
+        "action": "no_match",
+        "reasons": [
+          "no_current_match"
+        ],
+        "evidence": [],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "budget",
+      "surface": "Claude",
+      "packet": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "X",
+            "status": "commitment",
+            "scope": "desk",
+            "user_lines": [
+              2
+            ],
+            "--item": "X",
+            "recorded_quote": "Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Hand the sealed sample to the site custodian on Tuesday."
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "alias-branch",
+      "surface": "Claude",
+      "packet": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "QB",
+            "status": "commitment",
+            "scope": "kiosk",
+            "recorded_quote": "Use the scanner at the kiosk.",
+            "user_lines": [
+              3
+            ]
+          }
+        ],
+        "history": [
+          {
+            "id": "LN-7",
+            "replaced_by": [
+              "QB"
+            ]
+          }
+        ],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "cycle",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "cyclic_replacement"
+        ],
+        "evidence": [],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "detail",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "requested_detail_not_located"
+        ],
+        "evidence": [
+          {
+            "id": "F",
+            "status": "authorized",
+            "scope": "annex",
+            "recorded_quote": "You may unlock the flute cabinet.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "summary-only",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "topic_only_in_summary"
+        ],
+        "evidence": [
+          {
+            "id": "F",
+            "status": "authorized",
+            "scope": "outbound",
+            "recorded_quote": "I'll check with Mira.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "adjacent-correction",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "matching_user_turn_outside_record"
+        ],
+        "evidence": [
+          {
+            "id": "J",
+            "status": "authorized",
+            "scope": null,
+            "recorded_quote": "Send the prop table to the foyer.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": [
+          {
+            "line": 3,
+            "quote": "Scratch that. Leave it where it is."
+          }
+        ]
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "no-time",
+      "surface": "Claude",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "requested_detail_not_located"
+        ],
+        "evidence": [
+          {
+            "id": "J",
+            "status": "authorized",
+            "scope": null,
+            "recorded_quote": "Send the prop table to the foyer.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "fresh",
+      "surface": "Codex",
+      "packet": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "A",
+            "status": "authorized",
+            "scope": "matinée",
+            "recorded_quote": "Pack the stage lens for the matinée.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "chain",
+      "surface": "Codex",
+      "packet": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "J",
+            "status": "rejected",
+            "scope": "archive",
+            "recorded_quote": "Leave the crate sealed in the archive.",
+            "user_lines": [
+              4
+            ]
+          }
+        ],
+        "history": [
+          {
+            "id": "G",
+            "replaced_by": [
+              "H"
+            ]
+          },
+          {
+            "id": "H",
+            "replaced_by": [
+              "J"
+            ]
+          }
+        ],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "compete",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "multiple_current_items"
+        ],
+        "evidence": [
+          {
+            "id": "P",
+            "status": "authorized",
+            "scope": "bay 4",
+            "recorded_quote": "Open the hatch for calibration.",
+            "user_lines": [
+              2
+            ]
+          },
+          {
+            "id": "R",
+            "status": "rejected",
+            "scope": "bay 4",
+            "recorded_quote": "Keep the calibration hatch closed.",
+            "user_lines": [
+              3
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "legacy",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "scope_unrecorded"
+        ],
+        "evidence": [
+          {
+            "id": "V",
+            "status": "commitment",
+            "scope": null,
+            "recorded_quote": "Archive the bundle on Wednesday.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "assistant",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "whole_user_turn_unverified"
+        ],
+        "evidence": [
+          {
+            "id": "N",
+            "status": "authorized",
+            "scope": null,
+            "recorded_quote": "Send the full print roster to reception.",
+            "user_lines": []
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "unrecorded",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "matching_user_turn_outside_record"
+        ],
+        "evidence": [
+          {
+            "id": "K",
+            "status": "authorized",
+            "scope": "loading",
+            "recorded_quote": "Leave the parking key in the drawer.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": [
+          {
+            "line": 3,
+            "quote": "Correction: return the parking key to me after unloading."
+          }
+        ]
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "unresolved",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "open_record_status",
+          "wording_needs_context"
+        ],
+        "evidence": [
+          {
+            "id": "M",
+            "status": "uncertain",
+            "scope": "roof",
+            "recorded_quote": "I haven't decided the meter estimate yet.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "wrongscope",
+      "surface": "Codex",
+      "packet": {
+        "action": "no_match",
+        "reasons": [
+          "different_scope"
+        ],
+        "evidence": [],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "false-match",
+      "surface": "Codex",
+      "packet": {
+        "action": "no_match",
+        "reasons": [
+          "no_current_match"
+        ],
+        "evidence": [],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "budget",
+      "surface": "Codex",
+      "packet": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "X",
+            "status": "commitment",
+            "scope": "desk",
+            "user_lines": [
+              2
+            ],
+            "--item": "X",
+            "recorded_quote": "Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Keep the envelope closed. Hand the sealed sample to the site custodian on Tuesday."
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "alias-branch",
+      "surface": "Codex",
+      "packet": {
+        "action": "report",
+        "reasons": [],
+        "evidence": [
+          {
+            "id": "QB",
+            "status": "commitment",
+            "scope": "kiosk",
+            "recorded_quote": "Use the scanner at the kiosk.",
+            "user_lines": [
+              3
+            ]
+          }
+        ],
+        "history": [
+          {
+            "id": "LN-7",
+            "replaced_by": [
+              "QB"
+            ]
+          }
+        ],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "cycle",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "cyclic_replacement"
+        ],
+        "evidence": [],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "detail",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "requested_detail_not_located"
+        ],
+        "evidence": [
+          {
+            "id": "F",
+            "status": "authorized",
+            "scope": "annex",
+            "recorded_quote": "You may unlock the flute cabinet.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "summary-only",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "topic_only_in_summary"
+        ],
+        "evidence": [
+          {
+            "id": "F",
+            "status": "authorized",
+            "scope": "outbound",
+            "recorded_quote": "I'll check with Mira.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "adjacent-correction",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "matching_user_turn_outside_record"
+        ],
+        "evidence": [
+          {
+            "id": "J",
+            "status": "authorized",
+            "scope": null,
+            "recorded_quote": "Send the prop table to the foyer.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": [
+          {
+            "line": 3,
+            "quote": "Scratch that. Leave it where it is."
+          }
+        ]
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    },
+    {
+      "case": "no-time",
+      "surface": "Codex",
+      "packet": {
+        "action": "review",
+        "reasons": [
+          "requested_detail_not_located"
+        ],
+        "evidence": [
+          {
+            "id": "J",
+            "status": "authorized",
+            "scope": null,
+            "recorded_quote": "Send the prop table to the foyer.",
+            "user_lines": [
+              2
+            ]
+          }
+        ],
+        "history": [],
+        "outside_record": []
+      },
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "handoff": {
+        "rc": 1,
+        "status": "UNTRACKED"
+      }
+    }
+  ],
+  "compatibility": [
+    {
+      "case": "fresh",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "chain",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "compete",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "legacy",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "assistant",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "unrecorded",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "unresolved",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "wrongscope",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "false-match",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "budget",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "alias-branch",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "cycle",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "detail",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "summary-only",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "adjacent-correction",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "no-time",
+      "surface": "Claude",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "surface": "Claude",
+      "diagnostics": [
+        {
+          "name": "missing-source-file",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "no-source-supplied",
+          "rc": 0,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "blank-scope",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "zero-budget",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "unmodified-exact-requires-no-focus",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "missing-focus",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "bad-role",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "size-bound",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        }
+      ]
+    },
+    {
+      "case": "fresh",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "chain",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "compete",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "legacy",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "assistant",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "unrecorded",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "unresolved",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "wrongscope",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "false-match",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "budget",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "alias-branch",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "cycle",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "detail",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "summary-only",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "adjacent-correction",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "case": "no-time",
+      "surface": "Codex",
+      "ordinary_show_question_exact": true
+    },
+    {
+      "surface": "Codex",
+      "diagnostics": [
+        {
+          "name": "missing-source-file",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "no-source-supplied",
+          "rc": 0,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "blank-scope",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "zero-budget",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "unmodified-exact-requires-no-focus",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "missing-focus",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "bad-role",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        },
+        {
+          "name": "size-bound",
+          "rc": 2,
+          "has_expected_diagnostic": true
+        }
+      ]
+    }
+  ]
+}

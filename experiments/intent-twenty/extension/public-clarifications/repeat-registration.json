@@ -1,0 +1,12 @@
+{
+  "time_before_any_repeat_assignment": "2026-12-01T22:25:56+00:00",
+  "sha256": {
+    "artifact/REPEAT.md": "e29aa907830ea7b2cc27de0d9a931575d0b680f4253259625174256a6bd8f0db",
+    "artifact/repeat.py": "79f3cd7d1b136251a637329cd90dfc813d83266b5a150c6aeeff4ef2980fc761",
+    "local/repeat-build/map.json": "6c57cef80d555fc1af9eb40616d4a664e0e7aa6bf78fbc7b2dd5f3416d5af541",
+    "local/repeat-build/packet-0.json": "bb5fa13c65f058f3967b1e220af68aefd1a47f94a4ef03f852b3b6cab8065f42",
+    "local/repeat-build/packet-1.json": "03eaafd7b1e0c98e77bbe8b577971139a694fc0308ad71d9e85c12f64ed2ae68",
+    "local/repeat-build/packet-2.json": "b4e69431448a59f616533db252103e460900ff159adbcba99141e5364f6fe7fe",
+    "local/repeat-build/packet-3.json": "fb4dde66125f92a603728d2f113d5b205919c422cd1ce75ffd1e705fdefced45"
+  }
+}

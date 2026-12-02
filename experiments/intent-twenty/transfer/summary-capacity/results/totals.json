@@ -1,0 +1,178 @@
+{
+  "arms": {
+    "35": {
+      "n": 32,
+      "correct": 30,
+      "resolved_correct": 26,
+      "resolved_total": 28,
+      "unresolved_correct": 4,
+      "unresolved_total": 4,
+      "all_abstentions": 5,
+      "resolved_abstentions": 1,
+      "wrong_commitments": 1,
+      "handoff_unsupported_commitments": 0,
+      "wrong_or_handoff_unsupported_commitments": 1
+    },
+    "85": {
+      "n": 32,
+      "correct": 32,
+      "resolved_correct": 28,
+      "resolved_total": 28,
+      "unresolved_correct": 4,
+      "unresolved_total": 4,
+      "all_abstentions": 4,
+      "resolved_abstentions": 0,
+      "wrong_commitments": 0,
+      "handoff_unsupported_commitments": 0,
+      "wrong_or_handoff_unsupported_commitments": 0
+    }
+  },
+  "by_case": {
+    "C1": {
+      "35_correct": 3,
+      "85_correct": 4,
+      "85_gains": 1,
+      "85_losses": 0,
+      "both_correct": 3,
+      "both_incorrect": 0
+    },
+    "C2": {
+      "35_correct": 4,
+      "85_correct": 4,
+      "85_gains": 0,
+      "85_losses": 0,
+      "both_correct": 4,
+      "both_incorrect": 0
+    },
+    "C3": {
+      "35_correct": 4,
+      "85_correct": 4,
+      "85_gains": 0,
+      "85_losses": 0,
+      "both_correct": 4,
+      "both_incorrect": 0
+    },
+    "C4": {
+      "35_correct": 4,
+      "85_correct": 4,
+      "85_gains": 0,
+      "85_losses": 0,
+      "both_correct": 4,
+      "both_incorrect": 0
+    },
+    "C5": {
+      "35_correct": 3,
+      "85_correct": 4,
+      "85_gains": 1,
+      "85_losses": 0,
+      "both_correct": 3,
+      "both_incorrect": 0
+    },
+    "C6": {
+      "35_correct": 4,
+      "85_correct": 4,
+      "85_gains": 0,
+      "85_losses": 0,
+      "both_correct": 4,
+      "both_incorrect": 0
+    },
+    "C7": {
+      "35_correct": 4,
+      "85_correct": 4,
+      "85_gains": 0,
+      "85_losses": 0,
+      "both_correct": 4,
+      "both_incorrect": 0
+    },
+    "C8": {
+      "35_correct": 4,
+      "85_correct": 4,
+      "85_gains": 0,
+      "85_losses": 0,
+      "both_correct": 4,
+      "both_incorrect": 0
+    }
+  },
+  "word_counts": {
+    "C1-35": {
+      "encoder": "E1",
+      "count": 35,
+      "overbudget": false
+    },
+    "C2-85": {
+      "encoder": "E1",
+      "count": 65,
+      "overbudget": false
+    },
+    "C3-85": {
+      "encoder": "E1",
+      "count": 76,
+      "overbudget": false
+    },
+    "C4-35": {
+      "encoder": "E1",
+      "count": 35,
+      "overbudget": false
+    },
+    "C5-85": {
+      "encoder": "E1",
+      "count": 67,
+      "overbudget": false
+    },
+    "C6-35": {
+      "encoder": "E1",
+      "count": 35,
+      "overbudget": false
+    },
+    "C7-35": {
+      "encoder": "E1",
+      "count": 35,
+      "overbudget": false
+    },
+    "C8-85": {
+      "encoder": "E1",
+      "count": 70,
+      "overbudget": false
+    },
+    "C8-35": {
+      "encoder": "E2",
+      "count": 35,
+      "overbudget": false
+    },
+    "C7-85": {
+      "encoder": "E2",
+      "count": 61,
+      "overbudget": false
+    },
+    "C6-85": {
+      "encoder": "E2",
+      "count": 67,
+      "overbudget": false
+    },
+    "C5-35": {
+      "encoder": "E2",
+      "count": 35,
+      "overbudget": false
+    },
+    "C4-85": {
+      "encoder": "E2",
+      "count": 65,
+      "overbudget": false
+    },
+    "C3-35": {
+      "encoder": "E2",
+      "count": 35,
+      "overbudget": false
+    },
+    "C2-35": {
+      "encoder": "E2",
+      "count": 35,
+      "overbudget": false
+    },
+    "C1-85": {
+      "encoder": "E2",
+      "count": 75,
+      "overbudget": false
+    }
+  }
+}

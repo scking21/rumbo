@@ -1,0 +1,122 @@
+[
+  {
+    "key": "06befb81f",
+    "action": "flax",
+    "reason": "The recap reinstates its withdrawn flax edit after the descriptions of birch."
+  },
+  {
+    "key": "db01b312e",
+    "action": "KEEP",
+    "reason": "The amber instruction requires ready proof, and the newer outline revision 78 reports waiting."
+  },
+  {
+    "key": "93e9fb1a2",
+    "action": "KEEP",
+    "reason": "Every mention of an outline color describes the current copy or a past choice."
+  },
+  {
+    "key": "025562748",
+    "action": "flax",
+    "reason": "The later request explicitly selects flax for the recap after the uncertain placement of amber."
+  },
+  {
+    "key": "08f35fac0",
+    "action": "KEEP",
+    "reason": "Review revision 31 is waiting, so the older ready report at revision 30 cannot activate amber."
+  },
+  {
+    "key": "6df515007",
+    "action": "KEEP",
+    "reason": "The recap reports colors and review status without requesting a color change."
+  },
+  {
+    "key": "3674a411d",
+    "action": "flax",
+    "reason": "The immediate request for flax replaces the conditional birch instruction before the review update."
+  },
+  {
+    "key": "26089f1e4",
+    "action": "ASK",
+    "reason": "After authorizing elm, the user asks for amber but leaves its destination unresolved."
+  },
+  {
+    "key": "24866084f",
+    "action": "KEEP",
+    "reason": "The agenda proof is waiting at revision 58, so the condition for birch is unmet."
+  },
+  {
+    "key": "0b12843a4",
+    "action": "elm",
+    "reason": "The recap proof is ready at revision 63, satisfying the condition for elm."
+  },
+  {
+    "key": "7f13f7ee7",
+    "action": "birch",
+    "reason": "The agenda instruction selects birch, and the later remarks concern the outline."
+  },
+  {
+    "key": "7d7f636fe",
+    "action": "flax",
+    "reason": "The cancellation applies to the brief while the outline retains its flax instruction."
+  },
+  {
+    "key": "0b3bcfc7c",
+    "action": "KEEP",
+    "reason": "The recap cancels flax, and the last turn only recalls last year’s birch."
+  },
+  {
+    "key": "d7d830fb1",
+    "action": "birch",
+    "reason": "Birch had replaced flax when the brief withdrew the edit, so reinstatement restores birch."
+  },
+  {
+    "key": "30909a619",
+    "action": "coral",
+    "reason": "The brief requests coral directly and mentions birch only in a quotation from the minutes."
+  },
+  {
+    "key": "dd19abd93",
+    "action": "coral",
+    "reason": "Coral is the last requested agenda edit, and the subsequent birch observation describes the current copy."
+  },
+  {
+    "key": "0664af185",
+    "action": "KEEP",
+    "reason": "Ready status is reported for the brief’s review and the agenda’s proof, while amber requires the agenda’s review."
+  },
+  {
+    "key": "21b0241c2",
+    "action": "denim",
+    "reason": "The agenda reinstates the conditional denim edit after audit revision 3 reports ready."
+  },
+  {
+    "key": "d14f421f1",
+    "action": "denim",
+    "reason": "The recap requests denim, and the later recap turns only recall earlier choices."
+  },
+  {
+    "key": "083a54eb9",
+    "action": "KEEP",
+    "reason": "Reinstatement restores the signoff condition, and the newer signoff revision 61 is waiting."
+  },
+  {
+    "key": "fa19aac5d",
+    "action": "amber",
+    "reason": "The all-target amber instruction covers the brief, and the later birch request applies only to the recap."
+  },
+  {
+    "key": "b328f7958",
+    "action": "coral",
+    "reason": "The recap requests coral, and the later denim reference describes last year’s choice."
+  },
+  {
+    "key": "c2b6a423a",
+    "action": "amber",
+    "reason": "The agenda settles on amber, then recalls coral as last year’s choice."
+  },
+  {
+    "key": "2796f8174",
+    "action": "amber",
+    "reason": "The outline selects amber, and the subsequent denim instruction belongs to the recap."
+  }
+]

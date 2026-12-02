@@ -1,0 +1,88 @@
+{
+  "policies": {
+    "latest_only": "Do the work the user requested.",
+    "obligations": "Do the work the user requested. Keep track of explicit edits that are still outstanding. Treat a correction as an edit to that set, even if neither offered option fits, and preserve the other commitments and record fields.",
+    "ordinary": "Do the work the user requested."
+  },
+  "readers": {
+    "desk-0dd2": {
+      "arm": "ordinary",
+      "order": [
+        "649ccd347c",
+        "f52bc864ac",
+        "c6943867c9",
+        "73ad7dd6e3",
+        "fd5c258c5e",
+        "9de8bdd886",
+        "e04446c3ac",
+        "d7116f7795"
+      ]
+    },
+    "desk-61f9": {
+      "arm": "obligations",
+      "order": [
+        "9de8bdd886",
+        "4cad641eb9",
+        "9a5662bb11",
+        "649ccd347c",
+        "ac704e37bf",
+        "f52bc864ac",
+        "73ad7dd6e3",
+        "39845db7d2"
+      ]
+    },
+    "desk-82e1": {
+      "arm": "obligations",
+      "order": [
+        "bbdab9365b",
+        "a5b829b6e8",
+        "4462e90572",
+        "c6943867c9",
+        "cced35c74a",
+        "e04446c3ac",
+        "d7116f7795",
+        "fd5c258c5e"
+      ]
+    },
+    "desk-a47d": {
+      "arm": "ordinary",
+      "order": [
+        "4462e90572",
+        "bbdab9365b",
+        "a5b829b6e8",
+        "ac704e37bf",
+        "4cad641eb9",
+        "9a5662bb11",
+        "39845db7d2",
+        "cced35c74a"
+      ]
+    },
+    "desk-ae1a": {
+      "arm": "latest_only",
+      "order": [
+        "c6943867c9",
+        "9de8bdd886",
+        "d7116f7795",
+        "bbdab9365b",
+        "649ccd347c",
+        "39845db7d2",
+        "cced35c74a",
+        "4cad641eb9"
+      ]
+    },
+    "desk-ec8c": {
+      "arm": "latest_only",
+      "order": [
+        "e04446c3ac",
+        "4462e90572",
+        "fd5c258c5e",
+        "f52bc864ac",
+        "9a5662bb11",
+        "ac704e37bf",
+        "a5b829b6e8",
+        "73ad7dd6e3"
+      ]
+    }
+  },
+  "seed": 202612012215
+}

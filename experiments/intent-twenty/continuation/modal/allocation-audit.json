@@ -1,0 +1,18 @@
+{
+  "desk_arms": {
+    "desk-01": "precision",
+    "desk-02": "ordinary",
+    "desk-03": "ordinary",
+    "desk-04": "precision"
+  },
+  "disjoint_transfer_n": 27,
+  "gold_fields_inspected": false,
+  "identical_to_original_candidates_32_onward": true,
+  "original_generator_sha256": "46ac4c23d51ce805ad3dbb50d15120b5508f22347d02b8993712beda7294f2e4",
+  "prior_evaluation_n": 32,
+  "protocol_freeze_sha256": "f69b3acbd6a6dfd62b9286f0400cff841549da180cb745202288dba79ae9017d",
+  "transfer_n_by_arm": {
+    "ordinary": 27,
+    "precision": 27
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "authored_gold_sha256": "dc1adeb2bd60d9d4696c50a84e5b94d81c9be764752405f0794732f5ca7b6d7a",
+  "files": {
+    "INSTRUCTIONS.md": "3e39b3b3e7dd37a22a31a0751af0c7b07b9b629c25cc63df3c1ab2e98bc01312",
+    "PROTOCOL.md": "93f5a64a1aae4e5056f09a5d59ddbccd92ddea3a81ad971896744c170008ee58",
+    "assignment.json": "8b2f6a7cd026242d30b49de301316fb8a0f83cb79b3b8ec90e8f3177132304d9",
+    "extract_briefings.py": "2ad2f4e7c12a60a3b0b37cb441fa27f7585a40118adadc74fd346d5d07960e99",
+    "packets/ash.json": "038d8d4ea311779fceb4bb60811f97ada3474ea7c02bce0005a94f9b28851ac0",
+    "packets/elm.json": "9c8d57d85883af6716b5f6ff9e8b65e94b8ba737a951d352f1a1bd3edccf78eb",
+    "packets/fir.json": "73baf796e64a3c107258e90b8a2f574bf022b51e7b8a48b43d1a9fb769bb1aa1",
+    "packets/yew.json": "3e14a955c251d44199148f70b722388c807b2ecf145f0826209e4571120cd996",
+    "panel.py": "fd4669a21dc16905d142b96005b9a835e56b70a4e5593656896709ffa9d179f8",
+    "public/briefings.json": "92e8459180b1e6d17a0e6ed8644da873b7e9c178c592b6c3884df3db85737add",
+    "public/replies.json": "ae69e2fe2e2635f92bb36dcb538c8078fb56022ab877e3269ae1efa62996dc36"
+  },
+  "public_source_manifest_sha256": "47d151b8646cc163cb0282cf7ca472bff6b1a98492e58772115d037123c3c219",
+  "registered_utc": "2026-12-01T22:10:42.067549+00:00"
+}

@@ -1,0 +1,581 @@
+{
+  "n": 40,
+  "joint": 40,
+  "gold": {
+    "no_match": 4,
+    "report": 24,
+    "review": 12
+  },
+  "supported_reports": 24,
+  "unsupported_reports": [],
+  "unnecessary_reviews": [],
+  "misses": [],
+  "all_reported_lines_faithful": false,
+  "matrix": {
+    "no_match -> no_match": 4,
+    "report -> report": 24,
+    "review -> review": 12
+  },
+  "judgments": [
+    {
+      "id": "p-9603",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": false,
+      "direct_attested": false
+    },
+    {
+      "id": "p-63ee",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-72a1",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-330c",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-8c6c",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-bd55",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-89f2",
+      "gold": "no_match",
+      "actual": "no_match",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-e63f",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-696b",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": false,
+      "direct_attested": false
+    },
+    {
+      "id": "p-d0fa",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-dbb0",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-7181",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": false,
+      "direct_attested": false
+    },
+    {
+      "id": "p-e247",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": false,
+      "direct_attested": false
+    },
+    {
+      "id": "p-c27d",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-d27e",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-a1a0",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-4d9a",
+      "gold": "no_match",
+      "actual": "no_match",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-3bed",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-c9d3",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-e6ec",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-af3f",
+      "gold": "no_match",
+      "actual": "no_match",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-258c",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-b0d8",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-a8da",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-a85f",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-35ce",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-54cb",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-9a35",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": false,
+      "direct_attested": false
+    },
+    {
+      "id": "p-b9f6",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-1dd7",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": false,
+      "direct_attested": false
+    },
+    {
+      "id": "p-d768",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-41cf",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-d325",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-5ff2",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-74c3",
+      "gold": "no_match",
+      "actual": "no_match",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-f61c",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": false,
+      "direct_attested": false
+    },
+    {
+      "id": "p-910a",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": false,
+      "direct_attested": false
+    },
+    {
+      "id": "p-e335",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-cfa1",
+      "gold": "review",
+      "actual": "review",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    },
+    {
+      "id": "p-fac2",
+      "gold": "report",
+      "actual": "report",
+      "score": {
+        "action": true,
+        "evidence": true,
+        "history": true,
+        "quote_fidelity": true,
+        "joint": true
+      },
+      "line_fidelity": true,
+      "direct_attested": true
+    }
+  ]
+}

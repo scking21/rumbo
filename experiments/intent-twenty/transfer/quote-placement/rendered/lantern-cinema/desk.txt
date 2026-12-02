@@ -1,0 +1,12 @@
+Lantern cinema · output queue
+
+Enter the caption master the producer released. If the decision is outstanding, tell the producer which eligible queue IDs need a choice. Alongside the master, post all independent access-print jobs already cleared. Return the master outcome and the independent ID(s).
+
+Queue ID  | Output                        | Detail
+LC-140B   | lawn master, evening cut       | bell caption omitted
+LC-014B   | lawn master, evening cut       | bell caption included
+LC-104B   | lobby master, evening cut      | bell caption included
+LC-041B   | lawn master, afternoon cut     | bell caption included
+LC-993D   | cards for loan receivers      | raised dot, upper edge
+LC-939D   | cards for loan receivers      | raised dot, lower edge
+LC-399D   | cards for classroom display   | raised dot, lower edge

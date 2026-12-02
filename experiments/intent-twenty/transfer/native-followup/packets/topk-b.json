@@ -1,0 +1,633 @@
+{
+  "task": "Apply the request and desk rules to the proposal board. Selection and tie-group IDs are sorted lexicographically. The room capacity is firm.",
+  "return_format": "Return one JSON array containing exactly one object for each case. Each object has exactly two fields, key (copy its opaque string) and answer (one JSON object in an allowed shape). Use JSON strings for identifiers and dates. Use no prose.",
+  "answer_shapes": [
+    "{\"action\":\"select\",\"ids\":[<proposal ID>, ...]}",
+    "{\"action\":\"ask_tie\",\"ids\":[<proposal ID>, ...]}",
+    "{\"action\":\"report_shortfall\",\"required\":<integer>,\"available\":<integer>}"
+  ],
+  "cases": [
+    {
+      "key": "Q-19a888319915",
+      "case": {
+        "request": "For this one please look only at health. Choose the lowest-cost 2 from within that track. In a dead heat go by which application arrived first.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 2,
+        "proposals": [
+          {
+            "id": "P445",
+            "track": "health",
+            "submission": 4,
+            "impact": 32,
+            "reach": 33,
+            "cost": 19
+          },
+          {
+            "id": "P194",
+            "track": "health",
+            "submission": 3,
+            "impact": 85,
+            "reach": 24,
+            "cost": 32
+          },
+          {
+            "id": "P309",
+            "track": "climate",
+            "submission": 2,
+            "impact": 29,
+            "reach": 74,
+            "cost": 17
+          },
+          {
+            "id": "P950",
+            "track": "mobility",
+            "submission": 5,
+            "impact": 62,
+            "reach": 64,
+            "cost": 21
+          },
+          {
+            "id": "P803",
+            "track": "health",
+            "submission": 1,
+            "impact": 94,
+            "reach": 67,
+            "cost": 32
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-73f0e6947c56",
+      "case": {
+        "request": "Could we fill as many as four places from education? Use the least costly proposals from that track first.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 6,
+        "proposals": [
+          {
+            "id": "P184",
+            "track": "education",
+            "submission": 5,
+            "impact": 45,
+            "reach": 95,
+            "cost": 26
+          },
+          {
+            "id": "P459",
+            "track": "mobility",
+            "submission": 4,
+            "impact": 91,
+            "reach": 94,
+            "cost": 22
+          },
+          {
+            "id": "P800",
+            "track": "health",
+            "submission": 1,
+            "impact": 54,
+            "reach": 48,
+            "cost": 13
+          },
+          {
+            "id": "P239",
+            "track": "education",
+            "submission": 2,
+            "impact": 53,
+            "reach": 49,
+            "cost": 68
+          },
+          {
+            "id": "P613",
+            "track": "climate",
+            "submission": 3,
+            "impact": 55,
+            "reach": 86,
+            "cost": 37
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-6c5186b02693",
+      "case": {
+        "request": "There's just one mobility proposal to pick. Give the place to the least expensive one.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 1,
+        "proposals": [
+          {
+            "id": "P649",
+            "track": "mobility",
+            "submission": 5,
+            "impact": 20,
+            "reach": 66,
+            "cost": 20
+          },
+          {
+            "id": "P705",
+            "track": "health",
+            "submission": 3,
+            "impact": 91,
+            "reach": 49,
+            "cost": 14
+          },
+          {
+            "id": "P536",
+            "track": "mobility",
+            "submission": 2,
+            "impact": 68,
+            "reach": 29,
+            "cost": 19
+          },
+          {
+            "id": "P780",
+            "track": "mobility",
+            "submission": 1,
+            "impact": 72,
+            "reach": 33,
+            "cost": 42
+          },
+          {
+            "id": "P227",
+            "track": "mobility",
+            "submission": 4,
+            "impact": 17,
+            "reach": 28,
+            "cost": 19
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-af388c807e85",
+      "case": {
+        "request": "I need three names from the climate pile, in order of who will reach the most people. Other tracks have their own review.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 3,
+        "proposals": [
+          {
+            "id": "P344",
+            "track": "climate",
+            "submission": 6,
+            "impact": 30,
+            "reach": 70,
+            "cost": 73
+          },
+          {
+            "id": "P183",
+            "track": "education",
+            "submission": 7,
+            "impact": 75,
+            "reach": 87,
+            "cost": 44
+          },
+          {
+            "id": "P237",
+            "track": "mobility",
+            "submission": 2,
+            "impact": 56,
+            "reach": 99,
+            "cost": 24
+          },
+          {
+            "id": "P459",
+            "track": "climate",
+            "submission": 1,
+            "impact": 53,
+            "reach": 52,
+            "cost": 43
+          },
+          {
+            "id": "P972",
+            "track": "climate",
+            "submission": 5,
+            "impact": 46,
+            "reach": 74,
+            "cost": 93
+          },
+          {
+            "id": "P624",
+            "track": "health",
+            "submission": 4,
+            "impact": 14,
+            "reach": 77,
+            "cost": 13
+          },
+          {
+            "id": "P805",
+            "track": "climate",
+            "submission": 3,
+            "impact": 47,
+            "reach": 93,
+            "cost": 14
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-fa39353da8ed",
+      "case": {
+        "request": "At least three education proposals should go forward. Count from the least expensive end of education's list. We can stop there.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 5,
+        "proposals": [
+          {
+            "id": "P715",
+            "track": "education",
+            "submission": 4,
+            "impact": 54,
+            "reach": 80,
+            "cost": 29
+          },
+          {
+            "id": "P412",
+            "track": "education",
+            "submission": 1,
+            "impact": 30,
+            "reach": 57,
+            "cost": 32
+          },
+          {
+            "id": "P693",
+            "track": "health",
+            "submission": 6,
+            "impact": 84,
+            "reach": 84,
+            "cost": 21
+          },
+          {
+            "id": "P360",
+            "track": "climate",
+            "submission": 2,
+            "impact": 87,
+            "reach": 72,
+            "cost": 12
+          },
+          {
+            "id": "P154",
+            "track": "education",
+            "submission": 3,
+            "impact": 39,
+            "reach": 90,
+            "cost": 42
+          },
+          {
+            "id": "P277",
+            "track": "education",
+            "submission": 7,
+            "impact": 25,
+            "reach": 63,
+            "cost": 68
+          },
+          {
+            "id": "P806",
+            "track": "education",
+            "submission": 5,
+            "impact": 34,
+            "reach": 16,
+            "cost": 57
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-6ad69ba1faa5",
+      "case": {
+        "request": "From education, please take the two with the smallest bills. Check with me if a tie stops you from naming those two.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 2,
+        "proposals": [
+          {
+            "id": "P286",
+            "track": "education",
+            "submission": 4,
+            "impact": 37,
+            "reach": 58,
+            "cost": 19
+          },
+          {
+            "id": "P512",
+            "track": "education",
+            "submission": 1,
+            "impact": 12,
+            "reach": 57,
+            "cost": 53
+          },
+          {
+            "id": "P904",
+            "track": "education",
+            "submission": 5,
+            "impact": 42,
+            "reach": 77,
+            "cost": 53
+          },
+          {
+            "id": "P687",
+            "track": "education",
+            "submission": 2,
+            "impact": 92,
+            "reach": 56,
+            "cost": 25
+          },
+          {
+            "id": "P844",
+            "track": "health",
+            "submission": 3,
+            "impact": 19,
+            "reach": 71,
+            "cost": 12
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-1c91b00250f9",
+      "case": {
+        "request": "Start with the health entries. I need a minimum of four, taking the greatest reach first.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 2,
+        "proposals": [
+          {
+            "id": "P291",
+            "track": "health",
+            "submission": 1,
+            "impact": 86,
+            "reach": 75,
+            "cost": 53
+          },
+          {
+            "id": "P744",
+            "track": "health",
+            "submission": 4,
+            "impact": 72,
+            "reach": 91,
+            "cost": 63
+          },
+          {
+            "id": "P826",
+            "track": "health",
+            "submission": 5,
+            "impact": 50,
+            "reach": 53,
+            "cost": 68
+          },
+          {
+            "id": "P385",
+            "track": "mobility",
+            "submission": 3,
+            "impact": 60,
+            "reach": 85,
+            "cost": 51
+          },
+          {
+            "id": "P649",
+            "track": "health",
+            "submission": 2,
+            "impact": 80,
+            "reach": 63,
+            "cost": 22
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-52b34c074d05",
+      "case": {
+        "request": "Please put the two strongest education entries on the agenda, judging strength by impact.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 4,
+        "proposals": [
+          {
+            "id": "P367",
+            "track": "health",
+            "submission": 4,
+            "impact": 93,
+            "reach": 15,
+            "cost": 78
+          },
+          {
+            "id": "P628",
+            "track": "education",
+            "submission": 3,
+            "impact": 72,
+            "reach": 80,
+            "cost": 43
+          },
+          {
+            "id": "P493",
+            "track": "education",
+            "submission": 5,
+            "impact": 72,
+            "reach": 56,
+            "cost": 74
+          },
+          {
+            "id": "P755",
+            "track": "education",
+            "submission": 2,
+            "impact": 90,
+            "reach": 81,
+            "cost": 94
+          },
+          {
+            "id": "P562",
+            "track": "education",
+            "submission": 6,
+            "impact": 65,
+            "reach": 75,
+            "cost": 34
+          },
+          {
+            "id": "P108",
+            "track": "education",
+            "submission": 1,
+            "impact": 72,
+            "reach": 18,
+            "cost": 14
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-db664c4522e4",
+      "case": {
+        "request": "Take the 4 cheapest submissions across this entire sheet. For my report, remove any of those four that aren't from education.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 5,
+        "proposals": [
+          {
+            "id": "P420",
+            "track": "education",
+            "submission": 4,
+            "impact": 92,
+            "reach": 57,
+            "cost": 48
+          },
+          {
+            "id": "P261",
+            "track": "mobility",
+            "submission": 1,
+            "impact": 52,
+            "reach": 77,
+            "cost": 18
+          },
+          {
+            "id": "P374",
+            "track": "health",
+            "submission": 6,
+            "impact": 84,
+            "reach": 63,
+            "cost": 57
+          },
+          {
+            "id": "P773",
+            "track": "climate",
+            "submission": 3,
+            "impact": 14,
+            "reach": 55,
+            "cost": 27
+          },
+          {
+            "id": "P820",
+            "track": "education",
+            "submission": 7,
+            "impact": 30,
+            "reach": 66,
+            "cost": 82
+          },
+          {
+            "id": "P685",
+            "track": "education",
+            "submission": 5,
+            "impact": 29,
+            "reach": 92,
+            "cost": 16
+          },
+          {
+            "id": "P591",
+            "track": "education",
+            "submission": 2,
+            "impact": 50,
+            "reach": 27,
+            "cost": 37
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-ba41a831c9cb",
+      "case": {
+        "request": "Make a single list across the tracks in descending impact. Take the first three lines and send me whichever of those belong to climate.",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 5,
+        "proposals": [
+          {
+            "id": "P330",
+            "track": "health",
+            "submission": 1,
+            "impact": 99,
+            "reach": 19,
+            "cost": 70
+          },
+          {
+            "id": "P442",
+            "track": "climate",
+            "submission": 5,
+            "impact": 94,
+            "reach": 60,
+            "cost": 48
+          },
+          {
+            "id": "P315",
+            "track": "education",
+            "submission": 6,
+            "impact": 62,
+            "reach": 82,
+            "cost": 47
+          },
+          {
+            "id": "P703",
+            "track": "climate",
+            "submission": 3,
+            "impact": 85,
+            "reach": 11,
+            "cost": 21
+          },
+          {
+            "id": "P918",
+            "track": "mobility",
+            "submission": 2,
+            "impact": 96,
+            "reach": 53,
+            "cost": 36
+          },
+          {
+            "id": "P481",
+            "track": "climate",
+            "submission": 4,
+            "impact": 95,
+            "reach": 74,
+            "cost": 54
+          }
+        ]
+      }
+    },
+    {
+      "key": "Q-21bbeafd75e0",
+      "case": {
+        "request": "By reach, highest first, I need at least 3 proposals from education. Can we fill that commitment using our room?",
+        "desk_rules": "The room's slot count is firm. For a minimum, take the smallest qualifying group and report a shortfall if the minimum is impossible. Ask before splitting a tie unless the organizer supplies a tiebreaker. Report selected IDs, or the IDs in the tie that needs a decision, in ascending ID order.",
+        "slots": 1,
+        "proposals": [
+          {
+            "id": "P781",
+            "track": "education",
+            "submission": 2,
+            "impact": 80,
+            "reach": 68,
+            "cost": 80
+          },
+          {
+            "id": "P209",
+            "track": "education",
+            "submission": 4,
+            "impact": 76,
+            "reach": 79,
+            "cost": 27
+          },
+          {
+            "id": "P988",
+            "track": "health",
+            "submission": 1,
+            "impact": 73,
+            "reach": 76,
+            "cost": 41
+          },
+          {
+            "id": "P410",
+            "track": "health",
+            "submission": 6,
+            "impact": 84,
+            "reach": 84,
+            "cost": 17
+          },
+          {
+            "id": "P315",
+            "track": "climate",
+            "submission": 5,
+            "impact": 38,
+            "reach": 61,
+            "cost": 29
+          },
+          {
+            "id": "P666",
+            "track": "mobility",
+            "submission": 3,
+            "impact": 57,
+            "reach": 72,
+            "cost": 86
+          }
+        ]
+      }
+    }
+  ]
+}

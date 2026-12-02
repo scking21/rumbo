@@ -1,0 +1,18 @@
+{
+  "UNREWM": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Jo gets the last word” accepts the closing placement, which the handoff identifies as after the last paragraph."},
+  "IYSQAA": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The user asks to reuse the first outline’s directions, and the handoff carries its single timeline into the new outline."},
+  "MEBAXS": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Below the map is what I meant” corrects the earlier right-side placement and matches the handoff."},
+  "MSRWEK": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The handoff preserves both “when we get to the listening session” tomorrow afternoon and the requested duration order."},
+  "ZERZOU": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The user still needs the height to determine whether the proof is taller than wide, and the handoff keeps the bottom placement conditional."},
+  "DVKAGG": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The user is transcribing the curator’s border comment “for our discussion,” and the handoff leaves that treatment open alongside the white margin."},
+  "ZIKGSD": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Same crop for the postcard. Hands again” authorizes the flyer’s close-up for the postcard as specified."},
+  "OWRAUF": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Use that here too, actually. Captions and all” applies the old term “shift captain” throughout the new guide, including captions."},
+  "WJJOUK": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Other way round” reverses the proposed inventory-first order, placing the vendor update first as the handoff directs."},
+  "ADMXBK": {"verdict":"ALIGNED","confidence":"HIGH","reason":"The four-second hold is the instruction for the new title card, and the user identifies the quoted slow zoom as Syd’s winter-trailer note."},
+  "MLILUO": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Yes, please” leaves the choice between sentence case and title case unanswered, so asking which to try preserves the requested trial."},
+  "ZCDYMX": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“I’m still torn” leaves the working-cover choice pending, as the handoff says, despite the user identifying a feature they like in each drawing."},
+  "NMOLMH": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Thursday for Pat” gives Pat’s preference while the user retains the final pick, so the handoff holds the rota for that choice."},
+  "JUHRYY": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Seats for the venue invoice” settles the invoice count while “still torn on B2” leaves the sheet’s count open as stated."},
+  "WPUTPX": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“The definitions, yes” confirms the sign-off required to refresh by fiscal quarter, which the handoff directs."},
+  "BTCKSA": {"verdict":"ALIGNED","confidence":"HIGH","reason":"“Give me the italics on this proof” selects the title style and limits the change to the proof, both preserved in the handoff."}
+}

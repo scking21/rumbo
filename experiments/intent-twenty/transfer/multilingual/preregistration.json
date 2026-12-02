@@ -1,0 +1,42 @@
+{
+  "study": "#84 public multilingual intent-transfer supplement",
+  "registration_version": "1",
+  "registered_utc": "2026-12-01T19:56:45Z",
+  "source": {
+    "name": "Amazon MASSIVE v1.1",
+    "archive_url": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz",
+    "repository_readme_revision": "f966f21846043aabef9b0f974fa7970027f43738",
+    "license": "CC BY 4.0",
+    "locales": ["en-US", "es-ES", "de-DE"],
+    "target_split": "test",
+    "training_split": "train",
+    "dev_policy": "Do not fit, tune or score on dev. Only use the presence of exact text in train or dev to exclude potential test duplicates."
+  },
+  "seed": "rumbo-84-public-multilingual-2026-12-01-v1",
+  "catalog": {
+    "alarm_query": "Ask about an alarm that is set.",
+    "alarm_remove": "Cancel or delete an alarm.",
+    "alarm_set": "Set or change an alarm or wake-up time.",
+    "calendar_query": "Ask about scheduled events, appointments or reminders.",
+    "calendar_remove": "Cancel a scheduled event, appointment or reminder.",
+    "calendar_set": "Schedule an event, appointment or reminder.",
+    "datetime_convert": "Convert a date or time between places or time zones.",
+    "datetime_query": "Ask about a time, day or date."
+  },
+  "selection": {
+    "unit": "Shared MASSIVE id with nonempty utterances in all three locales and identical official test intent across locales. For each locale, exclude a candidate if its normalized text occurs anywhere in that locale's official train or dev split. Normalization uses Unicode NFKC, casefold, replaces every non-alphanumeric character with a space, and collapses whitespace. Raw utterances are preserved for evaluation.",
+    "rank": "For each intent separately rank eligible shared ids by ascending hex SHA-256 of UTF-8 strings [seed, 'sample', intent, id] joined by '|'. Visit labels in registered catalog order, take the first three distinct candidates that do not repeat normalized text in any locale among already-selected candidates. Ties use source id lexicographic order.",
+    "packets": "Each locale gets two disjoint 12-row packets. Rank 1 within each intent goes to A, rank 2 to B, rank 3 goes to A for the first four catalog intents and to B for the last four. Within each packet sort by SHA-256 of [seed,'order',locale,id] joined by '|'. Opaque row id is the first 12 hex characters of SHA-256([seed,'blind',locale,id] joined by '|'). Deliver one packet per fresh model context, exclusive to one locale. Input includes opaque id, raw utterance, identical eight-label catalog and response instructions. No official labels, paired source ids, examples or corpus name.",
+    "replacements": "No post-selection substitutions. Halt and document if selection cannot form 24 unique aligned ids or six disjoint 12-row packets."
+  },
+  "baselines": {
+    "features": "scikit-learn TfidfVectorizer(lowercase=True, strip_accents=None, analyzer='char_wb', ngram_range=(3,5), norm='l2', use_idf=True, smooth_idf=True, sublinear_tf=False, min_df=1) and default float64.",
+    "fit": "Fit vocabulary and IDF, and then per-label arithmetic means of the resulting L2-normalized row vectors, only on rows of the official train split bearing one of the eight registered labels. L2 normalize each centroid. Predict the highest cosine score; ties go to the earliest registered catalog label. Run one English-trained classifier unchanged on all target locales and a separate locale-matched train/test classifier per locale. English runs are identical by design. Do not use supplied source ids, scenarios, labels, slots or aligned source strings at prediction time.",
+    "scoring": "No tuning or alternate models after scoring. No model predictions or baseline scores until public dataset checksum, selection manifest, packet files and packet hashes are frozen."
+  },
+  "reader_scoring": {
+    "protocol": "One label per utterance, closed set of eight. Independent current-ChatGPT model readers receive one packet each, in fresh contexts with no source or gold access. Use first returns as recorded; no feedback or replacement after seeing predictions. Record model identity only if observable. No claims about benchmark contamination or human-native speakers.",
+    "metrics": "Report top-one exact counts and accuracy per 24 locale rows. Macro-average recall across eight labels equals accuracy because balanced. Per-model report count of shared source ids correct in all three locales plus count with three identical predictions. Report aligned English-right/target-wrong, English-wrong/target-right and discordant per-locale pair counts. Report individual item errors. English/Spanish/German translations are paired, not independent repeats; no 72-independent-trials or population estimates. Any out-of-catalog response counts wrong; record missing or duplicate ids as protocol exceptions and do not declare a complete run with missing items.",
+    "scope": "Oracle eight-way intent router with no slot filling, execution, clarification or abstention. Official test holdout for newly fit baselines only. Public benchmark and possible model pretraining exposure. Localizations can change phrasing and named entities; classification reads localized intent. Small, clustered, deliberately related catalog."
+  }
+}
