@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 from pressure import connect, encode, prepare, sha
+from display import summarize
 
 HERE=Path(__file__).resolve().parent
 
@@ -34,6 +35,7 @@ def export(args):
     folder.mkdir(exist_ok=True,parents=True)
     if (folder/'snapshot.json').is_file():
         saved=json.loads((folder/'snapshot.json').read_bytes());assert saved['first']==first
+        install_display(args, folder)
         print(json.dumps(saved));return
     rows=src.execute('select i,payload,chain from result where i>=? order by i',(first,))
     previous=sha(encode(cfg)) if first==0 else json.loads(prior[-1].read_bytes())['end_chain']
@@ -56,7 +58,13 @@ def export(args):
     meta={'first':first,'stop':stop,'n':stop-first,'start_chain':start_chain,'end_chain':previous,'sha256':sha(content),'config':cfg}
     install(folder/name,content)
     install(folder/'snapshot.json',json.dumps(meta,sort_keys=True,indent=2).encode()+b'\n')
+    install_display(args, folder)
     print(json.dumps(meta))
+
+def install_display(args, folder):
+    summary = summarize(args.checkpoints, args.label)
+    install(folder / "display.json", json.dumps(summary, indent=2, sort_keys=True).encode() + b"\n")
+
 def restore(args):
     if (args.out/'pairs.sqlite').exists():raise ValueError('Choose a fresh verification directory')
     args.out.mkdir(parents=True,exist_ok=True)
