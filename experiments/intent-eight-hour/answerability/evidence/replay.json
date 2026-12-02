@@ -1,0 +1,21 @@
+{
+  "byte_identical_outputs": {
+    "eligibility.json": "f975ea41396a1a26425751e2bbab900bb6e3fbefe5c7d58403fce6ce96ad2993",
+    "predictions.json": "2f9906a93f447035378ddd1299f10f5b30da72b6bf6416e7bfc9ba96005a5509",
+    "summary.json": "6c256b97ff8766a004af7b6407d66188da6e1fa5b92d20f4d154e82e56acdb6d"
+  },
+  "measured_second_run": {
+    "initialization_wall_seconds": 2.576234950014623,
+    "rumbo": {
+      "inference_cpu_seconds": 3.8724116400000046,
+      "inference_wall_seconds": 1.943135746056214,
+      "n": 48
+    },
+    "squad2": {
+      "inference_cpu_seconds": 138.52626474099998,
+      "inference_wall_seconds": 70.82936798877199,
+      "n": 384
+    }
+  },
+  "reexecuted_model_inputs": 432
+}
