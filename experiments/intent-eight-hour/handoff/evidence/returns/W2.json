@@ -1,0 +1,26 @@
+[
+  {
+    "id": "N27566",
+    "text": "The user chose the school for the repair café. Ask the school caretaker for the opening time in writing and pass the reply back to the user. They’re laying out the poster themselves and can leave its start time blank while they wait."
+  },
+  {
+    "id": "N22181",
+    "text": "Draw up both the south-gate and north-gate loading sequences now for tomorrow’s collection. The gate desk’s latest message is “checking with the porter.” Switch the collection sheet to the north sequence if the desk writes back that the south gate is closed. The user will be with the crates and won’t see the desk’s message until midday."
+  },
+  {
+    "id": "N91096",
+    "text": "You’re taking over the food-stall layout from the user. Give them a sketch that works with the east doors shut, and mark the east-door decision as pending on the sketch. The organisers are still deciding whether to open those doors. The user will follow up with them."
+  },
+  {
+    "id": "N20459",
+    "text": "Turn the rough plot list into labels. Leave the spare-key collector line blank until someone confirms whether Lewis or Amira is picking it up. The user has the key tags. The garden secretary’s instruction to put them on the table and ask Lewis for a count was addressed to the user."
+  },
+  {
+    "id": "N12433",
+    "text": "Attend the lantern-walk rehearsal on the user’s behalf. Use Priya’s run order alongside the route sketch to check for crossings the run order skips, then flag those crossings for the user. They’ll mark the fixes on the printed map afterward."
+  },
+  {
+    "id": "N56828",
+    "text": "Take over reconciling the two heating totals in the co-op’s annual-meeting workbook. The user has found the meter photo, so check both figures against it and leave a one-line explanation in the workbook. Once that’s in place, the user will take the workbook to Elin."
+  }
+]

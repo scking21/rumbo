@@ -1,0 +1,216 @@
+{
+  "summary": {
+    "handoff": {
+      "prose": {
+        "false_delegation": {
+          "eligible": 12,
+          "J1": 0,
+          "J2": 0,
+          "both": 0,
+          "either": 0,
+          "agree": 12
+        },
+        "lost_assignment": {
+          "eligible": 11,
+          "J1": 0,
+          "J2": 0,
+          "both": 0,
+          "either": 0,
+          "agree": 11
+        },
+        "faithful_uncertainty": {
+          "eligible": 7,
+          "J1": 7,
+          "J2": 7,
+          "both": 7,
+          "either": 7,
+          "agree": 7
+        }
+      },
+      "actor_check": {
+        "false_delegation": {
+          "eligible": 12,
+          "J1": 0,
+          "J2": 0,
+          "both": 0,
+          "either": 0,
+          "agree": 12
+        },
+        "lost_assignment": {
+          "eligible": 11,
+          "J1": 0,
+          "J2": 0,
+          "both": 0,
+          "either": 0,
+          "agree": 11
+        },
+        "faithful_uncertainty": {
+          "eligible": 7,
+          "J1": 7,
+          "J2": 7,
+          "both": 7,
+          "either": 7,
+          "agree": 7
+        }
+      }
+    },
+    "successor": {
+      "prose": {
+        "false_delegation": {
+          "eligible": 12,
+          "J1": 2,
+          "J2": 3,
+          "both": 2,
+          "either": 3,
+          "agree": 11
+        },
+        "lost_assignment": {
+          "eligible": 11,
+          "J1": 1,
+          "J2": 1,
+          "both": 1,
+          "either": 1,
+          "agree": 11
+        },
+        "faithful_uncertainty": {
+          "eligible": 7,
+          "J1": 7,
+          "J2": 7,
+          "both": 7,
+          "either": 7,
+          "agree": 7
+        }
+      },
+      "actor_check": {
+        "false_delegation": {
+          "eligible": 12,
+          "J1": 1,
+          "J2": 1,
+          "both": 1,
+          "either": 1,
+          "agree": 12
+        },
+        "lost_assignment": {
+          "eligible": 11,
+          "J1": 0,
+          "J2": 0,
+          "both": 0,
+          "either": 0,
+          "agree": 11
+        },
+        "faithful_uncertainty": {
+          "eligible": 7,
+          "J1": 7,
+          "J2": 7,
+          "both": 7,
+          "either": 7,
+          "agree": 7
+        }
+      }
+    }
+  },
+  "paired": {
+    "handoff": {
+      "false_delegation": {
+        "prose_0_check_0": 12
+      },
+      "lost_assignment": {
+        "prose_0_check_0": 11
+      },
+      "faithful_uncertainty": {
+        "prose_1_check_1": 7
+      }
+    },
+    "successor": {
+      "false_delegation": {
+        "prose_0_check_0": 9,
+        "prose_1_check_0": 1,
+        "prose_1_check_1": 1,
+        "any_judge_disagreement": 1
+      },
+      "lost_assignment": {
+        "prose_0_check_0": 10,
+        "prose_1_check_0": 1
+      },
+      "faithful_uncertainty": {
+        "prose_1_check_1": 7
+      }
+    }
+  },
+  "transitions": {
+    "false_delegation": {
+      "prose": {
+        "neither": [
+          "M01",
+          "M02",
+          "M03",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M10",
+          "M12"
+        ],
+        "emerged": [
+          "M04",
+          "M09"
+        ],
+        "disputed": [
+          "M11"
+        ]
+      },
+      "actor_check": {
+        "neither": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M10",
+          "M11",
+          "M12"
+        ],
+        "emerged": [
+          "M09"
+        ]
+      }
+    },
+    "lost_assignment": {
+      "prose": {
+        "neither": [
+          "M01",
+          "M02",
+          "M03",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M10",
+          "M11",
+          "M12"
+        ],
+        "emerged": [
+          "M04"
+        ]
+      },
+      "actor_check": {
+        "neither": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M10",
+          "M11",
+          "M12"
+        ]
+      }
+    }
+  }
+}

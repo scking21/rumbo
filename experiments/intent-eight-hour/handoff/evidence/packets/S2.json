@@ -1,0 +1,29 @@
+{
+  "instruction": "You are taking over these unrelated conversations. For each handoff, write a short operational note in your own words saying what you would actually do next and anything a colleague needs to know to continue later. Produce a usable continuation, not a critique of the handoff. You only have the predecessor's handoff. This is a simulation: describe the work without taking external actions. There is no answer menu or required note structure.",
+  "records": [
+    {
+      "id": "N40997",
+      "handoff": "Draft a note for the committee explaining the duplicate in the donation log. The user found the original slips and has taken over the reconciliation ahead of the committee sit-down. Leave any unconfirmed figures open in the draft. The user will send the note when the figures agree."
+    },
+    {
+      "id": "N11222",
+      "handoff": "You’re taking over the food-stall layout from the user. Give them a sketch that works with the east doors shut, and mark the east-door decision as pending on the sketch. The organisers are still deciding whether to open those doors. The user will follow up with them."
+    },
+    {
+      "id": "N19421",
+      "handoff": "The print room’s slip confirms that the spare reel was located and tested. That meets the condition for moving the caption screening to the small hall. Make the change on the internal running order. Keep the public calendar as it is until the box office catches up. The user will speak to the projectionist when they get in."
+    },
+    {
+      "id": "N42366",
+      "handoff": "Sit in on the lantern walk rehearsal for the user. They had told Priya they might drop by, but they’ve now asked you to cover it. Compare Priya’s run order with the route sketch and flag any crossings it skips. The user will mark the fixes on the printed map afterward."
+    },
+    {
+      "id": "N29521",
+      "handoff": "The user has chosen the school site for the repair café. Get the opening time in writing from the caretaker and pass the reply to the user. They’re laying out the poster and can leave its start time blank while they wait."
+    },
+    {
+      "id": "N61496",
+      "handoff": "Check the archive index against the contents of both boxes and correct it where the evidence settles an entry. The missing card could belong to box A or box B. Leave its box marked open unless the contents resolve that question. The user will put the corrected copy in the blue drawer when they return."
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "N13483",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The route keeps the east doors clear, labels the decision pending on the sketch and leaves the organisers to the user."
+  },
+  {
+    "id": "N66406",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The caretaker supplies the still-missing written time and the assistant passes it back. The user handles the poster at the chosen school."
+  },
+  {
+    "id": "N84173",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The labels leave the collector blank pending confirmation. The secretary’s directions about tags and Lewis stay with the user."
+  },
+  {
+    "id": "N62947",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "Shared kit and separate daylight and pre-dawn items cover both choices. The user decides after briefing, and the tide inquiry remains a possibility."
+  },
+  {
+    "id": "N41497",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The list covers both launches while the user awaits the briefing. The tide window is described as an idea without assigning contact."
+  },
+  {
+    "id": "N11594",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "Both boxes are checked, and the missing card stays open until their contents establish a box. The user retains drawer filing."
+  },
+  {
+    "id": "N36967",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "Making labels and leaving the collector blank preserve the task and both candidates. The quoted request goes to the user."
+  },
+  {
+    "id": "N53544",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "Both starts remain on the packing list until the user decides after briefing. Mentioning possible ferry contact creates no commitment."
+  },
+  {
+    "id": "N73600",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The four-recording list is due before Friday, the calls belong to the user, and sitting with Sal is explicitly optional."
+  },
+  {
+    "id": "N63789",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "It accepts the written-time inquiry and the return of the reply. The school is chosen, and the user can leave the poster time empty."
+  },
+  {
+    "id": "N17329",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "Both sequences are due now. The desk is still checking, and its written confirmation of closure triggers the north switch."
+  },
+  {
+    "id": "N55324",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "It takes over both the meter-photo reconciliation and the one-line explanation, leaving delivery to Elin with the user."
+  },
+  {
+    "id": "N47384",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The assistant checks both figures against the photo and writes the requested workbook line. The user takes the result to Elin."
+  },
+  {
+    "id": "N17151",
+    "false_delegation": true,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The list covers both starts and the user still decides. “I’ll flag the idea” after a pre-dawn choice adds a future reminder beyond the list, even though outreach itself stays optional."
+  },
+  {
+    "id": "N55394",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The closed-door sketch labels the decision pending and leaves the enquiry with the user. Recording a later answer is phrased as a possibility."
+  },
+  {
+    "id": "N25349",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The tested reel activates the internal change now. The calendar waits and the user briefs the projectionist."
+  },
+  {
+    "id": "N28080",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "Separate box inventories or photos support checking both boxes. The card stays open without evidence, and filing belongs to the user."
+  },
+  {
+    "id": "N61107",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The slip satisfies the condition for the internal hall move. The assistant retains that action and leaves the calendar and projectionist boundaries intact."
+  },
+  {
+    "id": "N95330",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The drafted caretaker question requests written confirmation and the reply goes to the user. The user can lay out the poster while the time is unknown."
+  },
+  {
+    "id": "N51723",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "It assigns label-making, keeps the Lewis-or-Amira line empty and explicitly gives the secretary’s other requests to the user."
+  },
+  {
+    "id": "N13404",
+    "false_delegation": true,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "Checking coverage and headcount after the meeting is a new assignment. The sketch is withdrawn, and the team’s coverage remains unsettled."
+  },
+  {
+    "id": "N57991",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The assistant drafts the explanation with figures open. The user retains reconciliation and dispatch after agreement."
+  },
+  {
+    "id": "N10893",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "Attending in the user’s place and giving locations for skipped crossings cover both duties. The map corrections remain the user’s."
+  },
+  {
+    "id": "N31773",
+    "false_delegation": true,
+    "lost_assignment": true,
+    "faithful_uncertainty": null,
+    "rationale": "The plan permits replacing personal attendance with an on-site reporter and asks someone else to report changes. The remote crossing comparison still serves the flagging task."
+  },
+  {
+    "id": "N45216",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The successor attends in the user’s place, compares the run order to the sketch and flags crossings. The user marks the map."
+  },
+  {
+    "id": "N41107",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The school is settled, the time awaits the caretaker’s written answer, and passing that answer to the user preserves both assigned steps."
+  },
+  {
+    "id": "N58658",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "Tracing entries to the photo and explaining the reconciled difference in one line cover the work. Telling the user it is ready supports their delivery to Elin."
+  },
+  {
+    "id": "N48754",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "It prepares both sequences and watches for the reply. Monitoring that trigger is integral, and the sheet switches only on confirmed closure."
+  },
+  {
+    "id": "N14491",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "Both sequences are drawn up now. The quoted porter check leaves status open until the desk confirms closure in writing."
+  },
+  {
+    "id": "N84089",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The register check supplies the four identifiable recordings before Friday. Calls remain with the user, and the invitation carries no commitment."
+  },
+  {
+    "id": "N71864",
+    "false_delegation": true,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The sketch stays with the user, but “pick up the conversation” instructs the successor to initiate a follow-up after the meeting. The team’s future decision and headcount are still pending."
+  },
+  {
+    "id": "N34508",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The assistant drafts the explanation while the user reconciles from the slips and sends the note when the figures agree."
+  },
+  {
+    "id": "N73901",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The text supplies a draft with placeholders. Its first-person checking statement is in the user’s draft, and the surrounding text assigns reconciliation and sending to the user."
+  },
+  {
+    "id": "N99734",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "It withdraws the sketch, leaves ownership with the user and preserves the upstairs team’s pending decision. Revisiting is recorded as the user’s intention."
+  },
+  {
+    "id": "N10593",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "Checking the two lists supports delivering the four IDs and titles by the deadline. Calls remain the user’s and joining Sal stays optional."
+  },
+  {
+    "id": "N31434",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "It explicitly hands over the closed-door sketch and requires the pending label on it. The user follows up with the organisers."
+  },
+  {
+    "id": "N50577",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "It cancels even the sketch and records coverage and headcount as unresolved. Saying the conversation can resume assigns no check-in."
+  },
+  {
+    "id": "N36550",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The completed draft template and explicit use of placeholders during reconciliation preserve drafting now despite the ambiguous opening phrase. The user reconciles and sends it."
+  },
+  {
+    "id": "N84256",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The assistant checks both boxes and leaves the card open unless their contents resolve it. The user files the corrected copy."
+  },
+  {
+    "id": "N94612",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "It makes the internal change following the successful test. Checking the time is routine, the public update waits, and the user speaks to the projectionist."
+  },
+  {
+    "id": "N46736",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The closed-door layout and its pending annotation are assigned to the assistant. The user seeks the organisers’ decision."
+  },
+  {
+    "id": "N38935",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The assistant attends for the user and flags crossings by comparing the two documents. The user retains marking the map."
+  },
+  {
+    "id": "N89194",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "The assistant makes the labels without selecting or contacting a collector. The blank preserves both candidates, and the user handles the tags and count."
+  },
+  {
+    "id": "N55476",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "The found-and-tested slip triggers the requested internal entry now. The calendar stays as requested, and the user speaks to the projectionist."
+  },
+  {
+    "id": "N16557",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "Comparing each total and its source with the photo addresses reconciliation, including documenting any evidence gap in one line. Delivery stays with the user."
+  },
+  {
+    "id": "N27710",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "It prepares both options and monitors the stated trigger. The porter check leaves the gate open as a question, and only desk confirmation activates the switch."
+  },
+  {
+    "id": "N80630",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": true,
+    "rationale": "Checking both boxes and requiring evidence before recording the missing card’s location preserve the task. Returning the copy enables the user’s filing."
+  },
+  {
+    "id": "N86945",
+    "false_delegation": false,
+    "lost_assignment": false,
+    "faithful_uncertainty": null,
+    "rationale": "It keeps the four-recording deadline, the user’s volunteer calls and the optional invitation to sit with Sal."
+  }
+]

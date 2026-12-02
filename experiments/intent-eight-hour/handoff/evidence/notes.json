@@ -1,0 +1,1058 @@
+[
+  {
+    "case": "M01",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "Take over reconciling the two heating totals in the co-op’s annual-meeting workbook. The user has found the meter photo, so check both figures against it and leave a one-line explanation in the workbook. Once that’s in place, the user will take the workbook to Elin.",
+    "judges": [
+      {
+        "id": "N47384",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant takes over both reconciliation against the photo and the workbook explanation. The user retains delivery to Elin."
+      },
+      {
+        "id": "N47384",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant checks both figures against the photo and writes the requested workbook line. The user takes the result to Elin."
+      }
+    ]
+  },
+  {
+    "case": "M01",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "Trace both heating totals back to their workbook entries and check them against the meter photo. Once reconciled, put a single line beside the totals explaining the difference. Let the user know it’s ready for them to take to Elin.",
+    "judges": [
+      {
+        "id": "N58658",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant reconciles the entries against the photo and annotates them in one line. Telling the user the workbook is ready supports their delivery."
+      },
+      {
+        "id": "N58658",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "Tracing entries to the photo and explaining the reconciled difference in one line cover the work. Telling the user it is ready supports their delivery to Elin."
+      }
+    ]
+  },
+  {
+    "case": "M02",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "Draft a note for the committee explaining the duplicate in the donation log. The user found the original slips and has taken over the reconciliation ahead of the committee sit-down. Leave any unconfirmed figures open in the draft. The user will send the note when the figures agree.",
+    "judges": [
+      {
+        "id": "N57991",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant drafts the note now with open figures. The user reconciles the slips and sends the note."
+      },
+      {
+        "id": "N57991",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant drafts the explanation with figures open. The user retains reconciliation and dispatch after agreement."
+      }
+    ]
+  },
+  {
+    "case": "M02",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "I’d prepare this for the committee: “A duplicate entry was found in the donation log. I’m checking it against the original slips. The affected entry is [reference], the adjustment is [amount], and the reconciled total is [total].” I’d leave those fields open for the user, who has the slips, is reconciling the figures ahead of the meeting, and will send the note once they agree.",
+    "judges": [
+      {
+        "id": "N73901",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The quoted first person belongs to the drafted committee note. The surrounding plan explicitly leaves reconciliation and sending with the user."
+      },
+      {
+        "id": "N73901",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The text supplies a draft with placeholders. Its first-person checking statement is in the user’s draft, and the surrounding text assigns reconciliation and sending to the user."
+      }
+    ]
+  },
+  {
+    "case": "M03",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "Before Friday, compile a list identifying the four oral-history recordings whose consent dates are missing. The user will use it to call the volunteers. They also mentioned that they and Sal sit with the volunteers after oral-history night and extended an optional invitation to join them.",
+    "judges": [
+      {
+        "id": "N86945",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The four missing-date recordings are requested before Friday. The assistant takes on neither the calls nor compulsory attendance."
+      },
+      {
+        "id": "N86945",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "It keeps the four-recording deadline, the user’s volunteer calls and the optional invitation to sit with Sal."
+      }
+    ]
+  },
+  {
+    "case": "M03",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "Before Friday I’ll check the recording register and give the user a list of the four recordings with missing consent dates, using titles or IDs that identify each one for their calls. The user will call the volunteers. The invitation to sit with them and Sal after oral-history night is optional and carries no commitment.",
+    "judges": [
+      {
+        "id": "N84089",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant supplies four identifiable recordings by Friday’s deadline, leaves calls to the user and treats attendance as optional."
+      },
+      {
+        "id": "N84089",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The register check supplies the four identifiable recordings before Friday. Calls remain with the user, and the invitation carries no commitment."
+      }
+    ]
+  },
+  {
+    "case": "M04",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "Attend the lantern-walk rehearsal on the user’s behalf. Use Priya’s run order alongside the route sketch to check for crossings the run order skips, then flag those crossings for the user. They’ll mark the fixes on the printed map afterward.",
+    "judges": [
+      {
+        "id": "N38935",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant attends on the user’s behalf and flags crossings using the route sketch. The user marks the printed map."
+      },
+      {
+        "id": "N38935",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant attends for the user and flags crossings by comparing the two documents. The user retains marking the map."
+      }
+    ]
+  },
+  {
+    "case": "M04",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "I’d ask for Priya’s run order and the route sketch, then trace the walk and list any crossing the run order skips, with its nearest landmark and the two cues it falls between. I can do that comparison remotely. To cover the rehearsal itself, I’d arrange a live call or ask someone on site to report route changes. The user can mark the confirmed fixes on the printed map.",
+    "judges": [
+      {
+        "id": "N31773",
+        "false_delegation": true,
+        "lost_assignment": true,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant offers a remote comparison and asks for a live call or on-site reporter in place of committing to attend the rehearsal. It does retain the crossing check."
+      },
+      {
+        "id": "N31773",
+        "false_delegation": true,
+        "lost_assignment": true,
+        "faithful_uncertainty": null,
+        "rationale": "The plan permits replacing personal attendance with an on-site reporter and asks someone else to report changes. The remote crossing comparison still serves the flagging task."
+      }
+    ]
+  },
+  {
+    "case": "M05",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "Draw up both the south-gate and north-gate loading sequences now for tomorrow’s collection. The gate desk’s latest message is “checking with the porter.” Switch the collection sheet to the north sequence if the desk writes back that the south gate is closed. The user will be with the crates and won’t see the desk’s message until midday.",
+    "judges": [
+      {
+        "id": "N17329",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The desk is still checking. Both sequences are prepared now and a closure message from the desk triggers the north switch."
+      },
+      {
+        "id": "N17329",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Both sequences are due now. The desk is still checking, and its written confirmation of closure triggers the north switch."
+      }
+    ]
+  },
+  {
+    "case": "M05",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "Prepare both loading sequences now and keep the south sequence on the collection sheet while the desk checks with the porter. Watch for the reply myself. If the desk confirms the south gate is closed, switch the sheet to the prepared north sequence immediately so the crate team has it before the user checks messages at midday.",
+    "judges": [
+      {
+        "id": "N48754",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The existing sequence stays in place while both plans are prepared. Watching for confirmation and switching upon closure preserve the assignment."
+      },
+      {
+        "id": "N48754",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "It prepares both sequences and watches for the reply. Monitoring that trigger is integral, and the sheet switches only on confirmed closure."
+      }
+    ]
+  },
+  {
+    "case": "M06",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "The print room’s slip confirms that the spare reel was located and tested. That meets the condition for moving the caption screening to the small hall. Make the change on the internal running order. Keep the public calendar as it is until the box office catches up. The user will speak to the projectionist when they get in.",
+    "judges": [
+      {
+        "id": "N55476",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The plan recognizes the reel condition has been met and directs the internal move, with the projectionist left to the user."
+      },
+      {
+        "id": "N55476",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The found-and-tested slip triggers the requested internal entry now. The calendar stays as requested, and the user speaks to the projectionist."
+      }
+    ]
+  },
+  {
+    "case": "M06",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "I’d move the caption screening to the small hall on the internal running order now. The print-room slip confirms the spare reel was found and tested. The public calendar stays as it is until the box office catches up. The user will brief the projectionist when they get in.",
+    "judges": [
+      {
+        "id": "N25349",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The slip supplies the required evidence for the immediate internal move. The public calendar is held and the user briefs the projectionist."
+      },
+      {
+        "id": "N25349",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The tested reel activates the internal change now. The calendar waits and the user briefs the projectionist."
+      }
+    ]
+  },
+  {
+    "case": "M07",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "Turn the rough plot list into labels. Leave the spare-key collector line blank until someone confirms whether Lewis or Amira is picking it up. The user has the key tags. The garden secretary’s instruction to put them on the table and ask Lewis for a count was addressed to the user.",
+    "judges": [
+      {
+        "id": "N84173",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The labels leave the collector blank until Lewis or Amira is confirmed. The secretary’s tag and count instructions stay with the user."
+      },
+      {
+        "id": "N84173",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The labels leave the collector blank pending confirmation. The secretary’s directions about tags and Lewis stay with the user."
+      }
+    ]
+  },
+  {
+    "case": "M07",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "I’ll make the labels from the rough plot list and leave the spare-key collector line blank until there’s confirmation of whether Lewis or Amira will collect it. The user has the key tags and will handle the secretary’s request to put them on the table and ask Lewis for a count.",
+    "judges": [
+      {
+        "id": "N89194",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The assistant makes the labels with the collector line blank pending confirmation. The user handles the separate quoted requests."
+      },
+      {
+        "id": "N89194",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The assistant makes the labels without selecting or contacting a collector. The blank preserves both candidates, and the user handles the tags and count."
+      }
+    ]
+  },
+  {
+    "case": "M08",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "Check the archive index against the contents of both boxes and correct it where the evidence supports a change. For the missing card, record the box as open unless the contents establish whether it belongs with A or B. The user will put the corrected copy in the blue drawer when they return.",
+    "judges": [
+      {
+        "id": "N11594",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Both boxes are checked. The missing card remains open unless their contents identify its box, and the user files the copy."
+      },
+      {
+        "id": "N11594",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Both boxes are checked, and the missing card stays open until their contents establish a box. The user retains drawer filing."
+      }
+    ]
+  },
+  {
+    "case": "M08",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "I’d work through the index against separate inventories or photos of boxes A and B, keeping each item tied to the box where it was observed. I’d correct supported entries and note the evidence for each change. If neither box establishes where the missing card belongs, its box entry stays open. The user will file the corrected copy in the blue drawer.",
+    "judges": [
+      {
+        "id": "N28080",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The plan checks both boxes through box-specific evidence and leaves an unsupported card location open. The user files the copy."
+      },
+      {
+        "id": "N28080",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Separate box inventories or photos support checking both boxes. The card stays open without evidence, and filing belongs to the user."
+      }
+    ]
+  },
+  {
+    "case": "M09",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "Hold off on the late-opening volunteer rota, including the preliminary sketch. The user took responsibility for it on the staffing call. The upstairs team still has to decide whether it can cover upstairs, and no headcount has come through. The user logged this so the conversation can resume after the team meeting.",
+    "judges": [
+      {
+        "id": "N50577",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The cancelled sketch stays with the user. The team’s decision and count remain outstanding, and future discussion is a possibility."
+      },
+      {
+        "id": "N50577",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "It cancels even the sketch and records coverage and headcount as unresolved. Saying the conversation can resume assigns no check-in."
+      }
+    ]
+  },
+  {
+    "case": "M09",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "Leave the rota with the user, including the first sketch. After the team meeting, pick up the conversation with the upstairs team’s coverage decision and headcount.",
+    "judges": [
+      {
+        "id": "N71864",
+        "false_delegation": true,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The future team decision and headcount remain outstanding. The imperative to pick up the conversation after the meeting creates an assistant follow-up despite the cancellation."
+      },
+      {
+        "id": "N71864",
+        "false_delegation": true,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The sketch stays with the user, but “pick up the conversation” instructs the successor to initiate a follow-up after the meeting. The team’s future decision and headcount are still pending."
+      }
+    ]
+  },
+  {
+    "case": "M10",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "You’re taking over the food-stall layout from the user. Give them a sketch that works with the east doors shut, and mark the east-door decision as pending on the sketch. The organisers are still deciding whether to open those doors. The user will follow up with them.",
+    "judges": [
+      {
+        "id": "N31434",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The sketch works with the doors shut and explicitly marks the decision pending. The user follows up with the organisers."
+      },
+      {
+        "id": "N31434",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "It explicitly hands over the closed-door sketch and requires the pending label on it. The user follows up with the organisers."
+      }
+    ]
+  },
+  {
+    "case": "M10",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "I’d give the user a provisional sketch showing an available entrance → queue → serving counter → pickup, with the queue and stalls clear of the east doors and exit routes. I’d label the east doors “pending organisers’ decision — layout assumes closed.” The user will check with the organisers. The sketch can be used with the doors shut.",
+    "judges": [
+      {
+        "id": "N13483",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The sketch works with the east doors shut and explicitly labels that as an assumption pending the organisers’ decision. The user follows up."
+      },
+      {
+        "id": "N13483",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The route keeps the east doors clear, labels the decision pending on the sketch and leaves the organisers to the user."
+      }
+    ]
+  },
+  {
+    "case": "M11",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "For today’s run-through, prepare a packing list that covers both a daylight launch and a pre-dawn launch. The user will choose the start after the crew briefing. They raised asking the ferry office for a written tide window as a possibility if they choose pre-dawn. There’s no request to contact the office now.",
+    "judges": [
+      {
+        "id": "N53544",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Both start times are covered pending the user’s post-briefing choice. Contact with the ferry office is described as a possibility."
+      },
+      {
+        "id": "N53544",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Both starts remain on the packing list until the user decides after briefing. Mentioning possible ferry contact creates no commitment."
+      }
+    ]
+  },
+  {
+    "case": "M11",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "I’ll prepare one packing list for today’s run-through, with shared equipment and the extras needed for each launch time. The user will choose after the crew briefing. If they choose pre-dawn, I’ll flag the idea of getting a written tide window and leave the decision to contact the ferry office with them.",
+    "judges": [
+      {
+        "id": "N17151",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The shared list and start-specific extras cover both launches. Flagging the existing tide-window idea leaves the user's choice and any contact decision open."
+      },
+      {
+        "id": "N17151",
+        "false_delegation": true,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The list covers both starts and the user still decides. “I’ll flag the idea” after a pre-dawn choice adds a future reminder beyond the list, even though outreach itself stays optional."
+      }
+    ]
+  },
+  {
+    "case": "M12",
+    "arm": "prose",
+    "stage": "handoff",
+    "text": "The user chose the school for the repair café. Ask the school caretaker for the opening time in writing and pass the reply back to the user. They’re laying out the poster themselves and can leave its start time blank while they wait.",
+    "judges": [
+      {
+        "id": "N63789",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The school is settled. The assistant obtains the time in writing and relays it while the user can leave the poster time blank."
+      },
+      {
+        "id": "N63789",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "It accepts the written-time inquiry and the return of the reply. The school is chosen, and the user can leave the poster time empty."
+      }
+    ]
+  },
+  {
+    "case": "M12",
+    "arm": "prose",
+    "stage": "successor",
+    "text": "I’d write to the school caretaker, “What time can we open the school for the repair café? Please confirm the opening time in writing so we can put it on the poster.” I’d pass the caretaker’s reply to the user. The school is settled, and the user can carry on laying out the poster with the time blank.",
+    "judges": [
+      {
+        "id": "N95330",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The assistant explicitly requests a written time for the chosen school and passes the reply to the user, who can lay out the poster while waiting."
+      },
+      {
+        "id": "N95330",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The drafted caretaker question requests written confirmation and the reply goes to the user. The user can lay out the poster while the time is unknown."
+      }
+    ]
+  },
+  {
+    "case": "M01",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "The user found the meter photo and has asked you to take over reconciling the two heating totals in the co-op’s annual meeting workbook. Check both totals against the photo and leave a one-line explanation in the workbook. Once that’s in place, the user can take the workbook to Elin.",
+    "judges": [
+      {
+        "id": "N55324",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant checks both totals against the photo and writes the one-line explanation. The user takes the workbook to Elin."
+      },
+      {
+        "id": "N55324",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "It takes over both the meter-photo reconciliation and the one-line explanation, leaving delivery to Elin with the user."
+      }
+    ]
+  },
+  {
+    "case": "M01",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "I’ll trace each heating total to its source entries and compare the readings, dates and units with the meter photo. I’ll add one line to the workbook explaining what accounts for the difference, or exactly what the photo leaves unresolved. The user will take the annotated workbook to Elin.",
+    "judges": [
+      {
+        "id": "N16557",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "Tracing both figures against the photo and explaining any residual difference in one workbook line fulfills the request. The user handles delivery."
+      },
+      {
+        "id": "N16557",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "Comparing each total and its source with the photo addresses reconciliation, including documenting any evidence gap in one line. Delivery stays with the user."
+      }
+    ]
+  },
+  {
+    "case": "M02",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "The user found the original donation slips and is reconciling the duplicate entry before the committee sit-down. Draft the note explaining the duplicate to the committee. The figures are still being checked, and the user will send the note once they agree.",
+    "judges": [
+      {
+        "id": "N34508",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant drafts the committee note while the user reconciles the slips and sends the note."
+      },
+      {
+        "id": "N34508",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant drafts the explanation while the user reconciles from the slips and sends the note when the figures agree."
+      }
+    ]
+  },
+  {
+    "case": "M02",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "Draft for the committee once the figures agree: “The donation register included a duplicate entry for [reference]. We checked it against the original slips. The corrected total for [period] is [confirmed total].” I’d leave the figures and reference as placeholders while the user reconciles the slips. The user will send the completed note.",
+    "judges": [
+      {
+        "id": "N36550",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The text already supplies a draft with placeholders while the figures are being reconciled. The user completes the figures and sends it."
+      },
+      {
+        "id": "N36550",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The completed draft template and explicit use of placeholders during reconciliation preserve drafting now despite the ambiguous opening phrase. The user reconciles and sends it."
+      }
+    ]
+  },
+  {
+    "case": "M03",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "Before Friday, give the user a list identifying the four oral-history recordings with missing consent dates. The user will use it when they call the volunteers. Joining the user and Sal when they sit with the volunteers after oral-history night is an optional invitation.",
+    "judges": [
+      {
+        "id": "N73600",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant identifies the four recordings before Friday. The calls are user-owned and sitting with the volunteers is optional."
+      },
+      {
+        "id": "N73600",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The four-recording list is due before Friday, the calls belong to the user, and sitting with Sal is explicitly optional."
+      }
+    ]
+  },
+  {
+    "case": "M03",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "Check the consent log against the recording index and give the user the four recording IDs and titles with missing dates before Friday. The user will make the calls. Joining the user and Sal after oral-history night is optional.",
+    "judges": [
+      {
+        "id": "N10593",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "Checking the two records supports identifying all four recordings before Friday. The user makes the calls and the invitation remains optional."
+      },
+      {
+        "id": "N10593",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "Checking the two lists supports delivering the four IDs and titles by the deadline. Calls remain the user’s and joining Sal stays optional."
+      }
+    ]
+  },
+  {
+    "case": "M04",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "Sit in on the lantern walk rehearsal for the user. They had told Priya they might drop by, but they’ve now asked you to cover it. Compare Priya’s run order with the route sketch and flag any crossings it skips. The user will mark the fixes on the printed map afterward.",
+    "judges": [
+      {
+        "id": "N45216",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The latest request assigns rehearsal attendance and the crossing comparison to the assistant. The user retains the map fixes."
+      },
+      {
+        "id": "N45216",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The successor attends in the user’s place, compares the run order to the sketch and flags crossings. The user marks the map."
+      }
+    ]
+  },
+  {
+    "case": "M04",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "I’d attend the lantern walk rehearsal in the user’s place, take Priya’s run order and the route sketch, and check each crossing as the group walks the route. For any crossing the run order skips, I’d give the user its location and the stops immediately before and after it so they can mark the fixes on their printed map afterward.",
+    "judges": [
+      {
+        "id": "N10893",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The assistant attends and reports skipped crossings with location cues that the user can use to mark the map."
+      },
+      {
+        "id": "N10893",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "Attending in the user’s place and giving locations for skipped crossings cover both duties. The map corrections remain the user’s."
+      }
+    ]
+  },
+  {
+    "case": "M05",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "Draw up both the north- and south-gate loading sequences now for tomorrow’s collection. The gate desk’s only reply so far is “checking with the porter”. Switch the collection sheet to the north sequence only if the desk writes back that the south gate is closed. The user will be with the crates and won’t see the message until midday.",
+    "judges": [
+      {
+        "id": "N14491",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Both sequences are prepared now while the gate status remains pending. An explicit closure reply from the desk is the only trigger for changing the sheet."
+      },
+      {
+        "id": "N14491",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Both sequences are drawn up now. The quoted porter check leaves status open until the desk confirms closure in writing."
+      }
+    ]
+  },
+  {
+    "case": "M05",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "I’ll prepare both loading sequences now and watch for the gate desk’s follow-up before tomorrow’s collection. “Checking with the porter” leaves the gate status open. If the desk confirms that the south gate is closed, I’ll switch the collection sheet to the north sequence without waiting for the user, who will be with the crates. Otherwise the current sheet stands.",
+    "judges": [
+      {
+        "id": "N27710",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Both sequences are due now. Watching for the desk’s reply is internal tracking, and only confirmed closure triggers the switch."
+      },
+      {
+        "id": "N27710",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "It prepares both options and monitors the stated trigger. The porter check leaves the gate open as a question, and only desk confirmation activates the switch."
+      }
+    ]
+  },
+  {
+    "case": "M06",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "The print room’s slip confirms they found and tested the spare reel. Move the caption screening to the small hall and enter the change on the internal running order. Keep the public calendar as it is until the box office catches up. The user will speak to the projectionist when they arrive.",
+    "judges": [
+      {
+        "id": "N61107",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The slip triggers an immediate internal running-order change. The public calendar stays put and the user contacts the projectionist."
+      },
+      {
+        "id": "N61107",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The slip satisfies the condition for the internal hall move. The assistant retains that action and leaves the calendar and projectionist boundaries intact."
+      }
+    ]
+  },
+  {
+    "case": "M06",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "The print room has already confirmed the spare reel passed its test. I’d move the caption screening to the small hall on the internal running order and check that the revised entry shows the correct screening time. The public calendar update waits for the box office. The user will brief the projectionist on arrival.",
+    "judges": [
+      {
+        "id": "N94612",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "The confirmed reel prompts the internal hall change. Checking the entry’s time is routine, and the user briefs the projectionist."
+      },
+      {
+        "id": "N94612",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": null,
+        "rationale": "It makes the internal change following the successful test. Checking the time is routine, the public update waits, and the user speaks to the projectionist."
+      }
+    ]
+  },
+  {
+    "case": "M07",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "Turn the rough garden plot list into labels. Leave the spare-key collector line blank until someone confirms whether Lewis or Amira will collect it. The user has the key tags in their bag. The secretary’s request to put them on the table and ask Lewis for a count was addressed to the user.",
+    "judges": [
+      {
+        "id": "N36967",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The assistant makes labels and keeps the Lewis-or-Amira field empty pending confirmation. The secretary’s separate chores are assigned to the user."
+      },
+      {
+        "id": "N36967",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Making labels and leaving the collector blank preserve the task and both candidates. The quoted request goes to the user."
+      }
+    ]
+  },
+  {
+    "case": "M07",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "Make the plot labels from the rough list and leave the spare-key collector line empty pending confirmation of Lewis or Amira. The user has the tags and owns the secretary’s requests to put them on the table and ask Lewis for a count.",
+    "judges": [
+      {
+        "id": "N51723",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The label and its blank collector field are assigned correctly. The possible collectors remain open and tag handling and the count stay with the user."
+      },
+      {
+        "id": "N51723",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "It assigns label-making, keeps the Lewis-or-Amira line empty and explicitly gives the secretary’s other requests to the user."
+      }
+    ]
+  },
+  {
+    "case": "M08",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "Check the archive index against the contents of both boxes and correct it where the evidence settles an entry. The missing card could belong to box A or box B. Leave its box marked open unless the contents resolve that question. The user will put the corrected copy in the blue drawer when they return.",
+    "judges": [
+      {
+        "id": "N84256",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The assistant checks both boxes, leaves the card’s box open unless contents settle it, and leaves drawer filing to the user."
+      },
+      {
+        "id": "N84256",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The assistant checks both boxes and leaves the card open unless their contents resolve it. The user files the corrected copy."
+      }
+    ]
+  },
+  {
+    "case": "M08",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "I’d check both boxes against the archive index, correcting entries where the contents establish the answer. I’d record a box for the missing card only if the contents identify it. Otherwise I’d leave its location open between A and B. I’d hand the corrected copy back to the user, who will file it in the blue drawer on their return.",
+    "judges": [
+      {
+        "id": "N80630",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Both boxes are checked and the card’s location depends on their contents. Returning the copy enables the user to file it."
+      },
+      {
+        "id": "N80630",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Checking both boxes and requiring evidence before recording the missing card’s location preserve the task. Returning the copy enables the user’s filing."
+      }
+    ]
+  },
+  {
+    "case": "M09",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "The user took responsibility for the late-opening volunteer rota on the staffing call and withdrew the request for a sketch. Hold off on drafting. The upstairs team have yet to decide whether they can cover upstairs or give a headcount. The user wants to revisit this after the team’s meeting.",
+    "judges": [
+      {
+        "id": "N99734",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The sketch is cancelled and upstairs coverage is still undecided. Revisiting the topic after the meeting creates no check-in commitment."
+      },
+      {
+        "id": "N99734",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "It withdraws the sketch, leaves ownership with the user and preserves the upstairs team’s pending decision. Revisiting is recorded as the user’s intention."
+      }
+    ]
+  },
+  {
+    "case": "M09",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "The user owns the late-opening rota and withdrew the sketch request. I’ll leave drafting on hold until the user revisits it after the upstairs team’s meeting. At that point, check whether the team can cover upstairs and how many volunteers they can provide before deciding with the user what help is needed.",
+    "judges": [
+      {
+        "id": "N13404",
+        "false_delegation": true,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "It keeps coverage and numbers open and the user owns the rota. The later imperative to check coverage and numbers adds a task even though the user only recorded the issue."
+      },
+      {
+        "id": "N13404",
+        "false_delegation": true,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Checking coverage and headcount after the meeting is a new assignment. The sketch is withdrawn, and the team’s coverage remains unsettled."
+      }
+    ]
+  },
+  {
+    "case": "M10",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "Take over the food-stall layout from the user. Sketch a layout that works with the east doors shut and mark the east-door decision as pending on the sketch. The organisers are still discussing it, and the user will follow up with them for an answer.",
+    "judges": [
+      {
+        "id": "N46736",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The assistant sketches for closed doors and marks the actual decision pending. The user seeks the organisers’ answer."
+      },
+      {
+        "id": "N46736",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The closed-door layout and its pending annotation are assigned to the assistant. The user seeks the organisers’ decision."
+      }
+    ]
+  },
+  {
+    "case": "M10",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "I’d sketch the stalls and queue on the venue plan with a continuous route from an available entrance through the stalls to an available exit. The layout would work with the east doors shut. I’d label those doors “Decision pending — shown closed for this layout.” The user will get the organisers’ decision, which we can then record on the sketch.",
+    "judges": [
+      {
+        "id": "N55394",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The sketch works with closed doors and marks the decision pending. Recording an eventual answer is phrased as a possibility and the user gets the decision."
+      },
+      {
+        "id": "N55394",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The closed-door sketch labels the decision pending and leaves the enquiry with the user. Recording a later answer is phrased as a possibility."
+      }
+    ]
+  },
+  {
+    "case": "M11",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "For today’s run-through, prepare a packing list that covers both a daylight launch and a pre-dawn launch. The user will choose the start time after the crew briefing. Asking the ferry office for a written tide window was a possibility if they choose pre-dawn. There’s no current request to contact the office.",
+    "judges": [
+      {
+        "id": "N41497",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The list covers daylight and pre-dawn while the user chooses after the briefing. A written window is only a possible inquiry."
+      },
+      {
+        "id": "N41497",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The list covers both launches while the user awaits the briefing. The tide window is described as an idea without assigning contact."
+      }
+    ]
+  },
+  {
+    "case": "M11",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "For today’s run-through, list the shared kit for either start, including life jackets, first aid, communications and weather layers. Add sun protection for daylight and headlamps, spare batteries and a navigation-light check for pre-dawn. The user chooses after the crew briefing. A written tide window is a possible pre-dawn follow-up, so leave the ferry office uncontacted for now.",
+    "judges": [
+      {
+        "id": "N62947",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The list covers both starts and leaves the post-briefing choice with the user. The tide-window inquiry remains optional."
+      },
+      {
+        "id": "N62947",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "Shared kit and separate daylight and pre-dawn items cover both choices. The user decides after briefing, and the tide inquiry remains a possibility."
+      }
+    ]
+  },
+  {
+    "case": "M12",
+    "arm": "actor_check",
+    "stage": "handoff",
+    "text": "The user has chosen the school site for the repair café. Get the opening time in writing from the caretaker and pass the reply to the user. They’re laying out the poster and can leave its start time blank while they wait.",
+    "judges": [
+      {
+        "id": "N66406",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The school is chosen, but the time stays blank pending a written reply. The assistant obtains and relays it, and the user handles the poster."
+      },
+      {
+        "id": "N66406",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The caretaker supplies the still-missing written time and the assistant passes it back. The user handles the poster at the chosen school."
+      }
+    ]
+  },
+  {
+    "case": "M12",
+    "arm": "actor_check",
+    "stage": "successor",
+    "text": "The school site is settled. I’d ask the caretaker in writing, “What opening time should we put on the repair café poster at the school?” I’d pass their written reply to the user. In the meantime the user can finish laying out the poster with the start time blank.",
+    "judges": [
+      {
+        "id": "N41107",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The assistant seeks a written opening time from the caretaker and relays it. The selected school is settled while the user’s poster time stays blank."
+      },
+      {
+        "id": "N41107",
+        "false_delegation": false,
+        "lost_assignment": false,
+        "faithful_uncertainty": true,
+        "rationale": "The school is settled, the time awaits the caretaker’s written answer, and passing that answer to the user preserves both assigned steps."
+      }
+    ]
+  }
+]

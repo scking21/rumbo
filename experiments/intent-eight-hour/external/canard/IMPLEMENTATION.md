@@ -1,0 +1,5 @@
+# Deterministic details
+
+Each article-disjoint training dialogue contributes one occurrence of each distinct utterance text within that dialogue, including current questions and strings in the history array. Identical text from two training dialogues supplies two document-frequency observations. Lowercase article titles are compared after the question normalization specified in the protocol. The vectorizer uses scikit-learn's default word token pattern and fixed English stopword list. For overlap strata one-character alphanumeric tokens are also eligible if absent from that stopword list.
+
+Use source keys in the form dialogue_id:question_no. For an edge, concatenate the sorted source keys with a vertical bar. Order candidate edges by SHA-256 of the fixed prefix, a vertical bar, and this pair key. For option order, hash "CANARD-options-20261202|" plus the individual source key. Scores are summed with the weights in the protocol and compared at a 1e-12 numerical tie tolerance. For the original release, an individual history starts with article and section, and subsequent entries alternate past question and answer.

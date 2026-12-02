@@ -1,0 +1,58 @@
+{
+  "lexical": {
+    "largest_form_cases": 236,
+    "forms": 59,
+    "other_cases": 156,
+    "other_cases_correct": {
+      "current": 78,
+      "title": 130,
+      "recent": 144,
+      "full": 151,
+      "user": 141,
+      "answer": 147,
+      "off_user": 131,
+      "off_both": 72,
+      "no_metadata_full": 138,
+      "no_metadata_user": 108
+    },
+    "equal_form_full_minus_title": 0.1271665230297807,
+    "equal_form_bootstrap_95": [
+      0.07914392415972421,
+      0.18079096045197743
+    ],
+    "unrelated_donor_correct": {
+      "off_user": 369,
+      "off_both": 319
+    },
+    "unrelated_donor_unique": 236,
+    "unrelated_equal_history_length": 391
+  },
+  "semantic": {
+    "largest_form_cases": 236,
+    "forms": 59,
+    "other_cases": 156,
+    "other_cases_correct": {
+      "current": 78,
+      "title": 147,
+      "recent": 150,
+      "full": 152,
+      "user": 144,
+      "answer": 152,
+      "off_user": 145,
+      "off_both": 88,
+      "no_metadata_full": 140,
+      "no_metadata_user": 109
+    },
+    "equal_form_full_minus_title": 0.032150722972325955,
+    "equal_form_bootstrap_95": [
+      0.006726994158766638,
+      0.06322416930000957
+    ],
+    "unrelated_donor_correct": {
+      "off_user": 381,
+      "off_both": 354
+    },
+    "unrelated_donor_unique": 236,
+    "unrelated_equal_history_length": 391
+  }
+}
