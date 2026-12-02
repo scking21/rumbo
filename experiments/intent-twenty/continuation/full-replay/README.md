@@ -1,0 +1,5 @@
+# Recomputing the original simulated decisions
+
+Two additional local Python processes recomputed disjoint even and odd batch numbers directly from the frozen source. They started during the second half of the work window, read the original ledger as it grew, and compared the SHA-256 digest of their newly generated outcome bytes with the original batch digest. Each wrote an independent append-only chronological record. The processes stopped on closure or at their own 6:09:20 p.m. Central deadline. Their process CPU seconds are recorded separately. No replay time is added to the time credited to the original experiment.
+
+From this directory, run `python3 -B verify.py --verify` to check both partitions, the published source hash chain tips and outcome digests, and the exact number of records covered. The temporal-state verifier checks the stored archive bytes. For a fresh end-to-end regeneration from the published seeds, run `python3 -B ../temporal-state/replay.py --all` from here. The receipts demonstrate repeatability of the same program. They do not establish that its intended answer matches what a human would ask for.

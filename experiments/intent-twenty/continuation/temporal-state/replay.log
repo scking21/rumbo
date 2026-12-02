@@ -1,0 +1,2 @@
+{"batches": 5629, "cases": 21615360, "head": "d8c18e84e57128e0264044531200816e90dd78cf4b48d9f791dfe944516146b6", "regenerated": [0, 17, 79, 151], "wall_seconds": 1383.5108996479976, "cpu_seconds": 941.185296632}
+5629 packaged batches verified; metrics recomputed=True

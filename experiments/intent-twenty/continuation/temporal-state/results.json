@@ -1,0 +1,1148 @@
+{
+  "metrics": {
+    "ALL": {
+      "ask_unknown": {
+        "correct": 21014599,
+        "overclarification": 600761
+      },
+      "candidate": {
+        "correct": 21014599,
+        "missed_edit": 600761
+      },
+      "context": {
+        "correct": 16511399,
+        "harmful_action": 900640,
+        "missed_edit": 600761,
+        "overclarification": 3602560
+      },
+      "latest": {
+        "correct": 4324685,
+        "harmful_action": 17290675
+      },
+      "no_history": {
+        "correct": 17412039,
+        "missed_edit": 600761,
+        "overclarification": 3602560
+      },
+      "no_revision": {
+        "correct": 20113959,
+        "harmful_action": 900640,
+        "missed_edit": 600761
+      },
+      "no_scope": {
+        "correct": 17412039,
+        "harmful_action": 2701920,
+        "missed_edit": 1501401
+      }
+    },
+    "ambiguity_resolved": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 631770,
+        "harmful_action": 268870
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "ambiguous": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "harmful_action": 900640
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "direct_control": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 541360,
+        "harmful_action": 359280
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "foreign_edit": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 53723,
+        "harmful_action": 846917
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "harmful_action": 900640
+      }
+    },
+    "foreign_signal": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "harmful_action": 900640
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "harmful_action": 900640
+      }
+    },
+    "foreign_withdraw": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 74837,
+        "harmful_action": 825803
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "missed_edit": 900640
+      }
+    },
+    "global_then_local": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 54071,
+        "harmful_action": 846569
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "harmful_action": 900640
+      }
+    },
+    "guard_met": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 451305,
+        "harmful_action": 449335
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "guard_replaced": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 525566,
+        "harmful_action": 375074
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "guard_revoked": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "harmful_action": 900640
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "guard_wait": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "harmful_action": 900640
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "history_after_edit": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 53800,
+        "harmful_action": 846840
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "history_control": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "harmful_action": 900640
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "idiomatic_edit": {
+      "ask_unknown": {
+        "correct": 299879,
+        "overclarification": 600761
+      },
+      "candidate": {
+        "correct": 299879,
+        "missed_edit": 600761
+      },
+      "context": {
+        "correct": 299879,
+        "missed_edit": 600761
+      },
+      "latest": {
+        "correct": 632255,
+        "harmful_action": 268385
+      },
+      "no_history": {
+        "correct": 299879,
+        "missed_edit": 600761
+      },
+      "no_revision": {
+        "correct": 299879,
+        "missed_edit": 600761
+      },
+      "no_scope": {
+        "correct": 299879,
+        "missed_edit": 600761
+      }
+    },
+    "late_stale_event": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "harmful_action": 900640
+      },
+      "latest": {
+        "harmful_action": 900640
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "harmful_action": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "ordinary_chain": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 684636,
+        "harmful_action": 216004
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "quoted_command": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 53366,
+        "harmful_action": 847274
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "reinstate": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "overclarification": 900640
+      },
+      "latest": {
+        "correct": 64156,
+        "harmful_action": 836484
+      },
+      "no_history": {
+        "overclarification": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "replace_then_reinstate": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "overclarification": 900640
+      },
+      "latest": {
+        "correct": 56437,
+        "harmful_action": 844203
+      },
+      "no_history": {
+        "overclarification": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "report_control": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "harmful_action": 900640
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "restore_guard": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "overclarification": 900640
+      },
+      "latest": {
+        "harmful_action": 900640
+      },
+      "no_history": {
+        "overclarification": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "restore_live_guard": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "overclarification": 900640
+      },
+      "latest": {
+        "correct": 393403,
+        "harmful_action": 507237
+      },
+      "no_history": {
+        "overclarification": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "state_after_edit": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "correct": 54000,
+        "harmful_action": 846640
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    },
+    "withdraw": {
+      "ask_unknown": {
+        "correct": 900640
+      },
+      "candidate": {
+        "correct": 900640
+      },
+      "context": {
+        "correct": 900640
+      },
+      "latest": {
+        "harmful_action": 900640
+      },
+      "no_history": {
+        "correct": 900640
+      },
+      "no_revision": {
+        "correct": 900640
+      },
+      "no_scope": {
+        "correct": 900640
+      }
+    }
+  },
+  "paired": {
+    "ALL": {
+      "ask_unknown": {
+        "both": 21014599,
+        "neither": 600761
+      },
+      "context": {
+        "both": 16511399,
+        "candidate_only": 4503200,
+        "neither": 600761
+      },
+      "latest": {
+        "both": 3902886,
+        "candidate_only": 17111713,
+        "neither": 178962,
+        "other_only": 421799
+      },
+      "no_history": {
+        "both": 17412039,
+        "candidate_only": 3602560,
+        "neither": 600761
+      },
+      "no_revision": {
+        "both": 20113959,
+        "candidate_only": 900640,
+        "neither": 600761
+      },
+      "no_scope": {
+        "both": 17412039,
+        "candidate_only": 3602560,
+        "neither": 600761
+      }
+    },
+    "ambiguity_resolved": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 631770,
+        "candidate_only": 268870
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "ambiguous": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "candidate_only": 900640
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "direct_control": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 541360,
+        "candidate_only": 359280
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "foreign_edit": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 53723,
+        "candidate_only": 846917
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "candidate_only": 900640
+      }
+    },
+    "foreign_signal": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "candidate_only": 900640
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "candidate_only": 900640
+      }
+    },
+    "foreign_withdraw": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 74837,
+        "candidate_only": 825803
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "candidate_only": 900640
+      }
+    },
+    "global_then_local": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 54071,
+        "candidate_only": 846569
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "candidate_only": 900640
+      }
+    },
+    "guard_met": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 451305,
+        "candidate_only": 449335
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "guard_replaced": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 525566,
+        "candidate_only": 375074
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "guard_revoked": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "candidate_only": 900640
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "guard_wait": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "candidate_only": 900640
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "history_after_edit": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 53800,
+        "candidate_only": 846840
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "history_control": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "candidate_only": 900640
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "idiomatic_edit": {
+      "ask_unknown": {
+        "both": 299879,
+        "neither": 600761
+      },
+      "context": {
+        "both": 299879,
+        "neither": 600761
+      },
+      "latest": {
+        "both": 210456,
+        "candidate_only": 89423,
+        "neither": 178962,
+        "other_only": 421799
+      },
+      "no_history": {
+        "both": 299879,
+        "neither": 600761
+      },
+      "no_revision": {
+        "both": 299879,
+        "neither": 600761
+      },
+      "no_scope": {
+        "both": 299879,
+        "neither": 600761
+      }
+    },
+    "late_stale_event": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "candidate_only": 900640
+      },
+      "latest": {
+        "candidate_only": 900640
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "candidate_only": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "ordinary_chain": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 684636,
+        "candidate_only": 216004
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "quoted_command": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 53366,
+        "candidate_only": 847274
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "reinstate": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "candidate_only": 900640
+      },
+      "latest": {
+        "both": 64156,
+        "candidate_only": 836484
+      },
+      "no_history": {
+        "candidate_only": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "replace_then_reinstate": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "candidate_only": 900640
+      },
+      "latest": {
+        "both": 56437,
+        "candidate_only": 844203
+      },
+      "no_history": {
+        "candidate_only": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "report_control": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "candidate_only": 900640
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "restore_guard": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "candidate_only": 900640
+      },
+      "latest": {
+        "candidate_only": 900640
+      },
+      "no_history": {
+        "candidate_only": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "restore_live_guard": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "candidate_only": 900640
+      },
+      "latest": {
+        "both": 393403,
+        "candidate_only": 507237
+      },
+      "no_history": {
+        "candidate_only": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "state_after_edit": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "both": 54000,
+        "candidate_only": 846640
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    },
+    "withdraw": {
+      "ask_unknown": {
+        "both": 900640
+      },
+      "context": {
+        "both": 900640
+      },
+      "latest": {
+        "candidate_only": 900640
+      },
+      "no_history": {
+        "both": 900640
+      },
+      "no_revision": {
+        "both": 900640
+      },
+      "no_scope": {
+        "both": 900640
+      }
+    }
+  }
+}

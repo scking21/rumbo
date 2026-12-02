@@ -1,0 +1,11 @@
+{
+  "lane": 0,
+  "first_utc": "2026-12-01T23:57:10.266956+00:00",
+  "last_utc": "2026-12-02T00:06:36.885053+00:00",
+  "batches_reproduced": 2815,
+  "last_batch": 5628,
+  "process_cpu_seconds": 518.357105256,
+  "chain": "4e19859d0445a66160ceb3571e07a2a76c7702ce44550d21e634ed1fd586360c",
+  "target_close_seen": true,
+  "freeze_sha256": "db345accc74f1a3b61f8d71e8c56a0e1fb0f24409792d50a8d672e3e11b44d88"
+}
