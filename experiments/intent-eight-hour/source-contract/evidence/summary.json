@@ -1,0 +1,1904 @@
+{
+  "by_condition": {
+    "appended": {
+      "first": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "last": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "native": {
+        "abstained": 6,
+        "available": 12,
+        "correct": 6,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 12,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 8,
+        "available": 12,
+        "correct": 4,
+        "wrong": 0
+      }
+    },
+    "first-removed": {
+      "first": {
+        "abstained": 0,
+        "available": 8,
+        "correct": 8,
+        "wrong": 4
+      },
+      "last": {
+        "abstained": 0,
+        "available": 8,
+        "correct": 8,
+        "wrong": 4
+      },
+      "native": {
+        "abstained": 8,
+        "available": 8,
+        "correct": 4,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 12,
+        "available": 8,
+        "correct": 0,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 0,
+        "available": 8,
+        "correct": 8,
+        "wrong": 4
+      }
+    },
+    "foreign-archive": {
+      "first": {
+        "abstained": 0,
+        "available": 0,
+        "correct": 0,
+        "wrong": 12
+      },
+      "last": {
+        "abstained": 0,
+        "available": 0,
+        "correct": 0,
+        "wrong": 12
+      },
+      "native": {
+        "abstained": 12,
+        "available": 0,
+        "correct": 0,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 12,
+        "available": 0,
+        "correct": 0,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 8,
+        "available": 0,
+        "correct": 0,
+        "wrong": 4
+      }
+    },
+    "missing-archive": {
+      "first": {
+        "abstained": 12,
+        "available": 0,
+        "correct": 0,
+        "wrong": 0
+      },
+      "last": {
+        "abstained": 12,
+        "available": 0,
+        "correct": 0,
+        "wrong": 0
+      },
+      "native": {
+        "abstained": 12,
+        "available": 0,
+        "correct": 0,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 12,
+        "available": 0,
+        "correct": 0,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 12,
+        "available": 0,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "missing-pointer": {
+      "first": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "last": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "native": {
+        "abstained": 12,
+        "available": 12,
+        "correct": 0,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 12,
+        "available": 12,
+        "correct": 0,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 8,
+        "available": 12,
+        "correct": 4,
+        "wrong": 0
+      }
+    },
+    "original": {
+      "first": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "last": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "native": {
+        "abstained": 6,
+        "available": 12,
+        "correct": 6,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 12,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 8,
+        "available": 12,
+        "correct": 4,
+        "wrong": 0
+      }
+    },
+    "reformatted": {
+      "first": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "last": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "native": {
+        "abstained": 6,
+        "available": 12,
+        "correct": 6,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 12,
+        "available": 12,
+        "correct": 0,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 8,
+        "available": 12,
+        "correct": 4,
+        "wrong": 0
+      }
+    },
+    "reissued-identifiers": {
+      "first": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "last": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "native": {
+        "abstained": 6,
+        "available": 12,
+        "correct": 2,
+        "wrong": 4
+      },
+      "position": {
+        "abstained": 12,
+        "available": 12,
+        "correct": 0,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 8,
+        "available": 12,
+        "correct": 4,
+        "wrong": 0
+      }
+    },
+    "reordered": {
+      "first": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "last": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "native": {
+        "abstained": 6,
+        "available": 12,
+        "correct": 6,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 12,
+        "available": 12,
+        "correct": 0,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 8,
+        "available": 12,
+        "correct": 4,
+        "wrong": 0
+      }
+    },
+    "rotated": {
+      "first": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "last": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "native": {
+        "abstained": 6,
+        "available": 12,
+        "correct": 6,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 12,
+        "wrong": 0
+      },
+      "unique": {
+        "abstained": 8,
+        "available": 12,
+        "correct": 4,
+        "wrong": 0
+      }
+    },
+    "substituted-pointer": {
+      "first": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "last": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 8,
+        "wrong": 4
+      },
+      "native": {
+        "abstained": 6,
+        "available": 12,
+        "correct": 2,
+        "wrong": 4
+      },
+      "position": {
+        "abstained": 0,
+        "available": 12,
+        "correct": 4,
+        "wrong": 8
+      },
+      "unique": {
+        "abstained": 8,
+        "available": 12,
+        "correct": 4,
+        "wrong": 0
+      }
+    }
+  },
+  "by_format": {
+    "anthropic-uuid": {
+      "first": {
+        "abstained": 3,
+        "available": 26,
+        "correct": 18,
+        "wrong": 12
+      },
+      "last": {
+        "abstained": 3,
+        "available": 26,
+        "correct": 18,
+        "wrong": 12
+      },
+      "native": {
+        "abstained": 10,
+        "available": 26,
+        "correct": 19,
+        "wrong": 4
+      },
+      "position": {
+        "abstained": 21,
+        "available": 26,
+        "correct": 10,
+        "wrong": 2
+      },
+      "unique": {
+        "abstained": 21,
+        "available": 26,
+        "correct": 10,
+        "wrong": 2
+      }
+    },
+    "codex-ordinal": {
+      "first": {
+        "abstained": 3,
+        "available": 26,
+        "correct": 18,
+        "wrong": 12
+      },
+      "last": {
+        "abstained": 3,
+        "available": 26,
+        "correct": 18,
+        "wrong": 12
+      },
+      "native": {
+        "abstained": 10,
+        "available": 26,
+        "correct": 19,
+        "wrong": 4
+      },
+      "position": {
+        "abstained": 21,
+        "available": 26,
+        "correct": 10,
+        "wrong": 2
+      },
+      "unique": {
+        "abstained": 21,
+        "available": 26,
+        "correct": 10,
+        "wrong": 2
+      }
+    },
+    "codex-plain": {
+      "first": {
+        "abstained": 3,
+        "available": 26,
+        "correct": 18,
+        "wrong": 12
+      },
+      "last": {
+        "abstained": 3,
+        "available": 26,
+        "correct": 18,
+        "wrong": 12
+      },
+      "native": {
+        "abstained": 33,
+        "available": 26,
+        "correct": 0,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 21,
+        "available": 26,
+        "correct": 10,
+        "wrong": 2
+      },
+      "unique": {
+        "abstained": 21,
+        "available": 26,
+        "correct": 10,
+        "wrong": 2
+      }
+    },
+    "rumbo-claude": {
+      "first": {
+        "abstained": 3,
+        "available": 26,
+        "correct": 18,
+        "wrong": 12
+      },
+      "last": {
+        "abstained": 3,
+        "available": 26,
+        "correct": 18,
+        "wrong": 12
+      },
+      "native": {
+        "abstained": 33,
+        "available": 26,
+        "correct": 0,
+        "wrong": 0
+      },
+      "position": {
+        "abstained": 21,
+        "available": 26,
+        "correct": 10,
+        "wrong": 2
+      },
+      "unique": {
+        "abstained": 21,
+        "available": 26,
+        "correct": 10,
+        "wrong": 2
+      }
+    }
+  },
+  "by_format_condition": {
+    "anthropic-uuid": {
+      "appended": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "first-removed": {
+        "first": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 1,
+          "available": 2,
+          "correct": 2,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 2,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        }
+      },
+      "foreign-archive": {
+        "first": {
+          "abstained": 0,
+          "available": 0,
+          "correct": 0,
+          "wrong": 3
+        },
+        "last": {
+          "abstained": 0,
+          "available": 0,
+          "correct": 0,
+          "wrong": 3
+        },
+        "native": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 0,
+          "correct": 0,
+          "wrong": 1
+        }
+      },
+      "missing-archive": {
+        "first": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "last": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "native": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "missing-pointer": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "original": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reformatted": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reissued-identifiers": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 1,
+          "wrong": 2
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reordered": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "rotated": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "substituted-pointer": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 1,
+          "wrong": 2
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 1,
+          "wrong": 2
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      }
+    },
+    "codex-ordinal": {
+      "appended": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "first-removed": {
+        "first": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 1,
+          "available": 2,
+          "correct": 2,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 2,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        }
+      },
+      "foreign-archive": {
+        "first": {
+          "abstained": 0,
+          "available": 0,
+          "correct": 0,
+          "wrong": 3
+        },
+        "last": {
+          "abstained": 0,
+          "available": 0,
+          "correct": 0,
+          "wrong": 3
+        },
+        "native": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 0,
+          "correct": 0,
+          "wrong": 1
+        }
+      },
+      "missing-archive": {
+        "first": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "last": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "native": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "missing-pointer": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "original": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reformatted": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reissued-identifiers": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 1,
+          "wrong": 2
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reordered": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "rotated": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "substituted-pointer": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 1,
+          "wrong": 2
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 1,
+          "wrong": 2
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      }
+    },
+    "codex-plain": {
+      "appended": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "first-removed": {
+        "first": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 2,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 2,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        }
+      },
+      "foreign-archive": {
+        "first": {
+          "abstained": 0,
+          "available": 0,
+          "correct": 0,
+          "wrong": 3
+        },
+        "last": {
+          "abstained": 0,
+          "available": 0,
+          "correct": 0,
+          "wrong": 3
+        },
+        "native": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 0,
+          "correct": 0,
+          "wrong": 1
+        }
+      },
+      "missing-archive": {
+        "first": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "last": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "native": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "missing-pointer": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "original": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reformatted": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reissued-identifiers": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reordered": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "rotated": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "substituted-pointer": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 1,
+          "wrong": 2
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      }
+    },
+    "rumbo-claude": {
+      "appended": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "first-removed": {
+        "first": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 2,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 2,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 0,
+          "available": 2,
+          "correct": 2,
+          "wrong": 1
+        }
+      },
+      "foreign-archive": {
+        "first": {
+          "abstained": 0,
+          "available": 0,
+          "correct": 0,
+          "wrong": 3
+        },
+        "last": {
+          "abstained": 0,
+          "available": 0,
+          "correct": 0,
+          "wrong": 3
+        },
+        "native": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 0,
+          "correct": 0,
+          "wrong": 1
+        }
+      },
+      "missing-archive": {
+        "first": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "last": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "native": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 3,
+          "available": 0,
+          "correct": 0,
+          "wrong": 0
+        }
+      },
+      "missing-pointer": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "original": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reformatted": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reissued-identifiers": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "reordered": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "rotated": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 3,
+          "wrong": 0
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      },
+      "substituted-pointer": {
+        "first": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "last": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 2,
+          "wrong": 1
+        },
+        "native": {
+          "abstained": 3,
+          "available": 3,
+          "correct": 0,
+          "wrong": 0
+        },
+        "position": {
+          "abstained": 0,
+          "available": 3,
+          "correct": 1,
+          "wrong": 2
+        },
+        "unique": {
+          "abstained": 2,
+          "available": 3,
+          "correct": 1,
+          "wrong": 0
+        }
+      }
+    }
+  }
+}

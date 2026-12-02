@@ -1,0 +1,590 @@
+[
+  {
+    "fixture": "archives/rumbo-claude/original.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "original",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/rumbo-claude/appended.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "appended",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique",
+      "6": "extra"
+    }
+  },
+  {
+    "fixture": "archives/rumbo-claude/original.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "rotated",
+    "supplied_path": "rumbo-claude/rotated/new.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/rumbo-claude/reformatted.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "reformatted",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/rumbo-claude/first-removed.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "first-removed",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {
+      "1": "library",
+      "2": "second",
+      "3": "unique"
+    }
+  },
+  {
+    "fixture": "archives/rumbo-claude/reordered.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "reordered",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {
+      "1": "library",
+      "2": "second",
+      "3": "garden",
+      "4": "first",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/rumbo-claude/reordered.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "reissued-identifiers",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {
+      "1": "library",
+      "2": "second",
+      "3": "garden",
+      "4": "first",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": null,
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "missing-archive",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {}
+  },
+  {
+    "fixture": "archives/rumbo-claude/original.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "missing-pointer",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/rumbo-claude/original.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "010f5eef-e8c8-51b2-aa34-9e2a1306e1bc",
+    "scenario": "foreign-archive",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {
+      "1": "foreign-garden",
+      "2": "foreign-first",
+      "3": "foreign-library",
+      "4": "foreign-second",
+      "5": "foreign-unique"
+    }
+  },
+  {
+    "fixture": "archives/rumbo-claude/original.jsonl",
+    "format": "rumbo-claude",
+    "hook_session": "643fddbe-7380-51d4-a724-00ca65b54fa0",
+    "scenario": "substituted-pointer",
+    "supplied_path": "rumbo-claude/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/anthropic-uuid/original.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "original",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/anthropic-uuid/appended.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "appended",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique",
+      "6": "extra"
+    }
+  },
+  {
+    "fixture": "archives/anthropic-uuid/original.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "rotated",
+    "supplied_path": "anthropic-uuid/rotated/new.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/anthropic-uuid/reformatted.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "reformatted",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/anthropic-uuid/first-removed.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "first-removed",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {
+      "1": "library",
+      "2": "second",
+      "3": "unique"
+    }
+  },
+  {
+    "fixture": "archives/anthropic-uuid/reordered.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "reordered",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {
+      "1": "library",
+      "2": "second",
+      "3": "garden",
+      "4": "first",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/anthropic-uuid/reissued-identifiers.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "reissued-identifiers",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {
+      "1": "library",
+      "2": "second",
+      "3": "garden",
+      "4": "first",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": null,
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "missing-archive",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {}
+  },
+  {
+    "fixture": "archives/anthropic-uuid/original.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "missing-pointer",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/anthropic-uuid/foreign-archive.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "foreign-archive",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {
+      "1": "foreign-garden",
+      "2": "foreign-first",
+      "3": "foreign-library",
+      "4": "foreign-second",
+      "5": "foreign-unique"
+    }
+  },
+  {
+    "fixture": "archives/anthropic-uuid/original.jsonl",
+    "format": "anthropic-uuid",
+    "hook_session": null,
+    "scenario": "substituted-pointer",
+    "supplied_path": "anthropic-uuid/source.jsonl",
+    "truth_by_line": {
+      "1": "garden",
+      "2": "first",
+      "3": "library",
+      "4": "second",
+      "5": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-plain/original.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "original",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-plain/appended.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "appended",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique",
+      "13": "extra"
+    }
+  },
+  {
+    "fixture": "archives/codex-plain/original.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "rotated",
+    "supplied_path": "codex-plain/rotated/new.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-plain/reformatted.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "reformatted",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-plain/first-removed.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "first-removed",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {
+      "3": "library",
+      "5": "second",
+      "7": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-plain/reordered.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "reordered",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {
+      "3": "library",
+      "5": "second",
+      "7": "garden",
+      "9": "first",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-plain/reordered.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "reissued-identifiers",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {
+      "3": "library",
+      "5": "second",
+      "7": "garden",
+      "9": "first",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": null,
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "missing-archive",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {}
+  },
+  {
+    "fixture": "archives/codex-plain/original.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "missing-pointer",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-plain/foreign-archive.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "foreign-archive",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {
+      "3": "foreign-garden",
+      "5": "foreign-first",
+      "7": "foreign-library",
+      "9": "foreign-second",
+      "11": "foreign-unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-plain/original.jsonl",
+    "format": "codex-plain",
+    "hook_session": null,
+    "scenario": "substituted-pointer",
+    "supplied_path": "codex-plain/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-ordinal/original.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "original",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-ordinal/appended.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "appended",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique",
+      "13": "extra"
+    }
+  },
+  {
+    "fixture": "archives/codex-ordinal/original.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "rotated",
+    "supplied_path": "codex-ordinal/rotated/new.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-ordinal/reformatted.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "reformatted",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-ordinal/first-removed.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "first-removed",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {
+      "3": "library",
+      "5": "second",
+      "7": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-ordinal/reordered.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "reordered",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {
+      "3": "library",
+      "5": "second",
+      "7": "garden",
+      "9": "first",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-ordinal/reissued-identifiers.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "reissued-identifiers",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {
+      "3": "library",
+      "5": "second",
+      "7": "garden",
+      "9": "first",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": null,
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "missing-archive",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {}
+  },
+  {
+    "fixture": "archives/codex-ordinal/original.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "missing-pointer",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-ordinal/foreign-archive.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "foreign-archive",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {
+      "3": "foreign-garden",
+      "5": "foreign-first",
+      "7": "foreign-library",
+      "9": "foreign-second",
+      "11": "foreign-unique"
+    }
+  },
+  {
+    "fixture": "archives/codex-ordinal/original.jsonl",
+    "format": "codex-ordinal",
+    "hook_session": null,
+    "scenario": "substituted-pointer",
+    "supplied_path": "codex-ordinal/source.jsonl",
+    "truth_by_line": {
+      "3": "garden",
+      "5": "first",
+      "7": "library",
+      "9": "second",
+      "11": "unique"
+    }
+  }
+]
