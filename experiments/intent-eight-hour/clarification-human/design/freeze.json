@@ -1,0 +1,31 @@
+{
+  "human_events": 43,
+  "panels": [
+    "A",
+    "B"
+  ],
+  "registered_files": {
+    "PROTOCOL.md": "e519316350ca0c2418af37e4d80f517375d7009c2cead418aeb541bca9839344",
+    "SOURCE.md": "0dec7f38536fee1c6f3606da6f6d85f1b986da6643973f7b921f09d08ec4200c",
+    "design/assignment.json": "f10fbc6a338022d39dba7c69e3a143ae4727a21b8d088bc356f14cd9531b2d1b",
+    "design/control-author.json": "3d7909de102cc112cc9ffb88d402611d295c0cd65509ef55ae2dbb9e30d59383",
+    "design/human-events.json": "aefbbc50571922d2f7b60aed76250a8fdfcc9f9fa58802f0213952431f6fb8b6",
+    "design/sample.json": "546401f77887902390c3b2b4514f47ef9a2532a9926f164212c06dc6f2efe88c",
+    "design/topic-packets/T01.json": "169d8488e8e6760a49562ad0fc4ccb8a16dffd8af39ad12effc1a454a5b08d83",
+    "design/topic-packets/T02.json": "e3b3dad970dbda27e22faf65b557f697fe9583885426f1701816233bd457a071",
+    "design/topic-packets/T03.json": "d3fd4d2bf1bec1078a921b718353af64b99c578b53ea6c162af8cebf6a9ee129",
+    "design/topic-packets/T04.json": "309d7b24cd56a015ee7d02690e27a67f541fdcd36465e47eaa85d8643c035252",
+    "prompts.json": "24a44005f92316fb1ea15f9a2bbff6f9d0d2ab35ff4d2a2659e13f242e907652",
+    "receipt.py": "b973dcd5eac897c3f970f680506562d00d12677d63eb559cde50219f20bfd5e3",
+    "run.py": "6b20ff09ef3315e38cef745e200556ff20a514232b22c2036a79339073c55b83",
+    "sample.py": "4dcb7d5c5e09a86ed51788d6316d18adffecf1bb4728b83013b511d5dd3fc915",
+    "score.py": "13fa50d62234f9f037a1aa11080efc634b195be9c16b72b8c5e164965822068d"
+  },
+  "source_events": 47,
+  "views": [
+    "direct",
+    "question",
+    "reply",
+    "exchange"
+  ]
+}

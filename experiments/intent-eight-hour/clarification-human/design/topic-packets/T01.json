@@ -1,0 +1,53 @@
+{
+  "instruction": "For each separate operator question, name the decision dimension in a brief neutral noun phrase of at most 10 words. Do not repeat candidate values, recommendations, suggested answers, identities or a signal about whether the question is settled. For example, 'delivery timing' names a dimension. If the question is broad, remain broad. Return an array of objects with id and topic.",
+  "items": [
+    {
+      "id": "v6704800a9119",
+      "operator_question": "ok, what kind of coffee would you like?"
+    },
+    {
+      "id": "v84495c1a10a4",
+      "operator_question": "did you want that iced or hot?"
+    },
+    {
+      "id": "v7417f4635b3a",
+      "operator_question": "okay, at what time?"
+    },
+    {
+      "id": "vb6aed8255cf6",
+      "operator_question": "yeah, there's amc cshowing that movie today at orpus christi 16 6:50 and 10pm. do either work for you?"
+    },
+    {
+      "id": "v45dcdd455c61",
+      "operator_question": "movie tickets for later today, sure from where?"
+    },
+    {
+      "id": "v20cc300e3b13",
+      "operator_question": "sure, what would you like to order?"
+    },
+    {
+      "id": "vb2dae2c29eb8",
+      "operator_question": "ok, what kind of food do you like?"
+    },
+    {
+      "id": "vc735d6903cc5",
+      "operator_question": "sure. when do you want the reservation?"
+    },
+    {
+      "id": "v725e76aa44d3",
+      "operator_question": "sure, what type of food do you want?"
+    },
+    {
+      "id": "v569aef9a239a",
+      "operator_question": "hi, how can i help you?"
+    },
+    {
+      "id": "vb40086227fef",
+      "operator_question": "Which name won the committee vote?"
+    },
+    {
+      "id": "v52a4fa0b7bf9",
+      "operator_question": "ok. the total for 4 small pizzas, 1 cheese, 1 hawaiian, 1 veggie, and 1 pepperoni, all with extra cheese, is $42.34. did you want me to place the order now?"
+    }
+  ]
+}

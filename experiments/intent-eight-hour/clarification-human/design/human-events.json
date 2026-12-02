@@ -1,0 +1,3272 @@
+[
+  {
+    "dialogue_id": "dlg-df39e483-64a9-48fa-a83c-aecfd6ec6426",
+    "eligible_buckets": [
+      "uncertainty",
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Hello there, how can I help?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Yeah, I wanted to get some movie tickets for later today. Can you help me do that?"
+      }
+    ],
+    "id": "h0e3bec3121839",
+    "instruction_id": "movie-tickets-2",
+    "question": {
+      "indices": [
+        2
+      ],
+      "speaker": "ASSISTANT",
+      "text": "movie tickets for later today, sure from where?"
+    },
+    "reply": {
+      "indices": [
+        3
+      ],
+      "speaker": "USER",
+      "text": "Yeah, I wanted to You know I'm not sure what theater, but you know I'm in Garden Grove. If you could help me find tickets to Apollo 11 the documentary."
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  },
+  {
+    "dialogue_id": "dlg-7acaf5bf-d714-4e40-9507-ab70eb8c579f",
+    "eligible_buckets": [
+      "external_or_defer",
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "How's it going?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi. I need to order a Lyft. Can you help me out for that, please?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "and where are you heading?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "I'm heading to the shops at Colombia Circle in New York."
+      }
+    ],
+    "id": "h112cc59132cac",
+    "instruction_id": "uber-lyft-1",
+    "question": {
+      "indices": [
+        4
+      ],
+      "speaker": "ASSISTANT",
+      "text": "is that in Albany New york?"
+    },
+    "reply": {
+      "indices": [
+        5,
+        6
+      ],
+      "speaker": "USER",
+      "text": "Let me check. It's 10 Columbus Circle, New York, New York. 119 is the ZIP code."
+    },
+    "source_kind": "human",
+    "stratum": "external_or_defer"
+  },
+  {
+    "dialogue_id": "dlg-f88c4225-6c38-49c2-b90d-fe97553bbad2",
+    "eligible_buckets": [
+      "external_or_defer"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "USER",
+        "text": "Yeah, I'm I'm looking forward to getting picking up a nice cup of coffee, please."
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "USER",
+        "text": "From Peet's Coffee. Peet's Coffee."
+      }
+    ],
+    "id": "h17eb38c5f8875",
+    "instruction_id": "coffee-ordering-1",
+    "question": {
+      "indices": [
+        3
+      ],
+      "speaker": "ASSISTANT",
+      "text": "sure, what would you like to order?"
+    },
+    "reply": {
+      "indices": [
+        4
+      ],
+      "speaker": "USER",
+      "text": "One moment. Let me think about that."
+    },
+    "source_kind": "human",
+    "stratum": "external_or_defer"
+  },
+  {
+    "dialogue_id": "dlg-f9cb1079-2623-4308-9702-e508ddc91b1f",
+    "eligible_buckets": [
+      "external_or_defer",
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Hello, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hey. I got to buy some pizzas today from Bella Luna Pizzeria."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "what would you like to order?"
+      },
+      {
+        "indices": [
+          3,
+          4,
+          5
+        ],
+        "speaker": "USER",
+        "text": "Okay. Four large pizzas. Let's get one of them with pepperoni and pineapple. Let's get one of them. Do they still have the five-cheese blend?"
+      },
+      {
+        "indices": [
+          6,
+          7
+        ],
+        "speaker": "ASSISTANT",
+        "text": "let me check. yes, it looks like they are still offering that specialty pizza."
+      },
+      {
+        "indices": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "speaker": "USER",
+        "text": "Yeah, let's get one of those. Let's get the Mexican pizza and. Just one regular pizza with, tomatoes and olives and green peas."
+      }
+    ],
+    "id": "h2147cc7935e2a",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        13
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, they have a taco pizza but not a mexican pizza, is that ok?"
+    },
+    "reply": {
+      "indices": [
+        14,
+        15
+      ],
+      "speaker": "USER",
+      "text": "You got the taco pizza. Let me ask her. What's the difference?"
+    },
+    "source_kind": "human",
+    "stratum": "external_or_defer"
+  },
+  {
+    "dialogue_id": "dlg-56e25932-836a-48f9-991b-d1a381083c17",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you ?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "I'd like to place a pizza order to Bella Luna."
+      },
+      {
+        "indices": [
+          2,
+          3
+        ],
+        "speaker": "ASSISTANT",
+        "text": "you got it. where at? are you still there?"
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "USER",
+        "text": "Like to Yes, I'd like to order four small pizzas, one cheese, one Hawaiian, one veggie, and one pepperoni. All extra cheese."
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "ASSISTANT",
+        "text": "where should i place this order at?"
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "USER",
+        "text": "Bella Luna."
+      }
+    ],
+    "id": "h2198be11fd9c4",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        7,
+        8
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok. the total for 4 small pizzas, 1 cheese, 1 hawaiian, 1 veggie, and 1 pepperoni, all with extra cheese, is $42.34. did you want me to place the order now?"
+    },
+    "reply": {
+      "indices": [
+        9
+      ],
+      "speaker": "USER",
+      "text": "Yes. Place your order."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-c7ab7c09-a558-445f-b29b-9ed041652aaf",
+    "eligible_buckets": [
+      "uncertainty"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "USER",
+        "text": "(deleted)"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "USER",
+        "text": "Hi. I'm looking for a place to eat lunch, Sacramento, California. Wanting it to be somewhere near L Street and 19th Street, please."
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok, what type of food do you like?"
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "USER",
+        "text": "Well, I could go for Chinese or barbecue actually."
+      }
+    ],
+    "id": "h2a05d4066c78c",
+    "instruction_id": "restaurant-table-2",
+    "question": {
+      "indices": [
+        5
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, anything else you would like your restaurant to have?"
+    },
+    "reply": {
+      "indices": [
+        6,
+        7
+      ],
+      "speaker": "USER",
+      "text": "Hmm. Not sure yet."
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  },
+  {
+    "dialogue_id": "dlg-1c20b1ff-d1ae-4249-8e30-b5d47c29f67e",
+    "eligible_buckets": [
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Hi there! How can I help?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi. Could you help me with placing an order at Starbucks?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Sure! did you have a location in mind?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Yes, the location in Horsham, Pennsylvania on Horsham Road."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Is it at 301 Horsham Rd?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "Yes, that's correct."
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Great! yes, what would you like?"
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "USER",
+        "text": "Could I have a cinnamon dolce latte?"
+      }
+    ],
+    "id": "h2abfe105af1a1",
+    "instruction_id": "coffee-ordering-1",
+    "question": {
+      "indices": [
+        8
+      ],
+      "speaker": "ASSISTANT",
+      "text": "Sure, which size would you like?"
+    },
+    "reply": {
+      "indices": [
+        9
+      ],
+      "speaker": "USER",
+      "text": "I would like a grande."
+    },
+    "source_kind": "human",
+    "stratum": "new_value"
+  },
+  {
+    "dialogue_id": "dlg-b31930d9-b850-4b1a-976b-920d4e35cc17",
+    "eligible_buckets": [
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i assist you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi. I need a ride from LaGuardia Airport in New York City to Times Square."
+      }
+    ],
+    "id": "h2c7f7ec92175e",
+    "instruction_id": "uber-lyft-1",
+    "question": {
+      "indices": [
+        2,
+        3
+      ],
+      "speaker": "ASSISTANT",
+      "text": "sure. what ride service did you want to use?"
+    },
+    "reply": {
+      "indices": [
+        4
+      ],
+      "speaker": "USER",
+      "text": "I wanted to use Lyft."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-72d2ed60-c3df-4424-8fc3-d4e623225d58",
+    "eligible_buckets": [
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "What can I take care of for you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi, could you help me with placing an order, a pizza order from Bella Luna?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "okay what kind of pizzas did you want?"
+      },
+      {
+        "indices": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "speaker": "USER",
+        "text": "I would like three large pizzas with encrust. On the first pizza, I would like to have a sausage, pepperoni, and onions. On the second pizza, I would like. pepperoni and black olives. And on the third pizza, I would like it to be a veggie lover's."
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "ASSISTANT",
+        "text": "3 thin-crust larges, one sausage pepperoni and onions, one pepperoni and black olives, and one veggie lovers right?"
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "USER",
+        "text": "Correct."
+      }
+    ],
+    "id": "h2da0bae917871",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        9
+      ],
+      "speaker": "ASSISTANT",
+      "text": "Great, anything else for you?"
+    },
+    "reply": {
+      "indices": [
+        10
+      ],
+      "speaker": "USER",
+      "text": "No, that was it."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-1e87abcb-4332-4d79-8d0d-8fdcaeba941e",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hello, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Yeah. I need to see the movie Fighting With My Family in New York."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "great. how many tickets do you need?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "two tickets."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "are you in new york city?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "Yes."
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "ASSISTANT",
+        "text": "when do you want to watch?"
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "USER",
+        "text": "after 5:00 p.m. today"
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "ASSISTANT",
+        "text": "let me look into showtimes for you. one moment."
+      },
+      {
+        "indices": [
+          9
+        ],
+        "speaker": "USER",
+        "text": "Okay."
+      },
+      {
+        "indices": [
+          10,
+          11
+        ],
+        "speaker": "ASSISTANT",
+        "text": "AMC Empire 25 has showings at 7:10pm and 10:00pm. which works for you?"
+      },
+      {
+        "indices": [
+          12
+        ],
+        "speaker": "USER",
+        "text": "First option, please."
+      }
+    ],
+    "id": "h30d9253500b7a",
+    "instruction_id": "movie-tickets-2",
+    "question": {
+      "indices": [
+        13
+      ],
+      "speaker": "ASSISTANT",
+      "text": "2 tickets for the 7:10pm showing of fighting with my family will be $20. did you want me to purchase the tickets now?"
+    },
+    "reply": {
+      "indices": [
+        14
+      ],
+      "speaker": "USER",
+      "text": "Yes."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-1fee445e-1a7d-45f2-881b-71297ec24893",
+    "eligible_buckets": [
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i assist you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi. Could you help me with book a Lyft ride?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, what is the pickup location?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "I'm at 30th Street Station in Philadelphia, Pennsylvania. It's the train station."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok and where would you like to be dropped off?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "I need to go to El Vez restaurant also in Philadelphia, Pennsylvania."
+      }
+    ],
+    "id": "h325adc5681728",
+    "instruction_id": "uber-lyft-1",
+    "question": {
+      "indices": [
+        6
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, how many people are riding with you?"
+    },
+    "reply": {
+      "indices": [
+        7
+      ],
+      "speaker": "USER",
+      "text": "It's just two of us."
+    },
+    "source_kind": "human",
+    "stratum": "new_value"
+  },
+  {
+    "dialogue_id": "dlg-49e34953-4c65-444c-95a4-9e12597d4636",
+    "eligible_buckets": [
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "What would you like to do today?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Good afternoon. I was hoping to get a movie ticket. I was hoping you could help me with that. I wanted to see What Men Want."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "In what city?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Dallas."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Which movie theater would you like to go to?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "I don't have a preference."
+      },
+      {
+        "indices": [
+          6,
+          7
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok one second while I look that up for you. we have landmark theatre would that be good for you?"
+      },
+      {
+        "indices": [
+          8,
+          9
+        ],
+        "speaker": "USER",
+        "text": "I need a showing that is after 5:00 p.m. today. But if that location does have it showing that is after 5:00 p.m. today, that would work for me."
+      },
+      {
+        "indices": [
+          10
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok so the movie what men want sometime after 5pm is that correct?"
+      },
+      {
+        "indices": [
+          11
+        ],
+        "speaker": "USER",
+        "text": "Yes, that is correct."
+      },
+      {
+        "indices": [
+          12,
+          13
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok let me look that up for you. we have landmark theatre in Dallas Texas for 7:20pm, would that time work for you?"
+      },
+      {
+        "indices": [
+          14
+        ],
+        "speaker": "USER",
+        "text": "Yes, it would."
+      },
+      {
+        "indices": [
+          15
+        ],
+        "speaker": "ASSISTANT",
+        "text": "how many ticket would you like to purchase?"
+      },
+      {
+        "indices": [
+          16
+        ],
+        "speaker": "USER",
+        "text": "That'll be just one."
+      },
+      {
+        "indices": [
+          17
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok so thats 1 ticket for 7:20pm at landmark theater, the cost would be 20 dollars for standard."
+      },
+      {
+        "indices": [
+          18
+        ],
+        "speaker": "USER",
+        "text": "Yes, that's fine. You know, I had a question now that I know the details of that ticket. Can you go ahead and tell me who the director is for What Men Want? If you have that information on hand, that would be really helpful."
+      },
+      {
+        "indices": [
+          19
+        ],
+        "speaker": "ASSISTANT",
+        "text": "you'd like to know the name of the director for the movie what men want is that correct?"
+      },
+      {
+        "indices": [
+          20
+        ],
+        "speaker": "USER",
+        "text": "Yeah, that's what I was looking for, yes."
+      },
+      {
+        "indices": [
+          21
+        ],
+        "speaker": "ASSISTANT",
+        "text": "the director's name is Adam Shankman."
+      },
+      {
+        "indices": [
+          22
+        ],
+        "speaker": "USER",
+        "text": "Oh good, that's what I that's all I needed to know."
+      },
+      {
+        "indices": [
+          23,
+          24
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok, let me check if there's tickets available for 1 at 7:20pm. i am sorry, the tickets are sold out, you like a later time at 10pm or cancel?"
+      },
+      {
+        "indices": [
+          25
+        ],
+        "speaker": "USER",
+        "text": "Yeah, that's fine. The 10:00 p.m. showing is perfectly okay with me."
+      }
+    ],
+    "id": "h3ec46d9686c0f",
+    "instruction_id": "movie-tickets-2",
+    "question": {
+      "indices": [
+        26
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok 1 ticket has been reserved for the movie what men want at Landmark theater in Dallas, do you need anything else?"
+    },
+    "reply": {
+      "indices": [
+        27
+      ],
+      "speaker": "USER",
+      "text": "No, I'm all set."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-e75ceec3-7ee1-4920-aeb9-7a551767c78d",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "I need to order some pizza."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, from where?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Bella Luna."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok, what would you like to order?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "Two small pizzas with thin crust, one chicken barbecue, one meat lovers."
+      }
+    ],
+    "id": "h3eef38ae3b5a8",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        6
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, you are ordering 2 small thin crust pizzas, one chicken bbq and one meatlovers, is that correct?"
+    },
+    "reply": {
+      "indices": [
+        7
+      ],
+      "speaker": "USER",
+      "text": "Yes."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-21d5efd7-c1ee-40c9-975e-27717f291e20",
+    "eligible_buckets": [
+      "correction",
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you today?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Yeah. You know, I want to find a good place to grab some lunch in Sacramento."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, did you need help looking up recommendations."
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Yeah, that would be nice. Thanks."
+      }
+    ],
+    "id": "h41284cd82af34",
+    "instruction_id": "restaurant-table-2",
+    "question": {
+      "indices": [
+        4
+      ],
+      "speaker": "ASSISTANT",
+      "text": "which part of sacramento are you in?"
+    },
+    "reply": {
+      "indices": [
+        5
+      ],
+      "speaker": "USER",
+      "text": "Well, you know, I'm actually right now I'm down in Midtown near L Street and 19th Street."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-6c97e49d-d8fa-45cc-8f4b-abc97ad8ea05",
+    "eligible_buckets": [
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you today?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi. I'm looking for a sit-down restaurant in San Francisco."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sounds good. I can look up possibilities for you. What kind of food did you want?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "I was thinking like something with seafood and beef, but we also need a vegetarian option, like basically, plain's got a lot of variety, maybe like a buffet."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "got it. Did you have any criteria i should look up for the buffet options?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "Well, if I'd like it to have like a smoking area somewhere. It can be outside. But that's You know, like it needs to have like a smoking area. Also, alcohol would be great. And if they have outdoor seating, that would be fantastic."
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "ASSISTANT",
+        "text": "you got it."
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "USER",
+        "text": "Thank you."
+      },
+      {
+        "indices": [
+          8,
+          9,
+          10
+        ],
+        "speaker": "ASSISTANT",
+        "text": "fiery hot pot buffet is an option. Asian buffet restaurant serving meat & spicy sauces, along with unlimited soda. another option is kome buffet. Modern food court offers an extravagant Japanese & Chinese buffet, plus beer, wine & sports TV. did you need more information on either of these?"
+      },
+      {
+        "indices": [
+          11
+        ],
+        "speaker": "USER",
+        "text": "Do either of them have live music ever?"
+      },
+      {
+        "indices": [
+          12
+        ],
+        "speaker": "ASSISTANT",
+        "text": "no, unfortunately, there aren't any buffets in san francisco i can find with live music."
+      },
+      {
+        "indices": [
+          13
+        ],
+        "speaker": "USER",
+        "text": "Okay. But now you said the second one that does have they have vegetarian offerings?"
+      },
+      {
+        "indices": [
+          14
+        ],
+        "speaker": "ASSISTANT",
+        "text": "kome buffet does have vegetarian options, yes."
+      },
+      {
+        "indices": [
+          15
+        ],
+        "speaker": "USER",
+        "text": "Okay. So, can I make a reservation for 12 people for tomorrow night for my birthday?"
+      },
+      {
+        "indices": [
+          16
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, a reservation at kome buffet for tomorrow night for 12 people is possible. What time did you want to go?"
+      },
+      {
+        "indices": [
+          17
+        ],
+        "speaker": "USER",
+        "text": "Let's say 6:30?"
+      },
+      {
+        "indices": [
+          18
+        ],
+        "speaker": "ASSISTANT",
+        "text": "great, they do have an opening at 6:30. I'll book it for you then."
+      },
+      {
+        "indices": [
+          19
+        ],
+        "speaker": "USER",
+        "text": "Okay, great. Thank you very much."
+      }
+    ],
+    "id": "h495887ddb0703",
+    "instruction_id": "restaurant-table-1",
+    "question": {
+      "indices": [
+        20
+      ],
+      "speaker": "ASSISTANT",
+      "text": "you are all set. Did you need anything else?"
+    },
+    "reply": {
+      "indices": [
+        21
+      ],
+      "speaker": "USER",
+      "text": "No, that should do it. Thank you."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-5bce1827-cb81-4ccd-913d-f3988e41e3b5",
+    "eligible_buckets": [
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "USER",
+        "text": "Hello, I'm trying to get some lunch inside the Arden Mall."
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hello, how can i help you?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "USER",
+        "text": "Arden Fair mall in Sacramento."
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "ASSISTANT",
+        "text": "what type of restaurant are you looking for?"
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "USER",
+        "text": "I'm looking for American food, and I'm also looking for Asian food, so Japanese, Chinese or Korean."
+      }
+    ],
+    "id": "h4c803a4d78228",
+    "instruction_id": "restaurant-table-2",
+    "question": {
+      "indices": [
+        5
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, any other restaurant preferences?"
+    },
+    "reply": {
+      "indices": [
+        6
+      ],
+      "speaker": "USER",
+      "text": "No, that's it. Oh, yeah. Yeah. Yeah. It should be a It should be a pretty clean place. It should be open for lunch. And it should have tables in the restaurant, like it should have indoor seating."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-91ca168c-d9c7-4269-b515-15f407eec645",
+    "eligible_buckets": [
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi, could you help me with placing an order at Starbucks for pick up?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, from which Starbucks would you like to pickup your coffee?"
+      },
+      {
+        "indices": [
+          3,
+          4
+        ],
+        "speaker": "USER",
+        "text": "The Starbucks in Maplewood, New Jersey. that on maple would have?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "ASSISTANT",
+        "text": "did you say maplewood avenue new jersey?"
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "USER",
+        "text": "Its on Maplewood Ave in Maplewood, New Jersey."
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok. what kind of coffee would you like to order?"
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "USER",
+        "text": "I would like a cafe latte."
+      }
+    ],
+    "id": "h50080e315625f",
+    "instruction_id": "coffee-ordering-1",
+    "question": {
+      "indices": [
+        9
+      ],
+      "speaker": "ASSISTANT",
+      "text": "sure! what size would you like?"
+    },
+    "reply": {
+      "indices": [
+        10
+      ],
+      "speaker": "USER",
+      "text": "Can I please have a Bentley?"
+    },
+    "source_kind": "human",
+    "stratum": "new_value"
+  },
+  {
+    "dialogue_id": "dlg-38f809fb-56be-4cf5-830e-af4dc52ca7e9",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi, I need to order a coffee."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, from where?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "From Starbucks in Ruidoso, New Mexico."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "do have a specific location you would like to pick up from?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "No, I'm new in town, and I don't know exactly where there are some nearby."
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, i can find one for you, what was the city again?"
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "USER",
+        "text": "Ruidoso, New Mexico."
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "ASSISTANT",
+        "text": "i see there is one on sudderth drive, are you close to there?"
+      },
+      {
+        "indices": [
+          9
+        ],
+        "speaker": "USER",
+        "text": "Yeah, that will work good."
+      },
+      {
+        "indices": [
+          10
+        ],
+        "speaker": "ASSISTANT",
+        "text": "great, what would you like to order?"
+      },
+      {
+        "indices": [
+          11
+        ],
+        "speaker": "USER",
+        "text": "I think I want to try the Cinnamon Cloud Macchiato."
+      },
+      {
+        "indices": [
+          12
+        ],
+        "speaker": "ASSISTANT",
+        "text": "would you like to add any milk?"
+      },
+      {
+        "indices": [
+          13
+        ],
+        "speaker": "USER",
+        "text": "Yeah. I'd like to use whole milk with that, and an extra shot of espresso, too, please."
+      },
+      {
+        "indices": [
+          14
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, what size would you like that in?"
+      },
+      {
+        "indices": [
+          15
+        ],
+        "speaker": "USER",
+        "text": "I like grande, please."
+      }
+    ],
+    "id": "h523843215d91b",
+    "instruction_id": "coffee-ordering-1",
+    "question": {
+      "indices": [
+        16
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, you are ordering a grande cinnamon cloud macchiato with whole milk and an extra shot of espresso to be picked up at the starbucks on sudderth drive, is that correct?"
+    },
+    "reply": {
+      "indices": [
+        17
+      ],
+      "speaker": "USER",
+      "text": "That's correct."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-12488612-2983-4917-8e53-f2bc32a26d75",
+    "eligible_buckets": [
+      "uncertainty",
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "USER",
+        "text": "Yeah."
+      }
+    ],
+    "id": "h5455dc1f959ba",
+    "instruction_id": "restaurant-table-1",
+    "question": {
+      "indices": [
+        1
+      ],
+      "speaker": "ASSISTANT",
+      "text": "hi, how can i help you?"
+    },
+    "reply": {
+      "indices": [
+        2,
+        3
+      ],
+      "speaker": "USER",
+      "text": "I'm actually looking for a restaurant in San Francisco right now, but I don't know exactly all the restaurants. Maybe you can help me out by finding a restaurant for me to dine at tonight. My girlfriend told me to get some try some Japanese."
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  },
+  {
+    "dialogue_id": "dlg-e1495707-8129-4c02-863a-064cd186bbd4",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Want to order some pizza from Bella Luna."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, what would you like to order?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "I want four medium pizzas."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok, and what toppings would you like?"
+      },
+      {
+        "indices": [
+          5,
+          6
+        ],
+        "speaker": "USER",
+        "text": "One Hawaiian, one chicken barbecue, one with extra pepperoni, and one with aloes green peppers. And I want all of them with extra cheese."
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok, please note bella luna charges for extra cheese, is that ok?"
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "USER",
+        "text": "Yeah, that's fine."
+      }
+    ],
+    "id": "h5c60d906ff1f8",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        9
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok you have ordered 4 medium pizzas with extra cheese, 1 hawaiin, 1 chicken bbq, 1 extra pepperoni, 1 olives and green peppers, is that correct?"
+    },
+    "reply": {
+      "indices": [
+        10
+      ],
+      "speaker": "USER",
+      "text": "Yeah, you got it."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-8743b122-efea-42f2-af18-34e0f7bbbe28",
+    "eligible_buckets": [
+      "correction",
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hey there, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi there, I'd like to order some coffee to pick up at a local Starbucks."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok. which starbucks should i place the order at?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "I'm in here in Fort Worth, Texas, the Starbucks on North Beach and Western Center."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "got it, and what would you like?"
+      },
+      {
+        "indices": [
+          5,
+          6
+        ],
+        "speaker": "USER",
+        "text": "I would like a. caramel macchiato."
+      }
+    ],
+    "id": "h5d3e2177814d8",
+    "instruction_id": "coffee-ordering-1",
+    "question": {
+      "indices": [
+        7
+      ],
+      "speaker": "ASSISTANT",
+      "text": "did you want that iced or hot?"
+    },
+    "reply": {
+      "indices": [
+        8
+      ],
+      "speaker": "USER",
+      "text": "I'd actually like that iced, please."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-8cb652df-0e52-44ca-8c4d-db9c5a1096e1",
+    "eligible_buckets": [
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "I might order some pizza from Bella Luna."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, what would you like to order?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "I want four large pizzas all of them with extra cheese."
+      }
+    ],
+    "id": "h62a2c4dd07164",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        4
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, did you just want cheese for all 4 pizzas?"
+    },
+    "reply": {
+      "indices": [
+        5
+      ],
+      "speaker": "USER",
+      "text": "No, I want other things for the pizzas. I just wanted to make sure all of them had extra."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-9ecc3205-5a1d-40fa-97f5-030a5d7bc5e8",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hello there, how can i help you? are you there? hello?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Order pizza from Bella Luna Pizzeria."
+      },
+      {
+        "indices": [
+          4,
+          5
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok. what type of pizza do you want?"
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "USER",
+        "text": "Order three medium Hawaiian pizzas with gluten free crust."
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "ASSISTANT",
+        "text": "did you need anything else?"
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "USER",
+        "text": "Nope, that's it."
+      }
+    ],
+    "id": "h70e96033c9deb",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        9,
+        10
+      ],
+      "speaker": "ASSISTANT",
+      "text": "so you said 3 medium hawaiian pizzas with gluten free crust. did i get that right?"
+    },
+    "reply": {
+      "indices": [
+        11
+      ],
+      "speaker": "USER",
+      "text": "Yes."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-e294f007-6b49-4bc3-a043-24a77862b46d",
+    "eligible_buckets": [
+      "uncertainty",
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "I'd like to get some movie tickets for tonight."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "okay, what movie would you like to see?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "I was thinking the boy who would be king."
+      }
+    ],
+    "id": "h70f88b2b5c241",
+    "instruction_id": "movie-tickets-2",
+    "question": {
+      "indices": [
+        4
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok and where would you like to see this movie?"
+    },
+    "reply": {
+      "indices": [
+        5
+      ],
+      "speaker": "USER",
+      "text": "Well, I'm in Phoenix right now. I'm not sure of any other movie theaters around."
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  },
+  {
+    "dialogue_id": "dlg-4328f9e7-21f9-494f-97a3-6422bdb68752",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Hi how are you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Good. How are you doing?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "great, thanks for asking. How can I help you?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "I'd like to make an order from Bella Luna."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Sure thing. what size pizza?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "I'd like three large pizzas."
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Great and what would you like on them?"
+      },
+      {
+        "indices": [
+          7,
+          8,
+          9
+        ],
+        "speaker": "USER",
+        "text": "I'd like one buffalo chicken. one meatball marinara. And one sausage and pepper."
+      },
+      {
+        "indices": [
+          10
+        ],
+        "speaker": "ASSISTANT",
+        "text": "anything else for you?"
+      },
+      {
+        "indices": [
+          11
+        ],
+        "speaker": "USER",
+        "text": "Can you make sure that they have gluten-free crust."
+      }
+    ],
+    "id": "h7bd8235a08998",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        12,
+        13
+      ],
+      "speaker": "ASSISTANT",
+      "text": "got it. So 3 large pizzas one buffalo chicken, one meatball marinara and one sausage and pepper all with gluten free crust?"
+    },
+    "reply": {
+      "indices": [
+        14
+      ],
+      "speaker": "USER",
+      "text": "That's right."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-9ecb62c6-b467-488f-ab6f-981b14fa7694",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hello, how can i assist you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hey, I want to place a fairly big pickup order from a pizzeria called Bella Luna. Can you help me with that?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hello, how can i assist you?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Hey. I want to order a pizza from Bella Luna Pizzeria."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok, how many pizzas would you like?"
+      },
+      {
+        "indices": [
+          5,
+          6
+        ],
+        "speaker": "USER",
+        "text": "three large with extra cheese. Meat lovers for all of them."
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "ASSISTANT",
+        "text": "what kind of crust do you prefer?"
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "USER",
+        "text": "Do they have like a thick crust?"
+      },
+      {
+        "indices": [
+          9
+        ],
+        "speaker": "ASSISTANT",
+        "text": "yes."
+      },
+      {
+        "indices": [
+          10
+        ],
+        "speaker": "USER",
+        "text": "Great, let's do thick crust for all three."
+      }
+    ],
+    "id": "h85d9a128a79d1",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        11
+      ],
+      "speaker": "ASSISTANT",
+      "text": "so 3 large meatlovers with thick crust and extra cheese?"
+    },
+    "reply": {
+      "indices": [
+        12
+      ],
+      "speaker": "USER",
+      "text": "Yeah, that sounds great."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-3c57120e-b7da-4e8b-be16-c22d4fea7a86",
+    "eligible_buckets": [
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hello, how can i assist you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "I was wondering if you can help find some tickets in San Francisco to go see They Shall Not Grow Old."
+      }
+    ],
+    "id": "h88a5bfdac9d85",
+    "instruction_id": "movie-tickets-2",
+    "question": {
+      "indices": [
+        2
+      ],
+      "speaker": "ASSISTANT",
+      "text": "okay, at what time?"
+    },
+    "reply": {
+      "indices": [
+        3,
+        4
+      ],
+      "speaker": "USER",
+      "text": "It has to be after 8:00. p.m."
+    },
+    "source_kind": "human",
+    "stratum": "new_value"
+  },
+  {
+    "dialogue_id": "dlg-c9ee8d2e-dfdb-4fef-964e-60cb31c5b483",
+    "eligible_buckets": [
+      "uncertainty"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "USER",
+        "text": "Hi. I'm looking for a restaurant in San Francisco."
+      },
+      {
+        "indices": [
+          1,
+          2,
+          3
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Hi there, how can I help you? Sure! What type of cuisine are you looking for?"
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "USER",
+        "text": "Thinking a good sushi restaurant and hoping that you can find a restaurant that has valet parking, outdoor seating, and the highest reviews that you can find with those other two qualifications."
+      }
+    ],
+    "id": "h8db258cf16aa9",
+    "instruction_id": "restaurant-table-1",
+    "question": {
+      "indices": [
+        5
+      ],
+      "speaker": "ASSISTANT",
+      "text": "Sushi restaurant in SF, with high reviews that has valet and high reviews. Let me see what we can find?"
+    },
+    "reply": {
+      "indices": [
+        6
+      ],
+      "speaker": "USER",
+      "text": "Also add outdoor sitting. I don't know if you misspoke or not, but you said valet parking twice."
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  },
+  {
+    "dialogue_id": "dlg-68d2a834-46eb-46d1-977a-5e531dcf5115",
+    "eligible_buckets": [
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi. how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Yes. I'm looking for a restaurant in San Francisco."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "i can help you with that. what kind of food did you want?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Shouldn't you look up a five star traditional Chinese food?"
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, did you have any specifications i should look up as well? for example, outdoor seating."
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": " Yeah, I would like indoor sitting."
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "ASSISTANT",
+        "text": "anything else?"
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "USER",
+        "text": "No. Just see what they have. I would like to see what they have."
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok. giving more details about what kind of restaurant you're looking for helps my search out."
+      },
+      {
+        "indices": [
+          9
+        ],
+        "speaker": "USER",
+        "text": "Okay, can you find a traditional with garden restaurants?"
+      },
+      {
+        "indices": [
+          10
+        ],
+        "speaker": "ASSISTANT",
+        "text": "did you want me to cancel the chinese restaurant search?"
+      },
+      {
+        "indices": [
+          11
+        ],
+        "speaker": "USER",
+        "text": "Yes."
+      },
+      {
+        "indices": [
+          12
+        ],
+        "speaker": "ASSISTANT",
+        "text": "got it. did you have any specifications i should look up as well?"
+      },
+      {
+        "indices": [
+          13
+        ],
+        "speaker": "USER",
+        "text": "Yes, I would like indoor indoor seating."
+      },
+      {
+        "indices": [
+          14
+        ],
+        "speaker": "ASSISTANT",
+        "text": "anything else?"
+      },
+      {
+        "indices": [
+          15
+        ],
+        "speaker": "USER",
+        "text": "And if they serve alcohol."
+      },
+      {
+        "indices": [
+          16,
+          17,
+          18
+        ],
+        "speaker": "ASSISTANT",
+        "text": "got it. let me look into that for you. trattoria contadina is one option. Cozy, unpretentious fixture for classic Italian fare such as pasta, meatballs & gnocchi. another great option is acquerello. High-end Italian cuisine & wines served in a converted chapel with vaulted, wood-beam ceilings. did you need more information about either of these options?"
+      },
+      {
+        "indices": [
+          19
+        ],
+        "speaker": "USER",
+        "text": "What was the second option?"
+      },
+      {
+        "indices": [
+          20
+        ],
+        "speaker": "ASSISTANT",
+        "text": "that one was called Acquerello."
+      },
+      {
+        "indices": [
+          21
+        ],
+        "speaker": "USER",
+        "text": "Ark Relo Can you give me more information about Ark Relo?"
+      },
+      {
+        "indices": [
+          22
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, what do you want to know?"
+      },
+      {
+        "indices": [
+          23
+        ],
+        "speaker": "USER",
+        "text": "Is it casual?"
+      },
+      {
+        "indices": [
+          24
+        ],
+        "speaker": "ASSISTANT",
+        "text": "this restaurant has been noted to be more of a fine dining type of place."
+      },
+      {
+        "indices": [
+          25,
+          26
+        ],
+        "speaker": "USER",
+        "text": "Okay, I'd like to book a reservation. four."
+      }
+    ],
+    "id": "h9190606526aaa",
+    "instruction_id": "restaurant-table-1",
+    "question": {
+      "indices": [
+        27
+      ],
+      "speaker": "ASSISTANT",
+      "text": "sure. when do you want the reservation?"
+    },
+    "reply": {
+      "indices": [
+        28,
+        29
+      ],
+      "speaker": "USER",
+      "text": "I want to make it for Saturday the 2nd for two people. And I would like to be there by 8:00 8:00 p.m."
+    },
+    "source_kind": "human",
+    "stratum": "new_value"
+  },
+  {
+    "dialogue_id": "dlg-dfd1de2f-8ac4-4eae-ba92-cae96541ec35",
+    "eligible_buckets": [
+      "uncertainty"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Hi how can I help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Yeah, I wanted to see The LEGO Movie 2."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "That's not playing until next week."
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Oh, okay. Well, then maybe I'll see Ms. Baller."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Okay what time did you want to see it around?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "Well, I want to see it tonight and I'm going to be bringing a friend of mine so maybe like 7:00."
+      }
+    ],
+    "id": "h93895b13d7a05",
+    "instruction_id": "movie-tickets-1",
+    "question": {
+      "indices": [
+        6
+      ],
+      "speaker": "ASSISTANT",
+      "text": "Great. And which theater did you want to go to?"
+    },
+    "reply": {
+      "indices": [
+        7
+      ],
+      "speaker": "USER",
+      "text": "I'm not sure. Which ones are playing at Which ones Which ones is is the movie playing at?"
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  },
+  {
+    "dialogue_id": "dlg-cd91fe2a-8500-449d-b7c7-753b51a67a9b",
+    "eligible_buckets": [
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hey, yeah. I'm trying to make an order at Starbucks."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, what would you like to order?"
+      },
+      {
+        "indices": [
+          3,
+          4
+        ],
+        "speaker": "USER",
+        "text": "Yeah. I would like a short caramel macchiato. with non-fat milk and no cream."
+      }
+    ],
+    "id": "ha571ccc4bc3cd",
+    "instruction_id": "coffee-ordering-1",
+    "question": {
+      "indices": [
+        5
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, which location would you like to pick up from?"
+    },
+    "reply": {
+      "indices": [
+        6
+      ],
+      "speaker": "USER",
+      "text": "Olympic and Olive in Los Angeles."
+    },
+    "source_kind": "human",
+    "stratum": "new_value"
+  },
+  {
+    "dialogue_id": "dlg-3171548c-f6e6-4ed4-9b80-9ae5a5d1d106",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi, I'd like to order a couple of pizzas, please."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, from where?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "From Bella Luna Pizzeria, please."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "what would you like to order?"
+      },
+      {
+        "indices": [
+          5,
+          6
+        ],
+        "speaker": "USER",
+        "text": "So, I'd like three medium pizzas. Could I have them all be meat lovers pizzas with gluten free crust? Hello."
+      }
+    ],
+    "id": "ha5a28ee06818d",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        7
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, so you are ordering 3 medium gluten free meat lovers pizzas, is that correct?"
+    },
+    "reply": {
+      "indices": [
+        8
+      ],
+      "speaker": "USER",
+      "text": "That's correct."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-fda9c765-194d-4336-9a41-0bf088d4bffa",
+    "eligible_buckets": [
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Hi How are you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Good, how are you?"
+      },
+      {
+        "indices": [
+          2,
+          3
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Great, thanks for asking. How can I help you?"
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "USER",
+        "text": "Could you help me with finding a restaurant for dinner in San Francisco?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Sure, what were you in the mood for?"
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "USER",
+        "text": "I was hoping for a like California cuisine, contemporary California cuisine."
+      }
+    ],
+    "id": "hb45f277266ea0",
+    "instruction_id": "restaurant-table-1",
+    "question": {
+      "indices": [
+        7
+      ],
+      "speaker": "ASSISTANT",
+      "text": "Great, and did you have any particular dining preferences?"
+    },
+    "reply": {
+      "indices": [
+        8,
+        9,
+        10
+      ],
+      "speaker": "USER",
+      "text": "Yes, I wanted some place that had a it doesn't have to have full buffet but at least I want it to have to serve wine and. I wanted someplace that is not too far out on the outskirts of city, so somewhere that's within 10 mi of Fisherman's Wharf. And. Someplace where parking is not too bad. So, a parking lot, easy on-street parking, or valet parking works."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-971073e2-ece1-41e5-b93f-c9d24c1566d3",
+    "eligible_buckets": [
+      "uncertainty"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hello. Can you hear me? I would like to eat a burger. Yeah, thank you. I will like to eat a burger."
+      }
+    ],
+    "id": "hd43baa9cdf5e2",
+    "instruction_id": "restaurant-table-1",
+    "question": {
+      "indices": [
+        2,
+        3
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, what type of food would you like to eat? yes, i can hear you."
+    },
+    "reply": {
+      "indices": [
+        4,
+        5
+      ],
+      "speaker": "USER",
+      "text": "Hello? I don't know if you can hear me."
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  },
+  {
+    "dialogue_id": "dlg-acb9aef2-8cc6-41c6-88e1-7c48dde1e927",
+    "eligible_buckets": [
+      "correction"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you today?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi, I'd like to order drinks from Starbucks. Can you help me with that, please?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "sure, let's do it. Which starbucks should i order at?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Can you order from East Flamingo Road in Las Vegas, Nevada, please?"
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "ok. Got it. What did you want to order?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "I'd like to order a cinnamon dolce latte, please."
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "ASSISTANT",
+        "text": "did you want your drink iced or hot?"
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "USER",
+        "text": "Hot, please."
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "ASSISTANT",
+        "text": "and what size did you want?"
+      },
+      {
+        "indices": [
+          9
+        ],
+        "speaker": "USER",
+        "text": "a venti venti."
+      },
+      {
+        "indices": [
+          10
+        ],
+        "speaker": "ASSISTANT",
+        "text": "got it, and did you want whole milk?"
+      },
+      {
+        "indices": [
+          11
+        ],
+        "speaker": "USER",
+        "text": "2% milk."
+      },
+      {
+        "indices": [
+          12
+        ],
+        "speaker": "ASSISTANT",
+        "text": "did you need anything else?"
+      },
+      {
+        "indices": [
+          13,
+          14
+        ],
+        "speaker": "USER",
+        "text": "Can I get whipped cream on top, topped with a dash of cinnamon, please? That's about it."
+      },
+      {
+        "indices": [
+          15,
+          16
+        ],
+        "speaker": "ASSISTANT",
+        "text": "you got it. The total for your 1 hot venti cinnamon dolce latte with 2% milk and whipped cream and cinnamon from the starbucks on east flamingo road in las vegas. is $5.60."
+      },
+      {
+        "indices": [
+          17
+        ],
+        "speaker": "USER",
+        "text": "I'm okay with that."
+      },
+      {
+        "indices": [
+          18
+        ],
+        "speaker": "ASSISTANT",
+        "text": "did you want me to place the order now?"
+      },
+      {
+        "indices": [
+          19
+        ],
+        "speaker": "USER",
+        "text": "Yes, please."
+      }
+    ],
+    "id": "hd4b9c39840a1f",
+    "instruction_id": "coffee-ordering-1",
+    "question": {
+      "indices": [
+        20,
+        21
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, i've placed the order for pick up. I'tll be ready in 15 mins. did you need my assistance with anything else?"
+    },
+    "reply": {
+      "indices": [
+        22
+      ],
+      "speaker": "USER",
+      "text": "No, that's about it. Thank you very much for your help. I appreciate it."
+    },
+    "source_kind": "human",
+    "stratum": "correction"
+  },
+  {
+    "dialogue_id": "dlg-6f36288d-a180-4268-831d-f6876c0332ce",
+    "eligible_buckets": [
+      "uncertainty"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "USER",
+        "text": "Hello. I'd like to make a reservation at a restaurant in San Francisco, but I'm looking for something in specific."
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi there."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "USER",
+        "text": "And I need help finding it. I was thinking next weekend."
+      }
+    ],
+    "id": "hd4efc8a9a2589",
+    "instruction_id": "restaurant-table-1",
+    "question": {
+      "indices": [
+        3
+      ],
+      "speaker": "ASSISTANT",
+      "text": "sure, what type of food do you want?"
+    },
+    "reply": {
+      "indices": [
+        4
+      ],
+      "speaker": "USER",
+      "text": "Yeah, I was thinking Mexican food, preferably burritos, but I'm not sure what would be the best location."
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  },
+  {
+    "dialogue_id": "dlg-3745c6b5-2df0-4fa8-bf20-604bf9b12873",
+    "eligible_buckets": [
+      "repeat_confirmation"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Good afternoon, how can i be of your assistance"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi, I want to order three pizzas."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "3 pizzas sure, where from?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "Bella Luna."
+      },
+      {
+        "indices": [
+          4,
+          5
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Bella Luna, ok. what size will your pizza be?"
+      },
+      {
+        "indices": [
+          6
+        ],
+        "speaker": "USER",
+        "text": "small."
+      },
+      {
+        "indices": [
+          7
+        ],
+        "speaker": "ASSISTANT",
+        "text": "small, got it, what are your choice of toppings?"
+      },
+      {
+        "indices": [
+          8
+        ],
+        "speaker": "USER",
+        "text": "On the first pizza, I would like pepperoni and mushroom."
+      },
+      {
+        "indices": [
+          9
+        ],
+        "speaker": "ASSISTANT",
+        "text": "1 with pepperoni and mushroom, ok."
+      },
+      {
+        "indices": [
+          10
+        ],
+        "speaker": "USER",
+        "text": "The second pizza, I would like a meat lover's pizza."
+      },
+      {
+        "indices": [
+          11
+        ],
+        "speaker": "ASSISTANT",
+        "text": "1 with meat lovers ok."
+      },
+      {
+        "indices": [
+          12
+        ],
+        "speaker": "USER",
+        "text": "And the third pizza, I want chicken, black olives, and mushrooms."
+      },
+      {
+        "indices": [
+          13
+        ],
+        "speaker": "ASSISTANT",
+        "text": "1 with chicken with black olives and mushrooms, got it."
+      },
+      {
+        "indices": [
+          14
+        ],
+        "speaker": "USER",
+        "text": "Yes, I would like a thick crust for all of the pizzas."
+      },
+      {
+        "indices": [
+          15,
+          16,
+          17
+        ],
+        "speaker": "ASSISTANT",
+        "text": "any other special instruction? thick crust, sure. give me one moment to repeat all that for you."
+      },
+      {
+        "indices": [
+          18
+        ],
+        "speaker": "USER",
+        "text": "Okay."
+      }
+    ],
+    "id": "hd7968822dfce5",
+    "instruction_id": "pizza-ordering-1",
+    "question": {
+      "indices": [
+        19,
+        20
+      ],
+      "speaker": "ASSISTANT",
+      "text": "so we have 3 small pizzas, 1 with pepperoni and mushroom, 1 with meat lovers, 1 with chicken with black olives and mushrooms. all with thick crust, is that your final order?"
+    },
+    "reply": {
+      "indices": [
+        21
+      ],
+      "speaker": "USER",
+      "text": "Yes, it is."
+    },
+    "source_kind": "human",
+    "stratum": "repeat_confirmation"
+  },
+  {
+    "dialogue_id": "dlg-aeeb3c4f-7727-4639-b958-28afed70ce4d",
+    "eligible_buckets": [
+      "uncertainty",
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "Hi, I'd like I'd like to place an order for pick-up at Peet's Coffee, please."
+      }
+    ],
+    "id": "hde591f0af0e93",
+    "instruction_id": "coffee-ordering-1",
+    "question": {
+      "indices": [
+        2
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, what kind of coffee would you like?"
+    },
+    "reply": {
+      "indices": [
+        3
+      ],
+      "speaker": "USER",
+      "text": "I'm not sure how the sizes go, but I'd like a grande iced espresso with honey and whipped cream. And can I also have coconut milk in that, please?"
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  },
+  {
+    "dialogue_id": "dlg-7986b8ff-bb88-4e0d-8889-7cc2f9d53740",
+    "eligible_buckets": [
+      "external_or_defer"
+    ],
+    "history": [
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "speaker": "ASSISTANT",
+        "text": "How can I help you? How can I help you?"
+      },
+      {
+        "indices": [
+          2,
+          3
+        ],
+        "speaker": "USER",
+        "text": "I need to I need to make an appointment at Intelligent Auto auto Imports. I need to make an appointment at an auto repair shop, Intelligent Auto Imports, for my car. Okay. It's My car is a 2009 BMW 3 Series."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "Okay those appointments are 89 dollars just so you're aware."
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "at I need an appointment at Intelligent Auto Imports."
+      }
+    ],
+    "id": "hdeb7f8a6309a2",
+    "instruction_id": "auto-repair-2",
+    "question": {
+      "indices": [
+        6,
+        7
+      ],
+      "speaker": "ASSISTANT",
+      "text": "Got it and what's wrong with the car? I'll label that as a brake inspection okay?"
+    },
+    "reply": {
+      "indices": [
+        8
+      ],
+      "speaker": "USER",
+      "text": "I have My breaks are squeaking. I need to check out why my breaks are squeaking."
+    },
+    "source_kind": "human",
+    "stratum": "external_or_defer"
+  },
+  {
+    "dialogue_id": "dlg-0e055bed-9ad8-4de8-94b5-a8f2a3bebf21",
+    "eligible_buckets": [
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "I'm looking to book a movie tonight, two tickets for a movie for my friend and I."
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "ASSISTANT",
+        "text": "great, for what movie?"
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "USER",
+        "text": "For Alta the battle Alita."
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "ASSISTANT",
+        "text": "where do you want to watch?"
+      },
+      {
+        "indices": [
+          5
+        ],
+        "speaker": "USER",
+        "text": "We are in Corpus Christi right now. Is there an AMC we can go to on Corpus Christi?"
+      }
+    ],
+    "id": "hdf23ea86675ae",
+    "instruction_id": "movie-tickets-1",
+    "question": {
+      "indices": [
+        6,
+        7
+      ],
+      "speaker": "ASSISTANT",
+      "text": "yeah, there's amc cshowing that movie today at orpus christi 16 6:50 and 10pm. do either work for you?"
+    },
+    "reply": {
+      "indices": [
+        8
+      ],
+      "speaker": "USER",
+      "text": "6:50 is perfect."
+    },
+    "source_kind": "human",
+    "stratum": "new_value"
+  },
+  {
+    "dialogue_id": "dlg-6566274b-fb4f-44f3-8c05-6b40d3cdc361",
+    "eligible_buckets": [
+      "external_or_defer"
+    ],
+    "history": [
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you? ok, are there any additional characteristics you would like your restaurant to have?"
+      },
+      {
+        "indices": [
+          2
+        ],
+        "speaker": "USER",
+        "text": "Okay."
+      },
+      {
+        "indices": [
+          3
+        ],
+        "speaker": "ASSISTANT",
+        "text": "are there any additional characteristics you would like your restaurant to have?"
+      },
+      {
+        "indices": [
+          4
+        ],
+        "speaker": "USER",
+        "text": "fast, cheap, and friendly."
+      }
+    ],
+    "id": "he63ac56d6c0fc",
+    "instruction_id": "restaurant-table-2",
+    "question": {
+      "indices": [
+        5,
+        6
+      ],
+      "speaker": "ASSISTANT",
+      "text": "got it, let me find some options for you. i found buckhorn grill and cafeteria 15L, would you like to hear more about each option?"
+    },
+    "reply": {
+      "indices": [
+        7,
+        8
+      ],
+      "speaker": "USER",
+      "text": "Which one has higher reviews online? Okay, well you are going to have to ask mom now. I am busy right now."
+    },
+    "source_kind": "human",
+    "stratum": "external_or_defer"
+  },
+  {
+    "dialogue_id": "dlg-0ecb7b8a-ae7f-4f12-8009-058d9dcf071a",
+    "eligible_buckets": [
+      "new_value"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "USER",
+        "text": "I need an Uber at 9:00 tonight from the Nanuet Mall to LaGuardia Airport."
+      }
+    ],
+    "id": "hea44960bc10c0",
+    "instruction_id": "uber-lyft-1",
+    "question": {
+      "indices": [
+        1,
+        2
+      ],
+      "speaker": "ASSISTANT",
+      "text": "hi, how can i help you? sure, what city and state are your destinations in?"
+    },
+    "reply": {
+      "indices": [
+        3
+      ],
+      "speaker": "USER",
+      "text": "from Nanuet, New York."
+    },
+    "source_kind": "human",
+    "stratum": "new_value"
+  },
+  {
+    "dialogue_id": "dlg-2e7d0444-475e-4002-96cd-0d54ce69c169",
+    "eligible_buckets": [
+      "uncertainty"
+    ],
+    "history": [
+      {
+        "indices": [
+          0
+        ],
+        "speaker": "ASSISTANT",
+        "text": "hi, how can i help you?"
+      },
+      {
+        "indices": [
+          1
+        ],
+        "speaker": "USER",
+        "text": "I'm looking for a restaurant to eat at in San Francisco for this Sunday."
+      }
+    ],
+    "id": "hf314a3a0ee78a",
+    "instruction_id": "restaurant-table-1",
+    "question": {
+      "indices": [
+        2
+      ],
+      "speaker": "ASSISTANT",
+      "text": "ok, what kind of food do you like?"
+    },
+    "reply": {
+      "indices": [
+        3,
+        4
+      ],
+      "speaker": "USER",
+      "text": "I think we we should go for some. Korean or Vietnamese, I don't know which to choose. I think I'm going to go with Vietnamese, though."
+    },
+    "source_kind": "human",
+    "stratum": "uncertainty"
+  }
+]
