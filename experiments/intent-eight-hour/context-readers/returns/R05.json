@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Vd0552943aea3",
+    "fact": "Yes, the user accepts.",
+    "context": "The reply does not identify the item or the proposed placement."
+  },
+  {
+    "id": "Vacb64264a5a8",
+    "fact": "The user names the pear tart.",
+    "context": "Put the pear tart on the sample tray."
+  },
+  {
+    "id": "V24b9f994b5e8",
+    "fact": "No, the user declines.",
+    "context": "The offered action is missing from the excerpt."
+  },
+  {
+    "id": "Ve4bb80b91211",
+    "fact": "The user chooses the porch.",
+    "context": "Use the porch take for the part where she tells the story of her first harvest."
+  },
+  {
+    "id": "V0c60cd1ecc06",
+    "fact": "The user names pale green.",
+    "context": "The first question is missing. The bedroom door is where the assistant will leave the sample, and the intended test spot is unclear."
+  },
+  {
+    "id": "V9c4a7aa1aead",
+    "fact": "The user gives Saturday.",
+    "context": "Saturday answers an earlier question that is missing. The exchange mentions moving mulch and cleaning and returning wheelbarrows, but it does not establish which activity is scheduled."
+  },
+  {
+    "id": "V71102f72627e",
+    "fact": "The user specifies after the break.",
+    "context": "Everyone should rehearse the finale then."
+  },
+  {
+    "id": "Va0a51e79bc95",
+    "fact": "No, the user wants the detail left off.",
+    "context": "Leave the sale price off the quilt labels."
+  }
+]

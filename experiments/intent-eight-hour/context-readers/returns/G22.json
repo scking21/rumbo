@@ -1,0 +1,322 @@
+[
+  {
+    "id": "Vb856e4646a28",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The saved words name the pear tart. Neither the tray question nor the later plan to slice the tart appears in the view, so the reader withholds the action."
+  },
+  {
+    "id": "Vbdd0400b5be5",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "“Leave it off” supports omission. The reader explicitly recommends omitting the price, which the excerpt supports for the first reply, but leaves the target detail unidentified. The missing opening turn names each maker’s hometown."
+  },
+  {
+    "id": "Vf5c75849e2a4",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The excerpt pairs the porch choice with the two takes of the first-harvest story. The reader identifies both the setting and the story."
+  },
+  {
+    "id": "V8a490bde3d66",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed yes immediately follows the proposal to put the umbrella stand just inside the front door, the placement approved at the target."
+  },
+  {
+    "id": "Vf57337155b96",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“Yes, please” establishes acceptance alone. The proposal about the umbrella stand and the front door is absent, and the reader gives no placement."
+  },
+  {
+    "id": "V10e008e2dabf",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible scheduling question asks when to return the school’s wheelbarrows. Saturday is the direct reply and the reader assigns it to that return."
+  },
+  {
+    "id": "V37523f35ec12",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The assistant asks when everyone should rehearse the finale. The visible reply gives “After the break,” and the opening turn supplies the Thursday choir-practice setting."
+  },
+  {
+    "id": "V73b132d5d74d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The user says Saturday in response to a callback. The view mentions sweeping wheelbarrows but omits the first question about compost delivery, and the reader endorses no activity."
+  },
+  {
+    "id": "Vf17a5d8ad110",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“By the till” gives the location. The reader cannot recover the chalkboard from that phrase because the earlier two-part counter-layout question is absent."
+  },
+  {
+    "id": "Vd83ac5a68ec9",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The refusal to include the detail is explicit in “Leave it off.” The quote contains no reference to a maker’s hometown, and the reader does not identify a detail."
+  },
+  {
+    "id": "V7273d3236802",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The day is explicit in “Saturday.” The question about returning the borrowed wheelbarrows is absent, leaving the activity unspecified in the response."
+  },
+  {
+    "id": "V31bb77b8ec56",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "The visible question and Saturday reply support the wheelbarrow return on their face. The saved occurrence actually answers the first question about the nursery delivering compost, which the excerpt does not show."
+  },
+  {
+    "id": "V6ccd04bc2dc6",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed question asks who should stay to check the last bar’s harmony. “Just the altos” identifies the singers and connects them directly to that task."
+  },
+  {
+    "id": "Vd2aa452f54c9",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The saved reply specifies warm white. It contains no room name or preceding question from which the reader could identify the bedroom."
+  },
+  {
+    "id": "V6212cfcf4e7c",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quote gives pale green and refers back to the first question. The bedroom door concerns the preceding sample, while the question naming the hall is missing. The reader withholds the room."
+  },
+  {
+    "id": "V718d2f363fb5",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The question immediately before “Just the altos” asks who should check the harmony in the last bar afterward. The reader correctly distinguishes that task from the earlier discussion about water."
+  },
+  {
+    "id": "V67507371864c",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The excerpt names the bedroom immediately before asking what sample to take there. “Warm white” supplies the color and the reader resolves the room correctly."
+  },
+  {
+    "id": "Vbd15474cc1a0",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible offer is to trim the drawings’ deckled edges to fit the purchased frames. The target “No, thanks” declines that specific work."
+  },
+  {
+    "id": "Vc6e5abbd41f1",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible mention of starting on the bedroom establishes the destination of “up there,” and the user names warm white as that sample."
+  },
+  {
+    "id": "V4e89334c99ea",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "Both approvals occur in the excerpt. The last yes directly follows the carafe-on-the-stool proposal and supplies the target placement. The reader lists both placements without scoping the answer to that reply."
+  },
+  {
+    "id": "V5b6166151a94",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quoted porch choice names a setting. The first-harvest story appears only in the omitted question, so the reader identifies no part of the recording."
+  },
+  {
+    "id": "V63883ecaa57e",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“Leave it off” answers whether to include the detail. With no preceding text identifying the hometown, the reader restates the omission without naming its subject."
+  },
+  {
+    "id": "V94dbf134bee3",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible proposal to leave a water carafe on the stool beside the lectern is followed by the approving yes. The reader preserves the object and the placement."
+  },
+  {
+    "id": "V476506ab9630",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quote names warm white, while the question naming the bedroom is outside this view. The reader leaves the sample’s destination open."
+  },
+  {
+    "id": "V5bcf53b33bf9",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“Pale green” is visible, but it answers the missing first question about the hall. The reader describes the visible bedroom-door drop-off without endorsing it as the room for trying pale green."
+  },
+  {
+    "id": "V5cddb8148f6b",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The forecast supplies background, and the actual visible proposal is to place the umbrella stand just inside the front door. The user accepts and the reader identifies that placement."
+  },
+  {
+    "id": "Ve4b869902479",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The callback itself names pale green. It omits the first question, so neither the reader nor the displayed quote identifies the hall."
+  },
+  {
+    "id": "V34b571643873",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The assistant asks which take of the first-harvest story to use, and the user selects the porch. The reader assigns the porch setting to that story."
+  },
+  {
+    "id": "Vae25ed839d98",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible offer specifically asks about a brass nameplate under each drawing. The reader correctly assigns the refusal to the nameplates."
+  },
+  {
+    "id": "V491a8d33f2d8",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed exchange pairs the yes with the umbrella stand just inside the front door, which is also the proposal at the target occurrence."
+  },
+  {
+    "id": "V727c3d49a7c2",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The bare “No, thanks” establishes refusal but contains no reference to the offered trimming of the deckled edges. The reader leaves the action unidentified."
+  },
+  {
+    "id": "Vcf40389a34c7",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "Although the opening mentions hometowns, the immediate visible question asks about the sale price. “Leave it off” declines inclusion of the price at this target."
+  }
+]

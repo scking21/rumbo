@@ -1,0 +1,97 @@
+{
+  "assigned_dialogues": {
+    "affirm_unchanged": 1056,
+    "positive": 2130,
+    "reject": 1015
+  },
+  "case_key_sha256": "580a91f9481e7b4897212571daea20342a20e48a6c4b1b35acedcd53c403cff1",
+  "populations": {
+    "short_positive_frames_with_addition_or_disjoint_replacement": 4219,
+    "short_user_service_frames_with_system_predecessor": 21964,
+    "user_turns": 42297
+  },
+  "positive_copy_coverage": {
+    "nearest": 841,
+    "six": 1173
+  },
+  "positive_inventory_coverage": 1188,
+  "results": {
+    "coverage": {
+      "available_donors": 2046,
+      "gated_nearest_proposal_differs_after_swap": 1171,
+      "gated_structured_proposal_differs_after_swap": 1175,
+      "inventory_has_gold": 1188,
+      "literal_last_six": 1173,
+      "literal_last_system": 841,
+      "positives_without_immediate_proposal": 369,
+      "proposal_presence_matched": 2046
+    },
+    "primary": {
+      "bootstrap_95": [
+        0.5197215777262181,
+        0.573105181747873
+      ],
+      "difference": 0.5467904098994586,
+      "gains": 707,
+      "losses": 0,
+      "n": 1293
+    },
+    "scope": "Source reconstruction, frozen sample, inventory coverage, proposal grounding, scoring of recorded prediction digests, subgroup counts and paired bootstrap. Text-retriever predictions and gate probabilities are recorded model outputs.",
+    "verified_case_rows": 2046,
+    "verified_method_outcome_cells": 390,
+    "verified_prediction_outcomes": 20460,
+    "verified_subgroups": 13
+  },
+  "source_dialogues": 4201,
+  "strata": {
+    "affirm_unchanged": {
+      "broad_unchanged_frames": 4034,
+      "eligible_at_risk": 3875,
+      "eligible_change": {
+        "unchanged": 9901
+      },
+      "eligible_dialogues": 2471,
+      "eligible_frames": 3294,
+      "eligible_targets": 9901,
+      "selected": 624,
+      "selected_at_risk": 264,
+      "selected_change": {
+        "unchanged": 624
+      },
+      "selected_seen_service": 178
+    },
+    "positive": {
+      "eligible_at_risk": 3019,
+      "eligible_change": {
+        "addition": 3857,
+        "replacement": 269
+      },
+      "eligible_dialogues": 2525,
+      "eligible_frames": 3691,
+      "eligible_targets": 4126,
+      "selected": 1293,
+      "selected_change": {
+        "addition": 1219,
+        "replacement": 74
+      },
+      "selected_seen_service": 132
+    },
+    "reject": {
+      "broad_unchanged_frames": 3153,
+      "eligible_at_risk": 1193,
+      "eligible_change": {
+        "unchanged": 1544
+      },
+      "eligible_dialogues": 557,
+      "eligible_frames": 637,
+      "eligible_targets": 1544,
+      "selected": 129,
+      "selected_at_risk": 101,
+      "selected_change": {
+        "unchanged": 129
+      },
+      "selected_seen_service": 42
+    }
+  },
+  "verified_source_files": 62
+}

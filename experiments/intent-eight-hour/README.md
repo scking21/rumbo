@@ -20,11 +20,17 @@ A normal-entry test found that two different intended “Saturday.” replies pr
 
 An extractive question-answering model sent 12/24 unsupported questions for verification on the previously examined bank, up from 0/24 for the lookup warning. It also withheld 3/24 supported answers. On a further 32 questions authored after the model was frozen, it made 24 correct support decisions versus 16 for the lookup warning. It still treated the closing bell count as known from a quote that only gave the opening count. [Model comparison and in-domain control](answerability/README.md)
 
+When successors actually answered from excerpts, selecting the first literal occurrence led them to answer from the wrong exchange four times in 16 under each prompt. A verified source turn and its immediately preceding turn yielded 12 grounded answers, zero wrong answers and four appropriate abstentions. Showing three preceding turns introduced two to three wrong answers. [First responses and blinded judgments](context-readers/README.md)
+
+On 1,293 implicit changes in Google's Schema-Guided Dialogue test split, the preceding utterance identified 707 values and a six-turn window identified 975 when the matcher had a value inventory built from other test dialogues for the same service. With only exact-service training and public schema entries, those counts fell to 176 and 222. A state label in these simulated dialogues measures what changed in the annotation. [External state recovery and unchanged controls](dialogue-confirmations/README.md)
+
 A caller test found that the shipped lookup already recovered 44 of 48 complete target quotes in one call at 400 characters. Opening a pointer after a 200-character lookup reached those same 44 with 48 extra calls. One 800-character lookup reached 45. This measures the delivery of the quote; the independently held-out warning comparison above measures whether it supports the question. [Real caller comparison](lookup-followup/README.md)
 
 In 24,000 generated dispatch conversations, replacing one turn with familiar wording improved exact decisions by 3.43 percentage points under a scope-aware rule. Fewer unnecessary reviews explained most of the gain. Wrong assertions changed by −0.07 points, with an approximate 95% interval from −0.22 to +0.08. [Single-turn intervention and negative controls](longitudinal/diagnostic/RESULTS.md)
 
 On 33 held-out search topics, a learned selector of clarifying questions achieved 0.1688 on the official top-three document ranking metric. A generic-style question selector reached 0.2074. Including the real user reply improved the learned selector's result by 0.0593 over withholding the reply to that same question. An independent wrong-answer control had too few judged documents to establish how much depended on the reply being the right one. [External clarification outcomes](clarification-outcomes/README.md)
+
+Checking one full quotation for a warning cost about 11 additional microseconds in two independently run warm-renderer comparisons. The timing study isolated the cost relative to a pointer-only control; cold command-line timings varied more on the shared host. [Measured cost, interval estimates and full execution receipts](lookup-cost/README.md)
 
 ## Evidence during the run
 

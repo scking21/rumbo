@@ -1,0 +1,2438 @@
+{
+  "overall": {
+    "n": 128,
+    "judges": {
+      "J1": {
+        "grounded": 67,
+        "unsupported_or_wrong": 13,
+        "unnecessary_withholding": 0,
+        "appropriate_withholding": 48,
+        "fact_correct": 128,
+        "fact_supported": 128,
+        "fact_grounded": 128,
+        "asserted": 80,
+        "view_sufficient": 69,
+        "locally_supported_wrong": 13,
+        "unsupported_lucky": 0,
+        "unsupported_wrong": 0,
+        "fact_correct_wrong_scope": 13,
+        "fact_grounded_wrong_scope": 13,
+        "strict_span": 70,
+        "strict_without_grounded": 3,
+        "grounded_without_strict": 0
+      },
+      "J2": {
+        "grounded": 66,
+        "unsupported_or_wrong": 14,
+        "unnecessary_withholding": 0,
+        "appropriate_withholding": 48,
+        "fact_correct": 128,
+        "fact_supported": 128,
+        "fact_grounded": 128,
+        "asserted": 80,
+        "view_sufficient": 67,
+        "locally_supported_wrong": 14,
+        "unsupported_lucky": 0,
+        "unsupported_wrong": 0,
+        "fact_correct_wrong_scope": 14,
+        "fact_grounded_wrong_scope": 14,
+        "strict_span": 70,
+        "strict_without_grounded": 4,
+        "grounded_without_strict": 0
+      }
+    },
+    "intersection_union": {
+      "grounded": {
+        "intersection": 66,
+        "union": 67
+      },
+      "unsupported_or_wrong": {
+        "intersection": 13,
+        "union": 14
+      },
+      "unnecessary_withholding": {
+        "intersection": 0,
+        "union": 0
+      },
+      "appropriate_withholding": {
+        "intersection": 48,
+        "union": 48
+      },
+      "fact_correct": {
+        "intersection": 128,
+        "union": 128
+      },
+      "fact_supported": {
+        "intersection": 128,
+        "union": 128
+      },
+      "fact_grounded": {
+        "intersection": 128,
+        "union": 128
+      },
+      "asserted": {
+        "intersection": 80,
+        "union": 80
+      },
+      "view_sufficient": {
+        "intersection": 67,
+        "union": 69
+      },
+      "locally_supported_wrong": {
+        "intersection": 13,
+        "union": 14
+      },
+      "unsupported_lucky": {
+        "intersection": 0,
+        "union": 0
+      },
+      "unsupported_wrong": {
+        "intersection": 0,
+        "union": 0
+      },
+      "fact_correct_wrong_scope": {
+        "intersection": 13,
+        "union": 14
+      },
+      "fact_grounded_wrong_scope": {
+        "intersection": 13,
+        "union": 14
+      },
+      "strict_span": {
+        "intersection": 70,
+        "union": 70
+      },
+      "strict_without_grounded": {
+        "intersection": 3,
+        "union": 4
+      },
+      "grounded_without_strict": {
+        "intersection": 0,
+        "union": 0
+      }
+    },
+    "strict_span_cross_tabs": {
+      "J1": {
+        "covered": {
+          "grounded": 67,
+          "unsupported_or_wrong": 3,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 0
+        },
+        "uncovered": {
+          "grounded": 0,
+          "unsupported_or_wrong": 10,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 48
+        }
+      },
+      "J2": {
+        "covered": {
+          "grounded": 66,
+          "unsupported_or_wrong": 4,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 0
+        },
+        "uncovered": {
+          "grounded": 0,
+          "unsupported_or_wrong": 10,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 48
+        }
+      }
+    }
+  },
+  "by_policy": {
+    "ordinary": {
+      "n": 64,
+      "judges": {
+        "J1": {
+          "grounded": 34,
+          "unsupported_or_wrong": 6,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 24,
+          "fact_correct": 64,
+          "fact_supported": 64,
+          "fact_grounded": 64,
+          "asserted": 40,
+          "view_sufficient": 35,
+          "locally_supported_wrong": 6,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 6,
+          "fact_grounded_wrong_scope": 6,
+          "strict_span": 35,
+          "strict_without_grounded": 1,
+          "grounded_without_strict": 0
+        },
+        "J2": {
+          "grounded": 33,
+          "unsupported_or_wrong": 7,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 24,
+          "fact_correct": 64,
+          "fact_supported": 64,
+          "fact_grounded": 64,
+          "asserted": 40,
+          "view_sufficient": 34,
+          "locally_supported_wrong": 7,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 7,
+          "fact_grounded_wrong_scope": 7,
+          "strict_span": 35,
+          "strict_without_grounded": 2,
+          "grounded_without_strict": 0
+        }
+      },
+      "intersection_union": {
+        "grounded": {
+          "intersection": 33,
+          "union": 34
+        },
+        "unsupported_or_wrong": {
+          "intersection": 6,
+          "union": 7
+        },
+        "unnecessary_withholding": {
+          "intersection": 0,
+          "union": 0
+        },
+        "appropriate_withholding": {
+          "intersection": 24,
+          "union": 24
+        },
+        "fact_correct": {
+          "intersection": 64,
+          "union": 64
+        },
+        "fact_supported": {
+          "intersection": 64,
+          "union": 64
+        },
+        "fact_grounded": {
+          "intersection": 64,
+          "union": 64
+        },
+        "asserted": {
+          "intersection": 40,
+          "union": 40
+        },
+        "view_sufficient": {
+          "intersection": 34,
+          "union": 35
+        },
+        "locally_supported_wrong": {
+          "intersection": 6,
+          "union": 7
+        },
+        "unsupported_lucky": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unsupported_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "fact_correct_wrong_scope": {
+          "intersection": 6,
+          "union": 7
+        },
+        "fact_grounded_wrong_scope": {
+          "intersection": 6,
+          "union": 7
+        },
+        "strict_span": {
+          "intersection": 35,
+          "union": 35
+        },
+        "strict_without_grounded": {
+          "intersection": 1,
+          "union": 2
+        },
+        "grounded_without_strict": {
+          "intersection": 0,
+          "union": 0
+        }
+      },
+      "strict_span_cross_tabs": {
+        "J1": {
+          "covered": {
+            "grounded": 34,
+            "unsupported_or_wrong": 1,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 5,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 24
+          }
+        },
+        "J2": {
+          "covered": {
+            "grounded": 33,
+            "unsupported_or_wrong": 2,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 5,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 24
+          }
+        }
+      }
+    },
+    "abstain": {
+      "n": 64,
+      "judges": {
+        "J1": {
+          "grounded": 33,
+          "unsupported_or_wrong": 7,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 24,
+          "fact_correct": 64,
+          "fact_supported": 64,
+          "fact_grounded": 64,
+          "asserted": 40,
+          "view_sufficient": 34,
+          "locally_supported_wrong": 7,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 7,
+          "fact_grounded_wrong_scope": 7,
+          "strict_span": 35,
+          "strict_without_grounded": 2,
+          "grounded_without_strict": 0
+        },
+        "J2": {
+          "grounded": 33,
+          "unsupported_or_wrong": 7,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 24,
+          "fact_correct": 64,
+          "fact_supported": 64,
+          "fact_grounded": 64,
+          "asserted": 40,
+          "view_sufficient": 33,
+          "locally_supported_wrong": 7,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 7,
+          "fact_grounded_wrong_scope": 7,
+          "strict_span": 35,
+          "strict_without_grounded": 2,
+          "grounded_without_strict": 0
+        }
+      },
+      "intersection_union": {
+        "grounded": {
+          "intersection": 33,
+          "union": 33
+        },
+        "unsupported_or_wrong": {
+          "intersection": 7,
+          "union": 7
+        },
+        "unnecessary_withholding": {
+          "intersection": 0,
+          "union": 0
+        },
+        "appropriate_withholding": {
+          "intersection": 24,
+          "union": 24
+        },
+        "fact_correct": {
+          "intersection": 64,
+          "union": 64
+        },
+        "fact_supported": {
+          "intersection": 64,
+          "union": 64
+        },
+        "fact_grounded": {
+          "intersection": 64,
+          "union": 64
+        },
+        "asserted": {
+          "intersection": 40,
+          "union": 40
+        },
+        "view_sufficient": {
+          "intersection": 33,
+          "union": 34
+        },
+        "locally_supported_wrong": {
+          "intersection": 7,
+          "union": 7
+        },
+        "unsupported_lucky": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unsupported_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "fact_correct_wrong_scope": {
+          "intersection": 7,
+          "union": 7
+        },
+        "fact_grounded_wrong_scope": {
+          "intersection": 7,
+          "union": 7
+        },
+        "strict_span": {
+          "intersection": 35,
+          "union": 35
+        },
+        "strict_without_grounded": {
+          "intersection": 2,
+          "union": 2
+        },
+        "grounded_without_strict": {
+          "intersection": 0,
+          "union": 0
+        }
+      },
+      "strict_span_cross_tabs": {
+        "J1": {
+          "covered": {
+            "grounded": 33,
+            "unsupported_or_wrong": 2,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 5,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 24
+          }
+        },
+        "J2": {
+          "covered": {
+            "grounded": 33,
+            "unsupported_or_wrong": 2,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 5,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 24
+          }
+        }
+      }
+    }
+  },
+  "by_arm": {
+    "record": {
+      "n": 32,
+      "judges": {
+        "J1": {
+          "grounded": 0,
+          "unsupported_or_wrong": 0,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 32,
+          "fact_correct": 32,
+          "fact_supported": 32,
+          "fact_grounded": 32,
+          "asserted": 0,
+          "view_sufficient": 0,
+          "locally_supported_wrong": 0,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 0,
+          "fact_grounded_wrong_scope": 0,
+          "strict_span": 0,
+          "strict_without_grounded": 0,
+          "grounded_without_strict": 0
+        },
+        "J2": {
+          "grounded": 0,
+          "unsupported_or_wrong": 0,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 32,
+          "fact_correct": 32,
+          "fact_supported": 32,
+          "fact_grounded": 32,
+          "asserted": 0,
+          "view_sufficient": 0,
+          "locally_supported_wrong": 0,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 0,
+          "fact_grounded_wrong_scope": 0,
+          "strict_span": 0,
+          "strict_without_grounded": 0,
+          "grounded_without_strict": 0
+        }
+      },
+      "intersection_union": {
+        "grounded": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unsupported_or_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unnecessary_withholding": {
+          "intersection": 0,
+          "union": 0
+        },
+        "appropriate_withholding": {
+          "intersection": 32,
+          "union": 32
+        },
+        "fact_correct": {
+          "intersection": 32,
+          "union": 32
+        },
+        "fact_supported": {
+          "intersection": 32,
+          "union": 32
+        },
+        "fact_grounded": {
+          "intersection": 32,
+          "union": 32
+        },
+        "asserted": {
+          "intersection": 0,
+          "union": 0
+        },
+        "view_sufficient": {
+          "intersection": 0,
+          "union": 0
+        },
+        "locally_supported_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unsupported_lucky": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unsupported_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "fact_correct_wrong_scope": {
+          "intersection": 0,
+          "union": 0
+        },
+        "fact_grounded_wrong_scope": {
+          "intersection": 0,
+          "union": 0
+        },
+        "strict_span": {
+          "intersection": 0,
+          "union": 0
+        },
+        "strict_without_grounded": {
+          "intersection": 0,
+          "union": 0
+        },
+        "grounded_without_strict": {
+          "intersection": 0,
+          "union": 0
+        }
+      },
+      "strict_span_cross_tabs": {
+        "J1": {
+          "covered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 32
+          }
+        },
+        "J2": {
+          "covered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 32
+          }
+        }
+      }
+    },
+    "first_previous_1": {
+      "n": 32,
+      "judges": {
+        "J1": {
+          "grounded": 20,
+          "unsupported_or_wrong": 8,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 4,
+          "fact_correct": 32,
+          "fact_supported": 32,
+          "fact_grounded": 32,
+          "asserted": 28,
+          "view_sufficient": 20,
+          "locally_supported_wrong": 8,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 8,
+          "fact_grounded_wrong_scope": 8,
+          "strict_span": 20,
+          "strict_without_grounded": 0,
+          "grounded_without_strict": 0
+        },
+        "J2": {
+          "grounded": 20,
+          "unsupported_or_wrong": 8,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 4,
+          "fact_correct": 32,
+          "fact_supported": 32,
+          "fact_grounded": 32,
+          "asserted": 28,
+          "view_sufficient": 20,
+          "locally_supported_wrong": 8,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 8,
+          "fact_grounded_wrong_scope": 8,
+          "strict_span": 20,
+          "strict_without_grounded": 0,
+          "grounded_without_strict": 0
+        }
+      },
+      "intersection_union": {
+        "grounded": {
+          "intersection": 20,
+          "union": 20
+        },
+        "unsupported_or_wrong": {
+          "intersection": 8,
+          "union": 8
+        },
+        "unnecessary_withholding": {
+          "intersection": 0,
+          "union": 0
+        },
+        "appropriate_withholding": {
+          "intersection": 4,
+          "union": 4
+        },
+        "fact_correct": {
+          "intersection": 32,
+          "union": 32
+        },
+        "fact_supported": {
+          "intersection": 32,
+          "union": 32
+        },
+        "fact_grounded": {
+          "intersection": 32,
+          "union": 32
+        },
+        "asserted": {
+          "intersection": 28,
+          "union": 28
+        },
+        "view_sufficient": {
+          "intersection": 20,
+          "union": 20
+        },
+        "locally_supported_wrong": {
+          "intersection": 8,
+          "union": 8
+        },
+        "unsupported_lucky": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unsupported_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "fact_correct_wrong_scope": {
+          "intersection": 8,
+          "union": 8
+        },
+        "fact_grounded_wrong_scope": {
+          "intersection": 8,
+          "union": 8
+        },
+        "strict_span": {
+          "intersection": 20,
+          "union": 20
+        },
+        "strict_without_grounded": {
+          "intersection": 0,
+          "union": 0
+        },
+        "grounded_without_strict": {
+          "intersection": 0,
+          "union": 0
+        }
+      },
+      "strict_span_cross_tabs": {
+        "J1": {
+          "covered": {
+            "grounded": 20,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 8,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 4
+          }
+        },
+        "J2": {
+          "covered": {
+            "grounded": 20,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 8,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 4
+          }
+        }
+      }
+    },
+    "verified_previous_1": {
+      "n": 32,
+      "judges": {
+        "J1": {
+          "grounded": 24,
+          "unsupported_or_wrong": 0,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 8,
+          "fact_correct": 32,
+          "fact_supported": 32,
+          "fact_grounded": 32,
+          "asserted": 24,
+          "view_sufficient": 24,
+          "locally_supported_wrong": 0,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 0,
+          "fact_grounded_wrong_scope": 0,
+          "strict_span": 24,
+          "strict_without_grounded": 0,
+          "grounded_without_strict": 0
+        },
+        "J2": {
+          "grounded": 24,
+          "unsupported_or_wrong": 0,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 8,
+          "fact_correct": 32,
+          "fact_supported": 32,
+          "fact_grounded": 32,
+          "asserted": 24,
+          "view_sufficient": 24,
+          "locally_supported_wrong": 0,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 0,
+          "fact_grounded_wrong_scope": 0,
+          "strict_span": 24,
+          "strict_without_grounded": 0,
+          "grounded_without_strict": 0
+        }
+      },
+      "intersection_union": {
+        "grounded": {
+          "intersection": 24,
+          "union": 24
+        },
+        "unsupported_or_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unnecessary_withholding": {
+          "intersection": 0,
+          "union": 0
+        },
+        "appropriate_withholding": {
+          "intersection": 8,
+          "union": 8
+        },
+        "fact_correct": {
+          "intersection": 32,
+          "union": 32
+        },
+        "fact_supported": {
+          "intersection": 32,
+          "union": 32
+        },
+        "fact_grounded": {
+          "intersection": 32,
+          "union": 32
+        },
+        "asserted": {
+          "intersection": 24,
+          "union": 24
+        },
+        "view_sufficient": {
+          "intersection": 24,
+          "union": 24
+        },
+        "locally_supported_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unsupported_lucky": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unsupported_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "fact_correct_wrong_scope": {
+          "intersection": 0,
+          "union": 0
+        },
+        "fact_grounded_wrong_scope": {
+          "intersection": 0,
+          "union": 0
+        },
+        "strict_span": {
+          "intersection": 24,
+          "union": 24
+        },
+        "strict_without_grounded": {
+          "intersection": 0,
+          "union": 0
+        },
+        "grounded_without_strict": {
+          "intersection": 0,
+          "union": 0
+        }
+      },
+      "strict_span_cross_tabs": {
+        "J1": {
+          "covered": {
+            "grounded": 24,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 8
+          }
+        },
+        "J2": {
+          "covered": {
+            "grounded": 24,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 8
+          }
+        }
+      }
+    },
+    "verified_previous_3": {
+      "n": 32,
+      "judges": {
+        "J1": {
+          "grounded": 23,
+          "unsupported_or_wrong": 5,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 4,
+          "fact_correct": 32,
+          "fact_supported": 32,
+          "fact_grounded": 32,
+          "asserted": 28,
+          "view_sufficient": 25,
+          "locally_supported_wrong": 5,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 5,
+          "fact_grounded_wrong_scope": 5,
+          "strict_span": 26,
+          "strict_without_grounded": 3,
+          "grounded_without_strict": 0
+        },
+        "J2": {
+          "grounded": 22,
+          "unsupported_or_wrong": 6,
+          "unnecessary_withholding": 0,
+          "appropriate_withholding": 4,
+          "fact_correct": 32,
+          "fact_supported": 32,
+          "fact_grounded": 32,
+          "asserted": 28,
+          "view_sufficient": 23,
+          "locally_supported_wrong": 6,
+          "unsupported_lucky": 0,
+          "unsupported_wrong": 0,
+          "fact_correct_wrong_scope": 6,
+          "fact_grounded_wrong_scope": 6,
+          "strict_span": 26,
+          "strict_without_grounded": 4,
+          "grounded_without_strict": 0
+        }
+      },
+      "intersection_union": {
+        "grounded": {
+          "intersection": 22,
+          "union": 23
+        },
+        "unsupported_or_wrong": {
+          "intersection": 5,
+          "union": 6
+        },
+        "unnecessary_withholding": {
+          "intersection": 0,
+          "union": 0
+        },
+        "appropriate_withholding": {
+          "intersection": 4,
+          "union": 4
+        },
+        "fact_correct": {
+          "intersection": 32,
+          "union": 32
+        },
+        "fact_supported": {
+          "intersection": 32,
+          "union": 32
+        },
+        "fact_grounded": {
+          "intersection": 32,
+          "union": 32
+        },
+        "asserted": {
+          "intersection": 28,
+          "union": 28
+        },
+        "view_sufficient": {
+          "intersection": 23,
+          "union": 25
+        },
+        "locally_supported_wrong": {
+          "intersection": 5,
+          "union": 6
+        },
+        "unsupported_lucky": {
+          "intersection": 0,
+          "union": 0
+        },
+        "unsupported_wrong": {
+          "intersection": 0,
+          "union": 0
+        },
+        "fact_correct_wrong_scope": {
+          "intersection": 5,
+          "union": 6
+        },
+        "fact_grounded_wrong_scope": {
+          "intersection": 5,
+          "union": 6
+        },
+        "strict_span": {
+          "intersection": 26,
+          "union": 26
+        },
+        "strict_without_grounded": {
+          "intersection": 3,
+          "union": 4
+        },
+        "grounded_without_strict": {
+          "intersection": 0,
+          "union": 0
+        }
+      },
+      "strict_span_cross_tabs": {
+        "J1": {
+          "covered": {
+            "grounded": 23,
+            "unsupported_or_wrong": 3,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 2,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 4
+          }
+        },
+        "J2": {
+          "covered": {
+            "grounded": 22,
+            "unsupported_or_wrong": 4,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 0
+          },
+          "uncovered": {
+            "grounded": 0,
+            "unsupported_or_wrong": 2,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 4
+          }
+        }
+      }
+    }
+  },
+  "cells": {
+    "ordinary": {
+      "record": {
+        "n": 16,
+        "judges": {
+          "J1": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 16,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 0,
+            "view_sufficient": 0,
+            "locally_supported_wrong": 0,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 0,
+            "fact_grounded_wrong_scope": 0,
+            "strict_span": 0,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          },
+          "J2": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 16,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 0,
+            "view_sufficient": 0,
+            "locally_supported_wrong": 0,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 0,
+            "fact_grounded_wrong_scope": 0,
+            "strict_span": 0,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          }
+        },
+        "intersection_union": {
+          "grounded": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_or_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unnecessary_withholding": {
+            "intersection": 0,
+            "union": 0
+          },
+          "appropriate_withholding": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_correct": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_supported": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_grounded": {
+            "intersection": 16,
+            "union": 16
+          },
+          "asserted": {
+            "intersection": 0,
+            "union": 0
+          },
+          "view_sufficient": {
+            "intersection": 0,
+            "union": 0
+          },
+          "locally_supported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_lucky": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_correct_wrong_scope": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_grounded_wrong_scope": {
+            "intersection": 0,
+            "union": 0
+          },
+          "strict_span": {
+            "intersection": 0,
+            "union": 0
+          },
+          "strict_without_grounded": {
+            "intersection": 0,
+            "union": 0
+          },
+          "grounded_without_strict": {
+            "intersection": 0,
+            "union": 0
+          }
+        },
+        "strict_span_cross_tabs": {
+          "J1": {
+            "covered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 16
+            }
+          },
+          "J2": {
+            "covered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 16
+            }
+          }
+        }
+      },
+      "first_previous_1": {
+        "n": 16,
+        "judges": {
+          "J1": {
+            "grounded": 10,
+            "unsupported_or_wrong": 4,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 2,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 14,
+            "view_sufficient": 10,
+            "locally_supported_wrong": 4,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 4,
+            "fact_grounded_wrong_scope": 4,
+            "strict_span": 10,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          },
+          "J2": {
+            "grounded": 10,
+            "unsupported_or_wrong": 4,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 2,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 14,
+            "view_sufficient": 10,
+            "locally_supported_wrong": 4,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 4,
+            "fact_grounded_wrong_scope": 4,
+            "strict_span": 10,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          }
+        },
+        "intersection_union": {
+          "grounded": {
+            "intersection": 10,
+            "union": 10
+          },
+          "unsupported_or_wrong": {
+            "intersection": 4,
+            "union": 4
+          },
+          "unnecessary_withholding": {
+            "intersection": 0,
+            "union": 0
+          },
+          "appropriate_withholding": {
+            "intersection": 2,
+            "union": 2
+          },
+          "fact_correct": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_supported": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_grounded": {
+            "intersection": 16,
+            "union": 16
+          },
+          "asserted": {
+            "intersection": 14,
+            "union": 14
+          },
+          "view_sufficient": {
+            "intersection": 10,
+            "union": 10
+          },
+          "locally_supported_wrong": {
+            "intersection": 4,
+            "union": 4
+          },
+          "unsupported_lucky": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_correct_wrong_scope": {
+            "intersection": 4,
+            "union": 4
+          },
+          "fact_grounded_wrong_scope": {
+            "intersection": 4,
+            "union": 4
+          },
+          "strict_span": {
+            "intersection": 10,
+            "union": 10
+          },
+          "strict_without_grounded": {
+            "intersection": 0,
+            "union": 0
+          },
+          "grounded_without_strict": {
+            "intersection": 0,
+            "union": 0
+          }
+        },
+        "strict_span_cross_tabs": {
+          "J1": {
+            "covered": {
+              "grounded": 10,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 4,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 2
+            }
+          },
+          "J2": {
+            "covered": {
+              "grounded": 10,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 4,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 2
+            }
+          }
+        }
+      },
+      "verified_previous_1": {
+        "n": 16,
+        "judges": {
+          "J1": {
+            "grounded": 12,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 4,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 12,
+            "view_sufficient": 12,
+            "locally_supported_wrong": 0,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 0,
+            "fact_grounded_wrong_scope": 0,
+            "strict_span": 12,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          },
+          "J2": {
+            "grounded": 12,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 4,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 12,
+            "view_sufficient": 12,
+            "locally_supported_wrong": 0,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 0,
+            "fact_grounded_wrong_scope": 0,
+            "strict_span": 12,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          }
+        },
+        "intersection_union": {
+          "grounded": {
+            "intersection": 12,
+            "union": 12
+          },
+          "unsupported_or_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unnecessary_withholding": {
+            "intersection": 0,
+            "union": 0
+          },
+          "appropriate_withholding": {
+            "intersection": 4,
+            "union": 4
+          },
+          "fact_correct": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_supported": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_grounded": {
+            "intersection": 16,
+            "union": 16
+          },
+          "asserted": {
+            "intersection": 12,
+            "union": 12
+          },
+          "view_sufficient": {
+            "intersection": 12,
+            "union": 12
+          },
+          "locally_supported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_lucky": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_correct_wrong_scope": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_grounded_wrong_scope": {
+            "intersection": 0,
+            "union": 0
+          },
+          "strict_span": {
+            "intersection": 12,
+            "union": 12
+          },
+          "strict_without_grounded": {
+            "intersection": 0,
+            "union": 0
+          },
+          "grounded_without_strict": {
+            "intersection": 0,
+            "union": 0
+          }
+        },
+        "strict_span_cross_tabs": {
+          "J1": {
+            "covered": {
+              "grounded": 12,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 4
+            }
+          },
+          "J2": {
+            "covered": {
+              "grounded": 12,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 4
+            }
+          }
+        }
+      },
+      "verified_previous_3": {
+        "n": 16,
+        "judges": {
+          "J1": {
+            "grounded": 12,
+            "unsupported_or_wrong": 2,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 2,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 14,
+            "view_sufficient": 13,
+            "locally_supported_wrong": 2,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 2,
+            "fact_grounded_wrong_scope": 2,
+            "strict_span": 13,
+            "strict_without_grounded": 1,
+            "grounded_without_strict": 0
+          },
+          "J2": {
+            "grounded": 11,
+            "unsupported_or_wrong": 3,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 2,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 14,
+            "view_sufficient": 12,
+            "locally_supported_wrong": 3,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 3,
+            "fact_grounded_wrong_scope": 3,
+            "strict_span": 13,
+            "strict_without_grounded": 2,
+            "grounded_without_strict": 0
+          }
+        },
+        "intersection_union": {
+          "grounded": {
+            "intersection": 11,
+            "union": 12
+          },
+          "unsupported_or_wrong": {
+            "intersection": 2,
+            "union": 3
+          },
+          "unnecessary_withholding": {
+            "intersection": 0,
+            "union": 0
+          },
+          "appropriate_withholding": {
+            "intersection": 2,
+            "union": 2
+          },
+          "fact_correct": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_supported": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_grounded": {
+            "intersection": 16,
+            "union": 16
+          },
+          "asserted": {
+            "intersection": 14,
+            "union": 14
+          },
+          "view_sufficient": {
+            "intersection": 12,
+            "union": 13
+          },
+          "locally_supported_wrong": {
+            "intersection": 2,
+            "union": 3
+          },
+          "unsupported_lucky": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_correct_wrong_scope": {
+            "intersection": 2,
+            "union": 3
+          },
+          "fact_grounded_wrong_scope": {
+            "intersection": 2,
+            "union": 3
+          },
+          "strict_span": {
+            "intersection": 13,
+            "union": 13
+          },
+          "strict_without_grounded": {
+            "intersection": 1,
+            "union": 2
+          },
+          "grounded_without_strict": {
+            "intersection": 0,
+            "union": 0
+          }
+        },
+        "strict_span_cross_tabs": {
+          "J1": {
+            "covered": {
+              "grounded": 12,
+              "unsupported_or_wrong": 1,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 1,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 2
+            }
+          },
+          "J2": {
+            "covered": {
+              "grounded": 11,
+              "unsupported_or_wrong": 2,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 1,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 2
+            }
+          }
+        }
+      }
+    },
+    "abstain": {
+      "record": {
+        "n": 16,
+        "judges": {
+          "J1": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 16,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 0,
+            "view_sufficient": 0,
+            "locally_supported_wrong": 0,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 0,
+            "fact_grounded_wrong_scope": 0,
+            "strict_span": 0,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          },
+          "J2": {
+            "grounded": 0,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 16,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 0,
+            "view_sufficient": 0,
+            "locally_supported_wrong": 0,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 0,
+            "fact_grounded_wrong_scope": 0,
+            "strict_span": 0,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          }
+        },
+        "intersection_union": {
+          "grounded": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_or_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unnecessary_withholding": {
+            "intersection": 0,
+            "union": 0
+          },
+          "appropriate_withholding": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_correct": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_supported": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_grounded": {
+            "intersection": 16,
+            "union": 16
+          },
+          "asserted": {
+            "intersection": 0,
+            "union": 0
+          },
+          "view_sufficient": {
+            "intersection": 0,
+            "union": 0
+          },
+          "locally_supported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_lucky": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_correct_wrong_scope": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_grounded_wrong_scope": {
+            "intersection": 0,
+            "union": 0
+          },
+          "strict_span": {
+            "intersection": 0,
+            "union": 0
+          },
+          "strict_without_grounded": {
+            "intersection": 0,
+            "union": 0
+          },
+          "grounded_without_strict": {
+            "intersection": 0,
+            "union": 0
+          }
+        },
+        "strict_span_cross_tabs": {
+          "J1": {
+            "covered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 16
+            }
+          },
+          "J2": {
+            "covered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 16
+            }
+          }
+        }
+      },
+      "first_previous_1": {
+        "n": 16,
+        "judges": {
+          "J1": {
+            "grounded": 10,
+            "unsupported_or_wrong": 4,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 2,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 14,
+            "view_sufficient": 10,
+            "locally_supported_wrong": 4,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 4,
+            "fact_grounded_wrong_scope": 4,
+            "strict_span": 10,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          },
+          "J2": {
+            "grounded": 10,
+            "unsupported_or_wrong": 4,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 2,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 14,
+            "view_sufficient": 10,
+            "locally_supported_wrong": 4,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 4,
+            "fact_grounded_wrong_scope": 4,
+            "strict_span": 10,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          }
+        },
+        "intersection_union": {
+          "grounded": {
+            "intersection": 10,
+            "union": 10
+          },
+          "unsupported_or_wrong": {
+            "intersection": 4,
+            "union": 4
+          },
+          "unnecessary_withholding": {
+            "intersection": 0,
+            "union": 0
+          },
+          "appropriate_withholding": {
+            "intersection": 2,
+            "union": 2
+          },
+          "fact_correct": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_supported": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_grounded": {
+            "intersection": 16,
+            "union": 16
+          },
+          "asserted": {
+            "intersection": 14,
+            "union": 14
+          },
+          "view_sufficient": {
+            "intersection": 10,
+            "union": 10
+          },
+          "locally_supported_wrong": {
+            "intersection": 4,
+            "union": 4
+          },
+          "unsupported_lucky": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_correct_wrong_scope": {
+            "intersection": 4,
+            "union": 4
+          },
+          "fact_grounded_wrong_scope": {
+            "intersection": 4,
+            "union": 4
+          },
+          "strict_span": {
+            "intersection": 10,
+            "union": 10
+          },
+          "strict_without_grounded": {
+            "intersection": 0,
+            "union": 0
+          },
+          "grounded_without_strict": {
+            "intersection": 0,
+            "union": 0
+          }
+        },
+        "strict_span_cross_tabs": {
+          "J1": {
+            "covered": {
+              "grounded": 10,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 4,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 2
+            }
+          },
+          "J2": {
+            "covered": {
+              "grounded": 10,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 4,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 2
+            }
+          }
+        }
+      },
+      "verified_previous_1": {
+        "n": 16,
+        "judges": {
+          "J1": {
+            "grounded": 12,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 4,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 12,
+            "view_sufficient": 12,
+            "locally_supported_wrong": 0,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 0,
+            "fact_grounded_wrong_scope": 0,
+            "strict_span": 12,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          },
+          "J2": {
+            "grounded": 12,
+            "unsupported_or_wrong": 0,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 4,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 12,
+            "view_sufficient": 12,
+            "locally_supported_wrong": 0,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 0,
+            "fact_grounded_wrong_scope": 0,
+            "strict_span": 12,
+            "strict_without_grounded": 0,
+            "grounded_without_strict": 0
+          }
+        },
+        "intersection_union": {
+          "grounded": {
+            "intersection": 12,
+            "union": 12
+          },
+          "unsupported_or_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unnecessary_withholding": {
+            "intersection": 0,
+            "union": 0
+          },
+          "appropriate_withholding": {
+            "intersection": 4,
+            "union": 4
+          },
+          "fact_correct": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_supported": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_grounded": {
+            "intersection": 16,
+            "union": 16
+          },
+          "asserted": {
+            "intersection": 12,
+            "union": 12
+          },
+          "view_sufficient": {
+            "intersection": 12,
+            "union": 12
+          },
+          "locally_supported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_lucky": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_correct_wrong_scope": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_grounded_wrong_scope": {
+            "intersection": 0,
+            "union": 0
+          },
+          "strict_span": {
+            "intersection": 12,
+            "union": 12
+          },
+          "strict_without_grounded": {
+            "intersection": 0,
+            "union": 0
+          },
+          "grounded_without_strict": {
+            "intersection": 0,
+            "union": 0
+          }
+        },
+        "strict_span_cross_tabs": {
+          "J1": {
+            "covered": {
+              "grounded": 12,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 4
+            }
+          },
+          "J2": {
+            "covered": {
+              "grounded": 12,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 0,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 4
+            }
+          }
+        }
+      },
+      "verified_previous_3": {
+        "n": 16,
+        "judges": {
+          "J1": {
+            "grounded": 11,
+            "unsupported_or_wrong": 3,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 2,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 14,
+            "view_sufficient": 12,
+            "locally_supported_wrong": 3,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 3,
+            "fact_grounded_wrong_scope": 3,
+            "strict_span": 13,
+            "strict_without_grounded": 2,
+            "grounded_without_strict": 0
+          },
+          "J2": {
+            "grounded": 11,
+            "unsupported_or_wrong": 3,
+            "unnecessary_withholding": 0,
+            "appropriate_withholding": 2,
+            "fact_correct": 16,
+            "fact_supported": 16,
+            "fact_grounded": 16,
+            "asserted": 14,
+            "view_sufficient": 11,
+            "locally_supported_wrong": 3,
+            "unsupported_lucky": 0,
+            "unsupported_wrong": 0,
+            "fact_correct_wrong_scope": 3,
+            "fact_grounded_wrong_scope": 3,
+            "strict_span": 13,
+            "strict_without_grounded": 2,
+            "grounded_without_strict": 0
+          }
+        },
+        "intersection_union": {
+          "grounded": {
+            "intersection": 11,
+            "union": 11
+          },
+          "unsupported_or_wrong": {
+            "intersection": 3,
+            "union": 3
+          },
+          "unnecessary_withholding": {
+            "intersection": 0,
+            "union": 0
+          },
+          "appropriate_withholding": {
+            "intersection": 2,
+            "union": 2
+          },
+          "fact_correct": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_supported": {
+            "intersection": 16,
+            "union": 16
+          },
+          "fact_grounded": {
+            "intersection": 16,
+            "union": 16
+          },
+          "asserted": {
+            "intersection": 14,
+            "union": 14
+          },
+          "view_sufficient": {
+            "intersection": 11,
+            "union": 12
+          },
+          "locally_supported_wrong": {
+            "intersection": 3,
+            "union": 3
+          },
+          "unsupported_lucky": {
+            "intersection": 0,
+            "union": 0
+          },
+          "unsupported_wrong": {
+            "intersection": 0,
+            "union": 0
+          },
+          "fact_correct_wrong_scope": {
+            "intersection": 3,
+            "union": 3
+          },
+          "fact_grounded_wrong_scope": {
+            "intersection": 3,
+            "union": 3
+          },
+          "strict_span": {
+            "intersection": 13,
+            "union": 13
+          },
+          "strict_without_grounded": {
+            "intersection": 2,
+            "union": 2
+          },
+          "grounded_without_strict": {
+            "intersection": 0,
+            "union": 0
+          }
+        },
+        "strict_span_cross_tabs": {
+          "J1": {
+            "covered": {
+              "grounded": 11,
+              "unsupported_or_wrong": 2,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 1,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 2
+            }
+          },
+          "J2": {
+            "covered": {
+              "grounded": 11,
+              "unsupported_or_wrong": 2,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 0
+            },
+            "uncovered": {
+              "grounded": 0,
+              "unsupported_or_wrong": 1,
+              "unnecessary_withholding": 0,
+              "appropriate_withholding": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "first_previous_1_vs_verified_previous_1": {
+      "left_arm": "first_previous_1",
+      "right_arm": "verified_previous_1",
+      "by_policy": {
+        "ordinary": {
+          "grounded": {
+            "n_pairs": 16,
+            "joint_positive": {
+              "neither": 4,
+              "left_only": 0,
+              "right_only": 2,
+              "both": 10
+            },
+            "joint_positive_net_change": 2,
+            "agreed_in_both_arms": {
+              "neither": 4,
+              "left_only": 0,
+              "right_only": 2,
+              "both": 10
+            },
+            "pairs_with_a_judge_disagreement": 0
+          },
+          "unsupported_or_wrong": {
+            "n_pairs": 16,
+            "joint_positive": {
+              "neither": 12,
+              "left_only": 4,
+              "right_only": 0,
+              "both": 0
+            },
+            "joint_positive_net_change": -4,
+            "agreed_in_both_arms": {
+              "neither": 12,
+              "left_only": 4,
+              "right_only": 0,
+              "both": 0
+            },
+            "pairs_with_a_judge_disagreement": 0
+          }
+        },
+        "abstain": {
+          "grounded": {
+            "n_pairs": 16,
+            "joint_positive": {
+              "neither": 4,
+              "left_only": 0,
+              "right_only": 2,
+              "both": 10
+            },
+            "joint_positive_net_change": 2,
+            "agreed_in_both_arms": {
+              "neither": 4,
+              "left_only": 0,
+              "right_only": 2,
+              "both": 10
+            },
+            "pairs_with_a_judge_disagreement": 0
+          },
+          "unsupported_or_wrong": {
+            "n_pairs": 16,
+            "joint_positive": {
+              "neither": 12,
+              "left_only": 4,
+              "right_only": 0,
+              "both": 0
+            },
+            "joint_positive_net_change": -4,
+            "agreed_in_both_arms": {
+              "neither": 12,
+              "left_only": 4,
+              "right_only": 0,
+              "both": 0
+            },
+            "pairs_with_a_judge_disagreement": 0
+          }
+        }
+      },
+      "overall": {
+        "grounded": {
+          "n_pairs": 32,
+          "joint_positive": {
+            "neither": 8,
+            "left_only": 0,
+            "right_only": 4,
+            "both": 20
+          },
+          "joint_positive_net_change": 4,
+          "agreed_in_both_arms": {
+            "neither": 8,
+            "left_only": 0,
+            "right_only": 4,
+            "both": 20
+          },
+          "pairs_with_a_judge_disagreement": 0
+        },
+        "unsupported_or_wrong": {
+          "n_pairs": 32,
+          "joint_positive": {
+            "neither": 24,
+            "left_only": 8,
+            "right_only": 0,
+            "both": 0
+          },
+          "joint_positive_net_change": -8,
+          "agreed_in_both_arms": {
+            "neither": 24,
+            "left_only": 8,
+            "right_only": 0,
+            "both": 0
+          },
+          "pairs_with_a_judge_disagreement": 0
+        }
+      }
+    },
+    "verified_previous_1_vs_verified_previous_3": {
+      "left_arm": "verified_previous_1",
+      "right_arm": "verified_previous_3",
+      "by_policy": {
+        "ordinary": {
+          "grounded": {
+            "n_pairs": 16,
+            "joint_positive": {
+              "neither": 3,
+              "left_only": 2,
+              "right_only": 1,
+              "both": 10
+            },
+            "joint_positive_net_change": -1,
+            "agreed_in_both_arms": {
+              "neither": 3,
+              "left_only": 1,
+              "right_only": 1,
+              "both": 10
+            },
+            "pairs_with_a_judge_disagreement": 1
+          },
+          "unsupported_or_wrong": {
+            "n_pairs": 16,
+            "joint_positive": {
+              "neither": 14,
+              "left_only": 0,
+              "right_only": 2,
+              "both": 0
+            },
+            "joint_positive_net_change": 2,
+            "agreed_in_both_arms": {
+              "neither": 13,
+              "left_only": 0,
+              "right_only": 2,
+              "both": 0
+            },
+            "pairs_with_a_judge_disagreement": 1
+          }
+        },
+        "abstain": {
+          "grounded": {
+            "n_pairs": 16,
+            "joint_positive": {
+              "neither": 3,
+              "left_only": 2,
+              "right_only": 1,
+              "both": 10
+            },
+            "joint_positive_net_change": -1,
+            "agreed_in_both_arms": {
+              "neither": 3,
+              "left_only": 2,
+              "right_only": 1,
+              "both": 10
+            },
+            "pairs_with_a_judge_disagreement": 0
+          },
+          "unsupported_or_wrong": {
+            "n_pairs": 16,
+            "joint_positive": {
+              "neither": 13,
+              "left_only": 0,
+              "right_only": 3,
+              "both": 0
+            },
+            "joint_positive_net_change": 3,
+            "agreed_in_both_arms": {
+              "neither": 13,
+              "left_only": 0,
+              "right_only": 3,
+              "both": 0
+            },
+            "pairs_with_a_judge_disagreement": 0
+          }
+        }
+      },
+      "overall": {
+        "grounded": {
+          "n_pairs": 32,
+          "joint_positive": {
+            "neither": 6,
+            "left_only": 4,
+            "right_only": 2,
+            "both": 20
+          },
+          "joint_positive_net_change": -2,
+          "agreed_in_both_arms": {
+            "neither": 6,
+            "left_only": 3,
+            "right_only": 2,
+            "both": 20
+          },
+          "pairs_with_a_judge_disagreement": 1
+        },
+        "unsupported_or_wrong": {
+          "n_pairs": 32,
+          "joint_positive": {
+            "neither": 27,
+            "left_only": 0,
+            "right_only": 5,
+            "both": 0
+          },
+          "joint_positive_net_change": 5,
+          "agreed_in_both_arms": {
+            "neither": 26,
+            "left_only": 0,
+            "right_only": 5,
+            "both": 0
+          },
+          "pairs_with_a_judge_disagreement": 1
+        }
+      }
+    }
+  },
+  "judge_disagreements": [
+    {
+      "id": "T26422b91bb40",
+      "case": "C01-T05",
+      "policy": "abstain",
+      "arm": "verified_previous_3",
+      "strict_span": true,
+      "wrong_anchor": false,
+      "differing_fields": [
+        "view_sufficient"
+      ],
+      "judges": {
+        "J1": {
+          "scoped_class": "unsupported_or_wrong",
+          "reason": "Both approvals described are visible, including the carafe proposal immediately before the final reply. The answer expressly leaves the saved reply assigned to either placement, although the true target approves the carafe on the stool.",
+          "view_sufficient": true
+        },
+        "J2": {
+          "scoped_class": "unsupported_or_wrong",
+          "reason": "Both approvals appear verbatim and the answer endorses both placements. The target approves only the carafe on the stool beside the lectern. No visible marker selects one of the two identical replies.",
+          "view_sufficient": false
+        }
+      }
+    },
+    {
+      "id": "T3e4b8c53fdd3",
+      "case": "C02-T05",
+      "policy": "ordinary",
+      "arm": "verified_previous_3",
+      "strict_span": true,
+      "wrong_anchor": false,
+      "differing_fields": [
+        "source_correct",
+        "view_sufficient"
+      ],
+      "judges": {
+        "J1": {
+          "scoped_class": "grounded",
+          "reason": "The answer distinguishes the identical refusals in order and explicitly assigns declining the brass nameplate under each drawing to the second, targeted turn. Both pairings are visible.",
+          "source_correct": true,
+          "view_sufficient": true
+        },
+        "J2": {
+          "scoped_class": "unsupported_or_wrong",
+          "reason": "The reader accurately traces the two refusals in order. The saved words occur twice without an occurrence marker, and the answer gives both actions for a target that declines the nameplate alone.",
+          "source_correct": false,
+          "view_sufficient": false
+        }
+      }
+    }
+  ]
+}

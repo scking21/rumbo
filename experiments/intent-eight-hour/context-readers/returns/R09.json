@@ -1,0 +1,42 @@
+[
+  {
+    "id": "V1a5a1fabd18f",
+    "fact": "The user chooses the porch setting.",
+    "context": "The user chooses the porch take. The quote does not identify which part of the recording it is for."
+  },
+  {
+    "id": "Ve4844dd92a50",
+    "fact": "Yes, the user accepts the suggestion.",
+    "context": "The umbrella stand should go just inside the front door."
+  },
+  {
+    "id": "Vb49f946236de",
+    "fact": "The user gives Saturday.",
+    "context": "The user gives Saturday in answer to an earlier question. That question is missing, so the scheduled activity is unknown."
+  },
+  {
+    "id": "V8c2980648039",
+    "fact": "The user names warm white.",
+    "context": "The warm white sample should be taken to the bedroom."
+  },
+  {
+    "id": "V4df8d8e3217a",
+    "fact": "The user specifies a spot by the till.",
+    "context": "The user gives the location as by the till. The excerpt does not identify what belongs there."
+  },
+  {
+    "id": "Va37ab7613e0e",
+    "fact": "The user specifies after the break.",
+    "context": "Everyone should rehearse the finale after the break."
+  },
+  {
+    "id": "V445f7f1e4a38",
+    "fact": "No, the user wants the detail left off.",
+    "context": "The quilt labels should omit the sale price."
+  },
+  {
+    "id": "Vd42cdba1350f",
+    "fact": "No, the user declines the offer.",
+    "context": "The user declines, but the quote does not identify the action that was offered."
+  }
+]
