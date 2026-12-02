@@ -1,0 +1,11 @@
+# Can Rumbo tell when the record answers a different question?
+
+The first independent test exposed a gap between retrieving the right quote and recognizing what it supports. On 48 new questions, both the shipped lookup and the proposed rule returned the complete intended quote every time. The candidate warned on **0 of 24** mismatches and **0 of 24** supported questions. Its ranked output was byte-identical to the shipped output across this cohort. In one matched pair the quote specified an envelope's color. It supported a question about the envelope and left the color of the paper inside unknown. [Independent cases, paired results and replay](lookup-evaluation/README.md)
+
+The proposal did recognize seven errors on the older questions used to design it. Rumbo's normal command ranks evidence. A separate prior helper that received the full conversation explicitly decided whether to answer, and on the new cohort it still issued 22 unsupported reports. These are separate interfaces and endpoints. This draft contains the tested product candidate and its limitations. [Candidate, known-set comparisons and counterexamples](product/README.md)
+
+On 61 human-labeled ClariQ topics, adding frozen semantic embeddings to a trained lexical predictor changed ordinal risk from 0.13927 to 0.13712. The paired 95% bootstrap interval for the change includes zero. The two predictors missed 10 and 8 high-need requests, respectively, and unnecessarily asked on 14 and 15 others. [Study, source provenance, and readback](external/README.md)
+
+## Evidence during the run
+
+The eight-hour window ends at 11:53:57 a.m. Central on December 2. Each hourly checkpoint will include the work actually completed, its main limitations, and the input or commit used to obtain it. The live CLI workload tests whether adding warnings changes the other information actually visible to callers at four character budgets. The separate synthetic study traces changes in ownership and in the support offered by individual conversation turns. [Work plan and upstream check](RUN.md) · [Real CLI pressure tests](budget-pressure/README.md) · [Initial paired receipts](budget-pressure/checkpoints/1006/audit.json) · [Counterfactual stress protocol](longitudinal/PROTOCOL.md)

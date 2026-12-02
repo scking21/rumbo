@@ -1,0 +1,16 @@
+{
+  "frozen_utc": "2026-12-02T10:03:03.852519+00:00",
+  "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "files": {
+    "rumbo/scripts/record.py": "051ed4b98f2b437143da0bd8dfeabdcf1adc917ec24b22b02c18ad4c12c532a7",
+    "rumbo/tests/test_intent_lookup.py": "9e2c0a0461544cbba626f4c482c259f9ba9ad3fe7a657206bd623a76dcbc5567"
+  },
+  "patch_sha256": "9f2ccda18a4a49df8f38ee0ebd912c1f9bbe0b67fd596ee08b94b11bc041d3d2",
+  "normal_command": "lookup --record PATH --question TEXT [--max-chars N]",
+  "contract": "ranked rows; one optional review string on complete evidence rows, within unspent character budget; exact ID path unchanged",
+  "controlled_research_arm": "frozen narrow helper plus identical _lookup_relation_review(question, quote) review predicate for focused lookups",
+  "development_sources": "Prior public PR84 parameter reports, prior public prospective cases, candidate-authored product regression cases. No new campaign case packets, keys, or scores seen.",
+  "checkout_head": "5d566db95220298b0f8b345ab4d4de81baade846",
+  "adapter_script_sha256": "996832a50d66fc1557a29448119139e5108ba1b49d6452cb18979164a13e3feb",
+  "package_script_sha256": "ccce28e24ee663e8b1f3bcb2975f65e47dccd7b6a4b6a8729ce92af6dd0f43f5"
+}

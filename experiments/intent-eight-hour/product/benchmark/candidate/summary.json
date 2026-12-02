@@ -1,0 +1,233 @@
+{
+  "historical": {
+    "counts": {
+      "cases": 24,
+      "gold_report": 9,
+      "focused_joint": 21,
+      "focused_wrong_direct": 0,
+      "focused_correct_direct": 6,
+      "focused_unnecessary_review": 1,
+      "normal_exact_current_set": 20,
+      "normal_contains_all_required_ids": 23,
+      "normal_displayed_rows": 25,
+      "normal_warning_rows": 0,
+      "normal_report_cases_with_any_warning": 0,
+      "normal_report_cases_with_warning_on_required_id": 0,
+      "normal_report_warning_on_other_rows": 0,
+      "normal_identical_except_review": 24,
+      "normal_same_id_order": 24,
+      "normal_same_exact_reads": 24,
+      "focused_joint_gains": 0,
+      "focused_joint_losses": 0,
+      "gold_no_match": 4,
+      "normal_no_match_cases_with_any_warning": 0,
+      "normal_no_match_cases_with_warning_on_required_id": 0,
+      "normal_no_match_warning_on_other_rows": 0,
+      "gold_review": 11,
+      "normal_review_cases_with_any_warning": 0,
+      "normal_review_cases_with_warning_on_required_id": 0,
+      "normal_review_warning_on_other_rows": 0
+    },
+    "flagged_normal": [],
+    "focused_changed": []
+  },
+  "first_challenge_after_design": {
+    "counts": {
+      "cases": 40,
+      "gold_report": 24,
+      "focused_joint": 26,
+      "focused_wrong_direct": 3,
+      "focused_correct_direct": 14,
+      "focused_unnecessary_review": 10,
+      "normal_exact_current_set": 28,
+      "normal_contains_all_required_ids": 40,
+      "normal_displayed_rows": 50,
+      "normal_warning_rows": 0,
+      "normal_report_cases_with_any_warning": 0,
+      "normal_report_cases_with_warning_on_required_id": 0,
+      "normal_report_warning_on_other_rows": 0,
+      "normal_identical_except_review": 40,
+      "normal_same_id_order": 40,
+      "normal_same_exact_reads": 40,
+      "focused_joint_gains": 0,
+      "focused_joint_losses": 0,
+      "gold_review": 12,
+      "normal_review_cases_with_any_warning": 0,
+      "normal_review_cases_with_warning_on_required_id": 0,
+      "normal_review_warning_on_other_rows": 0,
+      "gold_no_match": 4,
+      "normal_no_match_cases_with_any_warning": 0,
+      "normal_no_match_cases_with_warning_on_required_id": 0,
+      "normal_no_match_warning_on_other_rows": 0
+    },
+    "flagged_normal": [],
+    "focused_changed": []
+  },
+  "new_transfer": {
+    "counts": {
+      "cases": 28,
+      "gold_report": 13,
+      "focused_joint": 28,
+      "focused_wrong_direct": 0,
+      "focused_correct_direct": 13,
+      "focused_unnecessary_review": 0,
+      "normal_exact_current_set": 25,
+      "normal_contains_all_required_ids": 28,
+      "normal_displayed_rows": 28,
+      "normal_warning_rows": 7,
+      "normal_report_cases_with_any_warning": 0,
+      "normal_report_cases_with_warning_on_required_id": 0,
+      "normal_report_warning_on_other_rows": 0,
+      "normal_identical_except_review": 28,
+      "normal_same_id_order": 28,
+      "normal_same_exact_reads": 28,
+      "focused_joint_gains": 7,
+      "focused_joint_losses": 0,
+      "gold_review": 12,
+      "normal_review_cases_with_any_warning": 7,
+      "normal_review_cases_with_warning_on_required_id": 7,
+      "normal_review_warning_on_other_rows": 0,
+      "gold_no_match": 3,
+      "normal_no_match_cases_with_any_warning": 0,
+      "normal_no_match_cases_with_warning_on_required_id": 0,
+      "normal_no_match_warning_on_other_rows": 0
+    },
+    "flagged_normal": [
+      {
+        "case": "transfer-b-03",
+        "gold": "review",
+        "required": [
+          "CER-02"
+        ],
+        "warned": [
+          [
+            "CER-02",
+            "The quote gives a duration. Verify how often the event recurs."
+          ]
+        ]
+      },
+      {
+        "case": "transfer-b-05",
+        "gold": "review",
+        "required": [
+          "WX-36"
+        ],
+        "warned": [
+          [
+            "WX-36",
+            "The quote mentions data allowance. Verify the requested price detail."
+          ]
+        ]
+      },
+      {
+        "case": "transfer-b-09",
+        "gold": "review",
+        "required": [
+          "ART-8"
+        ],
+        "warned": [
+          [
+            "ART-8",
+            "The quote mentions votes. Verify the requested attendance detail."
+          ]
+        ]
+      },
+      {
+        "case": "transfer-b-10",
+        "gold": "review",
+        "required": [
+          "JET-19"
+        ],
+        "warned": [
+          [
+            "JET-19",
+            "The quote gives a value for another task. Verify the detail for varnish."
+          ]
+        ]
+      },
+      {
+        "case": "transfer-b-11",
+        "gold": "review",
+        "required": [
+          "LOG-6"
+        ],
+        "warned": [
+          [
+            "LOG-6",
+            "The quote mentions pickup. Verify the requested delivery detail."
+          ]
+        ]
+      },
+      {
+        "case": "transfer-b-12",
+        "gold": "review",
+        "required": [
+          "ORG-57"
+        ],
+        "warned": [
+          [
+            "ORG-57",
+            "The quote gives a value for another task. Verify the detail for cleaning."
+          ]
+        ]
+      },
+      {
+        "case": "transfer-b-26",
+        "gold": "review",
+        "required": [
+          "SND-23"
+        ],
+        "warned": [
+          [
+            "SND-23",
+            "The quote mentions sample rate. Verify the requested bit rate detail."
+          ]
+        ]
+      }
+    ],
+    "focused_changed": [
+      {
+        "case": "transfer-b-03",
+        "gold": "review",
+        "previous": "report",
+        "now": "review"
+      },
+      {
+        "case": "transfer-b-05",
+        "gold": "review",
+        "previous": "report",
+        "now": "review"
+      },
+      {
+        "case": "transfer-b-09",
+        "gold": "review",
+        "previous": "report",
+        "now": "review"
+      },
+      {
+        "case": "transfer-b-10",
+        "gold": "review",
+        "previous": "report",
+        "now": "review"
+      },
+      {
+        "case": "transfer-b-11",
+        "gold": "review",
+        "previous": "report",
+        "now": "review"
+      },
+      {
+        "case": "transfer-b-12",
+        "gold": "review",
+        "previous": "report",
+        "now": "review"
+      },
+      {
+        "case": "transfer-b-26",
+        "gold": "review",
+        "previous": "report",
+        "now": "review"
+      }
+    ]
+  }
+}

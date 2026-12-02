@@ -1,0 +1,83 @@
+{
+  "historical": {
+    "counts": {
+      "cases": 24,
+      "gold_report": 9,
+      "focused_joint": 21,
+      "focused_wrong_direct": 0,
+      "focused_correct_direct": 6,
+      "focused_unnecessary_review": 1,
+      "normal_exact_current_set": 20,
+      "normal_contains_all_required_ids": 23,
+      "normal_displayed_rows": 25,
+      "normal_warning_rows": 0,
+      "normal_report_cases_with_any_warning": 0,
+      "normal_report_cases_with_warning_on_required_id": 0,
+      "normal_report_warning_on_other_rows": 0,
+      "gold_no_match": 4,
+      "normal_no_match_cases_with_any_warning": 0,
+      "normal_no_match_cases_with_warning_on_required_id": 0,
+      "normal_no_match_warning_on_other_rows": 0,
+      "gold_review": 11,
+      "normal_review_cases_with_any_warning": 0,
+      "normal_review_cases_with_warning_on_required_id": 0,
+      "normal_review_warning_on_other_rows": 0
+    },
+    "flagged_normal": [],
+    "focused_changed": []
+  },
+  "first_challenge_after_design": {
+    "counts": {
+      "cases": 40,
+      "gold_report": 24,
+      "focused_joint": 26,
+      "focused_wrong_direct": 3,
+      "focused_correct_direct": 14,
+      "focused_unnecessary_review": 10,
+      "normal_exact_current_set": 28,
+      "normal_contains_all_required_ids": 40,
+      "normal_displayed_rows": 50,
+      "normal_warning_rows": 0,
+      "normal_report_cases_with_any_warning": 0,
+      "normal_report_cases_with_warning_on_required_id": 0,
+      "normal_report_warning_on_other_rows": 0,
+      "gold_review": 12,
+      "normal_review_cases_with_any_warning": 0,
+      "normal_review_cases_with_warning_on_required_id": 0,
+      "normal_review_warning_on_other_rows": 0,
+      "gold_no_match": 4,
+      "normal_no_match_cases_with_any_warning": 0,
+      "normal_no_match_cases_with_warning_on_required_id": 0,
+      "normal_no_match_warning_on_other_rows": 0
+    },
+    "flagged_normal": [],
+    "focused_changed": []
+  },
+  "new_transfer": {
+    "counts": {
+      "cases": 28,
+      "gold_report": 13,
+      "focused_joint": 21,
+      "focused_wrong_direct": 7,
+      "focused_correct_direct": 13,
+      "focused_unnecessary_review": 0,
+      "normal_exact_current_set": 25,
+      "normal_contains_all_required_ids": 28,
+      "normal_displayed_rows": 28,
+      "normal_warning_rows": 0,
+      "normal_report_cases_with_any_warning": 0,
+      "normal_report_cases_with_warning_on_required_id": 0,
+      "normal_report_warning_on_other_rows": 0,
+      "gold_review": 12,
+      "normal_review_cases_with_any_warning": 0,
+      "normal_review_cases_with_warning_on_required_id": 0,
+      "normal_review_warning_on_other_rows": 0,
+      "gold_no_match": 3,
+      "normal_no_match_cases_with_any_warning": 0,
+      "normal_no_match_cases_with_warning_on_required_id": 0,
+      "normal_no_match_warning_on_other_rows": 0
+    },
+    "flagged_normal": [],
+    "focused_changed": []
+  }
+}

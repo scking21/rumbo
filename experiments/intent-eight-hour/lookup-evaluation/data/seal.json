@@ -1,0 +1,8 @@
+{
+  "frozen_utc": "2026-12-02T09:57:35Z",
+  "algorithm": "SHA-256",
+  "manifests": {
+    "public/SHA256SUMS": "aa81225935043c69c03d54dd633247172ea2959367d00badca381e0156d911aa",
+    "secret/SHA256SUMS": "9919f30d9072441cf5d9acb15c754b13da97c1766738f55d7505a00bbbbcfd51"
+  }
+}
