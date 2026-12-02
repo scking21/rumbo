@@ -1,0 +1,21 @@
+{
+  "d32beafc0a75": {
+    "op": "ask",
+    "focus": "prior-person",
+    "question": "Which job was first on Inez's own list before the sample sleeve?"
+  },
+  "dc975d37e9b2": {
+    "op": "ask",
+    "focus": "team-or-person",
+    "question": "Should the drawer labels go first on Bea's own worklist or on the shared dispatch list?"
+  },
+  "67f4b86923c4": {
+    "op": "ask",
+    "focus": "prior-team",
+    "question": "Which job was first on the crew's dispatch list before the clay samples?"
+  },
+  "15463a1c9874": {
+    "op": "apply",
+    "set": {"June": "G"}
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "0bd6d10d2576b6": {
+    "focus": "prior-team",
+    "reason": "Asks which crew dispatch held first place before clipping the signs."
+  },
+  "0c583e457516a7": {
+    "focus": "team-or-person",
+    "reason": "Asks whether the swatch cards take priority in the room or on Tess’s own list."
+  },
+  "14934840f3ef33": {
+    "focus": "prior-team",
+    "reason": "Asks which crew job had priority before the clay samples."
+  },
+  "83b7769f443e5d": {
+    "focus": "prior-person",
+    "reason": "Asks what headed Inez’s own list before the sample sleeve."
+  },
+  "83cdf40d86fc59": {
+    "focus": "team-or-person",
+    "reason": "Asks whether to prioritize the swatch cards on Tess’s list or the room’s dispatch list."
+  },
+  "848e3b9824f104": {
+    "focus": "team-or-person",
+    "reason": "Frames the choice for the drawer labels as Bea’s own list versus shared dispatch."
+  },
+  "8ec897a55f7aa7": {
+    "focus": "team-or-person",
+    "reason": "Asks whether “next” applies to Bea personally or the whole team."
+  },
+  "a98351cc118eb9": {
+    "focus": "team-or-person",
+    "reason": "Asks which list should give the labels priority, Bea’s or the shared one."
+  },
+  "b8439e3a467a42": {
+    "focus": "prior-team",
+    "reason": "Asks for the earlier first job on the crew’s dispatch list."
+  },
+  "ceb52b4faa20a2": {
+    "focus": "team-or-person",
+    "reason": "Asks whether the drawer labels come first for Bea or for shared dispatch."
+  },
+  "d7491c722f5784": {
+    "focus": "prior-person",
+    "reason": "Asks for the task at the top of Priya’s list before cropping the portrait."
+  },
+  "e4e43eb8bc694f": {
+    "focus": "prior-person",
+    "reason": "Asks which task preceded the portrait as Priya’s personal priority."
+  },
+  "e7ada0662d296c": {
+    "focus": "prior-person",
+    "reason": "Asks which task topped Inez’s own list before stitching the sample sleeve."
+  },
+  "f1448ae4ed3540": {
+    "focus": "team-or-person",
+    "reason": "Asks whether the swatch cards come first for the room or for Tess personally."
+  },
+  "f2490534156656": {
+    "focus": "prior-team",
+    "reason": "Asks which task led the crew’s dispatch queue before clipping the signs."
+  },
+  "fd3f5bc1cce1d8": {
+    "focus": "team-or-person",
+    "reason": "Asks whether the room or Tess’s own list should give the swatch cards priority."
+  }
+}

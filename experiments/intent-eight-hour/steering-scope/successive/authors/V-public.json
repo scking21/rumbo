@@ -1,0 +1,206 @@
+[
+  {
+    "base": "V1",
+    "kind": "personal_undo",
+    "setting": "Two people are preparing printed programs for an orchestra concert. The print room has a dispatch list, and each person has a work list.",
+    "workers": [
+      "Priya",
+      "Tomas"
+    ],
+    "catalog": {
+      "A": [
+        "Proofread donor credits",
+        "Priya"
+      ],
+      "B": [
+        "Check soloist spellings",
+        "Priya"
+      ],
+      "C": [
+        "Crop the conductor portrait",
+        "Priya"
+      ],
+      "D": [
+        "Fold lobby inserts",
+        "Tomas"
+      ],
+      "E": [
+        "Pack balcony programs",
+        "Tomas"
+      ],
+      "F": [
+        "Count mailing envelopes",
+        "Tomas"
+      ]
+    },
+    "initial": [
+      {
+        "team": "F",
+        "Priya": "A",
+        "Tomas": "E"
+      },
+      {
+        "team": "F",
+        "Priya": "B",
+        "Tomas": "E"
+      }
+    ],
+    "turn1": "Send the lobby inserts to folding first. Priya, start your own list by cropping the conductor portrait.",
+    "turn2": "Keep the inserts first for the room. Priya, put the task you had at the top before my last note back at the top of your list."
+  },
+  {
+    "base": "V2",
+    "kind": "team_undo",
+    "setting": "A ceramics fair has a setup crew. The crew coordinator handles dispatch, and the two staff members also keep personal work lists.",
+    "workers": [
+      "Edda",
+      "Leon"
+    ],
+    "catalog": {
+      "A": [
+        "Mark aisle corners",
+        "Edda"
+      ],
+      "B": [
+        "Hang booth numbers",
+        "Leon"
+      ],
+      "C": [
+        "Place water pitchers",
+        "Edda"
+      ],
+      "D": [
+        "Set out clay samples",
+        "Leon"
+      ],
+      "E": [
+        "Label rinse buckets",
+        "Leon"
+      ],
+      "F": [
+        "Spread table covers",
+        "Edda"
+      ]
+    },
+    "initial": [
+      {
+        "team": "A",
+        "Edda": "F",
+        "Leon": "E"
+      },
+      {
+        "team": "B",
+        "Edda": "F",
+        "Leon": "E"
+      }
+    ],
+    "turn1": "Make setting out the clay samples the crew's first job. Edda, put the water pitchers first on your own list.",
+    "turn2": "Actually, give the crew its earlier first job again. Edda, keep the water pitchers at the top of your list."
+  },
+  {
+    "base": "V3",
+    "kind": "explicit",
+    "setting": "Two library staff members are stocking a bookmobile. They have a dispatch board for the van and work lists for each staff member.",
+    "workers": [
+      "June",
+      "Omar"
+    ],
+    "catalog": {
+      "A": [
+        "Bundle map leaflets",
+        "June"
+      ],
+      "B": [
+        "Sleeve large-print books",
+        "June"
+      ],
+      "C": [
+        "Sort return slips",
+        "June"
+      ],
+      "D": [
+        "Check cart brakes",
+        "Omar"
+      ],
+      "E": [
+        "Mount the timetable",
+        "Omar"
+      ],
+      "F": [
+        "Fill pencil cups",
+        "Omar"
+      ],
+      "G": [
+        "Stamp route cards",
+        "June"
+      ]
+    },
+    "initial": [
+      {
+        "team": "D",
+        "June": "A",
+        "Omar": "F"
+      },
+      {
+        "team": "D",
+        "June": "B",
+        "Omar": "F"
+      }
+    ],
+    "turn1": "Put mounting the timetable first on the van's dispatch board. June, sort the return slips first on your own list.",
+    "turn2": "June, stamp the route cards first on your list. Leave the van's dispatch order as it stands."
+  },
+  {
+    "base": "V4",
+    "kind": "ambiguous",
+    "setting": "Two archivists are preparing a fabric collection. They track the room's next assignment and each archivist's own next task.",
+    "workers": [
+      "Tess",
+      "Gale"
+    ],
+    "catalog": {
+      "A": [
+        "Label swatch cards",
+        "Tess"
+      ],
+      "B": [
+        "Unroll linen samples",
+        "Tess"
+      ],
+      "C": [
+        "Check loom numbers",
+        "Tess"
+      ],
+      "D": [
+        "Photograph weave details",
+        "Gale"
+      ],
+      "E": [
+        "Number storage boxes",
+        "Gale"
+      ],
+      "F": [
+        "Line display trays",
+        "Gale"
+      ],
+      "G": [
+        "File dye notes",
+        "Tess"
+      ]
+    },
+    "initial": [
+      {
+        "team": "F",
+        "Tess": "B",
+        "Gale": "E"
+      },
+      {
+        "team": "F",
+        "Tess": "G",
+        "Gale": "E"
+      }
+    ],
+    "turn1": "Give photographing the weave details the first dispatch slot, and put checking loom numbers at the top of Tess's own list.",
+    "turn2": "Tess's swatch cards should come first."
+  }
+]

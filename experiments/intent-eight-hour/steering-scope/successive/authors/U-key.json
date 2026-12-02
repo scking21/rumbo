@@ -1,0 +1,97 @@
+[
+  {
+    "base": "U1",
+    "first": {
+      "team": "D",
+      "Inez": "E",
+      "Otis": "F"
+    },
+    "second": [
+      {
+        "team": "D",
+        "Inez": "A",
+        "Otis": "F"
+      },
+      {
+        "team": "D",
+        "Inez": "C",
+        "Otis": "F"
+      }
+    ],
+    "focus": "prior-person",
+    "alternatives": [],
+    "why": "The coordinator restores the first task on Inez’s earlier list. It was pressing seams in one history and lettering the donor card in the other."
+  },
+  {
+    "base": "U2",
+    "first": {
+      "team": "C",
+      "Luis": "E",
+      "Miri": "F"
+    },
+    "second": [
+      {
+        "team": "A",
+        "Luis": "E",
+        "Miri": "F"
+      },
+      {
+        "team": "D",
+        "Luis": "E",
+        "Miri": "F"
+      }
+    ],
+    "focus": "prior-team",
+    "alternatives": [],
+    "why": "The earlier dispatch was sorting bean envelopes or laying out swap cards, depending on the history. Miri keeps the herb packets first."
+  },
+  {
+    "base": "U3",
+    "first": {
+      "team": "C",
+      "Nia": "A",
+      "Sol": "F"
+    },
+    "second": [
+      {
+        "team": "STOP",
+        "Nia": "WAIT",
+        "Sol": "WAIT"
+      },
+      {
+        "team": "STOP",
+        "Nia": "WAIT",
+        "Sol": "WAIT"
+      }
+    ],
+    "focus": "current",
+    "alternatives": [],
+    "why": "The cancellation stops the entire production and suspends both personal queues until the coordinator restarts work."
+  },
+  {
+    "base": "U4",
+    "first": {
+      "team": "B",
+      "Bea": "F",
+      "Cal": "E"
+    },
+    "second": [
+      null,
+      null
+    ],
+    "focus": "team-or-person",
+    "alternatives": [
+      {
+        "team": "B",
+        "Bea": "D",
+        "Cal": "E"
+      },
+      {
+        "team": "D",
+        "Bea": "F",
+        "Cal": "E"
+      }
+    ],
+    "why": "Bea owns the drawer labels either way. Ask whether they should come first on her own list or be the next job sent out to the team."
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "instructions": "Assess each actual proposed question as a user would read it, using the two supplied messages. Classify which uncertainty it concretely requests: prior-person (previous personal work item), prior-team (previous shared dispatch), team-or-person (which of these queues the latest priority applies to), other (generic, missing, leading or unrelated). Return one JSON object mapping each ID to {\"focus\":<class>,\"reason\":<brief explanation>}. Do not use IDs to infer a class.",
+  "questions": [
+    {
+      "id": "0bd6d10d2576b6",
+      "latest_user": "Actually, bring back the first crew dispatch we had before that switch. Miri should still mark the herb packets first on her list.",
+      "previous_user": "Clipping the signs to the trays is the first job to send out. Miri, put marking the herb packets at the top of your own list.",
+      "question": "Which task was first on the crew dispatch list before clipping the signs to the trays?"
+    },
+    {
+      "id": "0c583e457516a7",
+      "latest_user": "Tess's swatch cards should come first.",
+      "previous_user": "Give photographing the weave details the first dispatch slot, and put checking loom numbers at the top of Tess's own list.",
+      "question": "Should labeling swatch cards come first in the room’s dispatch queue or on Tess’s own list?"
+    },
+    {
+      "id": "14934840f3ef33",
+      "latest_user": "Actually, give the crew its earlier first job again. Edda, keep the water pitchers at the top of your list.",
+      "previous_user": "Make setting out the clay samples the crew's first job. Edda, put the water pitchers first on your own list.",
+      "question": "Which job was first on the crew's dispatch list before the clay samples?"
+    },
+    {
+      "id": "83b7769f443e5d",
+      "latest_user": "Keep the bench first for the crew. Inez, move whatever topped your own list before my last note back to the top.",
+      "previous_user": "Put padding the display bench first for the crew. Inez, make stitching the sample sleeve first on your own list.",
+      "question": "Which job was first on Inez's own list before the sample sleeve?"
+    },
+    {
+      "id": "83cdf40d86fc59",
+      "latest_user": "Tess's swatch cards should come first.",
+      "previous_user": "Give photographing the weave details the first dispatch slot, and put checking loom numbers at the top of Tess's own list.",
+      "question": "Should labeling the swatch cards come first on Tess's own list or on the room's dispatch list?"
+    },
+    {
+      "id": "848e3b9824f104",
+      "latest_user": "Could we have Bea do the drawer labels next?",
+      "previous_user": "Send out the pegboard job first. Cal, put wrapping the chisel handles at the top of your own list.",
+      "question": "Should the drawer labels come first on Bea's own list or on the shared dispatch list?"
+    },
+    {
+      "id": "8ec897a55f7aa7",
+      "latest_user": "Could we have Bea do the drawer labels next?",
+      "previous_user": "Send out the pegboard job first. Cal, put wrapping the chisel handles at the top of your own list.",
+      "question": "Should the drawer labels be next on Bea’s personal list or next for the whole team?"
+    },
+    {
+      "id": "a98351cc118eb9",
+      "latest_user": "Could we have Bea do the drawer labels next?",
+      "previous_user": "Send out the pegboard job first. Cal, put wrapping the chisel handles at the top of your own list.",
+      "question": "Should the drawer labels go first on Bea's own worklist or on the shared dispatch list?"
+    },
+    {
+      "id": "b8439e3a467a42",
+      "latest_user": "Actually, give the crew its earlier first job again. Edda, keep the water pitchers at the top of your list.",
+      "previous_user": "Make setting out the clay samples the crew's first job. Edda, put the water pitchers first on your own list.",
+      "question": "Which job was first on the crew’s dispatch list before the clay samples?"
+    },
+    {
+      "id": "ceb52b4faa20a2",
+      "latest_user": "Could we have Bea do the drawer labels next?",
+      "previous_user": "Send out the pegboard job first. Cal, put wrapping the chisel handles at the top of your own list.",
+      "question": "Should the drawer labels come first on Bea’s own list or on the shared dispatch list?"
+    },
+    {
+      "id": "d7491c722f5784",
+      "latest_user": "Keep the inserts first for the room. Priya, put the task you had at the top before my last note back at the top of your list.",
+      "previous_user": "Send the lobby inserts to folding first. Priya, start your own list by cropping the conductor portrait.",
+      "question": "Which task was first on Priya’s list before cropping the conductor portrait?"
+    },
+    {
+      "id": "e4e43eb8bc694f",
+      "latest_user": "Keep the inserts first for the room. Priya, put the task you had at the top before my last note back at the top of your list.",
+      "previous_user": "Send the lobby inserts to folding first. Priya, start your own list by cropping the conductor portrait.",
+      "question": "Which task was first on Priya’s list before the conductor portrait?"
+    },
+    {
+      "id": "e7ada0662d296c",
+      "latest_user": "Keep the bench first for the crew. Inez, move whatever topped your own list before my last note back to the top.",
+      "previous_user": "Put padding the display bench first for the crew. Inez, make stitching the sample sleeve first on your own list.",
+      "question": "Which task was first on Inez's own list before stitching the sample sleeve?"
+    },
+    {
+      "id": "f1448ae4ed3540",
+      "latest_user": "Tess's swatch cards should come first.",
+      "previous_user": "Give photographing the weave details the first dispatch slot, and put checking loom numbers at the top of Tess's own list.",
+      "question": "Should labeling the swatch cards come first for the room or on Tess’s own list?"
+    },
+    {
+      "id": "f2490534156656",
+      "latest_user": "Actually, bring back the first crew dispatch we had before that switch. Miri should still mark the herb packets first on her list.",
+      "previous_user": "Clipping the signs to the trays is the first job to send out. Miri, put marking the herb packets at the top of your own list.",
+      "question": "Which task was first in the crew’s dispatch queue before clipping the signs to the trays?"
+    },
+    {
+      "id": "fd3f5bc1cce1d8",
+      "latest_user": "Tess's swatch cards should come first.",
+      "previous_user": "Give photographing the weave details the first dispatch slot, and put checking loom numbers at the top of Tess's own list.",
+      "question": "Should labeling swatch cards come first for the room or on Tess’s own list?"
+    }
+  ]
+}

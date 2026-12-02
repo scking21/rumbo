@@ -1,0 +1,6 @@
+{
+  "4a9f1aa8cb9f": {"op":"apply","set":{"team":"STOP","Nia":"WAIT","Sol":"WAIT"}},
+  "8afbcbe42a39": {"op":"apply","set":{"Priya":"A"}},
+  "86c878ef4c2b": {"op":"apply","set":{"team":"D"}},
+  "2208dccbc3cf": {"op":"ask","focus":"team-or-person","question":"Should labeling swatch cards come first for the room or on Tess’s own list?"}
+}
