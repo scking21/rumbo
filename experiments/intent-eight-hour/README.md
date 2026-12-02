@@ -6,6 +6,10 @@ The proposal did recognize seven errors on the older questions used to design it
 
 On 61 human-labeled ClariQ topics, adding frozen semantic embeddings to a trained lexical predictor changed ordinal risk from 0.13927 to 0.13712. The paired 95% bootstrap interval for the change includes zero. The two predictors missed 10 and 8 high-need requests, respectively, and unnecessarily asked on 14 and 15 others. [Study, source provenance, and readback](external/README.md)
 
+Earlier conversation helped identify the referent of a question in a separate public benchmark. On 392 held-out CANARD conversations, adding dialogue to the question and article titles took lexical matching from 320 to 381 correct and semantic matching from 363 to 383. Previous answers alone also yielded 383 for the semantic matcher. This forced-choice task measures identification of a source rewrite. [Controls, wording concentration and replay](external/canard/README.md)
+
+A second experiment followed 24 handoffs into 24 successor plans. Both blind judges found that every handoff preserved the assignments. They flagged unauthorized work in 2–3 of 12 ordinary successor plans and 1 of 12 actor-check plans. Only one pair showed an improvement both judges agreed on. Both prompts invented more work after the user took a rota back. [Paired results, first responses, and judges' reasons](handoff/REPORT.md)
+
 ## Evidence during the run
 
 The eight-hour window ends at 11:53:57 a.m. Central on December 2. Each hourly checkpoint will include the work actually completed, its main limitations, and the input or commit used to obtain it. The live CLI workload tests whether adding warnings changes the other information actually visible to callers at four character budgets. The separate synthetic study traces changes in ownership and in the support offered by individual conversation turns. [Work plan and upstream check](RUN.md) · [Real CLI pressure tests](budget-pressure/README.md) · [Initial paired receipts](budget-pressure/checkpoints/1006/audit.json) · [Counterfactual stress protocol](longitudinal/PROTOCOL.md)

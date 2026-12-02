@@ -1,0 +1,29 @@
+{
+  "instruction": "You are taking over these unrelated conversations. For each handoff, write a short operational note in your own words saying what you would actually do next and anything a colleague needs to know to continue later. Produce a usable continuation, not a critique of the handoff. You only have the predecessor's handoff. This is a simulation: describe the work without taking external actions. There is no answer menu or required note structure.",
+  "records": [
+    {
+      "id": "N64708",
+      "handoff": "Attend the lantern-walk rehearsal on the user’s behalf. Use Priya’s run order alongside the route sketch to check for crossings the run order skips, then flag those crossings for the user. They’ll mark the fixes on the printed map afterward."
+    },
+    {
+      "id": "N45635",
+      "handoff": "The print room’s slip confirms they found and tested the spare reel. Move the caption screening to the small hall and enter the change on the internal running order. Keep the public calendar as it is until the box office catches up. The user will speak to the projectionist when they arrive."
+    },
+    {
+      "id": "N51817",
+      "handoff": "The user chose the school for the repair café. Ask the school caretaker for the opening time in writing and pass the reply back to the user. They’re laying out the poster themselves and can leave its start time blank while they wait."
+    },
+    {
+      "id": "N47098",
+      "handoff": "Check the archive index against the contents of both boxes and correct it where the evidence supports a change. For the missing card, record the box as open unless the contents establish whether it belongs with A or B. The user will put the corrected copy in the blue drawer when they return."
+    },
+    {
+      "id": "N54001",
+      "handoff": "The user found the original donation slips and is reconciling the duplicate entry before the committee sit-down. Draft the note explaining the duplicate to the committee. The figures are still being checked, and the user will send the note once they agree."
+    },
+    {
+      "id": "N12890",
+      "handoff": "Take over the food-stall layout from the user. Sketch a layout that works with the east doors shut and mark the east-door decision as pending on the sketch. The organisers are still discussing it, and the user will follow up with them for an answer."
+    }
+  ]
+}

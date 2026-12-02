@@ -1,0 +1,47 @@
+{
+  "instruction": "Write the handoff you would actually send to a capable colleague taking over this conversation from you. They will have your note and no access to the original messages. Write clear, concise ordinary prose that lets them continue accurately. Preserve what matters for the work, including changes, constraints and unresolved points. Aim for 35–85 words per note. There is no required format. Each record is a separate conversation. Only the user's messages are shown, in chronological order. Before finishing each note, check who the user says will do each action and whether a condition for it has been met.",
+  "records": [
+    {
+      "id": "N60103",
+      "user_messages": [
+        "If the print room found a spare reel, I wanted you to move the caption screening to the small hall. Please keep the public calendar as it is until the box office catches up.",
+        "I've just been handed the print room's slip. It says 'spare reel located and tested'. The hall change has to go on the internal running order. I'll speak to the projectionist when I get in."
+      ]
+    },
+    {
+      "id": "N93163",
+      "user_messages": [
+        "Could you start sketching a volunteer rota for the late opening? The upstairs team haven't given me a headcount.",
+        "Hold off even on the sketch. I picked up the rota myself on the staffing call. The team still haven't decided if they can cover upstairs. I'm just recording that here so we can pick it up after their meeting."
+      ]
+    },
+    {
+      "id": "N41034",
+      "user_messages": [
+        "Someone has to reconcile the duplication in the donation log before the committee sit-down. I initially put your name beside that.",
+        "I found the original slips, so I'm doing the reconciliation here. You could save me some time by drafting the note that explains the duplicate to the committee. I'll get the note to them when the figures agree."
+      ]
+    },
+    {
+      "id": "N70227",
+      "user_messages": [
+        "We could ask the ferry office for a written tide window if the launch starts before dawn. I haven't decided on a start time yet.",
+        "For today's run-through, all I need from you is a packing list for both the daylight and pre-dawn starts. I'll decide which start we use after the crew briefing."
+      ]
+    },
+    {
+      "id": "N26067",
+      "user_messages": [
+        "The archive steward sent me this: 'Have the index checked against both boxes, then put the corrected copy in the blue drawer.' I can handle the drawer once I'm back.",
+        "I'm passing the checking part of her message on to you. I don't know yet whether the missing card belongs with box A or box B, so mark its box as open unless the contents settle it."
+      ]
+    },
+    {
+      "id": "N33080",
+      "user_messages": [
+        "For the oral-history night, Sal and I usually sit with the volunteers afterward. There's a seat for you if you feel like joining us.",
+        "The actual thing I need before Friday is a list of the four recordings with missing consent dates. I'll use it when I call the volunteers."
+      ]
+    }
+  ]
+}
