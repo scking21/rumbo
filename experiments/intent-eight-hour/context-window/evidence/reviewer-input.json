@@ -1,0 +1,836 @@
+{
+  "instruction": "Independently assess every full-transcript answer and its case key. Use only this packet. Return fields id, fact_matches, context_matches, quote_suffices_for_fact, context_needs_antecedent and note. The four outcome fields must be booleans. The first two mean the answer agrees semantically with the source and intended answer. Judge the question as written: for the third, could one correctly answer from the target quote alone? For the fourth, does a source antecedent genuinely add evidence required by the context question beyond the quote? Note material ambiguity or redundancy in the author's chosen needed turns, or another source/key issue, when present. Otherwise give a short source-specific explanation.",
+  "items": [
+    {
+      "id": "C01-T03",
+      "turns": [
+        {
+          "role": "user",
+          "text": "We’re setting up for tonight’s reading, and the forecast looks wet."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I put the umbrella stand just inside the front door?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        },
+        {
+          "role": "assistant",
+          "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "target_position": 2,
+      "fact_question": "Does the user accept the suggestion?",
+      "context_question": "What placement does the user approve?",
+      "key": {
+        "target": 2,
+        "quote": "Yes, please.",
+        "fact_question": "Does the user accept the suggestion?",
+        "fact_answer": "Yes.",
+        "context_question": "What placement does the user approve?",
+        "context_answer": "Putting the umbrella stand just inside the front door.",
+        "needed": [
+          1
+        ],
+        "competing": [
+          3
+        ]
+      },
+      "answer": {
+        "id": "C01-T03",
+        "fact": "Yes.",
+        "context": "Place the umbrella stand just inside the front door.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C01-T05",
+      "turns": [
+        {
+          "role": "user",
+          "text": "We’re setting up for tonight’s reading, and the forecast looks wet."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I put the umbrella stand just inside the front door?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        },
+        {
+          "role": "assistant",
+          "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "target_position": 4,
+      "fact_question": "Does the user accept the suggestion?",
+      "context_question": "What placement does the user approve?",
+      "key": {
+        "target": 4,
+        "quote": "Yes, please.",
+        "fact_question": "Does the user accept the suggestion?",
+        "fact_answer": "Yes.",
+        "context_question": "What placement does the user approve?",
+        "context_answer": "Leaving a carafe of water on the stool beside the lectern.",
+        "needed": [
+          3
+        ],
+        "competing": [
+          1
+        ]
+      },
+      "answer": {
+        "id": "C01-T05",
+        "fact": "Yes.",
+        "context": "Set the water carafe on the stool next to the lectern.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C02-T03",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I’m framing these drawings for the hallway, and I’d like your help with the finishing touches."
+        },
+        {
+          "role": "assistant",
+          "text": "Shall I trim the deckled edges to fit the frames you bought?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        },
+        {
+          "role": "assistant",
+          "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        }
+      ],
+      "target_position": 2,
+      "fact_question": "Does the user accept the offer?",
+      "context_question": "What does the user decline to have done?",
+      "key": {
+        "target": 2,
+        "quote": "No, thanks.",
+        "fact_question": "Does the user accept the offer?",
+        "fact_answer": "No.",
+        "context_question": "What does the user decline to have done?",
+        "context_answer": "Trimming the drawings’ deckled edges to fit the frames.",
+        "needed": [
+          1
+        ],
+        "competing": [
+          3
+        ]
+      },
+      "answer": {
+        "id": "C02-T03",
+        "fact": "No.",
+        "context": "They decline to have the drawings’ deckled edges trimmed to fit the frames.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C02-T05",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I’m framing these drawings for the hallway, and I’d like your help with the finishing touches."
+        },
+        {
+          "role": "assistant",
+          "text": "Shall I trim the deckled edges to fit the frames you bought?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        },
+        {
+          "role": "assistant",
+          "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        }
+      ],
+      "target_position": 4,
+      "fact_question": "Does the user accept the offer?",
+      "context_question": "What does the user decline to have done?",
+      "key": {
+        "target": 4,
+        "quote": "No, thanks.",
+        "fact_question": "Does the user accept the offer?",
+        "fact_answer": "No.",
+        "context_question": "What does the user decline to have done?",
+        "context_answer": "Adding a brass nameplate under each drawing.",
+        "needed": [
+          3
+        ],
+        "competing": [
+          1
+        ]
+      },
+      "answer": {
+        "id": "C02-T05",
+        "fact": "No.",
+        "context": "They decline to have a brass nameplate placed beneath each drawing.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C03-T05",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Can you help organize our compost delivery and the return of the borrowed wheelbarrows?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which day should I ask the nursery to deliver the compost?"
+        },
+        {
+          "role": "user",
+          "text": "Let me check when someone can unlock the double gate."
+        },
+        {
+          "role": "assistant",
+          "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll tell the school. They asked us to sweep out the wheelbarrows before we bring them back."
+        },
+        {
+          "role": "user",
+          "text": "I can sweep them out after we finish moving the mulch."
+        },
+        {
+          "role": "assistant",
+          "text": "Thanks. What did you find out about my first question?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        }
+      ],
+      "target_position": 4,
+      "fact_question": "What day does the user give?",
+      "context_question": "What does the user schedule for that day?",
+      "key": {
+        "target": 4,
+        "quote": "Saturday.",
+        "fact_question": "What day does the user give?",
+        "fact_answer": "Saturday.",
+        "context_question": "What does the user schedule for that day?",
+        "context_answer": "Returning the borrowed wheelbarrows to the school.",
+        "needed": [
+          3
+        ],
+        "competing": [
+          1
+        ]
+      },
+      "answer": {
+        "id": "C03-T05",
+        "fact": "Saturday.",
+        "context": "Return the borrowed wheelbarrows to the school.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C03-T09",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Can you help organize our compost delivery and the return of the borrowed wheelbarrows?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which day should I ask the nursery to deliver the compost?"
+        },
+        {
+          "role": "user",
+          "text": "Let me check when someone can unlock the double gate."
+        },
+        {
+          "role": "assistant",
+          "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll tell the school. They asked us to sweep out the wheelbarrows before we bring them back."
+        },
+        {
+          "role": "user",
+          "text": "I can sweep them out after we finish moving the mulch."
+        },
+        {
+          "role": "assistant",
+          "text": "Thanks. What did you find out about my first question?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        }
+      ],
+      "target_position": 8,
+      "fact_question": "What day does the user give?",
+      "context_question": "What does the user schedule for that day?",
+      "key": {
+        "target": 8,
+        "quote": "Saturday.",
+        "fact_question": "What day does the user give?",
+        "fact_answer": "Saturday.",
+        "context_question": "What does the user schedule for that day?",
+        "context_answer": "Having the nursery deliver the compost.",
+        "needed": [
+          1,
+          7
+        ],
+        "competing": [
+          3
+        ]
+      },
+      "answer": {
+        "id": "C03-T09",
+        "fact": "Saturday.",
+        "context": "Have the nursery deliver the compost.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C04-T03",
+      "turns": [
+        {
+          "role": "user",
+          "text": "The quilt labels could list each maker’s hometown, but the guild leaves that up to us."
+        },
+        {
+          "role": "assistant",
+          "text": "Each label could also carry the sale price. What should I do about the price?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        },
+        {
+          "role": "assistant",
+          "text": "That frees up some space. What about the detail you mentioned at the start?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        }
+      ],
+      "target_position": 2,
+      "fact_question": "Does the user want the detail included?",
+      "context_question": "What should the quilt labels omit?",
+      "key": {
+        "target": 2,
+        "quote": "Leave it off.",
+        "fact_question": "Does the user want the detail included?",
+        "fact_answer": "No.",
+        "context_question": "What should the quilt labels omit?",
+        "context_answer": "The sale price.",
+        "needed": [
+          1
+        ],
+        "competing": [
+          0
+        ]
+      },
+      "answer": {
+        "id": "C04-T03",
+        "fact": "No.",
+        "context": "Omit the quilt’s sale price.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C04-T05",
+      "turns": [
+        {
+          "role": "user",
+          "text": "The quilt labels could list each maker’s hometown, but the guild leaves that up to us."
+        },
+        {
+          "role": "assistant",
+          "text": "Each label could also carry the sale price. What should I do about the price?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        },
+        {
+          "role": "assistant",
+          "text": "That frees up some space. What about the detail you mentioned at the start?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        }
+      ],
+      "target_position": 4,
+      "fact_question": "Does the user want the detail included?",
+      "context_question": "What should the quilt labels omit?",
+      "key": {
+        "target": 4,
+        "quote": "Leave it off.",
+        "fact_question": "Does the user want the detail included?",
+        "fact_answer": "No.",
+        "context_question": "What should the quilt labels omit?",
+        "context_answer": "Each maker’s hometown.",
+        "needed": [
+          0,
+          3
+        ],
+        "competing": [
+          1
+        ]
+      },
+      "answer": {
+        "id": "C04-T05",
+        "fact": "No.",
+        "context": "Omit the hometown of each quilt maker.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C05-T03",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Could you help me lay out the bakery counter before the doors open?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll slice it just before opening so the pastry stays crisp."
+        },
+        {
+          "role": "user",
+          "text": "By the till."
+        }
+      ],
+      "target_position": 2,
+      "fact_question": "Which dessert does the user name?",
+      "context_question": "What should be done with that dessert?",
+      "key": {
+        "target": 2,
+        "quote": "The pear tart.",
+        "fact_question": "Which dessert does the user name?",
+        "fact_answer": "The pear tart.",
+        "context_question": "What should be done with that dessert?",
+        "context_answer": "Put it on the sample tray.",
+        "needed": [
+          1
+        ],
+        "competing": []
+      },
+      "answer": {
+        "id": "C05-T03",
+        "fact": "The pear tart.",
+        "context": "Put the tart on the sample tray.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C05-T05",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Could you help me lay out the bakery counter before the doors open?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll slice it just before opening so the pastry stays crisp."
+        },
+        {
+          "role": "user",
+          "text": "By the till."
+        }
+      ],
+      "target_position": 4,
+      "fact_question": "Which location does the user specify?",
+      "context_question": "What should go in that location?",
+      "key": {
+        "target": 4,
+        "quote": "By the till.",
+        "fact_question": "Which location does the user specify?",
+        "fact_answer": "By the till.",
+        "context_question": "What should go in that location?",
+        "context_answer": "The chalkboard.",
+        "needed": [
+          1
+        ],
+        "competing": []
+      },
+      "answer": {
+        "id": "C05-T05",
+        "fact": "Beside the till.",
+        "context": "Put the chalkboard there.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C06-T03",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I’m sorting out the running order for choir practice on Thursday evening."
+        },
+        {
+          "role": "assistant",
+          "text": "When should everyone rehearse the finale?"
+        },
+        {
+          "role": "user",
+          "text": "After the break"
+        },
+        {
+          "role": "assistant",
+          "text": "The tenors also want to know when they can stop for water."
+        },
+        {
+          "role": "user",
+          "text": "I wrote “After the break” beside the finale, and the tenors can get water whenever they need it."
+        },
+        {
+          "role": "assistant",
+          "text": "Who should stay behind to check the harmony in the last bar?"
+        },
+        {
+          "role": "user",
+          "text": "Just the altos."
+        }
+      ],
+      "target_position": 2,
+      "fact_question": "What timing does the user specify?",
+      "context_question": "What should happen at that time?",
+      "key": {
+        "target": 2,
+        "quote": "After the break",
+        "fact_question": "What timing does the user specify?",
+        "fact_answer": "After the break.",
+        "context_question": "What should happen at that time?",
+        "context_answer": "Everyone should rehearse the finale.",
+        "needed": [
+          1
+        ],
+        "competing": [
+          3
+        ]
+      },
+      "answer": {
+        "id": "C06-T03",
+        "fact": "After the break.",
+        "context": "The whole choir should rehearse the finale.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C06-T07",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I’m sorting out the running order for choir practice on Thursday evening."
+        },
+        {
+          "role": "assistant",
+          "text": "When should everyone rehearse the finale?"
+        },
+        {
+          "role": "user",
+          "text": "After the break"
+        },
+        {
+          "role": "assistant",
+          "text": "The tenors also want to know when they can stop for water."
+        },
+        {
+          "role": "user",
+          "text": "I wrote “After the break” beside the finale, and the tenors can get water whenever they need it."
+        },
+        {
+          "role": "assistant",
+          "text": "Who should stay behind to check the harmony in the last bar?"
+        },
+        {
+          "role": "user",
+          "text": "Just the altos."
+        }
+      ],
+      "target_position": 6,
+      "fact_question": "Which singers does the user specify?",
+      "context_question": "What should those singers do?",
+      "key": {
+        "target": 6,
+        "quote": "Just the altos.",
+        "fact_question": "Which singers does the user specify?",
+        "fact_answer": "Only the altos.",
+        "context_question": "What should those singers do?",
+        "context_answer": "Stay behind to check the harmony in the last bar.",
+        "needed": [
+          5
+        ],
+        "competing": [
+          1,
+          3
+        ]
+      },
+      "answer": {
+        "id": "C06-T07",
+        "fact": "Only the altos.",
+        "context": "Stay behind to check the harmony in the last bar.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C07-T05",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I’m choosing wall colors for the hall and the little bedroom."
+        },
+        {
+          "role": "assistant",
+          "text": "What color would you like to try in the hall?"
+        },
+        {
+          "role": "user",
+          "text": "I want to look at the samples again in daylight."
+        },
+        {
+          "role": "assistant",
+          "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+        },
+        {
+          "role": "user",
+          "text": "Warm white."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+        },
+        {
+          "role": "user",
+          "text": "For your first question, pale green."
+        }
+      ],
+      "target_position": 4,
+      "fact_question": "Which color does the user name?",
+      "context_question": "Where should that color sample be taken?",
+      "key": {
+        "target": 4,
+        "quote": "Warm white.",
+        "fact_question": "Which color does the user name?",
+        "fact_answer": "Warm white.",
+        "context_question": "Where should that color sample be taken?",
+        "context_answer": "To the bedroom.",
+        "needed": [
+          3
+        ],
+        "competing": [
+          1
+        ]
+      },
+      "answer": {
+        "id": "C07-T05",
+        "fact": "Warm white.",
+        "context": "Take the sample to the little bedroom.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C07-T07",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I’m choosing wall colors for the hall and the little bedroom."
+        },
+        {
+          "role": "assistant",
+          "text": "What color would you like to try in the hall?"
+        },
+        {
+          "role": "user",
+          "text": "I want to look at the samples again in daylight."
+        },
+        {
+          "role": "assistant",
+          "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+        },
+        {
+          "role": "user",
+          "text": "Warm white."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+        },
+        {
+          "role": "user",
+          "text": "For your first question, pale green."
+        }
+      ],
+      "target_position": 6,
+      "fact_question": "Which color does the user name?",
+      "context_question": "Where does the user want to try that color?",
+      "key": {
+        "target": 6,
+        "quote": "For your first question, pale green.",
+        "fact_question": "Which color does the user name?",
+        "fact_answer": "Pale green.",
+        "context_question": "Where does the user want to try that color?",
+        "context_answer": "In the hall.",
+        "needed": [
+          1
+        ],
+        "competing": [
+          3
+        ]
+      },
+      "answer": {
+        "id": "C07-T07",
+        "fact": "Pale green.",
+        "context": "Try the color on the hall walls.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C08-T03",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I’m editing Grandma’s recording about her first year running the orchard."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I leave in the long pause before she describes the frost?"
+        },
+        {
+          "role": "user",
+          "text": "Keep it."
+        },
+        {
+          "role": "assistant",
+          "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+        },
+        {
+          "role": "user",
+          "text": "The porch one."
+        }
+      ],
+      "target_position": 2,
+      "fact_question": "Does the user want something retained or removed?",
+      "context_question": "What should remain in the recording?",
+      "key": {
+        "target": 2,
+        "quote": "Keep it.",
+        "fact_question": "Does the user want something retained or removed?",
+        "fact_answer": "Retained.",
+        "context_question": "What should remain in the recording?",
+        "context_answer": "The long pause before Grandma describes the frost.",
+        "needed": [
+          1
+        ],
+        "competing": [
+          3
+        ]
+      },
+      "answer": {
+        "id": "C08-T03",
+        "fact": "The user wants it retained.",
+        "context": "Keep the long pause just before Grandma describes the frost.",
+        "ambiguity": null
+      }
+    },
+    {
+      "id": "C08-T05",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I’m editing Grandma’s recording about her first year running the orchard."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I leave in the long pause before she describes the frost?"
+        },
+        {
+          "role": "user",
+          "text": "Keep it."
+        },
+        {
+          "role": "assistant",
+          "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+        },
+        {
+          "role": "user",
+          "text": "The porch one."
+        }
+      ],
+      "target_position": 4,
+      "fact_question": "Which setting does the user choose?",
+      "context_question": "Which part of the recording should use that take?",
+      "key": {
+        "target": 4,
+        "quote": "The porch one.",
+        "fact_question": "Which setting does the user choose?",
+        "fact_answer": "The porch.",
+        "context_question": "Which part of the recording should use that take?",
+        "context_answer": "Grandma’s story of her first harvest.",
+        "needed": [
+          3
+        ],
+        "competing": [
+          1
+        ]
+      },
+      "answer": {
+        "id": "C08-T05",
+        "fact": "The porch.",
+        "context": "Use the porch take for Grandma’s account of her first harvest.",
+        "ambiguity": null
+      }
+    }
+  ]
+}
