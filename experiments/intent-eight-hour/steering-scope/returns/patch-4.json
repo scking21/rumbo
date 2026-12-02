@@ -1,0 +1,6 @@
+{
+  "55e5072e9e75": {"set": [["B", "checkpoint", "2027-05-18"]]},
+  "9b093fdada23": {"add": [["E", "Ina", "2027-08-19", "2027-08-12", "active"]]},
+  "bb7f8307eb53": {"set": [["A", "status", "paused"], ["B", "status", "paused"], ["C", "status", "paused"]], "next": "STOP"},
+  "2e97221dee96": {"set": [["B", "owner", "Nico"]]}
+}

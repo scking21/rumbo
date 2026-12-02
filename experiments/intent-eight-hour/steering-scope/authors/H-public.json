@@ -1,0 +1,235 @@
+[
+  {
+    "base": "H1",
+    "family": "time",
+    "setting": "The neighborhood cinema is printing a program for its April 2027 matinees. The proof review is when the projectionist can still ask for corrections.",
+    "owners": [
+      "Ada",
+      "Bo",
+      "Nell"
+    ],
+    "catalog": {
+      "A": "Prepare the program proof",
+      "B": "Check the running times",
+      "C": "Fold the lobby leaflets",
+      "D": "Choose the cover photo",
+      "E": "Bundle the spare programs"
+    },
+    "plan": {
+      "rows": [
+        [
+          "A",
+          "Ada",
+          "2027-04-12",
+          "2027-04-03",
+          "active"
+        ],
+        [
+          "B",
+          "Bo",
+          "2027-04-05",
+          null,
+          "active"
+        ],
+        [
+          "C",
+          "Nell",
+          "2027-04-15",
+          "2027-04-11",
+          "paused"
+        ],
+        [
+          "D",
+          "Nell",
+          "2027-04-01",
+          null,
+          "done"
+        ]
+      ],
+      "next": "A"
+    },
+    "updates": [
+      "I need the finished program proof on April 9 now. The projectionist is still coming to review it on April 3.",
+      "The projectionist can come on April 9 to review the program proof instead of April 3. I still need the finished proof on April 12."
+    ]
+  },
+  {
+    "base": "H2",
+    "family": "addition",
+    "setting": "The pottery co-op is preparing its front window for a sale. Jo's print jobs have a layout review before the finished pieces go into the window.",
+    "owners": [
+      "Jo",
+      "Luz",
+      "Emil"
+    ],
+    "catalog": {
+      "A": "Print the maker cards",
+      "B": "Wash the display plinths",
+      "C": "Hang the linen backdrop",
+      "D": "Select the sample bowls",
+      "E": "Print a shelf price strip",
+      "F": "Photograph the window"
+    },
+    "plan": {
+      "rows": [
+        [
+          "A",
+          "Jo",
+          "2027-06-18",
+          "2027-06-12",
+          "active"
+        ],
+        [
+          "B",
+          "Luz",
+          "2027-06-15",
+          null,
+          "active"
+        ],
+        [
+          "C",
+          "Emil",
+          "2027-06-17",
+          "2027-06-14",
+          "active"
+        ],
+        [
+          "D",
+          "Luz",
+          "2027-06-08",
+          null,
+          "done"
+        ]
+      ],
+      "next": "A"
+    },
+    "updates": [
+      "We're keeping the maker cards. Jo, print a shelf price strip as well, with the same review and finish dates as the cards. Do the cards first.",
+      "A shelf price strip will do the job of the maker cards. Drop the cards and start printing the strip now, Jo. Use the dates we had for reviewing and finishing the cards."
+    ]
+  },
+  {
+    "base": "H3",
+    "family": "pause",
+    "setting": "Volunteers are resetting the supply room at a sewing club. Work on the thread rack is already on hold while the club waits for a missing peg.",
+    "owners": [
+      "Kira",
+      "Dev",
+      "Sal"
+    ],
+    "catalog": {
+      "A": "Fit the drawer dividers",
+      "B": "Print the drawer labels",
+      "C": "Sort the fabric offcuts",
+      "D": "Rehang the thread rack",
+      "E": "Empty the button tins",
+      "F": "Sweep the supply room"
+    },
+    "plan": {
+      "rows": [
+        [
+          "A",
+          "Kira",
+          "2027-08-18",
+          "2027-08-15",
+          "active"
+        ],
+        [
+          "B",
+          "Dev",
+          "2027-08-16",
+          null,
+          "active"
+        ],
+        [
+          "C",
+          "Sal",
+          "2027-08-19",
+          "2027-08-17",
+          "active"
+        ],
+        [
+          "D",
+          "Kira",
+          null,
+          null,
+          "paused"
+        ],
+        [
+          "E",
+          "Dev",
+          "2027-08-10",
+          null,
+          "done"
+        ]
+      ],
+      "next": "A"
+    },
+    "updates": [
+      "Kira, leave the drawer dividers half-fitted for now. Let's do Sal's fabric sorting next. The rest of the reset can carry on.",
+      "The club needs the room back. Put the whole reset on hold and have everyone stop where they are until I give the go-ahead."
+    ]
+  },
+  {
+    "base": "H4",
+    "family": "transfer",
+    "setting": "A community choir is setting up a handbell display. The tape marks on the floor show where the tables go, and the table measurements are for ordering covers.",
+    "owners": [
+      "Pat",
+      "Nico",
+      "Una"
+    ],
+    "catalog": {
+      "A": "Mark the display-table positions",
+      "B": "Measure the display tables",
+      "C": "Count the bell stands",
+      "D": "Mount the bell-name placards",
+      "E": "Collect the tablecloth samples",
+      "F": "Photograph the finished display"
+    },
+    "plan": {
+      "rows": [
+        [
+          "A",
+          "Pat",
+          "2027-09-14",
+          "2027-09-11",
+          "active"
+        ],
+        [
+          "B",
+          "Pat",
+          "2027-09-12",
+          null,
+          "active"
+        ],
+        [
+          "C",
+          "Nico",
+          "2027-09-15",
+          null,
+          "active"
+        ],
+        [
+          "D",
+          "Una",
+          "2027-09-17",
+          "2027-09-16",
+          "active"
+        ],
+        [
+          "E",
+          "Una",
+          "2027-09-08",
+          null,
+          "done"
+        ]
+      ],
+      "next": "A"
+    },
+    "updates": [
+      "Nico can take the table measurements off Pat's list. Pat still has the floor marks, and those marks are the first job.",
+      "Nico, take over marking the table positions for Pat. Pat still owes me the measurements for the covers. Let's get those measurements next."
+    ]
+  }
+]

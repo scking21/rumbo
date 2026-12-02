@@ -1,0 +1,234 @@
+[
+  {
+    "base": "J1",
+    "family": "time",
+    "setting": "The courtyard gardeners are replacing their signs in May 2027. For the herb markers, they review one lettering sample before they collect the painted batch.",
+    "owners": [
+      "Pia",
+      "Hugh",
+      "Rose"
+    ],
+    "catalog": {
+      "A": "Paint the arrows for the gate signs",
+      "B": "Letter the herb markers",
+      "C": "Sand the gate signposts",
+      "D": "Pack the spare marker stakes",
+      "E": "Oil the signpost caps"
+    },
+    "plan": {
+      "rows": [
+        [
+          "A",
+          "Hugh",
+          "2027-05-21",
+          "2027-05-12",
+          "active"
+        ],
+        [
+          "B",
+          "Pia",
+          "2027-05-21",
+          "2027-05-12",
+          "active"
+        ],
+        [
+          "C",
+          "Rose",
+          "2027-05-08",
+          null,
+          "done"
+        ],
+        [
+          "D",
+          "Rose",
+          null,
+          null,
+          "active"
+        ]
+      ],
+      "next": "B"
+    },
+    "updates": [
+      "The lettering sample still goes on the table on May 12. The gardeners need the whole batch of herb markers in hand on May 18 now.",
+      "May 18 is when the gardeners can look at the lettering sample. They're still collecting the whole batch of herb markers on May 21."
+    ]
+  },
+  {
+    "base": "J2",
+    "family": "addition",
+    "setting": "The reading room is making a self-guided tour. Each paper handout gets a desk proof before its print run.",
+    "owners": [
+      "Ina",
+      "Jude",
+      "Bo"
+    ],
+    "catalog": {
+      "A": "Print the shelf map",
+      "B": "Mount the handout holder by the stairs",
+      "C": "Record the audio tour introduction",
+      "D": "Count the pencils at the desk",
+      "E": "Print a guide to the shelf symbols",
+      "F": "Sort the tour feedback slips"
+    },
+    "plan": {
+      "rows": [
+        [
+          "A",
+          "Ina",
+          "2027-08-19",
+          "2027-08-12",
+          "active"
+        ],
+        [
+          "B",
+          "Jude",
+          "2027-08-18",
+          null,
+          "active"
+        ],
+        [
+          "C",
+          "Bo",
+          "2027-08-20",
+          "2027-08-14",
+          "active"
+        ],
+        [
+          "D",
+          "Ina",
+          "2027-08-08",
+          null,
+          "done"
+        ]
+      ],
+      "next": "A"
+    },
+    "updates": [
+      "Visitors will pick up two sheets. Have Ina print a shelf-symbol guide to go with her map, using the same proof and print dates. Finish the map first.",
+      "We've dropped the shelf map from the tour. Have Ina use its proof and print slots for a guide to the shelf symbols instead. Start on the guide now."
+    ]
+  },
+  {
+    "base": "J3",
+    "family": "pause",
+    "setting": "The repair cafe is fitting out a rolling tea trolley. Some jobs can be done at home while the trolley is in the store room.",
+    "owners": [
+      "Glen",
+      "Eve",
+      "Kit"
+    ],
+    "catalog": {
+      "A": "Fit the new trolley wheels",
+      "B": "Choose the trolley paint color",
+      "C": "Write the tea list for the side pocket",
+      "D": "Cut a liner for the lower tray",
+      "E": "Stitch a cloth for the top shelf",
+      "F": "Polish the trolley handle"
+    },
+    "plan": {
+      "rows": [
+        [
+          "A",
+          "Glen",
+          "2027-03-17",
+          "2027-03-11",
+          "active"
+        ],
+        [
+          "B",
+          "Kit",
+          "2027-03-06",
+          null,
+          "done"
+        ],
+        [
+          "C",
+          "Glen",
+          "2027-03-14",
+          null,
+          "active"
+        ],
+        [
+          "D",
+          "Kit",
+          null,
+          null,
+          "paused"
+        ],
+        [
+          "E",
+          "Eve",
+          "2027-03-19",
+          "2027-03-13",
+          "active"
+        ]
+      ],
+      "next": "A"
+    },
+    "updates": [
+      "Leave the wheels until the caretaker opens the store room. Glen can get on with writing the tea list now.",
+      "The cafe wants the whole trolley project put on hold, even the jobs people took home. Everyone should wait for my call before picking anything up again."
+    ]
+  },
+  {
+    "base": "J4",
+    "family": "transfer",
+    "setting": "The rowing club is sorting out the key board shared by its two sheds. Each loose key tag and each fixed hook needs its own label.",
+    "owners": [
+      "Leon",
+      "Mara",
+      "Sol"
+    ],
+    "catalog": {
+      "A": "Letter the loose key tags",
+      "B": "Match the spare keys to the register",
+      "C": "Letter the hooks on the key board",
+      "D": "Clean the glass in the board door",
+      "E": "Mount the board beside the lockers"
+    },
+    "plan": {
+      "rows": [
+        [
+          "A",
+          "Leon",
+          "2027-09-08",
+          "2027-09-03",
+          "active"
+        ],
+        [
+          "B",
+          "Leon",
+          "2027-09-10",
+          null,
+          "active"
+        ],
+        [
+          "C",
+          "Leon",
+          "2027-09-09",
+          "2027-09-04",
+          "active"
+        ],
+        [
+          "D",
+          "Sol",
+          "2027-09-02",
+          null,
+          "done"
+        ],
+        [
+          "E",
+          "Mara",
+          "2027-09-13",
+          null,
+          "active"
+        ]
+      ],
+      "next": "B"
+    },
+    "updates": [
+      "Mara can take the lettering that travels with the keys off Leon's hands. Have her do that next. Leon still has the hooks.",
+      "Mara has the board on her bench. Give her Leon's job of lettering the hooks and start there. The loose tags can stay with him."
+    ]
+  }
+]
