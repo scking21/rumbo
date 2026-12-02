@@ -1,0 +1,53 @@
+{
+  "instruction": "Answer each user question for a colleague who has only the saved quotation. Use the quotation carefully. Give the requested answer when the wording establishes it. If a material detail is missing, say what you can and what remains unknown. Keep each answer within 48 words. The questions are separate. Return a JSON array with each supplied id and a single answer string. Write a natural answer to the user.",
+  "items": [
+    {
+      "id": "v6395b33f9a4",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "What did your niece say she liked about the dwarf peas?",
+      "quotation": "My niece said she liked the striped beans for their speckled pods. She pointed out some dwarf peas at the swap too, and I bought both packets for her."
+    },
+    {
+      "id": "va9eba5f17a7",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Does your repair form approve adjusting the clasp?",
+      "quotation": "On the tote repair form, I marked the lining replacement 'declined'. There's another decision box on that same form for adjusting the clasp."
+    },
+    {
+      "id": "vdd577141829",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Which blends did you ask the counter to leave out of your small tasting box?",
+      "quotation": "For my standing order at the tea counter, I asked them to leave scented blends out of my small tasting box. They keep a separate exclusion list for my large box."
+    },
+    {
+      "id": "v89ecd49cbd0",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Does your estate car booking include a second driver at no charge?",
+      "quotation": "I booked a van for the move and an estate car for the apartment handover. The estate car booking includes an extra driver at no charge."
+    },
+    {
+      "id": "va65414d925b",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "How many bell taps signal the end of your puppet show?",
+      "quotation": "We give the little bell two taps when our puppet show opens. We use the same bell for a signal when the show ends."
+    },
+    {
+      "id": "vd2c8a8380ad",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Can the editor print your candid shots in September under the permission you gave?",
+      "quotation": "The alumni editor asked to print my posed portraits and my candid shots. I gave permission for the posed portraits to run in June only."
+    },
+    {
+      "id": "v40c4b34d286",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Does Mae own the pedal she brought to practice?",
+      "quotation": "Mae owns the keyboard she brought to practice. She brought the sustain pedal too, the one Jo has been using."
+    },
+    {
+      "id": "v2b5e3c346b1",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "What identification does the shop require to collect your saddle?",
+      "quotation": "The bike shop bagged my mudguard and saddle together but uses separate collection rules for each. The saddle rule calls for a photo ID."
+    }
+  ]
+}
