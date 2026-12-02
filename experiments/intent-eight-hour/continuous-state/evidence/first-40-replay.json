@@ -1,0 +1,63 @@
+{
+  "chain": "476bc40a3d6b7832894555f50deb62e707b9f02b86af6b01d4c9ef290ad45ab5",
+  "first": "2026-12-02T12:08:46.149947+00:00",
+  "gaps_over_one_second": 0,
+  "last": "2026-12-02T12:09:21.861691+00:00",
+  "max_gap_between_rows_seconds": 0.004424,
+  "measured": {
+    "inference_cpu_ns": 35173193301,
+    "inference_wall_ns": 35277362464,
+    "real_calls": 221,
+    "units": 40,
+    "working_wall_ns": 35624420302
+  },
+  "new_model_calls_for_replay": 30,
+  "observed_span_seconds": 35.711744,
+  "prefix_units": 40,
+  "sampled": [
+    {
+      "id": "test|28_00086|28|Messaging_1|contact_name",
+      "index": 0,
+      "stratum": "replaced",
+      "views": 6
+    },
+    {
+      "id": "test|7_00122|6|Homes_2|property_name",
+      "index": 3,
+      "stratum": "retained",
+      "views": 6
+    },
+    {
+      "id": "test|19_00101|20|RentalCars_3|price_per_day",
+      "index": 14,
+      "stratum": "absent",
+      "views": 6
+    },
+    {
+      "id": "test|8_00060|4|Payment_1|private_visibility",
+      "index": 16,
+      "stratum": "cleared",
+      "views": 6
+    },
+    {
+      "id": "test|22_00067|20|Restaurants_2|location",
+      "index": 22,
+      "stratum": "introduced",
+      "views": 6
+    }
+  ],
+  "sessions": {
+    "c6547b5850bf43bda714ee44375717c6": [
+      "2026-12-02T12:08:46.149947+00:00",
+      "2026-12-02T12:09:21.861691+00:00"
+    ]
+  },
+  "snapshot_verified_utc": "2026-12-02T12:10:04.903947+00:00",
+  "stratum_counts": {
+    "absent": 8,
+    "cleared": 8,
+    "introduced": 8,
+    "replaced": 8,
+    "retained": 8
+  }
+}

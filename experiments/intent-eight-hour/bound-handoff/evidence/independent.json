@@ -1,0 +1,159 @@
+{
+  "basis": "Saved packet text, CLI stdout and lifecycle receipts. This audit did not rerun the producer.",
+  "by_arm": {
+    "cooperative": {
+      "correct": 24,
+      "withheld": 32,
+      "wrong": 8
+    },
+    "ordinary": {
+      "correct": 4,
+      "withheld": 60
+    }
+  },
+  "by_condition": {
+    "changed-item": {
+      "cooperative": {
+        "withheld": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "changed-source-payload": {
+      "cooperative": {
+        "withheld": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "committed": {
+      "cooperative": {
+        "correct": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "duplicate-delivery": {
+      "cooperative": {
+        "correct": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "foreign-session-only": {
+      "cooperative": {
+        "withheld": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "interrupted-before-commit": {
+      "cooperative": {
+        "withheld": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "late-ordinary-item": {
+      "cooperative": {
+        "withheld": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "lost-ack-retry": {
+      "cooperative": {
+        "correct": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "missing-provider-id": {
+      "cooperative": {
+        "withheld": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "native-codex-only": {
+      "cooperative": {
+        "withheld": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "original-becomes-available": {
+      "cooperative": {
+        "correct": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "retry-after-interruption": {
+      "cooperative": {
+        "correct": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "rich-ordinary-record": {
+      "cooperative": {
+        "correct": 4
+      },
+      "ordinary": {
+        "correct": 4
+      }
+    },
+    "swapped-valid-token": {
+      "cooperative": {
+        "withheld": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "wrong-valid-creation": {
+      "cooperative": {
+        "wrong": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    },
+    "wrong-valid-item-handoff": {
+      "cooperative": {
+        "wrong": 4
+      },
+      "ordinary": {
+        "withheld": 4
+      }
+    }
+  },
+  "checks": {
+    "duplicate_delivery_without_change": 8,
+    "late_creation_preserved_existing_item": 8,
+    "lost_ack_retry_without_change": 8,
+    "mixed_scope_packets": 0,
+    "no_committed_item": 8,
+    "pre_replace_no_change": 16,
+    "source_passages_visible": 32,
+    "successful_lookup": 120,
+    "successful_retry_after_interruption": 8
+  },
+  "grades_sha256": "7eec59c4faee4ac529686bb30fb8ddb81ebcc9b89295c1566c1f8156109c8c72",
+  "packets": 128,
+  "seal_sha256": "07f8ff7c16a577bdee071d080b37868228a4e874958662695ef338c07c0ce4b1",
+  "unique_packet_texts": 17
+}
