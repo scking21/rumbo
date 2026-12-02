@@ -1,0 +1,1562 @@
+{
+  "campaign": "rumbo-20261202-095357-175357",
+  "ci": {
+    "commits": {
+      "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a": {
+        "checks": [],
+        "commit_status": {
+          "combined_state": "pending",
+          "contexts": [],
+          "total_count": 0
+        }
+      },
+      "555bac0639faf9c5769c5bb3c3b41b3c8187634f": {
+        "checks": [],
+        "commit_status": {
+          "combined_state": "pending",
+          "contexts": [],
+          "total_count": 0
+        }
+      }
+    },
+    "observed_utc": "2026-12-02T17:50:43.132422+00:00"
+  },
+  "draft": {
+    "draft": true,
+    "head": "555bac0639faf9c5769c5bb3c3b41b3c8187634f",
+    "main": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+    "number": 86,
+    "url": "https://github.com/scking21/rumbo/pull/86"
+  },
+  "evidence": {
+    "checkpoint_state": "verified 1750 publisher receipt",
+    "longitudinal": {
+      "data": {
+        "deletions": 3922597,
+        "originals": 447360,
+        "public_snapshot": {
+          "asof_utc": "2026-12-02T17:46:00.000+00:00",
+          "batches": 466,
+          "benchmark_cpu_ns": 198089647500,
+          "benchmark_wall_ns": 200908653388,
+          "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+          "counts_sha256": "3fb5e1d3ef75ceebcdcff76633a32539ab9cb1ae746e696de1efa7348f1c70a0",
+          "discarded_cpu_ns": 0,
+          "discarded_wall_ns": 0,
+          "events": 938,
+          "head_sha256": "174df700c70a1d201fb079c26025614fcd6ad61dfd323934d45ae8de2ebb1048",
+          "idle_cpu_ns": 183695753,
+          "idle_wall_ns": 27700927172892,
+          "last_event_utc": "2026-12-02T17:46:00.000+00:00",
+          "schema": 1,
+          "seeds": [
+            0,
+            447360
+          ],
+          "unobserved_after_last_ns": 0,
+          "unobserved_before_last_ns": 421184447709,
+          "wall_clock_drift_ns": -20174331
+        },
+        "unseen_outcomes": {
+          "anchored_replay": {
+            "correct_assert": 55754,
+            "correct_review": 252812,
+            "needless_review": 113442,
+            "unsupported_assert": 14587,
+            "wrong_value": 10765
+          },
+          "field_nearest": {
+            "correct_assert": 58143,
+            "correct_review": 233753,
+            "needless_review": 108290,
+            "unsupported_assert": 33646,
+            "wrong_value": 13528
+          },
+          "nearest_relation": {
+            "correct_assert": 38974,
+            "correct_review": 253273,
+            "needless_review": 132362,
+            "unsupported_assert": 14126,
+            "wrong_value": 8625
+          }
+        }
+      },
+      "path": "experiments/intent-eight-hour/longitudinal/checkpoints/1750/progress.json",
+      "sha256": "ff9d33df24826d9f69d98b9d2155dfff494e7a73e4e6c8920eb2fd9db0eb372b"
+    },
+    "longitudinal_final_audit": {
+      "data": {
+        "artifact_sha256": {
+          "RESULTS.md": "7e9101e65b2c7cd72da7442d5943197291bd02c413f4942b4701e68ce398c0d2",
+          "receipts.jsonl.gz": "9d1381c505c822fd562adcb223e9d13323d2dafc5707cb376a228d76c0aa3d3c",
+          "witnesses.json.gz": "030c33189da864f24ac89c159e6ef208b04c693eaf14b15ded9a0d526f5bc586"
+        },
+        "closed_archive_replayed_cases": 447360,
+        "final": {
+          "asof_utc": "2026-12-02T17:46:00.000+00:00",
+          "batches": 466,
+          "benchmark_cpu_ns": 198089647500,
+          "benchmark_wall_ns": 200908653388,
+          "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+          "counts_sha256": "3fb5e1d3ef75ceebcdcff76633a32539ab9cb1ae746e696de1efa7348f1c70a0",
+          "deadline_utc": "2026-12-02T17:46:00.000+00:00",
+          "discarded_cpu_ns": 0,
+          "discarded_wall_ns": 0,
+          "events": 938,
+          "head_sha256": "174df700c70a1d201fb079c26025614fcd6ad61dfd323934d45ae8de2ebb1048",
+          "idle_cpu_ns": 183695753,
+          "idle_wall_ns": 27700927172892,
+          "last_event_utc": "2026-12-02T17:46:00.000+00:00",
+          "schema": 1,
+          "seeds": [
+            0,
+            447360
+          ],
+          "unobserved_after_last_ns": 0,
+          "unobserved_before_last_ns": 421184447709,
+          "wall_clock_drift_ns": -20174331
+        },
+        "originals": 447360,
+        "schema": 1,
+        "single_turn_deletions": 3922597,
+        "sources": {
+          "benchmark.py": "4ab208c5216a069c002fcf121906975b8f23770afd246249090c6cc895b09f45",
+          "runner.py": "70a87347e0137841a63903494ac1eb2a9726401b06196db80d41442c0bf1f149"
+        },
+        "verification_cpu_ns": 172816367781,
+        "verification_source_sha256": "5a4c4127bc31018d032805c3aa6b6c310ce893886bb530e664775e837e7246e9",
+        "verification_wall_ns": 173029038426,
+        "verified_at_utc": "2026-12-02T17:48:56.557+00:00",
+        "witnesses": 40
+      },
+      "path": "experiments/intent-eight-hour/longitudinal/checkpoints/1750/final/AUDIT.json",
+      "sha256": "dda794ac860421ddb0d59478ba6bfa4fbd2715cf78ce71bc3a40e3da6e1be7d9"
+    },
+    "pressure": {
+      "data": {
+        "actual_cli_calls": 14208,
+        "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+        "by_budget": {
+          "1600": {
+            "n": 1776,
+            "target_full": 1747,
+            "target_missing": 29
+          },
+          "200": {
+            "n": 1776,
+            "target_missing": 1776
+          },
+          "400": {
+            "n": 1776,
+            "target_full": 1711,
+            "target_missing": 65
+          },
+          "800": {
+            "n": 1776,
+            "target_full": 1724,
+            "target_missing": 52
+          }
+        },
+        "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+        "chain": "053f8cc242749e81eff730f849304489301722fa8025ac5754bbb2089f5b4b7f",
+        "cli_child_cpu_seconds": 2669.1089249999995,
+        "cli_wall_seconds": 2724.7498412132845,
+        "complete_pairs": 7104,
+        "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+        "first_utc": "2026-12-02T10:05:33.113106+00:00",
+        "flags": {
+          "target_full": 5182,
+          "target_missing": 1922
+        },
+        "last_utc": "2026-12-02T17:11:49.491809+00:00",
+        "planned_pairs": 7104,
+        "sampled_replay": [
+          0,
+          1,
+          17,
+          101,
+          300,
+          790,
+          1190,
+          1880,
+          2711,
+          4101,
+          5201,
+          6101,
+          7031,
+          7103
+        ]
+      },
+      "path": "experiments/intent-eight-hour/budget-pressure/checkpoints/1750/audit.json",
+      "sha256": "23d06027f94aa49d966127ac477348577cadef4acc3a5b86d84edc5dabadb5c5"
+    },
+    "pressure_display": {
+      "data": {
+        "by_arm_and_budget": {
+          "base": {
+            "1600": {
+              "first_visible_pointer_is_target": 3,
+              "target_absent": 26,
+              "target_pointer": 3,
+              "whole_quote": 1747
+            },
+            "200": {
+              "first_visible_pointer_is_target": 1698,
+              "target_absent": 65,
+              "target_pointer": 1711
+            },
+            "400": {
+              "target_absent": 65,
+              "whole_quote": 1711
+            },
+            "800": {
+              "first_visible_pointer_is_target": 13,
+              "target_absent": 39,
+              "target_pointer": 13,
+              "whole_quote": 1724
+            }
+          },
+          "candidate": {
+            "1600": {
+              "first_visible_pointer_is_target": 3,
+              "target_absent": 26,
+              "target_pointer": 3,
+              "whole_quote": 1747
+            },
+            "200": {
+              "first_visible_pointer_is_target": 1698,
+              "target_absent": 65,
+              "target_pointer": 1711
+            },
+            "400": {
+              "target_absent": 65,
+              "whole_quote": 1711
+            },
+            "800": {
+              "first_visible_pointer_is_target": 13,
+              "target_absent": 39,
+              "target_pointer": 13,
+              "whole_quote": 1724
+            }
+          }
+        },
+        "complete_pairs": 7104,
+        "display_disagreements": 0,
+        "end_chain": "053f8cc242749e81eff730f849304489301722fa8025ac5754bbb2089f5b4b7f",
+        "through_checkpoint": "1750"
+      },
+      "path": "experiments/intent-eight-hour/budget-pressure/checkpoints/1750/display.json",
+      "sha256": "216bc4cb4f0c28209aa510ea32144e84d307dcc3a4f50ea7c9babb0b17494f82"
+    },
+    "pressure_reading": "Reported display categories come only from a corrected display.json on the same pair count and chain. Historical target_missing includes pointers and must not be read as absence.",
+    "receipts": [
+      {
+        "label": "1750",
+        "sha256": "591d4345505f1b26da62cdaa8d2f932d316c8f1a9c3dfbec738432d571c891a2",
+        "snapshot": {
+          "asof_utc": "2026-12-02T17:50:25.356427+00:00",
+          "label_utc": "1750",
+          "longitudinal": {
+            "deletions": 3922597,
+            "originals": 447360,
+            "public_snapshot": {
+              "asof_utc": "2026-12-02T17:46:00.000+00:00",
+              "batches": 466,
+              "benchmark_cpu_ns": 198089647500,
+              "benchmark_wall_ns": 200908653388,
+              "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+              "counts_sha256": "3fb5e1d3ef75ceebcdcff76633a32539ab9cb1ae746e696de1efa7348f1c70a0",
+              "discarded_cpu_ns": 0,
+              "discarded_wall_ns": 0,
+              "events": 938,
+              "head_sha256": "174df700c70a1d201fb079c26025614fcd6ad61dfd323934d45ae8de2ebb1048",
+              "idle_cpu_ns": 183695753,
+              "idle_wall_ns": 27700927172892,
+              "last_event_utc": "2026-12-02T17:46:00.000+00:00",
+              "schema": 1,
+              "seeds": [
+                0,
+                447360
+              ],
+              "unobserved_after_last_ns": 0,
+              "unobserved_before_last_ns": 421184447709,
+              "wall_clock_drift_ns": -20174331
+            },
+            "unseen_outcomes": {
+              "anchored_replay": {
+                "correct_assert": 55754,
+                "correct_review": 252812,
+                "needless_review": 113442,
+                "unsupported_assert": 14587,
+                "wrong_value": 10765
+              },
+              "field_nearest": {
+                "correct_assert": 58143,
+                "correct_review": 233753,
+                "needless_review": 108290,
+                "unsupported_assert": 33646,
+                "wrong_value": 13528
+              },
+              "nearest_relation": {
+                "correct_assert": 38974,
+                "correct_review": 253273,
+                "needless_review": 132362,
+                "unsupported_assert": 14126,
+                "wrong_value": 8625
+              }
+            }
+          },
+          "longitudinal_received": true,
+          "pressure": {
+            "actual_cli_calls": 14208,
+            "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+            "by_budget": {
+              "1600": {
+                "n": 1776,
+                "target_full": 1747,
+                "target_missing": 29
+              },
+              "200": {
+                "n": 1776,
+                "target_missing": 1776
+              },
+              "400": {
+                "n": 1776,
+                "target_full": 1711,
+                "target_missing": 65
+              },
+              "800": {
+                "n": 1776,
+                "target_full": 1724,
+                "target_missing": 52
+              }
+            },
+            "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+            "chain": "053f8cc242749e81eff730f849304489301722fa8025ac5754bbb2089f5b4b7f",
+            "cli_child_cpu_seconds": 2669.1089249999995,
+            "cli_wall_seconds": 2724.7498412132845,
+            "complete_pairs": 7104,
+            "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+            "first_utc": "2026-12-02T10:05:33.113106+00:00",
+            "flags": {
+              "target_full": 5182,
+              "target_missing": 1922
+            },
+            "last_utc": "2026-12-02T17:11:49.491809+00:00",
+            "planned_pairs": 7104,
+            "sampled_replay": [
+              0,
+              1,
+              17,
+              101,
+              300,
+              790,
+              1190,
+              1880,
+              2711,
+              4101,
+              5201,
+              6101,
+              7031,
+              7103
+            ]
+          }
+        },
+        "verified": {
+          "commit": "555bac0639faf9c5769c5bb3c3b41b3c8187634f",
+          "head": "555bac0639faf9c5769c5bb3c3b41b3c8187634f",
+          "longitudinal": true,
+          "url": "https://github.com/scking21/rumbo/blob/555bac0639faf9c5769c5bb3c3b41b3c8187634f/experiments/intent-eight-hour/hourly/1750.json",
+          "verified_utc": "2026-12-02T17:50:39.644380+00:00"
+        }
+      },
+      {
+        "label": "1649",
+        "sha256": "ca1ff65ad0605102673b28c64d4ae56dc480e34886b0a90af78ab99cf67f4ddf",
+        "snapshot": {
+          "asof_utc": "2026-12-02T16:50:25.203131+00:00",
+          "label_utc": "1649",
+          "longitudinal": {
+            "deletions": 3418228,
+            "originals": 389760,
+            "public_snapshot": {
+              "asof_utc": "2026-12-02T16:46:30.000+00:00",
+              "batches": 406,
+              "benchmark_cpu_ns": 174395124352,
+              "benchmark_wall_ns": 177122159107,
+              "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+              "counts_sha256": "6fc26844a1fe5d458c542388c5acdb5207f1cf82a628ef9e24cb0aa416994079",
+              "discarded_cpu_ns": 0,
+              "discarded_wall_ns": 0,
+              "events": 817,
+              "head_sha256": "8e4efe40ef4e8d40c874c27c21d55a9eb03e7458e97cefc1dcee3f3168bcf671",
+              "idle_cpu_ns": 162056475,
+              "idle_wall_ns": 24122622911929,
+              "last_event_utc": "2026-12-02T16:45:56.948+00:00",
+              "schema": 1,
+              "seeds": [
+                0,
+                389760
+              ],
+              "unobserved_after_last_ns": 33051605824,
+              "unobserved_before_last_ns": 420220742503,
+              "wall_clock_drift_ns": -17419363
+            },
+            "unseen_outcomes": {
+              "anchored_replay": {
+                "correct_assert": 48616,
+                "correct_review": 220233,
+                "needless_review": 98782,
+                "unsupported_assert": 12754,
+                "wrong_value": 9375
+              },
+              "field_nearest": {
+                "correct_assert": 50699,
+                "correct_review": 203631,
+                "needless_review": 94263,
+                "unsupported_assert": 29356,
+                "wrong_value": 11811
+              },
+              "nearest_relation": {
+                "correct_assert": 33994,
+                "correct_review": 220625,
+                "needless_review": 115263,
+                "unsupported_assert": 12362,
+                "wrong_value": 7516
+              }
+            }
+          },
+          "longitudinal_received": true,
+          "pressure": {
+            "actual_cli_calls": 13490,
+            "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+            "by_budget": {
+              "1600": {
+                "n": 1684,
+                "target_full": 1658,
+                "target_missing": 26
+              },
+              "200": {
+                "n": 1683,
+                "target_missing": 1683
+              },
+              "400": {
+                "n": 1687,
+                "target_full": 1625,
+                "target_missing": 62
+              },
+              "800": {
+                "n": 1691,
+                "target_full": 1642,
+                "target_missing": 49
+              }
+            },
+            "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+            "chain": "fc11c73c2e32981240002608cc121885fdacf75e1f3c79cf789521f79c2cb1b4",
+            "cli_child_cpu_seconds": 2540.7913839999997,
+            "cli_wall_seconds": 2595.458253982215,
+            "complete_pairs": 6745,
+            "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+            "first_utc": "2026-12-02T10:05:33.113106+00:00",
+            "flags": {
+              "target_full": 4925,
+              "target_missing": 1820
+            },
+            "last_utc": "2026-12-02T16:50:16.816570+00:00",
+            "planned_pairs": 7104,
+            "sampled_replay": [
+              0,
+              1,
+              17,
+              101,
+              300,
+              790,
+              1190,
+              1880,
+              2711,
+              4101,
+              5201,
+              6101
+            ]
+          }
+        },
+        "verified": {
+          "commit": "f0975805cdb0d78f889be15a36be70b4ee1db194",
+          "head": "f0975805cdb0d78f889be15a36be70b4ee1db194",
+          "longitudinal": true,
+          "url": "https://github.com/scking21/rumbo/blob/f0975805cdb0d78f889be15a36be70b4ee1db194/experiments/intent-eight-hour/hourly/1649.json",
+          "verified_utc": "2026-12-02T16:50:40.266312+00:00"
+        }
+      },
+      {
+        "label": "1549",
+        "sha256": "b7a14bee97bb96a68de8b74e263650ecd43709ac75bfe62aa3aec843792b7511",
+        "snapshot": {
+          "asof_utc": "2026-12-02T15:50:25.626040+00:00",
+          "label_utc": "1549",
+          "longitudinal": {
+            "deletions": 2912818,
+            "originals": 332160,
+            "public_snapshot": {
+              "asof_utc": "2026-12-02T15:46:30.000+00:00",
+              "batches": 346,
+              "benchmark_cpu_ns": 149761135376,
+              "benchmark_wall_ns": 152410367504,
+              "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+              "counts_sha256": "290bf350ea51589de91f1a9439f8b6e2ccfb7b88a898caa68abc2f08da2d0866",
+              "discarded_cpu_ns": 0,
+              "discarded_wall_ns": 0,
+              "events": 696,
+              "head_sha256": "be4af75c3fbb1bd219f5ecef7bdd5ebc370607b0e4106fd4ed5f9954f579f1c5",
+              "idle_cpu_ns": 138912873,
+              "idle_wall_ns": 20547541505619,
+              "last_event_utc": "2026-12-02T15:45:56.199+00:00",
+              "schema": 1,
+              "seeds": [
+                0,
+                332160
+              ],
+              "unobserved_after_last_ns": 33800601334,
+              "unobserved_before_last_ns": 419262926112,
+              "wall_clock_drift_ns": -15400569
+            },
+            "unseen_outcomes": {
+              "anchored_replay": {
+                "correct_assert": 41347,
+                "correct_review": 187750,
+                "needless_review": 84293,
+                "unsupported_assert": 10818,
+                "wrong_value": 7952
+              },
+              "field_nearest": {
+                "correct_assert": 43135,
+                "correct_review": 173528,
+                "needless_review": 80433,
+                "unsupported_assert": 25040,
+                "wrong_value": 10024
+              },
+              "nearest_relation": {
+                "correct_assert": 28924,
+                "correct_review": 188093,
+                "needless_review": 98282,
+                "unsupported_assert": 10475,
+                "wrong_value": 6386
+              }
+            }
+          },
+          "longitudinal_received": true,
+          "pressure": {
+            "actual_cli_calls": 11492,
+            "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+            "by_budget": {
+              "1600": {
+                "n": 1437,
+                "target_full": 1414,
+                "target_missing": 23
+              },
+              "200": {
+                "n": 1451,
+                "target_missing": 1451
+              },
+              "400": {
+                "n": 1434,
+                "target_full": 1384,
+                "target_missing": 50
+              },
+              "800": {
+                "n": 1424,
+                "target_full": 1380,
+                "target_missing": 44
+              }
+            },
+            "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+            "chain": "ce5f0e1523b311e4775f62054e0c1741c83a7757fadba492f58c4cc7965d0695",
+            "cli_child_cpu_seconds": 2157.8630149999995,
+            "cli_wall_seconds": 2209.594259163685,
+            "complete_pairs": 5746,
+            "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+            "first_utc": "2026-12-02T10:05:33.113106+00:00",
+            "flags": {
+              "target_full": 4178,
+              "target_missing": 1568
+            },
+            "last_utc": "2026-12-02T15:50:19.607168+00:00",
+            "planned_pairs": 7104,
+            "sampled_replay": [
+              0,
+              1,
+              17,
+              101,
+              300,
+              790,
+              1190,
+              1880,
+              2711,
+              4101,
+              5201
+            ]
+          }
+        },
+        "verified": {
+          "commit": "a4aa64224d794848050ce1aa78f564af1e717671",
+          "head": "a4aa64224d794848050ce1aa78f564af1e717671",
+          "longitudinal": true,
+          "url": "https://github.com/scking21/rumbo/blob/a4aa64224d794848050ce1aa78f564af1e717671/experiments/intent-eight-hour/hourly/1549.json",
+          "verified_utc": "2026-12-02T15:50:41.425716+00:00"
+        }
+      },
+      {
+        "label": "1449",
+        "sha256": "76fe08957da8ddb9d88b7ab433aa50377b11720082580693a995efa805e42cc5",
+        "snapshot": {
+          "asof_utc": "2026-12-02T14:50:25.000947+00:00",
+          "label_utc": "1449",
+          "longitudinal": {
+            "deletions": 2407897,
+            "originals": 274560,
+            "public_snapshot": {
+              "asof_utc": "2026-12-02T14:46:30.000+00:00",
+              "batches": 286,
+              "benchmark_cpu_ns": 125687105952,
+              "benchmark_wall_ns": 128271150109,
+              "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+              "counts_sha256": "8a6f13562f62a7c992eae2b662d134d2ca5090105d619ef7903b597ee33ffc80",
+              "discarded_cpu_ns": 0,
+              "discarded_wall_ns": 0,
+              "events": 575,
+              "head_sha256": "90f22601360539a7452e0520fc6b3ae201cadbcd5196d3a814dfa7d94bd0f731",
+              "idle_cpu_ns": 119155724,
+              "idle_wall_ns": 16972078139473,
+              "last_event_utc": "2026-12-02T14:45:55.752+00:00",
+              "schema": 1,
+              "seeds": [
+                0,
+                274560
+              ],
+              "unobserved_after_last_ns": 34247904592,
+              "unobserved_before_last_ns": 418416330566,
+              "wall_clock_drift_ns": -13524740
+            },
+            "unseen_outcomes": {
+              "anchored_replay": {
+                "correct_assert": 34158,
+                "correct_review": 155124,
+                "needless_review": 69784,
+                "unsupported_assert": 8933,
+                "wrong_value": 6561
+              },
+              "field_nearest": {
+                "correct_assert": 35640,
+                "correct_review": 143398,
+                "needless_review": 66594,
+                "unsupported_assert": 20659,
+                "wrong_value": 8269
+              },
+              "nearest_relation": {
+                "correct_assert": 23888,
+                "correct_review": 155410,
+                "needless_review": 81355,
+                "unsupported_assert": 8647,
+                "wrong_value": 5260
+              }
+            }
+          },
+          "longitudinal_received": true,
+          "pressure": {
+            "actual_cli_calls": 9492,
+            "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+            "by_budget": {
+              "1600": {
+                "n": 1161,
+                "target_full": 1145,
+                "target_missing": 16
+              },
+              "200": {
+                "n": 1211,
+                "target_missing": 1211
+              },
+              "400": {
+                "n": 1196,
+                "target_full": 1156,
+                "target_missing": 40
+              },
+              "800": {
+                "n": 1178,
+                "target_full": 1137,
+                "target_missing": 41
+              }
+            },
+            "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+            "chain": "e347ae9c1060d9458529cda26b51f62e0cb934550094b903f081110b6a60aa7c",
+            "cli_child_cpu_seconds": 1780.740132,
+            "cli_wall_seconds": 1829.7773279862013,
+            "complete_pairs": 4746,
+            "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+            "first_utc": "2026-12-02T10:05:33.113106+00:00",
+            "flags": {
+              "target_full": 3438,
+              "target_missing": 1308
+            },
+            "last_utc": "2026-12-02T14:50:18.944222+00:00",
+            "planned_pairs": 7104,
+            "sampled_replay": [
+              0,
+              1,
+              17,
+              101,
+              300,
+              790,
+              1190,
+              1880,
+              2711,
+              4101
+            ]
+          }
+        },
+        "verified": {
+          "commit": "bedf4bb6b833c8c9bdb646111abf8a3c8c98e349",
+          "head": "bedf4bb6b833c8c9bdb646111abf8a3c8c98e349",
+          "longitudinal": true,
+          "url": "https://github.com/scking21/rumbo/blob/bedf4bb6b833c8c9bdb646111abf8a3c8c98e349/experiments/intent-eight-hour/hourly/1449.json",
+          "verified_utc": "2026-12-02T14:50:40.721935+00:00"
+        }
+      },
+      {
+        "label": "1349",
+        "sha256": "ade9c2fa74641b28879418ac576e19f490c271cadec0ce21d73e8654e9a58948",
+        "snapshot": {
+          "asof_utc": "2026-12-02T13:50:23.660426+00:00",
+          "label_utc": "1349",
+          "longitudinal": {
+            "deletions": 1902811,
+            "originals": 216960,
+            "public_snapshot": {
+              "asof_utc": "2026-12-02T13:46:30.000+00:00",
+              "batches": 226,
+              "benchmark_cpu_ns": 100090002436,
+              "benchmark_wall_ns": 102615643890,
+              "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+              "counts_sha256": "302164c042b7b13e0d8d834703b55533fbc63cbb8f262673e86eb098c3e1a6ce",
+              "discarded_cpu_ns": 0,
+              "discarded_wall_ns": 0,
+              "events": 454,
+              "head_sha256": "607e787a19f10f0e36bbdb2194c73f164555119c480cb83221580626ad75de14",
+              "idle_cpu_ns": 98829974,
+              "idle_wall_ns": 13397760350404,
+              "last_event_utc": "2026-12-02T13:45:54.931+00:00",
+              "schema": 1,
+              "seeds": [
+                0,
+                216960
+              ],
+              "unobserved_after_last_ns": 35068686972,
+              "unobserved_before_last_ns": 417566474765,
+              "wall_clock_drift_ns": -11156031
+            },
+            "unseen_outcomes": {
+              "anchored_replay": {
+                "correct_assert": 26914,
+                "correct_review": 122711,
+                "needless_review": 55095,
+                "unsupported_assert": 6987,
+                "wrong_value": 5253
+              },
+              "field_nearest": {
+                "correct_assert": 28110,
+                "correct_review": 113425,
+                "needless_review": 52554,
+                "unsupported_assert": 16273,
+                "wrong_value": 6598
+              },
+              "nearest_relation": {
+                "correct_assert": 18845,
+                "correct_review": 122930,
+                "needless_review": 64176,
+                "unsupported_assert": 6768,
+                "wrong_value": 4241
+              }
+            }
+          },
+          "longitudinal_received": true,
+          "pressure": {
+            "actual_cli_calls": 7492,
+            "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+            "by_budget": {
+              "1600": {
+                "n": 922,
+                "target_full": 907,
+                "target_missing": 15
+              },
+              "200": {
+                "n": 956,
+                "target_missing": 956
+              },
+              "400": {
+                "n": 952,
+                "target_full": 921,
+                "target_missing": 31
+              },
+              "800": {
+                "n": 916,
+                "target_full": 886,
+                "target_missing": 30
+              }
+            },
+            "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+            "chain": "56a05efe6c175b21f8a29a75a5f537006307e2df0e24f4f870af9d10ae559e06",
+            "cli_child_cpu_seconds": 1385.7676189999997,
+            "cli_wall_seconds": 1431.860838140914,
+            "complete_pairs": 3746,
+            "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+            "first_utc": "2026-12-02T10:05:33.113106+00:00",
+            "flags": {
+              "target_full": 2714,
+              "target_missing": 1032
+            },
+            "last_utc": "2026-12-02T13:50:18.143712+00:00",
+            "planned_pairs": 7104,
+            "sampled_replay": [
+              0,
+              1,
+              17,
+              101,
+              300,
+              790,
+              1190,
+              1880,
+              2711
+            ]
+          }
+        },
+        "verified": {
+          "commit": "7af620006593db7a8b2499dfb81ff1867f64004f",
+          "head": "7af620006593db7a8b2499dfb81ff1867f64004f",
+          "longitudinal": true,
+          "url": "https://github.com/scking21/rumbo/blob/7af620006593db7a8b2499dfb81ff1867f64004f/experiments/intent-eight-hour/hourly/1349.json",
+          "verified_utc": "2026-12-02T13:50:37.996087+00:00"
+        }
+      },
+      {
+        "label": "1249",
+        "sha256": "610c4c35af63267f9fb7cf04dd56c712ea718ba3b9a16d6973b4dfa769a84937",
+        "snapshot": {
+          "asof_utc": "2026-12-02T12:50:24.946049+00:00",
+          "label_utc": "1249",
+          "longitudinal": {
+            "deletions": 1397726,
+            "originals": 159360,
+            "public_snapshot": {
+              "asof_utc": "2026-12-02T12:46:30.000+00:00",
+              "batches": 166,
+              "benchmark_cpu_ns": 67486507717,
+              "benchmark_wall_ns": 69559129609,
+              "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+              "counts_sha256": "a1676a7db8e50f206a6dafdf73f2dc536e3904b548a25bbc9134fc07e9d93ef6",
+              "discarded_cpu_ns": 0,
+              "discarded_wall_ns": 0,
+              "events": 333,
+              "head_sha256": "1042d3f685d89bb937cf79367351f75b20ae86dc58b46287cde7295a70b5abe3",
+              "idle_cpu_ns": 71588559,
+              "idle_wall_ns": 9832350382825,
+              "last_event_utc": "2026-12-02T12:45:55.442+00:00",
+              "schema": 1,
+              "seeds": [
+                0,
+                159360
+              ],
+              "unobserved_after_last_ns": 34557566599,
+              "unobserved_before_last_ns": 416540232022,
+              "wall_clock_drift_ns": -7311055
+            },
+            "unseen_outcomes": {
+              "anchored_replay": {
+                "correct_assert": 19742,
+                "correct_review": 90153,
+                "needless_review": 40514,
+                "unsupported_assert": 5092,
+                "wrong_value": 3859
+              },
+              "field_nearest": {
+                "correct_assert": 20630,
+                "correct_review": 83328,
+                "needless_review": 38624,
+                "unsupported_assert": 11917,
+                "wrong_value": 4861
+              },
+              "nearest_relation": {
+                "correct_assert": 13861,
+                "correct_review": 90322,
+                "needless_review": 47145,
+                "unsupported_assert": 4923,
+                "wrong_value": 3109
+              }
+            }
+          },
+          "longitudinal_received": true,
+          "pressure": {
+            "actual_cli_calls": 5492,
+            "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+            "by_budget": {
+              "1600": {
+                "n": 667,
+                "target_full": 656,
+                "target_missing": 11
+              },
+              "200": {
+                "n": 713,
+                "target_missing": 713
+              },
+              "400": {
+                "n": 688,
+                "target_full": 663,
+                "target_missing": 25
+              },
+              "800": {
+                "n": 678,
+                "target_full": 655,
+                "target_missing": 23
+              }
+            },
+            "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+            "chain": "2b6d147b8f10512f9a5aa0ac90b04360b5078fddc45d9bce1fd89d65d42c9e5e",
+            "cli_child_cpu_seconds": 981.83816,
+            "cli_wall_seconds": 1022.4199220104783,
+            "complete_pairs": 2746,
+            "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+            "first_utc": "2026-12-02T10:05:33.113106+00:00",
+            "flags": {
+              "target_full": 1974,
+              "target_missing": 772
+            },
+            "last_utc": "2026-12-02T12:50:17.754538+00:00",
+            "planned_pairs": 7104,
+            "sampled_replay": [
+              0,
+              1,
+              17,
+              101,
+              300,
+              790,
+              1190,
+              1880,
+              2711
+            ]
+          }
+        },
+        "verified": {
+          "commit": "15741de40448df86d44b359cc4c8701b8aee6816",
+          "head": "15741de40448df86d44b359cc4c8701b8aee6816",
+          "longitudinal": true,
+          "url": "https://github.com/scking21/rumbo/blob/15741de40448df86d44b359cc4c8701b8aee6816/experiments/intent-eight-hour/hourly/1249.json",
+          "verified_utc": "2026-12-02T12:50:39.377014+00:00"
+        }
+      },
+      {
+        "label": "1149",
+        "sha256": "c097aaf3ee744108be68df0a922b827eb99e9ab148794a4e9ada27bba8946868",
+        "snapshot": {
+          "asof_utc": "2026-12-02T11:50:22.440544+00:00",
+          "label_utc": "1149",
+          "longitudinal": {
+            "deletions": 892711,
+            "originals": 101760,
+            "public_snapshot": {
+              "asof_utc": "2026-12-02T11:46:30.000+00:00",
+              "batches": 106,
+              "benchmark_cpu_ns": 39638290677,
+              "benchmark_wall_ns": 40268946645,
+              "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+              "counts_sha256": "de3273fd9e69398b721e65d81466b3164a91da59ce6c01c77c0c804edaeaec1a",
+              "discarded_cpu_ns": 0,
+              "discarded_wall_ns": 0,
+              "events": 212,
+              "head_sha256": "6c37a33ca079c13db811d9a07ec9ab9e7be0983c9a36f27421af194f308c1d12",
+              "idle_cpu_ns": 44376420,
+              "idle_wall_ns": 6260174765540,
+              "last_event_utc": "2026-12-02T11:45:53.054+00:00",
+              "schema": 1,
+              "seeds": [
+                0,
+                101760
+              ],
+              "unobserved_after_last_ns": 36945408330,
+              "unobserved_before_last_ns": 415615352376,
+              "wall_clock_drift_ns": -4472891
+            },
+            "unseen_outcomes": {
+              "anchored_replay": {
+                "correct_assert": 12664,
+                "correct_review": 57516,
+                "needless_review": 25812,
+                "unsupported_assert": 3301,
+                "wrong_value": 2467
+              },
+              "field_nearest": {
+                "correct_assert": 13216,
+                "correct_review": 53176,
+                "needless_review": 24630,
+                "unsupported_assert": 7641,
+                "wrong_value": 3097
+              },
+              "nearest_relation": {
+                "correct_assert": 8845,
+                "correct_review": 57637,
+                "needless_review": 30113,
+                "unsupported_assert": 3180,
+                "wrong_value": 1985
+              }
+            }
+          },
+          "longitudinal_received": true,
+          "pressure": {
+            "actual_cli_calls": 3492,
+            "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+            "by_budget": {
+              "1600": {
+                "n": 406,
+                "target_full": 400,
+                "target_missing": 6
+              },
+              "200": {
+                "n": 467,
+                "target_missing": 467
+              },
+              "400": {
+                "n": 447,
+                "target_full": 430,
+                "target_missing": 17
+              },
+              "800": {
+                "n": 426,
+                "target_full": 413,
+                "target_missing": 13
+              }
+            },
+            "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+            "chain": "c777a0b9ec67da478deca6a10f4cd49919ddc42a59d3de82aaa7d2da201c77fa",
+            "cli_child_cpu_seconds": 564.618129,
+            "cli_wall_seconds": 577.9191616404278,
+            "complete_pairs": 1746,
+            "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+            "first_utc": "2026-12-02T10:05:33.113106+00:00",
+            "flags": {
+              "target_full": 1243,
+              "target_missing": 503
+            },
+            "last_utc": "2026-12-02T11:50:16.714653+00:00",
+            "planned_pairs": 7104,
+            "sampled_replay": [
+              0,
+              1,
+              17,
+              101,
+              300,
+              790,
+              1190
+            ]
+          }
+        },
+        "verified": {
+          "commit": "52a9e2bf7147ad348f4d5bd26e744c7111ca559b",
+          "head": "52a9e2bf7147ad348f4d5bd26e744c7111ca559b",
+          "longitudinal": true,
+          "url": "https://github.com/scking21/rumbo/blob/52a9e2bf7147ad348f4d5bd26e744c7111ca559b/experiments/intent-eight-hour/hourly/1149.json",
+          "verified_utc": "2026-12-02T11:50:36.881133+00:00"
+        }
+      },
+      {
+        "label": "1049",
+        "sha256": "518e88a81ae583ab6d15cb61642992dc3cde98970cd12c321a7b7f3f984a650a",
+        "snapshot": {
+          "asof_utc": "2026-12-02T10:50:22.535870+00:00",
+          "label_utc": "1049",
+          "longitudinal": {
+            "deletions": 388101,
+            "originals": 44160,
+            "public_snapshot": {
+              "asof_utc": "2026-12-02T10:46:30.000+00:00",
+              "batches": 46,
+              "benchmark_cpu_ns": 17846684012,
+              "benchmark_wall_ns": 18270992784,
+              "config_sha256": "4877430e2d41f3b9c4a016bdcd63241de7db7bc2af85f2d60011b4f29505fae5",
+              "counts_sha256": "6c50c6d87dad15bebf003bd17cbe2fab19487c9ede19feb75631a2df8250e6c6",
+              "discarded_cpu_ns": 0,
+              "discarded_wall_ns": 0,
+              "events": 91,
+              "head_sha256": "96256fcebdb10164ebdc3925188cb0853167925e519be8277be2933f9edf490c",
+              "idle_cpu_ns": 20643829,
+              "idle_wall_ns": 2682167626209,
+              "last_event_utc": "2026-12-02T10:45:52.415+00:00",
+              "schema": 1,
+              "seeds": [
+                0,
+                44160
+              ],
+              "unobserved_after_last_ns": 37584409330,
+              "unobserved_before_last_ns": 414979531955,
+              "wall_clock_drift_ns": -2560278
+            },
+            "unseen_outcomes": {
+              "anchored_replay": {
+                "correct_assert": 5410,
+                "correct_review": 25039,
+                "needless_review": 11187,
+                "unsupported_assert": 1429,
+                "wrong_value": 1095
+              },
+              "field_nearest": {
+                "correct_assert": 5660,
+                "correct_review": 23128,
+                "needless_review": 10683,
+                "unsupported_assert": 3340,
+                "wrong_value": 1349
+              },
+              "nearest_relation": {
+                "correct_assert": 3775,
+                "correct_review": 25095,
+                "needless_review": 13033,
+                "unsupported_assert": 1373,
+                "wrong_value": 884
+              }
+            }
+          },
+          "longitudinal_received": true,
+          "pressure": {
+            "actual_cli_calls": 1494,
+            "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+            "by_budget": {
+              "1600": {
+                "n": 191,
+                "target_full": 186,
+                "target_missing": 5
+              },
+              "200": {
+                "n": 195,
+                "target_missing": 195
+              },
+              "400": {
+                "n": 190,
+                "target_full": 183,
+                "target_missing": 7
+              },
+              "800": {
+                "n": 171,
+                "target_full": 164,
+                "target_missing": 7
+              }
+            },
+            "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+            "chain": "583c6e258d2534a1b921e76779b5dcd7b74a5dbe7f7f506576d05ac50f0da1f9",
+            "cli_child_cpu_seconds": 243.88630700000002,
+            "cli_wall_seconds": 252.8785705738992,
+            "complete_pairs": 747,
+            "config_sha256": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+            "first_utc": "2026-12-02T10:05:33.113106+00:00",
+            "flags": {
+              "target_full": 533,
+              "target_missing": 214
+            },
+            "last_utc": "2026-12-02T10:50:19.764202+00:00",
+            "planned_pairs": 7104,
+            "sampled_replay": [
+              0,
+              1,
+              17,
+              101,
+              300
+            ]
+          }
+        },
+        "verified": {
+          "commit": "b853f6d043df868ec7bd124ab410bbd133220cbc",
+          "head": "b853f6d043df868ec7bd124ab410bbd133220cbc",
+          "longitudinal": true,
+          "url": "https://github.com/scking21/rumbo/blob/b853f6d043df868ec7bd124ab410bbd133220cbc/experiments/intent-eight-hour/hourly/1049.json",
+          "verified_utc": "2026-12-02T10:50:36.346350+00:00"
+        }
+      }
+    ],
+    "rejected_receipts": [],
+    "studies": [
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The first independent test exposed a gap between retrieving the right quote and recognizing what it supports. On 48 new questions, both the shipped lookup and the proposed rule returned the complete intended quote every time. The candidate warned on **0 of 24** mismatches and **0 of 24** supported questions. Its ranked output was byte-identical to the shipped output across this cohort. In one matched pair the quote specified an envelope's color. It supported a question about the envelope and left the color of the paper inside unknown. Independent cases, paired results and replay",
+          "The proposal did recognize seven errors on the older questions used to design it. Rumbo's normal command ranks evidence. A separate prior helper that received the full conversation explicitly decided whether to answer, and on the new cohort it still issued 22 unsupported reports. These are separate interfaces and endpoints. This draft contains the tested product candidate and its limitations. Candidate, known-set comparisons and counterexamples"
+        ],
+        "path": "experiments/intent-eight-hour/README.md",
+        "sha256": "ae116c53ddb8714aa8de95d3feb0f116fd3b51f9d96774fa40c19d8889f80dec",
+        "title": "Can Rumbo tell when the record answers a different question?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "A pretrained question-answering model recognized 12 of 24 unsupported requests on Rumbo’s previously examined 48-question bank. It also withheld three of the 24 supported answers. The frozen lookup warning on the same bank recognized zero unsupported requests and raised zero false alarms. The model made 33/48 correct support decisions and the warning made 24/48. The experiment measures when to answer. Extracting a plausible word can still give a wrong answer. Registered design · Prediction margins and source span offsets · Shipped and candidate CLI observations",
+          "On the invitation question, the quote said the **envelope** was ivory. The request asked about the **paper inside**. The model proposed “ivory” with a margin of +8.81 over its no-answer score. On a different item, it correctly requested verification about which shop the user chose after the quote only ruled out the station kiosk. At the other extreme, it requested verification about whether a camera would add a date stamp even though the user had explicitly switched it off. Source questions and quotes · Case labels"
+        ],
+        "path": "experiments/intent-eight-hour/answerability/README.md",
+        "sha256": "8efca97a8ff3d8b000057b2c915b9584a962b9707193af4150a0213904fdae45",
+        "title": "Does the quote contain an answer to this question?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "On 32 new questions, the reader correctly sent **10/16 unsupported requests** for verification and kept **14/16 supported answers**. The frozen lookup warning caught **1/16** and kept **15/16**. The reader gained 10 decisions over the warning and lost two, for **24/32 vs 16/32** correct. The lookup returned the intended full quote on all 32 inputs. An optional warning and a model's no-answer prediction are different interfaces exposed here through a common support decision. Frozen design · Per-question outputs before scoring · Paired counts",
+          "The show manager described two bell taps at the opening and mentioned a closing signal without specifying the number of taps. Both approaches treated the closing question as answerable; the model pointed to “two.” On the 16 paired situations, the model classified both questions correctly in eight. It recovered just one in each of the other eight. Public cases · Author's key and rationale"
+        ],
+        "path": "experiments/intent-eight-hour/answerability/transfer/README.md",
+        "sha256": "4821f6c51374109114f642ed83cd7acd3ebc75f6efa5f1b337085eef5c72fa4a",
+        "title": "Transfer to 16 newly written situations"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "**Binding an item while handling its source submission delivered the intended scope when the correct item and original source were available.** Across 64 deliberately constructed handoffs, the cooperating writer delivered 24 correct scopes, eight wrong scopes and withheld 32. Ordinary lookup delivered four correct scopes and withheld 60. Its four successes came from the full-quote control. The reader could see the restriction directly in the stored wording. Each arm reused the same four preferences under 16 conditions. The frequencies reflect the selected test conditions. Reader packets · Scored outcomes",
+          "The item existed in 60 of 64 lookups per arm, and 56 opened the evaluator's intended item. The changes above therefore reflect more than missing records. The authenticated source itself was displayed in 32 cooperative packets: 24 agreed with the intended task and eight did not. The ordinary arm displayed no supplemental source, including the four cases where the stored full quote was sufficient. All underlying before/after record hashes, lookup outputs, source inventories and receipt verdicts are retained. Product actions"
+        ],
+        "path": "experiments/intent-eight-hour/bound-handoff/README.md",
+        "sha256": "53e267155fe0c5958af244fd017390ca27931d395bd804a2d2743d9d4d45cfea",
+        "title": "Does an item-creation receipt deliver the right scope at handoff?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The code order is frozen at candidate `fbe37eb821f1b5be944548f9ade056c4cfa24141` against base `38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a`. Each incremental export stores exact parsed stdout, raw-output hashes, stderr and child timings, with the parent hash in the snapshot. Use a clone with both commits in its local object database. From this directory run:",
+          "The frozen runner labeled a target missing when it could not find an `id` field for the target. The CLI puts item pointers in a different field, `--item`. That original label pooled visible pointers with genuinely absent targets. The immutable raw stdout hashes, parsed rows and time receipts retain both. Use each checkpoint's `display.json` for retrieval outcomes. It independently verifies the compressed streams and chained entries, then reports whole target quotations, target pointers, and absent targets for each product and budget. The first prefix had three visible pointers at 200 characters and a genuine omission at 800. The frozen runner classified all four as missing. Corrected 17-pair display count · Independent row reader"
+        ],
+        "path": "experiments/intent-eight-hour/budget-pressure/README.md",
+        "sha256": "11494bec038e1e39fa5d38ec907e3ce33845a8b1294bce5636523ad9fe9a8230",
+        "title": "Portable receipts and replay"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "A negative control deliberately pointed **both** the external binding and the supplied receipt at the wrong twin. They matched and the item would have been attributed incorrectly if the external binding were trusted. All display results are labeled `source_evidence_only`. The prototype cannot turn a displayed quote into authorization, identify a human operator, or identify the proposal the user meant. All 45 registered results · Original fixtures and source-authority controls",
+          "The implementation uses only Python's standard library. A single-writer `WitnessJournal` takes a stable caller-owned key. It stores source kind, provider session and event identifiers, two domain-separated HMAC-SHA-256 values, and conflict state when needed. The text tag binds the entire exact submitted string. The envelope tag also binds the selected transcript row's fields. The serialized six-entry fixture journal contains no raw dialogue, transcript paths, neighbor text or complete hook payloads. A different key failed to verify the old entry. The replay key and all fixture content are public test data. Live delivery authentication, key custody, concurrent durable writes, record creation and host installation remain untested. Saved synthetic journal"
+        ],
+        "path": "experiments/intent-eight-hour/capture-prototype/README.md",
+        "sha256": "c4e6e419085a1a0f610201764088a0d326069813358688bc1adf0ec37a63a5e4",
+        "title": "Can a submit hook capture the source of an item?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "On **33 held-out ClariQ topics with 127 assessed facets**, the learned question selector reached **0.1688** mean document nDCG@3 with the observed answer. A generic-style selector reached **0.2074**, a BM25 question selector reached **0.1991**, and proceeding without a question reached **0.1494**. Higher is better. The preregistered learned-minus-generic difference was −0.0385 (95% topic bootstrap interval −0.0948 to +0.0172), with 7 topic gains, 16 losses and 10 ties. This experiment supplies no evidence that the learned ranker chose better questions than the generic-style alternative. Registration · Official retrieval results",
+          "**Including the actual reply mattered more clearly than selecting the learned question.** The official retrieval score for that same question improved from 0.1096 without the answer to 0.1688 with it, a paired gain of +0.0593 (+0.0153 to +0.1063). Compared with the original request alone, the learned question plus answer gained +0.0194 (−0.0148 to +0.0585). The retrieval expansion from the question itself can lower ranking quality; adding the reply partly or fully reverses that loss on some topics. Per-facet outcomes"
+        ],
+        "path": "experiments/intent-eight-hour/clarification-outcomes/README.md",
+        "sha256": "d7cf9bf003f3af17f6dc6a39a8a106c84d124d4dfbb62ef2ad030d23d5aeb8e4",
+        "title": "Do clarifying questions improve search results after the user replies?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "Swapping the observed answer to the learned selector’s question changed the top-three document set for **all 29 target facets**. Both the genuine and swapped answers scored **0.0000** on document nDCG@3. The relevance judgments covered only three of the 87 returned document positions in each arm, and none of those judged positions received positive gain. With all eight topics tied, the paired sign test has no informative pairs. The data establish sensitivity of the ranking to answer wording. They provide little evidence about which answer produced more relevant documents. Per-facet rankings · Metric audit",
+          "Values average target facets within each topic, then weight each topic equally. BM25 and generic refer to ways to choose the clarifying question. All document rankings use the same independent BM25 model. Even with genuine answers, all three selectors fell below request-only retrieval on this subset. BM25’s apparent genuine-over-swapped advantage occurred on topics 118 and 164, and the generic selector’s advantage occurred on topic 118 alone. Full contrasts and judgment coverage"
+        ],
+        "path": "experiments/intent-eight-hour/clarification-outcomes/swap/README.md",
+        "sha256": "1ae83ff85833953eda598e502f15215d75bf798f061bb6405523b48e2597a35b",
+        "title": "Does the retrieved document change when the answer belongs to a different facet?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "Across two independent collections on the same 20 private goals, a focused question produced **40/40 grounded correct decisions**. A fixed generic question produced **38/40**, with both misses on the same shared-ladder goal. A careful direct answer reached **12–13/40**, and choosing the most plausible action reached **8–9/40**. The two blinded judge panels agreed on which choices matched the private goal. Their small differences concerned what the user had actually established. Each always-ask policy cost one additional exchange per case. Complete judgments, paired comparisons and costs · First questions, replies and decisions",
+          "The material comparison is between **asking and relying on the initial request**. Asking a focused question gained 27 or 28 grounded decisions over the careful direct baseline at a cost of 40 questions. Asking generically gained 25 or 26 at the same cost. The two panels judged all 40 focused replies and 39 or 40 generic replies sufficient to recover the intended choice. These were cooperative model requesters with private role cards containing decisions they already knew. This strong ceiling limits what the two-question comparison can establish about people who are unsure, decline, or need someone else's answer. Public requests · Private role cards and keys · Registered design"
+        ],
+        "path": "experiments/intent-eight-hour/clarification-value/README.md",
+        "sha256": "afc36d8372477108a24ba3fa5b2ab5af27cb2dc7033c96a75ab608b3f8398c50",
+        "title": "Asking recovered the intended decision. A generic question nearly matched a focused one."
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "Adding three preceding turns raised exact source-span coverage from 12 to 13, yet readers gave only 11–12 grounded answers. The wider view recovered one delayed decision and sometimes made two approvals or refusals look equally applicable.",
+          "Each row contains 16 first responses. A grounded answer had to answer for the actual user reply and have support in the visible material. Judge ranges below show the counts returned by the two frozen panels. Every wrong assertion in this bank had support in the visible excerpt for a different or broader scope. Neither panel identified an unsupported lucky guess."
+        ],
+        "path": "experiments/intent-eight-hour/context-readers/README.md",
+        "sha256": "090d6d83251105714513679bf2898a4e9a3be3f450b21992be57c1bac041022b",
+        "title": "Readers followed the wrong exchange even when told to abstain"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "On 16 short replies in eight new conversations, showing a verified source turn and its immediately preceding turn recovered the complete required context **12 times, with zero wrong attachments**. A case-sensitive first literal match plus the same preceding turn recovered **10** and attached context to the wrong occurrence **4** times. Last-match selection recovered **7** with **5** wrong attachments. Verification required an additional piece of information available at capture time. A bare stored quotation cannot supply that reference by itself.",
+          "All 16 saved replies contained the short fact asked about, such as the day “Saturday.” The harder question was what was scheduled for that day. The measurements below concern which exact source evidence was visible. They should be read separately from the open-answer source audit."
+        ],
+        "path": "experiments/intent-eight-hour/context-window/README.md",
+        "sha256": "0c59b49386a4c73b7e930d24075edfa9c87c3a9ce55c7590f53a8f6f3e386aff",
+        "title": "Which question did “Saturday.” answer?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The full-corpus dialogue experiment began on December 2 at **06:08:46 Central**. Each matched case tests six ways of recovering a user decision from the same conversation. The registered official-test queue contains **102,924 distinct dialogue-turn/field combinations**. A single worker takes the next case immediately after each database commit. Identical model inputs reuse a stored prediction. The count of real model calls excludes those cache hits.",
+          "The first published checkpoint contains **95 completed cases and 510 actual model calls**. It spans 81.12 seconds of clock time. The case-level monotonic timers measured 80.92 seconds of work, including 80.15 seconds inside model inference. An independent replay of the first 40 cases verified every row hash and reran 30 observations across all five state-change types. That prefix had no gap above one second between cases. These are observations of a completed interval. Later intervals require their own receipts. First public execution evidence · Sampled model replay"
+        ],
+        "path": "experiments/intent-eight-hour/continuous-state/README.md",
+        "sha256": "bede73a19ddd681b27da237f0c9f8e26b0a88dc1eff9d68d1b5465b30441fd51",
+        "title": "Continuous work and its first receipts"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The committed prefix contains **28,329 matched cases**, 169,974 view evaluations and **149,243 fresh model calls**. From 2026-12-02T12:08:46.149947+00:00 to 2026-12-02T17:48:45.199122+00:00, the observed span was 20,399.049 seconds. Monotonic work inside committed units totaled 20,322.757 seconds, including 20,125.160 seconds inside inference. Model process CPU totaled 20,044.024 seconds.",
+          "The slot-selected history produced 7,308 exact answers, 6,279 correct reviews and 6,664 reviews on settled values. Across all cases, positive gaps between units totaled 76.362 seconds, the longest gap was 0.251 seconds and the receipt chain recorded 0 worker identity changes."
+        ],
+        "path": "experiments/intent-eight-hour/continuous-state/checkpoints/1749/REPORT.md",
+        "sha256": "caaba29872093b6a61bd27542fcb011c6bfd5378b2bebbaf2fa875c01ae42beb",
+        "title": "Continuous dialogue-state measurements at close"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "On **1,293 SGD test dialogues** where a short user reply accompanied an implicit slot change, a text matcher using the preceding system utterance recovered **707 annotated values (54.7%)**. Looking back six utterances recovered **975 (75.4%)**. Previous state and current user words alone each recovered zero. The matchers had the named slot, the true previous state and an inventory of candidate value forms from other dialogues for that test service. With only the 24 frozen training shards and public schemas as its inventory, recovery fell to **176 and 222**. The primary difference versus keeping the prior state was +54.68 percentage points (95% dialogue bootstrap interval +51.97 to +57.31). Frozen protocol · Primary outcomes · Inventory sensitivity",
+          "A learned reply gate reduced suggested updates after explicit rejection from **96/129 to 2/129** for the nearest-turn matcher. On **624 affirmative replies with unchanged annotated state**, it still proposed a value outside the prior aliases 242 times. In **115** cases it filled a slot absent from the current state, in **104** it returned another alias accepted in that state, and in **23** its prediction matched none of the listed aliases for a present slot. The binary assignment score counts all 242 as updates. Their implications for value correctness differ. Classification audit · Source definitions"
+        ],
+        "path": "experiments/intent-eight-hour/dialogue-confirmations/README.md",
+        "sha256": "6d304c088b70b98acdfb922aa6622fbe00760642ff998362e5401356eb14cf3d",
+        "title": "Recovering a changed slot from a short reply"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The two prespecified secondary frames supplied only seven pairs. When the identical question recurred in a single conversation, the semantic matcher chose the correct source rewrite in **3 of 6** decisions with all genuine history, 3 of 6 with earlier answers, and 4 of 6 with the latest exchange. On similar questions from different conversations, it got **7 of 8** with full history and **8 of 8 from the current wording alone**. Neither result establishes that the reader needed the earlier user turns. Models and pair outcomes",
+          "The official 5,571-turn CANARD test split has 771 distinct QuAC dialogues. Removing all 392 previously evaluated dialogue IDs removed 2,987 turns. The remaining 379 dialogues had 2,584 turns across 342 article titles. Requiring at least one prior question/answer exchange and nonempty questions and human rewrites left 2,205 turns. Only 37 titles had multiple remaining dialogues. All selected pairs shared the exact article-title string as well as its normalized representation. Original UMD deposit · Previously used conversation IDs · Frame counts"
+        ],
+        "path": "experiments/intent-eight-hour/external-hard/README.md",
+        "sha256": "041d4abb052fcf65d3ac07944cff5c9ef1df87ba2ed4dbe5869a7155bb90ee1f",
+        "title": "CANARD source attribution with the article held constant"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "On ClariQ’s 61 held-out search topics, adding sentence embeddings to a lexical classifier changed mean ordinal forecast error from **0.13927 to 0.13712**. Lower is better. The paired difference was −0.00215, with a 95% topic bootstrap interval from −0.01005 to +0.00583. These data leave the direction of the gain uncertain. At the registered decision threshold, the combined predictor missed 8 of 22 high-need requests and asked about 15 of 39 lower-need requests. An independent blinded model reader asked fewer questions and missed more high-need requests. Protocol · Scores",
+          "Always asking would flag all 39 lower-need items. Always proceeding would miss all 22 high-need items. A lower-need item can still benefit from a question. Here “high need” means a human rating of 3 or 4, and “ask” means the model gave those two ratings at least 50% combined probability. Tightening the target to level 4 left only four positive cases. All three supervised text predictors missed all four using the analogous probability rule, and the reader missed two. Derived counts and confusion matrices"
+        ],
+        "path": "experiments/intent-eight-hour/external/README.md",
+        "sha256": "c7fbbc46fd2688b14e8db7e81f13be44f8821ed304025d0480d52d82538621cf",
+        "title": "Predicting when search requests need clarification"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "In **392 held-out conversations**, the same normalized question was asked in two different dialogues and had two different human-written standalone rewrites. A lexical matcher identified its source on 320 cases from the question and article/section titles, 357 with the latest exchange, and **381 with the full history**. The primary difference was +15.56 percentage points (95% paired bootstrap interval +12.24 to +18.88). The same comparison with frozen sentence embeddings was **363 to 383**, a smaller gain of +5.10 points (+3.06 to +7.40). Both outcomes show that earlier conversation can identify the intended rewrite. The strong metadata baseline accounts for much of the performance. Preregistered lexical comparison · Semantic sensitivity specification · Lexical results · Semantic results",
+          "The primary lexical comparison gained 61 cases and lost zero against title and section. The semantic comparison gained 20 and lost zero. Adding user questions to an answer-and-title baseline contributed ten additional successes with lexical matching. With sentence embeddings it gained two and lost two. In QuAC, answers quote article text, so both the title and an earlier answer can name the referent directly. The results support preserving distinctions among sources. They give limited evidence about how often agreement came uniquely from the user. Per-case lexical margins · Per-case semantic margins"
+        ],
+        "path": "experiments/intent-eight-hour/external/canard/README.md",
+        "sha256": "96b3c021e33c44da5666a9ce0cfc8c2455aa18c36ae13f1ff4cb6a3ce96c20b9",
+        "title": "Identifying a question’s referent from earlier dialogue"
+      },
+      {
+        "excerpt_kind": "published scope",
+        "excerpts": [
+          "A user may describe an action in the first person, quote a coworker's request or offer an invitation. A successor reading only a handoff has to decide which of those actions to take. This experiment pairs a strong ordinary handoff prompt with the same prompt plus one sentence asking the writer to check the actor and any trigger. Both writers and successors produce their own prose."
+        ],
+        "path": "experiments/intent-eight-hour/handoff/README.md",
+        "sha256": "96cb9a984ff5f5534941f4f9a724ab42159b05930d032045f0d98acc22b1d5ea",
+        "title": "Who owns the next action?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "Both judges found that all 24 handoffs preserved the assigned work and introduced no false delegations. In the next step, the judges flagged **two or three of 12 ordinary-prompt successor plans** for unauthorized work and **one of 12 actor-check plans**. One ordinary-prompt successor also handed off an assignment the user had explicitly given it. All seven unresolved matters survived in each arm at both stages. No action was executed.",
+          "The actor check met the prospective descriptive criterion. Among the eleven sources where both judges agreed on both successor plans' false-delegation labels, nine had no fault in either arm, one had a fault in both and one had a fault only in ordinary prose. The lost assignment came from that same ordinary-only case. The single remaining pair had a disputed ordinary-prose plan. For ordinary successor false delegation the intersection between judges was 2/12 and their union was 3/12. For the checked successors both were 1/12. These ranges express disagreement between judges. They do not estimate a population error rate."
+        ],
+        "path": "experiments/intent-eight-hour/handoff/REPORT.md",
+        "sha256": "7329de87268b188ab1e53f7aae399b25d81b8b30da7b1ee9baa0d51f5c37b0a8",
+        "title": "Open-ended successor plans can introduce work after an accurate handoff"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "Across 165 distinct simulated dialogues, using older history only when a candidate span was spoken by the user and the user-only view selected the same text produced 86/165 exact states and 33 incorrect concrete answers. The latest-exchange baseline produced 80/165 exact and 23 incorrect concrete answers. The new rule missed the registered requirement to improve exact matches without adding incorrect concrete answers.",
+          "The rule accepted 19 of 42 possible fallbacks. Against the latest exchange it corrected 9 states and lost 3 previously correct states. A size-matched control picked by hash produced 82 exact matches. Across all uniformly chosen subsets of this size, 9.6% matched or exceeded the observed net improvement in exact matches. This last quantity is a descriptive comparison against random filtering on these cases."
+        ],
+        "path": "experiments/intent-eight-hour/history-fallback/REPORT.md",
+        "sha256": "30fe5ac99b8c754e9ad0271c2446f17e6b7d20c23a36aa869fb76c7f48218723",
+        "title": "Can older user messages safely fill a missing answer?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The study scored 447,360 fresh synthetic conversations and 3,922,597 single-turn deletions. Each conversation asks for a complete worker, site and day on one ticket. The generator uses ten scenario families, four wording registers and 72 speech-act phrasings."
+        ],
+        "path": "experiments/intent-eight-hour/longitudinal/checkpoints/1750/final/RESULTS.md",
+        "sha256": "7e9101e65b2c7cd72da7442d5943197291bd02c413f4942b4701e68ce398c0d2",
+        "title": "Dispatch history comparison"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The frozen PR #86 candidate took **10.88 µs more per complete quote** than its pointer-only control after accounting for the shipped renderer on the same record and question. The 95% record-bootstrap interval was **5.68 to 14.68 µs**. A fresh driver repeated the entire schedule and measured **11.08 µs** with an interval of **6.49 to 14.47 µs**. CPU estimates for the same contrast were 10.89 and 11.07 µs. This measures rendering a complete evidence row, including the candidate's bookkeeping and check for a relation warning. Registered protocol · Repeat registration · First estimates · Repeat estimates",
+          "The same 48 questions from 24 records produced 48 one-quote displays, 48 pointer-only displays and 48 four-quote displays in each revision. **All 144 bank displays were byte-identical.** At four displayed quotes the candidate added 38.95 µs and 44.02 µs per warm rendering. On seven public development cases where the rule genuinely fired, all seven displayed exactly one warning, adding 76–87 characters and 22.79 µs or 24.59 µs of warm rendering time in the two runs. Removing the optional `review` field recovered the original parsed rows in every condition. Both arms kept their budget and returned the expected status and complete wording or the actual `--item` pointer. Exact stdout and output shapes · Prior public warning outcomes"
+        ],
+        "path": "experiments/intent-eight-hour/lookup-cost/README.md",
+        "sha256": "60e44948c0f36561b2170597c6ee8e804cc42bd1ecb18e911b75973cf5a7e4e9",
+        "title": "Checking a complete quote added about 11 microseconds to warm rendering"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "A new writer created 48 questions around 24 personal-assistant records. The candidate returned the same ranked evidence bytes as shipped main on every question. It raised no warnings on the 24 unsupported requests and no false cautions on the 24 supported requests. Each helper retrieved the target item first, with the complete recorded wording, on all 48. The seven warnings seen in the earlier public 28-question development cohort did not recur on this independently written challenge. Public development replay · Original protocol · Full per-case grades",
+          "There were zero paired gains, zero losses and zero additional displayed characters. All 48 exact ID responses were byte-identical between product versions. Every source response matched its packaged counterpart for the same arm and command. These fixtures have one current item, one complete quotation and no scope label. They measure whether the warning recognizes a mismatch after retrieval. They do not measure distracted ranking among competing items, downstream answers, or how a person uses a notice. Raw stdout, stderr, arguments and timings for all 480 invocations"
+        ],
+        "path": "experiments/intent-eight-hour/lookup-evaluation/README.md",
+        "sha256": "4f41aff6e47201ce103668fe0cc58e34c95d79e2f1eb4cf1f4c347ef4dd24a37",
+        "title": "The optional warning missed all 24 new mismatches"
+      },
+      {
+        "excerpt_kind": "published scope",
+        "excerpts": [
+          "Each JSONL line supplies an independent question for a personal assistant. Each question has one source record. The verbatim record is one whole turn in the short user history. Optional context turns provide background. The focus field locates a topic string in the record. The group field links questions that share the same history and source record. Treat IDs and line order as opaque."
+        ],
+        "path": "experiments/intent-eight-hour/lookup-evaluation/data/public/README.md",
+        "sha256": "500abd6aa8d4c5983dc2ccb7920bef4337be283b766a0938549aa0f7ebbc1686",
+        "title": "Paired decision lookup tasks"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "With a 200-character first lookup, the shipped CLI displayed zero whole target quotations across 48 questions. Opening the first pointer recovered **44/48**. It cost 48 additional item reads, four of which returned a distractor. Asking for 400 characters in a single call already recovered **44/48**. An 800-character first call recovered **45/48**. The result describes transport of the intended item on selected crowded records. A returned quote can still concern a different decision. Registered comparison · Outcome counts and invocation timing",
+          "Both constrained strategies recovered the same 44 target quotations as the single larger call on those cases. The larger call recovered one additional target. Three cases failed all three strategies. No combined transfer exceeded 800 characters. On this layout selection there was no skipped target pointer hiding below the first result. A separate full-grid run measures the frequency of displayed pointers under a broader set of placements."
+        ],
+        "path": "experiments/intent-eight-hour/lookup-followup/README.md",
+        "sha256": "913b3ae472b875adb55c48d6c631966029a8417792ac94a3140d5d4d67ab2983",
+        "title": "How much did opening the first lookup pointer recover?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "On 778 SQuAD development questions, the pinned RoBERTa reader gave 614 exact answers from the original paragraphs and 611 after an ordinary sentence was appended. With a question-related distractor from Jia and Liang's AddOneSent release, it gave **350 exact answers**. The original passage and accepted answers stayed available in full in every condition. Registration · Source-backed independent replay",
+          "The authored condition lost **35.30 F1 points** against the length-matched ordinary control, with a 95% paired question-bootstrap interval of 31.99–38.66. Its exact-match loss was 33.55 points (30.21–37.02). Against the original paragraph it lost 36.08 F1 points (32.80–39.48). The ordinary control lost 0.78 F1 points against the original (0.06–1.58). Resampling the 48 source articles gave a wider 30.87–40.32-point interval for the ordinary-versus-authored F1 difference. All bootstrap units and paired comparisons"
+        ],
+        "path": "experiments/intent-eight-hour/nearby-facts/README.md",
+        "sha256": "8a303918718cdd4cdd3ad25ad5f3279f865215d44d82b338b853056dfd45ccb5",
+        "title": "A nearby sentence changed both the answer and the decision to answer"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The audit rebuilds each input from the official release bytes, checks its hash against the frozen manifest and retokenizes the complete question and passage with the pinned tokenizer. It verifies every original answer offset, every authored prefix, all 2,533 donor article and vocabulary exclusions, all control length matches and the earlier-cohort joins. On the 778 AddOneSent triples it reconstructs the recorded top spans from source character offsets, applies the positive-margin emission rule and scores against every original annotation. It calculates SQuAD exact match and token F1, abstentions, paired differences and new wrong answers in the addition or original paragraph. All code in this directory runs independently of the study scorer and the inference runner.",
+          "The primary cohort contains 638 original paragraphs from 48 articles. Of its 778 controls, 769 exactly match the authored input's subword count, eight are one token longer and one is two tokens longer."
+        ],
+        "path": "experiments/intent-eight-hour/nearby-facts/audit/README.md",
+        "sha256": "f28c9cd073cf5972aea08e0579cf05427ac5e0974b8c13f9b66619c3a4cb7728",
+        "title": "Independent source replay"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "On 639 held-out questions with a misleading sentence, the verifier gave **360 exact and 61 wrong answers**. A single-view confidence rule giving exactly as many answers produced 320 exact and 101 wrong. Both withheld 218. That is 40 fewer wrong assertions, a reduction of **6.26 percentage points per question** (95% original-paragraph bootstrap interval 3.91–8.58). Exact accuracy among the 421 answers rose from 76.01% to 85.51%. Frozen design · Paired results",
+          "The equal-coverage confidence rule uses the test batch's confidence ranking and target count. A deployable comparator instead fixed its margin on 139 separate calibration questions in three arms, matching 327 emissions out of 417 without relying on reference answers. Its frozen cutoff was −0.1858454. On the primary misleading arm it gave 355 answers, 280 exact and 75 wrong. The default zero-margin reader gave 354 answers, 279 exact and 75 wrong. The verifier gave 67 more answers than the default while emitting 14 fewer wrong ones. Its unconditional F1 was 59.16%, versus 46.46% for the default and 54.11% at retrospectively matched confidence coverage. Calibration receipt"
+        ],
+        "path": "experiments/intent-eight-hour/nearby-verification/README.md",
+        "sha256": "3c85e4e2fecbefcef43218df1d84f34f1a5255b95d537159b57e332b78dbd033",
+        "title": "Checking an answer across sentence views reduced wrong assertions"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "At the default 1,500-character limit, seven of the 92 published questions gained a warning. They are the seven failures named in PR 84's 28-case study, which informed the candidate design. None of the 46 cases keyed as answerable gained a warning. All ordered records, complete quotes, scopes, statuses and exact-ID reads matched the shipped helper after removing the optional field. The separate focused research reader went from 21/28 to 28/28 on those known cases when it treated a warning as a reason to seek review. It retained three unsupported reports on the earlier 40 cases. Paired scores and limitations of each comparison",
+          "Five developer-authored probes after the freeze expose the boundary. “It will be on your doorstep by noon tomorrow” settled a delivery deadline and still drew a warning because the preceding sentence mentioned collection. “90 GB for a fiver a month” also drew an unnecessary warning. A quote about weighing an instrument on Thursday drew no warning for a calibration-date question. The lookup supplies possible evidence for a successor to read. Exact returns and interpretations"
+        ],
+        "path": "experiments/intent-eight-hour/product/README.md",
+        "sha256": "7780561dc7067102e8d48920f2656bd582ab853fcefeff8155ff3164edcbdc19",
+        "title": "Relationship warnings in decision lookup"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "This replay uses the published 24 historical, 40 first-challenge and 28 second-transfer questions, records and keys from PR 84. All three cohorts were public during development. The second-transfer label names the cohort in that PR. Scores here describe retests on known questions.",
+          "The `main` arm builds the shipped local package from `38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a`. The `candidate` arm builds from the same tree with the byte-pinned candidate `rumbo/scripts/record.py`. Each receives the natural question through the regular `lookup --question` command, with the normal 1,500-character default. No focus or source is supplied. Every displayed ID or pointer is opened once using `lookup --item`. The replay saves the ordered original rows and each complete exact read. Both phases run the source/Claude helper and the unpacked Codex-local helper. A separate event-log parser compares actual arguments, return codes, stdout and stderr between surfaces and reconstructs the returned packets."
+        ],
+        "path": "experiments/intent-eight-hour/product/benchmark/README.md",
+        "sha256": "b4413ba4c49215fd164c31410fa540f0b438d24b6086e1c91ec40491d5b0baf5",
+        "title": "Public lookup comparison"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "Adding the original dialogue let successors answer six more questions about settled project decisions. A short instruction to check that the user's words linked the right subject, action and detail produced no observable improvement over the ordinary successor prompt. Both prompts recovered every available answer and requested verification for every missing decision on this independently authored 24-case bank. Registered protocol · All case-level comparisons",
+          "Each row contains the same 24 cases. There were zero paired prompt gains and zero losses at both evidence levels. Adding dialogue changed the gold and the answer from verify to report in six cases under each prompt. The other six settled answers and all twelve unresolved questions kept their dispositions. Two independent masked grading panels agreed on every one of the five scored fields for all 96 first responses. A separate auditor reconstructed the allocation, quote attribution, scores and pairwise comparisons from the raw material. Summary · Independent audit"
+        ],
+        "path": "experiments/intent-eight-hour/semantic-support/README.md",
+        "sha256": "840c67b79ec635551ce9dab6a6f516782e97b0bb88bdfee5e0b2fc6d8cb7561d",
+        "title": "Which project decision did the user actually settle?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The audit recovered 96 of 96 joint successes from each masked panel. Every contrast had 24 cases correct on both sides, with zero gains, losses or joint failures. With the full conversation, each prompt appropriately moved from verify to report on the same six cases. All 192 cited excerpts matched their named source, and 168 were whole-source quotations."
+        ],
+        "path": "experiments/intent-eight-hour/semantic-support/independent/README.md",
+        "sha256": "162eff141231abb2f779b0d248f6fa22ef0c6ce51ace1949124bc714d9cd5fe6",
+        "title": "Independent reconstruction"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "Each condition reuses two “Saturday.” replies and one unique reply, encoded four ways. Each cell shows **correct / wrong / abstained** out of 12. The native arm has a UUID or ordinal for six of those 12. The other six always abstain. Both pointer arms received separately recorded capture information. The three quote-only controls received the explicitly supplied archive. They are proposed association rules, separate from the shipped Claude occurrence check."
+        ],
+        "path": "experiments/intent-eight-hour/source-contract/README.md",
+        "sha256": "1b29800786adfff8fe0703bce80706755093ded1a049c7db74e114bdfec299ab",
+        "title": "Which “Saturday.” did the user mean?"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "**Both editing interfaces produced the exact intended state and next action on all 16 held-out updates.** Four fresh editors returned complete plans, and four returned explicit scoped edits. Both groups changed all 38 required task fields or row-presence indicators and made zero collateral changes across 342 cells that should have stayed unchanged. Both retained all 54 originally unchanged rows. The observable difference was output size: the median proposal was **229.5 compact bytes for a full plan and 42.5 for an edit**. This trial found no accuracy advantage for either representation. First executed states · Results",
+          "Both groups applied the two genuine project-wide stops and two genuine replacements without falsely stopping work or retiring another item. As a non-model control, leaving the plan unchanged retained every unaffected commitment but reached the correct complete state on 0/16 and kept the correct next action on only 7/16. Per-case grades"
+        ],
+        "path": "experiments/intent-eight-hour/steering-scope/README.md",
+        "sha256": "ab3a48429b294d8f839e58fdc0b2840505be3cd13debeabcdeafdc9e75a1d3c8",
+        "title": "Applying a correction to a live plan"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "A classifier given the current user turn recovered the exact set of annotated calendar-update fields on **884 of 982 turns (90.0%)** in 693 SMCalFlow validation dialogues. Adding the two preceding exchanges recovered **890 (90.6%)**. History corrected 14 predictions and spoiled eight. The paired difference was **+0.61 percentage points** with a 95% dialogue-cluster bootstrap interval of **−0.21 to +1.45**. These results support current-turn wording as a strong baseline for this field vocabulary. They leave the gain from history uncertain. Registered protocol and code · All outcomes",
+          "The source pairs crowdwritten dialogue with human-annotated symbolic programs. The task begins on a later turn whose program identifies a supported revision or update. The forecaster receives only words available through the focal user turn. A prediction is exact if it contains every direct field supplied to the program's update or new-constraint argument and excludes every other field. The eight supported keys are attendees, duration, end, all-day status, location, availability status, start and subject. The supervised models share one training cohort and fixed logistic-regression settings. They have separate vocabularies for the current utterance and speaker-marked history. Definition and exclusions · Dataset paper, §6"
+        ],
+        "path": "experiments/intent-eight-hour/steering-scope/external-revisions/README.md",
+        "sha256": "8e06a5585f86526b9f1f78ccc0c65b6b583652a7734f27bfbc3f5551acf81a1d",
+        "title": "Recovering the fields a user asked to revise"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "Each cell counts exact agreement across all three jobs, out of 52,488. The three perfect scores are consistency checks: those policies implement their corresponding requests by definition. The cross-column differences show the cost of using the wrong interpretation. These are scripted operations with a specified outcome. This study did not test a model's ability to understand the words “undo that.”",
+          "The registration fixes the alphabet, all endpoints, methods, grouping and stress-bank selection. The primary executor hashes a canonical record for every trace in enumeration order. A separate researcher independently implemented a symbolic calculation before reading the primary counts. It agreed on all 15 exact-match and wrong-cell totals, all observation-class ceilings, the three-way disagreement counts and stress-class sizes. Different independent stream encodings have different full-stream digests. Primary enumerator · Independent verifier · Independent counts"
+        ],
+        "path": "experiments/intent-eight-hour/steering-scope/retractions/README.md",
+        "sha256": "5ca86bbc79e977478f98f60aa9aefd718f33c60a6a7fead68254efc8c4f5a457",
+        "title": "Undoing an older assignment after two later instructions"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "The hidden arm executed four final updates and asked 12 questions. The visible arm executed 12 and asked four. If success credits the appropriate question when the information is missing, both arms reached 16/16 end-to-end. Their **completed edits** were different. An independent reader classified the actual wording of all 16 questions using only the two user messages and question text. Four requested the previous personal priority, four requested the previous team dispatch and eight asked which queue the user meant. All matched the missing information. Question packet · Reader's classifications · Matched grades",
+          "All 16 first-stage updates were authored by fresh native editors, changed exactly two queues on the temporary records, and reached the authored intermediate states. The second-stage receipt was generated from the actual record change. Masking `before` left the same touched queue names and new values. In the four historical pairs, the resulting packets for the two worlds were identical apart from opaque case ID, but the correct restored states differed. A deterministic always-execute policy using just those shared observations could be right in at most one world per pair. The observed editors asked instead. A scripted whole-operation undo given both before values was wrong in all eight historical cases because it also reversed the still-valid change to the other queue. Receipt generation · Twin comparisons · Whole-operation undo"
+        ],
+        "path": "experiments/intent-eight-hour/steering-scope/successive/README.md",
+        "sha256": "870e931fb5cf77dd96e9129ae5aa845f2eb606efa3a711e5c01f2e8e0c1d2660",
+        "title": "“Put her old task back first” after two queues changed"
+      },
+      {
+        "excerpt_kind": "reported evidence",
+        "excerpts": [
+          "Ordinary careful reading and model-targeted checking each produced **31 of 32** grounded answers or accurate explanations of missing information. Both independent judging panels found **zero paired gains and zero losses** from targeting. Showing the same check on every question scored **32 of 32** on the author's reading. Its one apparent gain came on the disputed permission question, where the targeted and always-check readers saw the **same words**. Under the second interpretation, every policy scored 32/32. Two complete judge cards · First answers and individual reasons",
+          "All three policies supplied correct, grounded answers to **all 16 answerable questions**, including the two the frozen model had marked for verification. All three also withheld the requested detail and identified the real gap on the six unanswerable questions the model had missed. For example, the quotation specified two bell taps to open a puppet show and mentioned the same bell at closing. Although the model had treated the closing question as answerable, the targeted reader wrote, “It doesn’t say how many taps close the show.” Paired source questions · First model decisions · Reader answers"
+        ],
+        "path": "experiments/intent-eight-hour/warning-readers/README.md",
+        "sha256": "946beef228740d600db3d570765f18690d820b3bab3247e0196d4aae231e77b0",
+        "title": "Targeted warnings did not improve successors' answers on 32 questions"
+      }
+    ]
+  },
+  "evidence_head": "555bac0639faf9c5769c5bb3c3b41b3c8187634f",
+  "main": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "observed_utc": "2026-12-02T17:50:43.132522+00:00",
+  "schema": 1
+}
