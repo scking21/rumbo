@@ -148,7 +148,11 @@ def inspect_trace(events):
                     prior = commits.get((lane, parent))
                     known = prior == (event["successor"], event["steers"])
                 else:
-                    known = (lane, parent, event["steer"]) in receipts
+                    receipt = receipts.get((lane, parent, event["steer"]))
+                    known = receipt is not None
+                    if known and kind == "failed" and receipt["status"] != "failed":
+                        flag("contradictory_steer_terminal")
+                        known = False
                 if not known:
                     scope["incomplete_trace"] = True
             else:
