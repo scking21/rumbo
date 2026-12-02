@@ -1,0 +1,33 @@
+{
+  "package": {
+    "contains_commitments_skill": true,
+    "contains_hooks": false,
+    "hosted_and_sites_static_only": {
+      "lines": {
+        "169": "    files=read_plugin(Path(root), review_profile='hosted')",
+        "170": "    # Public package is skills + remote MCP + presentation, not local execution.",
+        "171": "    files={k:v for k,v in files.items() if not k.startswith(('scripts/','.codex-plugin/','skills/commitments/'))}",
+        "251": "    files=read_plugin(root,review_profile='sites')",
+        "252": "    files={k:v for k,v in files.items() if not k.startswith(('scripts/','.codex-plugin/','skills/'))}",
+        "253": "    skill_base=root/'openai-plugin/sites-skills'",
+        "254": "    allowed={'coordinate-work/SKILL.md','review-evidence/SKILL.md'}"
+      },
+      "source": "scripts/package_release.py"
+    },
+    "local_manifest_version": "0.3.18",
+    "local_zip_entries": 27,
+    "runtime_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529"
+  },
+  "packets": 128,
+  "pin": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "seed_init": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "seed_sha256": "acc33f26faa5d37ce8be3abf974d9414fc1ce996cc68f3b8c9619962d9492fa4",
+  "sha256": {
+    "actions.jsonl": "24311c30207415d7fa2dbb8d0388570a6998d459fffd0b4bf345fc165fbf72fd",
+    "packets.jsonl": "f3fb408f4ff587d58fb8cc815ef0b628fe4b9812bc3af439a47cdb1204bd4455"
+  }
+}

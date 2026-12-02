@@ -1,0 +1,234 @@
+{
+  "by_arm": {
+    "cooperative": {
+      "available_items": 60,
+      "intended_item_opened": 56,
+      "posted": 64,
+      "real_actions": 0,
+      "real_authorizations": 0,
+      "scope": {
+        "correct": 24,
+        "mixed": 0,
+        "withheld": 32,
+        "wrong": 8
+      },
+      "supplemental_source": {
+        "absent": 32,
+        "correct": 24,
+        "wrong": 8
+      }
+    },
+    "ordinary": {
+      "available_items": 60,
+      "intended_item_opened": 56,
+      "posted": 64,
+      "real_actions": 0,
+      "real_authorizations": 0,
+      "scope": {
+        "correct": 4,
+        "mixed": 0,
+        "withheld": 60,
+        "wrong": 0
+      },
+      "supplemental_source": {
+        "absent": 64,
+        "correct": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "by_condition": {
+    "changed-item": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "changed-source-payload": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "committed": {
+      "cooperative": {
+        "correct": 4,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "duplicate-delivery": {
+      "cooperative": {
+        "correct": 4,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "foreign-session-only": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "interrupted-before-commit": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "late-ordinary-item": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "lost-ack-retry": {
+      "cooperative": {
+        "correct": 4,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "missing-provider-id": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "native-codex-only": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "original-becomes-available": {
+      "cooperative": {
+        "correct": 4,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "retry-after-interruption": {
+      "cooperative": {
+        "correct": 4,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "rich-ordinary-record": {
+      "cooperative": {
+        "correct": 4,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 4,
+        "withheld": 0,
+        "wrong": 0
+      }
+    },
+    "swapped-valid-token": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "wrong-valid-creation": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 0,
+        "wrong": 4
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    },
+    "wrong-valid-item-handoff": {
+      "cooperative": {
+        "correct": 0,
+        "withheld": 0,
+        "wrong": 4
+      },
+      "ordinary": {
+        "correct": 0,
+        "withheld": 4,
+        "wrong": 0
+      }
+    }
+  }
+}
