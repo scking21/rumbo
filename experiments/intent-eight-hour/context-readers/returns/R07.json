@@ -1,0 +1,42 @@
+[
+  {
+    "id": "V6bb5b80fabe8",
+    "fact": "No. The user wants the detail left off.",
+    "context": "Leave the sale price off the quilt labels. The user also asked to omit a detail mentioned at the start, but the excerpt does not identify it."
+  },
+  {
+    "id": "V11ecfef7ee0f",
+    "fact": "Yes, the user accepts the suggestion.",
+    "context": "Place a carafe of water on the stool beside the lectern for the author."
+  },
+  {
+    "id": "V8228ae2448df",
+    "fact": "The user names pale green.",
+    "context": "The quote does not say where the user wants to try pale green. The first question is missing."
+  },
+  {
+    "id": "Vae879c026e9d",
+    "fact": "The user wants it retained.",
+    "context": "Keep the long pause before Grandma describes the frost."
+  },
+  {
+    "id": "Ve29409d350cf",
+    "fact": "No, the user declines the offer.",
+    "context": "The user declines to have the deckled edges trimmed to fit the frames they bought."
+  },
+  {
+    "id": "V634c9c531c62",
+    "fact": "The user specifies after the break.",
+    "context": "The quote gives the timing, but the activity is unspecified."
+  },
+  {
+    "id": "V3d7ffbe2cb36",
+    "fact": "The user names the pear tart.",
+    "context": "Put the pear tart on the sample tray."
+  },
+  {
+    "id": "V6c704609cb0b",
+    "fact": "The user gives Saturday.",
+    "context": "Return the wheelbarrows to the school on Saturday."
+  }
+]

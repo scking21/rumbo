@@ -1,0 +1,6 @@
+{
+  "observed_at_utc": "2026-12-02T11:02:46+00:00",
+  "branch_commit": "52e86d047ebeda1dd2682c6f4daeac6178c15dfa",
+  "freeze_manifest_sha256": "d943c485acdd045c0ac544cd1259f2e39f9fd1f567fad05d232166052c51f020",
+  "publication_reported_by": "root before reader dispatch"
+}

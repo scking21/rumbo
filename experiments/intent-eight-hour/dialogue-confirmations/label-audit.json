@@ -1,0 +1,164 @@
+{
+  "control_wrong_updates": {
+    "affirm_unchanged": {
+      "current": {
+        "absent_in_current_state": 0,
+        "accepted_current_alias": 0,
+        "present_but_unmatched_current_alias": 0
+      },
+      "gated_longer": {
+        "absent_in_current_state": 116,
+        "accepted_current_alias": 104,
+        "present_but_unmatched_current_alias": 28
+      },
+      "gated_nearest": {
+        "absent_in_current_state": 115,
+        "accepted_current_alias": 104,
+        "present_but_unmatched_current_alias": 23
+      },
+      "gated_structured": {
+        "absent_in_current_state": 121,
+        "accepted_current_alias": 112,
+        "present_but_unmatched_current_alias": 5
+      },
+      "longer": {
+        "absent_in_current_state": 138,
+        "accepted_current_alias": 107,
+        "present_but_unmatched_current_alias": 28
+      },
+      "nearest": {
+        "absent_in_current_state": 136,
+        "accepted_current_alias": 107,
+        "present_but_unmatched_current_alias": 23
+      },
+      "prior": {
+        "absent_in_current_state": 0,
+        "accepted_current_alias": 0,
+        "present_but_unmatched_current_alias": 0
+      },
+      "structured": {
+        "absent_in_current_state": 144,
+        "accepted_current_alias": 115,
+        "present_but_unmatched_current_alias": 5
+      },
+      "swapped_gated_nearest": {
+        "absent_in_current_state": 116,
+        "accepted_current_alias": 5,
+        "present_but_unmatched_current_alias": 397
+      },
+      "swapped_gated_structured": {
+        "absent_in_current_state": 121,
+        "accepted_current_alias": 5,
+        "present_but_unmatched_current_alias": 389
+      }
+    },
+    "reject": {
+      "current": {
+        "absent_in_current_state": 0,
+        "accepted_current_alias": 0,
+        "present_but_unmatched_current_alias": 0
+      },
+      "gated_longer": {
+        "absent_in_current_state": 1,
+        "accepted_current_alias": 0,
+        "present_but_unmatched_current_alias": 1
+      },
+      "gated_nearest": {
+        "absent_in_current_state": 1,
+        "accepted_current_alias": 0,
+        "present_but_unmatched_current_alias": 1
+      },
+      "gated_structured": {
+        "absent_in_current_state": 1,
+        "accepted_current_alias": 0,
+        "present_but_unmatched_current_alias": 1
+      },
+      "longer": {
+        "absent_in_current_state": 91,
+        "accepted_current_alias": 1,
+        "present_but_unmatched_current_alias": 5
+      },
+      "nearest": {
+        "absent_in_current_state": 90,
+        "accepted_current_alias": 1,
+        "present_but_unmatched_current_alias": 5
+      },
+      "prior": {
+        "absent_in_current_state": 0,
+        "accepted_current_alias": 0,
+        "present_but_unmatched_current_alias": 0
+      },
+      "structured": {
+        "absent_in_current_state": 85,
+        "accepted_current_alias": 1,
+        "present_but_unmatched_current_alias": 4
+      },
+      "swapped_gated_nearest": {
+        "absent_in_current_state": 1,
+        "accepted_current_alias": 0,
+        "present_but_unmatched_current_alias": 1
+      },
+      "swapped_gated_structured": {
+        "absent_in_current_state": 1,
+        "accepted_current_alias": 0,
+        "present_but_unmatched_current_alias": 1
+      }
+    }
+  },
+  "positive_grounding": {
+    "nearest_correct_with_same_slot_grounding": 705,
+    "nearest_correct_without_same_slot_grounding": 2,
+    "replacement_without_inventory_bridge": 74,
+    "structured_correct_with_visible_proposal_alias": 782,
+    "structured_correct_without_visible_proposal_alias": 79
+  },
+  "witnesses": {
+    "affirmative_no_change_false_assignment": {
+      "diagnostic": {
+        "gated_longer": "accepted_current_alias",
+        "gated_nearest": "accepted_current_alias",
+        "gated_structured": "accepted_current_alias",
+        "longer": "accepted_current_alias",
+        "nearest": "accepted_current_alias",
+        "structured": "accepted_current_alias",
+        "swapped_gated_nearest": "present_but_unmatched_current_alias",
+        "swapped_gated_structured": "present_but_unmatched_current_alias"
+      },
+      "eligible": 242,
+      "id": "16_00066|6|Buses_3|departure_date"
+    },
+    "earlier_context_gain": {
+      "diagnostic": {},
+      "eligible": 268,
+      "id": "15_00092|4|Services_4|therapist_name"
+    },
+    "full_history_wrong": {
+      "diagnostic": {},
+      "eligible": 52,
+      "id": "28_00027|16|Restaurants_2|number_of_seats"
+    },
+    "metadata_resolves_surface_miss": {
+      "diagnostic": {
+        "structured_proposal_value_literally_shown": false
+      },
+      "eligible": 156,
+      "id": "12_00074|10|Buses_3|additional_luggage"
+    },
+    "text_right_metadata_wrong": {
+      "diagnostic": {
+        "nearest_has_same_slot_annotated_support": false
+      },
+      "eligible": 2,
+      "id": "4_00049|12|Restaurants_2|number_of_seats"
+    },
+    "ungated_wrong_gated_keep_after_rejection": {
+      "diagnostic": {
+        "longer": "absent_in_current_state",
+        "nearest": "absent_in_current_state",
+        "structured": "absent_in_current_state"
+      },
+      "eligible": 94,
+      "id": "19_00064|22|Buses_3|price"
+    }
+  }
+}

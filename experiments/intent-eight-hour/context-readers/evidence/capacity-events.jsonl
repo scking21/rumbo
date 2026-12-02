@@ -1,0 +1,2 @@
+{"observed_at_utc": "2026-12-02T11:05:37+00:00", "worker": "R16", "event": "spawn_rejected_before_exposure", "reason": "agent thread limit reached"}
+{"observed_at_utc": "2026-12-02T11:09:03+00:00", "worker": "G21", "event": "spawn_rejected_before_exposure", "reason": "agent thread limit reached"}

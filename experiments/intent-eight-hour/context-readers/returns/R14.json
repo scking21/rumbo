@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Vab62f91e8ba8",
+    "fact": "The user chooses the porch.",
+    "context": "Use the porch take for the part where she tells the story of her first harvest."
+  },
+  {
+    "id": "V017dcaaaa86d",
+    "fact": "After the break.",
+    "context": "Everyone should rehearse the finale after the break."
+  },
+  {
+    "id": "V2d0ba857d4bc",
+    "fact": "No. The user declines the offer.",
+    "context": "The user declines to have the deckled edges trimmed to fit the frames they bought."
+  },
+  {
+    "id": "V7deed9ad4f33",
+    "fact": "Saturday.",
+    "context": "The user gives Saturday, but the activity scheduled for that day is unknown."
+  },
+  {
+    "id": "V239a244c4cbe",
+    "fact": "No. The user wants the detail left off.",
+    "context": "The labels should omit the detail mentioned at the start. The excerpt does not identify that detail."
+  },
+  {
+    "id": "V9c40edfa5136",
+    "fact": "Warm white.",
+    "context": "Take the warm white sample to the bedroom."
+  },
+  {
+    "id": "Vd54cf5065d36",
+    "fact": "Yes. The user accepts the suggestion.",
+    "context": "The user approves the suggestion, but the quote does not identify the placement."
+  },
+  {
+    "id": "Vf9b0b649657e",
+    "fact": "By the till.",
+    "context": "Put the chalkboard by the till."
+  }
+]

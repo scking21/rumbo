@@ -1,0 +1,10 @@
+[
+  {"id":"Va5416048dc90","fact":"Yes, the user accepts the suggestion.","context":"Place the umbrella stand just inside the front door."},
+  {"id":"V8b7f31ae4106","fact":"Saturday.","context":"Return the wheelbarrows to the school on Saturday."},
+  {"id":"V61d81be96816","fact":"Only the altos.","context":"The altos should stay behind to check the harmony in the last bar."},
+  {"id":"V86ce747882be","fact":"By the till.","context":"The user specifies a spot by the till, but the item to place there is unknown."},
+  {"id":"V51c437131df1","fact":"No, the user wants the detail omitted.","context":"Omit the sale price from each quilt label."},
+  {"id":"Vdbb0ffd60a29","fact":"No, the user declines the offer.","context":"The user declines the offer to put a brass nameplate under each drawing."},
+  {"id":"V891112980be8","fact":"Warm white.","context":"The user names warm white, but the quote does not identify where to take the sample."},
+  {"id":"Va2b44871a383","fact":"The user wants it retained.","context":"Keep the long pause before she describes the frost."}
+]

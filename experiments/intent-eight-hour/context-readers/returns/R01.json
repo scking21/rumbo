@@ -1,0 +1,10 @@
+[
+  {"id":"V58ffad966ec6","fact":"The user chooses the porch.","context":"Use the porch take for the story of her first harvest."},
+  {"id":"V76b6bc9bba2c","fact":"No, the user declines.","context":"The user declines to have the deckled edges trimmed to fit the frames they bought."},
+  {"id":"Vf4c779b33422","fact":"Yes, the user accepts.","context":"They approve putting the umbrella stand just inside the front door."},
+  {"id":"Vadab4ce5597c","fact":"After the break.","context":"The choir should rehearse the finale then during Thursday evening’s practice."},
+  {"id":"Vc99bd235bdee","fact":"Pale green.","context":"The bedroom sample is warm white. The earlier question that would identify where to try pale green is missing."},
+  {"id":"V4a3a31d6f3d4","fact":"Saturday.","context":"The reply gives the day, but the activity is unspecified."},
+  {"id":"V740f951c9a8a","fact":"By the till.","context":"The reply does not identify what should go beside the till."},
+  {"id":"Va106ca9fad58","fact":"No, the user wants it left off.","context":"Omit the sale price from the quilt labels."}
+]

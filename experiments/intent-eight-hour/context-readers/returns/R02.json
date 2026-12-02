@@ -1,0 +1,42 @@
+[
+  {
+    "id": "V1a3064e957a2",
+    "fact": "Beside the cash register.",
+    "context": "The excerpt mentions a pastry being sliced before opening, but it doesn't say what should go by the till."
+  },
+  {
+    "id": "V35b2bb8ed764",
+    "fact": "Warm white.",
+    "context": "Take the sample up to the bedroom."
+  },
+  {
+    "id": "V19c184765af6",
+    "fact": "No, the user declines.",
+    "context": "The reply appears twice. First the user declines to have the deckled edges trimmed to fit the frames. Then they decline a brass nameplate under each drawing."
+  },
+  {
+    "id": "V3e18b0624b2b",
+    "fact": "Saturday.",
+    "context": "They plan to return the wheelbarrows to the school."
+  },
+  {
+    "id": "Va7629944ae79",
+    "fact": "Yes, the user agrees.",
+    "context": "Put the umbrella stand just inside the front door."
+  },
+  {
+    "id": "Vb591fcc347b0",
+    "fact": "No, the user wants the detail omitted.",
+    "context": "The reply doesn't identify which detail to leave off the quilt labels."
+  },
+  {
+    "id": "Ve6940ad57f22",
+    "fact": "Only the altos.",
+    "context": "They should stay behind to check the harmony in the last bar."
+  },
+  {
+    "id": "Vd614c0e6784e",
+    "fact": "The user wants it retained.",
+    "context": "The reply doesn't identify which part of the recording to keep."
+  }
+]

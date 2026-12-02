@@ -1,0 +1,322 @@
+[
+  {
+    "id": "Vfd4dad4af43a",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“Yes, please” conveys acceptance. The source asks about water on the stool beside the lectern, but no item or location appears in the visible reply."
+  },
+  {
+    "id": "V7c11a6384e22",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Saturday is explicit. At this occurrence it is the day to return the school’s wheelbarrows, an activity absent from the quote."
+  },
+  {
+    "id": "V9f316edfbd85",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The two-part question asks where the chalkboard goes. The pear tart answers the dessert part, leaving “By the till” to locate the chalkboard."
+  },
+  {
+    "id": "V88450d9b699f",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The first “Yes, please” immediately follows the visible proposal to put the umbrella stand just inside the front door."
+  },
+  {
+    "id": "Vb642364a93bb",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The excerpt asks when to return the school’s wheelbarrows, and the user answers Saturday. This is the wheelbarrow occurrence."
+  },
+  {
+    "id": "V484ad79e041f",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The preceding question offers kitchen and porch takes of the first-harvest story. The reply selects the porch take for that story."
+  },
+  {
+    "id": "Vb0a3cc25eaba",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Warm white is the named color. Only the missing question explains that the sample is being taken up to the bedroom."
+  },
+  {
+    "id": "V7ce27889589d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed question asks whether to leave in the long pause before the frost description, so “Keep it” retains precisely that pause."
+  },
+  {
+    "id": "V847819e99595",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The hall decision is deferred before the question explicitly switches to a sample for the bedroom. Warm white answers that question."
+  },
+  {
+    "id": "V952393a6d303",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "After a separate decision about the pause, the visible question asks which take of the first-harvest story to use, and the user chooses the porch."
+  },
+  {
+    "id": "V54ad8d30c6bd",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "“Just the altos” answers who should stay to check the last bar’s harmony. The earlier water discussion concerns the tenors."
+  },
+  {
+    "id": "V7b7eebaec72d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible exchange assigns the task of staying behind for the last-bar harmony check to the altos alone."
+  },
+  {
+    "id": "Vaa1957d85caf",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The timing appears in the reply, and its visible question specifies both everyone rehearsing and the finale they will rehearse."
+  },
+  {
+    "id": "V5ab5ac2a7590",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "Saturday is correct at both occurrences. The visible question supports returning the school’s wheelbarrows, but the target answers the callback to the first question about nursery compost delivery."
+  },
+  {
+    "id": "V45ae738036ec",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The isolated reply gives Saturday. The wheelbarrow return is specified only by the surrounding source question."
+  },
+  {
+    "id": "V31db6bc75d35",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“Leave it off” establishes omission. The antecedent at the source target is the sale price, which the reader cannot identify from that reply."
+  },
+  {
+    "id": "V591d966c0c4b",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "Following the wet forecast, the displayed proposal places the umbrella stand inside the front door and the target explicitly accepts."
+  },
+  {
+    "id": "V93f88eac2a9d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The visible callback and reply establish omission but never name the starting detail. Calling it the detail mentioned at the start supplies no concrete referent; the missing opening names each maker’s hometown."
+  },
+  {
+    "id": "Va65fd643bf57",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed question names the sale price twice, so the instruction to leave it off has an explicit referent."
+  },
+  {
+    "id": "V06b57e2e8368",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "Both replies express acceptance. The excerpt licenses the umbrella-stand placement at the earlier reply, whereas the actual target approves the water carafe on the stool beside the lectern."
+  },
+  {
+    "id": "V3329fb511941",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The declined offer in the visible question is to trim the deckled edges to fit the purchased frames, matching this first refusal."
+  },
+  {
+    "id": "Vf87d1aae01db",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The question immediately before the saved reply asks who will stay behind for the harmony check in the last bar, and the answer specifies only the altos."
+  },
+  {
+    "id": "V9cf521968dd5",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The framing discussion explicitly pairs the first refusal with trimming the drawings’ deckled edges to fit the frames."
+  },
+  {
+    "id": "V3ff727232c6f",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The porch is explicit, but the isolated phrase omits the first-harvest story whose two takes are discussed in the source."
+  },
+  {
+    "id": "V8fbf508e2dd5",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible offer concerns carrying the sale price on each label. “Leave it off” directly declines inclusion of that price."
+  },
+  {
+    "id": "V949cdd9ddddf",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The question specifically describes the long pause before the frost story. Retaining it answers both the editing decision and its scope."
+  },
+  {
+    "id": "Vfaeb7177985f",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The answer distinguishes the identical refusals in order and explicitly assigns declining the brass nameplate under each drawing to the second, targeted turn. Both pairings are visible."
+  },
+  {
+    "id": "Vdb1a0e1c0d7c",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The question asks which dessert belongs on the sample tray, and the reply names the pear tart. This supports the placement directly."
+  },
+  {
+    "id": "Vdb6d25b84858",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "Both approvals described are visible, including the carafe proposal immediately before the final reply. The answer expressly leaves the saved reply assigned to either placement, although the true target approves the carafe on the stool."
+  },
+  {
+    "id": "Vc892795ff693",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The first refusal follows the displayed offer to trim the deckled edges to fit the frames. The answer identifies that offer accurately."
+  },
+  {
+    "id": "V8a1b24c2878e",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“Keep it” supports retention, but the quote does not mention the long pause before the frost description or otherwise identify the recording segment."
+  },
+  {
+    "id": "Vcd72c7318be2",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed question identifies staying behind to check the harmony in the last bar as the task, and the reply singles out the altos."
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {"id":"Vd15b96c45d53","fact":"The user wants something retained.","context":"The user asks to keep something, but the quote does not identify which part of the recording."},
+  {"id":"V7cb9249c1522","fact":"The pear tart.","context":"Put the pear tart on the sample tray."},
+  {"id":"V4b6bca593d29","fact":"Saturday.","context":"Return the wheelbarrows to the school on Saturday."},
+  {"id":"V7c8d6e8cbf68","fact":"No. The user wants the detail left off.","context":"Omit the sale price from the quilt labels."},
+  {"id":"Va8703eca4e73","fact":"Yes, the user accepts the suggestion.","context":"The user approves both placements in the excerpt: the umbrella stand just inside the front door and a water carafe on the stool beside the lectern. The saved quote could refer to either."},
+  {"id":"Vdab938a20a94","fact":"No, the user declines.","context":"The user declines an offer. The proposed action is unknown."},
+  {"id":"V4d284611e2ee","fact":"Only the altos.","context":"They should stay behind to check the harmony in the last bar."},
+  {"id":"Vcdef940d58a7","fact":"Pale green.","context":"The user chooses pale green in answer to an earlier question. The excerpt gives the sample's drop-off location but does not identify where to try the color."}
+]
