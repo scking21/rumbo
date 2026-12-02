@@ -1,0 +1,48 @@
+{
+  "cases": 15360,
+  "duplicate_occurrences": 392,
+  "exact_scope_and_transcript_keys": 14968,
+  "families": {
+    "ambiguity_resolved": 640,
+    "ambiguous": 640,
+    "direct_control": 640,
+    "foreign_edit": 640,
+    "foreign_signal": 640,
+    "foreign_withdraw": 640,
+    "global_then_local": 640,
+    "guard_met": 640,
+    "guard_replaced": 640,
+    "guard_revoked": 640,
+    "guard_wait": 640,
+    "history_after_edit": 640,
+    "history_control": 640,
+    "idiomatic_edit": 640,
+    "late_stale_event": 640,
+    "ordinary_chain": 640,
+    "quoted_command": 640,
+    "reinstate": 640,
+    "replace_then_reinstate": 640,
+    "report_control": 640,
+    "restore_guard": 640,
+    "restore_live_guard": 640,
+    "state_after_edit": 640,
+    "withdraw": 640
+  },
+  "observed_conflicting_duplicates": 0,
+  "selected_batches": [
+    0,
+    17,
+    79,
+    151
+  ],
+  "turns_histogram": {
+    "1": 310,
+    "2": 2028,
+    "3": 3235,
+    "4": 3420,
+    "5": 3641,
+    "6": 1773,
+    "7": 653,
+    "8": 300
+  }
+}

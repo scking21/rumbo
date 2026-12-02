@@ -1,0 +1,62 @@
+{
+  "format": "ZIP_STORED; each member is one original zlib-compressed measured batch",
+  "batches": 5629,
+  "shards": [
+    {
+      "filename": "batches-00000-00767.zip",
+      "start": 0,
+      "count": 768,
+      "bytes": 5604425,
+      "sha256": "dd508088e8f0dfd582e40f2bd541c310d24333ac99ede7e5e6e3cb4f248bd70d"
+    },
+    {
+      "filename": "batches-00768-01535.zip",
+      "start": 768,
+      "count": 768,
+      "bytes": 5604854,
+      "sha256": "fceca84ce3d5cff91275c1d3beaf65c98ad695916c0053eb85822b91ce80eec7"
+    },
+    {
+      "filename": "batches-01536-02303.zip",
+      "start": 1536,
+      "count": 768,
+      "bytes": 5604187,
+      "sha256": "2c3019491afc525b9cd7de69a9b40e5a7fddbf4f1774ffd39e6d3fc65c55cc99"
+    },
+    {
+      "filename": "batches-02304-03071.zip",
+      "start": 2304,
+      "count": 768,
+      "bytes": 5603606,
+      "sha256": "99a47ce86841db6e6a7bda1b9b97b58e0a53543f784230fde9bf34f0cdd537df"
+    },
+    {
+      "filename": "batches-03072-03839.zip",
+      "start": 3072,
+      "count": 768,
+      "bytes": 5605760,
+      "sha256": "68b26c3d2485e05293272e15b7d43b094a75307d134a515da48d40dc0282dc83"
+    },
+    {
+      "filename": "batches-03840-04607.zip",
+      "start": 3840,
+      "count": 768,
+      "bytes": 5604864,
+      "sha256": "daf982cb3658aa92d18e8f05068f60d1c3b159aaab6af16a20b1595f65880934"
+    },
+    {
+      "filename": "batches-04608-05375.zip",
+      "start": 4608,
+      "count": 768,
+      "bytes": 5605341,
+      "sha256": "01c3e105464e7f1ac8ee0014408822adf094d9723c8edde9d8f4695825d9525f"
+    },
+    {
+      "filename": "batches-05376-05628.zip",
+      "start": 5376,
+      "count": 253,
+      "bytes": 1845763,
+      "sha256": "b79df2f461ceac54e133d0725e0fa6aed2637bd1e35e5a652cafd05913c7067a"
+    }
+  ]
+}

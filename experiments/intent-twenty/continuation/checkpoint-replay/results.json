@@ -1,0 +1,75 @@
+{
+  "cases": 21615360,
+  "chain": "d8c18e84e57128e0264044531200816e90dd78cf4b48d9f791dfe944516146b6",
+  "comment_id": 7329928546,
+  "completed_batch_cpu_seconds": 939.5264579910036,
+  "completed_batch_wall_seconds": 1018.4001817625249,
+  "first_to_last_seconds": 1383.4652019269997,
+  "first_utc": "2026-12-01T23:43:05.101906+00:00",
+  "last_utc": "2026-12-02T00:06:08.567093+00:00",
+  "n_batches": 5629,
+  "prefix_chain": "66744bf365e16883ffa10aeaebe21675073d1b2621b744f74d9d7f3b8184542e",
+  "replayed_cases": 46080,
+  "selected": [
+    {
+      "batch": 33,
+      "first_seed": 281474976837376,
+      "raw_sha256": "0bc2047709c7581ada1ae852636783da5d55203844b36731cdae0a309c697a2e"
+    },
+    {
+      "batch": 896,
+      "first_seed": 281474980151296,
+      "raw_sha256": "258237fa2aedd7e21591a41438fa956a206f20a0736d6b2d740f99665c02683a"
+    },
+    {
+      "batch": 1249,
+      "first_seed": 281474981506816,
+      "raw_sha256": "58f6430d96fe111218d77bedf0fad7ed5c04f1bf8e36d229de2a3ab995742d0d"
+    },
+    {
+      "batch": 1485,
+      "first_seed": 281474982413056,
+      "raw_sha256": "cd02216225b77a0c50aea95d7c02a1f4257945287655cb9cae36d388818ffaf8"
+    },
+    {
+      "batch": 2289,
+      "first_seed": 281474985500416,
+      "raw_sha256": "e331c4b9ffd6f3e0277f9bc9452080f0b045bf6c58426ef138c3b25379dbe3c6"
+    },
+    {
+      "batch": 2700,
+      "first_seed": 281474987078656,
+      "raw_sha256": "c31f964627ba3a041e040bb766ebd469137c74bb8d57b100dd8421db9d4333bf"
+    },
+    {
+      "batch": 3250,
+      "first_seed": 281474989190656,
+      "raw_sha256": "cabb4f0eba3b1ad7b8046af841438295de22fc9af839e805d2a86ab6956477c7"
+    },
+    {
+      "batch": 3295,
+      "first_seed": 281474989363456,
+      "raw_sha256": "de81645a250ff1fb995364e5a3b15240bda999b8e31a4e2dc11c608384c28729"
+    },
+    {
+      "batch": 3756,
+      "first_seed": 281474991133696,
+      "raw_sha256": "31a5b619fe0fb13723ec743a11ef55ca30af710c4f209e93db91278fc70138a3"
+    },
+    {
+      "batch": 4651,
+      "first_seed": 281474994570496,
+      "raw_sha256": "e898b2e8a4ed82596bd595ce829e225d8a41ce37be1763072497da8f288bf8fd"
+    },
+    {
+      "batch": 5075,
+      "first_seed": 281474996198656,
+      "raw_sha256": "7c2a124b38c90c67d351ff4aff45c6614290495ccd0a615aaa1bce2832a2ae87"
+    },
+    {
+      "batch": 5255,
+      "first_seed": 281474996889856,
+      "raw_sha256": "1b899911f718f2b812c8e01b35d018fe8c12680458715fb69953ffa8cab8884b"
+    }
+  ]
+}
