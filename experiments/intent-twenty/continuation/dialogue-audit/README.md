@@ -11,6 +11,8 @@ Four fresh readers audited 32 sentences from 32 public conversations. Each sente
 | Accept every summary | 21 | 0 | 0 |
 | Flag every summary | 11 | 11 | 21 |
 
+The lexical baseline uses the maximum single-turn cosine similarity. The two-turn reader receives the two highest-ranked turns in conversation order.
+
 The two-turn reader requested full review on **9/32** cases. Substituting the independent full-dialogue decision fixed two false alarms and introduced one missed error. It reproduced the full-dialogue verdict on every sentence. The selective policy processed 5.44 turns per sentence on average if it paid for both passes, compared with 12.00 for full review. The average number of distinct turns available under selective review was 4.88. We simulated the switch from recorded judgments. These counts do not measure latency or tokens.
 
 One regression speaks directly to intent. A speaker gave a tentative prediction about what she would wear. The generated summary turned it into a personal preference. The two-turn reader flagged the wording and requested review. The full-dialogue reader approved it. On a different sentence, both readers accepted an inferred event type despite the source establishing only that one person was late and another would wait. Those are cases v10 and v31 in the [paired results](results.json).

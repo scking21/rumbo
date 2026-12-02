@@ -14,7 +14,7 @@ The research plan includes a matched, blinded native-reader comparison, a two-st
 | Choose from the successor's handoff | Both formats scored 32/32. Readers who saw only the action menu scored 10/32 by always asking. One handoff nevertheless assigned the user's own transcription task to the successor. [Handoffs and exact decisions](handoff/REPORT.md) |
 | Detect factual errors in published dialogue summaries | Full review scored 29/32, two retrieved turns scored 28/32, and reopening nine conversations scored 29/32. Review fixed two false alarms and introduced one new miss. [Human labels and paired evidence](dialogue-audit/README.md) |
 
-The studies test different units. Choosing an option can receive full credit when the surrounding handoff makes up an extra job. A factuality check can catch the added claim even when it reads only two turns, and a second reader with the entire conversation can still agree with the inaccurate claim.
+The studies test different units. Choosing an option can receive full credit when the surrounding handoff makes up an extra job. In a separate DiaSumFact conversation, a two-turn reader caught a summary that turned a tentative prediction into a preference. A second reader accepted that summary after seeing the entire conversation.
 
 ## Research informing the design
 
@@ -35,7 +35,7 @@ A separate cost calculation makes the assumption explicit. If the only two penal
 ## What carried over to fresh inputs
 
 * **Parameter lookup.** A narrower rule withholds the answer only when it recognizes a concrete parameter conflict. On a subsequent independently authored set it improved from 16/28 to 21/28, preserving all 13 valid direct answers. Unsupported reports fell from 12 to 7. For example, it still accepted an audio sampling rate in response to a question about encoded bit rate. [Prospective study and research patch](parameter/prospective/README.md)
-* **Checking summaries against human labels.** On 27 other dialogues, asking readers to check who acted, how certain a claim was, the event type and its current status improved agreement from 24/27 to 26/27. One missed error and one false flag were corrected, and the prompts shared another missed error. Only two cases changed. [Blinded external transfer](modal/RESULTS.md)
+* **Checking summaries against human labels.** On 27 other dialogues, asking readers to check who acted, how certain a claim was, the event type and its current status improved agreement from 24/27 to 26/27. One missed error and one false flag were corrected, and the prompts shared another missed error. Only two cases changed. The 27 dialogues previously served as lexical calibration data for the first study. This prompt comparison used fresh model judgments and the full conversations. [Blinded external transfer](modal/RESULTS.md)
 * **Rewritten editing instructions.** A judge accepted 11 of 24 independently reworded cases as equivalent and marked the other 13 uncertain. On those eleven, the temporal parser fell from 10 correct to 1. It returned KEEP on every rewrite, missing nine authorized edits and one need for clarification. [Original and rewritten instructions, with disputed pairs](stress-wording/REPORT.md)
 
 ## What the action menu missed
