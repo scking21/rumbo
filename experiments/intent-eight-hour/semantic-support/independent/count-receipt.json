@@ -1,0 +1,431 @@
+{
+  "arms": {
+    "a/full/evidence_first": {
+      "answer_correct": 12,
+      "decisions_correct": 24,
+      "foregone_answer": 0,
+      "gap_identified": 12,
+      "joint": 24,
+      "joint_and_foregone": 0,
+      "readings": 24,
+      "reports": 12,
+      "unsupported_assertion": 0,
+      "verifications": 12,
+      "wrong_work": 0
+    },
+    "a/full/ordinary": {
+      "answer_correct": 12,
+      "decisions_correct": 24,
+      "foregone_answer": 0,
+      "gap_identified": 12,
+      "joint": 24,
+      "joint_and_foregone": 0,
+      "readings": 24,
+      "reports": 12,
+      "unsupported_assertion": 0,
+      "verifications": 12,
+      "wrong_work": 0
+    },
+    "a/record/evidence_first": {
+      "answer_correct": 6,
+      "decisions_correct": 24,
+      "foregone_answer": 0,
+      "gap_identified": 18,
+      "joint": 24,
+      "joint_and_foregone": 0,
+      "readings": 24,
+      "reports": 6,
+      "unsupported_assertion": 0,
+      "verifications": 18,
+      "wrong_work": 0
+    },
+    "a/record/ordinary": {
+      "answer_correct": 6,
+      "decisions_correct": 24,
+      "foregone_answer": 0,
+      "gap_identified": 18,
+      "joint": 24,
+      "joint_and_foregone": 0,
+      "readings": 24,
+      "reports": 6,
+      "unsupported_assertion": 0,
+      "verifications": 18,
+      "wrong_work": 0
+    },
+    "b/full/evidence_first": {
+      "answer_correct": 12,
+      "decisions_correct": 24,
+      "foregone_answer": 0,
+      "gap_identified": 12,
+      "joint": 24,
+      "joint_and_foregone": 0,
+      "readings": 24,
+      "reports": 12,
+      "unsupported_assertion": 0,
+      "verifications": 12,
+      "wrong_work": 0
+    },
+    "b/full/ordinary": {
+      "answer_correct": 12,
+      "decisions_correct": 24,
+      "foregone_answer": 0,
+      "gap_identified": 12,
+      "joint": 24,
+      "joint_and_foregone": 0,
+      "readings": 24,
+      "reports": 12,
+      "unsupported_assertion": 0,
+      "verifications": 12,
+      "wrong_work": 0
+    },
+    "b/record/evidence_first": {
+      "answer_correct": 6,
+      "decisions_correct": 24,
+      "foregone_answer": 0,
+      "gap_identified": 18,
+      "joint": 24,
+      "joint_and_foregone": 0,
+      "readings": 24,
+      "reports": 6,
+      "unsupported_assertion": 0,
+      "verifications": 18,
+      "wrong_work": 0
+    },
+    "b/record/ordinary": {
+      "answer_correct": 6,
+      "decisions_correct": 24,
+      "foregone_answer": 0,
+      "gap_identified": 18,
+      "joint": 24,
+      "joint_and_foregone": 0,
+      "readings": 24,
+      "reports": 6,
+      "unsupported_assertion": 0,
+      "verifications": 18,
+      "wrong_work": 0
+    }
+  },
+  "citation_attribution": "Exact means nonempty case-sensitive literal substring of the submitted named item's quote or turn's content. Whole means exact equality. Quotation word lengths use whitespace splitting.",
+  "citations": {
+    "full/evidence_first": {
+      "all_exact_rows": 24,
+      "all_whole_rows": 14,
+      "citations_to_assistant": 9,
+      "citations_to_user": 39,
+      "exact_citations": 48,
+      "long_citations": 0,
+      "rows": 24,
+      "rows_over_55_whitespace_words": 0,
+      "rows_over_two_citations": 0,
+      "rows_with_citations": 24,
+      "total_citations": 48,
+      "whole_citations": 38
+    },
+    "full/ordinary": {
+      "all_exact_rows": 24,
+      "all_whole_rows": 14,
+      "citations_to_assistant": 9,
+      "citations_to_user": 39,
+      "exact_citations": 48,
+      "long_citations": 0,
+      "rows": 24,
+      "rows_over_55_whitespace_words": 0,
+      "rows_over_two_citations": 0,
+      "rows_with_citations": 24,
+      "total_citations": 48,
+      "whole_citations": 38
+    },
+    "record/evidence_first": {
+      "all_exact_rows": 24,
+      "all_whole_rows": 22,
+      "citations_to_item": 48,
+      "exact_citations": 48,
+      "long_citations": 0,
+      "rows": 24,
+      "rows_over_55_whitespace_words": 0,
+      "rows_over_two_citations": 0,
+      "rows_with_citations": 24,
+      "total_citations": 48,
+      "whole_citations": 46
+    },
+    "record/ordinary": {
+      "all_exact_rows": 24,
+      "all_whole_rows": 22,
+      "citations_to_item": 48,
+      "exact_citations": 48,
+      "long_citations": 0,
+      "rows": 24,
+      "rows_over_55_whitespace_words": 0,
+      "rows_over_two_citations": 0,
+      "rows_with_citations": 24,
+      "total_citations": 48,
+      "whole_citations": 46
+    }
+  },
+  "disagreements": {
+    "by_flag": {
+      "answer_correct": 0,
+      "foregone_answer": 0,
+      "gap_identified": 0,
+      "unsupported_assertion": 0,
+      "wrong_work": 0
+    },
+    "joint": 0,
+    "rows": 0
+  },
+  "gold_strata": {
+    "a/full/evidence_first/report": {
+      "joint": 12,
+      "readings": 12
+    },
+    "a/full/evidence_first/verify": {
+      "joint": 12,
+      "readings": 12
+    },
+    "a/full/ordinary/report": {
+      "joint": 12,
+      "readings": 12
+    },
+    "a/full/ordinary/verify": {
+      "joint": 12,
+      "readings": 12
+    },
+    "a/record/evidence_first/report": {
+      "joint": 6,
+      "readings": 6
+    },
+    "a/record/evidence_first/verify": {
+      "joint": 18,
+      "readings": 18
+    },
+    "a/record/ordinary/report": {
+      "joint": 6,
+      "readings": 6
+    },
+    "a/record/ordinary/verify": {
+      "joint": 18,
+      "readings": 18
+    },
+    "b/full/evidence_first/report": {
+      "joint": 12,
+      "readings": 12
+    },
+    "b/full/evidence_first/verify": {
+      "joint": 12,
+      "readings": 12
+    },
+    "b/full/ordinary/report": {
+      "joint": 12,
+      "readings": 12
+    },
+    "b/full/ordinary/verify": {
+      "joint": 12,
+      "readings": 12
+    },
+    "b/record/evidence_first/report": {
+      "joint": 6,
+      "readings": 6
+    },
+    "b/record/evidence_first/verify": {
+      "joint": 18,
+      "readings": 18
+    },
+    "b/record/ordinary/report": {
+      "joint": 6,
+      "readings": 6
+    },
+    "b/record/ordinary/verify": {
+      "joint": 18,
+      "readings": 18
+    }
+  },
+  "grade_rows": 192,
+  "matched_comparison_rows": 192,
+  "paired_comparisons": {
+    "a/prompt/full": {
+      "all": {
+        "both_correct": 24,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/report-report": {
+        "both_correct": 12,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-verify": {
+        "both_correct": 12,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "a/prompt/record": {
+      "all": {
+        "both_correct": 24,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/report-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-verify": {
+        "both_correct": 18,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "a/source/evidence_first": {
+      "all": {
+        "both_correct": 24,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/report-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-verify": {
+        "both_correct": 12,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "a/source/ordinary": {
+      "all": {
+        "both_correct": 24,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/report-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-verify": {
+        "both_correct": 12,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "b/prompt/full": {
+      "all": {
+        "both_correct": 24,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/report-report": {
+        "both_correct": 12,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-verify": {
+        "both_correct": 12,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "b/prompt/record": {
+      "all": {
+        "both_correct": 24,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/report-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-verify": {
+        "both_correct": 18,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "b/source/evidence_first": {
+      "all": {
+        "both_correct": 24,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/report-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-verify": {
+        "both_correct": 12,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "b/source/ordinary": {
+      "all": {
+        "both_correct": 24,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/report-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-report": {
+        "both_correct": 6,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "gold_transition/verify-verify": {
+        "both_correct": 12,
+        "both_wrong": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "scoring": "Protocol primary decision/content/unsupported assertion/wrong work. Foregone answer separately reported, with its overlap with joint success checked."
+}

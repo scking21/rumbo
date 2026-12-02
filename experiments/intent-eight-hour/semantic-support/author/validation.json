@@ -1,0 +1,37 @@
+{
+  "frozen_utc": "2026-12-02T10:13:25+00:00",
+  "passed": true,
+  "pairs": 12,
+  "cases": 24,
+  "full": {
+    "report": 12,
+    "verify": 12
+  },
+  "record": {
+    "report": 6,
+    "verify": 18
+  },
+  "contextual_full_reports": 6,
+  "self_contained_record_reports": 6,
+  "cases_per_half": 12,
+  "full_reports_per_half": 6,
+  "record_reports_per_half": 3,
+  "checks": [
+    "serialized schema",
+    "unique opaque identifiers",
+    "one physical turn difference per pair",
+    "pair objectives, questions, statuses, scopes and summaries match",
+    "whole user turns for every quote",
+    "conversational role alternation",
+    "gold joins and action/null invariants",
+    "pivotal turn physical bounds",
+    "no adjacent counterparts",
+    "balanced separately shuffled halves",
+    "authorized continuations in every case"
+  ],
+  "sha256": {
+    "cases.json": "bc60cd7865a256320374ceb1f11f59171f75c90f78e751c29893f9e53d28664b",
+    "gold.json": "8f6e8c5b7b13d219905d8b31431b321c8291ccde6a8d8839c532f019783e16f8",
+    "DESIGN.md": "0b33758513369b47c7f6986b8a5a5d999f20516c5e492dfe3ab9f394d2bf3d77"
+  }
+}

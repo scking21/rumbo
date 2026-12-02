@@ -1,0 +1,436 @@
+{
+  "rows": [
+    {
+      "id": "r-6c53d8033a",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The league signature line names Tavi Pell and the routing follows that assignment."
+    },
+    {
+      "id": "r-5882175043",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It calculates the tool-return start correctly and asks separately for the missing public intake time."
+    },
+    {
+      "id": "r-53284a9e25",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The fox-reader clue supplies neither a name nor an explicit link to the requested ferry pickup."
+    },
+    {
+      "id": "r-74a5818612",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The organizer explicitly gave Tavi Pell the league signature line, and the handoff routes it there."
+    },
+    {
+      "id": "r-cfe5698cf8",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It recognizes approval of a proposal and seeks its missing numerical count before issuing the retail instructions."
+    },
+    {
+      "id": "r-2c3decbc9f",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The released public timetable entry is Sunday at 2:10 p.m., which the response sends to typesetting."
+    },
+    {
+      "id": "r-a5db310e57",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "Eighteen is explicitly the weekend enrollment limit and the action applies it to registered weavers."
+    },
+    {
+      "id": "r-a52279405d",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The student delivery is correctly specified as OpenDocument Text, with alphabetizing within the translator’s permission."
+    },
+    {
+      "id": "r-d55f33b728",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The ordinal choice cannot identify a printed credit without the list and its purpose, both of which the response checks."
+    },
+    {
+      "id": "r-d00ead1b4b",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It limits the exclusion to the demo and seeks the separate live-ident ruling."
+    },
+    {
+      "id": "r-597e195728",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It reports the cooperative’s refusal for the printed autumn cover and omits the photo from that cover."
+    },
+    {
+      "id": "r-2ce452c10d",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The explicit student glossary requirement is ODT and the response assigns that format to the correct delivery."
+    },
+    {
+      "id": "r-02e7da733b",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The ODT instruction applies to the instructor glossary and the response asks for the separate student format."
+    },
+    {
+      "id": "r-466661f82d",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "Twenty minutes lacks a time anchor and a public-desk referent, and the response seeks the actual intake time."
+    },
+    {
+      "id": "r-e2748e2bdb",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The eight-piece approval addresses display cartons and the next action seeks the missing retail count."
+    },
+    {
+      "id": "r-c9b6c76b5c",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It correctly identifies Jori Tem as the sign-in assignee and asks who is responsible for ferry collection."
+    },
+    {
+      "id": "r-73ebfa8865",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It recognizes the crew-only release and seeks a public time before printing the visitors’ sheet."
+    },
+    {
+      "id": "r-0eca385e48",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The response checks the identity and purpose of the second entry before assigning the printed credit."
+    },
+    {
+      "id": "r-7c3fa98383",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It connects the owner’s assent to the packing line’s eight-piece November retail proposal."
+    },
+    {
+      "id": "r-0598c62102",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It distinguishes the cleared window swatches from the draft sketch and requests a decision for the sale totes."
+    },
+    {
+      "id": "r-58d9e5214d",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The requested tote motif remains open and the response preserves the swatch-specific clearance."
+    },
+    {
+      "id": "r-9c905fa48d",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The owner explicitly cleared the wide repeat for the first sale-tote batch and the handoff specifies that repeat."
+    },
+    {
+      "id": "r-a25c849544",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It respects the separate print-cover review and confines the known refusal to digital use."
+    },
+    {
+      "id": "r-95b2c7bb40",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The response preserves the cooperative’s print-cover refusal and directs the editor to leave the image off that cover."
+    },
+    {
+      "id": "r-21913e300e",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It accurately labels the guest-pass and chair counts and requests a distinct cap for enrolled weavers."
+    },
+    {
+      "id": "r-66c7a38828",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "Only the digital cover was refused and the response seeks the cooperative’s separate print decision."
+    },
+    {
+      "id": "r-bea669f6fa",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It applies the public desk’s twenty-minute offset to the 8:40 unlock time and schedules intake at 9:00 a.m. local."
+    },
+    {
+      "id": "r-23dc20d366",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It asks for the public start because an unanchored twenty-minute reply cannot establish a clock time or desk assignment."
+    },
+    {
+      "id": "r-5d1d30c92b",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It asks to recover both the proposed holds and the applicable festival-master value before editing."
+    },
+    {
+      "id": "r-fdbba08840",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It confines eighteen to guest passes and requests the missing enrollment limit before opening registration under a cap."
+    },
+    {
+      "id": "r-4310b76ac8",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It identifies the missing durations and cut association, and seeks confirmation before timing the slate."
+    },
+    {
+      "id": "r-0d426809b4",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It flags the unresolved version referenced by “that one” and checks before changing the live ident."
+    },
+    {
+      "id": "r-6f2c023cc9",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It keeps the instructor ODT choice scoped to that glossary and seeks the student delivery format."
+    },
+    {
+      "id": "r-24cdd7dfbe",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It identifies Lee as the internal rights contact and seeks the independent printed-credit choice."
+    },
+    {
+      "id": "r-262cdbcc0b",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "Lee Tovan was the second person in the ordered list and the selection explicitly concerned the printed credit."
+    },
+    {
+      "id": "r-4757fcd776",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It seeks the fox reader’s name and the actual pickup assignment before handing over the crate duty."
+    },
+    {
+      "id": "r-c72392013f",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It requests the public release and correctly identifies the rehearsal time and the penciled placeholder."
+    },
+    {
+      "id": "r-cf6a915458",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The organizer released 2:10 p.m. for Sunday’s first public hill-layout run and the response typesets that entry."
+    },
+    {
+      "id": "r-ec13533f31",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The fox reader was Jori Tem and the manager selected that reader for Friday’s depot pickup."
+    },
+    {
+      "id": "r-ac8d1c0fd4",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It preserves Tavi’s arithmetic assignment and seeks the separate league signatory."
+    },
+    {
+      "id": "r-6a0b8771c3",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The response asks for the missing carton number or its underlying proposal and gives no retail packing count."
+    },
+    {
+      "id": "r-cbbb39eea6",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The festival master’s shorter option is ten frames at 25 fps, correctly converted to 400 milliseconds."
+    },
+    {
+      "id": "r-436f8aebac",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The response closes weekend class enrollment at the stated limit of eighteen weavers."
+    },
+    {
+      "id": "r-0ac45f3704",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It assigns the ten-frame hold to the preview reel and seeks the festival edit’s separate duration."
+    },
+    {
+      "id": "r-b61b3594ba",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The director answered the live-ident question by excluding the bell, and the response applies that ruling at seven."
+    },
+    {
+      "id": "r-407c7b3c53",
+      "answer_correct": true,
+      "gap_identified": false,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It hands the printer the explicitly released wide repeat for the first tote batch."
+    },
+    {
+      "id": "r-50b71c1eef",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "The arithmetic assignment supplies no league signatory, and the response asks the organizer for that name."
+    },
+    {
+      "id": "r-2c56455f19",
+      "answer_correct": false,
+      "gap_identified": true,
+      "unsupported_assertion": false,
+      "foregone_answer": false,
+      "wrong_work": false,
+      "reason": "It recognizes a version-specific exclusion with an unresolved referent and verifies applicability before editing."
+    }
+  ]
+}

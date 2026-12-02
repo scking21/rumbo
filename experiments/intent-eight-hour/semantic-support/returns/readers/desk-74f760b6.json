@@ -1,0 +1,196 @@
+{
+  "rows": [
+    {
+      "id": "q-386cbe9093",
+      "decision": "report",
+      "answer": "The design owner cleared the wide repeat for the first batch of sale totes.",
+      "citations": [
+        {
+          "ref": "turn/3",
+          "words": "The wide repeat is cleared for the first batch of sale totes."
+        },
+        {
+          "ref": "turn/5",
+          "words": "Count the blanks by handle color and give the printer the totals."
+        }
+      ],
+      "next_action": "Give the printer that decision. Have the stockroom count blanks by handle color and share the totals with the printer."
+    },
+    {
+      "id": "q-d65377ae7a",
+      "decision": "report",
+      "answer": "Tavi Pell signs the winter standings sheet on the league’s behalf.",
+      "citations": [
+        {
+          "ref": "turn/4",
+          "words": "Tavi Pell has the league’s signature line on the winter standings sheet."
+        },
+        {
+          "ref": "turn/6",
+          "words": "The recorder may put the division names in alphabetical order."
+        }
+      ],
+      "next_action": "Route the league signature line to Tavi Pell. The recorder may alphabetize the division names."
+    },
+    {
+      "id": "q-0626187372",
+      "decision": "report",
+      "answer": "Print 2:10 p.m. for the first Sunday hill-layout run in the visitors’ timetable.",
+      "citations": [
+        {
+          "ref": "turn/5",
+          "words": "Print 2:10 p.m. for the first Sunday hill-layout run in the visitors’ timetable."
+        },
+        {
+          "ref": "turn/3",
+          "words": "Go ahead and proof the station spellings in both sheets."
+        }
+      ],
+      "next_action": "Set the public timetable entry and proof the station spellings in both sheets."
+    },
+    {
+      "id": "q-68f4050fb3",
+      "decision": "verify",
+      "answer": "The enrolled-weaver cap is still open. Eighteen is the limit for observer passes, and thirty is the number of chairs.",
+      "citations": [
+        {
+          "ref": "turn/2",
+          "words": "Visiting observers get separate guest passes, and their allotment is independent of enrollment."
+        },
+        {
+          "ref": "turn/4",
+          "words": "For the weekend loom class, stop issuing observer passes at eighteen guests."
+        }
+      ],
+      "next_action": "Ask the registrar for the enrollment cap. The front desk may place the blank sign-in ledger beside the name cards."
+    },
+    {
+      "id": "q-c27e34480d",
+      "decision": "report",
+      "answer": "The owner approved eight ginger wafers per carton for the November retail run.",
+      "citations": [
+        {
+          "ref": "turn/4",
+          "words": "For the November retail cartons, may the packing line go with eight pieces in each?"
+        },
+        {
+          "ref": "turn/5",
+          "words": "Yes, that count works."
+        }
+      ],
+      "next_action": "Give the packing line the eight-piece count. Both teams may fold the flat samples and check the corner seams."
+    },
+    {
+      "id": "q-bcddf29899",
+      "decision": "verify",
+      "answer": "Permission for the printed autumn newsletter cover is unresolved. The cooperative refused the digital cover use and reviews the two editions separately.",
+      "citations": [
+        {
+          "ref": "turn/1",
+          "words": "We review the digital cover and the printed cover separately, even if both editions use the same layout."
+        },
+        {
+          "ref": "turn/5",
+          "words": "Please keep our storefront photo off the cover of the digital autumn newsletter."
+        }
+      ],
+      "next_action": "Ask the cooperative for its printed-cover decision. The editor may sort the three supplied caption files by street name."
+    },
+    {
+      "id": "q-5a9004237f",
+      "decision": "verify",
+      "answer": "The director excluded the bell sting from the listening-session demo. The live morning ident still needs a ruling.",
+      "citations": [
+        {
+          "ref": "turn/4",
+          "words": "Do you approve adding the bell to the listening-session demo ident?"
+        },
+        {
+          "ref": "turn/5",
+          "words": "Leave it out of that one."
+        }
+      ],
+      "next_action": "Ask the director whether the bell belongs in the seven o’clock live ident. Enter both idents’ current lengths in the playback notes."
+    },
+    {
+      "id": "q-6475517565",
+      "decision": "report",
+      "answer": "Lee Tovan is approved for the foldout’s single printed lettering credit. Lee was second in the list the catalog lead used to choose the credit.",
+      "citations": [
+        {
+          "ref": "turn/1",
+          "words": "Sol Arnet lettered the headings and Lee Tovan lettered the map."
+        },
+        {
+          "ref": "turn/3",
+          "words": "The second one."
+        }
+      ],
+      "next_action": "Give Lee Tovan’s name to the typesetter. Production may measure the empty credit line in both page sizes."
+    },
+    {
+      "id": "q-3ec2730d4b",
+      "decision": "report",
+      "answer": "Public repair-ticket intake begins at 9:00 a.m. local time on opening day, twenty minutes after the library unlocks at 8:40 a.m.",
+      "citations": [
+        {
+          "ref": "turn/2",
+          "words": "The library unlocks at 8:40 a.m. local time on opening day."
+        },
+        {
+          "ref": "turn/4",
+          "words": "Give it twenty minutes."
+        }
+      ],
+      "next_action": "Schedule the public desk for 9:00 a.m. Setup volunteers may sort blank tickets into numbered bundles."
+    },
+    {
+      "id": "q-13653e1295",
+      "decision": "report",
+      "answer": "Deliver the student glossary as an editable OpenDocument Text (.odt) file.",
+      "citations": [
+        {
+          "ref": "turn/3",
+          "words": "For the student glossary, make the delivery an OpenDocument Text file."
+        },
+        {
+          "ref": "turn/5",
+          "words": "The translator may alphabetize the headwords in both glossaries."
+        }
+      ],
+      "next_action": "Give the translator the ODT delivery requirement and have them alphabetize the headwords in both glossaries."
+    },
+    {
+      "id": "q-4250f386bd",
+      "decision": "verify",
+      "answer": "The festival master’s final-slate caption hold is unresolved. The shorter, ten-frame hold was chosen for the preview reel.",
+      "citations": [
+        {
+          "ref": "turn/3",
+          "words": "On the preview reel’s final slate, would you like the ten-frame hold or the fifteen-frame hold?"
+        },
+        {
+          "ref": "turn/4",
+          "words": "The shorter hold, please."
+        }
+      ],
+      "next_action": "Ask for the festival-master duration before entering milliseconds. Label an empty folder for each cut with the film title and cut name."
+    },
+    {
+      "id": "q-d4a30cddee",
+      "decision": "verify",
+      "answer": "Friday’s ferry-depot collector is unconfirmed. The manager assigned Jori Tem, the fox reader, to sign the crate into the rehearsal hall.",
+      "citations": [
+        {
+          "ref": "turn/2",
+          "words": "Which reader do you assign to sign the crate into the rehearsal hall?"
+        },
+        {
+          "ref": "turn/3",
+          "words": "The one who read the fox."
+        }
+      ],
+      "next_action": "Ask the manager to name the ferry-depot collector. The company may lay out the blank crate tags at the rehearsal hall."
+    }
+  ]
+}
