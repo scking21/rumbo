@@ -87,6 +87,21 @@ class SteeringTrace(unittest.TestCase):
             r = self.inspect(B, A, C, *verified, known)
             self.assertTrue(r["scopes"]["notes"]["current_receipts_verified"])
 
+    def test_committed_update_cannot_also_fail(self):
+        sibling = e("bind", scope="sibling", lane="b", parent="p")
+        good = work(generation=1, finish="verified")
+        r = self.inspect(B, sibling, A, C, *good, F,
+                         *work(scope="sibling", finish="verified"))
+        self.assertTrue(r["scopes"]["notes"]["incomplete_trace"])
+        self.assertFalse(r["scopes"]["notes"]["current_receipts_verified"])
+        self.assertEqual(r["steering"][0]["status"], "committed")
+        self.assertTrue(r["scopes"]["sibling"]["current_receipts_verified"])
+        z = dict(A, steer="z")
+        resolve = dict(F, type="resolved", evidence="owner-withdrawal")
+        r = self.inspect(B, A, z, F, resolve, dict(C, steers=["z"]), *good, F)
+        self.assertFalse(r["scopes"]["notes"]["incomplete_trace"])
+        self.assertTrue(r["scopes"]["notes"]["current_receipts_verified"])
+
     def test_queue_cap_cannot_hide_an_accepted_update(self):
         ids = [str(i) for i in range(257)]
         result = self.inspect(B, *(dict(A, steer=i) for i in ids),
