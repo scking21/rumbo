@@ -127,7 +127,8 @@ class SpokenHourTests(unittest.TestCase):
         self.assertTrue(record._says("time", "09:45", "Start at quarter to ten am?"))
 
     def test_a_value_that_is_no_time_or_date_is_said_by_no_line(self):
-        # int() cannot read "²", which validation's digits include; 0.3.47 raised here.
+        # int() cannot read "²". Validation refuses such a record, but the reader is
+        # also called on its own, and 0.3.47 raised here.
         for line in ("Starts noon", "half past", "Starts 12:00"):
             self.assertFalse(record._says("time", "²:00", line), line)
         self.assertFalse(record._says("date", "2027-02-30", "February thirtieth"))
