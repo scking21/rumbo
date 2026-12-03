@@ -134,8 +134,9 @@ budget cap, add a check:
 Run `check` before delivering any plan, schedule or summary. A FAIL line is a
 conflict: resolve it, or state it plainly to the user with its values.
 
-A value is sourced however the user wrote it: "March 20th", "20 March", "3/20"
-or the end of "March 18–20" for `03-20`; "9am" or "noon" for `09:00` or `12:00`;
+A value is sourced however the user wrote it: "March 20th", "20 March", "3/20",
+"March twentieth" or the end of "March 18–20" for `03-20`; "9am", "nine am",
+"9 o'clock in the morning", "noon" or "midday" for `09:00` or `12:00`;
 "2-hour", "two hours" or "1 hour 15 minutes" for minutes ("an hour and a
 half" is 90, "half an hour" 30); "twenty-minute" for 20;
 "$1.5k", "1.5 thousand" or "$1.5M" for 1500 or 1500000. Copy the user's numbers

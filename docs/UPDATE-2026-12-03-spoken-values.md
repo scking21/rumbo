@@ -1,0 +1,63 @@
+# December 3 Claude adapter 0.3.48: values said in words are the user's
+
+The source check now reads more of the ways people write a time, a span, a date or an amount. Fewer of the user's own values are reported as `UNSOURCED`, so fewer replies ask the user to confirm a value they already gave.
+
+## Distribution identities
+
+- The Claude adapter is **0.3.48**.
+- The Python engine **0.3.6**, the OpenAI portable and Codex local adapters **0.3.18** and the Sites candidate **0.1.3** are unchanged. The Codex local package bundles this source tree's `rumbo/scripts/record.py`, so a package built from here carries this code under its own unchanged version.
+
+## The gap
+
+When the source check cannot read a value in the user's words, it reports the value as `UNSOURCED`. The Stop gate then holds the turn until the reply names the value as an assumption or asks about it, so a value the user gave comes back to them as a question.
+
+A probe asked the source check about 152 ways people write values: amounts, counts, durations, times and dates. 0.3.47 missed 23. Some of them are ambiguous on purpose, and the check should keep missing those: "at 9" (morning or evening?), "0900" (a time or a number?) and "doors 9-5". The rest name one value plainly:
+
+- "We break at **midday**."
+- "Lunch **from noon to 1pm**" (a 60-minute segment), "**10pm to midnight**"
+- "Doors at **nine am**", "**5 o'clock**", "**9 o'clock in the morning**"
+- "**9h00**", "**1700 hours**"
+- "**September eighteenth**", "**the twenty-first of June**"
+- "**$2.5MM**", "**$2.5 mil**", "**2.5m dollars**", "**50 cents** each"
+
+## What changed
+
+- **Midday is noon**, wherever noon was read.
+- **Noon, midday and midnight end a range**, as 12:00pm and 12:00am do:
+  - "noon to 1pm" and "12 noon-1pm" span 60 minutes;
+  - "9:00 - noon" spans 180;
+  - "10pm to midnight" spans 120.
+
+  This applies to the user's words and to a reply's lines. "After noon" spans nothing.
+- **Hours in words or with "o'clock"** source the hour:
+  - An hour word sources its hour when am or pm follows it: "nine am" is 09:00, "twelve p.m." is 12:00.
+  - With "o'clock", a word or a digit sources the hour in the half of the day the words after it name: "in the morning", "in the afternoon", "in the evening", "at night" or "tonight". With none named, it sources both halves, since the hour is the user's and the half is the agent's reading.
+  - An hour word alone is a count: "nine people", "at nine" and "I am three days out" source no time.
+- **"9h00" and "17h30"**, and four digits with "hours", "hrs" or "h" ("1700 hours", "0900h"), source that 24-hour time. A bare "0900" still sources nothing.
+- **The day of the month in words** sources the date: "September eighteenth", "September the eighteenth", "Sept. eighteenth", "the twenty-first of June", "June twenty first".
+  - The month must be its name or its abbreviation with a period. "May" counts only with its capital, so "you may first want to check" and "this could mar the first draft" name no date.
+- **Money scales**:
+  - "MM", "mn" and "mil" are millions, as a bare "M" already was after a currency sign.
+  - A currency word after the scale letter counts as the sign: "$2.5MM", "€2.5mn", "$2.5 mil" and "2.5m dollars" are 2,500,000.
+  - "5m of cable", "5 mil plastic" and "2.5M users" stay numbers.
+- **Cents**: "50 cents" with no currency sign also sources $0.50, as well as 50.
+- **A reply line names the same values** when the gate decides whether a reply has stated a problem. "Did you mean doors at nine am?" names 09:00, and "Is the deadline September eighteenth?" names 09-18. So the turn ends once the reply asks the user, even when the reply writes the value in words.
+
+Each change only lets a value count as the user's, or lets a line count as stating it. None adds a problem the gate did not report before. The risk is the other way: a word read as the wrong value could hide a value the agent made up. The negative cases above keep the common words that name nothing from sourcing anything.
+
+## Evidence
+
+- **`rumbo/tests/test_spoken_times.py`** has 19 tests, positive and negative, for each reading above, including the reply side. 13 of them fail on 0.3.47; the others are the negative cases, which pass on both versions.
+- **The phrasing probe** now misses 11 of the 152 phrasings, down from 23. The ones left are "at 9", "0900", "doors 9-5", "from 9 until noon", "1:30 long", "1 5 0", "$1 200", "hour-long panel", "$.50", "half a dollar" and "two and a half million dollars". The first six are ambiguous, and the check should not guess at them.
+- **A differential harness**, kept outside the repository, ran 0.3.47's and 0.3.48's `record.py` side by side. 540 hook and command runs on randomized records built from eval case 14, plus 13,371 cases from the hook-fuzz generators, gave identical exit codes, output and errors. Records that do not use these phrasings behave exactly as before.
+- Hook times on records of 30 KB to 400 KB are within 5% of 0.3.47's.
+- The whole adapter suite (639 tests) and the repository suite (557 tests) pass.
+
+## Verification and rollback
+
+```sh
+(cd rumbo && python3 -m unittest discover -s tests)
+python3 -m unittest discover -s tests
+```
+
+To roll back, return to 0.3.47. Records and session markers are unchanged, so no data migration is needed. A value that 0.3.48 reads as sourced is reported as `UNSOURCED` again under 0.3.47.

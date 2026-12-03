@@ -329,7 +329,14 @@ TENS_WORDS = {w: 10 * i for i, w in enumerate(
     "twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
 SCALE_WORDS = {"thousand": 1000, "million": 10 ** 6, "billion": 10 ** 9}
 # Written after a number: "$1.5k", "1.8 million", "$2.5M" (bare "5m" is meters or minutes).
-SCALE_SUFFIX = _lazy_pattern(r"(?:\s*(thousand|million|billion)\b|([kK])\b|([mM]|bn)\b)", re.IGNORECASE)
+# "MM", "mn" and "mil" are millions too, as finance writes them: "$2.5MM", "$3 mil" (0.3.48).
+SCALE_SUFFIX = _lazy_pattern(r"(?:\s*(thousand|million|billion)\b|([kK])\b|(mm|mn|bn|m|[^\S\n]*mil)\b)",
+                             re.IGNORECASE)
+SCALE_FACTORS = {"k": 1000, "m": 10 ** 6, "mm": 10 ** 6, "mn": 10 ** 6, "mil": 10 ** 6, "bn": 10 ** 9}
+# A currency word after a scale letter makes it money as a sign before does: "2.5m dollars".
+CURRENCY_WORD_AFTER = _lazy_pattern(r"[^\S\n]*(?:dollars?|euros?|pounds?|bucks)\b", re.IGNORECASE)
+# "50 cents" is also $0.50, as a budget in dollars writes it (0.3.48).
+CENTS_AFTER = _lazy_pattern(r"[^\S\n]*(?:cents?|\u00a2)(?![A-Za-z])", re.IGNORECASE)
 
 
 def _word_numbers(text):
@@ -802,11 +809,12 @@ def _read_numbers(source_text, excluded_unit=None):
         # "$1.5k" is 1500 and "1.8 million" is 1800000, never 1.5 or 1.8. A bare "M"
         # scales only after a currency sign: "$2.5M" is money, "5m" is a length.
         scale = SCALE_SUFFIX.match(no_commas, match.end())
-        scaled = bool(scale and (scale.group(1) or scale.group(2) or currency))
+        scaled = bool(scale and (scale.group(1) or scale.group(2) or currency
+                                 or CURRENCY_WORD_AFTER.match(no_commas, scale.end())))
         if scaled:
-            word = (scale.group(1) or scale.group(2) or scale.group(3)).lower()
+            word = (scale.group(1) or scale.group(2) or scale.group(3)).strip().lower()
             try:
-                value *= {"k": 1000, "m": 10 ** 6, "bn": 10 ** 9}.get(word) or SCALE_WORDS[word]
+                value *= SCALE_FACTORS.get(word) or SCALE_WORDS[word]
             except decimal.DecimalException:
                 # "$1e999999k" is past what a Decimal holds: no amount anyone means, and
                 # an error here would block every stop of the session as a gate error.
@@ -830,6 +838,8 @@ def _read_numbers(source_text, excluded_unit=None):
                 and (before_sign < 0 or not no_commas[before_sign].isdecimal())):
             value = -value
         yield value
+        if not currency and not scaled and CENTS_AFTER.match(no_commas, match.end()):
+            yield value / 100
     # Spelled numbers: "twelve", "four hundred fifty dollars", "five thousand".
     for start, end, value in _word_numbers(source_text):
         if value is None:
@@ -1178,6 +1188,27 @@ def _sourced_spans(source_text):
     return found
 
 
+# An hour said in words or with "o'clock": "nine am", "twelve p.m.", "9 o'clock",
+# "nine o'clock in the morning". A digit hour needs "o'clock" (with am or pm and no
+# minutes, HOUR_MERIDIEM reads it); an hour word needs "o'clock" or am or pm, since
+# "nine" alone is a count (0.3.48).
+HOUR_WORDS = {word: hour for hour, word in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve".split(), 1)}
+SPOKEN_HOUR = _lazy_pattern(
+    r"(?:\b(" + "|".join(HOUR_WORDS) + r")|(?<![0-9:.$\u20ac\u00a3])([0-9]{1,2}))[^\S\n]*-?[^\S\n]*"
+    r"(?:(o['\u2019]?[^\S\n]*clock\b)[^\S\n]*)?(?:([AaPp])\.?[^\S\n]*[Mm]\b)?", re.IGNORECASE)
+SPOKEN_HOUR_NAMES = {hour: word for word, hour in HOUR_WORDS.items()}
+# What says the half of the day after "o'clock": the morning, or the afternoon,
+# evening or night.
+SPOKEN_HALF = _lazy_pattern(r"[^\S\n]*(?:(in[^\S\n]+the[^\S\n]+morning)|(?:in[^\S\n]+the[^\S\n]+"
+                            r"(?:afternoon|evening)|at[^\S\n]+night|tonight))\b", re.IGNORECASE)
+# "9h00" and "17h30", as much of Europe writes a time, and "1700 hours" or "0900h",
+# as the military does (0.3.48). A bare "0900" stays a number.
+H_TIME = _lazy_pattern(r"(?<![\w.:$\u20ac\u00a3])([01]?[0-9]|2[0-3])h([0-5][0-9])(?![\w:])")
+MILITARY_TIME = _lazy_pattern(r"(?<![\w.:$\u20ac\u00a3])([01][0-9]|2[0-3])([0-5][0-9])[^\S\n]*(?:hours|hrs|h)\b",
+                              re.IGNORECASE)
+# "Midday" is noon as much as "noon" is (0.3.48).
+NOON_WORD = _lazy_pattern(r"\b(?:noon|mid-?day)\b", re.IGNORECASE)
 # Words after a clock time that keep it in the morning or name its half already.
 HALF_OF_DAY = _lazy_pattern(r"[AaPp](?![A-Za-z])|\s+[AaPp](?=\s*(?:[^\w\s$€£]|$))|\s*(?:[AaPp]\.|[AaPp]\.?\s*[Mm](?![A-Za-z])|in\s+the\s+morning)",
                          re.IGNORECASE)
@@ -1268,8 +1299,26 @@ def _sourced_times(source_text):
             times.add((hour % 12 + (12 if match.group(2) in ("p", "P") else 0), 0))
     if re.search(r"\bmidnight\b", source_text, re.IGNORECASE):
         times.add((0, 0))
-    if re.search(r"\bnoon\b", source_text, re.IGNORECASE):
+    if NOON_WORD.search(source_text):
         times.add((12, 0))
+    if "h" in source_text or "H" in source_text:
+        for pattern in (H_TIME, MILITARY_TIME):
+            times.update((int(match.group(1)), int(match.group(2))) for match in pattern.finditer(source_text))
+    # "nine am", "9 o'clock", "five o'clock in the afternoon" (0.3.48).
+    for match in SPOKEN_HOUR.finditer(source_text):
+        word, digits, oclock, meridiem = match.group(1), match.group(2), match.group(3), match.group(4)
+        hour = HOUR_WORDS[word.lower()] if word else int(digits)
+        if not 1 <= hour <= 12 or not (oclock or (word and meridiem)):
+            continue
+        if not meridiem:
+            after = SPOKEN_HALF.match(source_text, match.end())
+            if after:
+                meridiem = "a" if after.group(1) else "p"
+        if meridiem:
+            times.add((hour % 12 + (12 if meridiem in ("p", "P") else 0), 0))
+        else:
+            # As a bare time, either half of the day: the hour is the user's, the half the agent's reading.
+            times.update({(hour % 12, 0), (hour % 12 + 12, 0)} if hour != 12 else {(12, 0), (0, 0)})
     found = frozenset(times)
     _keep(_SOURCED_TIMES, source_text, found, len(source_text))
     return found
@@ -1301,6 +1350,11 @@ def _is_time_sourced(time_str, source_text):
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
+# A day of the month in words: "September eighteenth", "the twenty-first of June" (0.3.48).
+_ORDINAL_UNITS = ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
+                  "fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth").split()
+ORDINAL_DAY_WORDS = [None] + _ORDINAL_UNITS + ["twentieth"] + ["twenty-" + word for word in _ORDINAL_UNITS[:9]] + \
+    ["thirtieth", "thirty-first"]
 
 
 _DATES_SOURCED = {}
@@ -1328,7 +1382,8 @@ def _read_date_sourced(date_str, source_text):
     either order ("March 20", "Mar. 20th", "20 March", "the 20th of March"), by
     "03-20" (also in "2026-03-20T10:00"), by "2026/03/20", or by the two numbers
     around a slash ("3/20" or "20/3": the values are the user's, the reading is
-    the agent's). A range's two ends count, joined by a dash or by "to",
+    the agent's), or by the day in words ("March twentieth", "the twentieth of
+    March"; 0.3.48). A range's two ends count, joined by a dash or by "to",
     "through", "thru", "until" or "till". The year only by the 4-digit year. An
     MM-DD date has no year, so year_sourced is False.
     """
@@ -1343,6 +1398,11 @@ def _read_date_sourced(date_str, source_text):
     dash = r"(?:\s*[-\u2013\u2014]\s*|\s+(?:to|through|thru|until|till)\s+)"
     any_month = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
                  r"|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?(?![a-z])")
+    # The day in words, after its month or before "of" and its month. The month is its
+    # name or its abbreviation with a period, and "May" counts only with its capital:
+    # "you may first want to check" and "mar the first draft" name no date.
+    word = ORDINAL_DAY_WORDS[date.day].replace("-", r"[\s-]")
+    word_month = r"(?-i:May)" if date.month == 5 else rf"(?:{name}|{name[:3]}\.{sept})"
     patterns = [
         rf"\b{month}\s+{day}\b",
         rf"(?<![\d/.:-]){day}\s+(?:of\s+)?{month}(?![a-z])",
@@ -1358,6 +1418,8 @@ def _read_date_sourced(date_str, source_text):
         rf"(?<![\d/.:-])\d{{4}}/0?{date.month}/0?{date.day}(?!\d)",
         rf"(?<![\d/.:-])0?{date.month}/0?{date.day}(?!\d)",
         rf"(?<![\d/.:-])0?{date.day}/0?{date.month}(?!\d)",
+        rf"\b{word_month}\s+(?:the\s+)?{word}\b",
+        rf"\b(?:the\s+)?{word}\s+of\s+{word_month}(?![a-z])",
     ]
     month_day = False
     for index, pattern in enumerate(patterns):
@@ -2678,7 +2740,7 @@ VALUE_NUMBER_WORDS = ("zero two three four five six seven eight nine ten eleven 
 VALUE_WORDS = {
     "before": r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?"
               r"|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday",
-    "fits_window": r"noon|midnight|hours?|hrs?|minutes?|mins?|quarters?|half|o'?clock",
+    "fits_window": r"noon|mid-?day|midnight|hours?|hrs?|minutes?|mins?|quarters?|half|o'?clock",
     "within_budget": r"free|dollars?|bucks|euros?|pounds?|cents?|grand",
 }
 NAMES_VALUE = {kind: _lazy_pattern(r"\d|[$€£¥]|\b(?:%s|%s)\b" % ("|".join(VALUE_NUMBER_WORDS.split()), words)
@@ -5539,8 +5601,22 @@ TIME_RANGE = _lazy_pattern(r"(?<![\d:.])" + CLOCK_END + r"\s*(?:-|\u2013|\u2014|
                         re.IGNORECASE)
 
 
+# Noon and midnight end ranges as clock times do: "lunch from noon to 1pm" and
+# "12 noon-1pm" are 60 minutes, "10pm to midnight" 120 (0.3.48). Spans read them
+# as the times they name.
+CLOCK_WORD = _lazy_pattern(r"\b(?:12[^\S\n]*)?(noon|mid-?day|midnight)\b", re.IGNORECASE)
+
+
+def _clock_words(line):
+    """line with noon or midday written as 12:00pm and midnight as 12:00am, for TIME_RANGE."""
+    return CLOCK_WORD.sub(lambda m: "12:00am" if m.group(1).lower() == "midnight" else "12:00pm", line)
+
+
 def _range_spans(line):
     """Minutes spanned by each clock-time range in line ("9:20-10:35" is 75)."""
+    lowered = line.lower()
+    if "noon" in lowered or "midday" in lowered or "mid-day" in lowered or "midnight" in lowered:
+        line = _clock_words(line)
     if ":" not in line and not re.search(r"\d\s*[ap]\.?\s*m", line, re.IGNORECASE):
         return set()
     spans = set()
@@ -5602,11 +5678,13 @@ def _says(reading, value, line):
         # of a range in either clock ("2-4pm", "14-16:30").
         if ":" + minutes not in line and "." + minutes not in line and not (minutes == "00" and (
                 str(int(hours) % 12 or 12) in line or str(int(hours)) in line
-                or re.search(r"noon|midnight", line, re.IGNORECASE))):
+                or re.search(r"noon|mid-?day|midnight", line, re.IGNORECASE)
+                or SPOKEN_HOUR_NAMES[int(hours) % 12 or 12] in line.lower())):
             return False
         return _is_time_sourced(value, line)
     if reading == "date":
-        return str(int(value[-2:])) in line and _is_date_sourced(value, line)[0]
+        return ((str(int(value[-2:])) in line or ORDINAL_DAY_WORDS[int(value[-2:])].split("-")[-1] in line.lower())
+                and _is_date_sourced(value, line)[0])
     if reading == "year":
         return re.search(r"(?<!\d)%s(?!\d)" % re.escape(value), line) is not None
     if reading == "minutes":
