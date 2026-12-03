@@ -1196,9 +1196,9 @@ def _sourced_spans(source_text):
 
 
 # An hour said in words or with "o'clock": "nine am", "twelve p.m.", "9 o'clock",
-# "nine o'clock in the morning". A digit hour needs "o'clock" (with am or pm and no
-# minutes, HOUR_MERIDIEM reads it); an hour word needs "o'clock" or am or pm, since
-# "nine" alone is a count (0.3.48).
+# "nine o'clock in the morning", "3 in the afternoon". A digit hour needs "o'clock" or
+# a half of the day after it (with am or pm and no minutes, HOUR_MERIDIEM reads it);
+# an hour word needs one of those or am or pm, since "nine" alone is a count (0.3.48).
 HOUR_WORDS = {word: hour for hour, word in enumerate(
     "one two three four five six seven eight nine ten eleven twelve".split(), 1)}
 SPOKEN_HOUR = _lazy_pattern(
@@ -1219,8 +1219,8 @@ SPOKEN_MINUTES = _lazy_pattern(
     r"\b(" + "|".join(HOUR_WORDS) + r")[^\S\n]*[-\s][^\S\n]*(?:(o|oh)[^\S\n]*[-\s][^\S\n]*(" + "|".join(_MINUTE_UNITS)
     + r")|(" + "|".join(_MINUTE_TEENS) + r")|(" + "|".join(_MINUTE_TENS) + r")(?:[^\S\n]*[-\s][^\S\n]*("
     + "|".join(_MINUTE_UNITS) + r"))?)\b" + _MERIDIEM, re.IGNORECASE)
-# What says the half of the day after "o'clock": the morning, or the afternoon,
-# evening or night.
+# What says the half of the day after an hour said this way: the morning, or the
+# afternoon, evening or night.
 SPOKEN_HALF = _lazy_pattern(r"[^\S\n]*(?:(in[^\S\n]+the[^\S\n]+morning)|(?:in[^\S\n]+the[^\S\n]+"
                             r"(?:afternoon|evening)|at[^\S\n]+night|tonight))\b", re.IGNORECASE)
 # "9h00" and "17h30", as much of Europe writes a time, and "1700 hours" or "0900h",
@@ -1439,13 +1439,14 @@ def _read_date_sourced(date_str, source_text):
 
     Month-day is sourced by the month name or its abbreviation with the day in
     either order ("March 20", "Mar. 20th", "20 March", "the 20th of March"), by
-    "03-20" (also in "2026-03-20T10:00"), by "2026/03/20", or by the two numbers
+    "03-20" (also in "2026-03-20T10:00"), by "2026/03/20", by the two numbers
     around a slash ("3/20" or "20/3": the values are the user's, the reading is
     the agent's), by the day in words ("March twentieth", "the twentieth of
-    March"), by "20-Mar", "2026-3-20", "2026.03.20", or by the two numbers around
-    dots before a year ("20.03.2026", "3.20.26"; 0.3.48). A range's two ends count, joined by a dash or by "to",
-    "through", "thru", "until" or "till". The year only by the 4-digit year. An
-    MM-DD date has no year, so year_sourced is False.
+    March"), by "20-Mar", "2026-3-20" or "2026.03.20", or by the two numbers
+    around dots before a year ("20.03.2026", "3.20.26"; 0.3.48). A range's two
+    ends count, joined by a dash or by "to", "through", "thru", "until" or
+    "till". The year only by the 4-digit year. An MM-DD date has no year, so
+    year_sourced is False.
     """
     date = parse_date(date_str)
     if date is None:
