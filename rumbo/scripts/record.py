@@ -6,6 +6,7 @@ Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
 import argparse
+import bisect
 import csv
 import io
 import itertools
@@ -177,7 +178,34 @@ def load_record_snapshot(path):
 
 
 def load_record(path):
-    return load_record_snapshot(path)[0]
+    record = load_record_snapshot(path)[0]
+    if _MEMO_LOADS:
+        _start_reading(record)
+    return record
+
+
+# A hook reads the one record it loaded many times over: every check builds its
+# source text from the items, and every problem line, status line and stated-reply
+# test reads the same values in it again. On a record of 470 checks the Stop hook
+# spent most of its time rebuilding the same lists. While a command of main() runs,
+# the record load_record returned is only read, never changed, so what is worked out
+# from it is kept for the rest of the run. Code that calls these functions with a
+# record of its own (tests, other tools) gets no memo and the same answers.
+_MEMO_LOADS = False
+_READING = None
+
+
+def _start_reading(record):
+    global _READING
+    _READING = (record, {})
+
+
+def _record_memo(record):
+    """The memo dict for record while main() reads it, else None."""
+    reading = _READING
+    if reading is not None and reading[0] is record:
+        return reading[1]
+    return None
 
 
 # --------------------------------------------------------------- helpers
@@ -208,6 +236,46 @@ def _source_text(record, check):
     list selects no items. Done, rejected, and replaced history never sources a
     current check, even when explicitly referenced.
     """
+    memo = _record_memo(record)
+    refs = check.get("refs")
+    if memo is None or not (refs is None or (type(refs) is list and all(type(ref) is str for ref in refs))):
+        return _build_source_text(record, check)
+    # The same refs give the same text, and returning the same string object lets the
+    # per-text readings below find it by identity.
+    key = ("source", None if refs is None else tuple(refs))
+    text = memo.get(key)
+    if text is None:
+        active = memo.get("active")
+        if active is None:
+            active = memo["active"] = _active_quotes(record)
+        positions, by_id = active
+        if refs is None:
+            chosen = [quote for _position, quote in positions]
+        else:
+            # Record order, as _build_source_text walks the items.
+            chosen = [quote for _position, quote in sorted(
+                entry for ref in set(refs) for entry in by_id.get(ref, ()))]
+        text = memo[key] = "\n".join([record["objective"]["quote"]] + chosen)
+    return text
+
+
+def _active_quotes(record):
+    """([(position, quote)] of the items that may source a check, and the same entries by
+    string id), as _build_source_text selects them."""
+    items = record.get("items") or []
+    replaced = {ref for item in items for ref in item.get("replaces") or []}
+    positions, by_id = [], {}
+    for position, item in enumerate(items):
+        if item["status"] in ("done", "rejected") or item["id"] in replaced:
+            continue
+        entry = (position, item["quote"])
+        positions.append(entry)
+        if type(item["id"]) is str:
+            by_id.setdefault(item["id"], []).append(entry)
+    return positions, by_id
+
+
+def _build_source_text(record, check):
     quotes = [record["objective"]["quote"]]
     items = record.get("items") or []
     replaced = {ref for item in items for ref in item.get("replaces") or []}
@@ -611,7 +679,22 @@ def _is_zero_factor_sourced(key, other, source_text):
 # text is read once: a check reads the same quotes for every value it has, and a
 # hook reads them for every check. Reading a 12 KB quote took 25 ms per value.
 _SOURCED_NUMBERS = {}
-_SOURCED_NUMBERS_KEPT = 256
+_SOURCED_NUMBERS_KEPT = 4096
+# Each kept reading holds its text, and a check without refs reads every quote of
+# the record: the readings kept are bounded by their texts' total length as well.
+_KEPT_CHARS_LIMIT = 32 * 1024 * 1024
+_KEPT_CHARS = {}
+
+
+def _keep(cache, key, value, chars, limit=_SOURCED_NUMBERS_KEPT):
+    """cache[key] = value, emptying cache first when it holds limit entries or would
+    hold more than _KEPT_CHARS_LIMIT characters of text."""
+    held = _KEPT_CHARS.get(id(cache), 0)
+    if len(cache) >= limit or held + chars > _KEPT_CHARS_LIMIT:
+        cache.clear()
+        held = 0
+    cache[key] = value
+    _KEPT_CHARS[id(cache)] = held + chars
 
 
 def _sourced_numbers(source_text, excluded_unit=None):
@@ -620,9 +703,7 @@ def _sourced_numbers(source_text, excluded_unit=None):
     found = _SOURCED_NUMBERS.get(key)
     if found is None:
         found = frozenset(_read_numbers(source_text, excluded_unit))
-        if len(_SOURCED_NUMBERS) >= _SOURCED_NUMBERS_KEPT:
-            _SOURCED_NUMBERS.clear()
-        _SOURCED_NUMBERS[key] = found
+        _keep(_SOURCED_NUMBERS, key, found, len(source_text))
     return found
 
 
@@ -765,7 +846,23 @@ def _amount(text):
     return None
 
 
+_STATED_MINUTES = {}
+
+
 def _stated_minutes(source_text):
+    """Every duration, in minutes, that source_text states in hours, in text order.
+
+    Read once per text, as _sourced_numbers reads numbers: each segment of each
+    schedule check asks it of the same sources.
+    """
+    found = _STATED_MINUTES.get(source_text)
+    if found is None:
+        found = tuple(_read_stated_minutes(source_text))
+        _keep(_STATED_MINUTES, source_text, found, len(source_text))
+    return found
+
+
+def _read_stated_minutes(source_text):
     """Yield every duration, in minutes, that source_text states in hours.
 
     "2-hour", "1.5 hours", "2h", "two hours", "an hour", "half an hour",
@@ -1043,9 +1140,8 @@ def _sourced_spans(source_text):
     spans = set()
     for line in source_text.split("\n"):
         spans |= _range_spans(line)
-    if len(_SOURCED_SPANS) >= _SOURCED_NUMBERS_KEPT:
-        _SOURCED_SPANS.clear()
-    found = _SOURCED_SPANS[source_text] = frozenset(spans)
+    found = frozenset(spans)
+    _keep(_SOURCED_SPANS, source_text, found, len(source_text))
     return found
 
 
@@ -1141,9 +1237,8 @@ def _sourced_times(source_text):
         times.add((0, 0))
     if re.search(r"\bnoon\b", source_text, re.IGNORECASE):
         times.add((12, 0))
-    if len(_SOURCED_TIMES) >= _SOURCED_NUMBERS_KEPT:
-        _SOURCED_TIMES.clear()
-    found = _SOURCED_TIMES[source_text] = frozenset(times)
+    found = frozenset(times)
+    _keep(_SOURCED_TIMES, source_text, found, len(source_text))
     return found
 
 
@@ -1242,8 +1337,17 @@ def unsourced_values(record, check):
 # assumption. A replacement that drops an option should take its values away
 # (see dropped_by); one that only chooses it should not, and only the agent
 # knows which it was. So the problem lines name the replaced words instead.
-def _item_replacements(items):
-    """Map each replaced item ID to its direct successors, in record order."""
+def _item_replacements(items, record=None):
+    """Map each replaced item ID to its direct successors, in record order.
+
+    With the record main() is reading, the map is worked out once; callers only read it.
+    """
+    memo = _record_memo(record) if record is not None else None
+    if memo is not None and items is record.get("items"):
+        newer_of = memo.get("newer_of")
+        if newer_of is None:
+            newer_of = memo["newer_of"] = _item_replacements(items)
+        return newer_of
     newer_of = {}
     for item in items:
         for ref in item.get("replaces") or []:
@@ -1262,12 +1366,21 @@ def replaced_sources(record, check, unsourced):
     if not unsourced:
         return [], [], []
     items = record.get("items") or []
-    newer_of = _item_replacements(items)
+    newer_of = _item_replacements(items, record)
     refs = check.get("refs")
     names_value = SOURCES_VALUE[check["kind"]]
     given, olds = set(), []
-    for item in items:
-        newer = newer_of.get(item["id"])
+    memo = _record_memo(record)
+    if memo is not None and items is record.get("items"):
+        # Only replaced items can give a value here; on a large record most are not.
+        candidates = memo.get("replaced_items")
+        if candidates is None:
+            candidates = memo["replaced_items"] = [
+                (item, newer) for item in items for newer in [newer_of.get(item["id"])]
+                if newer and item["status"] not in ("done", "rejected")]
+    else:
+        candidates = ((item, newer_of.get(item["id"])) for item in items)
+    for item, newer in candidates:
         if not newer or item["status"] in ("done", "rejected"):
             continue
         if refs is not None and item["id"] not in refs and not any(new in refs for new in newer):
@@ -1415,12 +1528,30 @@ def problem_line(record, check, passed, unsourced):
     return None
 
 
+# Which of a check's values a text sources depends only on the text and those
+# values: a hook asks it of the same check and text for the problem line, the
+# status line, the own-amounts note and the stated-reply test.
+_UNSOURCED_FIELDS = ("kind", "start", "end", "segments_min", "first", "second", "amounts", "total_cap", "item_cap")
+_UNSOURCED = {}
+_UNSOURCED_KEPT = 4096
+
+
 def _unsourced(record, check, source=None):
     """(label, reading, value) for each unsourced value in check; reading names
     the matcher that reads the value in text (see _says). source replaces the
     check's own source text."""
     if source is None:
         source = _source_text(record, check)
+    # repr tells 1, 1.0, True and "1" apart, so equal keys read the same values.
+    key = (source, repr(tuple((field, check[field]) for field in _UNSOURCED_FIELDS if field in check)))
+    found = _UNSOURCED.get(key)
+    if found is None:
+        found = tuple(_read_unsourced(check, source))
+        _keep(_UNSOURCED, key, found, len(source), _UNSOURCED_KEPT)
+    return list(found)
+
+
+def _read_unsourced(check, source):
     kind = check["kind"]
     unsourced = []
 
@@ -1670,6 +1801,41 @@ def _quote_pattern(quote):
     return re.compile(r"(?<!\w)(?<!\d[.,])" + re.escape(quote) + r"(?!\w|[.,]\d)")
 
 
+def _is_word_char(char):
+    # What \w matches in a str pattern: a letter, digit or numeric character, or "_".
+    return char.isalnum() or char == "_"
+
+
+def _quote_starts(quote, message):
+    """The start of each match _quote_pattern(quote).finditer(message) yields, in order.
+
+    The Stop gate tries every quote of a record against every message, and compiling a
+    pattern for each quote took most of its time on a large record. So the occurrences
+    are found with str.find and the pattern's lookarounds tested by hand: no word
+    character or digit-then-"." or "," just before, no word character or "." or ","
+    then a digit just after. As finditer does, a match that passes resumes the search at
+    its end, and one that fails at the next character. quote is not empty.
+    """
+    size, length = len(quote), len(message)
+    at = message.find(quote)
+    while at >= 0:
+        end = at + size
+        if at and (_is_word_char(message[at - 1]) or
+                   (at > 1 and message[at - 1] in ".," and message[at - 2].isdecimal())):
+            at = message.find(quote, at + 1)
+            continue
+        if end < length and (_is_word_char(message[end]) or
+                             (end + 1 < length and message[end] in ".," and message[end + 1].isdecimal())):
+            at = message.find(quote, at + 1)
+            continue
+        yield at
+        at = message.find(quote, end)
+
+
+SIGN_BEFORE = re.compile(r"(?:^|[^\d])[-\u2212]\$?$")
+CLAUSE_BREAK = re.compile(r"[.!?;:\n]")
+
+
 def _quote_in(quote, message, ignore_negation=False):
     """True when quote occurs in message as whole tokens and is not negated in its clause.
 
@@ -1682,18 +1848,48 @@ def _quote_in(quote, message, ignore_negation=False):
     """
     if not quote or quote not in message:
         return False
-    for match in _quote_pattern(quote).finditer(message):
-        start = match.start()
+    for start in _quote_starts(quote, message):
         # A sign in front of a quoted number changes its value: "-$900" is not "$900".
         # Four characters hold what precedes the sign, the sign, an optional "$" and
         # a newline, before which "$" also matches.
-        if re.search(r"(?:^|[^\d])[-\u2212]\$?$", message[max(0, start - 4):start]):
+        if SIGN_BEFORE.search(message[max(0, start - 4):start]):
             continue
         # The clause's last 40 characters: what follows the last clause break among them.
-        clause = re.split(r"[.!?;:\n]", message[max(0, start - 40):start])[-1]
+        clause = CLAUSE_BREAK.split(message[max(0, start - 40):start])[-1]
         if ignore_negation or not NEGATION.search(clause):
             return True
     return False
+
+
+class _Messages:
+    """Folded messages joined once, so a quote finds the messages that hold its text with
+    one search of the whole session instead of a test of each message in turn."""
+
+    SEPARATOR = "\x00"
+
+    def __init__(self, folded):
+        self.folded = folded
+        self.starts = []
+        offset = 0
+        for text in folded:
+            self.starts.append(offset)
+            offset += len(text) + 1
+        self.joined = self.SEPARATOR.join(folded)
+
+    def any_quote_in(self, quote, ignore_negation=False):
+        """any(_quote_in(quote, message, ignore_negation) for message in folded)."""
+        if not quote or self.SEPARATOR in quote:
+            return any(_quote_in(quote, message, ignore_negation) for message in self.folded)
+        joined, starts = self.joined, self.starts
+        at = joined.find(quote)
+        while at >= 0:
+            index = bisect.bisect_right(starts, at) - 1
+            if _quote_in(quote, self.folded[index], ignore_negation):
+                return True
+            if index + 1 >= len(starts):
+                return False
+            at = joined.find(quote, starts[index + 1])
+        return False
 
 
 def _unverified_line(record, path, messages, folded=None):
@@ -1706,8 +1902,10 @@ def _unverified_line(record, path, messages, folded=None):
     source = record["items"][int(match.group(1))] if match else record["objective"]
     quote = _fold(source.get("quote") or "")
     if folded is None:
-        folded = [_fold(message) for message in messages]
-    if any(_quote_in(quote, message, ignore_negation=True) for message in folded):
+        folded = _Messages([_fold(message) for message in messages])
+    if not isinstance(folded, _Messages):
+        folded = _Messages(folded)
+    if folded.any_quote_in(quote, ignore_negation=True):
         return ("%s: UNVERIFIED: these words follow a negation in the same clause of the user's "
                 "message; if the user did say this, quote the whole sentence" % path)
     return "%s: UNVERIFIED: quote not found in the user's messages" % path
@@ -1717,7 +1915,7 @@ def unverified_quotes(record, messages):
     """Return list of JSON paths whose folded quote is not found by _quote_in
     in any single folded message.
     """
-    normalized_messages = [_fold(m) for m in messages]
+    normalized_messages = _Messages([_fold(m) for m in messages])
     unverified = []
 
     # Check objective quote
@@ -1726,7 +1924,7 @@ def unverified_quotes(record, messages):
         quote = objective.get("quote")
         if isinstance(quote, str):
             norm_quote = _fold(quote)
-            if not any(_quote_in(norm_quote, norm_msg) for norm_msg in normalized_messages):
+            if not normalized_messages.any_quote_in(norm_quote):
                 unverified.append("objective.quote")
 
     # Check item quotes
@@ -1736,7 +1934,7 @@ def unverified_quotes(record, messages):
             quote = item.get("quote")
             if isinstance(quote, str):
                 norm_quote = _fold(quote)
-                if not any(_quote_in(norm_quote, norm_msg) for norm_msg in normalized_messages):
+                if not normalized_messages.any_quote_in(norm_quote):
                     unverified.append(f"items[{i}].quote")
 
     return unverified
@@ -3746,7 +3944,7 @@ def cmd_check(args):
             return 2
         unverified = unverified_quotes(record, messages)
         if unverified:
-            folded = [_fold(message) for message in messages]
+            folded = _Messages([_fold(message) for message in messages])
             for path in unverified:
                 print(_unverified_line(record, path, messages, folded))
             return 1
@@ -5005,7 +5203,7 @@ def _stop_gate(args, hook_input):
                     strict_paths.add(path)
                     if item["quote"].strip() not in whole_turns:
                         unverified.add(path)
-        folded = [_fold(message) for message in messages] if unverified else []
+        folded = _Messages([_fold(message) for message in messages] if unverified else [])
         saved = _read_ledger(args.record)
         if saved is None:
             ledger_parts.append(LEDGER_UNREADABLE)
@@ -5775,7 +5973,13 @@ def main(argv=None):
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
     }
-    return handlers[args.command](args)
+    global _MEMO_LOADS, _READING
+    _MEMO_LOADS = True
+    try:
+        return handlers[args.command](args)
+    finally:
+        _MEMO_LOADS = False
+        _READING = None
 
 
 if __name__ == "__main__":
