@@ -82,12 +82,15 @@ class QuotedRangeTests(unittest.TestCase):
         self.assertFalse(record._is_minutes_sourced(60, "Lunch starts at 12:00\nto 13:00 is free time"))
         self.assertTrue(record._is_minutes_sourced(60, "Lunch starts at 12:00 to 13:00\nis free time"))
 
-    def test_the_live_schedule_frame_keeps_the_agents_calculation_unsourced(self):
-        # The lunch is the user's range. The 180-minute morning and the 240-minute
-        # afternoon are worked out from 9:00, 12:00, 13:00 and 17:00, which no
-        # single range joins: the agent's calculation, to be called that.
-        self.assertEqual(unsourced(FRAME, "09:00", [180, 60, 240], "17:00"),
-                         ["segments_min 180", "segments_min 240"])
+    def test_the_users_times_source_the_segments_between_them(self):
+        # 0.3.49: the lunch is the user's range, and their 9:00 start, 12-1pm lunch
+        # and 17:00 end break the day into a 180-minute morning and a 240-minute
+        # afternoon. Through 0.3.48 these were the agent's calculation, and live
+        # sessions told the user "the 3- and 4-hour blocks are my calculation" on
+        # turn after turn. A break the agent adds (10:30) is still its own.
+        self.assertEqual(unsourced(FRAME, "09:00", [180, 60, 240], "17:00"), [])
+        self.assertEqual(unsourced(FRAME, "09:00", [90, 90, 60, 240], "17:00"),
+                         ["segments_min 90", "segments_min 90"])
         self.assertEqual(unsourced(PANEL, "15:45", [60], "17:00"), ["end 17:00"])
 
     def test_a_span_sources_a_segment_wherever_the_check_puts_it(self):
@@ -98,10 +101,9 @@ class QuotedRangeTests(unittest.TestCase):
     def test_the_block_asks_for_a_calculation_to_be_called_one_not_confirmed(self):
         self.assertIn("ask the user to confirm them, and call a value you worked out from the user's own values "
                       "your calculation, saying from which, without asking them to confirm it", record.CONFLICT_TAIL)
-        frame = document(FRAME, start="09:00", segments_min=[180, 60, 240], end="17:00")
+        frame = document(FRAME, start="09:00", segments_min=[90, 90, 60, 240], end="17:00")
         self.assertEqual(record.stated_checks(frame, "Both days run 9:00 to 17:00 with lunch 12-1pm."), set())
-        reply = ("The 180-minute morning and the 240-minute afternoon are my calculation, from your 9:00 start, "
-                 "your 12-1pm lunch and your 17:00 end.")
+        reply = "The two 90-minute morning sessions are my calculation, from your 9:00 start and your 12-1pm lunch."
         self.assertEqual(record.stated_checks(frame, reply), {"C1"})
 
 
