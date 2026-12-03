@@ -84,7 +84,7 @@ Per-session markers (`.nudged`, `.enforced`, `.prompts`, `.blocks`, `.ledger-blo
 
 ### Looking up a recorded decision
 
-Use `lookup --record PATH --question TEXT` to search current decision items in a crowded record. The question view can show competing items. A reference to a former name or a historical ID can lead to several current successors through explicit replacement links. When a quote exceeds the display budget, use `lookup --record PATH --item ID` to read its complete stored wording, agent-written summary, scope and status. Exact lookup also covers historical items and reports replacement relationships. The default question budget is 1,500 characters and can be set with `--max-chars N`. The helper reads the explicit local record. A disagreement about what the user actually said requires the original conversation when available.
+Use `lookup --record PATH --question TEXT` to search current decision items in a crowded record. The question view can show competing items. A reference to a former name or a historical ID can lead to several current successors through explicit replacement links. A question such as `What replaced “Cedar Packet” for the spring mailing?` gives priority to successors when “Cedar Packet” is the complete stored text of a historical item. If several successors match, words in their scopes help order them. An explicit historical ID takes precedence. When a quote exceeds the display budget, use `lookup --record PATH --item ID` to read its complete stored wording, agent-written summary, scope and status. Exact lookup also covers historical items and reports replacement relationships. The default question budget is 1,500 characters and can be set with `--max-chars N`. The helper reads the explicit local record. A disagreement about what the user actually said requires the original conversation when available.
 
 ## Tests
 
@@ -92,7 +92,7 @@ Use `lookup --record PATH --question TEXT` to search current decision items in a
 
 ## Packaging
 
-- `.claude-plugin/plugin.json`: name `rumbo`, version `0.3.46`, MIT; `.claude-plugin/icon.svg` is the listing icon.
+- `.claude-plugin/plugin.json`: name `rumbo`, version `0.3.47`, MIT; `.claude-plugin/icon.svg` is the listing icon.
 - `hooks/hooks.json`: `UserPromptSubmit` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/show.sh`; `SessionStart` with matcher `compact` runs the same `show.sh`, so the record is back in context right after a compaction, even in the middle of a long autonomous turn when no new prompt arrives; `PreToolUse` with matcher `Write|Edit|MultiEdit|NotebookEdit` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/pre-write.sh`; `Stop` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/stop-gate.sh`. Each is a two-line shell script that runs `record.py` against `${CLAUDE_PROJECT_DIR}/.rumbo/record.json`; the hook command itself names only a literal path inside the plugin, as the directory validator requires.
 - `skills/commitments/SKILL.md`: when and how the agent maintains the record.
 - The repository root's `.claude-plugin/marketplace.json` lists `rumbo` with source `./rumbo`.

@@ -70,6 +70,85 @@ class CoreTests(unittest.TestCase):
             self.owner.execute('decide', dict(args, expected_review_basis=basis))
         self.assertEqual(current['ledger_head'], self.owner.snapshot()['ledger_head'])
 
+    def test_owner_review_basis_distinguishes_reviewed_content_at_matching_event_numbers(self):
+        def reviewed_basis(reason='Approved the internal proof', detail='Inspected both columns',
+                           request='Prepare a reading-room copy', filename='proof.csv',
+                           title='Export CSV', outcome='accepted'):
+            with tempfile.TemporaryDirectory() as project:
+                def as_role(actor, role):
+                    return Engine(project, actor, role, clock=lambda: 1000)
+                owner = as_role('owner', 'human')
+                maker = as_role('maker', 'worker')
+                reviewer = as_role('reader', 'reviewer')
+                agreement = contract()
+                agreement['original_request'] = request
+                agreement['tasks'][0]['title'] = title
+                agreement['tasks'][0]['acceptance'].append(dict(id='audit', kind='manual_review', prompt='Inspect the export'))
+                owner.execute('create_contract', agreement)
+                target = dict(task_id='export', contract_revision=1)
+                exact = dict(target, artifact_revision=1)
+                maker.execute('claim_task', dict(target, lease_seconds=300))
+                maker.execute('ingest_artifact', dict(target, filename=filename, content='name,amount'))
+                maker.execute('run_checks', exact)
+                reviewer.execute('submit_review', dict(exact, check_id='audit', outcome='pass', detail=detail))
+                owner.execute('decide', dict(exact, outcome=outcome, reason=reason))
+                view = owner.artifact_view(dict(exact, include_review_context=True))
+                context = view['review_context']
+                self.assertEqual(context['decision']['id'], 'e6')
+                self.assertEqual(context['evidence']['audit']['id'], 'e5')
+                return context['review_basis']
+
+        baseline = reviewed_basis()
+        self.assertEqual(baseline, reviewed_basis())
+        for variation in [dict(reason='Approved the archive copy'), dict(detail='Inspected the header only'),
+                          dict(request='Prepare an archive copy'), dict(filename='archive.csv'),
+                          dict(title='Prepare the archive'), dict(outcome='rejected')]:
+            with self.subTest(variation=variation):
+                self.assertNotEqual(baseline, reviewed_basis(**variation))
+
+    def test_owner_review_of_blocked_task_expires_when_prerequisite_bytes_recover(self):
+        agreement = contract()
+        agreement['tasks'].extend([
+            dict(id='notes', title='Export notes', dependencies=['export'],
+                 acceptance=[dict(id='text', kind='file_contains', value='ok')]),
+            dict(id='index', title='Independent index', dependencies=[],
+                 acceptance=[dict(id='text', kind='file_contains', value='ok')]),
+        ])
+        self.owner.execute('revise_contract', dict(contract=agreement, expected_revision=1, reason='Include notes'))
+        export = dict(task_id='export', contract_revision=2)
+        notes = dict(task_id='notes', contract_revision=2)
+        def record_checks(task, path):
+            self.worker.execute('claim_task', dict(task, lease_seconds=60))
+            self.worker.execute('submit_artifact', dict(task, path=path))
+            self.worker.execute('run_checks', dict(task, artifact_revision=1))
+
+        record_checks(export, 'export.csv')
+        self.owner.execute('decide', dict(export, artifact_revision=1, outcome='accepted', reason='Read both columns'))
+        (self.root / 'notes.txt').write_text('ok')
+        record_checks(notes, 'notes.txt')
+
+        source = self.root / 'export.csv'
+        original = source.read_bytes()
+        source.write_bytes(b'Work in progress')
+        exact = dict(notes, artifact_revision=1)
+        read = dict(exact, include_review_context=True)
+        blocked = self.owner.artifact_view(read)
+        self.assertEqual(blocked['status'], 'blocked')
+        self.assertEqual(blocked['review_context']['dependencies'], {'export': 'stale'})
+
+        source.write_bytes(original)
+        fresh = self.owner.artifact_view(read)
+        self.assertEqual(fresh['status'], 'checks_passed')
+        self.assertEqual(fresh['review_context']['dependencies'], {'export': 'accepted'})
+        before = self.owner.checkpoint()
+        decision = dict(exact, outcome='accepted', reason='Reviewed the notes')
+        with self.assertRaisesRegex(RumboError, 'STALE_REVIEW'):
+            self.owner.execute('decide', dict(decision, expected_review_basis=blocked['review_context']['review_basis']))
+        self.assertEqual(self.owner.checkpoint(), before)
+        self.worker.execute('request_decision', dict(task_id='index', question='Does the index need an appendix?'))
+        accepted = self.owner.execute('decide', dict(decision, expected_review_basis=fresh['review_context']['review_basis']))
+        self.assertEqual(accepted['tasks'][1]['status'], 'accepted')
+
     def test_artifact_review_context_keeps_old_decision_distinct_from_fresh_checks(self):
         self.accept()
         args = dict(task_id='export', contract_revision=1, artifact_revision=1)

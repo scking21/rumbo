@@ -489,19 +489,33 @@ class Engine:
         return latest
 
     @staticmethod
-    def review_basis(task, state):
-        """Remember the exact task evidence and decision displayed in an owner form."""
-        artifact = task['artifact']
-        evidence = Engine._current_evidence(task, state)
+    def _review_dependencies(task, state):
+        return {t['id']: t['status'] for t in state['tasks'] if t['id'] in task['dependencies']}
+
+    @staticmethod
+    def review_agreement_digest(state):
+        agreement = dict(project=state['project_id'], contract=state['contract_revision'],
+                         original_request=state['original_request'], goal=state['goal'],
+                         constraints=state['constraints'], owner=state['decision_owner'],
+                         demo=state['demo'], revision_scope=state.get('revision_scope', 'contract'))
+        return hashlib.sha256(canonical(agreement).encode()).hexdigest()
+
+    @staticmethod
+    def review_basis(task, state, *, agreement_digest=None):
+        """Bind the inspected task, its current evidence and the owner's decision."""
+        if agreement_digest is None:
+            agreement_digest = Engine.review_agreement_digest(state)
         decisions = task['decisions']
-        anchor = decisions[-1]['id'] if decisions else None
-        if decisions and decisions[-1]['outcome'] == 'accepted':
+        anchor = decisions[-1] if decisions else None
+        if anchor and anchor['outcome'] == 'accepted':
             equivalent = Engine._equivalent_acceptances(task, state)
-            anchor = next((item['id'] for item in decisions if item['id'] in equivalent), anchor)
-        basis = dict(project=state['project_id'], contract=state['contract_revision'],
-                     task=task['id'], revision=artifact['revision'], sha256=artifact['sha256'],
-                     evidence=sorted(item['id'] for item in evidence.values()),
-                     decision=anchor)
+            anchor = next((item for item in decisions if item['id'] in equivalent), anchor)
+        # Event numbers are local to one history. Include the actual reviewed records.
+        basis = dict(agreement_sha256=agreement_digest,
+                     task={key: task[key] for key in ('id', 'title', 'dependencies', 'acceptance')},
+                     artifact=task['artifact'], status=task['status'], stale_reason=task['stale_reason'],
+                     dependencies=Engine._review_dependencies(task, state),
+                     evidence=Engine._current_evidence(task, state), decision=anchor)
         return hashlib.sha256(canonical(basis).encode()).hexdigest()
 
     @staticmethod
@@ -753,7 +767,7 @@ class Engine:
             view['review_context'] = dict(project_id=state['project_id'], goal=state['goal'],
                 original_request=state['original_request'], constraints=state['constraints'],
                 title=task['title'], acceptance=task['acceptance'],
-                dependencies={t['id']:t['status'] for t in state['tasks'] if t['id'] in task['dependencies']},
+                dependencies=self._review_dependencies(task, state),
                 evidence=self._current_evidence(task, state), decision=decision,
                 review_basis=self.review_basis(task, state),
                 notice='Evidence and the last recorded decision concern this exact artifact. Use status for current acceptance. Read rumbo_state for project-wide history and pending questions.')
@@ -988,7 +1002,7 @@ class Engine:
             return dict(task_id=task['id'], evidence=[dict(common, id=eventid, kind='reviewer_assertion', check_id=args['check_id'], outcome=args['outcome'], detail=args['detail'])])
         if action == 'decide':
             if 'expected_review_basis' in args and args['expected_review_basis'] != self.review_basis(task, state):
-                fail('STALE_REVIEW', 'The review basis changed. Reopen the task and inspect its current evidence and owner decision.')
+                fail('STALE_REVIEW', 'The review basis changed. Reopen the task and inspect its agreement, prerequisite statuses, evidence and owner decision.')
             if args['outcome'] not in ('accepted','rejected'):
                 fail('BAD_INPUT', 'Decision must be accepted or rejected')
             string(args['reason'], 'reason')

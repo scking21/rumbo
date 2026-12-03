@@ -442,6 +442,39 @@ class OwnerPortalTests(unittest.TestCase):
 
 
 class OwnerPreviewBoundaryTests(unittest.TestCase):
+    def test_render_hashes_shared_terms_once_and_keeps_each_inspection_basis(self):
+        from html import unescape
+        with tempfile.TemporaryDirectory() as project:
+            owner = Engine(project, 'owner', 'human')
+            maker = Engine(project, 'maker', 'worker')
+            agreement = contract()
+            agreement['tasks'].append(dict(agreement['tasks'][0], id='notes', title='Notes'))
+            agreement['constraints'] = ['Keep both copies in the reading room. ' * 80]
+            state = owner.execute('create_contract', agreement)
+            portal = OwnerPortal({})
+            session = dict(actor='owner', csrf='fixture')
+
+            def rendered_tokens(state, expected_hashes):
+                with patch.object(Engine, 'review_agreement_digest', wraps=Engine.review_agreement_digest) as digest:
+                    html = unescape(portal._render(state, session))
+                self.assertEqual(digest.call_count, expected_hashes)
+                return re.findall(r'"expected_review_basis": "([0-9a-f]{64})"', html)
+
+            self.assertEqual(rendered_tokens(state, 0), [])
+            for task in agreement['tasks']:
+                current = dict(task_id=task['id'], contract_revision=1)
+                maker.execute('claim_task', dict(current, lease_seconds=60))
+                maker.execute('ingest_artifact', dict(current, filename='proof.csv', content='name,amount'))
+            state = owner.snapshot()
+            expected = []
+            for task in state['tasks']:
+                view = owner.artifact_view(dict(task_id=task['id'], contract_revision=1, artifact_revision=1,
+                                                include_review_context=True))
+                expected.append(view['review_context']['review_basis'])
+            self.assertNotEqual(expected[0], expected[1])
+            self.assertEqual(rendered_tokens(state, 1), expected)
+            self.assertEqual(rendered_tokens(state, 1), expected)
+
     def test_preview_link_uses_recorded_size_without_disabling_decision(self):
         from rumbo.core import MAX_INGEST
         with tempfile.TemporaryDirectory() as tmp:

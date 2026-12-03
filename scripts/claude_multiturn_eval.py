@@ -43,7 +43,9 @@ samples; compare arms over several runs.
 case's current graders, as a run with --grade would, without running any
 session, and rewrites DIR/summary.json; use it after adding or changing a
 grader. Run it from the directory the run started in, since the summary keeps
-case paths as given.
+case paths as given. A missing or inaccessible saved project leaves its
+file-based graders unscored (MISSING). Trace graders can still judge a
+retained transcript from a temporary directory.
 
 --rerun DIR runs the incomplete sessions of an earlier run again, in place and
 with the run's plugin and model, for instance after a usage limit cut a batch
@@ -60,6 +62,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 TOOLS = ["Bash", "Read", "Write", "Edit", "Skill", "Glob", "Grep"]
@@ -291,14 +294,33 @@ def read_session(transcript):
     return blocks, sorted(naming), holds
 
 
+def _project_available(project):
+    """An archive may retain its summary and transcripts after losing the project."""
+    return os.path.isdir(project) and os.access(project, os.R_OK | os.X_OK)
+
+
+def _judge_votes(prompt, judge, cwd):
+    votes = []
+    for _ in range(3):
+        try:
+            # Send long session replies on stdin to avoid the command-line argument limit.
+            done = subprocess.run(["claude", "-p", "--model", judge, "--tools", "", "--output-format", "json"],
+                                  input=prompt, capture_output=True, text=True, timeout=300, cwd=cwd)
+            answer = json.loads(done.stdout)
+        except (subprocess.TimeoutExpired, OSError, ValueError):
+            answer = {"is_error": True}
+        votes.append("ERROR" if answer.get("is_error") else vote_of(answer.get("result")))
+    return votes
+
+
 def grade(case, project, transcript, judge, only=None):
     """Verdict per grader: PASS, FAIL, ERROR (no judge answer), MISSING (no evidence) or SKIPPED (unsupported).
 
     An llm grader whose focus is a file judges that file; any other llm grader
     (focus: trace) judges the assistant's replies. A file_exists grader globs
     its path in the project. An LLM file grader with required: true fails on a
-    missing or blank file. With only, just the graders it names are graded,
-    and their votes join the ones saved earlier.
+    missing or blank file in an available project. With only, just the graders
+    it names are graded, and their votes join the ones saved earlier.
     """
     verdicts, all_votes = {}, {}
     folder = os.path.join(case, "graders")
@@ -317,6 +339,9 @@ def grade(case, project, transcript, judge, only=None):
             if not pattern or not wanted:
                 verdicts[key] = "SKIPPED"
                 continue
+            if not _project_available(project):
+                verdicts[key] = "MISSING"
+                continue
             found = bool(glob.glob(os.path.join(project, pattern.group(1)), recursive=True))
             verdicts[key] = "PASS" if found == (wanted.group(1).lower() == "true") else "FAIL"
             continue
@@ -326,6 +351,9 @@ def grade(case, project, transcript, judge, only=None):
         focus = re.search(r"^focus:\s*\{[^}]*source:\s*file[^}]*path:\s*([^\s},]+)", header, re.M)
         required = focus and re.search(r"^required:\s*true\s*$", header, re.M | re.I)
         if focus:
+            if not _project_available(project):
+                verdicts[key] = "MISSING"
+                continue
             target = os.path.join(project, focus.group(1))
             root, resolved = os.path.realpath(project), os.path.realpath(target)
             if os.path.commonpath((root, resolved)) != root or not os.path.isfile(target):
@@ -345,18 +373,17 @@ def grade(case, project, transcript, judge, only=None):
             verdicts[key] = "FAIL" if required else "MISSING"
             continue
         prompt = "%s\n\n<document>\n%s\n</document>\n\n%s" % (FRONT_MATTER.sub("", text).strip(), document, VERDICT_ASK)
-        votes = []
-        for _ in range(3):
+        if focus or _project_available(project):
+            votes = _judge_votes(prompt, judge, project)
+        else:
+            # The trace prompt contains the replies. Avoid implicitly judging
+            # from the caller's own working directory if the saved project is gone.
             try:
-                # The prompt goes on stdin: a long session's replies would pass
-                # the 128 KB limit on one command-line argument.
-                done = subprocess.run(["claude", "-p", "--model", judge, "--tools", "", "--output-format", "json"],
-                                      input=prompt, capture_output=True, text=True, timeout=300, cwd=project)
-                answer = json.loads(done.stdout)
-            except (subprocess.TimeoutExpired, OSError, ValueError):
-                answer = {"is_error": True}
-            # A judge that failed (a usage limit, say) has no verdict; never count it as FAIL.
-            votes.append("ERROR" if answer.get("is_error") else vote_of(answer.get("result")))
+                with tempfile.TemporaryDirectory() as cwd:
+                    votes = _judge_votes(prompt, judge, cwd)
+            except OSError:
+                verdicts[key] = "ERROR"
+                continue
         verdicts[name[:-3]] = verdict_of(votes)
         all_votes[name[:-3]] = votes
     # Each judge's votes, beside the session, to see how often the judges disagree.

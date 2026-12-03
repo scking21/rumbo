@@ -19,7 +19,7 @@ def run(archive, destination):
         argv=[v.replace('${PLUGIN_ROOT}',str(plugin)) for v in manifest['args']]
         portable=json.loads((plugin/'plugin.json').read_text())
         codex=json.loads((plugin/'.codex-plugin/plugin.json').read_text())
-        assert portable['version']==codex['version']=='0.3.18'
+        assert portable['version']==codex['version']=='0.3.19'
         def task(id):
             return dict(id=id,title='Heading for '+id,acceptance=[dict(id='text',kind='file_contains',value='notes')],dependencies=[])
         contract=dict(project_id='notebook',goal='Prepare notes',original_request='Draft the two headings.',
@@ -70,7 +70,7 @@ def run(archive, destination):
             rows.append(dict(case=case,expected=expected,event_delta=delta,head_before=before[-1]['digest'],head_after=after[-1]['digest']))
         try:
             info=rpc('initialize',dict(protocolVersion='2025-11-25',capabilities={},clientInfo=dict(name='disposable-package-probe',version='1')))['result']
-            assert info['serverInfo']['version']=='0.3.6'
+            assert info['serverInfo']['version']=='0.3.7'
             process.stdin.write(json.dumps(dict(jsonrpc='2.0',method='notifications/initialized'))+'\n');process.stdin.flush()
             tools=rpc('tools/list',{})['result']['tools']; schemas={t['name']:t['inputSchema'] for t in tools}
             assert 'rumbo_submit_review' not in schemas

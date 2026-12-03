@@ -49,3 +49,39 @@ test('board notice follows a new selection and refreshed status without changing
   assert.equal(d.querySelector('#task-detail h2').textContent,'Active output');assert.equal(d.getElementById('filter-notice').hidden,true);assert.equal(d.querySelector('#task-list button').getAttribute('aria-pressed'),'true');
  }finally{dom.window.close();}
 });
+
+test('owner decision history follows the current task state after a reversal and revision change', async () => {
+ const {dom, d, setState} = await boardDOM();
+ try {
+  const next = snapshot();
+  const task = next.tasks[0];
+  task.status = 'rejected';
+  task.artifact = {revision: 1, sha256: 'a'.repeat(64)};
+  const decision = {actor: 'Synthetic owner', contract_revision: 1, artifact_revision: 1, artifact_sha256: task.artifact.sha256};
+  task.decisions = [
+   {...decision, outcome: 'accepted', reason: 'Release the draft.'},
+   {...decision, outcome: 'rejected', reason: 'Hold the draft for corrections.'}
+  ];
+  const refresh = async () => {setState(next); d.getElementById('refresh').click(); await tick();};
+  const section = () => d.querySelector('.decision');
+  const cards = () => Array.from(section().querySelectorAll('div.surface'), card => card.textContent);
+  await refresh();
+  assert.match(cards()[0], /Current decision.*Hold the draft for corrections/);
+  assert.match(cards()[1], /Superseded decision.*Release the draft/);
+  assert.doesNotMatch(section().textContent, /a new owner decision is needed/);
+
+  task.status = 'blocked';
+  await refresh();
+  assert.match(cards()[0], /Not current rejection/);
+  assert.doesNotMatch(section().textContent, /Current decision/);
+
+  task.artifact.revision = 2;
+  task.status = 'produced';
+  await refresh();
+  assert.match(section().textContent, /No owner decision for the current revision/);
+  assert.equal(cards().length, 2);
+  assert.ok(cards().every(card => card.includes('Historical decision')));
+ } finally {
+  dom.window.close();
+ }
+});
