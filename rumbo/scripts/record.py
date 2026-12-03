@@ -1814,8 +1814,9 @@ def _value_tests(check):
     else None. A date's two tests share one reading of the text.
 
     fits_window: start and end as clock times; each segment in minutes, or in hours, or
-    as a range the user wrote ("lunch 12-1pm" is 60; a segment between two of their times
-    that no range joins, a 9:00 start and a 12:00 lunch, is the agent's calculation).
+    as a range the user wrote ("lunch 12-1pm" is 60), or as the span between two of their
+    times that are its edges on the check's timeline when the check has more than one
+    segment (a 9:00 start and a 12:00 lunch make a 180-minute first segment from 09:00).
     before: each date's month and day, and its year when it has one. within_budget: each
     amount as money, or a unit price as money and its quantity as a number (a zero factor
     needs words that make it zero), then total_cap and item_cap as money.
@@ -1839,9 +1840,27 @@ def _value_tests(check):
             value = check[field]
             tests.append(missing(lambda field=field, value=value: f"{field} {value}", "time", value,
                                  lambda source, value=value: _is_time_sourced(value, source)))
+        # Where the user's own times break a window into segments, each segment
+        # between two of them is the user's span: their 9:00 start and 12:00 lunch
+        # make a 180-minute morning. Live sessions on 0.3.48 told the user "the 3- and
+        # 4-hour blocks are my calculation" on turn after turn (0.3.49). One edge must
+        # be a break inside the window: a single segment that fills it is read from
+        # the user's duration words, as before.
+        edges, at = [], parse_time(check["start"])
         for seg in check["segments_min"]:
-            tests.append(missing(lambda seg=seg: f"segments_min {fmt_num(seg)}", "minutes", seg,
-                                 lambda source, seg=seg: _is_minutes_sourced(seg, source)))
+            edges.append(at)
+            at = None if at is None or not isinstance(seg, (int, float)) else at + seg
+        edges.append(at)
+        for index, seg in enumerate(check["segments_min"]):
+            ends = [None if edge is None else "%02d:%02d" % divmod(int(edge) % 1440, 60)
+                    if edge == int(edge) else None for edge in edges[index:index + 2]]
+
+            inner = len(check["segments_min"]) > 1
+
+            def sourced(source, seg=seg, ends=ends, inner=inner):
+                return _is_minutes_sourced(seg, source) or (
+                    inner and None not in ends and all(_is_time_sourced(end, source) for end in ends))
+            tests.append(missing(lambda seg=seg: f"segments_min {fmt_num(seg)}", "minutes", seg, sourced))
 
     elif kind == "before":
         for field in ("first", "second"):
