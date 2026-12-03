@@ -5668,6 +5668,16 @@ def _minutes_phrase(minutes, line):
 CLOCK_END = r"(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?\s*m\b\.?)?"
 TIME_RANGE = _lazy_pattern(r"(?<![\d:.])" + CLOCK_END + r"\s*(?:-|\u2013|\u2014|to|until|till)\s*" + CLOCK_END + r"(?![\d:])",
                         re.IGNORECASE)
+# "Start the panel at 9:30 and end it at 11:00" and "start the lab at 13:30, ending at
+# 16:00" give one thing's range in two clauses, as eval 14's user did: its length is
+# the user's, as "9:30 to 11:00" is. Two times joined by other words (a 9:00 start and
+# a 12:00 lunch) still make the agent's calculation, as the commitments skill says.
+_CLOCK_TEXT = r"\d{1,2}(?::\d{2})?(?:\s*[ap]\.?\s*m\b\.?)?"
+START_END = _lazy_pattern(
+    r"\b(?:start|starts|starting|begin|begins|beginning)\b[^.;!?\n]{0,30}?\b(?:at|from)\s+(?<![\d:.$\u20ac\u00a3])"
+    r"(?P<a>" + _CLOCK_TEXT + r")\s*,?\s*(?:and\s+)?(?:then\s+)?"
+    r"(?:end|ends|ending|finish|finishes|finishing|wraps?\s+up|wrapping\s+up)\s+(?:(?:it|them|that)\s+)?"
+    r"(?:at|by)\s+(?P<b>" + _CLOCK_TEXT + r")(?![\d:])", re.IGNORECASE)
 
 
 # Noon and midnight end ranges as clock times do: "lunch from noon to 1pm" and
@@ -5689,6 +5699,8 @@ def _range_spans(line):
     if ":" not in line and not re.search(r"\d\s*[ap]\.?\s*m", line, re.IGNORECASE):
         return set()
     spans = set()
+    for match in START_END.finditer(line):
+        spans |= _range_spans("%s to %s" % (match.group("a"), match.group("b")))
     for match in TIME_RANGE.finditer(line):
         hour1, minute1, half1, hour2, minute2, half2 = match.groups()
         if not (minute2 or half2):
