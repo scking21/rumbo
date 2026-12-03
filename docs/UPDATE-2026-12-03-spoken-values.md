@@ -17,7 +17,7 @@ A probe asked the source check about 152 ways people write values: amounts, coun
 - "Lunch **from noon to 1pm**" (a 60-minute segment), "**10pm to midnight**"
 - "Doors at **nine am**", "**5 o'clock**", "**9 o'clock in the morning**"
 - "**9h00**", "**1700 hours**"
-- "**September eighteenth**", "**the twenty-first of June**"
+- "**September eighteenth**", "**the twenty-first of June**", "**18.09.2027**", "**18-Sep**", "**2027-9-18**"
 - "**$2.5MM**", "**$2.5 mil**", "**2.5m dollars**", "**50 cents** each", "**$.50** each"
 - "**from 9 until noon**" (a 09:00 start)
 
@@ -37,6 +37,10 @@ A probe asked the source check about 152 ways people write values: amounts, coun
 - **"9h00" and "17h30"**, and four digits with "hours", "hrs" or "h" ("1700 hours", "0900h"), source that 24-hour time. A bare "0900" still sources nothing.
 - **The day of the month in words** sources the date: "September eighteenth", "September the eighteenth", "Sept. eighteenth", "the twenty-first of June", "June twenty first".
   - The month must be its name or its abbreviation with a period. "May" counts only with its capital, so "you may first want to check" and "this could mar the first draft" name no date.
+- **Spreadsheet and European dates**:
+  - "18-Sep" and "18-Sep-2027" source the date. "Sep-18" does not, since a spreadsheet writes September 2018 that way.
+  - "2027-9-18", "2027.09.18" and "2027.9.18" source it.
+  - "18.09.2027" and "18.09.27" source it, as "18/09/2027" already did. As around a slash, the two numbers count in either order. "18.9" with no year is a decimal and sources nothing, and so does a version string such as "v18.09.20".
 - **Money scales**:
   - "MM", "mn" and "mil" are millions, as a bare "M" already was after a currency sign.
   - A currency word after the scale letter counts as the sign: "$2.5MM", "€2.5mn", "$2.5 mil" and "2.5m dollars" are 2,500,000.
@@ -48,7 +52,7 @@ Each change only lets a value count as the user's, or lets a line count as stati
 
 ## Evidence
 
-- **`rumbo/tests/test_spoken_times.py`** has 21 tests, positive and negative, for each reading above, including the reply side. 15 of them fail on 0.3.47; the others are the negative cases, which pass on both versions.
+- **`rumbo/tests/test_spoken_times.py`** has 22 tests, positive and negative, for each reading above, including the reply side. 16 of them fail on 0.3.47; the others are the negative cases, which pass on both versions.
 - **The phrasing probe** now misses 9 of the 152 phrasings, down from 23. The ones left are "at 9", "0900", "doors 9-5", "1:30 long", "1 5 0", "$1 200", "hour-long panel", "half a dollar" and "two and a half million dollars". The first six are ambiguous, and the check should not guess at them.
 - **A differential harness**, kept outside the repository, ran 0.3.47's and 0.3.48's `record.py` side by side. 540 hook and command runs on randomized records built from eval case 14, plus 13,371 cases from the hook-fuzz generators, gave identical exit codes, output and errors. Records that do not use these phrasings behave exactly as before.
 - Hook times on records of 30 KB to 400 KB are within 5% of 0.3.47's.

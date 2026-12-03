@@ -117,6 +117,16 @@ class OrdinalDateTests(unittest.TestCase):
         for date, text in cases:
             self.assertFalse(self.sourced(date, text), (date, text))
 
+    def test_spreadsheet_and_dotted_dates(self):
+        for text in ("18.09.2027", "18.9.2027", "on 18.09.27", "9.18.2027", "18-Sep", "18-Sep-2027",
+                     "2027-9-18", "2027.09.18", "2027.9.18"):
+            self.assertTrue(self.sourced("2027-09-18", text), text)
+        # "Sep-18" is September 2018 in a spreadsheet; "18.9" is a decimal; a version
+        # string is no date.
+        for text in ("Sep-18", "18.9.", "18.9", "costs 18.9 and 2027", "v18.09.20", "118.09.2027",
+                     "18.09.2027.5", "2027-9-180", "2027-9-18Tue", "18.09.2027x", "17-Sep"):
+            self.assertFalse(self.sourced("2027-09-18", text), text)
+
     def test_a_reply_line_that_says_the_day_in_words_names_it(self):
         self.assertTrue(record._says("date", "2027-09-18", "Is the deadline September eighteenth?"))
         self.assertTrue(record._says("date", "2027-06-21", "June twenty-first?"))

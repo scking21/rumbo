@@ -1394,8 +1394,9 @@ def _read_date_sourced(date_str, source_text):
     either order ("March 20", "Mar. 20th", "20 March", "the 20th of March"), by
     "03-20" (also in "2026-03-20T10:00"), by "2026/03/20", or by the two numbers
     around a slash ("3/20" or "20/3": the values are the user's, the reading is
-    the agent's), or by the day in words ("March twentieth", "the twentieth of
-    March"; 0.3.48). A range's two ends count, joined by a dash or by "to",
+    the agent's), by the day in words ("March twentieth", "the twentieth of
+    March"), by "20-Mar", "2026-3-20", "2026.03.20", or by the two numbers around
+    dots before a year ("20.03.2026", "3.20.26"; 0.3.48). A range's two ends count, joined by a dash or by "to",
     "through", "thru", "until" or "till". The year only by the 4-digit year. An
     MM-DD date has no year, so year_sourced is False.
     """
@@ -1432,6 +1433,14 @@ def _read_date_sourced(date_str, source_text):
         rf"(?<![\d/.:-])0?{date.day}/0?{date.month}(?!\d)",
         rf"\b{word_month}\s+(?:the\s+)?{word}\b",
         rf"\b(?:the\s+)?{word}\s+of\s+{word_month}(?![a-z])",
+        # "18-Sep" and "18-Sep-2027", as spreadsheets write a date ("Sep-18" can be
+        # September 2018 there, so it sources nothing); "2027-9-18" and "2027.09.18";
+        # and the two numbers around dots before a year, in either order, as around a
+        # slash: "18.09.2027", "9.18.27" (0.3.48).
+        rf"(?<![\d/.:-]){day}-{month}(?![a-z])",
+        rf"(?<![\d/.:-])\d{{4}}(?:-0?{date.month}-|\.0?{date.month}\.)0?{date.day}(?:(?=[Tt]\d)|(?!\w|[.:-]\d))",
+        rf"(?<![\w/.:-])0?{date.day}\.0?{date.month}\.(?:\d{{4}}|\d{{2}})(?:(?=[Tt]\d)|(?!\w|[.:-]\d))",
+        rf"(?<![\w/.:-])0?{date.month}\.0?{date.day}\.(?:\d{{4}}|\d{{2}})(?:(?=[Tt]\d)|(?!\w|[.:-]\d))",
     ]
     month_day = False
     for index, pattern in enumerate(patterns):
