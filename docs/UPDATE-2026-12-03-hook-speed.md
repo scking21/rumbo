@@ -65,7 +65,7 @@ On the last record, 0.3.46's hooks would have been stopped at 10 seconds. The re
   - A lazy pattern behaves as the compiled one.
 - **A differential harness**, kept outside the repository, ran 0.3.46's and 0.3.47's `record.py` side by side. It required identical exit code, stdout, stderr and raised exception for every command:
   - `show`, `pre-write` twice, Stop twice, `check`, `validate` and `lookup`, run through `main()` on 400 randomized records, transcripts and replies. These were scaled and mutated from eval case 14: statuses, dropped words, changed amounts, times and dates, missing or empty `refs`, replacements, negations, typographic quotes and new messages.
-  - About 100,000 cases from the existing hook-fuzz generators, malformed and valid records alike, over more than an hour.
+  - 235,936 cases from the existing hook-fuzz generators, malformed and valid records alike, against the released 0.3.47 code over 80 minutes. Before that, 276,754 cases ran against an earlier snapshot of it.
   - 10,000 function-level comparisons of `_quote_in`, `unverified_quotes`, `unsourced_values`, `_unsourced`, `record_problems`, `open_problem_lines`, `_stated` and `record_behind_line`, with and without the memo.
 
   None differed.
