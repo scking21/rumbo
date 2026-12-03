@@ -53,6 +53,10 @@ A probe asked the source check about 152 ways people write values: amounts, coun
 
 Each change only lets a value count as the user's, or lets a line count as stating it. None adds a problem the gate did not report before. The risk is the other way: a word read as the wrong value could hide a value the agent made up. The negative cases above keep the common words that name nothing from sourcing anything.
 
+## Also: hooks skip argparse
+
+Each hook call imported argparse and built the parser for all eight commands, which took about 5 ms. `record.py` now reads the exact command line the hook scripts pass (`show`, `pre-write` or `stop-gate`, then `--record PATH`) itself, into the same arguments. Any other command line, including one argparse would refuse, goes through argparse as before. `rumbo/tests/test_hook_startup.py` checks that both readings give the same arguments for each hook command. It also checks that any other form falls back to argparse, and that a hook call never imports argparse. A prompt in a project with no record went from about 30 ms to about 26 ms.
+
 ## Evidence
 
 - **`rumbo/tests/test_spoken_times.py`** has 26 tests, positive and negative, for each reading above, including the reply side. 20 of them fail on 0.3.47; the others are the negative cases, which pass on both versions. One of the 20 checks that the reply-side reader returns False for a value that is not a clock time or date, such as "²:00". 0.3.47 raised on that value whenever the line lacked its minutes. Validation rejects such a record before the gate reads replies, so this is only a guard.
