@@ -1203,9 +1203,23 @@ def _sourced_spans(source_text):
 HOUR_WORDS = {word: hour for hour, word in enumerate(
     "one two three four five six seven eight nine ten eleven twelve".split(), 1)}
 SPOKEN_HOUR = _lazy_pattern(
-    r"(?:\b(" + "|".join(HOUR_WORDS) + r")|(?<![0-9:.$\u20ac\u00a3])([0-9]{1,2}))[^\S\n]*-?[^\S\n]*"
+    r"(?:\b(" + "|".join(HOUR_WORDS) + r")|(?<![0-9:.$\u20ac\u00a3])([0-9]{1,2})(?![0-9]))[^\S\n]*-?[^\S\n]*"
     r"(?:(o['\u2019]?[^\S\n]*clock\b)[^\S\n]*)?(?:([AaPp])\.?[^\S\n]*[Mm]\b)?", re.IGNORECASE)
 SPOKEN_HOUR_NAMES = {hour: word for word, hour in HOUR_WORDS.items()}
+_HOUR = r"(" + "|".join(HOUR_WORDS) + r"|(?<![0-9:.$\u20ac\u00a3])[0-9]{1,2}(?![0-9:.]))"
+_MERIDIEM = r"(?:[^\S\n]*([AaPp])\.?[^\S\n]*[Mm]\b\.?)?"
+# "half past nine", "a quarter past 9", "quarter to ten am" (0.3.48).
+SPOKEN_PAST = _lazy_pattern(r"\b(half|quarter)[^\S\n]+(past|after|to|before|til|till)[^\S\n]+" + _HOUR + r"\b" + _MERIDIEM,
+                            re.IGNORECASE)
+# "nine thirty am", "nine-fifteen p.m.", "ten oh five in the morning": an hour word and
+# its minutes in words, with am, pm or the half of the day after them (0.3.48).
+_MINUTE_UNITS = "one two three four five six seven eight nine".split()
+_MINUTE_TEENS = "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_MINUTE_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}
+SPOKEN_MINUTES = _lazy_pattern(
+    r"\b(" + "|".join(HOUR_WORDS) + r")[^\S\n]*[-\s][^\S\n]*(?:(o|oh)[^\S\n]*[-\s][^\S\n]*(" + "|".join(_MINUTE_UNITS)
+    + r")|(" + "|".join(_MINUTE_TEENS) + r")|(" + "|".join(_MINUTE_TENS) + r")(?:[^\S\n]*[-\s][^\S\n]*("
+    + "|".join(_MINUTE_UNITS) + r"))?)\b" + _MERIDIEM, re.IGNORECASE)
 # What says the half of the day after "o'clock": the morning, or the afternoon,
 # evening or night.
 SPOKEN_HALF = _lazy_pattern(r"[^\S\n]*(?:(in[^\S\n]+the[^\S\n]+morning)|(?:in[^\S\n]+the[^\S\n]+"
@@ -1273,6 +1287,18 @@ HOUR_MERIDIEM = _lazy_pattern(r"(?<![0-9:.$])([0-9]{1,2})\s*([AaPp])\.?\s*[Mm]\b
 _SOURCED_TIMES = {}
 
 
+def _spoken_time(hour, minute, meridiem, after):
+    """The times an hour from 1 to 12 said in words names: in the half of the day its am or
+    pm or the words after it (a SPOKEN_HALF match) name, else in either half. Twelve, whose
+    half the words say less plainly ("twelve at night"), is either half unless am or pm says."""
+    if not meridiem and after and hour != 12:
+        meridiem = "a" if after.group(1) else "p"
+    if meridiem:
+        return {(hour % 12 + (12 if meridiem in ("p", "P") else 0), minute)}
+    # As a bare time, either half of the day: the hour is the user's, the half the agent's reading.
+    return {(hour % 12, minute), (hour % 12 + 12, minute)}
+
+
 def _sourced_times(source_text):
     """The (hour, minute) times source_text states, read as _is_time_sourced reads them."""
     found = _SOURCED_TIMES.get(source_text)
@@ -1317,20 +1343,42 @@ def _sourced_times(source_text):
         for pattern in (H_TIME, MILITARY_TIME):
             times.update((int(match.group(1)), int(match.group(2))) for match in pattern.finditer(source_text))
     # "nine am", "9 o'clock", "five o'clock in the afternoon" (0.3.48).
+    # "9 in the morning" and "three in the afternoon" too: the half of the day makes the
+    # number an hour.
     for match in SPOKEN_HOUR.finditer(source_text):
         word, digits, oclock, meridiem = match.group(1), match.group(2), match.group(3), match.group(4)
         hour = HOUR_WORDS[word.lower()] if word else int(digits)
-        if not 1 <= hour <= 12 or not (oclock or (word and meridiem)):
+        after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())
+        if not 1 <= hour <= 12 or not (oclock or after or (word and meridiem)):
             continue
-        if not meridiem:
-            after = SPOKEN_HALF.match(source_text, match.end())
-            if after:
-                meridiem = "a" if after.group(1) else "p"
-        if meridiem:
-            times.add((hour % 12 + (12 if meridiem in ("p", "P") else 0), 0))
+        times.update(_spoken_time(hour, 0, meridiem, after))
+    if "half" in lowered or "quarter" in lowered:
+        for match in SPOKEN_PAST.finditer(source_text):
+            part, direction, hour_text, meridiem = match.groups()
+            hour = HOUR_WORDS.get(hour_text.lower()) or int(hour_text)
+            if not 1 <= hour <= 12:
+                continue
+            minute = 30 if part.lower() == "half" else 15
+            if direction.lower() in ("to", "before", "til", "till"):
+                if part.lower() == "half":
+                    continue
+                hour, minute = hour - 1 or 12, 45
+            after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())
+            times.update(_spoken_time(hour, minute, meridiem, after))
+    for match in SPOKEN_MINUTES.finditer(source_text):
+        hour = HOUR_WORDS[match.group(1).lower()]
+        meridiem = match.group(7)
+        after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())
+        if not (meridiem or after):
+            continue
+        if match.group(3):
+            minute = _MINUTE_UNITS.index(match.group(3).lower()) + 1
+        elif match.group(4):
+            minute = _MINUTE_TEENS.index(match.group(4).lower()) + 10
         else:
-            # As a bare time, either half of the day: the hour is the user's, the half the agent's reading.
-            times.update({(hour % 12, 0), (hour % 12 + 12, 0)} if hour != 12 else {(12, 0), (0, 0)})
+            minute = _MINUTE_TENS[match.group(5).lower()] + (
+                _MINUTE_UNITS.index(match.group(6).lower()) + 1 if match.group(6) else 0)
+        times.update(_spoken_time(hour, minute, meridiem, after))
     found = frozenset(times)
     _keep(_SOURCED_TIMES, source_text, found, len(source_text))
     return found
@@ -5687,6 +5735,17 @@ def _range_spans(line):
     return spans
 
 
+def _says_time_in_words(value, line):
+    """Whether line has a word a time in words would need: value's hour word, "half" or "quarter"."""
+    lowered = line.lower()
+    return SPOKEN_HOUR_NAMES[parse_time(value) // 60 % 12 or 12] in lowered or "half" in lowered or "quarter" in lowered
+
+
+def _says_day_in_words(value, line):
+    """Whether line has the last word of value's day of the month in words ("eighteenth")."""
+    return ORDINAL_DAY_WORDS[parse_date(value).day].split("-")[-1] in line.lower()
+
+
 def _says(reading, value, line):
     """True when line states value, read the way the source check reads the user's words.
 
@@ -5694,17 +5753,23 @@ def _says(reading, value, line):
     minutes of a time, the day of a date), so most lines cost a substring test.
     """
     if reading == "time":
+        # A value that is no clock time is said by no line, and int() cannot read every
+        # digit validation lets through ("²").
+        if parse_time(value) is None:
+            return False
         hours, minutes = value.split(":")
         # A whole hour can be stated without its minutes: "9am", "noon", or the start
-        # of a range in either clock ("2-4pm", "14-16:30").
+        # of a range in either clock ("2-4pm", "14-16:30"). A time in words names its
+        # hour, or says "half" or "quarter" ("quarter to ten"; 0.3.48).
         if ":" + minutes not in line and "." + minutes not in line and not (minutes == "00" and (
                 str(int(hours) % 12 or 12) in line or str(int(hours)) in line
-                or re.search(r"noon|mid-?day|midnight", line, re.IGNORECASE)
-                or SPOKEN_HOUR_NAMES[int(hours) % 12 or 12] in line.lower())):
+                or re.search(r"noon|mid-?day|midnight", line, re.IGNORECASE))) and not _says_time_in_words(value, line):
             return False
         return _is_time_sourced(value, line)
     if reading == "date":
-        return ((str(int(value[-2:])) in line or ORDINAL_DAY_WORDS[int(value[-2:])].split("-")[-1] in line.lower())
+        if parse_date(value) is None:
+            return False
+        return ((str(int(value[-2:])) in line or _says_day_in_words(value, line))
                 and _is_date_sourced(value, line)[0])
     if reading == "year":
         return re.search(r"(?<!\d)%s(?!\d)" % re.escape(value), line) is not None

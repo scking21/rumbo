@@ -81,6 +81,36 @@ class SpokenHourTests(unittest.TestCase):
             self.assertFalse(found & {(9, 0), (21, 0), (3, 0), (15, 0), (1, 0), (13, 0), (10, 0), (22, 0)},
                              (text, found))
 
+    def test_an_hour_with_its_half_of_the_day(self):
+        cases = {"9 in the morning": (9, 0), "9 at night": (21, 0), "8 in the evening": (20, 0),
+                 "3 in the afternoon": (15, 0), "nine in the morning": (9, 0)}
+        for text, value in cases.items():
+            self.assertIn(value, times(text), text)
+        for text, value in (("9 at night", (9, 0)), ("100 in the morning", (10, 0)), ("$9 in the morning", (9, 0)),
+                            ("15 in the afternoon", (15, 0)), ("9:30 in the morning", (9, 0))):
+            self.assertNotIn(value, times(text), text)
+        # Twelve's half is not plain from the words: either.
+        self.assertTrue({(0, 0), (12, 0)} <= times("twelve at night"))
+
+    def test_half_past_and_quarter_to(self):
+        cases = {"half past nine": {(9, 30), (21, 30)}, "a quarter past 9": {(9, 15), (21, 15)},
+                 "quarter to ten": {(9, 45), (21, 45)}, "quarter to 12": {(11, 45), (23, 45)},
+                 "quarter to twelve am": {(11, 45)}, "half past two in the afternoon": {(14, 30)}}
+        for text, values in cases.items():
+            self.assertTrue(values <= times(text), (text, times(text)))
+        self.assertNotIn((21, 30), times("half past nine in the morning"))
+        self.assertNotIn((21, 45), times("quarter to ten in the morning"))
+        self.assertFalse(times("half to nine"))
+
+    def test_minutes_in_words_with_their_half(self):
+        cases = {"nine thirty am": (9, 30), "nine-thirty a.m.": (9, 30), "nine fifteen pm": (21, 15),
+                 "ten oh five in the morning": (10, 5), "seven forty-five in the evening": (19, 45)}
+        for text, value in cases.items():
+            self.assertIn(value, times(text), text)
+        # Without am, pm or the half of the day, "nine thirty" may be a count.
+        for text in ("nine thirty", "nine thirty people"):
+            self.assertFalse(times(text), text)
+
     def test_a_check_start_said_in_words_is_sourced(self):
         doc = {"version": 1, "objective": {"text": "Plan", "quote": "Plan the day."},
                "items": [{"id": "I1", "text": "doors", "quote": "Doors open at nine am, wrap by five pm.",
@@ -93,6 +123,15 @@ class SpokenHourTests(unittest.TestCase):
     def test_a_reply_line_that_says_the_hour_in_words_names_it(self):
         self.assertTrue(record._says("time", "09:00", "I assumed doors at nine am?"))
         self.assertFalse(record._says("time", "09:00", "I assumed doors at ten am?"))
+        self.assertTrue(record._says("time", "09:30", "Doors at half past nine am?"))
+        self.assertTrue(record._says("time", "09:45", "Start at quarter to ten am?"))
+
+    def test_a_value_that_is_no_time_or_date_is_said_by_no_line(self):
+        # int() cannot read "²", which validation's digits include; 0.3.47 raised here.
+        for line in ("Starts noon", "half past", "Starts 12:00"):
+            self.assertFalse(record._says("time", "²:00", line), line)
+        self.assertFalse(record._says("date", "2027-02-30", "February thirtieth"))
+        self.assertFalse(record._says("date", "09-45", "September 45"))
 
 
 class OrdinalDateTests(unittest.TestCase):
