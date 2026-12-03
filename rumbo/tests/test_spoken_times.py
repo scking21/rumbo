@@ -47,6 +47,12 @@ class ClockWordRangeTests(unittest.TestCase):
         for text in ("after noon we eat", "noon", "see you at midnight"):
             self.assertEqual(record._range_spans(text), set(), text)
 
+    def test_a_bare_hour_before_noon_or_midnight_starts_a_range(self):
+        self.assertIn((9, 0), times("from 9 until noon"))
+        self.assertNotIn((21, 0), times("from 9 until noon"))
+        self.assertIn((21, 0), times("9 to midnight"))
+        self.assertNotIn((9, 0), times("9 to midnight"))
+
     def test_a_source_range_to_noon_sources_its_minutes(self):
         self.assertTrue(record._is_minutes_sourced(60, "Lunch runs from noon to 1pm."))
 
@@ -141,6 +147,12 @@ class MoneyScaleTests(unittest.TestCase):
         for text, values in (("5m of cable", [5.0]), ("5 mil plastic", [5.0]), ("2.5M users", [2.5]),
                              ("5mm screws for $3", [3.0, 5.0]), ("$4 military", [4.0])):
             self.assertEqual(self.money(text), values, text)
+
+    def test_a_point_after_the_sign_is_a_fraction_of_one(self):
+        self.assertEqual(self.money("$.50 each"), [0.5])
+        self.assertEqual(self.money("It is $.50."), [0.5])
+        for text in ("-$.50", "$.5M", "$.50.5", "x$.5"):
+            self.assertNotIn(0.5, self.money(text), text)
 
     def test_cents_are_also_hundredths_of_a_dollar(self):
         self.assertEqual(self.money("50 cents each"), [0.5, 50.0])
