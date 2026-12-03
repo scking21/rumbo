@@ -335,6 +335,8 @@ SCALE_SUFFIX = _lazy_pattern(r"(?:\s*(thousand|million|billion)\b|([kK])\b|(mm|m
 SCALE_FACTORS = {"k": 1000, "m": 10 ** 6, "mm": 10 ** 6, "mn": 10 ** 6, "mil": 10 ** 6, "bn": 10 ** 9}
 # A currency word after a scale letter makes it money as a sign before does: "2.5m dollars".
 CURRENCY_WORD_AFTER = _lazy_pattern(r"[^\S\n]*(?:dollars?|euros?|pounds?|bucks)\b", re.IGNORECASE)
+# A currency sign before a decimal point with no whole part: "$.50".
+CURRENCY_POINT = _lazy_pattern(r"(?<![-\u2212\w])[$\u20ac\u00a3][^\S\n]*\.([0-9]+)(?![0-9]|\.[0-9]|[eE][-+]?[0-9])")
 # "50 cents" is also $0.50, as a budget in dollars writes it (0.3.48).
 CENTS_AFTER = _lazy_pattern(r"[^\S\n]*(?:cents?|\u00a2)(?![A-Za-z])", re.IGNORECASE)
 
@@ -840,6 +842,12 @@ def _read_numbers(source_text, excluded_unit=None):
         yield value
         if not currency and not scaled and CENTS_AFTER.match(no_commas, match.end()):
             yield value / 100
+    # "$.50" is 0.5 (0.3.48). A sign before it, or a scale after it ("$.5M"), and the
+    # amount is left to be read another way.
+    if "." in no_commas:
+        for match in CURRENCY_POINT.finditer(no_commas):
+            if not SCALE_SUFFIX.match(no_commas, match.end()):
+                yield decimal.Decimal("0." + match.group(1))
     # Spelled numbers: "twelve", "four hundred fifty dollars", "five thousand".
     for start, end, value in _word_numbers(source_text):
         if value is None:
@@ -1290,7 +1298,11 @@ def _sourced_times(source_text):
         hour, minute = int(match.group(1)), int(match.group(2))
         if 1 <= hour <= 12 and minute <= 59:
             times.add((hour % 12 + (12 if match.group(3) in ("p", "P") else 0), minute))
-    for starts in _range_starts(source_text):
+    # A range that ends at noon or midnight starts as one that ends at 12:00pm or 12:00am:
+    # "from 9 until noon" starts at 09:00 (0.3.48).
+    lowered = source_text.lower()
+    clock_words = "noon" in lowered or "midday" in lowered or "mid-day" in lowered or "midnight" in lowered
+    for starts in _range_starts(_clock_words(source_text) if clock_words else source_text):
         times.update((hour, 0) for hour in starts)
     # "9am", "9 p.m.": an hour with a meridiem and no minutes.
     for match in HOUR_MERIDIEM.finditer(source_text):

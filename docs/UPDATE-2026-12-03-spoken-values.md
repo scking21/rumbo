@@ -18,7 +18,8 @@ A probe asked the source check about 152 ways people write values: amounts, coun
 - "Doors at **nine am**", "**5 o'clock**", "**9 o'clock in the morning**"
 - "**9h00**", "**1700 hours**"
 - "**September eighteenth**", "**the twenty-first of June**"
-- "**$2.5MM**", "**$2.5 mil**", "**2.5m dollars**", "**50 cents** each"
+- "**$2.5MM**", "**$2.5 mil**", "**2.5m dollars**", "**50 cents** each", "**$.50** each"
+- "**from 9 until noon**" (a 09:00 start)
 
 ## What changed
 
@@ -28,7 +29,7 @@ A probe asked the source check about 152 ways people write values: amounts, coun
   - "9:00 - noon" spans 180;
   - "10pm to midnight" spans 120.
 
-  This applies to the user's words and to a reply's lines. "After noon" spans nothing.
+  This applies to the user's words and to a reply's lines. "After noon" spans nothing. A bare hour that starts such a range is a time, as one that starts "9-11am" is: "from 9 until noon" starts at 09:00, "9 to midnight" at 21:00.
 - **Hours in words or with "o'clock"** source the hour:
   - An hour word sources its hour when am or pm follows it: "nine am" is 09:00, "twelve p.m." is 12:00.
   - With "o'clock", a word or a digit sources the hour in the half of the day the words after it name: "in the morning", "in the afternoon", "in the evening", "at night" or "tonight". With none named, it sources both halves, since the hour is the user's and the half is the agent's reading.
@@ -40,15 +41,15 @@ A probe asked the source check about 152 ways people write values: amounts, coun
   - "MM", "mn" and "mil" are millions, as a bare "M" already was after a currency sign.
   - A currency word after the scale letter counts as the sign: "$2.5MM", "€2.5mn", "$2.5 mil" and "2.5m dollars" are 2,500,000.
   - "5m of cable", "5 mil plastic" and "2.5M users" stay numbers.
-- **Cents**: "50 cents" with no currency sign also sources $0.50, as well as 50.
+- **Cents**: "50 cents" with no currency sign also sources $0.50, as well as 50. "$.50" sources 0.5. With a minus before it ("-$.50") or a scale after it ("$.5M"), it sources nothing.
 - **A reply line names the same values** when the gate decides whether a reply has stated a problem. "Did you mean doors at nine am?" names 09:00, and "Is the deadline September eighteenth?" names 09-18. So the turn ends once the reply asks the user, even when the reply writes the value in words.
 
 Each change only lets a value count as the user's, or lets a line count as stating it. None adds a problem the gate did not report before. The risk is the other way: a word read as the wrong value could hide a value the agent made up. The negative cases above keep the common words that name nothing from sourcing anything.
 
 ## Evidence
 
-- **`rumbo/tests/test_spoken_times.py`** has 19 tests, positive and negative, for each reading above, including the reply side. 13 of them fail on 0.3.47; the others are the negative cases, which pass on both versions.
-- **The phrasing probe** now misses 11 of the 152 phrasings, down from 23. The ones left are "at 9", "0900", "doors 9-5", "from 9 until noon", "1:30 long", "1 5 0", "$1 200", "hour-long panel", "$.50", "half a dollar" and "two and a half million dollars". The first six are ambiguous, and the check should not guess at them.
+- **`rumbo/tests/test_spoken_times.py`** has 21 tests, positive and negative, for each reading above, including the reply side. 15 of them fail on 0.3.47; the others are the negative cases, which pass on both versions.
+- **The phrasing probe** now misses 9 of the 152 phrasings, down from 23. The ones left are "at 9", "0900", "doors 9-5", "1:30 long", "1 5 0", "$1 200", "hour-long panel", "half a dollar" and "two and a half million dollars". The first six are ambiguous, and the check should not guess at them.
 - **A differential harness**, kept outside the repository, ran 0.3.47's and 0.3.48's `record.py` side by side. 540 hook and command runs on randomized records built from eval case 14, plus 13,371 cases from the hook-fuzz generators, gave identical exit codes, output and errors. Records that do not use these phrasings behave exactly as before.
 - Hook times on records of 30 KB to 400 KB are within 5% of 0.3.47's.
 - The whole adapter suite (639 tests) and the repository suite (557 tests) pass.
