@@ -195,10 +195,35 @@ class StartupTests(unittest.TestCase):
     def test_importing_the_module_does_not_load_unused_libraries(self):
         out = subprocess.run([sys.executable, "-c", (
             "import sys; sys.path.insert(0, %r); import record; "
-            "print(' '.join(m for m in ('pathlib', 'tempfile', 'urllib.parse') if m in sys.modules))") % SCRIPTS],
+            "print(' '.join(m for m in ('pathlib', 'tempfile', 'urllib.parse', 'argparse') if m in sys.modules))") % SCRIPTS],
             text=True, capture_output=True, timeout=30)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(out.stdout.strip(), "")
+
+
+class HookArgumentTests(unittest.TestCase):
+    """A hook's own command line is read without argparse (0.3.48), to the same arguments."""
+
+    def test_the_hook_command_lines_parse_as_argparse_parses_them(self):
+        for command in record.HOOK_DEFAULTS:
+            argv = [command, "--record", "/project/.rumbo/record.json"]
+            self.assertEqual(vars(record._hook_args(argv)), vars(record.build_parser().parse_args(argv)), command)
+
+    def test_any_other_command_line_goes_to_argparse(self):
+        for argv in (["show", "--record=/x"], ["show", "--record", "-x"], ["show", "--record", ""],
+                     ["show", "--max-chars", "5", "--record", "/x"], ["check", "--record", "/x"],
+                     ["--record", "/x", "show"], ["show", "--rec", "/x"], ["show", "--record", "/x", "extra"], []):
+            self.assertIsNone(record._hook_args(argv), argv)
+
+    def test_a_hook_call_does_not_import_argparse(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code = ("import io, sys; sys.path.insert(0, %r); import record; sys.stdin = io.StringIO('{}'); "
+                    "record.main(['show', '--record', %r]); sys.stdout = sys.__stdout__; "
+                    "print('ARGPARSE' if 'argparse' in sys.modules else 'NONE')") % (SCRIPTS, os.path.join(tmp, "record.json"))
+            out = subprocess.run([sys.executable, "-c", code], text=True, capture_output=True, timeout=30,
+                                 env=dict(os.environ, RUMBO_STATE_DIR=os.path.join(tmp, "state")))
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertEqual(out.stdout.strip().splitlines()[-1], "NONE")
 
 
 if __name__ == "__main__":

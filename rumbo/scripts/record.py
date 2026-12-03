@@ -5,7 +5,6 @@ Subcommands: validate, check, show, lookup, handoff, init, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
-import argparse
 import bisect
 import csv
 import io
@@ -6202,6 +6201,8 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
 
 
 def build_parser():
+    import argparse
+
     parser = argparse.ArgumentParser(
         prog="record.py", description="rumbo record tool"
     )
@@ -6273,9 +6274,38 @@ def build_parser():
     return parser
 
 
+# The arguments each hook script's command line parses to, beyond --record (0.3.48).
+HOOK_DEFAULTS = {"show": {"max_chars": 1500}, "stop-gate": {}, "pre-write": {}}
+
+
+class _HookArgs:
+    """The parsed arguments of a hook's command line, as build_parser() gives them."""
+
+    def __init__(self, command, record):
+        self.record = record
+        self.command = command
+        for name, value in HOOK_DEFAULTS[command].items():
+            setattr(self, name, value)
+
+
+def _hook_args(argv):
+    """The arguments for the command line a hook script runs ("show --record PATH"), or None.
+
+    Every prompt, write and stop runs one of these. Importing argparse and building
+    the parser for all eight commands took about 5 ms of each call, so this exact form
+    is read directly; any other form, including one argparse would refuse, goes to
+    build_parser() as before.
+    """
+    if (len(argv) == 3 and argv[0] in HOOK_DEFAULTS and argv[1] == "--record"
+            and isinstance(argv[2], str) and argv[2] and not argv[2].startswith("-")):
+        return _HookArgs(argv[0], argv[2])
+    return None
+
+
 def main(argv=None):
-    parser = build_parser()
-    args = parser.parse_args(argv)
+    args = _hook_args(list(sys.argv[1:] if argv is None else argv))
+    if args is None:
+        args = build_parser().parse_args(argv)
     handlers = {
         "validate": cmd_validate,
         "check": cmd_check,
