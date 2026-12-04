@@ -488,6 +488,27 @@ class RunnerTests(unittest.TestCase):
                          "[reply in turn 1]\nFirst.\n\n[reply in turn 2]\nSecond.")
         self.assertEqual(claude_multiturn_eval.replies(transcript, {2}), "[reply in turn 2]\nSecond.")
 
+    def test_a_background_task_notice_is_not_a_turn(self):
+        # Live: Haiku ran a shell command in the background, and its completion
+        # notice in the transcript failed the check of the original prompts.
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import claude_multiturn_eval
+        transcript = os.path.join(self.tmp.name, "background.jsonl")
+        entries = [
+            {"type": "user", "message": {"role": "user", "content": "Plan the offsite."}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "First."}]}},
+            {"type": "user", "message": {"role": "user", "content":
+                "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n</task-notification>"}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Done."}]}},
+            {"type": "user", "message": {"role": "user", "content": "Write plan.md."}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Second."}]}},
+        ]
+        with open(transcript, "w", encoding="utf-8") as handle:
+            for entry in entries:
+                handle.write(json.dumps(entry) + "\n")
+        self.assertEqual(claude_multiturn_eval._original_turns(transcript), ["Plan the offsite.", "Write plan.md."])
+        self.assertEqual(claude_multiturn_eval.replies(transcript, {2}), "[reply in turn 2]\nSecond.")
+
     def test_regrade_takes_only_the_run_directory(self):
         for args in (["--regrade", self.out, self.case], ["--regrade", self.out, "--out", self.out]):
             done = self.runner(*args)
