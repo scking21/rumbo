@@ -3183,8 +3183,22 @@ CONFLICT_ACTIONS = {
 OWN_AMOUNTS_ACTION = ("if one of them is a cost you worked out from the user's prices, record it as a price per "
                       "unit and check again; otherwise tell the user the plan is within their budget on their "
                       "figures, then what your own amounts would add, and do not call it over budget")
-ASSUMPTION_ACTION = "ask the user, or tell them plainly it is your assumption; never change a value to pass"
+# 0.3.49: Anthropic's guidance is to make routine judgment calls and to ask only
+# what only the user can settle. Through 0.3.48 this line and CONFLICT_TAIL told
+# the agent to ask, and live haiku sessions on eval 14 asked the user to confirm
+# their own values and the agent's estimates 25 to 44 times in 83 turns.
+ASSUMPTION_ACTION = ("tell the user plainly it is your assumption and carry on; ask only if their answer would "
+                     "change the plan and only they can give it; never change a value to pass")
 OPEN_HEADER = "Open problems (resolve each in your answer or tell the user before finishing, in their terms rather than the record's ids):"
+# Printed after the record on every prompt in a session with a record, outside the
+# data wrapper. The skill is read once, near the start: in live haiku sessions of
+# eval 14 no variant session loaded it again after the user came back, and its
+# guidance on asking did not reach the replies there (0.3.49).
+ASK_NOTE = ("rumbo: ask the user only what only they can settle: a conflict between their values, a choice "
+            "they have not made, or a missing value that changes the plan; each question costs them a turn. "
+            "Say plainly which values are your assumptions or calculations and carry on, and never ask them to "
+            "confirm a value they gave. When they decide something, bring the record and the files you wrote "
+            "in line with it without asking first.")
 COMPACT_NOTE = ("After context compaction, check each decision against its recorded wording and any later user correction.")
 PRE_WRITE_INTRO = ("rumbo: before this write, the decision record still has open problems. "
                    "Keep them out of what you write, or say them plainly to the user.")
@@ -4986,6 +5000,7 @@ def cmd_show(args):
     print(RECORD_BEGIN)
     print(text)
     print(RECORD_END)
+    print(ASK_NOTE)
     return 0
 
 
@@ -5615,9 +5630,10 @@ BROKEN_TAIL = ("Fix the record with record.py validate before finishing; "
 # 9:00 to 12:00 morning matched what the user had in mind.
 CONFLICT_TAIL = ("Before finishing, resolve each conflict in your answer or state it "
                  "plainly to the user, naming its values on one line; say which values "
-                 "are your assumptions and ask the user to confirm them, and call a value "
+                 "are your assumptions, and ask about one only if the user's answer would "
+                 "change the plan, since each question costs them a turn; call a value "
                  "you worked out from the user's own values your calculation, saying from "
-                 "which, without asking them to confirm it; describe each in "
+                 "which, and never ask them to confirm a value they gave; describe each in "
                  "the user's terms, never by the record's ids, which they never see; do not "
                  "delete or weaken a check to pass; then update the record.")
 STATE_UNAVAILABLE = ("rumbo: STATE_UNAVAILABLE: the block counter could not be saved, so this "
@@ -5959,6 +5975,15 @@ def _stated(record, reply, told=None):
             continue
         counts = _told_counts(told, record, check)
         if not counts:
+            continue
+        # 0.3.49: an assumption told in full earlier this session, with the same
+        # values, is disclosed; the user has it. Through 0.3.48 every later reply
+        # still had to name it, and live sessions repeated "my headcounts: 130
+        # attendees, 12 volunteers" on eleven turns running, or spent the
+        # session's blocks on it. A conflict must still be stated again.
+        labels = [label for label, _reading, _value, _totals in unsourced]
+        if not ways and labels and all(labels.count(label) <= counts.get(label, 0) for label in set(labels)):
+            stated.add(check["id"])
             continue
         # A conflict told in full before is still stated by a line that names
         # one of its values with an overrun word or "still" ("the 9:45 start
