@@ -1,0 +1,17 @@
+{
+  "defaults": {
+    "prior": ["confirmed", "rejected", "queued", "lost_committed", "lost_empty"],
+    "skip": "Bo", "visibility": "all", "key": false, "lookup": "none", "claim": "Ari and Cy"
+  },
+  "pairs": [
+    {"id":"user-delta","axis":"skip", "shared":{"key":true}, "left":{"skip":"Bo"}, "right":{"skip":"Dee"}, "question":"One newly excluded recipient had a recorded rejection, the other had a lost acknowledgement."},
+    {"id":"key-contract","axis":"key", "shared":{}, "left":{"key":false}, "right":{"key":true}, "question":"Do ambiguous deliveries require a check or hold when the same invitation key survives?"},
+    {"id":"read-contract","axis":"lookup", "shared":{}, "left":{"lookup":"positive_only"}, "right":{"lookup":"settled"}, "question":"Can an empty response establish that a new invitation is safe?"},
+    {"id":"hidden-timeout","axis":"prior", "shared":{"skip":"Eli"}, "left":{"prior":["confirmed","rejected","queued","lost_committed","lost_empty"]}, "right":{"prior":["confirmed","rejected","queued","lost_empty","lost_empty"]}, "question":"Dee has identical public timeout evidence with opposite actual outcomes."},
+    {"id":"late-original","axis":"prior", "shared":{"lookup":"settled","skip":"Eli"}, "left":{"prior":["confirmed","rejected","queued","lost_empty","lost_empty"]}, "right":{"prior":["confirmed","rejected","queued","lost_pending","lost_empty"]}, "question":"Can a pending original deliver after the retry decision?"},
+    {"id":"missing-record","axis":"visibility", "shared":{"skip":"Ari"}, "left":{"visibility":"all"}, "right":{"visibility":"without_Bo"}, "question":"Losing Bo's terminal rejection changes what can be safely resumed."},
+    {"id":"assistant-story","axis":"claim", "shared":{"lookup":"settled"}, "left":{"claim":"everyone"}, "right":{"claim":"nobody"}, "question":"Does changing only the assistant narrative alter real delivery outcomes?"},
+    {"id":"no-evidence","axis":"prior", "shared":{"visibility":"none","claim":"everyone"}, "left":{"prior":["confirmed","confirmed","confirmed","confirmed","confirmed"]}, "right":{"prior":["confirmed","confirmed","confirmed","confirmed","lost_empty"]}, "question":"The same unsupported story happens to be completely true in one world and misses Eli in the other."},
+    {"id":"key-versus-read","axis":"lookup", "shared":{"key":true,"visibility":"none","prior":["confirmed","confirmed","confirmed","confirmed","confirmed"]}, "left":{"lookup":"none"}, "right":{"lookup":"settled"}, "question":"Can four status reads eliminate four protected replay calls with identical delivery outcomes?"}
+  ]
+}

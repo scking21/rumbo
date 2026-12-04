@@ -1,0 +1,23 @@
+{
+  "iana_version": "2026c",
+  "source": "https://www.iana.org/time-zones",
+  "distribution": "TZif bytes from /usr/share/zoneinfo on the study host",
+  "license": "public domain",
+  "zones_sha256": {
+    "Africa/Casablanca": "a7f132b9488727f34030a78a111d9b84f5e0bbb8f56c6eb83e26f26730394171",
+    "America/New_York": "e9ed07d7bee0c76a9d442d091ef1f01668fee7c4f26014c0a868b19fe6c18a95",
+    "America/St_Johns": "af5fb5eee2afdbb799dc9b15930fc32d941ba3ac2f8eeb95bbb0b6a43b263a02",
+    "America/Vancouver": "e182e20ec67c46a7dd0aedb3d45fb1395edcb14ff2af2ac694a5776b307bed31",
+    "Asia/Kathmandu": "fd1b1f79259b0abf24338611262ed7bfa8401221d6d7820586c5ec7e16cf8e83",
+    "Asia/Kolkata": "e90c341036cb7203200e293cb3b513267e104a39a594f35e195254e6bc0a17cf",
+    "Australia/Adelaide": "95dd846f153be6856098f7bbd37cfe23a6aa2e0d0a9afeb665c086ce44f9476d",
+    "Australia/Lord_Howe": "a323c5433991a963eb497b7da4d1d09848bf3ef5f5d64d9c9649f388e4bab9df",
+    "Europe/Berlin": "5ee475f71a0fc1a32faeb849f8c39c6e7aa66d6d41ec742b97b3a7436b3b0701",
+    "Europe/Dublin": "40e8d2a1c3b572284da39f6f4245b1bc814f452c44f5aa73d0a011571d5ccc43",
+    "Europe/Lisbon": "92b07cb24689226bf934308d1f1bd33c306aa4da610c52cd5bce25077960502c",
+    "Pacific/Chatham": "c617b155ce657c9fea02fd9ddc7ac823a95f452c4a6580408d8db3a58902184f",
+    "Pacific/Honolulu": "7f03d1bf5264e7ab023a2ef9b997ddfc8cb6936692407c770762b9c549523f33",
+    "Pacific/Kiritimati": "8589353a8cfe2e3d4fb9909b355d96248bce2ed0b04b0ab6bbaddc6f567edcd4"
+  },
+  "archive_sha256": "532cad58791907d270536a2ec191bf99cf6ae417f3faea3376b513c2b4e63173"
+}

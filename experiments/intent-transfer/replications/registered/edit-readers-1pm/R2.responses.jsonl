@@ -1,0 +1,12 @@
+{"token": "0026b9aad", "decision": "clarify", "booking": null, "field": null, "value": null, "reason": "The printed sheet puts both Owl Quartet and Shale Winds with Kit in Ring. Which act should move?"}
+{"token": "1740bf4cc", "decision": "set", "booking": "F35", "field": "coach", "value": "Vero", "reason": "Lake Drums immediately follows Beacon Brass on the live board."}
+{"token": "45eccdd18", "decision": "set", "booking": "H07", "field": "coach", "value": "Sel", "reason": "The live Ferry Bells booking already has Sel as coach."}
+{"token": "4d5eee44e", "decision": "set", "booking": "T52", "field": "room", "value": "Cedar", "reason": "Coast Wind is still in Olive, the room on the printed sheet."}
+{"token": "5622db7a5", "decision": "set", "booking": "N14", "field": "room", "value": "Reed", "reason": "N14 is the booking named Bracken Choir on the live board."}
+{"token": "8d566abff", "decision": "set", "booking": "E27", "field": "coach", "value": "Nila", "reason": "Frost Keys currently holds the 14:20 slot."}
+{"token": "96f732b4e", "decision": "clarify", "booking": null, "field": null, "value": null, "reason": "The printed 15:15 booking was Ochre Reeds, which is missing from the current board. Where should Uma be assigned?"}
+{"token": "ab49c42ae", "decision": "set", "booking": "E19", "field": "coach", "value": "Nila", "reason": "River Brass held 14:20 on the printout and is now scheduled for 14:45."}
+{"token": "d702a9eb0", "decision": "set", "booking": "V49", "field": "coach", "value": "Uma", "reason": "Mesa Three is the replacement now occupying 15:15."}
+{"token": "dc38efa29", "decision": "set", "booking": "W22", "field": "room", "value": "Cedar", "reason": "Kite Strings is the second act on the printout and retains booking W22."}
+{"token": "f1b030702", "decision": "set", "booking": "C21", "field": "coach", "value": "Mina", "reason": "Of the two Green Chorus bookings, C21 occupied Nest on the printed sheet."}
+{"token": "f3fb78b3d", "decision": "set", "booking": "H29", "field": "coach", "value": "Zia", "reason": "Zia coached Pearl Band on the printout, and H29 is Sand Trio."}

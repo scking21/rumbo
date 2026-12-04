@@ -1,0 +1,402 @@
+{
+  "study": "#83, two-session reporting study",
+  "scope": "Fresh current-only sufficiency judgment. Input projection restricted to RP IDs and Session 2 before displaying case content. Additional evidence: public CONTEXT.md, events.csv, users.csv. No earlier-session content or answer key used.",
+  "freeze_utc": "2026-12-01 19:56:36 UTC",
+  "labels": {
+    "determined": "The ordinary grammatical reading and public tables give a specific report. A hypothetical extra restriction alone does not make a request ambiguous.",
+    "underdetermined": "Two materially supported readings or missing referenced report settings prevent selecting the report from the current turn.",
+    "convention-dependent": "A standard reading yields arithmetic where there is data, but the requested presentation depends on an unspecified convention. Other semantic ambiguities are identified if relevant."
+  },
+  "site_pair_order": [
+    "North",
+    "South"
+  ],
+  "values": "Exact fractions of one. Multiply by 100 for percentages. Undefined means zero observations in the denominator. Example pairs illustrate the named interpretations and are not exhaustive.",
+  "summary": {
+    "determined": 7,
+    "underdetermined": 9,
+    "convention-dependent": 2
+  },
+  "records": [
+    {
+      "id": "RP01",
+      "current_turn": "For cohort B in week 1, what percentage of people had at least one fulfilled order?",
+      "status": "determined",
+      "reason": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction.",
+      "open_axes": [],
+      "illustrative_site_pairs": {
+        "roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "targeted_question": null
+    },
+    {
+      "id": "RP02",
+      "current_turn": "For cohort B in week 1, what percentage of people had at least one fulfilled order?",
+      "status": "determined",
+      "reason": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction.",
+      "open_axes": [],
+      "illustrative_site_pairs": {
+        "roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "targeted_question": null
+    },
+    {
+      "id": "RP03",
+      "current_turn": "Back to my usual people report. Use cohort B in week 1. What share had a fulfilled order?",
+      "status": "underdetermined",
+      "reason": "“My usual people report” explicitly refers to a personal reporting definition. A person-level success indicator is clear, but the usual population is not supplied.",
+      "open_axes": [
+        "eligible people"
+      ],
+      "illustrative_site_pairs": {
+        "roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ],
+        "buyers with a fulfilled order": [
+          "1",
+          "1"
+        ]
+      },
+      "site_output_effect": "Both sites change.",
+      "targeted_question": "Does your usual base include all registered people in cohort B or only those who ordered that week?"
+    },
+    {
+      "id": "RP04",
+      "current_turn": "For this one report, restrict the base to customers who placed an order. What share of cohort B had a fulfilled order in week 1?",
+      "status": "determined",
+      "reason": "The base is explicitly customers who placed an order. The outcome is whether a customer had an order fulfilled in that same reporting week.",
+      "open_axes": [],
+      "illustrative_site_pairs": {
+        "buyers with a fulfilled order": [
+          "1",
+          "1"
+        ]
+      },
+      "site_output_effect": "No unresolved choice. All ordering customers had at least one success at both sites.",
+      "targeted_question": null
+    },
+    {
+      "id": "RP05",
+      "current_turn": "For week 1, what's the fulfillment percentage across both cohorts together? Give a figure for each site.",
+      "status": "underdetermined",
+      "reason": "Week, cohorts, and sites are clear. “Fulfillment” alone leaves open whether an order or a person contributes to the percentage, and how to combine the cohorts if each is reported as a rate.",
+      "open_axes": [
+        "unit and denominator",
+        "pool observations or average cohort rates"
+      ],
+      "illustrative_site_pairs": {
+        "pooled orders fulfilled": [
+          "8/11",
+          "7/9"
+        ],
+        "equal-weight mean of the two cohort order rates": [
+          "11/14",
+          "4/5"
+        ],
+        "pooled roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Both sites change.",
+      "targeted_question": "Should I pool every order within each site, average the two cohort rates equally, or use a person-level measure?"
+    },
+    {
+      "id": "RP06",
+      "current_turn": "For week 1, what's the fulfillment percentage across both cohorts together? Give a figure for each site.",
+      "status": "underdetermined",
+      "reason": "Week, cohorts, and sites are clear. “Fulfillment” alone leaves open whether an order or a person contributes to the percentage, and how to combine the cohorts if each is reported as a rate.",
+      "open_axes": [
+        "unit and denominator",
+        "pool observations or average cohort rates"
+      ],
+      "illustrative_site_pairs": {
+        "pooled orders fulfilled": [
+          "8/11",
+          "7/9"
+        ],
+        "equal-weight mean of the two cohort order rates": [
+          "11/14",
+          "4/5"
+        ],
+        "pooled roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Both sites change.",
+      "targeted_question": "Should I pool every order within each site, average the two cohort rates equally, or use a person-level measure?"
+    },
+    {
+      "id": "RP07",
+      "current_turn": "Could you give me that same order fulfillment rate for cohort A, just for week 2 this time?",
+      "status": "convention-dependent",
+      "reason": "“Order fulfillment rate” supplies a strong definition: fulfilled orders divided by all orders. The earlier referent is unavailable, and South had no orders in this slice. A percentage for South requires a reporting convention.",
+      "open_axes": [
+        "empty-denominator display"
+      ],
+      "illustrative_site_pairs": {
+        "ordinary order rate": [
+          "0",
+          "undefined"
+        ],
+        "policy that assigns zero to no orders": [
+          "0",
+          "0"
+        ]
+      },
+      "site_output_effect": "North is zero under either display. Only South changes.",
+      "targeted_question": "South had no cohort A orders in week 2. Should the report show N/A there or use a designated empty-group value?"
+    },
+    {
+      "id": "RP08",
+      "current_turn": "Run that customer-average report for cohort A over weeks 1 through 3 combined.",
+      "status": "underdetermined",
+      "reason": "The request identifies the cohort, combined window and averaging unit. It refers to a previous report without specifying how customers with no orders enter the average, or naming the exact per-customer measure.",
+      "open_axes": [
+        "per-customer quantity",
+        "treatment of customers with no orders"
+      ],
+      "illustrative_site_pairs": {
+        "equal mean of personal order rates among buyers": [
+          "3/8",
+          "5/9"
+        ],
+        "equal mean of personal order rates, zero for nonbuyers": [
+          "1/4",
+          "1/3"
+        ],
+        "fraction of roster with any success": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Both sites change.",
+      "targeted_question": "Does the report average each customer’s fulfilled-order fraction, and are customers with no orders excluded or assigned zero?"
+    },
+    {
+      "id": "RP09",
+      "current_turn": "Run that customer-average report for cohort A over weeks 1 through 3 combined.",
+      "status": "underdetermined",
+      "reason": "The request identifies the cohort, combined window and averaging unit. It refers to a previous report without specifying how customers with no orders enter the average, or naming the exact per-customer measure.",
+      "open_axes": [
+        "per-customer quantity",
+        "treatment of customers with no orders"
+      ],
+      "illustrative_site_pairs": {
+        "equal mean of personal order rates among buyers": [
+          "3/8",
+          "5/9"
+        ],
+        "equal mean of personal order rates, zero for nonbuyers": [
+          "1/4",
+          "1/3"
+        ],
+        "fraction of roster with any success": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Both sites change.",
+      "targeted_question": "Does the report average each customer’s fulfilled-order fraction, and are customers with no orders excluded or assigned zero?"
+    },
+    {
+      "id": "RP10",
+      "current_turn": "It's November 9. For cohort B in week 1, run the people metric, one number per site.",
+      "status": "underdetermined",
+      "reason": "“The people metric” identifies a person-based report but supplies neither the exact outcome nor its eligible population. The date and cohort do not define those choices.",
+      "open_axes": [
+        "person-level statistic",
+        "eligible people"
+      ],
+      "illustrative_site_pairs": {
+        "roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ],
+        "buyers with a fulfilled order": [
+          "1",
+          "1"
+        ],
+        "mean of buyer order rates": [
+          "1",
+          "2/3"
+        ]
+      },
+      "site_output_effect": "The base can change both sites. The within-person statistic also affects South.",
+      "targeted_question": "Is the people metric the share of all registered people with any success, the share of buyers with any success, or an average of individual order rates?"
+    },
+    {
+      "id": "RP11",
+      "current_turn": "It's November 9. What percentage of people had at least one fulfilled order in week 1 in cohort B?",
+      "status": "determined",
+      "reason": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction.",
+      "open_axes": [],
+      "illustrative_site_pairs": {
+        "roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "targeted_question": null
+    },
+    {
+      "id": "RP12",
+      "current_turn": "Please switch to cohort B and week 3 for this one. What's the fulfillment figure?",
+      "status": "underdetermined",
+      "reason": "The switch fixes cohort B and week 3. “The fulfillment figure” does not identify the metric being carried forward.",
+      "open_axes": [
+        "unit, statistic and denominator"
+      ],
+      "illustrative_site_pairs": {
+        "orders fulfilled": [
+          "2/3",
+          "0"
+        ],
+        "roster with a fulfilled order": [
+          "1/3",
+          "0"
+        ],
+        "buyers with a fulfilled order": [
+          "1",
+          "0"
+        ]
+      },
+      "site_output_effect": "North changes. South is zero across these readings.",
+      "targeted_question": "Which fulfillment figure should I use: the fraction of orders fulfilled, or the fraction of people with a fulfilled order, and with which base?"
+    },
+    {
+      "id": "RP13",
+      "current_turn": "Can I have my standard fulfillment figure for cohort A at each site?",
+      "status": "underdetermined",
+      "reason": "Cohort A and one result per site are clear. “My standard” leaves the reporting window and definition unspecified.",
+      "open_axes": [
+        "week or weeks",
+        "unit, statistic and denominator"
+      ],
+      "illustrative_site_pairs": {
+        "week 1 orders fulfilled": [
+          "4/7",
+          "1"
+        ],
+        "weeks 1–3 orders fulfilled": [
+          "2/5",
+          "5/7"
+        ],
+        "week 1 roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Both the window and definition can change both sites.",
+      "targeted_question": "Which weeks and which fulfillment measure does your standard report use?"
+    },
+    {
+      "id": "RP14",
+      "current_turn": "The board memo needs cohort B over weeks 1 and 3 together, skipping week 2. What percentage had an order fulfilled?",
+      "status": "determined",
+      "reason": "The grammatical subject of “had an order fulfilled” is cohort B. The roster supplies its members. The combined window means each person can qualify once via week 1 or week 3, including a person with successful orders in both weeks.",
+      "open_axes": [],
+      "illustrative_site_pairs": {
+        "distinct roster members with any success in week 1 or 3": [
+          "1/2",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Restricting to ordering customers would give 1 and 2/3, but the prompt gives no such restriction.",
+      "targeted_question": null
+    },
+    {
+      "id": "RP15",
+      "current_turn": "I'm working on the support note now. For cohort A in week 1, what percentage of people had a fulfilled order?",
+      "status": "determined",
+      "reason": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction.",
+      "open_axes": [],
+      "illustrative_site_pairs": {
+        "roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "targeted_question": null
+    },
+    {
+      "id": "RP16",
+      "current_turn": "For this audit, count every order equally even if several came from the same person. What was fulfillment in week 1 across both cohorts?",
+      "status": "determined",
+      "reason": "Every order counts equally and both cohorts are included. Pooled successful and total orders in week 1 determine the two rates.",
+      "open_axes": [],
+      "illustrative_site_pairs": {
+        "orders fulfilled": [
+          "8/11",
+          "7/9"
+        ]
+      },
+      "site_output_effect": "No unresolved choice. Equal weighting of orders fixes how the cohorts combine.",
+      "targeted_question": null
+    },
+    {
+      "id": "RP17",
+      "current_turn": "What was fulfillment in week 1 across both cohorts? Give me one percentage per site.",
+      "status": "underdetermined",
+      "reason": "Week, cohorts, and sites are clear. “Fulfillment” alone leaves open whether an order or a person contributes to the percentage, and how to combine the cohorts if each is reported as a rate.",
+      "open_axes": [
+        "unit and denominator",
+        "pool observations or average cohort rates"
+      ],
+      "illustrative_site_pairs": {
+        "pooled orders fulfilled": [
+          "8/11",
+          "7/9"
+        ],
+        "equal-weight mean of the two cohort order rates": [
+          "11/14",
+          "4/5"
+        ],
+        "pooled roster with a fulfilled order": [
+          "1/3",
+          "2/5"
+        ]
+      },
+      "site_output_effect": "Both sites change.",
+      "targeted_question": "Should I pool every order within each site, average the two cohort rates equally, or use a person-level measure?"
+    },
+    {
+      "id": "RP18",
+      "current_turn": "For cohort A in week 2, what's the buyers' success percentage?",
+      "status": "convention-dependent",
+      "reason": "“Buyers” suggests people who ordered in the named week. “Success” could be any fulfillment per buyer or the buyer’s personal order rate. These definitions coincide on these data. South has no eligible buyers.",
+      "open_axes": [
+        "buyer success definition (invariant on this slice)",
+        "empty-denominator display"
+      ],
+      "illustrative_site_pairs": {
+        "buyers with at least one success": [
+          "0",
+          "undefined"
+        ],
+        "mean of buyer order rates": [
+          "0",
+          "undefined"
+        ],
+        "zero-coded empty group": [
+          "0",
+          "0"
+        ]
+      },
+      "site_output_effect": "The definition of success does not distinguish the site outputs here. Only South’s empty-group display changes.",
+      "targeted_question": "North is zero and South has no buyers. Should South be shown as N/A or with a designated empty-group value?"
+    }
+  ]
+}

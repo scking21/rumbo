@@ -1,0 +1,5 @@
+{
+  "judgments_locked_utc": "2026-12-01T21:02:24.403113+00:00",
+  "primary": "One coding uncertainty on 16d47459ec7a3e0ba59a. Reader language disclosed the earlier expiration in 929a7b647f6076ffc9ce.",
+  "repeat": "The wording of 929a7b647f6076ffc9ce disclosed a prior rule and expiry, compromising masking for that item. Current buyers population in 16d47459ec7a3e0ba59a was graded as excluding non-orderers."
+}

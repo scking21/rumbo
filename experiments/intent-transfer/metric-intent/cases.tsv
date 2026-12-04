@@ -1,0 +1,49 @@
+split	id	family	request	metric	cohort	week	first	north	south
+dev	D01	users	Average order count per registered user, inactive users included.	orders_roster	all	all	A	5/3	7/5
+dev	D02	users	Average orders per active buyer.	orders_active	all	all	A	5/2	7/3
+dev	D03	shares	What percentage of all orders were fulfilled?	share_orders	all	all	A	55	400/7
+dev	D04	shares	What percentage of registered users had a fulfilled order?	share_roster	all	all	A	125/3	40
+dev	D05	shares	Average each buyer's fulfillment rate equally.	share_macro	all	all	A	50	50
+dev	D06	weeks	Mean weekly orders across all four calendar weeks.	weeks_mean_all	all	all	A	5	7/2
+dev	D07	weeks	Median weekly orders among nonempty weeks.	weeks_median_observed	all	all	A	5	4
+dev	D08	lift	For A versus B, calculate pooled fulfillment lift in percentage points.	lift_pooled_points	all	all	A	-30	200/7
+dev	D09	lift	For A versus B, calculate equal-tier fulfillment lift in relative percent.	lift_equal_relative	all	all	A	300/7	-275/9
+dev	D10	users	How many orders per user?	ASK:population	all	all	A	-	-
+dev	D11	weeks	How many orders in a typical week across all four weeks?	ASK:statistic	all	all	A	-	-
+dev	D12	lift	Give me the pooled fulfillment lift for A versus B.	ASK:scale	all	all	A	-	-
+holdout	H01	users	Divide order volume by the size of the signup list, even if someone never placed one.	orders_roster	all	all	A	5/3	7/5
+holdout	H02	users	How many orders did we get for every person who bought something?	orders_active	all	all	A	5/2	7/3
+holdout	H03	users	For cohort B only, spread the order count across every account on file.	orders_roster	B	all	A	5/3	7/5
+holdout	H04	users	In week 4, how many orders per person on the roster?	orders_roster	all	4	A	0	0
+holdout	H05	users	In the final week, divide orders by the number of distinct purchasers.	orders_active	all	4	A	NA	NA
+holdout	H06	users	Show me the order count per customer; the brief doesn't say which customers count.	ASK:population	all	all	A	-	-
+holdout	H07	shares	If I pick an order at random, what is the chance it was fulfilled?	share_orders	all	all	A	55	400/7
+holdout	H08	shares	Which fraction of people on the signup list had at least one order fulfilled?	share_roster	all	all	A	125/3	40
+holdout	H09	shares	Of the people who placed an order, what fraction had at least one fulfilled?	share_active	all	all	A	125/2	200/3
+holdout	H10	shares	Compute fulfillment separately for every buyer and give each buyer the same weight in the final percentage.	share_macro	all	all	A	50	50
+holdout	H11	shares	For cohort A only, what share of orders ended up fulfilled?	share_orders	A	all	A	40	500/7
+holdout	H12	shares	For cohort A only, find each buyer's fulfilled fraction, then take the mean of those fractions.	share_macro	A	all	A	75/2	500/9
+holdout	H13	shares	For week 4, what proportion of orders was fulfilled?	share_orders	all	4	A	NA	NA
+holdout	H14	shares	For week 4, what proportion of all registered users had an order fulfilled?	share_roster	all	4	A	0	0
+holdout	H15	shares	What fraction of users had something fulfilled? We have both an enrollment list and a purchaser list; use whichever the report owner meant.	ASK:population	all	all	A	-	-
+holdout	H16	weeks	Even weeks with no activity belong in the count. What is the arithmetic mean of the weekly order totals?	weeks_mean_all	all	all	A	5	7/2
+holdout	H17	weeks	Sort all four weekly order counts and give me the middle value.	weeks_median_all	all	all	A	9/2	5/2
+holdout	H18	weeks	Exclude weeks without a sale and average the remaining weekly order totals.	weeks_mean_observed	all	all	A	20/3	14/3
+holdout	H19	weeks	Looking just at weeks that had orders, what is the 50th percentile of their order counts?	weeks_median_observed	all	all	A	5	4
+holdout	H20	weeks	Cohort B only: give the median count per calendar week, including quiet weeks.	weeks_median_all	B	all	A	3	1
+holdout	H21	weeks	For the typical week, how many orders were there? All calendar weeks are in scope.	ASK:statistic	all	all	A	-	-
+holdout	H22	weeks	Average the weekly counts. The brief leaves open whether idle weeks count.	ASK:weeks	all	all	A	-	-
+holdout	H23	lift	Subtract B's fulfilled-order percentage from A's, combining all orders within each cohort.	lift_pooled_points	all	all	A	-30	200/7
+holdout	H24	lift	For A against B, what is the percentage-point gap in fulfillment if fast and slow tiers each count half?	lift_equal_points	all	all	A	75/4	-55/3
+holdout	H25	lift	Using all orders together, by what percent is A's fulfillment rate higher or lower relative to B's?	lift_pooled_relative	all	all	A	-300/7	200/3
+holdout	H26	lift	Use a 50/50 tier mix for both cohorts. Express B's fulfillment change relative to A as a percent of A's rate.	lift_equal_relative	all	all	B	-30	44
+holdout	H27	lift	What is B minus A in points for fulfillment, with all orders pooled?	lift_pooled_points	all	all	B	30	-200/7
+holdout	H28	lift	What is the fulfillment lift for A versus B with both tiers weighted equally?	ASK:scale	all	all	A	-	-
+holdout	H29	lift	For A versus B, I need the fulfillment gap in points, but the spec leaves the tier weights open.	ASK:weighting	all	all	A	-	-
+holdout	H30	lift	For week 4, subtract the pooled fulfillment rate of B from that of A, in points.	lift_pooled_points	all	4	A	NA	NA
+holdout	H31	users	Finding orders per buyer in cohort A only: leave anyone who never bought off the denominator.	orders_active	A	all	A	5/2	7/3
+holdout	H32	weeks	For the second week alone, average weekly order counts across the full calendar selection.	weeks_mean_all	all	2	A	5	1
+holdout	H33	shares	What percentage of orders were fulfilled in the second week?	share_orders	all	2	A	20	0
+holdout	H34	lift	Give A's advantage over B in fulfillment percentage points. Treat each tier as one vote, however many orders it contains.	lift_equal_points	all	all	A	75/4	-55/3
+holdout	H35	shares	Of everyone who signed up, what percent had a fulfilled order in the second week?	share_roster	all	2	A	25/3	0
+holdout	H36	shares	Draw a buyer uniformly from people who ordered and then draw one of their orders uniformly. What is the probability of fulfillment?	share_macro	all	all	A	50	50

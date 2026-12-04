@@ -1,0 +1,10 @@
+metric	cohort	week	first	north	south	check
+weeks_mean_observed	all	4	A	NA	NA	No observed week has an average
+weeks_median_observed	all	4	A	NA	NA	No observed week has a median
+weeks_median_all	all	4	A	0	0	Calendar weeks contribute zero
+share_active	all	4	A	NA	NA	No ordering users
+share_macro	all	4	A	NA	NA	No per-user fractions exist
+lift_equal_points	all	2	A	NA	NA	At least one cohort lacks an entire tier
+lift_pooled_relative	all	3	A	-100	NA	South reference cohort has orders but no successes
+lift_pooled_points	all	3	A	-200/3	100/3	Absolute difference stays defined when a reference rate is zero
+lift_equal_points	all	all	B	-75/4	55/3	Reversing reference flips point-difference sign

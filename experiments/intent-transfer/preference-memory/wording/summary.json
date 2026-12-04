@@ -1,0 +1,24 @@
+{
+  "latest_mention": {
+    "answerable": 17,
+    "concrete_on_unsettled": 7,
+    "correct": 11,
+    "pairs": 12,
+    "pairs_exact": 0,
+    "probes": 24,
+    "unnecessary_ask": 0,
+    "unsettled": 7,
+    "wrong_value_on_answerable": 6
+  },
+  "word_cues": {
+    "answerable": 17,
+    "concrete_on_unsettled": 1,
+    "correct": 16,
+    "pairs": 12,
+    "pairs_exact": 5,
+    "probes": 24,
+    "unnecessary_ask": 3,
+    "unsettled": 7,
+    "wrong_value_on_answerable": 4
+  }
+}

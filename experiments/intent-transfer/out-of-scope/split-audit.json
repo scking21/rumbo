@@ -1,0 +1,38 @@
+{
+  "oos_test": {
+    "conflicting_label_groups_within_split": 0,
+    "duplicate_rows_beyond_first": 0,
+    "normalized_unique_texts": 1000,
+    "rows": 1000
+  },
+  "oos_train": {
+    "conflicting_label_groups_within_split": 0,
+    "duplicate_rows_beyond_first": 0,
+    "normalized_unique_texts": 100,
+    "rows": 100
+  },
+  "oos_val": {
+    "conflicting_label_groups_within_split": 0,
+    "duplicate_rows_beyond_first": 0,
+    "normalized_unique_texts": 100,
+    "rows": 100
+  },
+  "test": {
+    "conflicting_label_groups_within_split": 0,
+    "duplicate_rows_beyond_first": 1,
+    "normalized_unique_texts": 4499,
+    "rows": 4500
+  },
+  "train": {
+    "conflicting_label_groups_within_split": 0,
+    "duplicate_rows_beyond_first": 28,
+    "normalized_unique_texts": 14972,
+    "rows": 15000
+  },
+  "val": {
+    "conflicting_label_groups_within_split": 0,
+    "duplicate_rows_beyond_first": 0,
+    "normalized_unique_texts": 3000,
+    "rows": 3000
+  }
+}

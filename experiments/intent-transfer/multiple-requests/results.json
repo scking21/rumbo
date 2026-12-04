@@ -1,0 +1,810 @@
+{
+  "groups": {
+    "all_controls": {
+      "gold_instances": 50,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 11,
+          "exact_type_set": 15,
+          "extra_instances": 20,
+          "missing_instances": 12,
+          "turns_with_additions": 15,
+          "turns_with_omissions": 12
+        },
+        "scoped": {
+          "exact_instance_multiset": 31,
+          "exact_type_set": 31,
+          "extra_instances": 3,
+          "missing_instances": 2,
+          "turns_with_additions": 3,
+          "turns_with_omissions": 2
+        },
+        "single": {
+          "exact_instance_multiset": 12,
+          "exact_type_set": 17,
+          "extra_instances": 7,
+          "missing_instances": 22,
+          "turns_with_additions": 7,
+          "turns_with_omissions": 21
+        },
+        "top2": {
+          "exact_instance_multiset": 8,
+          "exact_type_set": 8,
+          "extra_instances": 30,
+          "missing_instances": 10,
+          "turns_with_additions": 26,
+          "turns_with_omissions": 10
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 1,
+          "scoped_only": 21
+        },
+        "single": {
+          "comparator_only": 1,
+          "scoped_only": 20
+        },
+        "top2": {
+          "comparator_only": 1,
+          "scoped_only": 24
+        }
+      },
+      "turns": 35
+    },
+    "coordination": {
+      "gold_instances": 11,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 3,
+          "exact_type_set": 3,
+          "extra_instances": 1,
+          "missing_instances": 2,
+          "turns_with_additions": 1,
+          "turns_with_omissions": 2
+        },
+        "scoped": {
+          "exact_instance_multiset": 5,
+          "exact_type_set": 5,
+          "extra_instances": 0,
+          "missing_instances": 0,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 0
+        },
+        "single": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 0,
+          "missing_instances": 6,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 5
+        },
+        "top2": {
+          "exact_instance_multiset": 3,
+          "exact_type_set": 3,
+          "extra_instances": 1,
+          "missing_instances": 2,
+          "turns_with_additions": 1,
+          "turns_with_omissions": 2
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 0,
+          "scoped_only": 2
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 5
+        },
+        "top2": {
+          "comparator_only": 0,
+          "scoped_only": 2
+        }
+      },
+      "turns": 5
+    },
+    "demonstration": {
+      "gold_instances": 4,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 1,
+          "exact_type_set": 1,
+          "extra_instances": 7,
+          "missing_instances": 0,
+          "turns_with_additions": 4,
+          "turns_with_omissions": 0
+        },
+        "scoped": {
+          "exact_instance_multiset": 4,
+          "exact_type_set": 4,
+          "extra_instances": 1,
+          "missing_instances": 0,
+          "turns_with_additions": 1,
+          "turns_with_omissions": 0
+        },
+        "single": {
+          "exact_instance_multiset": 2,
+          "exact_type_set": 2,
+          "extra_instances": 3,
+          "missing_instances": 2,
+          "turns_with_additions": 3,
+          "turns_with_omissions": 2
+        },
+        "top2": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 6,
+          "missing_instances": 0,
+          "turns_with_additions": 5,
+          "turns_with_omissions": 0
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 1,
+          "scoped_only": 4
+        },
+        "single": {
+          "comparator_only": 1,
+          "scoped_only": 3
+        },
+        "top2": {
+          "comparator_only": 0,
+          "scoped_only": 4
+        }
+      },
+      "turns": 5
+    },
+    "exclusion": {
+      "gold_instances": 5,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 8,
+          "missing_instances": 1,
+          "turns_with_additions": 6,
+          "turns_with_omissions": 1
+        },
+        "scoped": {
+          "exact_instance_multiset": 4,
+          "exact_type_set": 4,
+          "extra_instances": 2,
+          "missing_instances": 1,
+          "turns_with_additions": 2,
+          "turns_with_omissions": 1
+        },
+        "single": {
+          "exact_instance_multiset": 2,
+          "exact_type_set": 2,
+          "extra_instances": 4,
+          "missing_instances": 3,
+          "turns_with_additions": 4,
+          "turns_with_omissions": 3
+        },
+        "top2": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 9,
+          "missing_instances": 2,
+          "turns_with_additions": 6,
+          "turns_with_omissions": 2
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 0,
+          "scoped_only": 4
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 2
+        },
+        "top2": {
+          "comparator_only": 0,
+          "scoped_only": 4
+        }
+      },
+      "turns": 6
+    },
+    "forward": {
+      "gold_instances": 3998,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 991,
+          "exact_type_set": 991,
+          "extra_instances": 363,
+          "missing_instances": 563,
+          "turns_with_additions": 290,
+          "turns_with_omissions": 531
+        },
+        "scoped": {
+          "exact_instance_multiset": 1488,
+          "exact_type_set": 1527,
+          "extra_instances": 279,
+          "missing_instances": 210,
+          "turns_with_additions": 261,
+          "turns_with_omissions": 206
+        },
+        "single": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 21,
+          "missing_instances": 2270,
+          "turns_with_additions": 21,
+          "turns_with_omissions": 1749
+        },
+        "top2": {
+          "exact_instance_multiset": 1062,
+          "exact_type_set": 1062,
+          "extra_instances": 199,
+          "missing_instances": 699,
+          "turns_with_additions": 197,
+          "turns_with_omissions": 687
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 45,
+          "scoped_only": 542
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 1488
+        },
+        "top2": {
+          "comparator_only": 55,
+          "scoped_only": 481
+        }
+      },
+      "turns": 1749
+    },
+    "internal_and": {
+      "gold_instances": 4,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 3,
+          "exact_type_set": 3,
+          "extra_instances": 1,
+          "missing_instances": 0,
+          "turns_with_additions": 1,
+          "turns_with_omissions": 0
+        },
+        "scoped": {
+          "exact_instance_multiset": 4,
+          "exact_type_set": 4,
+          "extra_instances": 0,
+          "missing_instances": 0,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 0
+        },
+        "single": {
+          "exact_instance_multiset": 4,
+          "exact_type_set": 4,
+          "extra_instances": 0,
+          "missing_instances": 0,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 0
+        },
+        "top2": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 4,
+          "missing_instances": 0,
+          "turns_with_additions": 4,
+          "turns_with_omissions": 0
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 0,
+          "scoped_only": 1
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 0
+        },
+        "top2": {
+          "comparator_only": 0,
+          "scoped_only": 4
+        }
+      },
+      "turns": 4
+    },
+    "official": {
+      "gold_instances": 4448,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 1347,
+          "exact_type_set": 1347,
+          "extra_instances": 497,
+          "missing_instances": 583,
+          "turns_with_additions": 386,
+          "turns_with_omissions": 548
+        },
+        "scoped": {
+          "exact_instance_multiset": 1883,
+          "exact_type_set": 1937,
+          "extra_instances": 313,
+          "missing_instances": 249,
+          "turns_with_additions": 296,
+          "turns_with_omissions": 243
+        },
+        "single": {
+          "exact_instance_multiset": 423,
+          "exact_type_set": 423,
+          "extra_instances": 48,
+          "missing_instances": 2297,
+          "turns_with_additions": 48,
+          "turns_with_omissions": 1776
+        },
+        "top2": {
+          "exact_instance_multiset": 1057,
+          "exact_type_set": 1057,
+          "extra_instances": 670,
+          "missing_instances": 720,
+          "turns_with_additions": 655,
+          "turns_with_omissions": 704
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 61,
+          "scoped_only": 597
+        },
+        "single": {
+          "comparator_only": 5,
+          "scoped_only": 1465
+        },
+        "top2": {
+          "comparator_only": 69,
+          "scoped_only": 895
+        }
+      },
+      "turns": 2199
+    },
+    "official/1": {
+      "gold_instances": 450,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 364,
+          "exact_type_set": 364,
+          "extra_instances": 128,
+          "missing_instances": 9,
+          "turns_with_additions": 86,
+          "turns_with_omissions": 9
+        },
+        "scoped": {
+          "exact_instance_multiset": 418,
+          "exact_type_set": 420,
+          "extra_instances": 32,
+          "missing_instances": 27,
+          "turns_with_additions": 32,
+          "turns_with_omissions": 27
+        },
+        "single": {
+          "exact_instance_multiset": 423,
+          "exact_type_set": 423,
+          "extra_instances": 27,
+          "missing_instances": 27,
+          "turns_with_additions": 27,
+          "turns_with_omissions": 27
+        },
+        "top2": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 462,
+          "missing_instances": 12,
+          "turns_with_additions": 450,
+          "turns_with_omissions": 12
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 3,
+          "scoped_only": 57
+        },
+        "single": {
+          "comparator_only": 5,
+          "scoped_only": 0
+        },
+        "top2": {
+          "comparator_only": 0,
+          "scoped_only": 418
+        }
+      },
+      "turns": 450
+    },
+    "official/2": {
+      "gold_instances": 2498,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 749,
+          "exact_type_set": 749,
+          "extra_instances": 283,
+          "missing_instances": 326,
+          "turns_with_additions": 226,
+          "turns_with_omissions": 324
+        },
+        "scoped": {
+          "exact_instance_multiset": 1056,
+          "exact_type_set": 1090,
+          "extra_instances": 185,
+          "missing_instances": 150,
+          "turns_with_additions": 177,
+          "turns_with_omissions": 146
+        },
+        "single": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 18,
+          "missing_instances": 1267,
+          "turns_with_additions": 18,
+          "turns_with_omissions": 1249
+        },
+        "top2": {
+          "exact_instance_multiset": 1057,
+          "exact_type_set": 1057,
+          "extra_instances": 195,
+          "missing_instances": 195,
+          "turns_with_additions": 192,
+          "turns_with_omissions": 192
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 39,
+          "scoped_only": 346
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 1056
+        },
+        "top2": {
+          "comparator_only": 69,
+          "scoped_only": 68
+        }
+      },
+      "turns": 1249
+    },
+    "official/3": {
+      "gold_instances": 1500,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 234,
+          "exact_type_set": 234,
+          "extra_instances": 86,
+          "missing_instances": 248,
+          "turns_with_additions": 74,
+          "turns_with_omissions": 215
+        },
+        "scoped": {
+          "exact_instance_multiset": 409,
+          "exact_type_set": 427,
+          "extra_instances": 96,
+          "missing_instances": 72,
+          "turns_with_additions": 87,
+          "turns_with_omissions": 70
+        },
+        "single": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 3,
+          "missing_instances": 1003,
+          "turns_with_additions": 3,
+          "turns_with_omissions": 500
+        },
+        "top2": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 13,
+          "missing_instances": 513,
+          "turns_with_additions": 13,
+          "turns_with_omissions": 500
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 19,
+          "scoped_only": 194
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 409
+        },
+        "top2": {
+          "comparator_only": 0,
+          "scoped_only": 409
+        }
+      },
+      "turns": 500
+    },
+    "official/reserved": {
+      "gold_instances": 1027,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 239,
+          "exact_type_set": 239,
+          "extra_instances": 60,
+          "missing_instances": 136,
+          "turns_with_additions": 53,
+          "turns_with_omissions": 119
+        },
+        "scoped": {
+          "exact_instance_multiset": 338,
+          "exact_type_set": 357,
+          "extra_instances": 60,
+          "missing_instances": 43,
+          "turns_with_additions": 57,
+          "turns_with_omissions": 42
+        },
+        "single": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 2,
+          "missing_instances": 629,
+          "turns_with_additions": 2,
+          "turns_with_omissions": 400
+        },
+        "top2": {
+          "exact_instance_multiset": 163,
+          "exact_type_set": 163,
+          "extra_instances": 16,
+          "missing_instances": 243,
+          "turns_with_additions": 16,
+          "turns_with_omissions": 237
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 20,
+          "scoped_only": 119
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 338
+        },
+        "top2": {
+          "comparator_only": 20,
+          "scoped_only": 195
+        }
+      },
+      "turns": 400
+    },
+    "repeated_targets": {
+      "gold_instances": 10,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 4,
+          "extra_instances": 1,
+          "missing_instances": 5,
+          "turns_with_additions": 1,
+          "turns_with_omissions": 5
+        },
+        "scoped": {
+          "exact_instance_multiset": 5,
+          "exact_type_set": 5,
+          "extra_instances": 0,
+          "missing_instances": 0,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 0
+        },
+        "single": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 5,
+          "extra_instances": 0,
+          "missing_instances": 5,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 5
+        },
+        "top2": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 5,
+          "missing_instances": 5,
+          "turns_with_additions": 5,
+          "turns_with_omissions": 5
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 0,
+          "scoped_only": 5
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 5
+        },
+        "top2": {
+          "comparator_only": 0,
+          "scoped_only": 5
+        }
+      },
+      "turns": 5
+    },
+    "restatement": {
+      "gold_instances": 4,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 3,
+          "exact_type_set": 3,
+          "extra_instances": 1,
+          "missing_instances": 0,
+          "turns_with_additions": 1,
+          "turns_with_omissions": 0
+        },
+        "scoped": {
+          "exact_instance_multiset": 4,
+          "exact_type_set": 4,
+          "extra_instances": 0,
+          "missing_instances": 0,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 0
+        },
+        "single": {
+          "exact_instance_multiset": 4,
+          "exact_type_set": 4,
+          "extra_instances": 0,
+          "missing_instances": 0,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 0
+        },
+        "top2": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 4,
+          "missing_instances": 0,
+          "turns_with_additions": 4,
+          "turns_with_omissions": 0
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 0,
+          "scoped_only": 1
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 0
+        },
+        "top2": {
+          "comparator_only": 0,
+          "scoped_only": 4
+        }
+      },
+      "turns": 4
+    },
+    "reversed": {
+      "gold_instances": 3998,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 986,
+          "exact_type_set": 986,
+          "extra_instances": 365,
+          "missing_instances": 566,
+          "turns_with_additions": 291,
+          "turns_with_omissions": 533
+        },
+        "scoped": {
+          "exact_instance_multiset": 1488,
+          "exact_type_set": 1527,
+          "extra_instances": 279,
+          "missing_instances": 210,
+          "turns_with_additions": 261,
+          "turns_with_omissions": 206
+        },
+        "single": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 21,
+          "missing_instances": 2270,
+          "turns_with_additions": 21,
+          "turns_with_omissions": 1749
+        },
+        "top2": {
+          "exact_instance_multiset": 1063,
+          "exact_type_set": 1063,
+          "extra_instances": 197,
+          "missing_instances": 697,
+          "turns_with_additions": 195,
+          "turns_with_omissions": 686
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 45,
+          "scoped_only": 547
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 1488
+        },
+        "top2": {
+          "comparator_only": 55,
+          "scoped_only": 480
+        }
+      },
+      "turns": 1749
+    },
+    "shared_object": {
+      "gold_instances": 12,
+      "methods": {
+        "global": {
+          "exact_instance_multiset": 1,
+          "exact_type_set": 1,
+          "extra_instances": 1,
+          "missing_instances": 4,
+          "turns_with_additions": 1,
+          "turns_with_omissions": 4
+        },
+        "scoped": {
+          "exact_instance_multiset": 5,
+          "exact_type_set": 5,
+          "extra_instances": 0,
+          "missing_instances": 1,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 1
+        },
+        "single": {
+          "exact_instance_multiset": 0,
+          "exact_type_set": 0,
+          "extra_instances": 0,
+          "missing_instances": 6,
+          "turns_with_additions": 0,
+          "turns_with_omissions": 6
+        },
+        "top2": {
+          "exact_instance_multiset": 5,
+          "exact_type_set": 5,
+          "extra_instances": 1,
+          "missing_instances": 1,
+          "turns_with_additions": 1,
+          "turns_with_omissions": 1
+        }
+      },
+      "paired_scoped_over": {
+        "global": {
+          "comparator_only": 0,
+          "scoped_only": 4
+        },
+        "single": {
+          "comparator_only": 0,
+          "scoped_only": 5
+        },
+        "top2": {
+          "comparator_only": 1,
+          "scoped_only": 1
+        }
+      },
+      "turns": 6
+    }
+  },
+  "paired_order": {
+    "global": {
+      "different_multiset": 26,
+      "forward_correct_only": 11,
+      "reverse_correct_only": 6
+    },
+    "scoped": {
+      "different_multiset": 0,
+      "forward_correct_only": 0,
+      "reverse_correct_only": 0
+    },
+    "single": {
+      "different_multiset": 16,
+      "forward_correct_only": 0,
+      "reverse_correct_only": 0
+    },
+    "top2": {
+      "different_multiset": 11,
+      "forward_correct_only": 1,
+      "reverse_correct_only": 2
+    }
+  },
+  "shared_object_direct_support": {
+    "cases": 6,
+    "scoped_ids": []
+  }
+}
