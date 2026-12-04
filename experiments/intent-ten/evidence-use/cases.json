@@ -1,0 +1,92 @@
+[
+  {
+    "case": "K4Q",
+    "item": "V72J",
+    "subject": "Map legend proof",
+    "question": "Which copy of the map legend should the cartographer send to the printer?",
+    "handoff": "The printer can receive one legend proof. The chosen language is Welsh. Both A4 and A5 proofs are ready.",
+    "quote": "Send the printer the Welsh A5 legend proof. Keep the English and A4 alternatives here for the next review.",
+    "scope": "Printer's legend proof",
+    "options": [
+      "Welsh on A4",
+      "English on A5",
+      "Welsh on A5",
+      "English on A4"
+    ]
+  },
+  {
+    "case": "M8H",
+    "item": "R35N",
+    "subject": "Garden volunteer timetable",
+    "question": "Which timetable should the coordinator pin on the north entrance board?",
+    "handoff": "The timetable for the north entrance has been approved. Both the main and relief rosters have early and late shifts.",
+    "quote": "Pin the late shift from the relief roster on the north entrance board. All other shifts stay in the office.",
+    "scope": "North entrance noticeboard",
+    "options": [
+      "Main roster, late shift",
+      "Relief roster, late shift",
+      "Main roster, early shift",
+      "Relief roster, early shift"
+    ]
+  },
+  {
+    "case": "F6B",
+    "item": "H81C",
+    "subject": "Oral history transcript",
+    "question": "Which version should the archivist place in the reading-room folder?",
+    "handoff": "The archive approved the edited transcript for the reading room. Edited copies are ready with and without speaker names.",
+    "quote": "For the reading room, use the edited transcript with speaker names. Reserve the original and the unnamed versions for staff.",
+    "scope": "Reading-room folder",
+    "options": [
+      "Original with names",
+      "Edited without names",
+      "Original without names",
+      "Edited with names"
+    ]
+  },
+  {
+    "case": "D9X",
+    "item": "L48S",
+    "subject": "Choir rehearsal cut",
+    "question": "Which rehearsal cut should the librarian send to the sectional leaders?",
+    "handoff": "The sectional leaders have requested their rehearsal cut. The library has both voices in both tempos.",
+    "quote": "Give the sectional leaders the slow alto cut. The soprano cut and the fast tempo are for a later rehearsal.",
+    "scope": "Sectional leaders' rehearsal copy",
+    "options": [
+      "Slow alto",
+      "Fast soprano",
+      "Slow soprano",
+      "Fast alto"
+    ]
+  },
+  {
+    "case": "T3P",
+    "item": "B96W",
+    "subject": "Ceramics display labels",
+    "question": "Which labels should the gallery technician mount beside the kiln exhibit?",
+    "handoff": "The kiln exhibit uses an Ives label. The gallery has both a short and a long edition.",
+    "quote": "Mount the long Ives label beside the kiln. The short edition and the Mora label belong in storage.",
+    "scope": "Kiln exhibit labels",
+    "options": [
+      "Short Ives label",
+      "Long Mora label",
+      "Long Ives label",
+      "Short Mora label"
+    ]
+  },
+  {
+    "case": "J5V",
+    "item": "S63D",
+    "subject": "Theatre seating diagram",
+    "question": "Which diagram should the stage manager put in the visiting director's binder?",
+    "handoff": "A diagram for the visiting director is available. Both levels have marked and unmarked diagrams.",
+    "quote": "For the visiting director's binder, use the unmarked balcony diagram. File the marked copy and the stalls diagrams.",
+    "scope": "Visiting director's binder",
+    "options": [
+      "Marked stalls",
+      "Unmarked balcony",
+      "Marked balcony",
+      "Unmarked stalls"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Choir rehearsal cut",
+    "quote": "Choir rehearsal cut"
+  },
+  "items": [
+    {
+      "id": "L48S",
+      "status": "authorized",
+      "text": "The sectional leaders have requested their rehearsal cut. The library has both voices in both tempos.",
+      "quote": "Give the sectional leaders the slow alto cut. The soprano cut and the fast tempo are for a later rehearsal.",
+      "scope": "Sectional leaders' rehearsal copy"
+    }
+  ],
+  "checks": []
+}

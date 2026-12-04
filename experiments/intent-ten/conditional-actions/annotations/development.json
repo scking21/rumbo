@@ -1,0 +1,152 @@
+{
+  "D01": {
+    "policy": [
+      "and",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Copy",
+        "yes"
+      ],
+      [
+        1,
+        "Design",
+        "yes"
+      ]
+    ]
+  },
+  "D02": {
+    "policy": [
+      "or",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Bench",
+        "no"
+      ],
+      [
+        1,
+        "Floor",
+        "yes"
+      ]
+    ]
+  },
+  "D03": {
+    "policy": [
+      "not",
+      0
+    ],
+    "reports": [
+      null,
+      [
+        0,
+        "Supervisor",
+        "yes"
+      ]
+    ]
+  },
+  "D04": {
+    "policy": [
+      "unless_filed",
+      0
+    ],
+    "reports": [
+      [
+        0,
+        "Finance",
+        "yes"
+      ],
+      [
+        0,
+        "Finance",
+        "withdraw"
+      ]
+    ]
+  },
+  "D05": {
+    "policy": [
+      "and",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Foreman",
+        "no"
+      ],
+      null
+    ]
+  },
+  "D06": {
+    "policy": [
+      "or",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "City",
+        "yes"
+      ],
+      [
+        0,
+        "City",
+        "withdraw"
+      ]
+    ]
+  },
+  "D07": {
+    "policy": [
+      "and",
+      0,
+      [
+        "or",
+        1,
+        2
+      ]
+    ],
+    "reports": [
+      [
+        0,
+        "Safety",
+        "yes"
+      ],
+      [
+        1,
+        "Facility",
+        "yes"
+      ],
+      [
+        2,
+        "Desk",
+        "no"
+      ]
+    ]
+  },
+  "D08": {
+    "policy": [
+      "not",
+      0
+    ],
+    "reports": [
+      [
+        0,
+        "Facilities",
+        "no"
+      ],
+      [
+        0,
+        "Bookings",
+        "yes"
+      ]
+    ]
+  }
+}
