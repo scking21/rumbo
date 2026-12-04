@@ -157,6 +157,35 @@ def build_local(root,target):
     guidance = preservation.read_bytes()
     for skill in ('coordinate-work', 'review-evidence'):
         files['skills/'+skill+'/SKILL.md'] += guidance
+    evaluator_sources = {
+        'scripts/codex_receipt_eval.py': 'skills/review-evidence/evaluate_codex_receipts.py',
+        'experiments/outcome-evidence/codex-receipts.json': 'skills/review-evidence/codex-receipts-example.json',
+    }
+    for source, destination in evaluator_sources.items():
+        path = root/source
+        if not path.is_file() or any((root/Path(*Path(source).parts[:i])).is_symlink()
+                                     for i in range(1, len(Path(source).parts)+1)):
+            raise ValueError('Missing or unsafe local Codex evidence input: '+source)
+        files[destination] = path.read_bytes()
+    files['skills/review-evidence/SKILL.md'] += (
+        b"\n## Optional Codex prompt receipt evaluation\n\n"
+        b"When asked to audit normalized Codex prompt receipts, use the bundled "
+        b"`evaluate_codex_receipts.py` with approved, metadata-only observations on stdin. "
+        b"Run the included example from this skill folder with "
+        b"`python3 evaluate_codex_receipts.py < codex-receipts-example.json`. "
+        b"A resolution is not a human reply. Count operator replies only when the host observed "
+        b"an operator-origin response. Scope by connection, thread, generation, and typed request ID. "
+        b"Do not read private transcripts or prompt/answer text to populate this report. "
+        b"The scorer is optional, makes no external requests, and grants no authority.\n"
+    )
+    local_manifest = json.loads(files['plugin.json'])
+    local_version = json.loads(files['.codex-plugin/plugin.json'])['version']
+    local_manifest['version'] = local_version
+    publication = local_manifest['extensions']['com.openai']['publication']
+    publication['release_notes'] = (
+        local_version+' adds optional metadata-only Codex prompt receipt evaluation. '+publication['release_notes']
+    )
+    files['plugin.json'] = pretty(local_manifest)
     runtime=root/'rumbo/scripts/record.py'
     if runtime.is_symlink():raise ValueError('Symlink commitments runtime is forbidden')
     files['scripts/_commitments_record.py']=runtime.read_bytes()
