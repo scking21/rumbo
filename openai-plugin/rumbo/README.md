@@ -1,6 +1,6 @@
-# Rumbo 0.3.18 local plugin review candidate
+# Rumbo 0.3.20 local plugin review candidate
 
-The package bundles OpenAI adapter 0.3.18 and Python engine 0.3.6. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
+The package bundles Codex adapter 0.3.20 and Python engine 0.3.6. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
 
 Python 3.9+ on Linux/macOS is required. The installed launcher starts unbound. The human operator first initializes the approved project through the trusted source-release CLI, then registers an alias using `python3 -m rumbo.registry --plugin-data /absolute/plugin/data add project-alias --root /absolute/project`. The host supplies that same private directory as `PLUGIN_DATA`; aliases live in `projects.json`. The agent calls `rumbo_list_projects`, then `rumbo_connect_project` with only the approved alias. It cannot supply paths or roles or reconnect within that process.
 
@@ -11,6 +11,10 @@ Installed reviewer workflow is incomplete until a separately authorized reviewer
 A root mcp.json client must support the portable ${PLUGIN_ROOT} variable. Actual installation and UI rendering in ChatGPT/Codex remain separate QA gates; protocol and bridge fixtures are not a host certification.
 
 The source release includes test commands, a deterministic synthetic demo, deployment configuration, security/privacy documentation, and a guarded public-package generator. No accounts, tokens or reviewer passwords are included.
+
+## Midnight Blue icon in 0.3.20
+
+The local package uses the same folded glass R as the GitHub README. The Codex composer icon and logo both point to the bundled PNG. This release changes the icon, not the engine, MCP behavior, or registry. The hosted listing and Claude adapter are unchanged.
 
 ## Codex-local commitments (adapter 0.3.7 candidate)
 
