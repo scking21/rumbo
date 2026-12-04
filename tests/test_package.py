@@ -61,6 +61,60 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(list(plugin_data.iterdir()),[])
             self.assertFalse((project/'.rumbo').exists())
 
+    def test_github_and_packaged_codex_manifests_use_same_midnight_blue_png(self):
+        relative = 'assets/icon-midnight-blue.png'
+        source = ROOT/'openai-plugin/rumbo'/relative
+        self.assertIn(f'src="openai-plugin/rumbo/{relative}"', (ROOT/'README.md').read_text())
+        data = source.read_bytes()
+        self.assertEqual(data[:8], b'\x89PNG\r\n\x1a\n')
+        self.assertEqual(data[12:16], b'IHDR')
+        self.assertEqual(tuple(int.from_bytes(data[i:i+4], 'big') for i in (16, 20)),
+                         (512, 512))
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)/'local.zip'
+            build_local(ROOT, target)
+            with zipfile.ZipFile(target) as archive:
+                self.assertEqual(archive.read('rumbo/'+relative), data)
+                self.assertNotIn('rumbo/assets/icon.svg', archive.namelist())
+                native = json.loads(archive.read('rumbo/.codex-plugin/plugin.json'))
+                portable = json.loads(archive.read('rumbo/plugin.json'))['extensions']['com.openai']
+                for interface in (native['interface'], portable['interface']):
+                    self.assertEqual(interface['composerIcon'], './'+relative)
+                    self.assertEqual(interface['logo'], './'+relative)
+
+    def test_claude_plugin_icon_is_the_same_midnight_blue_png(self):
+        import base64, re
+        data = (ROOT/'openai-plugin/rumbo/assets/icon-midnight-blue.png').read_bytes()
+        claude = ROOT/'rumbo/.claude-plugin'
+        self.assertEqual((claude/'icon.png').read_bytes(), data)
+        svg = (claude/'icon.svg').read_text()
+        embedded = re.findall(r'href="data:image/png;base64,([A-Za-z0-9+/=]+)"', svg)
+        self.assertEqual(len(embedded), 1)
+        self.assertEqual(base64.b64decode(embedded[0]), data)
+        self.assertNotIn('<path', svg)
+
+    def test_local_codex_receipt_tool_is_canonical_and_executable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)/'local.zip'
+            build_local(ROOT, target)
+            skill = 'rumbo/skills/review-evidence/'
+            with zipfile.ZipFile(target) as archive:
+                self.assertEqual(archive.read(skill+'evaluate_codex_receipts.py'),
+                                 (ROOT/'scripts/codex_receipt_eval.py').read_bytes())
+                self.assertEqual(archive.read(skill+'codex-receipts-example.json'),
+                                 (ROOT/'experiments/outcome-evidence/codex-receipts.json').read_bytes())
+                self.assertIn(b'evaluate_codex_receipts.py', archive.read(skill+'SKILL.md'))
+                archive.extractall(tmp)
+            root = Path(tmp)/skill
+            result = subprocess.run([sys.executable, str(root/'evaluate_codex_receipts.py')],
+                                    input=(root/'codex-receipts-example.json').read_bytes(),
+                                    capture_output=True, check=True)
+            observed = json.loads(result.stdout)['observed']
+            self.assertEqual((observed['questions'], observed['resolutions'],
+                              observed['automated_responses'], observed['operator_responses'],
+                              observed['aborted_without_observed_response']), (2, 2, 1, 0, 1))
+            self.assertEqual(result.stderr, b'')
+
     def test_submission_refuses_missing_or_placeholder_configuration(self):
         for config in [{},dict(mcp_url='http://localhost:8765/mcp'),dict(mcp_url='https://example.com/mcp')]:
             with self.assertRaises(ValueError):validate_public_config(config)
@@ -79,6 +133,13 @@ class PackageTests(unittest.TestCase):
             build_submission(ROOT,target,config)
             with zipfile.ZipFile(target) as archive:
                 manifest=json.loads(archive.read('rumbo/plugin.json'))
+                from pathlib import PurePosixPath
+                excluded = {'codex_receipt_eval.py', 'evaluate_codex_receipts.py',
+                            'codex-receipts.json', 'codex-receipts-example.json'}
+                self.assertFalse(excluded & {PurePosixPath(n).name for n in archive.namelist()})
+                self.assertNotIn(b'evaluate_codex_receipts.py', archive.read('rumbo/skills/review-evidence/SKILL.md'))
+                self.assertIn('rumbo/assets/icon.svg', archive.namelist())
+                self.assertNotIn('rumbo/assets/icon-midnight-blue.png', archive.namelist())
             expected=json.loads((ROOT/'openai-plugin/rumbo/plugin.json').read_text())['version']
             self.assertEqual(manifest['version'],expected)
             self.assertTrue(manifest['extensions']['com.openai']['publication']['release_notes'].startswith(expected+': '))
@@ -163,7 +224,7 @@ class PackageCompletenessTests(unittest.TestCase):
 
     def test_local_package_rejects_each_missing_required_plugin_input(self):
         required = ['plugin.json', 'mcp.json', 'README.md',
-                    '.codex-plugin/plugin.json', 'assets/icon.svg',
+                    '.codex-plugin/plugin.json', 'assets/icon.svg', 'assets/icon-midnight-blue.png',
                     'scripts/run_mcp.py', 'skills/coordinate-work/SKILL.md',
                     'skills/review-evidence/SKILL.md']
         for relative in required:
