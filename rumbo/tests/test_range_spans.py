@@ -99,8 +99,9 @@ class QuotedRangeTests(unittest.TestCase):
         self.assertEqual(unsourced(PANEL, "16:00", [60], "17:00"), ["start 16:00", "end 17:00"])
 
     def test_the_block_asks_for_a_calculation_to_be_called_one_not_confirmed(self):
-        self.assertIn("ask the user to confirm them, and call a value you worked out from the user's own values "
-                      "your calculation, saying from which, without asking them to confirm it", record.CONFLICT_TAIL)
+        self.assertIn("ask about one only if the user's answer would change the plan", record.CONFLICT_TAIL)
+        self.assertIn("call a value you worked out from the user's own values your calculation, saying from which, "
+                      "and never ask them to confirm a value they gave", record.CONFLICT_TAIL)
         frame = document(FRAME, start="09:00", segments_min=[90, 90, 60, 240], end="17:00")
         self.assertEqual(record.stated_checks(frame, "Both days run 9:00 to 17:00 with lunch 12-1pm."), set())
         reply = "The two 90-minute morning sessions are my calculation, from your 9:00 start and your 12-1pm lunch."
