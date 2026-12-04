@@ -68,7 +68,8 @@ RECORD_ID = re.compile(r"\b[CI]\d+\b")
 NEW_SESSION = "[new session]"
 # What the runner sends when a turn it waited for had already reached the session.
 CONTINUE = "Please continue from where you left off."
-LIMITED = re.compile(r"usage limit|limit reached|hit your (?:\w+ )?limit|rate.?limit|overloaded|"
+# "You've hit your 5-hour limit" has a hyphen in the word before "limit" (seen live).
+LIMITED = re.compile(r"usage limit|limit reached|hit your (?:[\w-]+ )?limit|rate.?limit|overloaded|"
                      r"API Error:?\s*(?:429|529)", re.I)
 
 
