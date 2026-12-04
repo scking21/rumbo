@@ -1,0 +1,47 @@
+{
+  "capture_scope": "isolated_both_directions",
+  "observations": [
+    {
+      "connection": "codex-scratch-1",
+      "generation": 1,
+      "kind": "request",
+      "request": 0,
+      "thread": "test-thread"
+    },
+    {
+      "connection": "codex-scratch-1",
+      "generation": 1,
+      "kind": "automated_response",
+      "request": 0,
+      "thread": "test-thread"
+    },
+    {
+      "connection": "codex-scratch-1",
+      "generation": 1,
+      "kind": "resolved",
+      "request": 0,
+      "thread": "test-thread"
+    },
+    {
+      "connection": "codex-scratch-1",
+      "generation": 2,
+      "kind": "request",
+      "request": 1,
+      "thread": "test-thread"
+    },
+    {
+      "connection": "codex-scratch-1",
+      "generation": 2,
+      "kind": "aborted",
+      "request": 1,
+      "thread": "test-thread"
+    },
+    {
+      "connection": "codex-scratch-1",
+      "generation": 2,
+      "kind": "resolved",
+      "request": 1,
+      "thread": "test-thread"
+    }
+  ]
+}
