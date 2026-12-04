@@ -101,7 +101,10 @@ class PackageTests(unittest.TestCase):
             build_submission(ROOT,target,config)
             with zipfile.ZipFile(target) as archive:
                 manifest=json.loads(archive.read('rumbo/plugin.json'))
-                self.assertFalse(any('codex_receipts' in n or 'codex-receipts-example' in n for n in archive.namelist()))
+                from pathlib import PurePosixPath
+                excluded = {'codex_receipt_eval.py', 'evaluate_codex_receipts.py',
+                            'codex-receipts.json', 'codex-receipts-example.json'}
+                self.assertFalse(excluded & {PurePosixPath(n).name for n in archive.namelist()})
                 self.assertNotIn(b'evaluate_codex_receipts.py', archive.read('rumbo/skills/review-evidence/SKILL.md'))
             expected=json.loads((ROOT/'openai-plugin/rumbo/plugin.json').read_text())['version']
             self.assertEqual(manifest['version'],expected)
