@@ -6,7 +6,8 @@ of the o. The wordmark is a monoline geometric lowercase whose o is that fix.
 
     python3 docs/brand/make_logo.py
 
-writes docs/brand/*.svg and the two plugin listing icons. Standard library only.
+writes docs/brand/*.svg and the legacy Claude and portable/hosted SVGs.
+It does not generate the local Codex PNG. Standard library only.
 """
 import math
 from pathlib import Path
@@ -95,7 +96,7 @@ FILES = {
     'rumbo-wordmark-reversed.svg': lambda: wordmark(PAPER, FIX_ON_DARK),
 }
 
-# The plugin listings use the app icon.
+# Kept for Claude and portable/hosted packages; the local Codex manifest uses its own PNG.
 ICONS = ['rumbo/.claude-plugin/icon.svg', 'openai-plugin/rumbo/assets/icon.svg']
 
 if __name__ == '__main__':
