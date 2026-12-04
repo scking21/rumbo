@@ -57,7 +57,7 @@ def validate_url(name, value):
 def read_plugin(root, review_profile):
     base=root/'openai-plugin/rumbo'
     files={}
-    allowed={'plugin.json','mcp.json','README.md','.codex-plugin/plugin.json','assets/icon.svg','scripts/run_mcp.py','scripts/commitments.py','skills/commitments/SKILL.md','skills/coordinate-work/SKILL.md','skills/review-evidence/SKILL.md'}
+    allowed={'plugin.json','mcp.json','README.md','.codex-plugin/plugin.json','assets/icon.svg','assets/icon-midnight-blue.png','scripts/run_mcp.py','scripts/commitments.py','skills/commitments/SKILL.md','skills/coordinate-work/SKILL.md','skills/review-evidence/SKILL.md'}
     for path in base.rglob('*'):
         if path.is_symlink():
             raise ValueError('Symlink packaging is forbidden')
@@ -75,6 +75,10 @@ def read_plugin(root, review_profile):
     missing=required-files.keys()
     if missing:
         raise ValueError('Missing required plugin input: '+', '.join(sorted(missing)))
+    if review_profile == 'local':
+        del files['assets/icon.svg']
+    else:
+        files.pop('assets/icon-midnight-blue.png', None)
     manifest=json.loads(files['plugin.json'])
     def inspect_keys(value):
         if isinstance(value,dict):
@@ -179,11 +183,17 @@ def build_local(root,target):
         b"The scorer is optional, makes no external requests, and grants no authority.\n"
     )
     local_manifest = json.loads(files['plugin.json'])
-    local_version = json.loads(files['.codex-plugin/plugin.json'])['version']
+    codex_manifest = json.loads(files['.codex-plugin/plugin.json'])
+    local_version = codex_manifest['version']
     local_manifest['version'] = local_version
-    publication = local_manifest['extensions']['com.openai']['publication']
+    extension = local_manifest['extensions']['com.openai']
+    for key in ('composerIcon', 'logo'):
+        extension['interface'][key] = codex_manifest['interface'][key]
+    extension['interface']['brandColor'] = '#1466F5'
+    publication = extension['publication']
     publication['release_notes'] = (
-        local_version+' adds optional metadata-only Codex prompt receipt evaluation. '+publication['release_notes']
+        local_version+' updates the Codex icon to Midnight Blue. '
+        '0.3.19 adds optional metadata-only Codex prompt receipt evaluation. '+publication['release_notes']
     )
     files['plugin.json'] = pretty(local_manifest)
     runtime=root/'rumbo/scripts/record.py'

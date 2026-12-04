@@ -44,5 +44,6 @@ class QuestionStdioTests(unittest.TestCase):
             report=json.loads(output.read_text())
             self.assertEqual(report['archive_sha256'],digest)
             self.assertEqual(len(report['cases']),7)
-            self.assertEqual(report['adapter'],'0.3.18')
+            codex = json.loads((ROOT/'openai-plugin/rumbo/.codex-plugin/plugin.json').read_text())
+            self.assertEqual(report['adapter'],codex['version'])
             self.assertEqual(report['server']['version'],'0.3.6')
