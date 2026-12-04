@@ -61,6 +61,28 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(list(plugin_data.iterdir()),[])
             self.assertFalse((project/'.rumbo').exists())
 
+    def test_local_codex_receipt_tool_is_canonical_and_executable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)/'local.zip'
+            build_local(ROOT, target)
+            skill = 'rumbo/skills/review-evidence/'
+            with zipfile.ZipFile(target) as archive:
+                self.assertEqual(archive.read(skill+'evaluate_codex_receipts.py'),
+                                 (ROOT/'scripts/codex_receipt_eval.py').read_bytes())
+                self.assertEqual(archive.read(skill+'codex-receipts-example.json'),
+                                 (ROOT/'experiments/outcome-evidence/codex-receipts.json').read_bytes())
+                self.assertIn(b'evaluate_codex_receipts.py', archive.read(skill+'SKILL.md'))
+                archive.extractall(tmp)
+            root = Path(tmp)/skill
+            result = subprocess.run([sys.executable, str(root/'evaluate_codex_receipts.py')],
+                                    input=(root/'codex-receipts-example.json').read_bytes(),
+                                    capture_output=True, check=True)
+            observed = json.loads(result.stdout)['observed']
+            self.assertEqual((observed['questions'], observed['resolutions'],
+                              observed['automated_responses'], observed['operator_responses'],
+                              observed['aborted_without_observed_response']), (2, 2, 1, 0, 1))
+            self.assertEqual(result.stderr, b'')
+
     def test_submission_refuses_missing_or_placeholder_configuration(self):
         for config in [{},dict(mcp_url='http://localhost:8765/mcp'),dict(mcp_url='https://example.com/mcp')]:
             with self.assertRaises(ValueError):validate_public_config(config)
@@ -79,6 +101,8 @@ class PackageTests(unittest.TestCase):
             build_submission(ROOT,target,config)
             with zipfile.ZipFile(target) as archive:
                 manifest=json.loads(archive.read('rumbo/plugin.json'))
+                self.assertFalse(any('codex_receipts' in n or 'codex-receipts-example' in n for n in archive.namelist()))
+                self.assertNotIn(b'evaluate_codex_receipts.py', archive.read('rumbo/skills/review-evidence/SKILL.md'))
             expected=json.loads((ROOT/'openai-plugin/rumbo/plugin.json').read_text())['version']
             self.assertEqual(manifest['version'],expected)
             self.assertTrue(manifest['extensions']['com.openai']['publication']['release_notes'].startswith(expected+': '))
