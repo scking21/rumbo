@@ -459,6 +459,15 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(limit_wait("Claude AI usage limit reached", 900, sunday), 900)
         self.assertEqual(limit_wait("resets 13pm (UTC)", 60, sunday), 60)
 
+    def test_every_limit_message_seen_live_is_a_limit(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        from claude_multiturn_eval import LIMITED
+        for text in ("You've hit your limit \u00b7 resets 3pm (UTC)", "You've hit your weekly limit",
+                     "turn 21: You've hit your 5-hour limit \u00b7 resets 5:20pm (UTC)",
+                     "5-hour limit reached \u2219 resets 1:30pm (UTC)", "Claude AI usage limit reached"):
+            self.assertTrue(LIMITED.search(text), text)
+        self.assertFalse(LIMITED.search("turn 3: claude -p printed no result"))
+
     def test_a_compaction_summary_is_not_a_turn(self):
         sys.path.insert(0, os.path.join(ROOT, "scripts"))
         import claude_multiturn_eval
@@ -477,6 +486,27 @@ class RunnerTests(unittest.TestCase):
                 handle.write(json.dumps(entry) + "\n")
         self.assertEqual(claude_multiturn_eval.replies(transcript),
                          "[reply in turn 1]\nFirst.\n\n[reply in turn 2]\nSecond.")
+        self.assertEqual(claude_multiturn_eval.replies(transcript, {2}), "[reply in turn 2]\nSecond.")
+
+    def test_a_background_task_notice_is_not_a_turn(self):
+        # Live: Haiku ran a shell command in the background, and its completion
+        # notice in the transcript failed the check of the original prompts.
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import claude_multiturn_eval
+        transcript = os.path.join(self.tmp.name, "background.jsonl")
+        entries = [
+            {"type": "user", "message": {"role": "user", "content": "Plan the offsite."}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "First."}]}},
+            {"type": "user", "message": {"role": "user", "content":
+                "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n</task-notification>"}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Done."}]}},
+            {"type": "user", "message": {"role": "user", "content": "Write plan.md."}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Second."}]}},
+        ]
+        with open(transcript, "w", encoding="utf-8") as handle:
+            for entry in entries:
+                handle.write(json.dumps(entry) + "\n")
+        self.assertEqual(claude_multiturn_eval._original_turns(transcript), ["Plan the offsite.", "Write plan.md."])
         self.assertEqual(claude_multiturn_eval.replies(transcript, {2}), "[reply in turn 2]\nSecond.")
 
     def test_regrade_takes_only_the_run_directory(self):

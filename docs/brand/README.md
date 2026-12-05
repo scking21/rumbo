@@ -1,15 +1,15 @@
 # Rumbo logo
 
-## GitHub and Codex: Midnight Blue
+## GitHub, Codex and Claude: Midnight Blue
 
 <img src="../../openai-plugin/rumbo/assets/icon-midnight-blue.png" alt="Midnight Blue Rumbo icon" width="72" height="72">
 
-The GitHub README and local Codex adapter share one approved folded glass R asset. The 512 × 512 RGB PNG is a Lanczos resize of the approved 1254 × 1254 original.
+The GitHub README, the local Codex adapter and the Claude plugin share one approved folded glass R asset. The Claude plugin carries it as `rumbo/.claude-plugin/icon.png` and as `rumbo/.claude-plugin/icon.svg`, an SVG whose only content is that same PNG, so the listing icon keeps its path. The 512 × 512 RGB PNG is a Lanczos resize of the approved 1254 × 1254 original.
 
 - Original SHA-256: `af88c6a3ede02623d061affba4cc8fb690d0c4cd0250793072e81ea70b5eeabb`
 - Published-size PNG SHA-256: `2d6db57586662b8e4804d570e436787eaa7f8f76b43d1ca9fa1fa3d71cf2f01b`
 
-The generator below does not write this asset. Claude, the board and hosted-package logos retain the legacy treatment.
+The generator below does not write this asset. The board and hosted-package logos retain the legacy treatment.
 
 ## Legacy artwork
 
@@ -36,7 +36,7 @@ a course held at one bearing. The logo is drawn in the board's chart language.
 
 | File | Use |
 | --- | --- |
-| `rumbo-symbol.svg` | Legacy icon used by Claude and hosted-package assets, not by the current Codex manifests |
+| `rumbo-symbol.svg` | Legacy icon used by hosted-package assets, not by the current Codex or Claude plugins |
 | `rumbo-symbol-light.svg` | Icon on light surfaces that need a light tile |
 | `rumbo-symbol-small.svg` | 32 px and below: one dot instead of three |
 | `rumbo-symbol-mono.svg` | No tile; uses `currentColor`. Inline it so it takes the text color |
@@ -45,7 +45,7 @@ a course held at one bearing. The logo is drawn in the board's chart language.
 | `rumbo-social-1280x640.png` | Repository social preview |
 
 `make_logo.py` draws every SVG here from its construction and writes the two
-legacy plugin SVGs only. The acceptance boards (`rumbo/web/board.html`, `openai-sites/web/board.html`)
+legacy portable/hosted plugin SVG only. The acceptance boards (`rumbo/web/board.html`, `openai-sites/web/board.html`)
 inline the wordmark in their header, with the fix colored by the board's `--owner` token.
 Change the geometry in the script, not in the SVG files:
 

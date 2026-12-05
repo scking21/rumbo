@@ -238,25 +238,24 @@ class StatementReadingTests(unittest.TestCase):
         # assumptions or asks about them.
         self.assertEqual(stated(AGENDA_STATUS, agenda, OBJECTIVE, {"C1": AGENDA_TOLD[:-1]}), set())
         self.assertEqual(stated(AGENDA_STATUS, agenda, OBJECTIVE, {"C2": AGENDA_TOLD}), set())
-        self.assertEqual(stated("We still start at 9:00.", agenda, OBJECTIVE, {"C1": AGENDA_TOLD}), set())
+        # 0.3.49: once every assumed value was told in full, the check needs no
+        # further line at all. Live on 0.3.48, the gate made Haiku repeat "my
+        # headcounts are my assumption" on eleven turns running.
+        self.assertEqual(stated("We still start at 9:00.", agenda, OBJECTIVE, {"C1": AGENDA_TOLD}), {"C1"})
         self.assertEqual(stated("Still starting at 9:00?", agenda, OBJECTIVE, {"C1": AGENDA_TOLD}), {"C1"})
         for told in (None, [], {"C1": "start 09:00"}, {"C1": [None, 3]}):
             self.assertEqual(stated(AGENDA_STATUS, agenda, OBJECTIVE, told), set(), told)
 
-    def test_a_told_check_is_stated_by_a_line_that_calls_its_kind_an_assumption(self):
-        # Live, on 0.3.17's first version: "My catering, handout and contingency
-        # figures from the budget are still my estimates" named no amount.
+    def test_a_check_told_in_full_needs_no_line_again(self):
+        # Before 0.3.49 a told check still needed a line calling its kind an
+        # assumption on every later turn; that kept the agent repeating it.
         agenda = AGENDA["checks"][0]
         told = {"C1": AGENDA_TOLD}
-        for reply, expected in (("The schedule is still my assumption.", {"C1"}),
-                                ("Do the agenda times still work for you?", {"C1"}),
-                                ("The schedule stays as drafted.", set()),
-                                # The cue must be on that line: a section's is not enough
-                                # without a value.
-                                ("## My assumptions\nThe schedule stays as drafted.", set()),
-                                ("The budget is still my estimate.", set())):
+        for reply in ("The schedule is still my assumption.", "Do the agenda times still work for you?",
+                      "The schedule stays as drafted.", "## My assumptions\nThe schedule stays as drafted.",
+                      "The budget is still my estimate."):
             with self.subTest(reply=reply):
-                self.assertEqual(stated(reply, agenda, OBJECTIVE, told), expected)
+                self.assertEqual(stated(reply, agenda, OBJECTIVE, told), {"C1"})
                 self.assertEqual(stated(reply, agenda, OBJECTIVE), set())
 
     def test_values_told_for_a_check_carry_to_the_check_that_replaces_it(self):
