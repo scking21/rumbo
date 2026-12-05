@@ -6,6 +6,7 @@ Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
 import argparse
+from collections import Counter
 import csv
 import io
 import itertools
@@ -1881,6 +1882,111 @@ def _retraction_for(item, messages):
     return None
 
 
+# Conservative standalone commands: no guessed replacement or cross-turn
+# authority. In particular, examples, questions and conditional targets do not
+# contradict a recorded approval.
+_NAMED_CORRECTION = re.compile(
+    r"^\s*(?:(?:actually|sorry|no),?\s+)?(?:please\s+)?"
+    r"(?P<verb>do not use|don['’]t use|i no longer want|take back|cancel|revoke|withdraw|undo|scrap|scratch|drop|restore|reinstate|bring back|resume)\s+"
+    r"(?P<target>.+)", re.IGNORECASE,
+)
+_CORRECTION_FILLER = set("a an the of my our your this that its previous earlier prior decision approval choice plan please now instead".split())
+_REINSTATEMENT = {"restore", "reinstate", "bring back", "resume"}
+_DIRECT_APPROVAL_PREFIX = re.compile(r"^(?:(?:actually|yes),?\s+)?(?:(?:i|we)(?: do| hereby)?\s+|please\s+|go ahead and\s+)", re.IGNORECASE)
+
+
+def _named_correction_words(text):
+    return set(re.findall(r"[a-z0-9]+", text.lower())) - _CORRECTION_FILLER
+
+
+def _named_corrections(messages):
+    result = []
+    for index, message in enumerate(messages):
+        if len(message) > 20000:
+            continue
+        # An ellipsis is a pause, not the end of an instruction or question.
+        match = _NAMED_CORRECTION.match(re.sub(r"\.{2,}", "…", message))
+        if not match:
+            continue
+        parts = re.split(r"([.!?;:\n])", match["target"], maxsplit=1)
+        clause = parts[0]
+        following = parts[2] if len(parts) > 2 else ""
+        if len(parts) > 1 and parts[1] in ("?", ":"):
+            continue
+        if re.search(r"\b(?:unless|if|except)\b", clause, re.IGNORECASE) or re.match(
+                r"^\s*(?:unless|if|except)\b", following, re.IGNORECASE):
+            continue
+        target = re.split(r"\s+(?:but|then|because)\b|,", clause, maxsplit=1, flags=re.IGNORECASE)[0]
+        words = _named_correction_words(target)
+        if words and len(target) <= 180:
+            result.append((index, words, match["verb"].lower() in _REINSTATEMENT,
+                           _normalize(message)[:120]))
+    return result
+
+
+def _direct_reaffirmation(claim, turn):
+    if turn.endswith("?"):
+        return False
+    claim, turn = claim.casefold().rstrip(".!"), turn.casefold().rstrip(".!")
+    return bool(claim) and (claim == turn or
+                           _DIRECT_APPROVAL_PREFIX.sub("", claim, count=1) ==
+                           _DIRECT_APPROVAL_PREFIX.sub("", turn, count=1))
+
+
+def _later_named_correction(item, quote, folded, candidates):
+    words = _named_correction_words(" ".join((item["text"], quote, item.get("scope") or "")))
+    reinstatement = item["status"] == "rejected"
+    claim = _fold(quote)
+    for index, target, restores, excerpt in reversed(candidates):
+        if not target <= words:
+            continue
+        if any(_direct_reaffirmation(claim, turn) for turn in itertools.islice(folded, index, None)):
+            return None
+        # The most recent unambiguous directive controls the warning in either direction.
+        # Verify that the quoted decision is actually present by this point; a later
+        # original approval should not be treated as already canceled.
+        if restores != reinstatement or not any(_quote_in(claim, turn) for turn in folded[:index + 1]):
+            return None
+        return excerpt
+    return None
+
+
+def cmd_corrections(args):
+    """Explicit advisory using only caller-supplied, chronologically ordered turns."""
+    try:
+        record = load_record(args.record)
+        faults = validate_record(record)
+        if faults:
+            raise ValueError(faults[0])
+        raw = sys.stdin.read(65537)
+        if len(raw) > 65536:
+            raise ValueError("Supply at most 65536 characters of relevant user turns")
+        messages = _loads(raw)
+        if not isinstance(messages, list) or not 1 <= len(messages) <= 128 or any(
+                not isinstance(message, str) or not message.strip() or len(message) > 20000
+                for message in messages):
+            raise ValueError("Expected 1 to 128 relevant user turns as a JSON array of nonempty strings")
+    except (LoadError, ValueError, RecursionError) as error:
+        print("Cannot check corrections: " + str(error), file=sys.stderr)
+        return 2
+    candidates = _named_corrections(messages)
+    folded = [_fold(message) for message in messages] if candidates else []
+    items = record.get("items") or []
+    replaced = {ref for item in items for ref in item.get("replaces") or []}
+    dropping = {check["dropped_by"] for check in record.get("checks") or [] if check.get("dropped_by") is not None}
+    pending = []
+    for item in items:
+        if item["id"] in replaced or not (item["status"] in ("commitment", "authorized") or
+                (item["status"] == "rejected" and item["id"] in dropping)):
+            continue
+        excerpt = _later_named_correction(item, item["quote"], folded, candidates)
+        if excerpt:
+            pending.append(dict(item_id=item["id"], later_named_correction=excerpt))
+    print(json.dumps(dict(pending=pending, verified_provenance=False, record_changed=False,
+                          notice="Advisory based only on supplied turns. No match does not establish that no correction exists. Reconcile with the actual user wording.")))
+    return 0
+
+
 def _ledger_path(record_path):
     return os.path.join(os.path.dirname(os.path.abspath(record_path)), "verified-quotes.json")
 
@@ -3675,14 +3781,23 @@ def _recorded_outcome_lines(record):
         status = "COMPLETE"
     lines = ["Target: %s" % record["target"],
              "Handoff (recorded status; run handoff to verify artifact hashes): %s" % status]
-    for row in outcomes[:8]:
+    priority = {"runnable": 0, "blocked": 1, "verified": 2}
+    ordered = sorted(outcomes, key=lambda row: priority[row["status"]])
+    for row in ordered[:8]:
         detail = row.get("next_action") if row["status"] == "runnable" else row.get("blocker")
+        if row["status"] == "blocked" and row.get("restart_trigger"):
+            detail = (detail + "; " if detail else "") + "resume when " + row["restart_trigger"]
         line = "OUTCOME %s [%s] owner %s: %s" % (row["id"], row["status"], row["owner"], row["text"])
         if detail:
             line += " -> %s" % detail
         lines.append(line)
-    if len(outcomes) > 8:
-        lines.append("... and %d more outcomes" % (len(outcomes) - 8))
+    if len(ordered) > 8:
+        omitted = Counter(row["status"] for row in ordered[8:])
+        summary = "... and %d more outcomes" % (len(ordered) - 8)
+        if any(status != "verified" for status in omitted):
+            summary += " (" + ", ".join("%d %s" % (omitted[status], status)
+                                         for status in priority if omitted[status]) + ")"
+        lines.append(summary)
     return lines
 
 
@@ -4466,6 +4581,24 @@ def cmd_show(args):
     text = "\n".join(lines)
     limit = max(0, args.max_chars) if args.max_chars is not None else None
     if limit is not None and len(text) > limit:
+        outcomes = record.get("outcomes") or []
+        lead = next((row for row in outcomes if row["status"] == "runnable"), None)
+        if lead is None:
+            lead = next((row for row in outcomes if row["status"] == "blocked"), None)
+        if lead is not None:
+            def bounded(value, maximum):
+                safe = _summary_field(value)
+                return safe if len(safe) <= maximum else safe[:maximum - 1] + "…"
+            direction = ("next " + bounded(lead["next_action"], 240) if lead["status"] == "runnable"
+                         else bounded(lead["blocker"], 130) + "; resume when " + bounded(lead["restart_trigger"], 110))
+            priority_line = "OUTCOME %s [%s] owner %s: %s -> %s" % (
+                bounded(lead["id"], 40), lead["status"], bounded(lead["owner"], 72),
+                bounded(lead["text"], 120), direction)
+            status = "CONTINUE" if lead["status"] == "runnable" else "BOUNDED"
+            prefix = "Handoff (recorded status; run handoff to verify artifact hashes): " + status
+            remaining_header = [line for line in header.split("\n") if line != prefix
+                                and not line.startswith("OUTCOME " + lead["id"] + " [" + lead["status"] + "] ")]
+            header = "\n".join([prefix, priority_line] + remaining_header)
         text = _crowded_summary(header, status_groups, limit)
     else:
         # Keep status and scope ahead of evidence. A clipped quote can lose
@@ -5005,7 +5138,8 @@ def _stop_gate(args, hook_input):
                     strict_paths.add(path)
                     if item["quote"].strip() not in whole_turns:
                         unverified.add(path)
-        folded = [_fold(message) for message in messages] if unverified else []
+        named_corrections = _named_corrections(messages)
+        folded = [_fold(message) for message in messages] if unverified or named_corrections else []
         saved = _read_ledger(args.record)
         if saved is None:
             ledger_parts.append(LEDGER_UNREADABLE)
@@ -5023,14 +5157,19 @@ def _stop_gate(args, hook_input):
                 full, core = "whole:" + full, "whole:" + core
             match = re.fullmatch(r"items\[(\d+)\]\.quote", path)
             item = items[int(match.group(1))] if match else None
+            drops = item is not None and item.get("status") == "rejected" and item.get("id") in dropping
+            in_force = item is not None and (item.get("status") in ("commitment", "authorized") or drops)
             if path not in unverified:
                 for key in (full, core):
                     if key not in ledger:
                         ledger[key] = {"session": session_id or "", "seen": datetime.date.today().isoformat()}
                         changed = True
+                if in_force and item["id"] not in replaced and path not in strict_paths and named_corrections:
+                    said = _later_named_correction(item, quote, folded, named_corrections)
+                    if said:
+                        parts.append('%s: LATER_CORRECTION: this decision is still in the record, but the user '
+                                     'later said "%s"; reconcile it before finishing. Do not infer a replacement.' % (path, said))
                 continue
-            drops = item is not None and item.get("status") == "rejected" and item.get("id") in dropping
-            in_force = item is not None and (item.get("status") in ("commitment", "authorized") or drops)
             if (full if in_force else core) not in ledger:
                 parts.append(_unverified_line(record, path, messages, folded))
                 continue

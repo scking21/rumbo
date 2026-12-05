@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 from . import __version__
-from .core import Engine, RumboError
+from .core import ACTION_FIELDS, Engine, RumboError, fields, identifier, integer
 from .protocol import safe_json, serve_stdio
 from .server import create_server
 
@@ -13,6 +13,31 @@ def _json(text,source):
     try:return safe_json(text)
     except (ValueError,RecursionError) as e:
         raise RumboError('BAD_INPUT',source+' is not one valid JSON value: '+str(e))
+
+
+def _decision_review(engine, payload):
+    """Capture the review basis once, before the human confirmation prompt."""
+    fields(payload, *ACTION_FIELDS['decide'])
+    identifier(payload['task_id'], 'task_id')
+    integer(payload['contract_revision'], 'contract_revision')
+    integer(payload['artifact_revision'], 'artifact_revision')
+    state = engine.snapshot()
+    if not state['contract_revision']:
+        raise RumboError('NO_CONTRACT', 'The human owner must initialize a contract first')
+    if engine.actor != state['decision_owner']:
+        raise RumboError('FORBIDDEN', 'Only the configured decision owner may decide')
+    engine._current_contract(payload['contract_revision'], state)
+    task = engine._task(payload['task_id'], state)
+    artifact = engine._current_artifact(task, payload['artifact_revision'], state)
+    basis = engine.review_basis(task, state)
+    if payload.setdefault('expected_review_basis', basis) != basis:
+        raise RumboError('STALE_REVIEW', 'The supplied review basis changed. Reopen the task and inspect its current evidence and owner decision.')
+    return dict(project_id=state['project_id'], goal=state['goal'],
+                original_request=state['original_request'], constraints=state['constraints'],
+                task_id=task['id'], title=task['title'], status=task['status'],
+                stale_reason=task['stale_reason'], artifact=artifact, acceptance=task['acceptance'],
+                evidence=engine._current_evidence(task, state),
+                last_recorded_decision=task['decisions'][-1] if task['decisions'] else None)
 
 
 class _ProjectAtCallTime:
@@ -76,11 +101,18 @@ def main(argv=None):
             if not sys.stdin.isatty():
                 raise RumboError('HUMAN_CONFIRMATION_REQUIRED','Noninteractive invocation refused; use the trusted local operator flow. A terminal is not proof of human identity')
             payload=_json(Path(args.file).read_text(),args.file)
-            print(json.dumps(payload,indent=2,ensure_ascii=False))
+            if args.action == 'decide':
+                engine = Engine(args.root, args.owner, 'human', create=False)
+                review = _decision_review(engine, payload)
+                print('Review the current criteria and evidence. Inspect the separate artifact bytes against the recorded SHA-256 before confirming:')
+                print(json.dumps(review, indent=2, ensure_ascii=True))
+            print(json.dumps(payload,indent=2,ensure_ascii=args.action == 'decide'))
             phrase='CONFIRM '+args.action
             if input('As the human decision owner, type '+phrase+': ')!=phrase:
                 raise RumboError('CANCELLED')
-            result=Engine(args.root,args.owner,'human').execute(args.action,payload)
+            if args.action != 'decide':
+                engine = Engine(args.root, args.owner, 'human')
+            result = engine.execute(args.action, payload)
         else:
             if args.command=='mcp':
                 # A host starts this before the owner may have initialized the project: answer the
