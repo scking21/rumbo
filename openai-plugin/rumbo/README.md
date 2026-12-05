@@ -1,6 +1,6 @@
-# Rumbo 0.3.21 local plugin review candidate
+# Rumbo 0.3.22 local plugin review candidate
 
-The package bundles Codex adapter 0.3.21 and Python engine 0.3.7. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
+The package bundles Codex adapter 0.3.22 and Python engine 0.3.8. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
 
 Python 3.9+ on Linux/macOS is required. The installed launcher starts unbound. The human operator first initializes the approved project through the trusted source-release CLI, then registers an alias using `python3 -m rumbo.registry --plugin-data /absolute/plugin/data add project-alias --root /absolute/project`. The host supplies that same private directory as `PLUGIN_DATA`; aliases live in `projects.json`. The agent calls `rumbo_list_projects`, then `rumbo_connect_project` with only the approved alias. It cannot supply paths or roles or reconnect within that process.
 
@@ -47,3 +47,6 @@ On `isError:true` and `structuredContent.code == "STALE_QUESTION"`, nothing was 
 
 ### Replacing one protected check observation (Codex 0.3.21)
 Use ordinary `rumbo_verify_checks` for read-only evidence. If the person explicitly replaces one earlier protected observation for a currently accepted task, call `rumbo_replace_check_observation` with that earlier `observation_id` as `supersede_observation_id` and the same task/contract/artifact revisions. Do not share or substitute the one-use recording token. This local coordination write does not append evidence or change acceptance, and only fences that ID on compatible launchers. Previous-version workers do not participate; do not rely on the fence in a mixed-version workflow. Before using retirement on a project, bring its participating local workers and backup/restore tooling to this version or newer. Old packages cannot reconnect or back up a ledger once any retirement is recorded. Retain a pre-retirement backup if you may need to use the older tooling; do not delete retirement records as a rollback shortcut. After a stale response, read current state rather than retrying the old observation.
+
+### Reviewed decisions and compact handoffs (Codex 0.3.22)
+The compact handoff puts runnable and blocked work ahead of completed work. The explicit commitments `corrections` command flags clearly named corrections in authorized user turns provided on stdin. It does not read host session data or change approvals automatically. The interactive local terminal shows the evidence and guards the exact decision basis through confirmation. Source archives include the specific synthetic receipt fixture needed to rebuild the same local Codex ZIP.
