@@ -82,6 +82,17 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(interface['composerIcon'], './'+relative)
                     self.assertEqual(interface['logo'], './'+relative)
 
+    def test_claude_plugin_icon_is_the_same_midnight_blue_png(self):
+        import base64, re
+        data = (ROOT/'openai-plugin/rumbo/assets/icon-midnight-blue.png').read_bytes()
+        claude = ROOT/'rumbo/.claude-plugin'
+        self.assertEqual((claude/'icon.png').read_bytes(), data)
+        svg = (claude/'icon.svg').read_text()
+        embedded = re.findall(r'href="data:image/png;base64,([A-Za-z0-9+/=]+)"', svg)
+        self.assertEqual(len(embedded), 1)
+        self.assertEqual(base64.b64decode(embedded[0]), data)
+        self.assertNotIn('<path', svg)
+
     def test_local_codex_receipt_tool_is_canonical_and_executable(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)/'local.zip'

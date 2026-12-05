@@ -5,7 +5,7 @@ Subcommands: validate, check, show, lookup, handoff, init, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
-import argparse
+import bisect
 from collections import Counter
 import csv
 import io
@@ -17,15 +17,50 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import re
 import stat
 import sys
-import tempfile
 import unicodedata
-from urllib.parse import urlsplit
 
 DEFAULT_RECORD = os.path.join(".rumbo", "record.json")
+
+
+class _LazyPattern:
+    """A regular expression compiled the first time a hook uses it.
+
+    The module defines about sixty patterns, and compiling them all took most of the
+    time importing it, on every hook call, while a call uses only some of them. After
+    the first use, its methods are the compiled pattern's own; .pattern needs no
+    compiling, so patterns built from others' sources stay lazy.
+    """
+
+    def __init__(self, pattern, flags=0):
+        self.pattern = pattern
+        self._flags = flags
+
+    def __getattr__(self, name):
+        compiled = re.compile(self.pattern, self._flags)
+        for attr in ("search", "match", "fullmatch", "finditer", "findall", "sub", "subn", "split",
+                     "flags", "groups", "groupindex", "scanner"):
+            setattr(self, attr, getattr(compiled, attr))
+        return getattr(compiled, name)
+
+
+def _lazy_pattern(pattern, flags=0):
+    return _LazyPattern(pattern, flags)
+
+
+def Path(*parts):
+    """pathlib.Path, imported on first use: only the source checks need it."""
+    from pathlib import Path as path
+    return path(*parts)
+
+
+def urlsplit(url):
+    """urllib.parse.urlsplit, imported on first use: only reviewed handoffs need it."""
+    from urllib.parse import urlsplit as split
+    return split(url)
+
 
 STATUSES = [
     "exploring",
@@ -53,7 +88,7 @@ STATUS_ORDER = [
 CHECK_KINDS = ["fits_window", "before", "within_budget"]
 
 OUTCOME_STATUSES = ["runnable", "blocked", "verified"]
-SHA256_TEXT = re.compile(r"[0-9a-f]{64}")
+SHA256_TEXT = _lazy_pattern(r"[0-9a-f]{64}")
 HOOK_ARTIFACT_LIMIT = 16 * 1024 * 1024
 HANDOFF_CACHE_RECORD_LIMIT = 1024 * 1024
 HANDOFF_STREAM_RECORD_LIMIT = 16 * 1024 * 1024
@@ -85,11 +120,11 @@ NUDGE_NO_YEAR = ("rumbo: the dates here have no year. Keep them without one in w
                  "and ask if the year matters.")
 # "May" only with its capital: "may 3 people come?" names no date.
 MONTH_NAME = r"(?:(?i:(?:jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*)|May)"
-MONTH_DAY = re.compile(r"\b" + MONTH_NAME + r"\.?\s+\d{1,2}(?:st|nd|rd|th)?\b"
+MONTH_DAY = _lazy_pattern(r"\b" + MONTH_NAME + r"\.?\s+\d{1,2}(?:st|nd|rd|th)?\b"
                        r"|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?" + MONTH_NAME + r"\b")
-YEAR_WORD = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)")
+YEAR_WORD = _lazy_pattern(r"(?<!\d)(?:19|20)\d{2}(?!\d)")
 
-PLANNING_PATTERN = re.compile(
+PLANNING_PATTERN = _lazy_pattern(
     r"(?<!\S:)(?<!\bline )(?<![\w\]]\[)\b\d{1,2}:\d{2}\b(?!:\d)"
     r"|\$\s?\d"
     r"|\b\d{4}-\d{2}-\d{2}\b"
@@ -109,8 +144,8 @@ class LoadError(Exception):
 
 
 MAX_JSON_DEPTH = 64
-JSON_STRING = re.compile(r'"[^"]*"')
-JSON_BRACKET = re.compile(r"[][{}]")
+JSON_STRING = _lazy_pattern(r'"[^"]*"')
+JSON_BRACKET = _lazy_pattern(r"[][{}]")
 
 
 def _bounded_int(value):
@@ -178,7 +213,32 @@ def load_record_snapshot(path):
 
 
 def load_record(path):
-    return load_record_snapshot(path)[0]
+    record = load_record_snapshot(path)[0]
+    _start_reading(record)
+    return record
+
+
+# A hook reads the one record it loaded many times over: every check builds its
+# source text from the items, and every problem line, status line and stated-reply
+# test reads the same values in it again. On a record of 470 checks the Stop hook
+# spent most of its time rebuilding the same lists. The commands only read the record
+# load_record returns, never change it, so what is worked out from it is kept until
+# the next load. Code that calls these functions with a record of its own (tests,
+# other tools) gets no memo and the same answers.
+_READING = None
+
+
+def _start_reading(record):
+    global _READING
+    _READING = (record, {})
+
+
+def _record_memo(record):
+    """The memo dict for record while main() reads it, else None."""
+    reading = _READING
+    if reading is not None and reading[0] is record:
+        return reading[1]
+    return None
 
 
 # --------------------------------------------------------------- helpers
@@ -209,6 +269,46 @@ def _source_text(record, check):
     list selects no items. Done, rejected, and replaced history never sources a
     current check, even when explicitly referenced.
     """
+    memo = _record_memo(record)
+    refs = check.get("refs")
+    if memo is None or not (refs is None or (type(refs) is list and all(type(ref) is str for ref in refs))):
+        return _build_source_text(record, check)
+    # The same refs give the same text, and returning the same string object lets the
+    # per-text readings below find it by identity.
+    key = ("source", None if refs is None else tuple(refs))
+    text = memo.get(key)
+    if text is None:
+        active = memo.get("active")
+        if active is None:
+            active = memo["active"] = _active_quotes(record)
+        positions, by_id = active
+        if refs is None:
+            chosen = [quote for _position, quote in positions]
+        else:
+            # Record order, as _build_source_text walks the items.
+            chosen = [quote for _position, quote in sorted(
+                entry for ref in set(refs) for entry in by_id.get(ref, ()))]
+        text = memo[key] = "\n".join([record["objective"]["quote"]] + chosen)
+    return text
+
+
+def _active_quotes(record):
+    """([(position, quote)] of the items that may source a check, and the same entries by
+    string id), as _build_source_text selects them."""
+    items = record.get("items") or []
+    replaced = {ref for item in items for ref in item.get("replaces") or []}
+    positions, by_id = [], {}
+    for position, item in enumerate(items):
+        if item["status"] in ("done", "rejected") or item["id"] in replaced:
+            continue
+        entry = (position, item["quote"])
+        positions.append(entry)
+        if type(item["id"]) is str:
+            by_id.setdefault(item["id"], []).append(entry)
+    return positions, by_id
+
+
+def _build_source_text(record, check):
     quotes = [record["objective"]["quote"]]
     items = record.get("items") or []
     replaced = {ref for item in items for ref in item.get("replaces") or []}
@@ -229,7 +329,16 @@ TENS_WORDS = {w: 10 * i for i, w in enumerate(
     "twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
 SCALE_WORDS = {"thousand": 1000, "million": 10 ** 6, "billion": 10 ** 9}
 # Written after a number: "$1.5k", "1.8 million", "$2.5M" (bare "5m" is meters or minutes).
-SCALE_SUFFIX = re.compile(r"(?:\s*(thousand|million|billion)\b|([kK])\b|([mM]|bn)\b)", re.IGNORECASE)
+# "MM", "mn" and "mil" are millions too, as finance writes them: "$2.5MM", "$3 mil" (0.3.48).
+SCALE_SUFFIX = _lazy_pattern(r"(?:\s*(thousand|million|billion)\b|([kK])\b|(mm|mn|bn|m|[^\S\n]*mil)\b)",
+                             re.IGNORECASE)
+SCALE_FACTORS = {"k": 1000, "m": 10 ** 6, "mm": 10 ** 6, "mn": 10 ** 6, "mil": 10 ** 6, "bn": 10 ** 9}
+# A currency word after a scale letter makes it money as a sign before does: "2.5m dollars".
+CURRENCY_WORD_AFTER = _lazy_pattern(r"[^\S\n]*(?:dollars?|euros?|pounds?|bucks)\b", re.IGNORECASE)
+# A currency sign before a decimal point with no whole part: "$.50".
+CURRENCY_POINT = _lazy_pattern(r"(?<![-\u2212\w])[$\u20ac\u00a3][^\S\n]*\.([0-9]+)(?![0-9]|\.[0-9]|[eE][-+]?[0-9])")
+# "50 cents" is also $0.50, as a budget in dollars writes it (0.3.48).
+CENTS_AFTER = _lazy_pattern(r"[^\S\n]*(?:cents?|\u00a2)(?![A-Za-z])", re.IGNORECASE)
 
 
 def _word_numbers(text):
@@ -316,15 +425,15 @@ ORDINAL_FRACTION = (r"[a-z]*(?:fourth|fifth|sixth|seventh|eighth|ninth|tenth|ele
 # sources nothing as an amount.
 _COUNT_WORD = "|".join(sorted(list(UNIT_WORDS) + list(TENS_WORDS), key=len, reverse=True))
 _FRACTION_COUNT = r"(?:an?|\d+|(?:%s)(?:[\s-]+(?:%s|hundred))*)" % (_COUNT_WORD, _COUNT_WORD)
-AMOUNT_CONTINUED = re.compile(
+AMOUNT_CONTINUED = _lazy_pattern(
     r"[\s-]+(?:and[\s-]+" + _FRACTION_COUNT + r"[\s-]+(?:half|halves|quarters?|thirds?|" + ORDINAL_FRACTION + r")\b|(?:point|dot)\b"
     r"|(?:half|halves|quarters?|thirds?|" + ORDINAL_FRACTION + r")\b(?!-(?:hours?|days?|weeks?|minutes?)\b))",
     re.IGNORECASE)
 # Nor is the part after a spelled decimal point: "five million" in "one point five million".
-AMOUNT_AFTER_POINT = re.compile(r"\b(?:point|dot)[\s-]+$", re.IGNORECASE)
+AMOUNT_AFTER_POINT = _lazy_pattern(r"\b(?:point|dot)[\s-]+$", re.IGNORECASE)
 
 
-DECIMAL_WORD_BEFORE = re.compile(r"\b(?:point|dot)$", re.IGNORECASE)
+DECIMAL_WORD_BEFORE = _lazy_pattern(r"\b(?:point|dot)$", re.IGNORECASE)
 
 
 def _after_decimal_word(text, start):
@@ -343,15 +452,15 @@ def _after_decimal_word(text, start):
 # "1 million and 500", where "and" joins them without a unit: no group is the user's
 # amount alone, in digits or words.
 _SPELLED = "|".join(sorted(list(UNIT_WORDS) + list(TENS_WORDS), key=len, reverse=True))
-SCALED_CONTINUED = re.compile(
+SCALED_CONTINUED = _lazy_pattern(
     r"[\s,]*(?:and\s+(?:\d+(?:\.\d+)?|(?:%s))\b"
     r"|(?:and\s+)?(?:\d+(?:\.\d+)?|(?:%s)(?:[\s-]+(?:%s|hundred|and))*)"
     r"\s*(?:thousand|million|billion|hundred|k\b|dollars?|euros?|pounds?|bucks))" % (_SPELLED, _SPELLED, _SPELLED),
     re.IGNORECASE)
-AFTER_SCALE = re.compile(r"\b(?:thousand|million|billion)[\s,]*(?:and\s+)?$", re.IGNORECASE)
+AFTER_SCALE = _lazy_pattern(r"\b(?:thousand|million|billion)[\s,]*(?:and\s+)?$", re.IGNORECASE)
 
 
-ORDINAL_WORD = re.compile(ORDINAL_FRACTION, re.IGNORECASE)
+ORDINAL_WORD = _lazy_pattern(ORDINAL_FRACTION, re.IGNORECASE)
 
 
 def _after_fraction_prefix(text, start):
@@ -424,17 +533,17 @@ def _is_number_sourced(num, source_text, excluded_unit=None):
 # are its quotes joined by line breaks, and "costs 20" then "Hours for setup" is no
 # 20 hours. It follows the number after spaces or one attached hyphen ("2-hour"), so
 # "costs 20 - hours" and "costs 20, hours" are not lengths of time either.
-MONEY_EXCLUDED_UNIT = re.compile(
+MONEY_EXCLUDED_UNIT = _lazy_pattern(
     r"(?:(?:-|[^\S\n]*)(?:minutes?|mins?|hours?|hrs?|h|seconds?|secs?|days?|weeks?|months?|years?|nights?)"
     r"|st|nd|rd|th)\b", re.IGNORECASE)
 # "9am" or "9.30pm" is a clock time, not $9; a number no clock shows, as in "Rent
 # 500 pm" (a month), stays money.
-MERIDIEM_AFTER = re.compile(r"[^\S\n]*[ap]\.?[^\S\n]*m\b", re.IGNORECASE)
+MERIDIEM_AFTER = _lazy_pattern(r"[^\S\n]*[ap]\.?[^\S\n]*m\b", re.IGNORECASE)
 
 
 # The start of a range that ends in a time is a clock time too, as BARE_HOUR_RANGE
 # reads it: the 2 in "2-4pm" and the 9 in "9-10:30".
-RANGE_TO_CLOCK = re.compile(
+RANGE_TO_CLOCK = _lazy_pattern(
     r"(?:[^\S\n]*[-\u2013\u2014][^\S\n]*|[^\S\n]+(?:to|until|till)[^\S\n]+)[0-9]{1,2}"
     r"(?::[0-9]{2}(?![0-9])|(?:\.[0-9]{2})?(?![0-9])[^\S\n]*[ap]\.?[^\S\n]*m\b)", re.IGNORECASE)
 
@@ -463,11 +572,11 @@ WHOLE_MONTH = (r"(?:(?i:january|february|march|april|june|july|august|september|
 # "$20.50 May fee", "May 20.50", "May 2 thousand dollars", "June 25 euros" and
 # "Monthly costs: May 50" stay money, and "launch in May" ending one quote and "20
 # for printing" starting the next are no May 20.
-DAY_NUMBER = re.compile(r"(?:3[01]|[12]\d|0?[1-9])\Z")
-MONTH_BEFORE = re.compile(r"(?<![A-Za-z])" + WHOLE_MONTH + r"[^\S\n]*\Z")
-MONTH_AFTER = re.compile(r"(?:st|nd|rd|th)?[^\S\n]+(?:of[^\S\n]+)?" + WHOLE_MONTH)
-ISO_DATE = re.compile(r"(?<!\d)\d{4}-(?:1[0-2]|0?[1-9])-(?:3[01]|[12]\d|0?[1-9])(?!\d)")
-CURRENCY_WORD = re.compile(r"[^\S\n]*(?:dollars?|bucks|euros?|pounds?|quid|usd|eur|gbp|cad|aud)\b", re.IGNORECASE)
+DAY_NUMBER = _lazy_pattern(r"(?:3[01]|[12]\d|0?[1-9])\Z")
+MONTH_BEFORE = _lazy_pattern(r"(?<![A-Za-z])" + WHOLE_MONTH + r"[^\S\n]*\Z")
+MONTH_AFTER = _lazy_pattern(r"(?:st|nd|rd|th)?[^\S\n]+(?:of[^\S\n]+)?" + WHOLE_MONTH)
+ISO_DATE = _lazy_pattern(r"(?<!\d)\d{4}-(?:1[0-2]|0?[1-9])-(?:3[01]|[12]\d|0?[1-9])(?!\d)")
+CURRENCY_WORD = _lazy_pattern(r"[^\S\n]*(?:dollars?|bucks|euros?|pounds?|quid|usd|eur|gbp|cad|aud)\b", re.IGNORECASE)
 
 
 def _line_space(char):
@@ -507,20 +616,20 @@ def _is_money_sourced(num, source_text):
     return _is_number_sourced(num, source_text, excluded_unit=MONEY_EXCLUDED_UNIT)
 
 
-ZERO_QUANTITY = re.compile(
+ZERO_QUANTITY = _lazy_pattern(
     r"\b(0(?:\.0+)?(?![\d.])|zero|no)\s+([A-Za-z][\w-]*)\b",
     re.IGNORECASE,
 )
 # "free" after a hyphen is free of something else ("sugar-free snacks", "hands-free")
 # unless that is a price ("cost-free", "rent-free", "fee-free").
-ZERO_UNIT = re.compile(
+ZERO_UNIT = _lazy_pattern(
     r"(?:(?<![\w-])free\b|\b(?:cost|charge|fee|rent|toll|royalty|commission|tuition|admission)-free\b|"
     r"\bat\s+no\s+charge\b|\bno\s+charge\b|[$€£]\s*0(?:\.0+)?(?![\d.])|"
     r"\bzero\s+(?:dollars?|euros?|pounds?|bucks?|cents?)\b)",
     re.IGNORECASE,
 )
 # A price per count unit: "$25 per seat", "$25 a seat", "$25/seat".
-NUMERIC_RATE = re.compile(
+NUMERIC_RATE = _lazy_pattern(
     r"(?<![\w\d.:])(?:[$€£]\s*)?(\d[\d,]*(?:\.\d+)?)\s*"
     r"(?:dollars?|euros?|pounds?|bucks?|cents?)?(?:\s+(?:per|an?)\s+|\s*/\s*)([A-Za-z][\w-]*)\b",
     re.IGNORECASE,
@@ -612,7 +721,22 @@ def _is_zero_factor_sourced(key, other, source_text):
 # text is read once: a check reads the same quotes for every value it has, and a
 # hook reads them for every check. Reading a 12 KB quote took 25 ms per value.
 _SOURCED_NUMBERS = {}
-_SOURCED_NUMBERS_KEPT = 256
+_SOURCED_NUMBERS_KEPT = 4096
+# Each kept reading holds its text, and a check without refs reads every quote of
+# the record: the readings kept are bounded by their texts' total length as well.
+_KEPT_CHARS_LIMIT = 32 * 1024 * 1024
+_KEPT_CHARS = {}
+
+
+def _keep(cache, key, value, chars, limit=_SOURCED_NUMBERS_KEPT):
+    """cache[key] = value, emptying cache first when it holds limit entries or would
+    hold more than _KEPT_CHARS_LIMIT characters of text."""
+    held = _KEPT_CHARS.get(id(cache), 0)
+    if len(cache) >= limit or held + chars > _KEPT_CHARS_LIMIT:
+        cache.clear()
+        held = 0
+    cache[key] = value
+    _KEPT_CHARS[id(cache)] = held + chars
 
 
 def _sourced_numbers(source_text, excluded_unit=None):
@@ -621,15 +745,13 @@ def _sourced_numbers(source_text, excluded_unit=None):
     found = _SOURCED_NUMBERS.get(key)
     if found is None:
         found = frozenset(_read_numbers(source_text, excluded_unit))
-        if len(_SOURCED_NUMBERS) >= _SOURCED_NUMBERS_KEPT:
-            _SOURCED_NUMBERS.clear()
-        _SOURCED_NUMBERS[key] = found
+        _keep(_SOURCED_NUMBERS, key, found, len(source_text))
     return found
 
 
-NUMBER_COMMA = re.compile(r"(?<=\d),(?=\d)")
+NUMBER_COMMA = _lazy_pattern(r"(?<=\d),(?=\d)")
 # A currency code before a number marks money like a sign does: "USD 20", "EUR 2.5M".
-CURRENCY_CODE_BEFORE = re.compile(r"(?<![A-Za-z])(?:usd|eur|gbp|cad|aud)[^\S\n]*\Z", re.IGNORECASE)
+CURRENCY_CODE_BEFORE = _lazy_pattern(r"(?<![A-Za-z])(?:usd|eur|gbp|cad|aud)[^\S\n]*\Z", re.IGNORECASE)
 
 
 def _currency_before(text, start):
@@ -689,11 +811,12 @@ def _read_numbers(source_text, excluded_unit=None):
         # "$1.5k" is 1500 and "1.8 million" is 1800000, never 1.5 or 1.8. A bare "M"
         # scales only after a currency sign: "$2.5M" is money, "5m" is a length.
         scale = SCALE_SUFFIX.match(no_commas, match.end())
-        scaled = bool(scale and (scale.group(1) or scale.group(2) or currency))
+        scaled = bool(scale and (scale.group(1) or scale.group(2) or currency
+                                 or CURRENCY_WORD_AFTER.match(no_commas, scale.end())))
         if scaled:
-            word = (scale.group(1) or scale.group(2) or scale.group(3)).lower()
+            word = (scale.group(1) or scale.group(2) or scale.group(3)).strip().lower()
             try:
-                value *= {"k": 1000, "m": 10 ** 6, "bn": 10 ** 9}.get(word) or SCALE_WORDS[word]
+                value *= SCALE_FACTORS.get(word) or SCALE_WORDS[word]
             except decimal.DecimalException:
                 # "$1e999999k" is past what a Decimal holds: no amount anyone means, and
                 # an error here would block every stop of the session as a gate error.
@@ -717,6 +840,14 @@ def _read_numbers(source_text, excluded_unit=None):
                 and (before_sign < 0 or not no_commas[before_sign].isdecimal())):
             value = -value
         yield value
+        if not currency and not scaled and CENTS_AFTER.match(no_commas, match.end()):
+            yield value / 100
+    # "$.50" is 0.5 (0.3.48). A sign before it, or a scale after it ("$.5M"), and the
+    # amount is left to be read another way.
+    if "." in no_commas:
+        for match in CURRENCY_POINT.finditer(no_commas):
+            if not SCALE_SUFFIX.match(no_commas, match.end()):
+                yield decimal.Decimal("0." + match.group(1))
     # Spelled numbers: "twelve", "four hundred fifty dollars", "five thousand".
     for start, end, value in _word_numbers(source_text):
         if value is None:
@@ -766,7 +897,23 @@ def _amount(text):
     return None
 
 
+_STATED_MINUTES = {}
+
+
 def _stated_minutes(source_text):
+    """Every duration, in minutes, that source_text states in hours, in text order.
+
+    Read once per text, as _sourced_numbers reads numbers: each segment of each
+    schedule check asks it of the same sources.
+    """
+    found = _STATED_MINUTES.get(source_text)
+    if found is None:
+        found = tuple(_read_stated_minutes(source_text))
+        _keep(_STATED_MINUTES, source_text, found, len(source_text))
+    return found
+
+
+def _read_stated_minutes(source_text):
     """Yield every duration, in minutes, that source_text states in hours.
 
     "2-hour", "1.5 hours", "2h", "two hours", "an hour", "half an hour",
@@ -1012,7 +1159,7 @@ def _stated_minutes(source_text):
             yield value
 
 
-NON_MINUTE_TIME_UNIT = re.compile(
+NON_MINUTE_TIME_UNIT = _lazy_pattern(
     r"(?:-|[^\S\n]*)(?:hours?|hrs?|h|seconds?|secs?|days?|weeks?|months?|years?|nights?)\b", re.IGNORECASE)
 
 
@@ -1044,25 +1191,59 @@ def _sourced_spans(source_text):
     spans = set()
     for line in source_text.split("\n"):
         spans |= _range_spans(line)
-    if len(_SOURCED_SPANS) >= _SOURCED_NUMBERS_KEPT:
-        _SOURCED_SPANS.clear()
-    found = _SOURCED_SPANS[source_text] = frozenset(spans)
+    found = frozenset(spans)
+    _keep(_SOURCED_SPANS, source_text, found, len(source_text))
     return found
 
 
+# An hour said in words or with "o'clock": "nine am", "twelve p.m.", "9 o'clock",
+# "nine o'clock in the morning", "3 in the afternoon". A digit hour needs "o'clock" or
+# a half of the day after it (with am or pm and no minutes, HOUR_MERIDIEM reads it);
+# an hour word needs one of those or am or pm, since "nine" alone is a count (0.3.48).
+HOUR_WORDS = {word: hour for hour, word in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve".split(), 1)}
+SPOKEN_HOUR = _lazy_pattern(
+    r"(?:\b(" + "|".join(HOUR_WORDS) + r")|(?<![0-9:.$\u20ac\u00a3])([0-9]{1,2})(?![0-9]))[^\S\n]*-?[^\S\n]*"
+    r"(?:(o['\u2019]?[^\S\n]*clock\b)[^\S\n]*)?(?:([AaPp])\.?[^\S\n]*[Mm]\b)?", re.IGNORECASE)
+SPOKEN_HOUR_NAMES = {hour: word for word, hour in HOUR_WORDS.items()}
+_HOUR = r"(" + "|".join(HOUR_WORDS) + r"|(?<![0-9:.$\u20ac\u00a3])[0-9]{1,2}(?![0-9:.]))"
+_MERIDIEM = r"(?:[^\S\n]*([AaPp])\.?[^\S\n]*[Mm]\b\.?)?"
+# "half past nine", "a quarter past 9", "quarter to ten am" (0.3.48).
+SPOKEN_PAST = _lazy_pattern(r"\b(half|quarter)[^\S\n]+(past|after|to|before|til|till)[^\S\n]+" + _HOUR + r"\b" + _MERIDIEM,
+                            re.IGNORECASE)
+# "nine thirty am", "nine-fifteen p.m.", "ten oh five in the morning": an hour word and
+# its minutes in words, with am, pm or the half of the day after them (0.3.48).
+_MINUTE_UNITS = "one two three four five six seven eight nine".split()
+_MINUTE_TEENS = "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_MINUTE_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}
+SPOKEN_MINUTES = _lazy_pattern(
+    r"\b(" + "|".join(HOUR_WORDS) + r")[^\S\n]*[-\s][^\S\n]*(?:(o|oh)[^\S\n]*[-\s][^\S\n]*(" + "|".join(_MINUTE_UNITS)
+    + r")|(" + "|".join(_MINUTE_TEENS) + r")|(" + "|".join(_MINUTE_TENS) + r")(?:[^\S\n]*[-\s][^\S\n]*("
+    + "|".join(_MINUTE_UNITS) + r"))?)\b" + _MERIDIEM, re.IGNORECASE)
+# What says the half of the day after an hour said this way: the morning, or the
+# afternoon, evening or night.
+SPOKEN_HALF = _lazy_pattern(r"[^\S\n]*(?:(in[^\S\n]+the[^\S\n]+morning)|(?:in[^\S\n]+the[^\S\n]+"
+                            r"(?:afternoon|evening)|at[^\S\n]+night|tonight))\b", re.IGNORECASE)
+# "9h00" and "17h30", as much of Europe writes a time, and "1700 hours" or "0900h",
+# as the military does (0.3.48). A bare "0900" stays a number.
+H_TIME = _lazy_pattern(r"(?<![\w.:$\u20ac\u00a3])([01]?[0-9]|2[0-3])h([0-5][0-9])(?![\w:])")
+MILITARY_TIME = _lazy_pattern(r"(?<![\w.:$\u20ac\u00a3])([01][0-9]|2[0-3])([0-5][0-9])[^\S\n]*(?:hours|hrs|h)\b",
+                              re.IGNORECASE)
+# "Midday" is noon as much as "noon" is (0.3.48).
+NOON_WORD = _lazy_pattern(r"\b(?:noon|mid-?day)\b", re.IGNORECASE)
 # Words after a clock time that keep it in the morning or name its half already.
-HALF_OF_DAY = re.compile(r"[AaPp](?![A-Za-z])|\s+[AaPp](?=\s*(?:[^\w\s$€£]|$))|\s*(?:[AaPp]\.|[AaPp]\.?\s*[Mm](?![A-Za-z])|in\s+the\s+morning)",
+HALF_OF_DAY = _lazy_pattern(r"[AaPp](?![A-Za-z])|\s+[AaPp](?=\s*(?:[^\w\s$€£]|$))|\s*(?:[AaPp]\.|[AaPp]\.?\s*[Mm](?![A-Za-z])|in\s+the\s+morning)",
                          re.IGNORECASE)
 
 
 # "9.30pm": a dot between the hour and its minutes makes a time only with am or pm
 # after it on the same line, as MERIDIEM_AFTER reads it for money.
-DOT_TIME = re.compile(r"(?<![0-9:.$€£])([0-9]{1,2})\.([0-9]{2})(?![0-9])[^\S\n]*([AaPp])\.?[^\S\n]*[Mm]\b")
+DOT_TIME = _lazy_pattern(r"(?<![0-9:.$€£])([0-9]{1,2})\.([0-9]{2})(?![0-9])[^\S\n]*([AaPp])\.?[^\S\n]*[Mm]\b")
 # A range's start is a bare hour that the end's time tells how to read: "2-4pm",
 # "9 to 11am", "9-10:30". The end is read as the time reader reads it alone: as a
 # TIME_TOKEN with its seconds and am or pm, as a DOT_TIME, or as an hour with am or
 # pm. An end with neither minutes nor am/pm ("June 3-5", "9 to 5") makes no time.
-BARE_HOUR_RANGE = re.compile(
+BARE_HOUR_RANGE = _lazy_pattern(
     r"(?<![0-9:.$€£])([0-9]{1,2})(?:[^\S\n]*[-\u2013\u2014][^\S\n]*|[^\S\n]+(?:to|until|till)[^\S\n]+)([0-9]{1,2})"
     r"(?::([0-9]{2})(?::([0-9]{2}))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b)?"
     r"|\.([0-9]{2})(?![0-9])[^\S\n]*([AaPp])\.?[^\S\n]*[Mm]\b"
@@ -1099,11 +1280,23 @@ def _range_starts(text):
             yield {start, other}
 
 
-TIME_TOKEN = re.compile(r"(?<![0-9:])([0-9]{1,2}):([0-9]{2})(?::([0-9]{2}))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b\.?)?")
-HOUR_MERIDIEM = re.compile(r"(?<![0-9:.$])([0-9]{1,2})\s*([AaPp])\.?\s*[Mm]\b")
+TIME_TOKEN = _lazy_pattern(r"(?<![0-9:])([0-9]{1,2}):([0-9]{2})(?::([0-9]{2}))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b\.?)?")
+HOUR_MERIDIEM = _lazy_pattern(r"(?<![0-9:.$])([0-9]{1,2})\s*([AaPp])\.?\s*[Mm]\b")
 # As for numbers, which times a text states does not depend on the time looked
 # for, so each text is read once (see _SOURCED_NUMBERS).
 _SOURCED_TIMES = {}
+
+
+def _spoken_time(hour, minute, meridiem, after):
+    """The times an hour from 1 to 12 said in words names: in the half of the day its am or
+    pm or the words after it (a SPOKEN_HALF match) name, else in either half. Twelve, whose
+    half the words say less plainly ("twelve at night"), is either half unless am or pm says."""
+    if not meridiem and after and hour != 12:
+        meridiem = "a" if after.group(1) else "p"
+    if meridiem:
+        return {(hour % 12 + (12 if meridiem in ("p", "P") else 0), minute)}
+    # As a bare time, either half of the day: the hour is the user's, the half the agent's reading.
+    return {(hour % 12, minute), (hour % 12 + 12, minute)}
 
 
 def _sourced_times(source_text):
@@ -1131,7 +1324,11 @@ def _sourced_times(source_text):
         hour, minute = int(match.group(1)), int(match.group(2))
         if 1 <= hour <= 12 and minute <= 59:
             times.add((hour % 12 + (12 if match.group(3) in ("p", "P") else 0), minute))
-    for starts in _range_starts(source_text):
+    # A range that ends at noon or midnight starts as one that ends at 12:00pm or 12:00am:
+    # "from 9 until noon" starts at 09:00 (0.3.48).
+    lowered = source_text.lower()
+    clock_words = "noon" in lowered or "midday" in lowered or "mid-day" in lowered or "midnight" in lowered
+    for starts in _range_starts(_clock_words(source_text) if clock_words else source_text):
         times.update((hour, 0) for hour in starts)
     # "9am", "9 p.m.": an hour with a meridiem and no minutes.
     for match in HOUR_MERIDIEM.finditer(source_text):
@@ -1140,11 +1337,50 @@ def _sourced_times(source_text):
             times.add((hour % 12 + (12 if match.group(2) in ("p", "P") else 0), 0))
     if re.search(r"\bmidnight\b", source_text, re.IGNORECASE):
         times.add((0, 0))
-    if re.search(r"\bnoon\b", source_text, re.IGNORECASE):
+    if NOON_WORD.search(source_text):
         times.add((12, 0))
-    if len(_SOURCED_TIMES) >= _SOURCED_NUMBERS_KEPT:
-        _SOURCED_TIMES.clear()
-    found = _SOURCED_TIMES[source_text] = frozenset(times)
+    if "h" in source_text or "H" in source_text:
+        for pattern in (H_TIME, MILITARY_TIME):
+            times.update((int(match.group(1)), int(match.group(2))) for match in pattern.finditer(source_text))
+    # "nine am", "9 o'clock", "five o'clock in the afternoon" (0.3.48).
+    # "9 in the morning" and "three in the afternoon" too: the half of the day makes the
+    # number an hour.
+    for match in SPOKEN_HOUR.finditer(source_text):
+        word, digits, oclock, meridiem = match.group(1), match.group(2), match.group(3), match.group(4)
+        hour = HOUR_WORDS[word.lower()] if word else int(digits)
+        after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())
+        if not 1 <= hour <= 12 or not (oclock or after or (word and meridiem)):
+            continue
+        times.update(_spoken_time(hour, 0, meridiem, after))
+    if "half" in lowered or "quarter" in lowered:
+        for match in SPOKEN_PAST.finditer(source_text):
+            part, direction, hour_text, meridiem = match.groups()
+            hour = HOUR_WORDS.get(hour_text.lower()) or int(hour_text)
+            if not 1 <= hour <= 12:
+                continue
+            minute = 30 if part.lower() == "half" else 15
+            if direction.lower() in ("to", "before", "til", "till"):
+                if part.lower() == "half":
+                    continue
+                hour, minute = hour - 1 or 12, 45
+            after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())
+            times.update(_spoken_time(hour, minute, meridiem, after))
+    for match in SPOKEN_MINUTES.finditer(source_text):
+        hour = HOUR_WORDS[match.group(1).lower()]
+        meridiem = match.group(7)
+        after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())
+        if not (meridiem or after):
+            continue
+        if match.group(3):
+            minute = _MINUTE_UNITS.index(match.group(3).lower()) + 1
+        elif match.group(4):
+            minute = _MINUTE_TEENS.index(match.group(4).lower()) + 10
+        else:
+            minute = _MINUTE_TENS[match.group(5).lower()] + (
+                _MINUTE_UNITS.index(match.group(6).lower()) + 1 if match.group(6) else 0)
+        times.update(_spoken_time(hour, minute, meridiem, after))
+    found = frozenset(times)
+    _keep(_SOURCED_TIMES, source_text, found, len(source_text))
     return found
 
 
@@ -1174,18 +1410,44 @@ def _is_time_sourced(time_str, source_text):
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
+# A day of the month in words: "September eighteenth", "the twenty-first of June" (0.3.48).
+_ORDINAL_UNITS = ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
+                  "fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth").split()
+ORDINAL_DAY_WORDS = [None] + _ORDINAL_UNITS + ["twentieth"] + ["twenty-" + word for word in _ORDINAL_UNITS[:9]] + \
+    ["thirtieth", "thirty-first"]
+
+
+_DATES_SOURCED = {}
 
 
 def _is_date_sourced(date_str, source_text):
     """Return (month_day_sourced, year_sourced) for a YYYY-MM-DD or MM-DD date.
 
+    Kept per date and text: a check's dates are asked of the same quotes for its
+    problem line and again for each replaced item that may source them.
+    """
+    key = (date_str, source_text) if isinstance(date_str, str) else None
+    found = _DATES_SOURCED.get(key) if key is not None else None
+    if found is None:
+        found = _read_date_sourced(date_str, source_text)
+        if key is not None:
+            _keep(_DATES_SOURCED, key, found, len(source_text))
+    return found
+
+
+def _read_date_sourced(date_str, source_text):
+    """Return (month_day_sourced, year_sourced) for a YYYY-MM-DD or MM-DD date.
+
     Month-day is sourced by the month name or its abbreviation with the day in
     either order ("March 20", "Mar. 20th", "20 March", "the 20th of March"), by
-    "03-20" (also in "2026-03-20T10:00"), by "2026/03/20", or by the two numbers
+    "03-20" (also in "2026-03-20T10:00"), by "2026/03/20", by the two numbers
     around a slash ("3/20" or "20/3": the values are the user's, the reading is
-    the agent's). A range's two ends count, joined by a dash or by "to",
-    "through", "thru", "until" or "till". The year only by the 4-digit year. An
-    MM-DD date has no year, so year_sourced is False.
+    the agent's), by the day in words ("March twentieth", "the twentieth of
+    March"), by "20-Mar", "2026-3-20" or "2026.03.20", or by the two numbers
+    around dots before a year ("20.03.2026", "3.20.26"; 0.3.48). A range's two
+    ends count, joined by a dash or by "to", "through", "thru", "until" or
+    "till". The year only by the 4-digit year. An MM-DD date has no year, so
+    year_sourced is False.
     """
     date = parse_date(date_str)
     if date is None:
@@ -1198,6 +1460,11 @@ def _is_date_sourced(date_str, source_text):
     dash = r"(?:\s*[-\u2013\u2014]\s*|\s+(?:to|through|thru|until|till)\s+)"
     any_month = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
                  r"|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?(?![a-z])")
+    # The day in words, after its month or before "of" and its month. The month is its
+    # name or its abbreviation with a period, and "May" counts only with its capital:
+    # "you may first want to check" and "mar the first draft" name no date.
+    word = ORDINAL_DAY_WORDS[date.day].replace("-", r"[\s-]")
+    word_month = r"(?-i:May)" if date.month == 5 else rf"(?:{name}|{name[:3]}\.{sept})"
     patterns = [
         rf"\b{month}\s+{day}\b",
         rf"(?<![\d/.:-]){day}\s+(?:of\s+)?{month}(?![a-z])",
@@ -1213,6 +1480,16 @@ def _is_date_sourced(date_str, source_text):
         rf"(?<![\d/.:-])\d{{4}}/0?{date.month}/0?{date.day}(?!\d)",
         rf"(?<![\d/.:-])0?{date.month}/0?{date.day}(?!\d)",
         rf"(?<![\d/.:-])0?{date.day}/0?{date.month}(?!\d)",
+        rf"\b{word_month}\s+(?:the\s+)?{word}\b",
+        rf"\b(?:the\s+)?{word}\s+of\s+{word_month}(?![a-z])",
+        # "18-Sep" and "18-Sep-2027", as spreadsheets write a date ("Sep-18" can be
+        # September 2018 there, so it sources nothing); "2027-9-18" and "2027.09.18";
+        # and the two numbers around dots before a year, in either order, as around a
+        # slash: "18.09.2027", "9.18.27" (0.3.48).
+        rf"(?<![\d/.:-]){day}-{month}(?![a-z])",
+        rf"(?<![\d/.:-])\d{{4}}(?:-0?{date.month}-|\.0?{date.month}\.)0?{date.day}(?:(?=[Tt]\d)|(?!\w|[.:-]\d))",
+        rf"(?<![\w/.:-])0?{date.day}\.0?{date.month}\.(?:\d{{4}}|\d{{2}})(?:(?=[Tt]\d)|(?!\w|[.:-]\d))",
+        rf"(?<![\w/.:-])0?{date.month}\.0?{date.day}\.(?:\d{{4}}|\d{{2}})(?:(?=[Tt]\d)|(?!\w|[.:-]\d))",
     ]
     month_day = False
     for index, pattern in enumerate(patterns):
@@ -1243,8 +1520,17 @@ def unsourced_values(record, check):
 # assumption. A replacement that drops an option should take its values away
 # (see dropped_by); one that only chooses it should not, and only the agent
 # knows which it was. So the problem lines name the replaced words instead.
-def _item_replacements(items):
-    """Map each replaced item ID to its direct successors, in record order."""
+def _item_replacements(items, record=None):
+    """Map each replaced item ID to its direct successors, in record order.
+
+    With the record main() is reading, the map is worked out once; callers only read it.
+    """
+    memo = _record_memo(record) if record is not None else None
+    if memo is not None and items is record.get("items"):
+        newer_of = memo.get("newer_of")
+        if newer_of is None:
+            newer_of = memo["newer_of"] = _item_replacements(items)
+        return newer_of
     newer_of = {}
     for item in items:
         for ref in item.get("replaces") or []:
@@ -1263,29 +1549,85 @@ def replaced_sources(record, check, unsourced):
     if not unsourced:
         return [], [], []
     items = record.get("items") or []
-    newer_of = _item_replacements(items)
+    newer_of = _item_replacements(items, record)
     refs = check.get("refs")
     names_value = SOURCES_VALUE[check["kind"]]
     given, olds = set(), []
-    for item in items:
-        newer = newer_of.get(item["id"])
+    memo = _record_memo(record)
+    fast = memo is not None and items is record.get("items")
+    if fast:
+        # Only replaced items can give a value, and only those whose words name a value
+        # of the check's kind; on a large record that is a few of its items.
+        key = ("replaced_items", check["kind"])
+        candidates = memo.get(key)
+        if candidates is None:
+            candidates = memo[key] = [
+                (item, newer) for item in items for newer in [newer_of.get(item["id"])]
+                if newer and item["status"] not in ("done", "rejected")
+                and (not isinstance(item["quote"], str) or names_value.search(item["quote"]))]
+        if refs is not None and type(refs) is list and all(type(ref) is str for ref in refs):
+            refs = frozenset(refs)
+            # The few candidates the refs name, as the loop below would keep them:
+            # by their own id or the id of an item that replaced them.
+            index_key = ("replaced_index", check["kind"])
+            index = memo.get(index_key)
+            if index is None:
+                index = memo[index_key] = _candidate_index(candidates)
+            if index is not False:
+                candidates = [candidates[at] for at in sorted({at for ref in refs for at in index.get(ref, ())})]
+    else:
+        candidates = ((item, newer_of.get(item["id"])) for item in items)
+    values_key = _check_values_key(check)
+    for item, newer in candidates:
         if not newer or item["status"] in ("done", "rejected"):
             continue
-        if refs is not None and item["id"] not in refs and not any(new in refs for new in newer):
+        if refs is not None and not _listed(item["id"], refs) and not any(_listed(new, refs) for new in newer):
             continue
         # Words that name no value of this kind source none, and each value is read
         # within one text, so the item's own quote is all there is to read: reading the
         # check's sources again with each quote made a large record time out the hooks.
-        if not names_value.search(item["quote"]):
+        # The memo's candidates already passed this test.
+        if not (fast and isinstance(item["quote"], str)) and not names_value.search(item["quote"]):
             continue
-        still = {label for label, _reading, _value in _unsourced(record, check, source=item["quote"])}
+        still = {label for label, _reading, _value in _unsourced(record, check, item["quote"], values_key)}
         found = {label for label in unsourced if label not in still}
         if found:
             given |= found
             olds.append(item["id"])
     labels = [label for label in unsourced if label in given]
     newer_ids = {new for old in olds for new in newer_of[old]}
+    if not newer_ids:
+        return labels, olds, []
+    if fast and all(type(new) is str for new in newer_ids):
+        by_id = memo.get("positions")
+        if by_id is None:
+            by_id = memo["positions"] = {}
+            for position, item in enumerate(items):
+                if type(item["id"]) is str:
+                    by_id.setdefault(item["id"], []).append(position)
+        return labels, olds, [items[position]["id"] for position in
+                              sorted(position for new in newer_ids for position in by_id.get(new, ()))]
     return labels, olds, [item["id"] for item in items if item["id"] in newer_ids]
+
+
+def _candidate_index(candidates):
+    """Map each string id to the positions of the candidates it names, by their own id or a
+    newer one's; False when an id is not a string, so the caller walks every candidate."""
+    index = {}
+    for at, (item, newer) in enumerate(candidates):
+        ids = [item["id"]] + list(newer)
+        if any(type(name) is not str for name in ids):
+            return False
+        for name in ids:
+            index.setdefault(name, set()).add(at)
+    return index
+
+
+def _listed(item_id, refs):
+    """item_id in refs, for refs a list or, from replaced_sources, a frozenset of strings."""
+    if type(refs) is frozenset and type(item_id) is not str:
+        return any(ref == item_id for ref in refs)
+    return item_id in refs
 
 
 def _id_list(ids):
@@ -1316,7 +1658,7 @@ OWN_AMOUNTS = "fails only with the unsourced amounts"
 
 
 # A price as the user writes one, with its currency sign: "$45", "€1,200.50".
-CURRENCY_NUMBER = re.compile(r"[$€£][^\S\n]?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?![\d,.]*\d)")
+CURRENCY_NUMBER = _lazy_pattern(r"[$€£][^\S\n]?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?![\d,.]*\d)")
 
 
 def _prices(source_text):
@@ -1416,63 +1758,148 @@ def problem_line(record, check, passed, unsourced):
     return None
 
 
-def _unsourced(record, check, source=None):
+# Which of a check's values a text sources depends only on the text and those
+# values: a hook asks it of the same check and text for the problem line, the
+# status line, the own-amounts note and the stated-reply test.
+_UNSOURCED_FIELDS = ("kind", "start", "end", "segments_min", "first", "second", "amounts", "total_cap", "item_cap")
+_UNSOURCED = {}
+_UNSOURCED_KEPT = 4096
+
+
+def _check_values_key(check):
+    """The values _unsourced reads in check, as a string: repr tells 1, 1.0, True and "1"
+    apart, so equal keys read the same values."""
+    return repr(tuple((field, check[field]) for field in _UNSOURCED_FIELDS if field in check))
+
+
+def _unsourced(record, check, source=None, values_key=None):
     """(label, reading, value) for each unsourced value in check; reading names
     the matcher that reads the value in text (see _says). source replaces the
-    check's own source text."""
+    check's own source text; values_key, when given, is _check_values_key(check)."""
     if source is None:
         source = _source_text(record, check)
-    kind = check["kind"]
+    key = (source, values_key if values_key is not None else _check_values_key(check))
+    found = _UNSOURCED.get(key)
+    if found is None:
+        found = tuple(_read_unsourced(check, source, key[1]))
+        _keep(_UNSOURCED, key, found, len(source), _UNSOURCED_KEPT)
+    return list(found)
+
+
+def _read_unsourced(check, source, values_key=None):
+    """The (label, reading, value) entries of check's values that source does not source.
+
+    What each value is tested with and the label it gets do not depend on the text, so
+    they are worked out once per check's values (see _value_tests): a large record asks
+    each check of every replaced item's quote, one text after another.
+    """
+    tests = _VALUE_TESTS.get(values_key) if values_key is not None else None
+    if tests is None:
+        tests = _value_tests(check)
+        if values_key is not None:
+            _keep(_VALUE_TESTS, values_key, tests, 0, _UNSOURCED_KEPT)
     unsourced = []
+    for test in tests:
+        entry = test(source)
+        if entry is not None:
+            unsourced.append(entry)
+    return unsourced
+
+
+_VALUE_TESTS = {}
+
+
+def _value_tests(check):
+    """One function per value of check, in the order its problem line names them: given a
+    text, it returns the value's (label, reading, value) when the text does not source it,
+    else None. A date's two tests share one reading of the text.
+
+    fits_window: start and end as clock times; each segment in minutes, or in hours, or
+    as a range the user wrote ("lunch 12-1pm" is 60), or as the span between two of their
+    times that are its edges on the check's timeline when the check has more than one
+    segment (a 9:00 start and a 12:00 lunch make a 180-minute first segment from 09:00).
+    before: each date's month and day, and its year when it has one. within_budget: each
+    amount as money, or a unit price as money and its quantity as a number (a zero factor
+    needs words that make it zero), then total_cap and item_cap as money.
+    """
+    kind = check["kind"]
+    tests = []
+
+    def missing(label, reading, value, sourced):
+        entry = []
+
+        def test(source):
+            if sourced(source):
+                return None
+            if not entry:
+                entry.append((label(), reading, value))
+            return entry[0]
+        return test
 
     if kind == "fits_window":
-        # start HH:MM
-        if not _is_time_sourced(check["start"], source):
-            unsourced.append((f"start {check['start']}", "time", check["start"]))
-        # end HH:MM
-        if not _is_time_sourced(check["end"], source):
-            unsourced.append((f"end {check['end']}", "time", check["end"]))
-        # segments_min N for each segment. A range the user wrote states its length
-        # ("lunch 12-1pm" is 60), but a segment between two of their times that no
-        # range joins (a 9:00 start and a 12:00 lunch) is the agent's calculation.
+        for field in ("start", "end"):
+            value = check[field]
+            tests.append(missing(lambda field=field, value=value: f"{field} {value}", "time", value,
+                                 lambda source, value=value: _is_time_sourced(value, source)))
+        # Where the user's own times break a window into segments, each segment
+        # between two of them is the user's span: their 9:00 start and 12:00 lunch
+        # make a 180-minute morning. Live sessions on 0.3.48 told the user "the 3- and
+        # 4-hour blocks are my calculation" on turn after turn (0.3.49). One edge must
+        # be a break inside the window: a single segment that fills it is read from
+        # the user's duration words, as before.
+        edges, at = [], parse_time(check["start"])
         for seg in check["segments_min"]:
-            if not _is_minutes_sourced(seg, source):
-                unsourced.append((f"segments_min {fmt_num(seg)}", "minutes", seg))
+            edges.append(at)
+            at = None if at is None or not isinstance(seg, (int, float)) else at + seg
+        edges.append(at)
+        for index, seg in enumerate(check["segments_min"]):
+            ends = [None if edge is None else "%02d:%02d" % divmod(int(edge) % 1440, 60)
+                    if edge == int(edge) else None for edge in edges[index:index + 2]]
+
+            inner = len(check["segments_min"]) > 1
+
+            def sourced(source, seg=seg, ends=ends, inner=inner):
+                return _is_minutes_sourced(seg, source) or (
+                    inner and None not in ends and all(_is_time_sourced(end, source) for end in ends))
+            tests.append(missing(lambda seg=seg: f"segments_min {fmt_num(seg)}", "minutes", seg, sourced))
 
     elif kind == "before":
         for field in ("first", "second"):
             date_val = check[field]
-            month_day_sourced, year_sourced = _is_date_sourced(date_val, source)
-            if not month_day_sourced:
-                unsourced.append((f"{field} month-day {date_val}", "date", date_val))
-            if _has_year(date_val) and not year_sourced:
-                unsourced.append((f"{field} year {date_val[:4]}", "year", date_val[:4]))
+            tests.append(missing(lambda field=field, date_val=date_val: f"{field} month-day {date_val}", "date",
+                                 date_val, lambda source, date_val=date_val: _is_date_sourced(date_val, source)[0]))
+            if _has_year(date_val):
+                tests.append(missing(lambda field=field, date_val=date_val: f"{field} year {date_val[:4]}", "year",
+                                     date_val[:4],
+                                     lambda source, date_val=date_val: _is_date_sourced(date_val, source)[1]))
 
     elif kind == "within_budget":
-        # amounts N for each amount
         for amt in check["amounts"]:
             if isinstance(amt, dict):
                 unit, quantity = amt["unit"], amt["quantity"]
-                unit_sourced = (_is_zero_factor_sourced("unit", quantity, source)
-                                if unit == 0 else _is_money_sourced(unit, source))
-                quantity_sourced = (_is_zero_factor_sourced("quantity", unit, source)
-                                    if quantity == 0 else _is_number_sourced(quantity, source))
-                if not unit_sourced:
-                    unsourced.append((f"amounts unit {fmt_num(unit)}", "money", unit))
-                if not quantity_sourced:
-                    unsourced.append((f"amounts quantity {fmt_num(quantity)}", "number", quantity))
-            elif not _is_money_sourced(amt, source):
-                unsourced.append((f"amounts {fmt_num(amt)}", "money", amt))
-        # total_cap N
+                if unit == 0:
+                    unit_sourced = lambda source, quantity=quantity: _is_zero_factor_sourced("unit", quantity, source)
+                else:
+                    unit_sourced = lambda source, unit=unit: _is_money_sourced(unit, source)
+                if quantity == 0:
+                    quantity_sourced = lambda source, unit=unit: _is_zero_factor_sourced("quantity", unit, source)
+                else:
+                    quantity_sourced = lambda source, quantity=quantity: _is_number_sourced(quantity, source)
+                tests.append(missing(lambda unit=unit: f"amounts unit {fmt_num(unit)}", "money", unit, unit_sourced))
+                tests.append(missing(lambda quantity=quantity: f"amounts quantity {fmt_num(quantity)}", "number",
+                                     quantity, quantity_sourced))
+            else:
+                tests.append(missing(lambda amt=amt: f"amounts {fmt_num(amt)}", "money", amt,
+                                     lambda source, amt=amt: _is_money_sourced(amt, source)))
         cap = check["total_cap"]
-        if not _is_money_sourced(cap, source):
-            unsourced.append((f"total_cap {fmt_num(cap)}", "money", cap))
-        # item_cap N if present
+        tests.append(missing(lambda: f"total_cap {fmt_num(cap)}", "money", cap,
+                             lambda source: _is_money_sourced(cap, source)))
         item_cap = check.get("item_cap")
-        if item_cap is not None and not _is_money_sourced(item_cap, source):
-            unsourced.append((f"item_cap {fmt_num(item_cap)}", "money", item_cap))
+        if item_cap is not None:
+            tests.append(missing(lambda: f"item_cap {fmt_num(item_cap)}", "money", item_cap,
+                                 lambda source: _is_money_sourced(item_cap, source)))
 
-    return unsourced
+    return tuple(tests)
 
 
 def parse_time(text):
@@ -1524,7 +1951,7 @@ def _has_year(text):
     return isinstance(text, str) and len(text) == 10
 
 
-INJECTED_OPENING = re.compile(
+INJECTED_OPENING = _lazy_pattern(
     r"\s*<(system-reminder|ci-monitor-event|create-pr-command|local-command-stdout)(?=[\s>])[^<>]*>")
 
 
@@ -1663,12 +2090,47 @@ def _fold(text):
     return _normalize(re.sub(r"\.{2,}", "\u2026", text.translate(TYPOGRAPHY)))
 
 
-NEGATION = re.compile(r"\b(?:not|no|never|\w+n't|dont|cannot|without|avoid|neither|nor|nobody|none|nothing)\b", re.IGNORECASE)
+NEGATION = _lazy_pattern(r"\b(?:not|no|never|\w+n't|dont|cannot|without|avoid|neither|nor|nobody|none|nothing)\b", re.IGNORECASE)
 
 
 @functools.lru_cache(maxsize=4096)
 def _quote_pattern(quote):
     return re.compile(r"(?<!\w)(?<!\d[.,])" + re.escape(quote) + r"(?!\w|[.,]\d)")
+
+
+def _is_word_char(char):
+    # What \w matches in a str pattern: a letter, digit or numeric character, or "_".
+    return char.isalnum() or char == "_"
+
+
+def _quote_starts(quote, message):
+    """The start of each match _quote_pattern(quote).finditer(message) yields, in order.
+
+    The Stop gate tries every quote of a record against every message, and compiling a
+    pattern for each quote took most of its time on a large record. So the occurrences
+    are found with str.find and the pattern's lookarounds tested by hand: no word
+    character or digit-then-"." or "," just before, no word character or "." or ","
+    then a digit just after. As finditer does, a match that passes resumes the search at
+    its end, and one that fails at the next character. quote is not empty.
+    """
+    size, length = len(quote), len(message)
+    at = message.find(quote)
+    while at >= 0:
+        end = at + size
+        if at and (_is_word_char(message[at - 1]) or
+                   (at > 1 and message[at - 1] in ".," and message[at - 2].isdecimal())):
+            at = message.find(quote, at + 1)
+            continue
+        if end < length and (_is_word_char(message[end]) or
+                             (end + 1 < length and message[end] in ".," and message[end + 1].isdecimal())):
+            at = message.find(quote, at + 1)
+            continue
+        yield at
+        at = message.find(quote, end)
+
+
+SIGN_BEFORE = _lazy_pattern(r"(?:^|[^\d])[-\u2212]\$?$")
+CLAUSE_BREAK = _lazy_pattern(r"[.!?;:\n]")
 
 
 def _quote_in(quote, message, ignore_negation=False):
@@ -1683,18 +2145,48 @@ def _quote_in(quote, message, ignore_negation=False):
     """
     if not quote or quote not in message:
         return False
-    for match in _quote_pattern(quote).finditer(message):
-        start = match.start()
+    for start in _quote_starts(quote, message):
         # A sign in front of a quoted number changes its value: "-$900" is not "$900".
         # Four characters hold what precedes the sign, the sign, an optional "$" and
         # a newline, before which "$" also matches.
-        if re.search(r"(?:^|[^\d])[-\u2212]\$?$", message[max(0, start - 4):start]):
+        if SIGN_BEFORE.search(message[max(0, start - 4):start]):
             continue
         # The clause's last 40 characters: what follows the last clause break among them.
-        clause = re.split(r"[.!?;:\n]", message[max(0, start - 40):start])[-1]
+        clause = CLAUSE_BREAK.split(message[max(0, start - 40):start])[-1]
         if ignore_negation or not NEGATION.search(clause):
             return True
     return False
+
+
+class _Messages:
+    """Folded messages joined once, so a quote finds the messages that hold its text with
+    one search of the whole session instead of a test of each message in turn."""
+
+    SEPARATOR = "\x00"
+
+    def __init__(self, folded):
+        self.folded = folded
+        self.starts = []
+        offset = 0
+        for text in folded:
+            self.starts.append(offset)
+            offset += len(text) + 1
+        self.joined = self.SEPARATOR.join(folded)
+
+    def any_quote_in(self, quote, ignore_negation=False):
+        """any(_quote_in(quote, message, ignore_negation) for message in folded)."""
+        if not quote or self.SEPARATOR in quote:
+            return any(_quote_in(quote, message, ignore_negation) for message in self.folded)
+        joined, starts = self.joined, self.starts
+        at = joined.find(quote)
+        while at >= 0:
+            index = bisect.bisect_right(starts, at) - 1
+            if _quote_in(quote, self.folded[index], ignore_negation):
+                return True
+            if index + 1 >= len(starts):
+                return False
+            at = joined.find(quote, starts[index + 1])
+        return False
 
 
 def _unverified_line(record, path, messages, folded=None):
@@ -1707,8 +2199,10 @@ def _unverified_line(record, path, messages, folded=None):
     source = record["items"][int(match.group(1))] if match else record["objective"]
     quote = _fold(source.get("quote") or "")
     if folded is None:
-        folded = [_fold(message) for message in messages]
-    if any(_quote_in(quote, message, ignore_negation=True) for message in folded):
+        folded = _Messages([_fold(message) for message in messages])
+    if not isinstance(folded, _Messages):
+        folded = _Messages(folded)
+    if folded.any_quote_in(quote, ignore_negation=True):
         return ("%s: UNVERIFIED: these words follow a negation in the same clause of the user's "
                 "message; if the user did say this, quote the whole sentence" % path)
     return "%s: UNVERIFIED: quote not found in the user's messages" % path
@@ -1718,7 +2212,7 @@ def unverified_quotes(record, messages):
     """Return list of JSON paths whose folded quote is not found by _quote_in
     in any single folded message.
     """
-    normalized_messages = [_fold(m) for m in messages]
+    normalized_messages = _Messages([_fold(m) for m in messages])
     unverified = []
 
     # Check objective quote
@@ -1727,7 +2221,7 @@ def unverified_quotes(record, messages):
         quote = objective.get("quote")
         if isinstance(quote, str):
             norm_quote = _fold(quote)
-            if not any(_quote_in(norm_quote, norm_msg) for norm_msg in normalized_messages):
+            if not normalized_messages.any_quote_in(norm_quote):
                 unverified.append("objective.quote")
 
     # Check item quotes
@@ -1737,7 +2231,7 @@ def unverified_quotes(record, messages):
             quote = item.get("quote")
             if isinstance(quote, str):
                 norm_quote = _fold(quote)
-                if not any(_quote_in(norm_quote, norm_msg) for norm_msg in normalized_messages):
+                if not normalized_messages.any_quote_in(norm_quote):
                     unverified.append(f"items[{i}].quote")
 
     return unverified
@@ -1762,10 +2256,10 @@ BEHIND_HEAD = "record: BEHIND:"
 # as well, as in sed. In a message about scripts or the shell, a bare "$1" is an
 # argument; "function" and "variable" are left out, since an event has a function
 # room and a budget has variable costs.
-CODE_SPAN = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
+CODE_SPAN = _lazy_pattern(r"```.*?```|`[^`\n]*`", re.DOTALL)
 CODE_BEFORE = frozenset("{\\=[|<")
 CODE_AFTER = frozenset("}\\]|>`")
-CODE_WORDS = re.compile(r"\b(?:scripts?|shell|bash|zsh|argv|args?|params?|parameters?|positional|regexp?|sed|awk|"
+CODE_WORDS = _lazy_pattern(r"\b(?:scripts?|shell|bash|zsh|argv|args?|params?|parameters?|positional|regexp?|sed|awk|"
                         r"grep|printf|backreferences?|stdin|stdout|command[- ]line)\b", re.IGNORECASE)
 # An item's quote shorter than this says too little to tie a message to it: "Yes" is
 # in many messages (review of 0.3.45).
@@ -1850,12 +2344,12 @@ def record_behind_line(record, messages):
             % (BEHIND_HEAD, len(behind), said))
 
 
-RETRACTION = re.compile(
+RETRACTION = _lazy_pattern(
     r"\b(?:cancel(?:led|ling)?|revoke[sd]?|withdraw(?:n)?|undo|scrap|scratch that|never ?mind|"
     r"instead|change[sd]? my mind|no longer|not anymore|take (?:it|that) back|reverse)\b",
     re.IGNORECASE)
 # Words that point back at an earlier decision rather than at the current task.
-EARLIER_DECISION = re.compile(
+EARLIER_DECISION = _lazy_pattern(
     r"\b(?:previous(?:ly)?|earlier|approv\w*|decision|decided|agreed|choice|chose|"
     r"picked|what i said|last time)\b", re.IGNORECASE)
 STOPWORDS = {"that", "this", "with", "from", "have", "will", "would", "should", "could", "there",
@@ -1885,14 +2379,14 @@ def _retraction_for(item, messages):
 # Conservative standalone commands: no guessed replacement or cross-turn
 # authority. In particular, examples, questions and conditional targets do not
 # contradict a recorded approval.
-_NAMED_CORRECTION = re.compile(
+_NAMED_CORRECTION = _lazy_pattern(
     r"^\s*(?:(?:actually|sorry|no),?\s+)?(?:please\s+)?"
     r"(?P<verb>do not use|don['’]t use|i no longer want|take back|cancel|revoke|withdraw|undo|scrap|scratch|drop|restore|reinstate|bring back|resume)\s+"
     r"(?P<target>.+)", re.IGNORECASE,
 )
 _CORRECTION_FILLER = set("a an the of my our your this that its previous earlier prior decision approval choice plan please now instead".split())
 _REINSTATEMENT = {"restore", "reinstate", "bring back", "resume"}
-_DIRECT_APPROVAL_PREFIX = re.compile(r"^(?:(?:actually|yes),?\s+)?(?:(?:i|we)(?: do| hereby)?\s+|please\s+|go ahead and\s+)", re.IGNORECASE)
+_DIRECT_APPROVAL_PREFIX = _lazy_pattern(r"^(?:(?:actually|yes),?\s+)?(?:(?:i|we)(?: do| hereby)?\s+|please\s+|go ahead and\s+)", re.IGNORECASE)
 
 
 def _named_correction_words(text):
@@ -2029,6 +2523,7 @@ def _read_ledger(record_path):
 
 
 def _write_ledger(record_path, ledger):
+    import tempfile  # imported here: most hook calls never need it
     path = _ledger_path(record_path)
     fd, temp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".verified-")
     try:
@@ -2439,17 +2934,17 @@ VALUE_NUMBER_WORDS = ("zero two three four five six seven eight nine ten eleven 
 VALUE_WORDS = {
     "before": r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?"
               r"|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday",
-    "fits_window": r"noon|midnight|hours?|hrs?|minutes?|mins?|quarters?|half|o'?clock",
+    "fits_window": r"noon|mid-?day|midnight|hours?|hrs?|minutes?|mins?|quarters?|half|o'?clock",
     "within_budget": r"free|dollars?|bucks|euros?|pounds?|cents?|grand",
 }
-NAMES_VALUE = {kind: re.compile(r"\d|[$€£¥]|\b(?:%s|%s)\b" % ("|".join(VALUE_NUMBER_WORDS.split()), words)
+NAMES_VALUE = {kind: _lazy_pattern(r"\d|[$€£¥]|\b(?:%s|%s)\b" % ("|".join(VALUE_NUMBER_WORDS.split()), words)
                                 if kind == "within_budget" else
                                 r"\d|\b(?:%s|%s)\b" % ("|".join(VALUE_NUMBER_WORDS.split()), words),
                                 re.IGNORECASE)
                for kind, words in VALUE_WORDS.items()}
 # Words that can source a value. A decision's "one" is left out above, being as
 # often a pronoun, but the source check reads "one" as 1: "We need one."
-SOURCES_VALUE = {kind: re.compile(r"\bone\b|" + pattern.pattern, re.IGNORECASE) for kind, pattern in NAMES_VALUE.items()}
+SOURCES_VALUE = {kind: _lazy_pattern(r"\bone\b|" + pattern.pattern, re.IGNORECASE) for kind, pattern in NAMES_VALUE.items()}
 
 
 def _validate_check_dropped(record, checks):
@@ -2794,8 +3289,22 @@ CONFLICT_ACTIONS = {
 OWN_AMOUNTS_ACTION = ("if one of them is a cost you worked out from the user's prices, record it as a price per "
                       "unit and check again; otherwise tell the user the plan is within their budget on their "
                       "figures, then what your own amounts would add, and do not call it over budget")
-ASSUMPTION_ACTION = "ask the user, or tell them plainly it is your assumption; never change a value to pass"
+# 0.3.49: Anthropic's guidance is to make routine judgment calls and to ask only
+# what only the user can settle. Through 0.3.48 this line and CONFLICT_TAIL told
+# the agent to ask, and live haiku sessions on eval 14 asked the user to confirm
+# their own values and the agent's estimates 25 to 44 times in 83 turns.
+ASSUMPTION_ACTION = ("tell the user plainly it is your assumption and carry on; ask only if their answer would "
+                     "change the plan and only they can give it; never change a value to pass")
 OPEN_HEADER = "Open problems (resolve each in your answer or tell the user before finishing, in their terms rather than the record's ids):"
+# Printed after the record on every prompt in a session with a record, outside the
+# data wrapper. The skill is read once, near the start: in live haiku sessions of
+# eval 14 no variant session loaded it again after the user came back, and its
+# guidance on asking did not reach the replies there (0.3.49).
+ASK_NOTE = ("rumbo: ask the user only what only they can settle: a conflict between their values, a choice "
+            "they have not made, or a missing value that changes the plan; each question costs them a turn. "
+            "Say plainly which values are your assumptions or calculations and carry on, and never ask them to "
+            "confirm a value they gave. When they decide something, bring the record and the files you wrote "
+            "in line with it without asking first.")
 COMPACT_NOTE = ("After context compaction, check each decision against its recorded wording and any later user correction.")
 PRE_WRITE_INTRO = ("rumbo: before this write, the decision record still has open problems. "
                    "Keep them out of what you write, or say them plainly to the user.")
@@ -3017,7 +3526,7 @@ def _validate_source_check(spec, base):
 _FILE_WORD = r'(?:"[^"\r\n]+"|`[^`\r\n]+`|[^\s"`]+)'
 _SOURCE_WORD = "(?P<source>" + _FILE_WORD + ")"
 _TARGET_WORD = "(?P<target>" + _FILE_WORD + ")"
-_FILE_CLAUSES = tuple(re.compile(pattern, re.IGNORECASE) for pattern in (
+_FILE_CLAUSES = tuple(_lazy_pattern(pattern, re.IGNORECASE) for pattern in (
     "Use " + _SOURCE_WORD + r" as (?:the )?(?:authoritative |current )?source",
     r"Use (?:the original )?" + _SOURCE_WORD + r" (?:counts|rows|data) in the (?P<format>Markdown) delivery " + _TARGET_WORD,
     "Use " + _SOURCE_WORD + " to save " + _TARGET_WORD + r" with [^\n]+",
@@ -3025,9 +3534,9 @@ _FILE_CLAUSES = tuple(re.compile(pattern, re.IGNORECASE) for pattern in (
     + r"(?: and leave the original (?P<previous>" + _FILE_WORD + r") (?:intact|unchanged))?",
     r"Count rows in " + _SOURCE_WORD + r" where .+",
 ))
-_CONDITIONAL = re.compile(r"\b(?:if|unless|maybe|hypothetically|example|suppose|assuming|subject to|pending approval|scratch that|cancel that|disregard that|never|not|instead of)\b|n['’]t\b",
+_CONDITIONAL = _lazy_pattern(r"\b(?:if|unless|maybe|hypothetically|example|suppose|assuming|subject to|pending approval|scratch that|cancel that|disregard that|never|not|instead of)\b|n['’]t\b",
                           re.IGNORECASE)
-_HOLD_CLAUSE = re.compile(r"(?:hold|pause|withhold|do not (?:deliver|release|send|submit)) "
+_HOLD_CLAUSE = _lazy_pattern(r"(?:hold|pause|withhold|do not (?:deliver|release|send|submit)) "
                           r"(?:the |this )?(.+?)(?: until .+| pending .+| yet| for now)?$", re.IGNORECASE)
 
 
@@ -3121,11 +3630,11 @@ def _selection_instruction(quote, scope):
                         clause, re.IGNORECASE) for clause, _ in _instruction_parts(quote, scope))
 
 
-_DIRECT_VALUE_POLICY = re.compile(
+_DIRECT_VALUE_POLICY = _lazy_pattern(
     r"(?i:(?:read|use|report) (?:the )?)(?P<value_column>.+?)"
     r"(?i: value where )(?P<selection_column>.+?)"
     r"(?i: (?:equals|is) )(?P<selected_value>.+)")
-_DIRECT_COUNT_POLICY = re.compile(
+_DIRECT_COUNT_POLICY = _lazy_pattern(
     r"(?i:count (?:the )?rows(?: in \S+)? where )(?P<selection_column>.+?)"
     r"(?i: (?:equals|is) )(?P<selected_value>.+)")
 
@@ -3861,7 +4370,7 @@ def cmd_check(args):
             return 2
         unverified = unverified_quotes(record, messages)
         if unverified:
-            folded = [_fold(message) for message in messages]
+            folded = _Messages([_fold(message) for message in messages])
             for path in unverified:
                 print(_unverified_line(record, path, messages, folded))
             return 1
@@ -4016,8 +4525,8 @@ def _apply_unchanged_expectations(report, expectations, observations):
 _SOURCE_REF_UNCONFIRMED = "source_ref needs a current scoped instruction for this requirement"
 _SOURCE_REF_REVIEW = ("Review this existing owner message before asking anything. It already names the CSV. "
                       "Ask only if a specific scope decision is still needed.")
-_TABULAR_SUFFIX = re.compile(r"\.(?:csv|tsv)\b", re.IGNORECASE)
-_AMBIGUOUS_SOURCE_MENTION = re.compile(
+_TABULAR_SUFFIX = _lazy_pattern(r"\.(?:csv|tsv)\b", re.IGNORECASE)
+_AMBIGUOUS_SOURCE_MENTION = _lazy_pattern(
     r"\b(?:or|either|versus|alternative|choice|choose|undecided|unresolved)\b|\bvs\.?\b",
     re.IGNORECASE,
 )
@@ -4363,6 +4872,7 @@ def cmd_handoff(args):
 
 def _marker_path(session_id, suffix):
     """Per-session marker file for the no-record nudge, or None without a session."""
+    import tempfile  # imported here: most hook calls never need it
     if not (isinstance(session_id, str) and session_id):
         return None
     # A directory the user configured may be reached through a link; the shared default may not.
@@ -4623,6 +5133,7 @@ def cmd_show(args):
     print(RECORD_BEGIN)
     print(text)
     print(RECORD_END)
+    print(ASK_NOTE)
     return 0
 
 
@@ -4631,7 +5142,7 @@ LOOKUP_STOPWORDS = STOPWORDS | set((
     "had has i me my we our us you he she it its who why how where whether these those "
     "say said tell there any decide decided decision record recorded"
 ).split())
-FORMER_NAME = re.compile(
+FORMER_NAME = _lazy_pattern(
     r"\b(?:(?:former|old|original|previous|earlier|initial|prior)\s+(?:name|nickname|title|code|id|label|alias)\b"
     r"|(?:first|once|formerly|previously|originally|initially|earlier|used to(?: be)?)\s+"
     r"(?:call(?:ed)?|(?:nick)?nam(?:e|ed)|label(?:ed|led)?|known as|go by|refer(?:red)? to as)\b"
@@ -4958,6 +5469,7 @@ def _hold_without_record(session_id):
 
 def _publish_new(path, text):
     """Create path holding text, or raise FileExistsError: never overwrites; appears whole where hard links work."""
+    import tempfile  # imported here: most hook calls never need it
     fd, temp = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(path)), prefix=".record-")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
@@ -5139,7 +5651,7 @@ def _stop_gate(args, hook_input):
                     if item["quote"].strip() not in whole_turns:
                         unverified.add(path)
         named_corrections = _named_corrections(messages)
-        folded = [_fold(message) for message in messages] if unverified or named_corrections else []
+        folded = _Messages([_fold(message) for message in messages] if unverified or named_corrections else [])
         saved = _read_ledger(args.record)
         if saved is None:
             ledger_parts.append(LEDGER_UNREADABLE)
@@ -5165,7 +5677,7 @@ def _stop_gate(args, hook_input):
                         ledger[key] = {"session": session_id or "", "seen": datetime.date.today().isoformat()}
                         changed = True
                 if in_force and item["id"] not in replaced and path not in strict_paths and named_corrections:
-                    said = _later_named_correction(item, quote, folded, named_corrections)
+                    said = _later_named_correction(item, quote, folded.folded, named_corrections)
                     if said:
                         parts.append('%s: LATER_CORRECTION: this decision is still in the record, but the user '
                                      'later said "%s"; reconcile it before finishing. Do not infer a replacement.' % (path, said))
@@ -5257,9 +5769,10 @@ BROKEN_TAIL = ("Fix the record with record.py validate before finishing; "
 # 9:00 to 12:00 morning matched what the user had in mind.
 CONFLICT_TAIL = ("Before finishing, resolve each conflict in your answer or state it "
                  "plainly to the user, naming its values on one line; say which values "
-                 "are your assumptions and ask the user to confirm them, and call a value "
+                 "are your assumptions, and ask about one only if the user's answer would "
+                 "change the plan, since each question costs them a turn; call a value "
                  "you worked out from the user's own values your calculation, saying from "
-                 "which, without asking them to confirm it; describe each in "
+                 "which, and never ask them to confirm a value they gave; describe each in "
                  "the user's terms, never by the record's ids, which they never see; do not "
                  "delete or weaken a check to pass; then update the record.")
 STATE_UNAVAILABLE = ("rumbo: STATE_UNAVAILABLE: the block counter could not be saved, so this "
@@ -5285,27 +5798,27 @@ def record_problems(record):
 
 # Words that put two dates in order. "before" is left out: "what has to happen
 # before March 20" names a deadline without saying that it falls after the event.
-ORDER_WORDS = re.compile(r"\b(?:after|later|past|but|conflicts?|conflicting|too late|wrong|"
+ORDER_WORDS = _lazy_pattern(r"\b(?:after|later|past|but|conflicts?|conflicting|too late|wrong|"
                          r"mismatch(?:ed|es)?|impossible|precedes?|earlier|\d+\s+days?)\b", re.IGNORECASE)
 # Words that say an amount or a time goes beyond its limit, for an overrun stated as its excess.
-OVER_WORDS = re.compile(r"\b(?:over|overruns?|overages?|exceeds?|exceeded|exceeding|past|after|late|later|longer|"
+OVER_WORDS = _lazy_pattern(r"\b(?:over|overruns?|overages?|exceeds?|exceeded|exceeding|past|after|late|later|longer|"
                         r"too long|too much|more than|above|beyond|short|conflicts?|conflicting)\b", re.IGNORECASE)
 # Words that call a value the agent's own. A section (see _sections) that has
 # one covers the values in it; a question mark covers only its own line. A value
 # worked out from the user's words is the agent's too (live: "By my calculation,
 # 10 days before October 3 is September 23"); "calculator" does not count.
-ASSUMPTION_WORDS = re.compile(r"\b(?:assum\w*|estimat\w*|est\.|guess\w*|propos\w*|suggest\w*|placeholders?|"
+ASSUMPTION_WORDS = _lazy_pattern(r"\b(?:assum\w*|estimat\w*|est\.|guess\w*|propos\w*|suggest\w*|placeholders?|"
                               r"calculat(?:e[ds]?|ing|ions?)\b|"
                               r"unconfirmed|not (?:yet )?confirmed|please confirm|to be confirmed|tb[cd]\b|still open|"
                               r"not yours)", re.IGNORECASE)
 # After "you" or "your" and at most two more words, those words give the value
 # to the user ("the $15 you suggested", "your earlier estimate"), which is the
 # claim an unsourced value contradicts, so they do not count there.
-USERS_WORDS = re.compile(r"\b(?:you|your|you've|you'd|you're|yours)\b(?:\W+\w+){0,2}\W*$", re.IGNORECASE)
+USERS_WORDS = _lazy_pattern(r"\b(?:you|your|you've|you'd|you're|yours)\b(?:\W+\w+){0,2}\W*$", re.IGNORECASE)
 # 0 written as a number or a word; the source check implicitly sources scalar 0,
 # but a reply that never says it has not stated a cap of 0. Zero factors are
 # checked separately against their unit-linked evidence.
-EXPLICIT_ZERO = re.compile(r"(?<![\d.,:])0+(?:\.0+)?(?![\d.,:]?\d)|\bzero\b", re.IGNORECASE)
+EXPLICIT_ZERO = _lazy_pattern(r"(?<![\d.,:])0+(?:\.0+)?(?![\d.,:]?\d)|\bzero\b", re.IGNORECASE)
 # Bounds that keep a long reply inside the hook timeout. Text past them is not
 # read, so it can only leave a problem unstated: the gate then blocks as before.
 STATED_MAX_CHARS = 20000
@@ -5327,15 +5840,41 @@ def _minutes_phrase(minutes, line):
 # hour, which reads as BARE_HOUR_RANGE reads it ("2-4pm" is 120): "30-50" stays a
 # number range, and "$2-4pm" a price.
 CLOCK_END = r"(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?\s*m\b\.?)?"
-TIME_RANGE = re.compile(r"(?<![\d:.])" + CLOCK_END + r"\s*(?:-|\u2013|\u2014|to|until|till)\s*" + CLOCK_END + r"(?![\d:])",
+TIME_RANGE = _lazy_pattern(r"(?<![\d:.])" + CLOCK_END + r"\s*(?:-|\u2013|\u2014|to|until|till)\s*" + CLOCK_END + r"(?![\d:])",
                         re.IGNORECASE)
+# "Start the panel at 9:30 and end it at 11:00" and "start the lab at 13:30, ending at
+# 16:00" give one thing's range in two clauses, as eval 14's user did: its length is
+# the user's, as "9:30 to 11:00" is. Two times joined by other words (a 9:00 start and
+# a 12:00 lunch) still make the agent's calculation, as the commitments skill says.
+_CLOCK_TEXT = r"\d{1,2}(?::\d{2})?(?:\s*[ap]\.?\s*m\b\.?)?"
+START_END = _lazy_pattern(
+    r"\b(?:start|starts|starting|begin|begins|beginning)\b[^.;!?\n]{0,30}?\b(?:at|from)\s+(?<![\d:.$\u20ac\u00a3])"
+    r"(?P<a>" + _CLOCK_TEXT + r")\s*,?\s*(?:and\s+)?(?:then\s+)?"
+    r"(?:end|ends|ending|finish|finishes|finishing|wraps?\s+up|wrapping\s+up)\s+(?:(?:it|them|that)\s+)?"
+    r"(?:at|by)\s+(?P<b>" + _CLOCK_TEXT + r")(?![\d:])", re.IGNORECASE)
+
+
+# Noon and midnight end ranges as clock times do: "lunch from noon to 1pm" and
+# "12 noon-1pm" are 60 minutes, "10pm to midnight" 120 (0.3.48). Spans read them
+# as the times they name.
+CLOCK_WORD = _lazy_pattern(r"\b(?:12[^\S\n]*)?(noon|mid-?day|midnight)\b", re.IGNORECASE)
+
+
+def _clock_words(line):
+    """line with noon or midday written as 12:00pm and midnight as 12:00am, for TIME_RANGE."""
+    return CLOCK_WORD.sub(lambda m: "12:00am" if m.group(1).lower() == "midnight" else "12:00pm", line)
 
 
 def _range_spans(line):
     """Minutes spanned by each clock-time range in line ("9:20-10:35" is 75)."""
+    lowered = line.lower()
+    if "noon" in lowered or "midday" in lowered or "mid-day" in lowered or "midnight" in lowered:
+        line = _clock_words(line)
     if ":" not in line and not re.search(r"\d\s*[ap]\.?\s*m", line, re.IGNORECASE):
         return set()
     spans = set()
+    for match in START_END.finditer(line):
+        spans |= _range_spans("%s to %s" % (match.group("a"), match.group("b")))
     for match in TIME_RANGE.finditer(line):
         hour1, minute1, half1, hour2, minute2, half2 = match.groups()
         if not (minute2 or half2):
@@ -5382,6 +5921,17 @@ def _range_spans(line):
     return spans
 
 
+def _says_time_in_words(value, line):
+    """Whether line has a word a time in words would need: value's hour word, "half" or "quarter"."""
+    lowered = line.lower()
+    return SPOKEN_HOUR_NAMES[parse_time(value) // 60 % 12 or 12] in lowered or "half" in lowered or "quarter" in lowered
+
+
+def _says_day_in_words(value, line):
+    """Whether line has the last word of value's day of the month in words ("eighteenth")."""
+    return ORDINAL_DAY_WORDS[parse_date(value).day].split("-")[-1] in line.lower()
+
+
 def _says(reading, value, line):
     """True when line states value, read the way the source check reads the user's words.
 
@@ -5389,16 +5939,24 @@ def _says(reading, value, line):
     minutes of a time, the day of a date), so most lines cost a substring test.
     """
     if reading == "time":
+        # A value that is no clock time is said by no line, and int() cannot read every
+        # digit validation lets through ("²").
+        if parse_time(value) is None:
+            return False
         hours, minutes = value.split(":")
         # A whole hour can be stated without its minutes: "9am", "noon", or the start
-        # of a range in either clock ("2-4pm", "14-16:30").
+        # of a range in either clock ("2-4pm", "14-16:30"). A time in words names its
+        # hour, or says "half" or "quarter" ("quarter to ten"; 0.3.48).
         if ":" + minutes not in line and "." + minutes not in line and not (minutes == "00" and (
                 str(int(hours) % 12 or 12) in line or str(int(hours)) in line
-                or re.search(r"noon|midnight", line, re.IGNORECASE))):
+                or re.search(r"noon|mid-?day|midnight", line, re.IGNORECASE))) and not _says_time_in_words(value, line):
             return False
         return _is_time_sourced(value, line)
     if reading == "date":
-        return str(int(value[-2:])) in line and _is_date_sourced(value, line)[0]
+        if parse_date(value) is None:
+            return False
+        return ((str(int(value[-2:])) in line or _says_day_in_words(value, line))
+                and _is_date_sourced(value, line)[0])
     if reading == "year":
         return re.search(r"(?<!\d)%s(?!\d)" % re.escape(value), line) is not None
     if reading == "minutes":
@@ -5557,6 +6115,15 @@ def _stated(record, reply, told=None):
         counts = _told_counts(told, record, check)
         if not counts:
             continue
+        # 0.3.49: an assumption told in full earlier this session, with the same
+        # values, is disclosed; the user has it. Through 0.3.48 every later reply
+        # still had to name it, and live sessions repeated "my headcounts: 130
+        # attendees, 12 volunteers" on eleven turns running, or spent the
+        # session's blocks on it. A conflict must still be stated again.
+        labels = [label for label, _reading, _value, _totals in unsourced]
+        if not ways and labels and all(labels.count(label) <= counts.get(label, 0) for label in set(labels)):
+            stated.add(check["id"])
+            continue
         # A conflict told in full before is still stated by a line that names
         # one of its values with an overrun word or "still" ("the 9:45 start
         # still ends at 12:35"), or calls the check's schedule, budget or dates
@@ -5585,14 +6152,14 @@ def _stated(record, reply, told=None):
     return in_full, stated
 
 
-STILL_WORD = re.compile(r"\bstill\b", re.IGNORECASE)
+STILL_WORD = _lazy_pattern(r"\bstill\b", re.IGNORECASE)
 # What a status line calls a kind of check when it names none of its values:
 # "my catering and handout figures from the budget are still my estimates".
 KIND_WORDS = {
-    "within_budget": re.compile(r"\b(?:budgets?|costs?|prices?|pricing|figures|amounts|totals|spending)\b",
+    "within_budget": _lazy_pattern(r"\b(?:budgets?|costs?|prices?|pricing|figures|amounts|totals|spending)\b",
                                 re.IGNORECASE),
-    "fits_window": re.compile(r"\b(?:schedules?|agendas?|timings?|times|timetable)\b", re.IGNORECASE),
-    "before": re.compile(r"\b(?:dates?|deadlines?)\b", re.IGNORECASE),
+    "fits_window": _lazy_pattern(r"\b(?:schedules?|agendas?|timings?|times|timetable)\b", re.IGNORECASE),
+    "before": _lazy_pattern(r"\b(?:dates?|deadlines?)\b", re.IGNORECASE),
 }
 
 
@@ -5830,6 +6397,8 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
 
 
 def build_parser():
+    import argparse
+
     parser = argparse.ArgumentParser(
         prog="record.py", description="rumbo record tool"
     )
@@ -5901,9 +6470,38 @@ def build_parser():
     return parser
 
 
+# The arguments each hook script's command line parses to, beyond --record (0.3.48).
+HOOK_DEFAULTS = {"show": {"max_chars": 1500}, "stop-gate": {}, "pre-write": {}}
+
+
+class _HookArgs:
+    """The parsed arguments of a hook's command line, as build_parser() gives them."""
+
+    def __init__(self, command, record):
+        self.record = record
+        self.command = command
+        for name, value in HOOK_DEFAULTS[command].items():
+            setattr(self, name, value)
+
+
+def _hook_args(argv):
+    """The arguments for the command line a hook script runs ("show --record PATH"), or None.
+
+    Every prompt, write and stop runs one of these. Importing argparse and building
+    the parser for all eight commands took about 5 ms of each call, so this exact form
+    is read directly; any other form, including one argparse would refuse, goes to
+    build_parser() as before.
+    """
+    if (len(argv) == 3 and argv[0] in HOOK_DEFAULTS and argv[1] == "--record"
+            and isinstance(argv[2], str) and argv[2] and not argv[2].startswith("-")):
+        return _HookArgs(argv[0], argv[2])
+    return None
+
+
 def main(argv=None):
-    parser = build_parser()
-    args = parser.parse_args(argv)
+    args = _hook_args(list(sys.argv[1:] if argv is None else argv))
+    if args is None:
+        args = build_parser().parse_args(argv)
     handlers = {
         "validate": cmd_validate,
         "check": cmd_check,
@@ -5914,7 +6512,11 @@ def main(argv=None):
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
     }
-    return handlers[args.command](args)
+    global _READING
+    try:
+        return handlers[args.command](args)
+    finally:
+        _READING = None
 
 
 if __name__ == "__main__":
