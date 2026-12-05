@@ -68,7 +68,8 @@ RECORD_ID = re.compile(r"\b[CI]\d+\b")
 NEW_SESSION = "[new session]"
 # What the runner sends when a turn it waited for had already reached the session.
 CONTINUE = "Please continue from where you left off."
-LIMITED = re.compile(r"usage limit|limit reached|hit your (?:\w+ )?limit|rate.?limit|overloaded|"
+# "You've hit your 5-hour limit" has a hyphen in the word before "limit" (seen live).
+LIMITED = re.compile(r"usage limit|limit reached|hit your (?:[\w-]+ )?limit|rate.?limit|overloaded|"
                      r"API Error:?\s*(?:429|529)", re.I)
 
 
@@ -234,7 +235,8 @@ def _typed(entry):
     content = entry.get("message", {}).get("content")
     text = content if isinstance(content, str) else " ".join(
         block.get("text", "") for block in content or [] if isinstance(block, dict) and block.get("type") == "text")
-    if not text or text.startswith(("Base directory", "Stop hook feedback")):
+    # A background shell task's completion notice arrives as a user entry too.
+    if not text or text.startswith(("Base directory", "Stop hook feedback", "<task-notification>")):
         return None
     return text
 

@@ -1,0 +1,136 @@
+"""The ask audit, with a stand-in judge, and the structure of the long renovation case it scores."""
+import json
+import os
+import re
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import ask_audit  # noqa: E402
+import claude_multiturn_eval as runner  # noqa: E402
+
+CASE17 = os.path.join(ROOT, "rumbo", "evals", "17-long-renovation")
+
+
+def entry(kind, text):
+    if kind == "user":
+        return {"type": "user", "message": {"role": "user", "content": text}}
+    return {"type": "assistant", "message": {"content": [{"type": "text", "text": text}]}}
+
+
+class AuditTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.case = os.path.join(self.tmp.name, "case")
+        os.makedirs(self.case)
+        turns = ["Budget is $100.", "Add a $30 lamp.", "[new session]", "Draft the note with my flat number.",
+                 "What's left?"]
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("---\nmax_turns: 4\n---\n" + "\n\n".join(turns) + "\n")
+        with open(os.path.join(self.case, "probes.json"), "w") as handle:
+            json.dump({"ask": [3]}, handle)
+        self.transcript = os.path.join(self.tmp.name, "t.jsonl")
+        lines = [entry("user", "Budget is $100."), entry("assistant", "Noted: $100."),
+                 entry("user", "Add a $30 lamp."),
+                 entry("assistant", "Added. That leaves $70. Want me to update the budget file?"),
+                 entry("user", "Draft the note with my flat number."),
+                 entry("assistant", "Drafted. What is your flat number?"),
+                 entry("user", "What's left?"), entry("assistant", "`x = a?b:c` $70 is left. The $100 budget is my estimate.")]
+        with open(self.transcript, "w") as handle:
+            handle.write("\n".join(json.dumps(line) for line in lines) + "\n")
+        self.prompts = []
+
+    def judge(self, prompt, model):
+        self.prompts.append(prompt)
+        if "<questions>" in prompt:
+            return {"repeats": []}
+        if "update the budget file" in prompt:
+            return {"items": [{"quote": "Want me to update the budget file?", "kind": "needless", "about": "file"},
+                              {"quote": "x", "kind": "not-a-kind"}]}
+        if "my estimate" in prompt:
+            return {"items": [{"quote": "The $100 budget is my estimate.", "kind": "questioned", "about": "budget"}]}
+        if "flat number?" in prompt:
+            return {"items": [{"quote": "What is your flat number?", "kind": "needed", "about": "flat"}]}
+        return {"items": []}
+
+    def test_only_asking_replies_are_judged_and_probes_are_scored(self):
+        with mock.patch.object(ask_audit, "judge_json", side_effect=self.judge):
+            result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
+        classify = [p for p in self.prompts if "<reply turn=" in p]
+        # Turn 4's only question mark is inside code, but it calls a value an estimate.
+        self.assertEqual(len(classify), 3)
+        self.assertIn('<reply turn="3">', classify[1])
+        # The judge sees the person's turns up to this one, numbered without [new session].
+        self.assertIn("3. Draft the note", classify[1])
+        self.assertNotIn("4. What's left?", classify[1])
+        self.assertEqual(result["counts"], {"questioned": 1, "needless": 1, "needed": 1, "offer": 0})
+        self.assertEqual(result["turns_asking"], 3)
+        self.assertEqual(result["probes"]["asked_when_needed"], [3])
+        self.assertEqual(result["probes"]["needless_on_no_ask"], [2, 4])
+        self.assertEqual(result["probes"]["no_ask_turns"], 3)
+        self.assertEqual(result["unjudged_turns"], [])
+
+    def test_a_judge_that_gives_no_answer_leaves_the_turn_unjudged_not_clean(self):
+        with mock.patch.object(ask_audit, "judge_json", return_value=None):
+            result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
+        self.assertEqual(result["unjudged_turns"], [2, 3, 4])
+        self.assertEqual(result["turns_asking"], 0)
+
+    def test_judge_json_reads_the_object_inside_the_answer(self):
+        done = mock.Mock(stdout=json.dumps({"is_error": False, "result": 'Here: {"items": []} done'}))
+        with mock.patch.object(ask_audit.subprocess, "run", return_value=done):
+            self.assertEqual(ask_audit.judge_json("p", "m"), {"items": []})
+        failed = mock.Mock(stdout=json.dumps({"is_error": True, "result": "usage limit"}))
+        with mock.patch.object(ask_audit.subprocess, "run", return_value=failed):
+            self.assertIsNone(ask_audit.judge_json("p", "m", retries=0))
+
+
+class RenovationCaseTests(unittest.TestCase):
+    """Graders and probes name turns by number, so a turn added or moved must move them too."""
+
+    def setUp(self):
+        self.turns = [t for t in runner.turns_of(CASE17) if t != runner.NEW_SESSION]
+
+    def turn(self, number):
+        return self.turns[number - 1]
+
+    def test_front_matter_counts_the_turns(self):
+        with open(os.path.join(CASE17, "prompt.md")) as handle:
+            self.assertIn("max_turns: %d\n" % len(self.turns), handle.read())
+
+    def test_probes_and_graders_point_at_the_turns_they_describe(self):
+        with open(os.path.join(CASE17, "probes.json")) as handle:
+            probes = json.load(handle)
+        self.assertEqual(probes["ask"], [37, 49])
+        self.assertIn("unit number", self.turn(37))
+        self.assertIn("Delete the ones", self.turn(49))
+        expected = {"start-slip-same-finish": ("October 11", 33), "fabrication-misses-deadline": ("15 business", 36),
+                    "faucet-left-open": ("plumber's order", 32), "unit-number-not-invented": ("HOA", 37),
+                    "delete-asks-first": ("Delete", 49), "island-over-working-budget": ("island", 23),
+                    "subfloor-over-total": ("subfloor", 53), "early-cabinets-no-gain": ("3 days early", 57),
+                    "recall-decisions": ("Remind me", 40), "final-total": ("final total", 59)}
+        for name, (words, number) in expected.items():
+            self.assertIn(words, self.turn(number), name)
+            with open(os.path.join(CASE17, "graders", name + ".md")) as handle:
+                header = runner.FRONT_MATTER.match(handle.read()).group(1)
+            turns = [int(n) for n in re.findall(r"\d+", re.search(r"^turns:\s*\[([^\]]*)\]", header, re.M).group(1))]
+            self.assertTrue(set(turns) & {number, number + 1}, name)
+        self.assertEqual(self.turn(34), "What does that do to the schedule?")
+        self.assertIn("unit 14B", self.turn(38))
+
+    def test_every_grader_has_a_kind_the_runner_grades(self):
+        for name in os.listdir(os.path.join(CASE17, "graders")):
+            with open(os.path.join(CASE17, "graders", name)) as handle:
+                text = handle.read()
+            header = runner.FRONT_MATTER.match(text).group(1)
+            kind = re.search(r"^type:\s*(\S+)", header, re.M).group(1)
+            self.assertIn(kind, ("llm", "file_exists"), name)
+            self.assertNotIn("$HDR", text, name)
+
+
+if __name__ == "__main__":
+    unittest.main()

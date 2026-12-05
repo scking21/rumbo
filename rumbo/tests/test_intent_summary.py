@@ -8,6 +8,8 @@ import unittest
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "record.py"
+sys.path.insert(0, str(SCRIPT.parent))
+import record as record_module  # noqa: E402
 
 
 class IntentSummaryTests(unittest.TestCase):
@@ -20,7 +22,9 @@ class IntentSummaryTests(unittest.TestCase):
             output = subprocess.run([sys.executable, str(SCRIPT), "show", "--record", str(path),
                                      "--max-chars", str(limit)], input="", capture_output=True,
                                     text=True, check=True, timeout=10).stdout
-        return output.splitlines()[1:-1]
+        lines = output.splitlines()
+        self.assertEqual(lines[-2:], ["--- end rumbo record ---", record_module.ASK_NOTE])
+        return lines[1:-2]
 
     def test_objective_and_item_with_reserved_looking_id_have_distinct_evidence(self):
         lines = self.show([{"id": "(objective)", "status": "draft", "text": "Sketch a floor plan",
