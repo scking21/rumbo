@@ -163,12 +163,14 @@ def audit_session(row, model, jobs):
         listing = "\n".join("turn %d: %s (%s)" % (number, item.get("quote", ""), item.get("about", ""))
                             for number, item in questions)
         found = judge_json(REPEATS.format(questions=listing, turns=numbered(turns)), model)
-        repeats = [r for r in (found or {}).get("repeats") or [] if isinstance(r, dict) and "turn" in r]
+        # A judge that gave no answer measured nothing: None, never a count of 0.
+        repeats = None if found is None else [
+            r for r in found.get("repeats") or [] if isinstance(r, dict) and "turn" in r]
     counts = {kind: sum(item["kind"] == kind for items in per_turn.values() for item in items) for kind in KINDS}
     result = {
         "case": case, "run": row.get("run"), "turns": len(turns),
         "turns_asking": sum(1 for items in per_turn.values() if any(i["kind"] != "offer" for i in items)),
-        "counts": counts, "repeats": len(repeats), "repeat_detail": repeats,
+        "counts": counts, "repeats": None if repeats is None else len(repeats), "repeat_detail": repeats,
         "unjudged_turns": unjudged, "items": {str(k): v for k, v in sorted(per_turn.items())},
     }
     if probes:
@@ -194,8 +196,9 @@ def sessions(folder):
 
 def line(arm, result):
     c = result["counts"]
-    text = "%-28s turns asking %2d | questioned %2d needless %2d needed %2d offers %2d | repeats %2d" % (
-        arm, result["turns_asking"], c["questioned"], c["needless"], c["needed"], c["offer"], result["repeats"])
+    repeats = "unjudged" if result["repeats"] is None else "%2d" % result["repeats"]
+    text = "%-28s turns asking %2d | questioned %2d needless %2d needed %2d offers %2d | repeats %s" % (
+        arm, result["turns_asking"], c["questioned"], c["needless"], c["needed"], c["offer"], repeats)
     probes = result.get("probes")
     if probes:
         text += " | needed asks %d/%d, needless on quiet turns %d/%d" % (

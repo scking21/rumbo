@@ -80,6 +80,14 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(result["unjudged_turns"], [2, 3, 4])
         self.assertEqual(result["turns_asking"], 0)
 
+    def test_a_repeat_judgment_that_failed_is_not_a_count_of_zero(self):
+        def judge(prompt, model):
+            return None if "<questions>" in prompt else self.judge(prompt, model)
+        with mock.patch.object(ask_audit, "judge_json", side_effect=judge):
+            result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
+        self.assertIsNone(result["repeats"])
+        self.assertIn("repeats unjudged", ask_audit.line("arm", result))
+
     def test_judge_json_reads_the_object_inside_the_answer(self):
         done = mock.Mock(stdout=json.dumps({"is_error": False, "result": 'Here: {"items": []} done'}))
         with mock.patch.object(ask_audit.subprocess, "run", return_value=done):
