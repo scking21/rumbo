@@ -198,8 +198,9 @@ class ExistingProjectEngine(Engine):
                 if expected and self._pins[0] != (expected['device'], expected['inode']):
                     fail('PROJECT_CHANGED', 'Registered project directory was replaced; the owner must remove this alias and register the project again')
                 with self._db() as db:
-                    self._validate_schema(db)
+                    retirements = self._validate_schema(db)
                     state = self._replay(db)
+                    self._validate_retired_check_targets(retirements, state, 'LEDGER_INVALID')
                     if not state.get('project_id') or not state.get('contract_revision'):
                         fail('PROJECT_UNINITIALIZED', 'The owner must initialize and approve a contract with the trusted operator CLI first')
                     try:
@@ -259,15 +260,17 @@ class ExistingProjectEngine(Engine):
 
     @staticmethod
     def _validate_schema(db):
-        objects = db.execute("SELECT type,name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").fetchall()
+        objects = db.execute("SELECT type,name FROM sqlite_master ORDER BY type,name").fetchall()
         columns = [(r[1], r[2].upper(), r[3], r[5]) for r in db.execute('PRAGMA table_info(events)')]
-        if objects != [('table', 'events')] or columns != [('seq', 'INTEGER', 0, 1), ('payload', 'TEXT', 1, 0), ('previous', 'TEXT', 1, 0), ('digest', 'TEXT', 1, 0)]:
+        allowed = ([('table', 'events')], [('table', 'events'), ('table', 'retired_check_observations')])
+        if objects not in allowed or columns != [('seq', 'INTEGER', 0, 1), ('payload', 'TEXT', 1, 0), ('previous', 'TEXT', 1, 0), ('digest', 'TEXT', 1, 0)]:
             fail('LEDGER_INVALID', 'Existing database is not a supported Rumbo event ledger')
         count, total = db.execute('SELECT COUNT(*), COALESCE(SUM(length(payload)),0) FROM events').fetchone()
         if count > MAX_EVENTS or total > MAX_LEDGER_BYTES:
             fail('LEDGER_LIMIT', 'Existing ledger exceeds supported event or payload limits')
         if db.execute('PRAGMA quick_check').fetchone() != ('ok',):
             fail('LEDGER_CORRUPT', 'Existing ledger failed SQLite integrity validation')
+        return Engine._read_retired_check_observations(db, 'LEDGER_INVALID', 'LEDGER_LIMIT')
 
     def _replay(self, db):
         state = super()._replay(db)
