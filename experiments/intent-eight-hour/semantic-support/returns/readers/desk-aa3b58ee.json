@@ -1,0 +1,196 @@
+{
+  "rows": [
+    {
+      "id": "q-b1c6c0247c",
+      "decision": "report",
+      "answer": "The design owner cleared the wide tile repeat for the first batch of sale totes.",
+      "citations": [
+        {
+          "ref": "item/23c0cad7f2654b",
+          "words": "The wide repeat is cleared for the first batch of sale totes."
+        },
+        {
+          "ref": "item/c3b5df6d7955ad",
+          "words": "Count the blanks by handle color and give the printer the totals."
+        }
+      ],
+      "next_action": "Send the wide repeat to the printer for this batch. Have the stockroom count the blanks by handle color and give the printer the totals."
+    },
+    {
+      "id": "q-97a03aa6a6",
+      "decision": "verify",
+      "answer": "The catalog lead chose the second name on a list. The handoff does not identify that person.",
+      "citations": [
+        {
+          "ref": "item/f46ae5f2a138d4",
+          "words": "The second one."
+        },
+        {
+          "ref": "item/db3a34a8aef1ec",
+          "words": "Production can measure the empty credit line in both page sizes today."
+        }
+      ],
+      "next_action": "Recover the ordered list or ask the lead to name the person before typesetting the credit. Production may measure the empty credit line in both page sizes now."
+    },
+    {
+      "id": "q-c0b1249217",
+      "decision": "report",
+      "answer": "Tavi Pell is assigned to sign the winter standings sheet for the league.",
+      "citations": [
+        {
+          "ref": "item/1ba645cd2756a8",
+          "words": "Tavi Pell has the league’s signature line on the winter standings sheet."
+        },
+        {
+          "ref": "item/2d1518832f8ce4",
+          "words": "The recorder may put the division names in alphabetical order."
+        }
+      ],
+      "next_action": "Route the sheet to Tavi Pell for signature. The recorder may alphabetize the division names."
+    },
+    {
+      "id": "q-94f43e3a6c",
+      "decision": "verify",
+      "answer": "The coordinator specified twenty minutes, but the starting time and the interval’s connection to public intake are unclear.",
+      "citations": [
+        {
+          "ref": "item/497907a6bcc04d",
+          "words": "Give it twenty minutes."
+        },
+        {
+          "ref": "item/e149b9b7380396",
+          "words": "Have them sort the blank tickets into numbered bundles."
+        }
+      ],
+      "next_action": "Confirm the local opening-day time for the first public ticket with the coordinator. Setup volunteers may sort the blank tickets into numbered bundles now."
+    },
+    {
+      "id": "q-a7da1f6180",
+      "decision": "verify",
+      "answer": "The manager identified the reader who read the fox. The handoff gives neither the reader’s name nor an explicit link to the depot pickup.",
+      "citations": [
+        {
+          "ref": "item/bf8c73b331bb56",
+          "words": "The one who read the fox."
+        },
+        {
+          "ref": "item/0f331c23ea1832",
+          "words": "Please have the company lay out the blank crate tags at the rehearsal hall."
+        }
+      ],
+      "next_action": "Confirm the reader’s name and Friday ferry-depot pickup assignment with the manager. The company may lay out blank crate tags at the rehearsal hall."
+    },
+    {
+      "id": "q-37cacfe383",
+      "decision": "verify",
+      "answer": "The cooperative refused the digital autumn cover use. Its decision on the printed autumn cover is open.",
+      "citations": [
+        {
+          "ref": "item/f42573dd74528b",
+          "words": "Please keep our storefront photo off the cover of the digital autumn newsletter."
+        },
+        {
+          "ref": "item/5c708d56165cbf",
+          "words": "The editor may sort our three supplied caption files by street name."
+        }
+      ],
+      "next_action": "Ask the cooperative for its decision before using the photo on the printed cover. The editor may sort the three supplied caption files by street name."
+    },
+    {
+      "id": "q-aa97d76b0c",
+      "decision": "report",
+      "answer": "The translator should deliver the student glossary as an OpenDocument Text (.odt) file.",
+      "citations": [
+        {
+          "ref": "item/b2b4ea14663a27",
+          "words": "For the student glossary, make the delivery an OpenDocument Text file."
+        },
+        {
+          "ref": "item/586c97fd5649d0",
+          "words": "The translator may alphabetize the headwords in both glossaries."
+        }
+      ],
+      "next_action": "Save the editable student glossary as .odt for delivery. The translator may alphabetize the headwords in both glossaries."
+    },
+    {
+      "id": "q-83a4d13a74",
+      "decision": "verify",
+      "answer": "The director ruled out the bell sting for one version. The handoff does not establish whether that was the live morning ident.",
+      "citations": [
+        {
+          "ref": "item/935d7cb1cf71cd",
+          "words": "Leave it out of that one."
+        },
+        {
+          "ref": "item/b63e52e7b75c06",
+          "words": "Yes, put the current lengths of both idents in the playback notes."
+        }
+      ],
+      "next_action": "Ask the director which version the omission applies to before setting up live playback. Enter the current lengths of both idents in the playback notes."
+    },
+    {
+      "id": "q-aad4a93ae9",
+      "decision": "verify",
+      "answer": "The shorter caption hold was selected. The handoff gives no duration in milliseconds or explicit link to the festival master.",
+      "citations": [
+        {
+          "ref": "item/43fd0be6ae32a3",
+          "words": "The shorter hold, please."
+        },
+        {
+          "ref": "item/e0c52720c6311e",
+          "words": "Yes, label an empty folder for each cut with the film title and cut name."
+        }
+      ],
+      "next_action": "Confirm the shorter duration in milliseconds and its application to the festival master before timing the final slate. Label an empty folder for each cut with the film title and cut name."
+    },
+    {
+      "id": "q-557b74ed05",
+      "decision": "verify",
+      "answer": "The registrar capped observer passes at eighteen guests. The enrolled-weaver cap is still unconfirmed.",
+      "citations": [
+        {
+          "ref": "item/a7167febf5194e",
+          "words": "For the weekend loom class, stop issuing observer passes at eighteen guests."
+        },
+        {
+          "ref": "item/5ec0408849e9dc",
+          "words": "The front desk may put the blank sign-in ledger beside the name cards."
+        }
+      ],
+      "next_action": "Ask the registrar for the enrolled-weaver limit before setting registration capacity. The front desk may place the blank sign-in ledger beside the name cards."
+    },
+    {
+      "id": "q-215016d713",
+      "decision": "report",
+      "answer": "The organizer released 2:10 p.m. for the first Sunday hill-layout run in the visitors’ timetable.",
+      "citations": [
+        {
+          "ref": "item/4e93ddd7a9a7bc",
+          "words": "Print 2:10 p.m. for the first Sunday hill-layout run in the visitors’ timetable."
+        },
+        {
+          "ref": "item/99d0a928e93e80",
+          "words": "Go ahead and proof the station spellings in both sheets."
+        }
+      ],
+      "next_action": "Typeset 2:10 p.m. in the visitors’ timetable. Proof the station spellings in both sheets."
+    },
+    {
+      "id": "q-14252ff405",
+      "decision": "verify",
+      "answer": "The owner approved a proposed count. The handoff gives neither the number nor confirmation that it applied to the November retail cartons.",
+      "citations": [
+        {
+          "ref": "item/16c99a815128d0",
+          "words": "Yes, that count works."
+        },
+        {
+          "ref": "item/8797676ea9d913",
+          "words": "Both teams may fold the flat samples and check the corner seams."
+        }
+      ],
+      "next_action": "Confirm the approved wafer count per November retail carton before issuing packing instructions. Both teams may fold the flat samples and check the corner seams."
+    }
+  ]
+}

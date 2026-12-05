@@ -1,0 +1,389 @@
+{
+  "population": {
+    "raw_test_turns": 5571,
+    "raw_test_dialogues": 771,
+    "excluded_dialogues": 392,
+    "excluded_turns": 2987,
+    "remaining_dialogues": 379,
+    "remaining_turns": 2584,
+    "nonempty_turns_with_history": 2205,
+    "eligible_dialogues_with_history": 379,
+    "article_groups": 342,
+    "articles_with_multiple_fresh_dialogues": 37
+  },
+  "selection": {
+    "exact_across": {
+      "before_earlier_frames": {
+        "edges": 0,
+        "dialogues": 0,
+        "same_section_edges": 0,
+        "cross_section_edges": 0
+      },
+      "after_earlier_frames": {
+        "edges": 0,
+        "dialogues": 0,
+        "same_section_edges": 0,
+        "cross_section_edges": 0
+      },
+      "selected": {
+        "edges": 0,
+        "dialogues": 0,
+        "same_section_edges": 0,
+        "cross_section_edges": 0
+      },
+      "decisions": 0
+    },
+    "exact_within": {
+      "before_earlier_frames": {
+        "edges": 6,
+        "dialogues": 3,
+        "same_section_edges": 6,
+        "cross_section_edges": 0
+      },
+      "after_earlier_frames": {
+        "edges": 6,
+        "dialogues": 3,
+        "same_section_edges": 6,
+        "cross_section_edges": 0
+      },
+      "selected": {
+        "edges": 3,
+        "dialogues": 3,
+        "same_section_edges": 3,
+        "cross_section_edges": 0
+      },
+      "decisions": 6
+    },
+    "similar_across": {
+      "before_earlier_frames": {
+        "edges": 4,
+        "dialogues": 8,
+        "same_section_edges": 0,
+        "cross_section_edges": 4
+      },
+      "after_earlier_frames": {
+        "edges": 4,
+        "dialogues": 8,
+        "same_section_edges": 0,
+        "cross_section_edges": 4
+      },
+      "selected": {
+        "edges": 4,
+        "dialogues": 8,
+        "same_section_edges": 0,
+        "cross_section_edges": 4
+      },
+      "decisions": 8
+    }
+  },
+  "models": {
+    "semantic": {
+      "exact_across": {
+        "pairs": 0,
+        "decisions": 0,
+        "full_minus_answer": null,
+        "methods": {}
+      },
+      "exact_within": {
+        "pairs": 3,
+        "decisions": 6,
+        "methods": {
+          "article": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "question": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "question_article": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "recent": {
+            "correct": 4,
+            "both": 1,
+            "one": 2,
+            "neither": 0
+          },
+          "user": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "answer": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "full": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "full_section": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "swapped": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          }
+        },
+        "full_minus_answer": {
+          "difference": 0.0,
+          "discordant_gains": 0,
+          "discordant_losses": 0,
+          "positive_pairs": 0,
+          "negative_pairs": 0,
+          "tied_pairs": 3,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "sign_test_two_sided": 1.0
+        }
+      },
+      "similar_across": {
+        "pairs": 4,
+        "decisions": 8,
+        "methods": {
+          "article": {
+            "correct": 4,
+            "both": 0,
+            "one": 4,
+            "neither": 0
+          },
+          "question": {
+            "correct": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 0
+          },
+          "question_article": {
+            "correct": 7,
+            "both": 3,
+            "one": 1,
+            "neither": 0
+          },
+          "recent": {
+            "correct": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 0
+          },
+          "user": {
+            "correct": 7,
+            "both": 3,
+            "one": 1,
+            "neither": 0
+          },
+          "answer": {
+            "correct": 7,
+            "both": 3,
+            "one": 1,
+            "neither": 0
+          },
+          "full": {
+            "correct": 7,
+            "both": 3,
+            "one": 1,
+            "neither": 0
+          },
+          "full_section": {
+            "correct": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 0
+          },
+          "swapped": {
+            "correct": 4,
+            "both": 1,
+            "one": 2,
+            "neither": 1
+          }
+        },
+        "full_minus_answer": {
+          "difference": 0.0,
+          "discordant_gains": 0,
+          "discordant_losses": 0,
+          "positive_pairs": 0,
+          "negative_pairs": 0,
+          "tied_pairs": 4,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "sign_test_two_sided": 1.0
+        }
+      }
+    },
+    "lexical": {
+      "exact_across": {
+        "pairs": 0,
+        "decisions": 0,
+        "full_minus_answer": null,
+        "methods": {}
+      },
+      "exact_within": {
+        "pairs": 3,
+        "decisions": 6,
+        "methods": {
+          "article": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "question": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "question_article": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "recent": {
+            "correct": 4,
+            "both": 1,
+            "one": 2,
+            "neither": 0
+          },
+          "user": {
+            "correct": 3,
+            "both": 0,
+            "one": 3,
+            "neither": 0
+          },
+          "answer": {
+            "correct": 4,
+            "both": 1,
+            "one": 2,
+            "neither": 0
+          },
+          "full": {
+            "correct": 4,
+            "both": 1,
+            "one": 2,
+            "neither": 0
+          },
+          "full_section": {
+            "correct": 4,
+            "both": 1,
+            "one": 2,
+            "neither": 0
+          },
+          "swapped": {
+            "correct": 2,
+            "both": 0,
+            "one": 2,
+            "neither": 1
+          }
+        },
+        "full_minus_answer": {
+          "difference": 0.0,
+          "discordant_gains": 0,
+          "discordant_losses": 0,
+          "positive_pairs": 0,
+          "negative_pairs": 0,
+          "tied_pairs": 3,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "sign_test_two_sided": 1.0
+        }
+      },
+      "similar_across": {
+        "pairs": 4,
+        "decisions": 8,
+        "methods": {
+          "article": {
+            "correct": 4,
+            "both": 0,
+            "one": 4,
+            "neither": 0
+          },
+          "question": {
+            "correct": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 0
+          },
+          "question_article": {
+            "correct": 7,
+            "both": 3,
+            "one": 1,
+            "neither": 0
+          },
+          "recent": {
+            "correct": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 0
+          },
+          "user": {
+            "correct": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 0
+          },
+          "answer": {
+            "correct": 7,
+            "both": 3,
+            "one": 1,
+            "neither": 0
+          },
+          "full": {
+            "correct": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 0
+          },
+          "full_section": {
+            "correct": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 0
+          },
+          "swapped": {
+            "correct": 7,
+            "both": 3,
+            "one": 1,
+            "neither": 0
+          }
+        },
+        "full_minus_answer": {
+          "difference": 0.125,
+          "discordant_gains": 1,
+          "discordant_losses": 0,
+          "positive_pairs": 1,
+          "negative_pairs": 0,
+          "tied_pairs": 3,
+          "paired_bootstrap_95": [
+            0.0,
+            0.375
+          ],
+          "sign_test_two_sided": 1.0
+        }
+      }
+    }
+  }
+}

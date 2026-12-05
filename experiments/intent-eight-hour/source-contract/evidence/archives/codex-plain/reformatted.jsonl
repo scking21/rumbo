@@ -1,0 +1,11 @@
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "session_meta", "payload": {"session_id": "9e57c90d-697a-5b3d-94b9-66f7cce86fa7", "id": "9e57c90d-697a-5b3d-94b9-66f7cce86fa7", "timestamp": "2025-01-03T12:00:00.000Z", "cwd": ".", "originator": "test_originator", "cli_version": "test_version", "base_instructions": null}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "I will give you the day for the garden cart."}]}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "I will give you the day for the garden cart.", "kind": "plain"}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Saturday."}]}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "Saturday.", "kind": "plain"}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "I will give you the day for the library return."}]}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "I will give you the day for the library return.", "kind": "plain"}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Saturday."}]}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "Saturday.", "kind": "plain"}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Bring the red folder."}]}}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "Bring the red folder.", "kind": "plain"}}

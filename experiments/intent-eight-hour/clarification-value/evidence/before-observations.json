@@ -1,0 +1,22 @@
+{
+  "stage": "before-observations",
+  "remote_head": "5d755d2cb2dd15df477cf98df54309640a1519b2",
+  "verified_utc": "2026-12-02T12:01:59.754657+00:00",
+  "sha256": {
+    "experiments/intent-eight-hour/clarification-value/design/assignment.json": "50216190af4279d9fb9dc00f6d0ff58ff87057ca0cb9df6957627d8dafd8f806",
+    "experiments/intent-eight-hour/clarification-value/design/initial-packets/I01.json": "861fa8b03d740ea6e1e4de1ea08ad1b4b7e2a6ec8a52547c41ed8e59c25ab477",
+    "experiments/intent-eight-hour/clarification-value/design/initial-packets/I02.json": "5b061acf5e1dc419ee9f8d5917d27806fe25d943984af44d14e4969cc088db67",
+    "experiments/intent-eight-hour/clarification-value/design/initial-packets/I03.json": "1005181595f276b44ea370ce8dbe481166e859b38e3e482568c785f43e4bf42e",
+    "experiments/intent-eight-hour/clarification-value/design/initial-packets/I04.json": "43fbfffa13bbb2514118e87a8cf64468ad5aa869714c821cfba6a83941f276ee",
+    "experiments/intent-eight-hour/clarification-value/design/initial-packets/I05.json": "3ccdd51839d27a5b13d41d11a36f61b6589506b5b40b477c3c0c84920fff69bb",
+    "experiments/intent-eight-hour/clarification-value/design/initial-packets/I06.json": "101402b3680a39905ce202d58514e6f5e17f3aade79a8eae3ef1cb4a460aebb7",
+    "experiments/intent-eight-hour/clarification-value/design/initial-packets/I07.json": "8da68dddad6f03036fa2d6ebf7a77247fd30b86c0b87b8490990c7ed71e0b05c",
+    "experiments/intent-eight-hour/clarification-value/design/initial-packets/I08.json": "bbbab83255a6bc6d75510c173db23206887ea55de7efecf88c7007ea12d15778",
+    "experiments/intent-eight-hour/clarification-value/design/private-commitments.json": "84e67b4947d81633edcfd669be7817a0076139e48ec73989d53670a2cc6d2ed6",
+    "experiments/intent-eight-hour/clarification-value/design/public.json": "fe4d0d28422b90177833877cd695d0abb354e0bbe8c953fbfc9f0e3ae9fe6d01",
+    "experiments/intent-eight-hour/clarification-value/receipt.py": "9c24402e170a95ea854e4767b7265cf206647677065f7eda69e0b4819c182389",
+    "experiments/intent-eight-hour/clarification-value/run.py": "bdaa5130bb601b26f47715a7cda98d65017f24dc1bd61276b2e4e197f45dcb17",
+    "experiments/intent-eight-hour/clarification-value/score.py": "9d99daf848afafe4d14076e5eaa015d521eb3d3aba658d7faa3dc4a1fa913fee",
+    "experiments/intent-eight-hour/clarification-value/design/freeze.json": "7051140973eefdd4378e65a1af1708d0110054b70d338357b638eccb2892f927"
+  }
+}

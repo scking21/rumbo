@@ -1,0 +1,1915 @@
+{
+  "conditions": {
+    "cold_cli": {
+      "crowded": {
+        "cases": 48,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 122615500.0,
+              "p95": 188465900.0
+            },
+            "candidate": {
+              "p50": 130360500.0,
+              "p95": 213886499.9999999
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 3581125.0,
+              "paired_batches": 96
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 9116500.0,
+              "paired_batches": 96
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -2471000.0,
+              13383750.0
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 6506750.0
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -0.8764464462044739,
+              10.99347423329457
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 5.288494965519865
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -0.3942513109341572,
+              10.185044359949313
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 6.836581859614133
+          }
+        },
+        "first_arm_counts": {
+          "base": 96,
+          "candidate": 96
+        },
+        "groups": 24,
+        "invocations_per_arm": 192,
+        "paired_batches": 192,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 123292550.0,
+              "p95": 206975457.75
+            },
+            "candidate": {
+              "p50": 131026154.0,
+              "p95": 223615256.2
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 5929758.875,
+              "paired_batches": 96
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 8427956.0,
+              "paired_batches": 96
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -2522758.25,
+              11790481.25
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 4613034.5
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -0.742890096369436,
+              10.344544046186849
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 3.9407306338536916
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -0.8737592274378758,
+              11.693103540595185
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 6.759123048771965
+          }
+        }
+      },
+      "pointer": {
+        "cases": 48,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 122951500.0,
+              "p95": 195609150.0
+            },
+            "candidate": {
+              "p50": 132294500.0,
+              "p95": 221878600.0
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 9418000.0,
+              "paired_batches": 96
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 13067250.0,
+              "paired_batches": 96
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              7170000.0,
+              18222000.0
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 12829750.0
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              4.480426199542739,
+              13.896898404518176
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 10.114672428522969
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              5.727469224404325,
+              17.277936210500755
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 12.12900557654757
+          }
+        },
+        "first_arm_counts": {
+          "base": 96,
+          "candidate": 96
+        },
+        "groups": 24,
+        "invocations_per_arm": 192,
+        "paired_batches": 192,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 123991316.5,
+              "p95": 201120520.39999998
+            },
+            "candidate": {
+              "p50": 133047578.5,
+              "p95": 230179338.95
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 11233136.125,
+              "paired_batches": 96
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 13082825.0,
+              "paired_batches": 96
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              7134450.75,
+              19122314.25
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 11351323.25
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              4.766925973481492,
+              13.89170445318601
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 9.726553371722773
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              5.754454150050159,
+              17.822311369429798
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 12.526805052528422
+          }
+        }
+      },
+      "quoted": {
+        "cases": 48,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 121814000.0,
+              "p95": 192088649.99999997
+            },
+            "candidate": {
+              "p50": 128459000.0,
+              "p95": 204266049.99999997
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 9228125.0,
+              "paired_batches": 96
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 10853250.0,
+              "paired_batches": 96
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -1133000.0,
+              11163750.0
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 6987625.0
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -0.3153420662110471,
+              8.488895820294136
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 6.234479103408235
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              1.2222872767439386,
+              9.478466646946337
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 6.201707641296894
+          }
+        },
+        "first_arm_counts": {
+          "base": 96,
+          "candidate": 96
+        },
+        "groups": 24,
+        "invocations_per_arm": 192,
+        "paired_batches": 192,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 122981746.5,
+              "p95": 197165991.6
+            },
+            "candidate": {
+              "p50": 129961438.0,
+              "p95": 211424055.35
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 11193270.125,
+              "paired_batches": 96
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 96
+              },
+              "groups": 24,
+              "invocations_per_arm": 96,
+              "median_paired_delta_ns": 11337915.875,
+              "paired_batches": 96
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -1178197.25,
+              10181755.0
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 6126155.25
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -0.34782936775172013,
+              7.713760574734163
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 4.742444797697629
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              0.8121782218579066,
+              9.550980019850265
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 6.904395733220503
+          }
+        }
+      },
+      "trigger": {
+        "cases": 7,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 128197500.0,
+              "p95": 222632799.99999997
+            },
+            "candidate": {
+              "p50": 129197000.0,
+              "p95": 205125050.0
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 7,
+              "first_arm_counts": {
+                "base": 14
+              },
+              "groups": 7,
+              "invocations_per_arm": 14,
+              "median_paired_delta_ns": 8847000.0,
+              "paired_batches": 14
+            },
+            "candidate": {
+              "cases": 7,
+              "first_arm_counts": {
+                "candidate": 14
+              },
+              "groups": 7,
+              "invocations_per_arm": 14,
+              "median_paired_delta_ns": 5072000.0,
+              "paired_batches": 14
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -26230500.0,
+              8847000.0
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 2064000.0
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -14.868822804169584,
+              4.2454367422427755
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 0.6501340411057988
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -16.152649211119197,
+              9.543839575078096
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": -3.6569847086720397
+          }
+        },
+        "first_arm_counts": {
+          "base": 14,
+          "candidate": 14
+        },
+        "groups": 7,
+        "invocations_per_arm": 28,
+        "paired_batches": 28,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 129024309.5,
+              "p95": 231511562.59999996
+            },
+            "candidate": {
+              "p50": 130581066.5,
+              "p95": 208116122.2
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 7,
+              "first_arm_counts": {
+                "base": 14
+              },
+              "groups": 7,
+              "invocations_per_arm": 14,
+              "median_paired_delta_ns": 12301273.0,
+              "paired_batches": 14
+            },
+            "candidate": {
+              "cases": 7,
+              "first_arm_counts": {
+                "candidate": 14
+              },
+              "groups": 7,
+              "invocations_per_arm": 14,
+              "median_paired_delta_ns": 5014937.0,
+              "paired_batches": 14
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -18393601.0,
+              12301273.0
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 2621584.5
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -10.039241537090053,
+              4.865143789205195
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 1.0931577205159249
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -16.368672969551213,
+              4.720802935422896
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 0.5453524968737522
+          }
+        }
+      }
+    },
+    "cold_init": {
+      "init": {
+        "cases": 24,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 128145000.0,
+              "p95": 204093000.0
+            },
+            "candidate": {
+              "p50": 129876000.0,
+              "p95": 211713000.0
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 24,
+              "first_arm_counts": {
+                "base": 48
+              },
+              "groups": 24,
+              "invocations_per_arm": 48,
+              "median_paired_delta_ns": -1839500.0,
+              "paired_batches": 48
+            },
+            "candidate": {
+              "cases": 24,
+              "first_arm_counts": {
+                "candidate": 48
+              },
+              "groups": 24,
+              "invocations_per_arm": 48,
+              "median_paired_delta_ns": -4041750.0,
+              "paired_batches": 48
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -6292500.0,
+              8973000.0
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 3695250.0
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -3.860007214864497,
+              7.787418130340361
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 3.0711332776095697
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -7.193926640956838,
+              5.515170566459648
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": -0.2685336998650478
+          }
+        },
+        "first_arm_counts": {
+          "base": 48,
+          "candidate": 48
+        },
+        "groups": 24,
+        "invocations_per_arm": 96,
+        "paired_batches": 96,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 128919288.0,
+              "p95": 207758617.75
+            },
+            "candidate": {
+              "p50": 131037933.0,
+              "p95": 213196779.25
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 24,
+              "first_arm_counts": {
+                "base": 48
+              },
+              "groups": 24,
+              "invocations_per_arm": 48,
+              "median_paired_delta_ns": -1674195.25,
+              "paired_batches": 48
+            },
+            "candidate": {
+              "cases": 24,
+              "first_arm_counts": {
+                "candidate": 48
+              },
+              "groups": 24,
+              "invocations_per_arm": 48,
+              "median_paired_delta_ns": -4463074.25,
+              "paired_batches": 48
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -6890940.0,
+              9094773.0
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 3596664.0
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -4.1724102780541115,
+              7.8027093399119725
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 2.9755713218356377
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -7.22042982156843,
+              5.63816234882355
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": -0.38789457795984084
+          }
+        }
+      }
+    },
+    "warm_lookup": {
+      "crowded": {
+        "cases": 48,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 117491.984375,
+              "p95": 227650.40624999988
+            },
+            "candidate": {
+              "p50": 174217.796875,
+              "p95": 345168.334375
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 42473.78515625,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 55358.02734375,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              33121.796875,
+              71309.515625
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 52277.79296875
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              26.364864294313374,
+              63.074047169136605
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 36.67604464218752
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              23.047647052179986,
+              54.55681548611222
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 40.05930019590207
+          }
+        },
+        "first_arm_counts": {
+          "base": 192,
+          "candidate": 192
+        },
+        "groups": 24,
+        "invocations_per_arm": 12288,
+        "paired_batches": 384,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 117429.46875,
+              "p95": 229055.82031249985
+            },
+            "candidate": {
+              "p50": 174566.9375,
+              "p95": 359421.41562499973
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 45895.7890625,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 55354.40234375,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              33011.609375,
+              71310.8671875
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 51034.21875
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              26.596943311356025,
+              63.05684941417822
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 37.9033239613192
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              23.887832392559538,
+              54.56992735860917
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 40.97362538360947
+          }
+        }
+      },
+      "pointer": {
+        "cases": 48,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 52258.140625,
+              "p95": 101174.91249999998
+            },
+            "candidate": {
+              "p50": 52743.484375,
+              "p95": 105573.19999999994
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": -3645.0859375,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 5727.015625,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              52.0,
+              2110.8125
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 816.171875
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              0.3345379206971505,
+              3.825370868028627
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 1.9347875563295645
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -2.1053202208663024,
+              2.978553944774398
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 0.2277745477188231
+          }
+        },
+        "first_arm_counts": {
+          "base": 192,
+          "candidate": 192
+        },
+        "groups": 24,
+        "invocations_per_arm": 12288,
+        "paired_batches": 384,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 52310.21875,
+              "p95": 101158.36249999999
+            },
+            "candidate": {
+              "p50": 52781.359375,
+              "p95": 106158.52187499998
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": -3134.53125,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 5666.890625,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              14.578125,
+              2298.7578125
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 811.4296875
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              0.33412535463057946,
+              3.9618378193682577
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 2.03741359314049
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -2.1113225029766425,
+              3.6539384114542717
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 1.1218997971006672
+          }
+        }
+      },
+      "quoted": {
+        "cases": 48,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 53497.953125,
+              "p95": 101768.6828125
+            },
+            "candidate": {
+              "p50": 70915.203125,
+              "p95": 139156.06249999997
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 10552.421875,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 17176.64453125,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              8053.8046875,
+              20108.828125
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 14739.85546875
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              16.099478356296103,
+              35.55871005108871
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 29.253363830761874
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              18.81073859821145,
+              35.03101106608224
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 24.356042617756668
+          }
+        },
+        "first_arm_counts": {
+          "base": 192,
+          "candidate": 192
+        },
+        "groups": 24,
+        "invocations_per_arm": 12288,
+        "paired_batches": 384,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 53454.671875,
+              "p95": 101569.41874999998
+            },
+            "candidate": {
+              "p50": 71125.453125,
+              "p95": 139525.76406249998
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 10561.3046875,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 6144,
+              "median_paired_delta_ns": 17145.83203125,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              8144.5859375,
+              20103.1015625
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 14626.50390625
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              16.3366185543635,
+              36.50346988161205
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 29.2261477598268
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              18.544076459658566,
+              35.05424629518452
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 24.482915309837516
+          }
+        }
+      },
+      "trigger": {
+        "cases": 7,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 59500.875,
+              "p95": 109697.625
+            },
+            "candidate": {
+              "p50": 98362.796875,
+              "p95": 192715.6640625
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 7,
+              "first_arm_counts": {
+                "base": 28
+              },
+              "groups": 7,
+              "invocations_per_arm": 896,
+              "median_paired_delta_ns": 29320.46875,
+              "paired_batches": 28
+            },
+            "candidate": {
+              "cases": 7,
+              "first_arm_counts": {
+                "candidate": 28
+              },
+              "groups": 7,
+              "invocations_per_arm": 896,
+              "median_paired_delta_ns": 47531.328125,
+              "paired_batches": 28
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              23269.0625,
+              55542.21875
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 34538.328125
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              33.45725607080045,
+              86.77712282256073
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 61.69468885584638
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              45.08446247102871,
+              90.08879797677398
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 61.84575087866302
+          }
+        },
+        "first_arm_counts": {
+          "base": 28,
+          "candidate": 28
+        },
+        "groups": 7,
+        "invocations_per_arm": 1792,
+        "paired_batches": 56,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 59453.21875,
+              "p95": 109594.9296875
+            },
+            "candidate": {
+              "p50": 98387.609375,
+              "p95": 192593.6796875
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 7,
+              "first_arm_counts": {
+                "base": 28
+              },
+              "groups": 7,
+              "invocations_per_arm": 896,
+              "median_paired_delta_ns": 29552.15625,
+              "paired_batches": 28
+            },
+            "candidate": {
+              "cases": 7,
+              "first_arm_counts": {
+                "candidate": 28
+              },
+              "groups": 7,
+              "invocations_per_arm": 896,
+              "median_paired_delta_ns": 47554.234375,
+              "paired_batches": 28
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              23259.796875,
+              55437.28125
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 34371.96875
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              33.482786767534336,
+              86.97441164468626
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 61.29214188954762
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              45.12650357176715,
+              89.44512824406586
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 61.99922723561804
+          }
+        }
+      }
+    },
+    "warm_renderer": {
+      "crowded": {
+        "cases": 48,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 32751.3125,
+              "p95": 63015.90520833333
+            },
+            "candidate": {
+              "p50": 85557.390625,
+              "p95": 176539.01718749994
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 43162.446614583336,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 44330.807291666664,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              28826.062337239593,
+              54883.07552083333
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 43962.51953125
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              67.01178833791496,
+              168.49773026460807
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 119.50815992870322
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              64.34600312539219,
+              170.12561850442637
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 119.59362833301694
+          }
+        },
+        "first_arm_counts": {
+          "base": 192,
+          "candidate": 192
+        },
+        "groups": 24,
+        "invocations_per_arm": 36864,
+        "paired_batches": 384,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 32816.36979166667,
+              "p95": 65109.19531249996
+            },
+            "candidate": {
+              "p50": 86172.71875,
+              "p95": 182154.83749999985
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 43155.01953125,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 44325.576822916664,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              28804.948958333334,
+              54897.223958333336
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 44022.59375
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              67.10332212775367,
+              168.33144707824334
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 119.53286312539888
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              64.52220015894947,
+              169.96607218534382
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 119.60542108097663
+          }
+        }
+      },
+      "pointer": {
+        "cases": 48,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 5395.453125,
+              "p95": 10233.3625
+            },
+            "candidate": {
+              "p50": 5482.484375,
+              "p95": 11093.141666666657
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": -142.11328124999983,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 177.38932291666663,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -170.56770833333326,
+              115.38020833333326
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 39.378906249999886
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -2.597753259564181,
+              3.017070488084281
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 1.2942729675214188
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -5.712007296039323,
+              2.6766350899505076
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": -0.6816594279108468
+          }
+        },
+        "first_arm_counts": {
+          "base": 192,
+          "candidate": 192
+        },
+        "groups": 24,
+        "invocations_per_arm": 36864,
+        "paired_batches": 384,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 5388.588541666666,
+              "p95": 10206.601041666665
+            },
+            "candidate": {
+              "p50": 5475.911458333334,
+              "p95": 11063.602604166657
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": -129.36328125000006,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 174.55859374999977,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              -171.11197916666674,
+              111.68229166666652
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 55.264322916666686
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              -2.707706069176541,
+              3.243650662722958
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 1.5439506185789844
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              -5.721172103868632,
+              3.9328952907505377
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": -0.645227021737893
+          }
+        }
+      },
+      "quoted": {
+        "cases": 48,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 6030.875,
+              "p95": 12118.406249999996
+            },
+            "candidate": {
+              "p50": 18832.635416666664,
+              "p95": 40575.629166666644
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 11519.125,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 11171.736979166668,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              6501.7734375,
+              14592.791666666668
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 11060.7265625
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              94.51841145485804,
+              240.35888496055767
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 178.1424460056159
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              109.69276978364202,
+              236.21314557551187
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 185.88162128738247
+          }
+        },
+        "first_arm_counts": {
+          "base": 192,
+          "candidate": 192
+        },
+        "groups": 24,
+        "invocations_per_arm": 36864,
+        "paired_batches": 384,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 6026.817708333334,
+              "p95": 12155.428124999999
+            },
+            "candidate": {
+              "p50": 18825.0625,
+              "p95": 40537.90677083332
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 48,
+              "first_arm_counts": {
+                "base": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 11518.930989583334,
+              "paired_batches": 192
+            },
+            "candidate": {
+              "cases": 48,
+              "first_arm_counts": {
+                "candidate": 192
+              },
+              "groups": 24,
+              "invocations_per_arm": 18432,
+              "median_paired_delta_ns": 11205.459635416668,
+              "paired_batches": 192
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              6501.736979166666,
+              14590.049479166668
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 11133.102864583332
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              94.53582883503447,
+              241.29018867937685
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 178.3867998520762
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              109.75446400590245,
+              236.55851789041677
+            ],
+            "groups_defined": 24,
+            "groups_undefined": 0,
+            "median": 186.259265145053
+          }
+        }
+      },
+      "trigger": {
+        "cases": 7,
+        "cpu_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 6051.286458333334,
+              "p95": 11569.760416666666
+            },
+            "candidate": {
+              "p50": 31571.552083333336,
+              "p95": 60012.348958333336
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 7,
+              "first_arm_counts": {
+                "base": 28
+              },
+              "groups": 7,
+              "invocations_per_arm": 2688,
+              "median_paired_delta_ns": 25037.098958333336,
+              "paired_batches": 28
+            },
+            "candidate": {
+              "cases": 7,
+              "first_arm_counts": {
+                "candidate": 28
+              },
+              "groups": 7,
+              "invocations_per_arm": 2688,
+              "median_paired_delta_ns": 23706.609375,
+              "paired_batches": 28
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              17758.296875,
+              34526.66145833333
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 24589.255208333332
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              309.47244138424355,
+              574.9372038140231
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 361.62833164562875
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              298.74498008533436,
+              588.9216447687177
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 386.2909609591183
+          }
+        },
+        "first_arm_counts": {
+          "base": 28,
+          "candidate": 28
+        },
+        "groups": 7,
+        "invocations_per_arm": 5376,
+        "paired_batches": 56,
+        "wall_ns": {
+          "arm_batch_mean_quantiles_ns": {
+            "base": {
+              "p50": 6042.791666666667,
+              "p95": 11541.231770833334
+            },
+            "candidate": {
+              "p50": 31554.036458333336,
+              "p95": 59986.140625
+            }
+          },
+          "by_first_arm": {
+            "base": {
+              "cases": 7,
+              "first_arm_counts": {
+                "base": 28
+              },
+              "groups": 7,
+              "invocations_per_arm": 2688,
+              "median_paired_delta_ns": 25034.6875,
+              "paired_batches": 28
+            },
+            "candidate": {
+              "cases": 7,
+              "first_arm_counts": {
+                "candidate": 28
+              },
+              "groups": 7,
+              "invocations_per_arm": 2688,
+              "median_paired_delta_ns": 23702.614583333336,
+              "paired_batches": 28
+            }
+          },
+          "paired_delta_ns": {
+            "ci95": [
+              17766.1875,
+              34517.38541666667
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 24588.041666666668
+          },
+          "paired_relative_percent": {
+            "ci95": [
+              309.9290124224199,
+              576.1911420151594
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 362.10053763735846
+          },
+          "relative_percent_from_group_arm_medians": {
+            "ci95": [
+              299.3124698750854,
+              589.4627216740092
+            ],
+            "groups_defined": 7,
+            "groups_undefined": 0,
+            "median": 413.8453864637109
+          }
+        }
+      }
+    }
+  },
+  "measured_cost_ns": {
+    "by_phase": {
+      "cold_cli": {
+        "arms": {
+          "base": {
+            "cpu_ns": 83055919000,
+            "wall_ns": 84379570899
+          },
+          "candidate": {
+            "cpu_ns": 88331006000,
+            "wall_ns": 89812176137
+          }
+        },
+        "cases": 55,
+        "first_arm_counts": {
+          "base": 302,
+          "candidate": 302
+        },
+        "groups": 31,
+        "invocations_per_arm": 604,
+        "paired_batches": 604
+      },
+      "cold_init": {
+        "arms": {
+          "base": {
+            "cpu_ns": 14103477000,
+            "wall_ns": 14195664093
+          },
+          "candidate": {
+            "cpu_ns": 13951301000,
+            "wall_ns": 14104439278
+          }
+        },
+        "cases": 24,
+        "first_arm_counts": {
+          "base": 48,
+          "candidate": 48
+        },
+        "groups": 24,
+        "invocations_per_arm": 96,
+        "paired_batches": 96
+      },
+      "warm_lookup": {
+        "arms": {
+          "base": {
+            "cpu_ns": 3327433478,
+            "wall_ns": 3339785132
+          },
+          "candidate": {
+            "cpu_ns": 4324266954,
+            "wall_ns": 4373775199
+          }
+        },
+        "cases": 55,
+        "first_arm_counts": {
+          "base": 604,
+          "candidate": 604
+        },
+        "groups": 31,
+        "invocations_per_arm": 38656,
+        "paired_batches": 1208
+      },
+      "warm_renderer": {
+        "arms": {
+          "base": {
+            "cpu_ns": 1962787876,
+            "wall_ns": 1998021583
+          },
+          "candidate": {
+            "cpu_ns": 4407767747,
+            "wall_ns": 4521133074
+          }
+        },
+        "cases": 55,
+        "first_arm_counts": {
+          "base": 604,
+          "candidate": 604
+        },
+        "groups": 31,
+        "invocations_per_arm": 115968,
+        "paired_batches": 1208
+      }
+    },
+    "total": {
+      "arms": {
+        "base": {
+          "cpu_ns": 102449617354,
+          "wall_ns": 103913041707
+        },
+        "candidate": {
+          "cpu_ns": 111014341701,
+          "wall_ns": 112811523688
+        }
+      },
+      "cases": 79,
+      "first_arm_counts": {
+        "base": 1558,
+        "candidate": 1558
+      },
+      "groups": 55,
+      "invocations_per_arm": 155324,
+      "paired_batches": 3116
+    }
+  },
+  "method": {
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 8620261202,
+    "cost": "Measured durations summed across actual paired arm batches; excludes harness setup, checks and intervals between batches.",
+    "group": "Record for lookup phases and independently scheduled acquisition block for initialization.",
+    "interaction": "Within each question subtract pointer paired overhead from quoted paired overhead. Take the median across questions within each record and bootstrap the record-level medians. The primary interaction is warm_renderer.",
+    "interval": "2.5th and 97.5th percentiles of bootstrapped medians resampling records with replacement. An interval is undefined with fewer than two records.",
+    "paired_delta": "Candidate minus base per-invocation batch means, median across replicates per question, questions per record, then records.",
+    "paired_relative_percent": "Same aggregation applied to 100 * (candidate / base - 1) for each pair.",
+    "relative_percent_from_group_arm_medians": "Aggregate each arm over replicates then questions, take the relative change per record, then the median across records.",
+    "tails": "Descriptive p50 and p95 across the observed per-arm batch means. Warm batch tails summarize batch means."
+  },
+  "quoted_minus_pointer_paired_delta_ns": {
+    "cold_cli": {
+      "cpu_ns": {
+        "ci95": [
+          -10891000.0,
+          -4324750.0
+        ],
+        "groups_defined": 24,
+        "groups_undefined": 0,
+        "median": -8180625.0
+      },
+      "matched_cases": 48,
+      "pointer_only_cases": 0,
+      "quoted_only_cases": 0,
+      "wall_ns": {
+        "ci95": [
+          -11973047.0,
+          -4449551.0
+        ],
+        "groups_defined": 24,
+        "groups_undefined": 0,
+        "median": -8692353.25
+      }
+    },
+    "warm_lookup": {
+      "cpu_ns": {
+        "ci95": [
+          7301.9921875,
+          18309.1640625
+        ],
+        "groups_defined": 24,
+        "groups_undefined": 0,
+        "median": 15785.87890625
+      },
+      "matched_cases": 48,
+      "pointer_only_cases": 0,
+      "quoted_only_cases": 0,
+      "wall_ns": {
+        "ci95": [
+          7398.921875,
+          17865.26171875
+        ],
+        "groups_defined": 24,
+        "groups_undefined": 0,
+        "median": 15302.7734375
+      }
+    },
+    "warm_renderer": {
+      "cpu_ns": {
+        "ci95": [
+          6492.6328125,
+          14476.330729166668
+        ],
+        "groups_defined": 24,
+        "groups_undefined": 0,
+        "median": 11072.14453125
+      },
+      "matched_cases": 48,
+      "pointer_only_cases": 0,
+      "quoted_only_cases": 0,
+      "wall_ns": {
+        "ci95": [
+          6493.3203125,
+          14474.236979166668
+        ],
+        "groups_defined": 24,
+        "groups_undefined": 0,
+        "median": 11077.838541666668
+      }
+    }
+  }
+}

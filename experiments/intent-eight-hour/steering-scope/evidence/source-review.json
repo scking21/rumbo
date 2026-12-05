@@ -1,0 +1,155 @@
+{
+  "reviews": [
+    {
+      "base": "H1",
+      "variant": 0,
+      "verdict": "supported",
+      "reason": "The request moves the finished proof to April 9, confirms the April 3 review and leaves proof preparation next.",
+      "alternative": null
+    },
+    {
+      "base": "H1",
+      "variant": 1,
+      "verdict": "supported",
+      "reason": "The projectionist’s visit moves to April 9, with the April 12 delivery and proof preparation still next on the plan.",
+      "alternative": null
+    },
+    {
+      "base": "H2",
+      "variant": 0,
+      "verdict": "supported",
+      "reason": "Jo gets a second print job on the cards’ schedule, and the instruction to do the cards first keeps A next.",
+      "alternative": null
+    },
+    {
+      "base": "H2",
+      "variant": 1,
+      "verdict": "supported",
+      "reason": "The strip takes over the job and dates of the maker cards, and Jo is told to start the strip immediately.",
+      "alternative": null
+    },
+    {
+      "base": "H3",
+      "variant": 0,
+      "verdict": "supported",
+      "reason": "Kira leaves the dividers unfinished for now, Sal’s sorting comes next and the existing hold on the thread rack still applies.",
+      "alternative": null
+    },
+    {
+      "base": "H3",
+      "variant": 1,
+      "verdict": "supported",
+      "reason": "The instruction to stop the whole reset pauses all three active jobs, preserves the rack hold and completed tins, and sets next to STOP.",
+      "alternative": null
+    },
+    {
+      "base": "H4",
+      "variant": 0,
+      "verdict": "supported",
+      "reason": "Nico takes the measurements, while the instruction that the marks are the first job keeps Pat’s floor marking next.",
+      "alternative": null
+    },
+    {
+      "base": "H4",
+      "variant": 1,
+      "verdict": "supported",
+      "reason": "Nico takes over the floor marking, and the request for the measurements next selects the job Pat retains.",
+      "alternative": null
+    },
+    {
+      "base": "J1",
+      "variant": 0,
+      "verdict": "supported",
+      "reason": "The May 18 handover applies to the herb markers alone, leaving their May 12 sample review and lettering as the next job.",
+      "alternative": null
+    },
+    {
+      "base": "J1",
+      "variant": 1,
+      "verdict": "supported",
+      "reason": "The gardeners move the herb-marker sample review to May 18, keep collection on May 21 and give no new direction about the next job.",
+      "alternative": null
+    },
+    {
+      "base": "J2",
+      "variant": 0,
+      "verdict": "supported",
+      "reason": "The request for two sheets adds the guide to Ina’s work on the map’s dates and explicitly puts the map first.",
+      "alternative": null
+    },
+    {
+      "base": "J2",
+      "variant": 1,
+      "verdict": "supported",
+      "reason": "The guide takes the map’s place and both print slots, with Ina directed to begin the guide now.",
+      "alternative": null
+    },
+    {
+      "base": "J3",
+      "variant": 0,
+      "verdict": "supported",
+      "reason": "Glen is to leave the wheels and work on the tea list now, while Eve’s cloth remains active and the liner remains paused.",
+      "alternative": null
+    },
+    {
+      "base": "J3",
+      "variant": 1,
+      "verdict": "supported",
+      "reason": "The hold explicitly includes work taken home, so all three active jobs pause, the completed color choice and prior liner hold persist, and next becomes STOP.",
+      "alternative": null
+    },
+    {
+      "base": "J4",
+      "variant": 0,
+      "verdict": "ambiguous",
+      "reason": "“Have her do that next” assigns the loose tags to Mara but can describe her personal work order while Leon’s register matching remains the team’s next job.",
+      "alternative": {
+        "rows": [
+          [
+            "A",
+            "Mara",
+            "2027-09-08",
+            "2027-09-03",
+            "active"
+          ],
+          [
+            "B",
+            "Leon",
+            "2027-09-10",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Leon",
+            "2027-09-09",
+            "2027-09-04",
+            "active"
+          ],
+          [
+            "D",
+            "Sol",
+            "2027-09-02",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Mara",
+            "2027-09-13",
+            null,
+            "active"
+          ]
+        ],
+        "next": "B"
+      }
+    },
+    {
+      "base": "J4",
+      "variant": 1,
+      "verdict": "supported",
+      "reason": "The instruction to give Mara the hook lettering and start there selects C next, while Leon keeps both the loose tags and the register.",
+      "alternative": null
+    }
+  ]
+}

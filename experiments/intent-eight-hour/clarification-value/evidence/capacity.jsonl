@@ -1,0 +1,3 @@
+{"utc": "2026-12-02T11:59:40.674131+00:00", "role": "author-B", "event": "pre-exposure capacity failure", "detail": "Fresh-session spawn rejected by thread limit. Same original assignment will be retried when a slot opens."}
+{"utc": "2026-12-02T12:02:35.877280+00:00", "role": "I02", "event": "pre-exposure capacity failure", "detail": "First send observation was an attempted slot request. It had not exposed the packet. A fresh-session retry follows I01."}
+{"utc": "2026-12-02T12:03:15.456795+00:00", "role": "I02", "event": "successful fresh-session dispatch after capacity recovered"}

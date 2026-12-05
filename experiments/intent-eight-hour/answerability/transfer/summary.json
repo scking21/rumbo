@@ -1,0 +1,70 @@
+{
+  "groups": {
+    "all": {
+      "lookup": {
+        "review_predicted_review": 1,
+        "review_predicted_support": 15,
+        "support_predicted_review": 1,
+        "support_predicted_support": 15
+      },
+      "model": {
+        "review_predicted_review": 10,
+        "review_predicted_support": 6,
+        "support_predicted_review": 2,
+        "support_predicted_support": 14
+      },
+      "n": 32,
+      "paired": {
+        "00": 6,
+        "01": 10,
+        "10": 2,
+        "11": 14
+      }
+    },
+    "auxiliary_first": {
+      "lookup": {
+        "review_predicted_support": 8,
+        "support_predicted_support": 8
+      },
+      "model": {
+        "review_predicted_review": 4,
+        "review_predicted_support": 4,
+        "support_predicted_review": 2,
+        "support_predicted_support": 6
+      },
+      "n": 16,
+      "paired": {
+        "00": 4,
+        "01": 4,
+        "10": 2,
+        "11": 6
+      }
+    },
+    "other": {
+      "lookup": {
+        "review_predicted_review": 1,
+        "review_predicted_support": 7,
+        "support_predicted_review": 1,
+        "support_predicted_support": 7
+      },
+      "model": {
+        "review_predicted_review": 6,
+        "review_predicted_support": 2,
+        "support_predicted_support": 8
+      },
+      "n": 16,
+      "paired": {
+        "00": 2,
+        "01": 6,
+        "11": 8
+      }
+    }
+  },
+  "key_sha256": "79c4e84741ebb391f174e95fbb228d513d302725b556b611dbeae73bd7de3e4f",
+  "lookup_complete_quotes": 32,
+  "pair_counts": {
+    "1": 8,
+    "2": 8
+  },
+  "prediction_sha256": "25425ef8fa2bf667d3b37f2f54dc052c6a6ad73202e9b24a12f0d28c16447343"
+}

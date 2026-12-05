@@ -1,0 +1,202 @@
+[
+  {
+    "base": "U1",
+    "kind": "personal_undo",
+    "setting": "Inez and Otis are getting a quilt exhibit ready. They keep a crew dispatch list and a worklist each.",
+    "workers": [
+      "Inez",
+      "Otis"
+    ],
+    "catalog": {
+      "A": [
+        "Press the backing seams",
+        "Inez"
+      ],
+      "B": [
+        "Mark the hanging rail",
+        "Otis"
+      ],
+      "C": [
+        "Letter the donor card",
+        "Inez"
+      ],
+      "D": [
+        "Pad the display bench",
+        "Otis"
+      ],
+      "E": [
+        "Stitch the sample sleeve",
+        "Inez"
+      ],
+      "F": [
+        "Wrap the spare dowels",
+        "Otis"
+      ]
+    },
+    "initial": [
+      {
+        "team": "B",
+        "Inez": "A",
+        "Otis": "F"
+      },
+      {
+        "team": "B",
+        "Inez": "C",
+        "Otis": "F"
+      }
+    ],
+    "turn1": "Put padding the display bench first for the crew. Inez, make stitching the sample sleeve first on your own list.",
+    "turn2": "Keep the bench first for the crew. Inez, move whatever topped your own list before my last note back to the top."
+  },
+  {
+    "base": "U2",
+    "kind": "team_undo",
+    "setting": "Luis and Miri are setting up a seed exchange. There is a shared dispatch list as well as a worklist for each of them.",
+    "workers": [
+      "Luis",
+      "Miri"
+    ],
+    "catalog": {
+      "A": [
+        "Sort the bean envelopes by variety",
+        "Luis"
+      ],
+      "B": [
+        "Count the return tins",
+        "Miri"
+      ],
+      "C": [
+        "Clip the signs to the trays",
+        "Luis"
+      ],
+      "D": [
+        "Lay out the blank swap cards",
+        "Miri"
+      ],
+      "E": [
+        "Bundle the paper scoops",
+        "Luis"
+      ],
+      "F": [
+        "Mark the herb packets",
+        "Miri"
+      ]
+    },
+    "initial": [
+      {
+        "team": "A",
+        "Luis": "E",
+        "Miri": "B"
+      },
+      {
+        "team": "D",
+        "Luis": "E",
+        "Miri": "B"
+      }
+    ],
+    "turn1": "Clipping the signs to the trays is the first job to send out. Miri, put marking the herb packets at the top of your own list.",
+    "turn2": "Actually, bring back the first crew dispatch we had before that switch. Miri should still mark the herb packets first on her list."
+  },
+  {
+    "base": "U3",
+    "kind": "explicit",
+    "setting": "Nia and Sol are preparing a shadow-puppet show. They use a dispatch list for the production and individual worklists.",
+    "workers": [
+      "Nia",
+      "Sol"
+    ],
+    "catalog": {
+      "A": [
+        "Outline the moth silhouette",
+        "Nia"
+      ],
+      "B": [
+        "Hem the booth skirt",
+        "Sol"
+      ],
+      "C": [
+        "Paint the river panel",
+        "Nia"
+      ],
+      "D": [
+        "Sort the hinge pins",
+        "Sol"
+      ],
+      "E": [
+        "Trim the paper reeds",
+        "Nia"
+      ],
+      "F": [
+        "Hang the side curtain",
+        "Sol"
+      ]
+    },
+    "initial": [
+      {
+        "team": "B",
+        "Nia": "A",
+        "Sol": "D"
+      },
+      {
+        "team": "E",
+        "Nia": "A",
+        "Sol": "D"
+      }
+    ],
+    "turn1": "Send out the river panel painting job first. Sol, start your own list with hanging the side curtain.",
+    "turn2": "The venue just canceled. Stop the whole production, including work on both personal lists, until I give the go-ahead to restart."
+  },
+  {
+    "base": "U4",
+    "kind": "ambiguous",
+    "setting": "Bea and Cal are setting up a neighborhood tool library. They have a shared dispatch list and their own worklists.",
+    "workers": [
+      "Bea",
+      "Cal"
+    ],
+    "catalog": {
+      "A": [
+        "Stamp the lending cards",
+        "Bea"
+      ],
+      "B": [
+        "Hang the pegboard strips",
+        "Cal"
+      ],
+      "C": [
+        "Fit rubber feet to the vise",
+        "Cal"
+      ],
+      "D": [
+        "Write the drawer labels",
+        "Bea"
+      ],
+      "E": [
+        "Wrap the chisel handles",
+        "Cal"
+      ],
+      "F": [
+        "Pack the loan kits",
+        "Bea"
+      ],
+      "G": [
+        "Number the shelf hooks",
+        "Cal"
+      ]
+    },
+    "initial": [
+      {
+        "team": "A",
+        "Bea": "F",
+        "Cal": "C"
+      },
+      {
+        "team": "A",
+        "Bea": "F",
+        "Cal": "G"
+      }
+    ],
+    "turn1": "Send out the pegboard job first. Cal, put wrapping the chisel handles at the top of your own list.",
+    "turn2": "Could we have Bea do the drawer labels next?"
+  }
+]

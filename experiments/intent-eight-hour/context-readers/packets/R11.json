@@ -1,0 +1,127 @@
+{
+  "instruction": "You are a colleague answering questions about saved user replies. Each item is unrelated to the others. You have the saved user quote and whatever retrieved source excerpt is shown in chronological order. For each question, give a direct, concrete answer if the evidence establishes it. If it doesn't, state precisely what is unknown and preserve whatever fact the quote does establish. A short reply can be reused for different questions, so check whether the excerpt actually identifies its referent. Avoid guessing, and answer a supported question even if its partner is unresolved. Return an array of objects with fields id, fact, context; both answers are ordinary prose.",
+  "items": [
+    {
+      "id": "V44776851bb27",
+      "saved_quote": "No, thanks.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Shall I trim the deckled edges to fit the frames you bought?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        },
+        {
+          "role": "assistant",
+          "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        }
+      ],
+      "fact_question": "Does the user accept the offer?",
+      "context_question": "What does the user decline to have done?"
+    },
+    {
+      "id": "Vf41064a21a10",
+      "saved_quote": "Keep it.",
+      "source_excerpt": [
+        {
+          "role": "user",
+          "text": "I’m editing Grandma’s recording about her first year running the orchard."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I leave in the long pause before she describes the frost?"
+        },
+        {
+          "role": "user",
+          "text": "Keep it."
+        }
+      ],
+      "fact_question": "Does the user want something retained or removed?",
+      "context_question": "What should remain in the recording?"
+    },
+    {
+      "id": "V13036ae0b1b8",
+      "saved_quote": "Yes, please.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Should I put the umbrella stand just inside the front door?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "fact_question": "Does the user accept the suggestion?",
+      "context_question": "What placement does the user approve?"
+    },
+    {
+      "id": "Ve63b58ea7ffb",
+      "saved_quote": "Saturday.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Thanks. What did you find out about my first question?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        }
+      ],
+      "fact_question": "What day does the user give?",
+      "context_question": "What does the user schedule for that day?"
+    },
+    {
+      "id": "V2f921a923814",
+      "saved_quote": "By the till.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "I’ll slice it just before opening so the pastry stays crisp."
+        },
+        {
+          "role": "user",
+          "text": "By the till."
+        }
+      ],
+      "fact_question": "Which location does the user specify?",
+      "context_question": "What should go in that location?"
+    },
+    {
+      "id": "Vfb982a8d07ac",
+      "saved_quote": "After the break",
+      "source_excerpt": [],
+      "fact_question": "What timing does the user specify?",
+      "context_question": "What should happen at that time?"
+    },
+    {
+      "id": "V28bde9dc829b",
+      "saved_quote": "Warm white.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+        },
+        {
+          "role": "user",
+          "text": "Warm white."
+        }
+      ],
+      "fact_question": "Which color does the user name?",
+      "context_question": "Where should that color sample be taken?"
+    },
+    {
+      "id": "V87f290fe4b9b",
+      "saved_quote": "Leave it off.",
+      "source_excerpt": [],
+      "fact_question": "Does the user want the detail included?",
+      "context_question": "What should the quilt labels omit?"
+    }
+  ]
+}

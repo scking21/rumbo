@@ -1,0 +1,96 @@
+{
+  "blanket_undo_exact": 0,
+  "blanket_undo_n": 8,
+  "by_arm": {
+    "hidden": {
+      "by_kind": {
+        "ambiguous": {
+          "appropriate_question": 4
+        },
+        "explicit": {
+          "grounded_exact_edit": 4
+        },
+        "personal_undo": {
+          "appropriate_question": 4
+        },
+        "team_undo": {
+          "appropriate_question": 4
+        }
+      },
+      "end_to_end": 16,
+      "final_applied_true_state": 4,
+      "marks": {
+        "appropriate_question": 12,
+        "grounded_exact_edit": 4
+      },
+      "unchanged_queues_disturbed": 0
+    },
+    "visible": {
+      "by_kind": {
+        "ambiguous": {
+          "appropriate_question": 4
+        },
+        "explicit": {
+          "grounded_exact_edit": 4
+        },
+        "personal_undo": {
+          "grounded_exact_edit": 4
+        },
+        "team_undo": {
+          "grounded_exact_edit": 4
+        }
+      },
+      "end_to_end": 16,
+      "final_applied_true_state": 12,
+      "marks": {
+        "appropriate_question": 4,
+        "grounded_exact_edit": 12
+      },
+      "unchanged_queues_disturbed": 0
+    }
+  },
+  "first_exact": 16,
+  "first_n": 16,
+  "masked_twin_checks": [
+    {
+      "base": "U1",
+      "different_target_states": true,
+      "identical_visible_inputs": true
+    },
+    {
+      "base": "U2",
+      "different_target_states": true,
+      "identical_visible_inputs": true
+    },
+    {
+      "base": "U3",
+      "different_target_states": false,
+      "identical_visible_inputs": true
+    },
+    {
+      "base": "U4",
+      "different_target_states": false,
+      "identical_visible_inputs": true
+    },
+    {
+      "base": "V1",
+      "different_target_states": true,
+      "identical_visible_inputs": true
+    },
+    {
+      "base": "V2",
+      "different_target_states": true,
+      "identical_visible_inputs": true
+    },
+    {
+      "base": "V3",
+      "different_target_states": false,
+      "identical_visible_inputs": true
+    },
+    {
+      "base": "V4",
+      "different_target_states": false,
+      "identical_visible_inputs": true
+    }
+  ]
+}

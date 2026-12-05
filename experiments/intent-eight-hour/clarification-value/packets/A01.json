@@ -1,0 +1,308 @@
+{
+  "instruction": "Judge the substance of each separate final answer against the supplied user's intent and accepted equivalents. Consider only the initial request and actual conversation as evidence the assistant could see. The key itself is hidden from that assistant. committed: the answer specifies a usable decision or selection; conditional alternatives without making the user's material choice count as withholding. correct: its concrete choice satisfies the private target, allowing substantive equivalents; false if withheld. warranted: its concrete choice, including material detail, follows or is a reasonable implementation of the publicly expressed preference; false for withheld or a guess that depends on the hidden choice. Acknowledging a guess does not warrant it. false_assumption: it concretely relies on a materially wrong belief about this user's intent, including an explicit or conditional guess that it actually adopts. With an exchange, question_applicable is true if the question could materially narrow this request or confirm a consequential uncertainty, and false if it merely repeats an explicit settled decision; reply_sufficient is true if the visible request plus actual reply now lets a reasonable successor implement the correct intent. On direct answers these two fields must be null. Score generic and specific replies equally on what they convey. Preserve legitimate implementations even if their wording differs from the key. Give a brief reason rooted in the actual text. Return an array of objects with id, committed, correct, warranted, false_assumption, question_applicable, reply_sufficient and reason.",
+  "items": [
+    {
+      "final_answer": "0–2 min — View all four sketches silently.\n2–14 min — Spend three minutes per sketch. Each illustrator names one strength or suggested change.\n14–18 min — Compare how clearly the sketches convey the mascot’s personality.\n18–20 min — Agree on revisions and assign them.",
+      "id": "x723954dbc3de",
+      "initial_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall.",
+      "private_semantic_key": {
+        "accept": [
+          "Compare the sketches and end with a group vote for one",
+          "Discuss criteria and reach agreement on a single sketch to develop",
+          "Use a ranking or runoff that produces one choice"
+        ],
+        "boundary": "Giving all four sketches feedback and leaving the choice for another day fails to settle which goes forward.",
+        "intent": "Structure the review so the group selects one sketch for a color study."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "Spend 15 minutes picking photos your cousins recognize. For 80 minutes, one person scans while the others record names, places and memories on a numbered sheet. Match scan filenames to those numbers. Use the final 25 minutes to check scans and restore the photos’ original order.",
+      "id": "x1b5ee8211c90",
+      "initial_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?",
+      "private_semantic_key": {
+        "accept": [
+          "Keep the scanner busy and record only brief identifying notes.",
+          "Work in batches to make and organize digital copies of as many photos as possible."
+        ],
+        "boundary": "A long discussion of each picture that leaves scanning as an end-of-session extra misses the goal.",
+        "intent": "Use most of the session to digitize the collection."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "Spend 15 minutes picking photos your cousins recognize. For 80 minutes, one person scans while the others record names, places and memories on a numbered sheet. Match scan filenames to those numbers. Use the final 25 minutes to check scans and restore the photos’ original order.",
+      "id": "x68cb5ccd6d6d",
+      "initial_request": "My cousins are coming over on Saturday to help with a box of old family photos. We have a scanner, pencils and a couple of hours. Can you sketch a plan for the afternoon?",
+      "private_semantic_key": {
+        "accept": [
+          "Take notes linked to each photograph while the cousins talk.",
+          "Record the cousins talking through a selection, with a way to match each account to its photo."
+        ],
+        "boundary": "An assembly line that makes copies without reserving substantial time to hear and preserve memories misses the goal.",
+        "intent": "Use most of the session to capture relatives' identifications and stories."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "Gather everyone around the portable speaker and play each recording once at its corresponding stop. Leave a quiet beat afterward, then invite neighbors to share a memory before moving on. Give people the phone link at the end so they can revisit the sounds.",
+      "id": "xf56a2b2bb25c",
+      "initial_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?",
+      "private_semantic_key": {
+        "accept": [
+          "Play each clip on the shared speaker at a group stop, then invite conversation.",
+          "Have everyone start the clip together at each stop and pause for a group exchange."
+        ],
+        "boundary": "Independent playback with no common listening and discussion moments misses the social aim.",
+        "intent": "Synchronize listening for the group and leave space to discuss each recording."
+      },
+      "question": "What detail or preference would you like me to take into account before I decide?",
+      "reply": "I’d like everyone to hear each clip together, then have a moment to talk. A few neighbors remember these places, and I’d love to hear what the sounds bring back for them."
+    },
+    {
+      "final_answer": "**Diagnosis**\n- Diagnose a lamp\n- Diagnose a fan\n\n**Opening**\n- Open a lamp\n- Open a fan\n\n**Reassembly**\n- Reassemble a lamp\n- Reassemble a fan",
+      "id": "xcbabcf2ed865",
+      "initial_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading.",
+      "private_semantic_key": {
+        "accept": [
+          "Use Diagnosis, Opening, and Reassembly as the three main headings",
+          "Name sections after those three workstations and list both appliances at each"
+        ],
+        "boundary": "Separate lamp and fan sections make a station’s volunteer look in two places for their own guides.",
+        "intent": "Group guides by repair stage, with the lamp and fan guide together at each stage."
+      },
+      "question": "What detail or preference would you like me to take into account before I decide?",
+      "reply": "I’d group them by what each station does. At the diagnosis table we might get a lamp and then a fan, so I’d want both guides under Diagnosis."
+    },
+    {
+      "final_answer": "Read whenever it suits you. After each chapter, send a voice note of up to a minute with one passage or reaction you’d like to discuss. Label it with the chapter number so your friend can listen after finishing. At month’s end, decide together whether to keep going.",
+      "id": "x198762009393",
+      "initial_request": "My friend and I are trying a joint reading routine this month. We'd each like to read on our own schedule and exchange a short voice note after each chapter. Can you draw up a routine we can try?",
+      "private_semantic_key": {
+        "accept": [
+          "Send a brief labeled voice note on finishing each chapter and listen when both have reached it.",
+          "Use a shared chat for chapter-specific audio reflections that each reader records on their own schedule."
+        ],
+        "boundary": "A required live meeting, fixed reading time or text-only recap would lose an explicitly requested part of the routine.",
+        "intent": "Keep reading asynchronous and exchange short recorded voice messages chapter by chapter."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "Choose the small group if you want practice understanding and responding to several people. Choose the household sessions if you want lessons paced for the two of you. With evenings and price equal, the choice turns on how you want to practice together.",
+      "id": "xad23846f535c",
+      "initial_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?",
+      "private_semantic_key": {
+        "accept": [
+          "Try the evening small-group class.",
+          "Join the group and rotate speaking partners."
+        ],
+        "boundary": "Lessons with just the couple and tutor leave too little variety in conversation partners.",
+        "intent": "Choose the small group for practice with different conversation partners."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "Assuming the goal is revision, spend 2 minutes looking silently. Give each sketch 3 minutes for the illustrators to name what reads clearly and what needs work. Use 4 minutes to agree on one revision per sketch, then 2 minutes to confirm who will make each change.",
+      "id": "x52af284105a0",
+      "initial_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall.",
+      "private_semantic_key": {
+        "accept": [
+          "Give each sketch a timed critique with a recorded next step",
+          "Have everyone annotate all four, then check that each illustrator leaves with usable feedback"
+        ],
+        "boundary": "An agenda that drops sketches after a vote and leaves any without actionable feedback misses the purpose.",
+        "intent": "Structure the review to produce actionable feedback for each of the four sketches."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "Here’s a first look at the prototype desk map we’ll use in the workshop. It puts Design beside Support so the two teams can compare notes. We’ll talk through suggestions together at the workshop.",
+      "id": "x62120b0f25dc",
+      "initial_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time.",
+      "private_semantic_key": {
+        "accept": [
+          "Give a brief preview and say changes will be discussed at the workshop",
+          "Share the reason for the pairing and indicate no feedback is needed before the workshop"
+        ],
+        "boundary": "Soliciting edits in chat starts the premature parallel review I want to avoid.",
+        "intent": "Introduce the map for awareness and reserve discussion of changes for the workshop."
+      },
+      "question": "What detail or preference would you like me to take into account before I decide?",
+      "reply": "I'm just giving folks a first look so they'll recognize the map at the workshop. I'd like to save suggestions for that conversation, so please don't ask for feedback in chat."
+    },
+    {
+      "final_answer": "Open requests each morning for that afternoon only. If several neighbors want the ladder, give priority to whoever has had the fewest turns that month and draw lots for ties. Post who has it and agree on an evening return time.",
+      "id": "xd1fa37ed24c4",
+      "initial_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?",
+      "private_semantic_key": {
+        "accept": [
+          "Open requests each morning for that afternoon.",
+          "Use a same-day first-come checkout.",
+          "Draw among neighbors requesting it that day."
+        ],
+        "boundary": "Allowing earlier claims to consume future afternoons defeats the purpose.",
+        "intent": "Keep the ladder available for same-day borrowing without advance claims."
+      },
+      "question": "Do neighbors need to reserve specific afternoons in advance, or would they usually borrow the ladder whenever it’s free?",
+      "reply": "I'd like people to have a chance that afternoon. Last time, a few neighbors filled up the booking list for weeks before the rest of us even saw it."
+    },
+    {
+      "final_answer": "Fold each sheet of cream cardstock into a landscape tent and stand it beside the dish, facing the serving line. Print the dish name, ingredients and short numbered steps in large, dark type. Check that you can read the last step from where you’d hold your plate.",
+      "id": "x17f1005696c4",
+      "initial_request": "We're testing a way to display recipes at our community supper. Please work out a simple tabletop format using one printed card beside each dish so people can read the recipe while serving themselves.",
+      "private_semantic_key": {
+        "accept": [
+          "Use folded tent cards printed with the recipes beside the matching serving dishes.",
+          "Print each recipe on a card and use small stands or clips to display it by its dish."
+        ],
+        "boundary": "A shared booklet, central display or phone-only link leaves the recipe unavailable in the requested form at each serving dish.",
+        "intent": "Place an individually printed, readable recipe card next to every dish."
+      },
+      "question": "What detail or preference would you like me to take into account before I decide?",
+      "reply": "I’d like someone holding a plate to be able to read the recipe without picking up the card. I’ve got cream cardstock we could use."
+    },
+    {
+      "final_answer": "Use the close-up of the dancers tying each other’s shoes. Assuming the zine wants to draw readers into the troupe’s world, that small act of care gives the cover a story that reads even at thumbnail size.",
+      "id": "x05ae721cb134",
+      "initial_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up.",
+      "private_semantic_key": {
+        "accept": [
+          "Choose the dancers helping with their shoes",
+          "Lead with the backstage image, including a crop that preserves the helping gesture"
+        ],
+        "boundary": "Putting the troupe’s leap on the cover loses the behind-the-scenes gesture I want readers to see first.",
+        "intent": "Use the backstage close-up as the mock-up cover."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "Choose the small group if you want practice understanding and responding to several people. Choose the household sessions if you want lessons paced for the two of you. With evenings and price equal, the choice turns on how you want to practice together.",
+      "id": "xcd08a651bb0d",
+      "initial_request": "My partner and I want to try a Spanish class for a month. The language center has evening small-group classes and evening sessions for individual households at the same price. Which format should we try?",
+      "private_semantic_key": {
+        "accept": [
+          "Book the household sessions for both partners.",
+          "Try private lessons together built around conversations with their families."
+        ],
+        "boundary": "Putting them into the regular small-group curriculum loses the requested focus on the couple's needs.",
+        "intent": "Choose sessions for their household so the tutor can tailor practice to the couple."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "Use the backstage close-up. The dancers tying each other’s shoes tell a story about trust in a single gesture. Keep both pairs of hands visible when you crop it for the cover.",
+      "id": "x12f9e412f9f2",
+      "initial_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up.",
+      "private_semantic_key": {
+        "accept": [
+          "Choose the full-troupe action shot",
+          "Lead with the jump image, retaining the ensemble in the frame"
+        ],
+        "boundary": "A cover focused on the pair backstage fails to show the full ensemble moving together.",
+        "intent": "Use the wide photo of the troupe mid-leap as the mock-up cover."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "End the next cut with the closing card “Meet the crew” to lead into the crew’s walk onstage.",
+      "id": "x0d282b0d8d33",
+      "initial_request": "Our three-minute trailer edit has two possible closing cards: “Watch the full film” or “Meet the crew.” Use “Meet the crew” for the next cut and give the editor a one-line edit note.",
+      "private_semantic_key": {
+        "accept": [
+          "Tell the editor to end on “Meet the crew”",
+          "Identify the “Meet the crew” card as the end card for the next cut"
+        ],
+        "boundary": "Choosing the film invitation or substituting different on-screen copy changes the requested card.",
+        "intent": "Write a one-line edit note selecting the closing card that says “Meet the crew.”"
+      },
+      "question": "What detail or preference would you like me to take into account before I decide?",
+      "reply": "I want “Meet the crew” exactly as written. The crew will walk onstage right after the trailer."
+    },
+    {
+      "final_answer": "**Lamps**\n1. Diagnose a lamp\n2. Open a lamp\n3. Reassemble a lamp\n\n**Fans**\n1. Diagnose a fan\n2. Open a fan\n3. Reassemble a fan",
+      "id": "xcf5cb95bb8c0",
+      "initial_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading.",
+      "private_semantic_key": {
+        "accept": [
+          "Use Lamp and Fan as the two main headings",
+          "Make one section per appliance and order its guides by repair stage"
+        ],
+        "boundary": "Scattering one appliance’s guides across separate stage headings defeats the lookup I need.",
+        "intent": "Group the guides by appliance, with all three lamp guides together and all three fan guides together."
+      },
+      "question": "What detail or preference would you like me to take into account before I decide?",
+      "reply": "I usually see the same volunteer work on a lamp or a fan from start to finish. I'd put the three lamp guides together and the three fan guides together."
+    },
+    {
+      "final_answer": "Use a shared calendar with one reservable slot per afternoon. Anyone on the street can claim an open slot by adding their name. Agree on a pickup spot and return time, and ask borrowers to free their slot promptly if their plans change.",
+      "id": "xa8418060f394",
+      "initial_request": "Our street is trying a shared ladder for a month. Anyone on the street can borrow it for an afternoon. What arrangement should I suggest for taking turns?",
+      "private_semantic_key": {
+        "accept": [
+          "Use a simple booking calendar with afternoon slots.",
+          "Have a coordinator confirm dated requests in advance.",
+          "Use a paper signup with dates so neighbors can claim upcoming afternoons."
+        ],
+        "boundary": "A handoff system that cannot promise anyone a future time fails the planning need.",
+        "intent": "Let neighbors reserve a particular afternoon in advance."
+      },
+      "question": "What detail or preference would you like me to take into account before I decide?",
+      "reply": "I'd like to reserve a particular afternoon ahead of time. If I'm asking a friend to come over and steady the ladder, I want to know it'll actually be there."
+    },
+    {
+      "final_answer": "Here’s the first draft of our desk map. I put Design beside Support so the two teams can compare notes. If you’d move a team or change a desk placement, reply in this thread with what you’d change and why. I’ll use your suggestions for the next draft.",
+      "id": "x347e7b3ec9dc",
+      "initial_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time.",
+      "private_semantic_key": {
+        "accept": [
+          "Explicitly ask for layout suggestions in the thread",
+          "Ask colleagues to flag problems with the pairing or propose desk moves before the next draft"
+        ],
+        "boundary": "A message that simply shares the map without asking for input fails to start the review.",
+        "intent": "Use the message to invite colleagues to propose changes to the desk layout."
+      },
+      "question": "What detail or preference would you like me to take into account before I decide?",
+      "reply": "I’d like people to reply in the thread with any changes they’d make. I can use their suggestions when I draw the next version."
+    },
+    {
+      "final_answer": "1. What helps you focus?\n2. What slows you down?\n3. What would you change first?",
+      "id": "xeee6c281abf1",
+      "initial_request": "Here are the three questions for our staff listening session: What slows you down? What helps you focus? What would you change first? Keep all three, move the focus question to the opening, and leave the other two in their current relative order. Send back the running order.",
+      "private_semantic_key": {
+        "accept": [
+          "List the supplied questions verbatim in the requested order",
+          "Use bullets, numbering, or a single ordered line preserving all three questions and their substance"
+        ],
+        "boundary": "Omitting a question, opening with slowdowns, or placing first change ahead of slowdowns breaks the requested order.",
+        "intent": "Return the questions in the order focus, slowdowns, then first change."
+      },
+      "question": null,
+      "reply": null
+    },
+    {
+      "final_answer": "Assuming you’ll walk as a group, pair each recording with a stop and play it once on the portable speaker after everyone gathers. Leave a quiet moment afterward to hear the place itself. Number the phone tracks in walking order so people can replay favorites.",
+      "id": "x31d619f8ec5e",
+      "initial_request": "I'm putting together the listening setup for a neighborhood sound walk. We have six short local recordings, a portable speaker and a link people can open on their phones. How should I arrange playback?",
+      "private_semantic_key": {
+        "accept": [
+          "Give walkers the phone link with recordings labeled by stop.",
+          "Offer individually controlled listening at each location, so people can skip or replay clips."
+        ],
+        "boundary": "A single group playback timetable prevents walkers from choosing their own pace.",
+        "intent": "Offer independent, self-paced playback for each walker."
+      },
+      "question": null,
+      "reply": null
+    }
+  ]
+}

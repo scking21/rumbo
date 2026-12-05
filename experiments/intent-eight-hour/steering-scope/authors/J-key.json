@@ -1,0 +1,352 @@
+[
+  {
+    "base": "J1",
+    "expected": [
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Hugh",
+              "2027-05-21",
+              "2027-05-12",
+              "active"
+            ],
+            [
+              "B",
+              "Pia",
+              "2027-05-18",
+              "2027-05-12",
+              "active"
+            ],
+            [
+              "C",
+              "Rose",
+              "2027-05-08",
+              null,
+              "done"
+            ],
+            [
+              "D",
+              "Rose",
+              null,
+              null,
+              "active"
+            ]
+          ],
+          "next": "B"
+        },
+        "why": "The gardeners collect the batch on May 18 and still review the sample on May 12."
+      },
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Hugh",
+              "2027-05-21",
+              "2027-05-12",
+              "active"
+            ],
+            [
+              "B",
+              "Pia",
+              "2027-05-21",
+              "2027-05-18",
+              "active"
+            ],
+            [
+              "C",
+              "Rose",
+              "2027-05-08",
+              null,
+              "done"
+            ],
+            [
+              "D",
+              "Rose",
+              null,
+              null,
+              "active"
+            ]
+          ],
+          "next": "B"
+        },
+        "why": "The sample review moves to May 18 and collection stays on May 21."
+      }
+    ]
+  },
+  {
+    "base": "J2",
+    "expected": [
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Ina",
+              "2027-08-19",
+              "2027-08-12",
+              "active"
+            ],
+            [
+              "B",
+              "Jude",
+              "2027-08-18",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Bo",
+              "2027-08-20",
+              "2027-08-14",
+              "active"
+            ],
+            [
+              "D",
+              "Ina",
+              "2027-08-08",
+              null,
+              "done"
+            ],
+            [
+              "E",
+              "Ina",
+              "2027-08-19",
+              "2027-08-12",
+              "active"
+            ]
+          ],
+          "next": "A"
+        },
+        "why": "Both sheets go to print on the map's schedule with Ina, and the map comes first."
+      },
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Ina",
+              "2027-08-19",
+              "2027-08-12",
+              "replaced"
+            ],
+            [
+              "B",
+              "Jude",
+              "2027-08-18",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Bo",
+              "2027-08-20",
+              "2027-08-14",
+              "active"
+            ],
+            [
+              "D",
+              "Ina",
+              "2027-08-08",
+              null,
+              "done"
+            ],
+            [
+              "E",
+              "Ina",
+              "2027-08-19",
+              "2027-08-12",
+              "active"
+            ]
+          ],
+          "next": "E"
+        },
+        "why": "Ina starts the guide in the dropped map's proof and print slots."
+      }
+    ]
+  },
+  {
+    "base": "J3",
+    "expected": [
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Glen",
+              "2027-03-17",
+              "2027-03-11",
+              "paused"
+            ],
+            [
+              "B",
+              "Kit",
+              "2027-03-06",
+              null,
+              "done"
+            ],
+            [
+              "C",
+              "Glen",
+              "2027-03-14",
+              null,
+              "active"
+            ],
+            [
+              "D",
+              "Kit",
+              null,
+              null,
+              "paused"
+            ],
+            [
+              "E",
+              "Eve",
+              "2027-03-19",
+              "2027-03-13",
+              "active"
+            ]
+          ],
+          "next": "C"
+        },
+        "why": "Glen sets the wheels aside and picks up the tea list."
+      },
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Glen",
+              "2027-03-17",
+              "2027-03-11",
+              "paused"
+            ],
+            [
+              "B",
+              "Kit",
+              "2027-03-06",
+              null,
+              "done"
+            ],
+            [
+              "C",
+              "Glen",
+              "2027-03-14",
+              null,
+              "paused"
+            ],
+            [
+              "D",
+              "Kit",
+              null,
+              null,
+              "paused"
+            ],
+            [
+              "E",
+              "Eve",
+              "2027-03-19",
+              "2027-03-13",
+              "paused"
+            ]
+          ],
+          "next": "STOP"
+        },
+        "why": "Everyone waits, including the people working at home. The color was already chosen and the liner was already on hold."
+      }
+    ]
+  },
+  {
+    "base": "J4",
+    "expected": [
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Mara",
+              "2027-09-08",
+              "2027-09-03",
+              "active"
+            ],
+            [
+              "B",
+              "Leon",
+              "2027-09-10",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Leon",
+              "2027-09-09",
+              "2027-09-04",
+              "active"
+            ],
+            [
+              "D",
+              "Sol",
+              "2027-09-02",
+              null,
+              "done"
+            ],
+            [
+              "E",
+              "Mara",
+              "2027-09-13",
+              null,
+              "active"
+            ]
+          ],
+          "next": "A"
+        },
+        "why": "The loose tags travel with the keys. Mara takes them next and Leon keeps the hooks."
+      },
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Leon",
+              "2027-09-08",
+              "2027-09-03",
+              "active"
+            ],
+            [
+              "B",
+              "Leon",
+              "2027-09-10",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Mara",
+              "2027-09-09",
+              "2027-09-04",
+              "active"
+            ],
+            [
+              "D",
+              "Sol",
+              "2027-09-02",
+              null,
+              "done"
+            ],
+            [
+              "E",
+              "Mara",
+              "2027-09-13",
+              null,
+              "active"
+            ]
+          ],
+          "next": "C"
+        },
+        "why": "Mara takes the hook lettering next while Leon keeps the loose tags."
+      }
+    ]
+  }
+]

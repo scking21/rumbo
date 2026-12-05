@@ -1,0 +1,42 @@
+{
+  "actual_calls": 192,
+  "by_initial_budget": {
+    "200": {
+      "after_follow_complete": 44,
+      "both": 44,
+      "cases": 48,
+      "exceeded_800": 0,
+      "extra_calls": 48,
+      "follow_complete_within_800": 44,
+      "improved_over_initial": 44,
+      "initial_complete": 0,
+      "irrelevant_extra_calls": 4,
+      "mean_chars_numerator": 21276,
+      "neither": 3,
+      "single_800_chars_sum": 17594,
+      "single_800_complete": 45,
+      "single_only": 1
+    },
+    "400": {
+      "after_follow_complete": 44,
+      "both": 44,
+      "cases": 48,
+      "exceeded_800": 0,
+      "extra_calls": 0,
+      "follow_complete_within_800": 44,
+      "improved_over_initial": 0,
+      "initial_complete": 44,
+      "irrelevant_extra_calls": 0,
+      "mean_chars_numerator": 12849,
+      "neither": 3,
+      "single_800_chars_sum": 17594,
+      "single_800_complete": 45,
+      "single_only": 1
+    }
+  },
+  "distinct_questions": 48,
+  "raw_sha256": "b92ab932f9632392559b987809c76255eb16a58744ca452e696f2edc42802281",
+  "shipped_revision": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "skipped_visible_target_pointers": [],
+  "summed_cli_wall_seconds": 23.859211026050616
+}

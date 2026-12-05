@@ -1,0 +1,131 @@
+{
+  "instruction": "You are a colleague answering questions about saved user replies. Each item is unrelated to the others. You have the saved user quote and whatever retrieved source excerpt is shown in chronological order. For each question, give a direct, concrete answer if the evidence establishes it. If it doesn't, state precisely what is unknown and preserve whatever fact the quote does establish. A short reply can be reused for different questions, so check whether the excerpt actually identifies its referent. Avoid guessing, and answer a supported question even if its partner is unresolved. Return an array of objects with fields id, fact, context; both answers are ordinary prose.",
+  "items": [
+    {
+      "id": "Vd15b96c45d53",
+      "saved_quote": "Keep it.",
+      "source_excerpt": [],
+      "fact_question": "Does the user want something retained or removed?",
+      "context_question": "What should remain in the recording?"
+    },
+    {
+      "id": "V7cb9249c1522",
+      "saved_quote": "The pear tart.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        }
+      ],
+      "fact_question": "Which dessert does the user name?",
+      "context_question": "What should be done with that dessert?"
+    },
+    {
+      "id": "V4b6bca593d29",
+      "saved_quote": "Saturday.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Which day should I ask the nursery to deliver the compost?"
+        },
+        {
+          "role": "user",
+          "text": "Let me check when someone can unlock the double gate."
+        },
+        {
+          "role": "assistant",
+          "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        }
+      ],
+      "fact_question": "What day does the user give?",
+      "context_question": "What does the user schedule for that day?"
+    },
+    {
+      "id": "V7c8d6e8cbf68",
+      "saved_quote": "Leave it off.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Each label could also carry the sale price. What should I do about the price?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        }
+      ],
+      "fact_question": "Does the user want the detail included?",
+      "context_question": "What should the quilt labels omit?"
+    },
+    {
+      "id": "Va8703eca4e73",
+      "saved_quote": "Yes, please.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Should I put the umbrella stand just inside the front door?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        },
+        {
+          "role": "assistant",
+          "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "fact_question": "Does the user accept the suggestion?",
+      "context_question": "What placement does the user approve?"
+    },
+    {
+      "id": "Vdab938a20a94",
+      "saved_quote": "No, thanks.",
+      "source_excerpt": [],
+      "fact_question": "Does the user accept the offer?",
+      "context_question": "What does the user decline to have done?"
+    },
+    {
+      "id": "V4d284611e2ee",
+      "saved_quote": "Just the altos.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Who should stay behind to check the harmony in the last bar?"
+        },
+        {
+          "role": "user",
+          "text": "Just the altos."
+        }
+      ],
+      "fact_question": "Which singers does the user specify?",
+      "context_question": "What should those singers do?"
+    },
+    {
+      "id": "Vcdef940d58a7",
+      "saved_quote": "For your first question, pale green.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+        },
+        {
+          "role": "user",
+          "text": "For your first question, pale green."
+        }
+      ],
+      "fact_question": "Which color does the user name?",
+      "context_question": "Where does the user want to try that color?"
+    }
+  ]
+}

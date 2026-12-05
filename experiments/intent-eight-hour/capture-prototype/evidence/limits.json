@@ -1,0 +1,17 @@
+{
+  "first_id_after_its_row_was_removed": {
+    "fresh_row_observation": null,
+    "historical_text_check": {
+      "authority": "source_evidence_only",
+      "binding": "unbound",
+      "display": "witnessed_exact_text"
+    }
+  },
+  "syntactically_complete_prefix": {
+    "full_fixture_rows": 5,
+    "later_id_after_append_observed": true,
+    "physical_rows_supplied": 2,
+    "supplied_first_id_observed": true,
+    "supplied_later_id_observed": false
+  }
+}

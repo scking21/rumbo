@@ -1,0 +1,11 @@
+{
+  "applied_count_on_sorted_calibration": 327,
+  "fit_population": "sorted",
+  "fit_split": "calibration",
+  "last_tie": "ec90aea65a9d9e10eae37a47283f5b400560116fb593063becb08b2afd9bf8c3",
+  "margin": -0.1858454,
+  "n": 417,
+  "policy_sha256": "8213c74f819c500f4d4bc4f2b98860f4d153988381c86b3dc882271c309a83c1",
+  "predictions_sha256": "fb477ef37c8db6c2bb4dd86ca0cc9277d8493bdbca2de541628e856594668b53",
+  "target_count": 327
+}

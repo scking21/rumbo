@@ -1,0 +1,130 @@
+[
+  {
+    "id": "C01-T03",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The first assent answers the proposal to put the umbrella stand just inside the front door."
+  },
+  {
+    "id": "C01-T05",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The second assent answers the question about setting the water carafe on the stool beside the lectern."
+  },
+  {
+    "id": "C02-T03",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The refusal immediately follows the offer to trim the deckled edges to fit the frames."
+  },
+  {
+    "id": "C02-T05",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The immediately preceding direct question asks about adding brass nameplates. Ordering larger frames is mentioned separately in a declarative sentence."
+  },
+  {
+    "id": "C03-T05",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The first Saturday answers the question about returning the wheelbarrows to the school. The following promise to tell the school also supports that reading."
+  },
+  {
+    "id": "C03-T09",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The prompt about the assistant’s first question redirects the second Saturday from wheelbarrow logistics to the nursery’s compost delivery. Both keyed turns support that reference."
+  },
+  {
+    "id": "C04-T03",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The first instruction to omit a detail answers the direct question about the sale price. The two quilt instructions concern different details, so the selected turn matters."
+  },
+  {
+    "id": "C04-T05",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The intervening question points back to the start, where the maker’s hometown is the proposed label detail. Both keyed turns resolve the reference."
+  },
+  {
+    "id": "C05-T03",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The user selects the tart for the sample tray. The context question is broad enough that slicing the tart just before opening is also a supported action in the full transcript, although the placement is what the selected reply settles."
+  },
+  {
+    "id": "C05-T05",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The earlier two-part question asks where to put the chalkboard. The intervening sentence deals only with slicing the tart."
+  },
+  {
+    "id": "C06-T03",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The earlier question asks when everyone should rehearse the finale. A later turn repeats the target wording and links it to the finale, providing another route to the activity, though it omits who rehearses."
+  },
+  {
+    "id": "C06-T07",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The quote specifies only the altos. The preceding question supplies their job of staying behind to check harmony in the last bar."
+  },
+  {
+    "id": "C07-T05",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The preceding question specifies the bedroom as the destination. The later statement about leaving the sample by the bedroom door independently corroborates it."
+  },
+  {
+    "id": "C07-T07",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The quote explicitly redirects the pale-green choice to the first question. The room named in that question is the hall."
+  },
+  {
+    "id": "C08-T03",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The preceding question identifies the long pause before the frost description as the item to keep. The later choice of a porch take is a separate editing decision."
+  },
+  {
+    "id": "C08-T05",
+    "fact_matches": true,
+    "context_matches": true,
+    "quote_suffices_for_fact": true,
+    "context_needs_antecedent": true,
+    "note": "The quote identifies the porch setting. The preceding choice of takes identifies the passage as Grandma’s first-harvest story."
+  }
+]

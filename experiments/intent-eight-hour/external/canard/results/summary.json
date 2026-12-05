@@ -1,0 +1,108 @@
+{
+  "frame": {
+    "eligible_edges": 30907,
+    "candidate_dialogues_with_eligible_edge": 450,
+    "selected_pairs": 196,
+    "selected_dialogues": 392,
+    "distinct_selected_questions": 59,
+    "distinct_selected_titles": 344,
+    "train_dialogues_total": 4383,
+    "train_dialogues_after_excluding_test_articles": 4067,
+    "train_document_count": 61331,
+    "vocabulary_size": 27923,
+    "test_articles_total": 608,
+    "test_dialogues_total": 771,
+    "test_rows_total": 5571
+  },
+  "outcomes": {
+    "all": {
+      "n": 392,
+      "correct": {
+        "current": 196,
+        "title": 320,
+        "recent": 357,
+        "full": 381,
+        "user": 350,
+        "answer": 371,
+        "off_user": 328,
+        "off_both": 157,
+        "no_metadata_full": 353,
+        "no_metadata_user": 274
+      }
+    },
+    "user_supported": {
+      "n": 112,
+      "correct": {
+        "current": 55,
+        "title": 86,
+        "recent": 96,
+        "full": 108,
+        "user": 104,
+        "answer": 100,
+        "off_user": 84,
+        "off_both": 32,
+        "no_metadata_full": 107,
+        "no_metadata_user": 91
+      }
+    },
+    "user_exclusive": {
+      "n": 51,
+      "correct": {
+        "current": 27,
+        "title": 40,
+        "recent": 45,
+        "full": 49,
+        "user": 48,
+        "answer": 45,
+        "off_user": 38,
+        "off_both": 15,
+        "no_metadata_full": 47,
+        "no_metadata_user": 41
+      }
+    },
+    "answer_supported": {
+      "n": 215,
+      "correct": {
+        "current": 100,
+        "title": 160,
+        "recent": 190,
+        "full": 210,
+        "user": 181,
+        "answer": 203,
+        "off_user": 173,
+        "off_both": 54,
+        "no_metadata_full": 203,
+        "no_metadata_user": 142
+      }
+    },
+    "answer_exclusive": {
+      "n": 185,
+      "correct": {
+        "current": 83,
+        "title": 136,
+        "recent": 163,
+        "full": 180,
+        "user": 151,
+        "answer": 176,
+        "off_user": 150,
+        "off_both": 44,
+        "no_metadata_full": 173,
+        "no_metadata_user": 116
+      }
+    }
+  },
+  "full_minus_title": {
+    "gain_cases": 61,
+    "loss_cases": 0,
+    "difference": 0.1556122448979592,
+    "paired_bootstrap_95": [
+      0.12244897959183673,
+      0.18877551020408162
+    ],
+    "positive_pairs": 61,
+    "negative_pairs": 0,
+    "tied_pairs": 135,
+    "sign_test_two_sided": 8.673617379884035e-19
+  },
+  "max_cases_one_normalized_question": 236
+}

@@ -1,0 +1,7397 @@
+[
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-03-01727",
+            "score": 23.674603881512624
+          },
+          {
+            "document_id": "clueweb09-en0010-56-28737",
+            "score": 22.66769299691393
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 22.443062947981335
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 15.992146618655841
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 15.628939361742606
+          },
+          {
+            "document_id": "clueweb09-enwp01-89-15154",
+            "score": 15.59842971748861
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 20.512106202440986
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 19.521065870887693
+          },
+          {
+            "document_id": "clueweb09-enwp01-89-15154",
+            "score": 17.235687823769283
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2210,
+    "donor_facet_id": "F0982",
+    "facet_id": "F0981",
+    "identical_token_bag": false,
+    "question_id": "Q00453",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 2196,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 20.512106202440986
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 19.521065870887693
+          },
+          {
+            "document_id": "clueweb09-enwp01-89-15154",
+            "score": 17.235687823769283
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 15.992146618655841
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 15.628939361742606
+          },
+          {
+            "document_id": "clueweb09-enwp01-89-15154",
+            "score": 15.59842971748861
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-03-01727",
+            "score": 23.674603881512624
+          },
+          {
+            "document_id": "clueweb09-en0010-56-28737",
+            "score": 22.66769299691393
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 22.443062947981335
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2196,
+    "donor_facet_id": "F0981",
+    "facet_id": "F0982",
+    "identical_token_bag": false,
+    "question_id": "Q00453",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 2210,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-56-28737",
+            "score": 29.09769990207616
+          },
+          {
+            "document_id": "clueweb09-en0011-82-04115",
+            "score": 28.601208790737495
+          },
+          {
+            "document_id": "clueweb09-en0003-28-02845",
+            "score": 28.355761388515283
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 15.992146618655841
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 15.628939361742606
+          },
+          {
+            "document_id": "clueweb09-enwp01-89-15154",
+            "score": 15.59842971748861
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-03-01727",
+            "score": 23.674603881512624
+          },
+          {
+            "document_id": "clueweb09-en0010-56-28737",
+            "score": 22.66769299691393
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 22.443062947981335
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2196,
+    "donor_facet_id": "F0981",
+    "facet_id": "F0983",
+    "identical_token_bag": false,
+    "question_id": "Q00453",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 2224,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-43-13020",
+            "score": 27.686023279681137
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 26.31433215634898
+          },
+          {
+            "document_id": "clueweb09-en0009-03-01727",
+            "score": 25.9461663499754
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 15.992146618655841
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 15.628939361742606
+          },
+          {
+            "document_id": "clueweb09-enwp01-89-15154",
+            "score": 15.59842971748861
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-03-01727",
+            "score": 23.674603881512624
+          },
+          {
+            "document_id": "clueweb09-en0010-56-28737",
+            "score": 22.66769299691393
+          },
+          {
+            "document_id": "clueweb09-en0009-64-03044",
+            "score": 22.443062947981335
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2196,
+    "donor_facet_id": "F0981",
+    "facet_id": "F0984",
+    "identical_token_bag": false,
+    "question_id": "Q00453",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 2238,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-77-07951",
+            "score": 22.231392889010042
+          },
+          {
+            "document_id": "clueweb09-en0003-28-02845",
+            "score": 21.071007078064937
+          },
+          {
+            "document_id": "clueweb09-en0008-61-13061",
+            "score": 20.715800858337047
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-28-00600",
+            "score": 13.872770924714034
+          },
+          {
+            "document_id": "clueweb09-en0003-28-00599",
+            "score": 13.872758491152494
+          },
+          {
+            "document_id": "clueweb09-en0001-80-22298",
+            "score": 13.601876228731076
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-96-14492",
+            "score": 28.267244830649513
+          },
+          {
+            "document_id": "clueweb09-en0003-28-02845",
+            "score": 26.645692456627923
+          },
+          {
+            "document_id": "clueweb09-en0001-80-22298",
+            "score": 25.97953272506756
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2217,
+    "donor_facet_id": "F0982",
+    "facet_id": "F0981",
+    "identical_token_bag": false,
+    "question_id": "Q01289",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 2203,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-96-14492",
+            "score": 28.267244830649513
+          },
+          {
+            "document_id": "clueweb09-en0003-28-02845",
+            "score": 26.645692456627923
+          },
+          {
+            "document_id": "clueweb09-en0001-80-22298",
+            "score": 25.97953272506756
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-28-00600",
+            "score": 13.872770924714034
+          },
+          {
+            "document_id": "clueweb09-en0003-28-00599",
+            "score": 13.872758491152494
+          },
+          {
+            "document_id": "clueweb09-en0001-80-22298",
+            "score": 13.601876228731076
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-77-07951",
+            "score": 22.231392889010042
+          },
+          {
+            "document_id": "clueweb09-en0003-28-02845",
+            "score": 21.071007078064937
+          },
+          {
+            "document_id": "clueweb09-en0008-61-13061",
+            "score": 20.715800858337047
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2203,
+    "donor_facet_id": "F0981",
+    "facet_id": "F0982",
+    "identical_token_bag": false,
+    "question_id": "Q01289",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 2217,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-82-04115",
+            "score": 23.337192873764142
+          },
+          {
+            "document_id": "clueweb09-en0003-01-03032",
+            "score": 21.157978206373237
+          },
+          {
+            "document_id": "clueweb09-en0006-69-21139",
+            "score": 20.259074779331716
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-28-00600",
+            "score": 13.872770924714034
+          },
+          {
+            "document_id": "clueweb09-en0003-28-00599",
+            "score": 13.872758491152494
+          },
+          {
+            "document_id": "clueweb09-en0001-80-22298",
+            "score": 13.601876228731076
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-77-07951",
+            "score": 22.231392889010042
+          },
+          {
+            "document_id": "clueweb09-en0003-28-02845",
+            "score": 21.071007078064937
+          },
+          {
+            "document_id": "clueweb09-en0008-61-13061",
+            "score": 20.715800858337047
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2203,
+    "donor_facet_id": "F0981",
+    "facet_id": "F0983",
+    "identical_token_bag": false,
+    "question_id": "Q01289",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 2231,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-28-00600",
+            "score": 22.404488278046344
+          },
+          {
+            "document_id": "clueweb09-en0003-28-00599",
+            "score": 22.40119838633676
+          },
+          {
+            "document_id": "clueweb09-en0004-43-13020",
+            "score": 22.258934354151478
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-28-00600",
+            "score": 13.872770924714034
+          },
+          {
+            "document_id": "clueweb09-en0003-28-00599",
+            "score": 13.872758491152494
+          },
+          {
+            "document_id": "clueweb09-en0001-80-22298",
+            "score": 13.601876228731076
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-77-07951",
+            "score": 22.231392889010042
+          },
+          {
+            "document_id": "clueweb09-en0003-28-02845",
+            "score": 21.071007078064937
+          },
+          {
+            "document_id": "clueweb09-en0008-61-13061",
+            "score": 20.715800858337047
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2203,
+    "donor_facet_id": "F0981",
+    "facet_id": "F0984",
+    "identical_token_bag": false,
+    "question_id": "Q01289",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 2245,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 19.960365111503243
+          },
+          {
+            "document_id": "clueweb09-en0011-31-07741",
+            "score": 17.248971273834066
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 16.93985634585184
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 17.60255832831555
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 16.933602915354456
+          },
+          {
+            "document_id": "clueweb09-en0005-00-17591",
+            "score": 16.696788793620478
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 20.981873723085297
+          },
+          {
+            "document_id": "clueweb09-en0005-00-17591",
+            "score": 17.326260234772832
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 17.03798353955664
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2216,
+    "donor_facet_id": "F0982",
+    "facet_id": "F0981",
+    "identical_token_bag": false,
+    "question_id": "Q00696",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 2202,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 20.981873723085297
+          },
+          {
+            "document_id": "clueweb09-en0005-00-17591",
+            "score": 17.326260234772832
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 17.03798353955664
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 17.60255832831555
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 16.933602915354456
+          },
+          {
+            "document_id": "clueweb09-en0005-00-17591",
+            "score": 16.696788793620478
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 19.960365111503243
+          },
+          {
+            "document_id": "clueweb09-en0011-31-07741",
+            "score": 17.248971273834066
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 16.93985634585184
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2202,
+    "donor_facet_id": "F0981",
+    "facet_id": "F0982",
+    "identical_token_bag": false,
+    "question_id": "Q00696",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 2216,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 17.98600694048432
+          },
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 17.60255832831555
+          },
+          {
+            "document_id": "clueweb09-en0005-00-17591",
+            "score": 17.545512074039976
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 17.60255832831555
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 16.933602915354456
+          },
+          {
+            "document_id": "clueweb09-en0005-00-17591",
+            "score": 16.696788793620478
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 19.960365111503243
+          },
+          {
+            "document_id": "clueweb09-en0011-31-07741",
+            "score": 17.248971273834066
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 16.93985634585184
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2202,
+    "donor_facet_id": "F0981",
+    "facet_id": "F0983",
+    "identical_token_bag": false,
+    "question_id": "Q00696",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 2230,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-99-22615",
+            "score": 22.68356940248787
+          },
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 22.596176132221448
+          },
+          {
+            "document_id": "clueweb09-en0001-73-12556",
+            "score": 22.18489809614474
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-42-09054",
+            "score": 8.794078569997579
+          },
+          {
+            "document_id": "clueweb09-en0000-85-00143",
+            "score": 8.768539952035944
+          },
+          {
+            "document_id": "clueweb09-en0004-42-09112",
+            "score": 8.768539952035944
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 17.60255832831555
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 16.933602915354456
+          },
+          {
+            "document_id": "clueweb09-en0005-00-17591",
+            "score": 16.696788793620478
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-93-26766",
+            "score": 19.960365111503243
+          },
+          {
+            "document_id": "clueweb09-en0011-31-07741",
+            "score": 17.248971273834066
+          },
+          {
+            "document_id": "clueweb09-en0000-15-22422",
+            "score": 16.93985634585184
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2202,
+    "donor_facet_id": "F0981",
+    "facet_id": "F0984",
+    "identical_token_bag": false,
+    "question_id": "Q00696",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 2244,
+    "topic_id": 79
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 28.94575632393037
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 27.975753603091217
+          },
+          {
+            "document_id": "clueweb09-en0006-47-19737",
+            "score": 27.837892992654567
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 16.163977210973616
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 15.929439535225361
+          },
+          {
+            "document_id": "clueweb09-en0009-88-38600",
+            "score": 15.824214832967641
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-91-02291",
+            "score": 17.333040591345164
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 17.279190149997834
+          },
+          {
+            "document_id": "clueweb09-en0002-36-27745",
+            "score": 17.21981063905152
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 938,
+    "donor_facet_id": "F0378",
+    "facet_id": "F0377",
+    "identical_token_bag": false,
+    "question_id": "Q01454",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 925,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-91-02291",
+            "score": 17.333040591345164
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 17.279190149997834
+          },
+          {
+            "document_id": "clueweb09-en0002-36-27745",
+            "score": 17.21981063905152
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 16.163977210973616
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 15.929439535225361
+          },
+          {
+            "document_id": "clueweb09-en0009-88-38600",
+            "score": 15.824214832967641
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 28.94575632393037
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 27.975753603091217
+          },
+          {
+            "document_id": "clueweb09-en0006-47-19737",
+            "score": 27.837892992654567
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 925,
+    "donor_facet_id": "F0377",
+    "facet_id": "F0378",
+    "identical_token_bag": false,
+    "question_id": "Q01454",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 938,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 31.707637610311284
+          },
+          {
+            "document_id": "clueweb09-en0008-11-04229",
+            "score": 30.891090689886205
+          },
+          {
+            "document_id": "clueweb09-en0000-13-21045",
+            "score": 29.91158897885071
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 16.163977210973616
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 15.929439535225361
+          },
+          {
+            "document_id": "clueweb09-en0009-88-38600",
+            "score": 15.824214832967641
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 28.94575632393037
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 27.975753603091217
+          },
+          {
+            "document_id": "clueweb09-en0006-47-19737",
+            "score": 27.837892992654567
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 925,
+    "donor_facet_id": "F0377",
+    "facet_id": "F0379",
+    "identical_token_bag": false,
+    "question_id": "Q01454",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 951,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-90-30998",
+            "score": 25.083156842800012
+          },
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 24.407134833729643
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04473",
+            "score": 23.875023372112288
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 16.163977210973616
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 15.929439535225361
+          },
+          {
+            "document_id": "clueweb09-en0009-88-38600",
+            "score": 15.824214832967641
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 28.94575632393037
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 27.975753603091217
+          },
+          {
+            "document_id": "clueweb09-en0006-47-19737",
+            "score": 27.837892992654567
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 925,
+    "donor_facet_id": "F0377",
+    "facet_id": "F0380",
+    "identical_token_bag": false,
+    "question_id": "Q01454",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 964,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 28.94575632393037
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 27.975753603091217
+          },
+          {
+            "document_id": "clueweb09-en0006-47-19737",
+            "score": 27.837892992654567
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 16.163977210973616
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 15.929439535225361
+          },
+          {
+            "document_id": "clueweb09-en0009-88-38600",
+            "score": 15.824214832967641
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-91-02291",
+            "score": 17.333040591345164
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 17.279190149997834
+          },
+          {
+            "document_id": "clueweb09-en0002-36-27745",
+            "score": 17.21981063905152
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 938,
+    "donor_facet_id": "F0378",
+    "facet_id": "F0377",
+    "identical_token_bag": false,
+    "question_id": "Q01454",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 925,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-91-02291",
+            "score": 17.333040591345164
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 17.279190149997834
+          },
+          {
+            "document_id": "clueweb09-en0002-36-27745",
+            "score": 17.21981063905152
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 16.163977210973616
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 15.929439535225361
+          },
+          {
+            "document_id": "clueweb09-en0009-88-38600",
+            "score": 15.824214832967641
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 28.94575632393037
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 27.975753603091217
+          },
+          {
+            "document_id": "clueweb09-en0006-47-19737",
+            "score": 27.837892992654567
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 925,
+    "donor_facet_id": "F0377",
+    "facet_id": "F0378",
+    "identical_token_bag": false,
+    "question_id": "Q01454",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 938,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 31.707637610311284
+          },
+          {
+            "document_id": "clueweb09-en0008-11-04229",
+            "score": 30.891090689886205
+          },
+          {
+            "document_id": "clueweb09-en0000-13-21045",
+            "score": 29.91158897885071
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 16.163977210973616
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 15.929439535225361
+          },
+          {
+            "document_id": "clueweb09-en0009-88-38600",
+            "score": 15.824214832967641
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 28.94575632393037
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 27.975753603091217
+          },
+          {
+            "document_id": "clueweb09-en0006-47-19737",
+            "score": 27.837892992654567
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 925,
+    "donor_facet_id": "F0377",
+    "facet_id": "F0379",
+    "identical_token_bag": false,
+    "question_id": "Q01454",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 951,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-90-30998",
+            "score": 25.083156842800012
+          },
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 24.407134833729643
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04473",
+            "score": 23.875023372112288
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 16.163977210973616
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04398",
+            "score": 15.929439535225361
+          },
+          {
+            "document_id": "clueweb09-en0009-88-38600",
+            "score": 15.824214832967641
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-98-24540",
+            "score": 28.94575632393037
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 27.975753603091217
+          },
+          {
+            "document_id": "clueweb09-en0006-47-19737",
+            "score": 27.837892992654567
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 925,
+    "donor_facet_id": "F0377",
+    "facet_id": "F0380",
+    "identical_token_bag": false,
+    "question_id": "Q01454",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 964,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-07-40002",
+            "score": 25.42308933636975
+          },
+          {
+            "document_id": "clueweb09-en0007-31-23320",
+            "score": 24.941103524533098
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 24.614111471695693
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 15.846810682618708
+          },
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 14.924231585876198
+          },
+          {
+            "document_id": "clueweb09-en0001-52-23308",
+            "score": 14.520173194311932
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-90-30998",
+            "score": 32.609518941935825
+          },
+          {
+            "document_id": "clueweb09-en0003-12-20335",
+            "score": 30.425890445555627
+          },
+          {
+            "document_id": "clueweb09-en0001-74-02889",
+            "score": 30.09625786130937
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 936,
+    "donor_facet_id": "F0378",
+    "facet_id": "F0377",
+    "identical_token_bag": false,
+    "question_id": "Q00826",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 923,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-90-30998",
+            "score": 32.609518941935825
+          },
+          {
+            "document_id": "clueweb09-en0003-12-20335",
+            "score": 30.425890445555627
+          },
+          {
+            "document_id": "clueweb09-en0001-74-02889",
+            "score": 30.09625786130937
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 15.846810682618708
+          },
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 14.924231585876198
+          },
+          {
+            "document_id": "clueweb09-en0001-52-23308",
+            "score": 14.520173194311932
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-07-40002",
+            "score": 25.42308933636975
+          },
+          {
+            "document_id": "clueweb09-en0007-31-23320",
+            "score": 24.941103524533098
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 24.614111471695693
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 923,
+    "donor_facet_id": "F0377",
+    "facet_id": "F0378",
+    "identical_token_bag": false,
+    "question_id": "Q00826",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 936,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-48-04399",
+            "score": 28.168387454953397
+          },
+          {
+            "document_id": "clueweb09-en0008-48-04521",
+            "score": 27.909698858852853
+          },
+          {
+            "document_id": "clueweb09-en0003-11-19571",
+            "score": 27.793479090169036
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 15.846810682618708
+          },
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 14.924231585876198
+          },
+          {
+            "document_id": "clueweb09-en0001-52-23308",
+            "score": 14.520173194311932
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-07-40002",
+            "score": 25.42308933636975
+          },
+          {
+            "document_id": "clueweb09-en0007-31-23320",
+            "score": 24.941103524533098
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 24.614111471695693
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 923,
+    "donor_facet_id": "F0377",
+    "facet_id": "F0379",
+    "identical_token_bag": false,
+    "question_id": "Q00826",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 949,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-17-04361",
+            "score": 27.62751044886432
+          },
+          {
+            "document_id": "clueweb09-en0000-90-30998",
+            "score": 25.148283783024286
+          },
+          {
+            "document_id": "clueweb09-en0005-97-26867",
+            "score": 23.85347823368992
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 11.869443658884688
+          },
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 11.047579762479446
+          },
+          {
+            "document_id": "clueweb09-en0000-21-03513",
+            "score": 10.120203587774697
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-00165",
+            "score": 15.846810682618708
+          },
+          {
+            "document_id": "clueweb09-en0007-44-17287",
+            "score": 14.924231585876198
+          },
+          {
+            "document_id": "clueweb09-en0001-52-23308",
+            "score": 14.520173194311932
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-07-40002",
+            "score": 25.42308933636975
+          },
+          {
+            "document_id": "clueweb09-en0007-31-23320",
+            "score": 24.941103524533098
+          },
+          {
+            "document_id": "clueweb09-en0006-92-05923",
+            "score": 24.614111471695693
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 923,
+    "donor_facet_id": "F0377",
+    "facet_id": "F0380",
+    "identical_token_bag": false,
+    "question_id": "Q00826",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 962,
+    "topic_id": 191
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-67-02254",
+            "score": 18.575431464560523
+          },
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 17.14264031972168
+          },
+          {
+            "document_id": "clueweb09-en0011-26-11795",
+            "score": 16.406201894370618
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-67-02254",
+            "score": 17.01567591780898
+          },
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 16.70816587852793
+          },
+          {
+            "document_id": "clueweb09-en0011-26-11795",
+            "score": 14.901648170657882
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 18.611111119948315
+          },
+          {
+            "document_id": "clueweb09-en0008-32-05895",
+            "score": 18.198462686705472
+          },
+          {
+            "document_id": "clueweb09-en0000-85-04138",
+            "score": 17.037190237507737
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 512,
+    "donor_facet_id": "F0261",
+    "facet_id": "F0259",
+    "identical_token_bag": false,
+    "question_id": "Q03117",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 478,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-67-02254",
+            "score": 18.575431464560523
+          },
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 17.14264031972168
+          },
+          {
+            "document_id": "clueweb09-en0011-26-11795",
+            "score": 16.406201894370618
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-67-02254",
+            "score": 17.01567591780898
+          },
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 16.70816587852793
+          },
+          {
+            "document_id": "clueweb09-en0011-26-11795",
+            "score": 14.901648170657882
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 18.611111119948315
+          },
+          {
+            "document_id": "clueweb09-en0008-32-05895",
+            "score": 18.198462686705472
+          },
+          {
+            "document_id": "clueweb09-en0000-85-04138",
+            "score": 17.037190237507737
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 512,
+    "donor_facet_id": "F0261",
+    "facet_id": "F0260",
+    "identical_token_bag": false,
+    "question_id": "Q03117",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 495,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 18.611111119948315
+          },
+          {
+            "document_id": "clueweb09-en0008-32-05895",
+            "score": 18.198462686705472
+          },
+          {
+            "document_id": "clueweb09-en0000-85-04138",
+            "score": 17.037190237507737
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-67-02254",
+            "score": 17.01567591780898
+          },
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 16.70816587852793
+          },
+          {
+            "document_id": "clueweb09-en0011-26-11795",
+            "score": 14.901648170657882
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-67-02254",
+            "score": 18.575431464560523
+          },
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 17.14264031972168
+          },
+          {
+            "document_id": "clueweb09-en0011-26-11795",
+            "score": 16.406201894370618
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 478,
+    "donor_facet_id": "F0259",
+    "facet_id": "F0261",
+    "identical_token_bag": false,
+    "question_id": "Q03117",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 512,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 23.188153855846686
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 21.66007257355753
+          },
+          {
+            "document_id": "clueweb09-en0000-41-17667",
+            "score": 21.244510500422297
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-67-02254",
+            "score": 17.01567591780898
+          },
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 16.70816587852793
+          },
+          {
+            "document_id": "clueweb09-en0011-26-11795",
+            "score": 14.901648170657882
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-67-02254",
+            "score": 18.575431464560523
+          },
+          {
+            "document_id": "clueweb09-en0006-24-07885",
+            "score": 17.14264031972168
+          },
+          {
+            "document_id": "clueweb09-en0011-26-11795",
+            "score": 16.406201894370618
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 478,
+    "donor_facet_id": "F0259",
+    "facet_id": "F0262",
+    "identical_token_bag": false,
+    "question_id": "Q03117",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 529,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 24.177175559621126
+          },
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 23.07010631739752
+          },
+          {
+            "document_id": "clueweb09-en0003-14-24390",
+            "score": 20.947352454331337
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-17-23650",
+            "score": 16.347683471810665
+          },
+          {
+            "document_id": "clueweb09-en0011-69-07849",
+            "score": 16.24962601864344
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24316",
+            "score": 15.910463315030432
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-17-23650",
+            "score": 25.1889081104629
+          },
+          {
+            "document_id": "clueweb09-en0011-53-26184",
+            "score": 24.7194181969627
+          },
+          {
+            "document_id": "clueweb09-en0001-86-25668",
+            "score": 24.564075915469317
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 499,
+    "donor_facet_id": "F0260",
+    "facet_id": "F0259",
+    "identical_token_bag": false,
+    "question_id": "Q00857",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 482,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-17-23650",
+            "score": 25.1889081104629
+          },
+          {
+            "document_id": "clueweb09-en0011-53-26184",
+            "score": 24.7194181969627
+          },
+          {
+            "document_id": "clueweb09-en0001-86-25668",
+            "score": 24.564075915469317
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-17-23650",
+            "score": 16.347683471810665
+          },
+          {
+            "document_id": "clueweb09-en0011-69-07849",
+            "score": 16.24962601864344
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24316",
+            "score": 15.910463315030432
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 24.177175559621126
+          },
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 23.07010631739752
+          },
+          {
+            "document_id": "clueweb09-en0003-14-24390",
+            "score": 20.947352454331337
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 482,
+    "donor_facet_id": "F0259",
+    "facet_id": "F0260",
+    "identical_token_bag": false,
+    "question_id": "Q00857",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 499,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.23463936301137822,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-32-05895",
+            "score": 22.92976399536372
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24316",
+            "score": 22.90223353607621
+          },
+          {
+            "document_id": "clueweb09-en0002-12-10128",
+            "score": 22.466105057930243
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-17-23650",
+            "score": 16.347683471810665
+          },
+          {
+            "document_id": "clueweb09-en0011-69-07849",
+            "score": 16.24962601864344
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24316",
+            "score": 15.910463315030432
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 24.177175559621126
+          },
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 23.07010631739752
+          },
+          {
+            "document_id": "clueweb09-en0003-14-24390",
+            "score": 20.947352454331337
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 482,
+    "donor_facet_id": "F0259",
+    "facet_id": "F0261",
+    "identical_token_bag": false,
+    "question_id": "Q00857",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 516,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-32-11302",
+            "score": 26.811220652010704
+          },
+          {
+            "document_id": "clueweb09-en0000-44-06117",
+            "score": 26.624299880560514
+          },
+          {
+            "document_id": "clueweb09-en0002-17-23650",
+            "score": 24.419245443087874
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-17-23650",
+            "score": 16.347683471810665
+          },
+          {
+            "document_id": "clueweb09-en0011-69-07849",
+            "score": 16.24962601864344
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24316",
+            "score": 15.910463315030432
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 24.177175559621126
+          },
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 23.07010631739752
+          },
+          {
+            "document_id": "clueweb09-en0003-14-24390",
+            "score": 20.947352454331337
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 482,
+    "donor_facet_id": "F0259",
+    "facet_id": "F0262",
+    "identical_token_bag": false,
+    "question_id": "Q00857",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 533,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-38-23825",
+            "score": 27.277188675314022
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 24.114902170382987
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 24.114902170382987
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 20.55023776053346
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 20.55023776053346
+          },
+          {
+            "document_id": "clueweb09-en0004-04-13275",
+            "score": 19.757577167701548
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-04-13275",
+            "score": 29.671750677794574
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 28.209516787801622
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 28.209516787801622
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 497,
+    "donor_facet_id": "F0260",
+    "facet_id": "F0259",
+    "identical_token_bag": false,
+    "question_id": "Q00675",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 480,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-04-13275",
+            "score": 29.671750677794574
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 28.209516787801622
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 28.209516787801622
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 20.55023776053346
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 20.55023776053346
+          },
+          {
+            "document_id": "clueweb09-en0004-04-13275",
+            "score": 19.757577167701548
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-38-23825",
+            "score": 27.277188675314022
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 24.114902170382987
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 24.114902170382987
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 480,
+    "donor_facet_id": "F0259",
+    "facet_id": "F0260",
+    "identical_token_bag": false,
+    "question_id": "Q00675",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 497,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 23.58595585426478
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 23.58595585426478
+          },
+          {
+            "document_id": "clueweb09-en0004-04-13275",
+            "score": 23.2162309555183
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 20.55023776053346
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 20.55023776053346
+          },
+          {
+            "document_id": "clueweb09-en0004-04-13275",
+            "score": 19.757577167701548
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-38-23825",
+            "score": 27.277188675314022
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 24.114902170382987
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 24.114902170382987
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 480,
+    "donor_facet_id": "F0259",
+    "facet_id": "F0261",
+    "identical_token_bag": false,
+    "question_id": "Q00675",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 514,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-04-13275",
+            "score": 30.42066457912798
+          },
+          {
+            "document_id": "clueweb09-en0002-10-16532",
+            "score": 29.44506650884346
+          },
+          {
+            "document_id": "clueweb09-en0001-00-25313",
+            "score": 28.497504019033503
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-94-13647",
+            "score": 11.166429556390415
+          },
+          {
+            "document_id": "clueweb09-en0002-94-12384",
+            "score": 11.103151803977662
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 10.426556306777371
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 20.55023776053346
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 20.55023776053346
+          },
+          {
+            "document_id": "clueweb09-en0004-04-13275",
+            "score": 19.757577167701548
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-38-23825",
+            "score": 27.277188675314022
+          },
+          {
+            "document_id": "clueweb09-en0000-86-24315",
+            "score": 24.114902170382987
+          },
+          {
+            "document_id": "clueweb09-en0011-69-08017",
+            "score": 24.114902170382987
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 480,
+    "donor_facet_id": "F0259",
+    "facet_id": "F0262",
+    "identical_token_bag": false,
+    "question_id": "Q00675",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 531,
+    "topic_id": 164
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-55-06795",
+            "score": 29.29487586786655
+          },
+          {
+            "document_id": "clueweb09-en0006-55-06789",
+            "score": 28.824699026985602
+          },
+          {
+            "document_id": "clueweb09-en0006-55-06790",
+            "score": 28.697047432357685
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-18-18553",
+            "score": 16.868296082409646
+          },
+          {
+            "document_id": "clueweb09-en0007-18-18204",
+            "score": 16.02091411934317
+          },
+          {
+            "document_id": "clueweb09-en0008-92-25308",
+            "score": 15.896702099019956
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-18-18553",
+            "score": 29.49509972514239
+          },
+          {
+            "document_id": "clueweb09-en0002-12-05675",
+            "score": 28.95068440224591
+          },
+          {
+            "document_id": "clueweb09-en0000-18-31471",
+            "score": 28.49999428382358
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1513,
+    "donor_facet_id": "F0950",
+    "facet_id": "F0949",
+    "identical_token_bag": false,
+    "question_id": "Q00586",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1498,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-18-18553",
+            "score": 29.49509972514239
+          },
+          {
+            "document_id": "clueweb09-en0002-12-05675",
+            "score": 28.95068440224591
+          },
+          {
+            "document_id": "clueweb09-en0000-18-31471",
+            "score": 28.49999428382358
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-18-18553",
+            "score": 16.868296082409646
+          },
+          {
+            "document_id": "clueweb09-en0007-18-18204",
+            "score": 16.02091411934317
+          },
+          {
+            "document_id": "clueweb09-en0008-92-25308",
+            "score": 15.896702099019956
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-55-06795",
+            "score": 29.29487586786655
+          },
+          {
+            "document_id": "clueweb09-en0006-55-06789",
+            "score": 28.824699026985602
+          },
+          {
+            "document_id": "clueweb09-en0006-55-06790",
+            "score": 28.697047432357685
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1498,
+    "donor_facet_id": "F0949",
+    "facet_id": "F0950",
+    "identical_token_bag": false,
+    "question_id": "Q00586",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1513,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-10-10803",
+            "score": 26.227991955332733
+          },
+          {
+            "document_id": "clueweb09-en0000-18-31430",
+            "score": 25.90185326822406
+          },
+          {
+            "document_id": "clueweb09-en0007-22-30744",
+            "score": 24.861034360018685
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-18-18553",
+            "score": 16.868296082409646
+          },
+          {
+            "document_id": "clueweb09-en0007-18-18204",
+            "score": 16.02091411934317
+          },
+          {
+            "document_id": "clueweb09-en0008-92-25308",
+            "score": 15.896702099019956
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-55-06795",
+            "score": 29.29487586786655
+          },
+          {
+            "document_id": "clueweb09-en0006-55-06789",
+            "score": 28.824699026985602
+          },
+          {
+            "document_id": "clueweb09-en0006-55-06790",
+            "score": 28.697047432357685
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1498,
+    "donor_facet_id": "F0949",
+    "facet_id": "F0951",
+    "identical_token_bag": false,
+    "question_id": "Q00586",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1528,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-12-05675",
+            "score": 28.162969693487174
+          },
+          {
+            "document_id": "clueweb09-en0001-63-30668",
+            "score": 28.118269092671774
+          },
+          {
+            "document_id": "clueweb09-en0001-63-30663",
+            "score": 27.189424861291855
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-18-18553",
+            "score": 16.868296082409646
+          },
+          {
+            "document_id": "clueweb09-en0007-18-18204",
+            "score": 16.02091411934317
+          },
+          {
+            "document_id": "clueweb09-en0008-92-25308",
+            "score": 15.896702099019956
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-55-06795",
+            "score": 29.29487586786655
+          },
+          {
+            "document_id": "clueweb09-en0006-55-06789",
+            "score": 28.824699026985602
+          },
+          {
+            "document_id": "clueweb09-en0006-55-06790",
+            "score": 28.697047432357685
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1498,
+    "donor_facet_id": "F0949",
+    "facet_id": "F0952",
+    "identical_token_bag": false,
+    "question_id": "Q00586",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1543,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-27-12683",
+            "score": 31.109908567210216
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12684",
+            "score": 30.38940518278019
+          },
+          {
+            "document_id": "clueweb09-en0005-39-36001",
+            "score": 30.37605550281512
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-20-22947",
+            "score": 14.89895311343851
+          },
+          {
+            "document_id": "clueweb09-en0009-30-03684",
+            "score": 13.968785314975865
+          },
+          {
+            "document_id": "clueweb09-en0004-48-08999",
+            "score": 13.873347137031184
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-30-03684",
+            "score": 19.26635957821589
+          },
+          {
+            "document_id": "clueweb09-en0002-05-07683",
+            "score": 16.58690559991357
+          },
+          {
+            "document_id": "clueweb09-en0008-80-04075",
+            "score": 16.58690559991357
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1506,
+    "donor_facet_id": "F0950",
+    "facet_id": "F0949",
+    "identical_token_bag": false,
+    "question_id": "Q03248",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1491,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-30-03684",
+            "score": 19.26635957821589
+          },
+          {
+            "document_id": "clueweb09-en0002-05-07683",
+            "score": 16.58690559991357
+          },
+          {
+            "document_id": "clueweb09-en0008-80-04075",
+            "score": 16.58690559991357
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-20-22947",
+            "score": 14.89895311343851
+          },
+          {
+            "document_id": "clueweb09-en0009-30-03684",
+            "score": 13.968785314975865
+          },
+          {
+            "document_id": "clueweb09-en0004-48-08999",
+            "score": 13.873347137031184
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-27-12683",
+            "score": 31.109908567210216
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12684",
+            "score": 30.38940518278019
+          },
+          {
+            "document_id": "clueweb09-en0005-39-36001",
+            "score": 30.37605550281512
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1491,
+    "donor_facet_id": "F0949",
+    "facet_id": "F0950",
+    "identical_token_bag": false,
+    "question_id": "Q03248",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1506,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-30-03684",
+            "score": 19.26635957821589
+          },
+          {
+            "document_id": "clueweb09-en0002-05-07683",
+            "score": 16.58690559991357
+          },
+          {
+            "document_id": "clueweb09-en0008-80-04075",
+            "score": 16.58690559991357
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-20-22947",
+            "score": 14.89895311343851
+          },
+          {
+            "document_id": "clueweb09-en0009-30-03684",
+            "score": 13.968785314975865
+          },
+          {
+            "document_id": "clueweb09-en0004-48-08999",
+            "score": 13.873347137031184
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-27-12683",
+            "score": 31.109908567210216
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12684",
+            "score": 30.38940518278019
+          },
+          {
+            "document_id": "clueweb09-en0005-39-36001",
+            "score": 30.37605550281512
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1491,
+    "donor_facet_id": "F0949",
+    "facet_id": "F0951",
+    "identical_token_bag": false,
+    "question_id": "Q03248",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1521,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-40-25466",
+            "score": 23.267993146438695
+          },
+          {
+            "document_id": "clueweb09-en0001-48-10717",
+            "score": 22.48581065346816
+          },
+          {
+            "document_id": "clueweb09-en0010-75-18016",
+            "score": 22.167963665624686
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-20-22947",
+            "score": 14.89895311343851
+          },
+          {
+            "document_id": "clueweb09-en0009-30-03684",
+            "score": 13.968785314975865
+          },
+          {
+            "document_id": "clueweb09-en0004-48-08999",
+            "score": 13.873347137031184
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-27-12683",
+            "score": 31.109908567210216
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12684",
+            "score": 30.38940518278019
+          },
+          {
+            "document_id": "clueweb09-en0005-39-36001",
+            "score": 30.37605550281512
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1491,
+    "donor_facet_id": "F0949",
+    "facet_id": "F0952",
+    "identical_token_bag": false,
+    "question_id": "Q03248",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1536,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-86-03217",
+            "score": 26.264227908442326
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12644",
+            "score": 25.578328029731033
+          },
+          {
+            "document_id": "clueweb09-en0001-82-01526",
+            "score": 24.843737735248276
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-27-12688",
+            "score": 12.302720446615112
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12633",
+            "score": 12.291903698126902
+          },
+          {
+            "document_id": "clueweb09-en0001-96-19078",
+            "score": 12.192892046179551
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-78-24814",
+            "score": 19.916803625926935
+          },
+          {
+            "document_id": "clueweb09-en0001-83-22746",
+            "score": 19.03220879384315
+          },
+          {
+            "document_id": "clueweb09-en0007-22-30535",
+            "score": 18.660574900278604
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1505,
+    "donor_facet_id": "F0950",
+    "facet_id": "F0949",
+    "identical_token_bag": false,
+    "question_id": "Q02856",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1490,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-78-24814",
+            "score": 19.916803625926935
+          },
+          {
+            "document_id": "clueweb09-en0001-83-22746",
+            "score": 19.03220879384315
+          },
+          {
+            "document_id": "clueweb09-en0007-22-30535",
+            "score": 18.660574900278604
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-27-12688",
+            "score": 12.302720446615112
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12633",
+            "score": 12.291903698126902
+          },
+          {
+            "document_id": "clueweb09-en0001-96-19078",
+            "score": 12.192892046179551
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-86-03217",
+            "score": 26.264227908442326
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12644",
+            "score": 25.578328029731033
+          },
+          {
+            "document_id": "clueweb09-en0001-82-01526",
+            "score": 24.843737735248276
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1490,
+    "donor_facet_id": "F0949",
+    "facet_id": "F0950",
+    "identical_token_bag": false,
+    "question_id": "Q02856",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1505,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-81-12310",
+            "score": 23.415127269743124
+          },
+          {
+            "document_id": "clueweb09-en0009-74-37130",
+            "score": 20.583123084881688
+          },
+          {
+            "document_id": "clueweb09-en0004-59-14030",
+            "score": 18.944735698661866
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-27-12688",
+            "score": 12.302720446615112
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12633",
+            "score": 12.291903698126902
+          },
+          {
+            "document_id": "clueweb09-en0001-96-19078",
+            "score": 12.192892046179551
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-86-03217",
+            "score": 26.264227908442326
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12644",
+            "score": 25.578328029731033
+          },
+          {
+            "document_id": "clueweb09-en0001-82-01526",
+            "score": 24.843737735248276
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1490,
+    "donor_facet_id": "F0949",
+    "facet_id": "F0951",
+    "identical_token_bag": false,
+    "question_id": "Q02856",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1520,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-18016",
+            "score": 22.766459120721127
+          },
+          {
+            "document_id": "clueweb09-en0005-32-25382",
+            "score": 20.82864335317432
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12673",
+            "score": 20.812237499440275
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-71-04953",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0005-71-04987",
+            "score": 5.408420299903765
+          },
+          {
+            "document_id": "clueweb09-en0003-99-04675",
+            "score": 5.359697107330439
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-27-12688",
+            "score": 12.302720446615112
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12633",
+            "score": 12.291903698126902
+          },
+          {
+            "document_id": "clueweb09-en0001-96-19078",
+            "score": 12.192892046179551
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-86-03217",
+            "score": 26.264227908442326
+          },
+          {
+            "document_id": "clueweb09-en0002-27-12644",
+            "score": 25.578328029731033
+          },
+          {
+            "document_id": "clueweb09-en0001-82-01526",
+            "score": 24.843737735248276
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1490,
+    "donor_facet_id": "F0949",
+    "facet_id": "F0952",
+    "identical_token_bag": false,
+    "question_id": "Q02856",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1535,
+    "topic_id": 71
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 24.06875612234895
+          },
+          {
+            "document_id": "clueweb09-en0000-35-23842",
+            "score": 21.882736581613173
+          },
+          {
+            "document_id": "clueweb09-en0005-87-20200",
+            "score": 21.061089989242923
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 3,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-37-10673",
+            "score": 4.7456413350490445
+          },
+          {
+            "document_id": "clueweb09-en0010-97-33845",
+            "score": 4.665499124164129
+          },
+          {
+            "document_id": "clueweb09-en0011-48-08774",
+            "score": 4.499559472899438
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.38268031849431083,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-69-23583",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0005-10-02506",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0004-14-20768",
+            "score": 16.01970558514878
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 26.336204175303177
+          },
+          {
+            "document_id": "clueweb09-en0008-35-32759",
+            "score": 24.06269451704491
+          },
+          {
+            "document_id": "clueweb09-en0003-18-30838",
+            "score": 23.42614368474373
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 247,
+    "donor_facet_id": "F0101",
+    "facet_id": "F0100",
+    "identical_token_bag": false,
+    "question_id": "Q00509",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 235,
+    "topic_id": 123
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 26.336204175303177
+          },
+          {
+            "document_id": "clueweb09-en0008-35-32759",
+            "score": 24.06269451704491
+          },
+          {
+            "document_id": "clueweb09-en0003-18-30838",
+            "score": 23.42614368474373
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 3,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-37-10673",
+            "score": 4.7456413350490445
+          },
+          {
+            "document_id": "clueweb09-en0010-97-33845",
+            "score": 4.665499124164129
+          },
+          {
+            "document_id": "clueweb09-en0011-48-08774",
+            "score": 4.499559472899438
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.38268031849431083,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-69-23583",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0005-10-02506",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0004-14-20768",
+            "score": 16.01970558514878
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 24.06875612234895
+          },
+          {
+            "document_id": "clueweb09-en0000-35-23842",
+            "score": 21.882736581613173
+          },
+          {
+            "document_id": "clueweb09-en0005-87-20200",
+            "score": 21.061089989242923
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 235,
+    "donor_facet_id": "F0100",
+    "facet_id": "F0101",
+    "identical_token_bag": false,
+    "question_id": "Q00509",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 247,
+    "topic_id": 123
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 21.02668200242475
+          },
+          {
+            "document_id": "clueweb09-en0008-35-32759",
+            "score": 20.477915224611916
+          },
+          {
+            "document_id": "clueweb09-en0003-18-30838",
+            "score": 19.97855852868838
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 3,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-37-10673",
+            "score": 4.7456413350490445
+          },
+          {
+            "document_id": "clueweb09-en0010-97-33845",
+            "score": 4.665499124164129
+          },
+          {
+            "document_id": "clueweb09-en0011-48-08774",
+            "score": 4.499559472899438
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-69-23583",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0005-10-02506",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0004-14-20768",
+            "score": 16.01970558514878
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 24.06875612234895
+          },
+          {
+            "document_id": "clueweb09-en0000-35-23842",
+            "score": 21.882736581613173
+          },
+          {
+            "document_id": "clueweb09-en0005-87-20200",
+            "score": 21.061089989242923
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 235,
+    "donor_facet_id": "F0100",
+    "facet_id": "F0102",
+    "identical_token_bag": false,
+    "question_id": "Q00509",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 259,
+    "topic_id": 123
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 24.06875612234895
+          },
+          {
+            "document_id": "clueweb09-en0000-35-23842",
+            "score": 21.882736581613173
+          },
+          {
+            "document_id": "clueweb09-en0005-87-20200",
+            "score": 21.061089989242923
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 3,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-37-10673",
+            "score": 4.7456413350490445
+          },
+          {
+            "document_id": "clueweb09-en0010-97-33845",
+            "score": 4.665499124164129
+          },
+          {
+            "document_id": "clueweb09-en0011-48-08774",
+            "score": 4.499559472899438
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.38268031849431083,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-69-23583",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0005-10-02506",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0004-14-20768",
+            "score": 16.01970558514878
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 26.336204175303177
+          },
+          {
+            "document_id": "clueweb09-en0008-35-32759",
+            "score": 24.06269451704491
+          },
+          {
+            "document_id": "clueweb09-en0003-18-30838",
+            "score": 23.42614368474373
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 247,
+    "donor_facet_id": "F0101",
+    "facet_id": "F0100",
+    "identical_token_bag": false,
+    "question_id": "Q00509",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 235,
+    "topic_id": 123
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 26.336204175303177
+          },
+          {
+            "document_id": "clueweb09-en0008-35-32759",
+            "score": 24.06269451704491
+          },
+          {
+            "document_id": "clueweb09-en0003-18-30838",
+            "score": 23.42614368474373
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 3,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-37-10673",
+            "score": 4.7456413350490445
+          },
+          {
+            "document_id": "clueweb09-en0010-97-33845",
+            "score": 4.665499124164129
+          },
+          {
+            "document_id": "clueweb09-en0011-48-08774",
+            "score": 4.499559472899438
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.38268031849431083,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-69-23583",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0005-10-02506",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0004-14-20768",
+            "score": 16.01970558514878
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 24.06875612234895
+          },
+          {
+            "document_id": "clueweb09-en0000-35-23842",
+            "score": 21.882736581613173
+          },
+          {
+            "document_id": "clueweb09-en0005-87-20200",
+            "score": 21.061089989242923
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 235,
+    "donor_facet_id": "F0100",
+    "facet_id": "F0101",
+    "identical_token_bag": false,
+    "question_id": "Q00509",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 247,
+    "topic_id": 123
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 21.02668200242475
+          },
+          {
+            "document_id": "clueweb09-en0008-35-32759",
+            "score": 20.477915224611916
+          },
+          {
+            "document_id": "clueweb09-en0003-18-30838",
+            "score": 19.97855852868838
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 3,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-37-10673",
+            "score": 4.7456413350490445
+          },
+          {
+            "document_id": "clueweb09-en0010-97-33845",
+            "score": 4.665499124164129
+          },
+          {
+            "document_id": "clueweb09-en0011-48-08774",
+            "score": 4.499559472899438
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-69-23583",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0005-10-02506",
+            "score": 16.128795697375153
+          },
+          {
+            "document_id": "clueweb09-en0004-14-20768",
+            "score": 16.01970558514878
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 24.06875612234895
+          },
+          {
+            "document_id": "clueweb09-en0000-35-23842",
+            "score": 21.882736581613173
+          },
+          {
+            "document_id": "clueweb09-en0005-87-20200",
+            "score": 21.061089989242923
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 235,
+    "donor_facet_id": "F0100",
+    "facet_id": "F0102",
+    "identical_token_bag": false,
+    "question_id": "Q00509",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 259,
+    "topic_id": 123
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 17.831946656432248
+          },
+          {
+            "document_id": "clueweb09-en0007-14-13008",
+            "score": 17.22104193126673
+          },
+          {
+            "document_id": "clueweb09-en0000-35-23842",
+            "score": 17.159792170624325
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 3,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-37-10673",
+            "score": 4.7456413350490445
+          },
+          {
+            "document_id": "clueweb09-en0010-97-33845",
+            "score": 4.665499124164129
+          },
+          {
+            "document_id": "clueweb09-en0011-48-08774",
+            "score": 4.499559472899438
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-54-15052",
+            "score": 14.67488557045777
+          },
+          {
+            "document_id": "clueweb09-en0000-70-29831",
+            "score": 14.185054729904799
+          },
+          {
+            "document_id": "clueweb09-en0008-58-02243",
+            "score": 13.782040958434077
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 19.50410215766777
+          },
+          {
+            "document_id": "clueweb09-en0007-29-24965",
+            "score": 18.374420735650943
+          },
+          {
+            "document_id": "clueweb09-en0009-45-21258",
+            "score": 18.31622895987922
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 248,
+    "donor_facet_id": "F0101",
+    "facet_id": "F0100",
+    "identical_token_bag": false,
+    "question_id": "Q01027",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 236,
+    "topic_id": 123
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 19.50410215766777
+          },
+          {
+            "document_id": "clueweb09-en0007-29-24965",
+            "score": 18.374420735650943
+          },
+          {
+            "document_id": "clueweb09-en0009-45-21258",
+            "score": 18.31622895987922
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 3,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-37-10673",
+            "score": 4.7456413350490445
+          },
+          {
+            "document_id": "clueweb09-en0010-97-33845",
+            "score": 4.665499124164129
+          },
+          {
+            "document_id": "clueweb09-en0011-48-08774",
+            "score": 4.499559472899438
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-54-15052",
+            "score": 14.67488557045777
+          },
+          {
+            "document_id": "clueweb09-en0000-70-29831",
+            "score": 14.185054729904799
+          },
+          {
+            "document_id": "clueweb09-en0008-58-02243",
+            "score": 13.782040958434077
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 17.831946656432248
+          },
+          {
+            "document_id": "clueweb09-en0007-14-13008",
+            "score": 17.22104193126673
+          },
+          {
+            "document_id": "clueweb09-en0000-35-23842",
+            "score": 17.159792170624325
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 236,
+    "donor_facet_id": "F0100",
+    "facet_id": "F0101",
+    "identical_token_bag": false,
+    "question_id": "Q01027",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 248,
+    "topic_id": 123
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 26.76772535350995
+          },
+          {
+            "document_id": "clueweb09-en0010-02-06659",
+            "score": 23.725799355616676
+          },
+          {
+            "document_id": "clueweb09-en0010-91-27845",
+            "score": 22.960091906842322
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 3,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0003-37-10673",
+            "score": 4.7456413350490445
+          },
+          {
+            "document_id": "clueweb09-en0010-97-33845",
+            "score": 4.665499124164129
+          },
+          {
+            "document_id": "clueweb09-en0011-48-08774",
+            "score": 4.499559472899438
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0005-54-15052",
+            "score": 14.67488557045777
+          },
+          {
+            "document_id": "clueweb09-en0000-70-29831",
+            "score": 14.185054729904799
+          },
+          {
+            "document_id": "clueweb09-en0008-58-02243",
+            "score": 13.782040958434077
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-14-20766",
+            "score": 17.831946656432248
+          },
+          {
+            "document_id": "clueweb09-en0007-14-13008",
+            "score": 17.22104193126673
+          },
+          {
+            "document_id": "clueweb09-en0000-35-23842",
+            "score": 17.159792170624325
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 236,
+    "donor_facet_id": "F0100",
+    "facet_id": "F0102",
+    "identical_token_bag": false,
+    "question_id": "Q01027",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 260,
+    "topic_id": 123
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-21-41481",
+            "score": 18.438904167014286
+          },
+          {
+            "document_id": "clueweb09-en0010-35-04597",
+            "score": 17.245180443354577
+          },
+          {
+            "document_id": "clueweb09-en0006-06-00770",
+            "score": 16.47315899214034
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.1480409554829326,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-20-15059",
+            "score": 12.734389311384955
+          },
+          {
+            "document_id": "clueweb09-en0006-98-05864",
+            "score": 12.156958310770825
+          },
+          {
+            "document_id": "clueweb09-en0007-36-38928",
+            "score": 12.130665338134586
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-36-38928",
+            "score": 20.38511294189749
+          },
+          {
+            "document_id": "clueweb09-en0005-67-18735",
+            "score": 19.512617373072267
+          },
+          {
+            "document_id": "clueweb09-en0008-31-17042",
+            "score": 19.36597034895303
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1860,
+    "donor_facet_id": "F0079",
+    "facet_id": "F0078",
+    "identical_token_bag": false,
+    "question_id": "Q00414",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1848,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0007-36-38928",
+            "score": 20.38511294189749
+          },
+          {
+            "document_id": "clueweb09-en0005-67-18735",
+            "score": 19.512617373072267
+          },
+          {
+            "document_id": "clueweb09-en0008-31-17042",
+            "score": 19.36597034895303
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-20-15059",
+            "score": 12.734389311384955
+          },
+          {
+            "document_id": "clueweb09-en0006-98-05864",
+            "score": 12.156958310770825
+          },
+          {
+            "document_id": "clueweb09-en0007-36-38928",
+            "score": 12.130665338134586
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-21-41481",
+            "score": 18.438904167014286
+          },
+          {
+            "document_id": "clueweb09-en0010-35-04597",
+            "score": 17.245180443354577
+          },
+          {
+            "document_id": "clueweb09-en0006-06-00770",
+            "score": 16.47315899214034
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1848,
+    "donor_facet_id": "F0078",
+    "facet_id": "F0079",
+    "identical_token_bag": false,
+    "question_id": "Q00414",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1860,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-58-36520",
+            "score": 27.475555166050995
+          },
+          {
+            "document_id": "clueweb09-en0006-06-00785",
+            "score": 26.26951108451734
+          },
+          {
+            "document_id": "clueweb09-en0002-20-15059",
+            "score": 24.88865840816187
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-20-15059",
+            "score": 12.734389311384955
+          },
+          {
+            "document_id": "clueweb09-en0006-98-05864",
+            "score": 12.156958310770825
+          },
+          {
+            "document_id": "clueweb09-en0007-36-38928",
+            "score": 12.130665338134586
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-21-41481",
+            "score": 18.438904167014286
+          },
+          {
+            "document_id": "clueweb09-en0010-35-04597",
+            "score": 17.245180443354577
+          },
+          {
+            "document_id": "clueweb09-en0006-06-00770",
+            "score": 16.47315899214034
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1848,
+    "donor_facet_id": "F0078",
+    "facet_id": "F0080",
+    "identical_token_bag": false,
+    "question_id": "Q00414",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1872,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-15-18894",
+            "score": 23.732878098187232
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 22.690724549240432
+          },
+          {
+            "document_id": "clueweb09-en0001-44-48789",
+            "score": 22.611955426527164
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.1480409554829326,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-20-15059",
+            "score": 12.734389311384955
+          },
+          {
+            "document_id": "clueweb09-en0006-98-05864",
+            "score": 12.156958310770825
+          },
+          {
+            "document_id": "clueweb09-en0007-36-38928",
+            "score": 12.130665338134586
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-21-41481",
+            "score": 18.438904167014286
+          },
+          {
+            "document_id": "clueweb09-en0010-35-04597",
+            "score": 17.245180443354577
+          },
+          {
+            "document_id": "clueweb09-en0006-06-00770",
+            "score": 16.47315899214034
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1848,
+    "donor_facet_id": "F0078",
+    "facet_id": "F0081",
+    "identical_token_bag": false,
+    "question_id": "Q00414",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1884,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 23.222546730338614
+          },
+          {
+            "document_id": "clueweb09-en0004-67-08203",
+            "score": 22.47210043725905
+          },
+          {
+            "document_id": "clueweb09-en0003-31-13580",
+            "score": 22.057426766940768
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.1480409554829326,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-41-14569",
+            "score": 18.86304082386736
+          },
+          {
+            "document_id": "clueweb09-en0003-31-13580",
+            "score": 18.48577363251979
+          },
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 18.259198602175463
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.1480409554829326,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 25.60028701059684
+          },
+          {
+            "document_id": "clueweb09-en0009-30-40066",
+            "score": 24.225669097278406
+          },
+          {
+            "document_id": "clueweb09-en0001-41-14569",
+            "score": 23.973731363737905
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1865,
+    "donor_facet_id": "F0079",
+    "facet_id": "F0078",
+    "identical_token_bag": false,
+    "question_id": "Q01044",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1853,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.3354350434265105,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 25.60028701059684
+          },
+          {
+            "document_id": "clueweb09-en0009-30-40066",
+            "score": 24.225669097278406
+          },
+          {
+            "document_id": "clueweb09-en0001-41-14569",
+            "score": 23.973731363737905
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-41-14569",
+            "score": 18.86304082386736
+          },
+          {
+            "document_id": "clueweb09-en0003-31-13580",
+            "score": 18.48577363251979
+          },
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 18.259198602175463
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 23.222546730338614
+          },
+          {
+            "document_id": "clueweb09-en0004-67-08203",
+            "score": 22.47210043725905
+          },
+          {
+            "document_id": "clueweb09-en0003-31-13580",
+            "score": 22.057426766940768
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1853,
+    "donor_facet_id": "F0078",
+    "facet_id": "F0079",
+    "identical_token_bag": false,
+    "question_id": "Q01044",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1865,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-41-14569",
+            "score": 24.759799913661116
+          },
+          {
+            "document_id": "clueweb09-en0009-67-20780",
+            "score": 24.291813915075057
+          },
+          {
+            "document_id": "clueweb09-en0003-31-13580",
+            "score": 23.808597178431654
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-41-14569",
+            "score": 18.86304082386736
+          },
+          {
+            "document_id": "clueweb09-en0003-31-13580",
+            "score": 18.48577363251979
+          },
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 18.259198602175463
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 23.222546730338614
+          },
+          {
+            "document_id": "clueweb09-en0004-67-08203",
+            "score": 22.47210043725905
+          },
+          {
+            "document_id": "clueweb09-en0003-31-13580",
+            "score": 22.057426766940768
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1853,
+    "donor_facet_id": "F0078",
+    "facet_id": "F0080",
+    "identical_token_bag": false,
+    "question_id": "Q01044",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1877,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-41-14569",
+            "score": 26.786616885614272
+          },
+          {
+            "document_id": "clueweb09-en0009-91-27216",
+            "score": 26.624193702603566
+          },
+          {
+            "document_id": "clueweb09-en0009-08-02775",
+            "score": 25.971051252981425
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.1480409554829326,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-41-14569",
+            "score": 18.86304082386736
+          },
+          {
+            "document_id": "clueweb09-en0003-31-13580",
+            "score": 18.48577363251979
+          },
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 18.259198602175463
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-75-04805",
+            "score": 23.222546730338614
+          },
+          {
+            "document_id": "clueweb09-en0004-67-08203",
+            "score": 22.47210043725905
+          },
+          {
+            "document_id": "clueweb09-en0003-31-13580",
+            "score": 22.057426766940768
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1853,
+    "donor_facet_id": "F0078",
+    "facet_id": "F0081",
+    "identical_token_bag": false,
+    "question_id": "Q01044",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1889,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-38-04001",
+            "score": 23.16036275159654
+          },
+          {
+            "document_id": "clueweb09-en0010-81-11740",
+            "score": 22.89588445504399
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 22.667206525522815
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.1480409554829326,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.46927872602275644,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-81-11740",
+            "score": 19.119243315366745
+          },
+          {
+            "document_id": "clueweb09-en0001-99-00175",
+            "score": 19.072369768712665
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 16.25177456771766
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-38-04001",
+            "score": 25.15734034689469
+          },
+          {
+            "document_id": "clueweb09-en0001-99-00175",
+            "score": 24.619137820266197
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 24.475045111097632
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1866,
+    "donor_facet_id": "F0079",
+    "facet_id": "F0078",
+    "identical_token_bag": false,
+    "question_id": "Q01318",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1854,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-38-04001",
+            "score": 25.15734034689469
+          },
+          {
+            "document_id": "clueweb09-en0001-99-00175",
+            "score": 24.619137820266197
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 24.475045111097632
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-81-11740",
+            "score": 19.119243315366745
+          },
+          {
+            "document_id": "clueweb09-en0001-99-00175",
+            "score": 19.072369768712665
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 16.25177456771766
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-38-04001",
+            "score": 23.16036275159654
+          },
+          {
+            "document_id": "clueweb09-en0010-81-11740",
+            "score": 22.89588445504399
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 22.667206525522815
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1854,
+    "donor_facet_id": "F0078",
+    "facet_id": "F0079",
+    "identical_token_bag": false,
+    "question_id": "Q01318",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1866,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 1,
+        "ndcg3": 0.23463936301137822,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-99-00175",
+            "score": 24.77597737660178
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04001",
+            "score": 23.12072660191495
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 22.997399828393927
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.617319681505689,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-81-11740",
+            "score": 19.119243315366745
+          },
+          {
+            "document_id": "clueweb09-en0001-99-00175",
+            "score": 19.072369768712665
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 16.25177456771766
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-38-04001",
+            "score": 23.16036275159654
+          },
+          {
+            "document_id": "clueweb09-en0010-81-11740",
+            "score": 22.89588445504399
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 22.667206525522815
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1854,
+    "donor_facet_id": "F0078",
+    "facet_id": "F0080",
+    "identical_token_bag": false,
+    "question_id": "Q01318",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1878,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 2,
+        "ndcg3": 0.5307212739772434,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-99-00175",
+            "score": 43.43606428983961
+          },
+          {
+            "document_id": "clueweb09-en0010-81-11740",
+            "score": 41.775510139628224
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 35.66941248584821
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 1,
+        "ndcg3": 0.1480409554829326,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-06-22938",
+            "score": 5.0293334121814794
+          },
+          {
+            "document_id": "clueweb09-en0003-40-22441",
+            "score": 4.979695383099391
+          },
+          {
+            "document_id": "clueweb09-en0004-69-19149",
+            "score": 4.961346649192002
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 2,
+        "ndcg3": 0.617319681505689,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-81-11740",
+            "score": 19.119243315366745
+          },
+          {
+            "document_id": "clueweb09-en0001-99-00175",
+            "score": 19.072369768712665
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 16.25177456771766
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 1,
+        "ndcg3": 0.2960819109658652,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0000-38-04001",
+            "score": 23.16036275159654
+          },
+          {
+            "document_id": "clueweb09-en0010-81-11740",
+            "score": 22.89588445504399
+          },
+          {
+            "document_id": "clueweb09-en0000-38-04002",
+            "score": 22.667206525522815
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1854,
+    "donor_facet_id": "F0078",
+    "facet_id": "F0081",
+    "identical_token_bag": false,
+    "question_id": "Q01318",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1890,
+    "topic_id": 118
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 18.970100168019965
+          },
+          {
+            "document_id": "clueweb09-en0004-89-14412",
+            "score": 18.339884467836995
+          },
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 17.694092770447952
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 7.673162301400059
+          },
+          {
+            "document_id": "clueweb09-en0005-66-07281",
+            "score": 7.522273134300131
+          },
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 7.448512209459408
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 16.7590361504022
+          },
+          {
+            "document_id": "clueweb09-en0005-50-11360",
+            "score": 15.973545369061286
+          },
+          {
+            "document_id": "clueweb09-en0003-44-22047",
+            "score": 15.958506386302085
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 27.998529919708517
+          },
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 26.669356209451287
+          },
+          {
+            "document_id": "clueweb09-en0005-50-11360",
+            "score": 25.933542959381363
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1473,
+    "donor_facet_id": "F0836",
+    "facet_id": "F0835",
+    "identical_token_bag": false,
+    "question_id": "Q01641",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1463,
+    "topic_id": 45
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 27.998529919708517
+          },
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 26.669356209451287
+          },
+          {
+            "document_id": "clueweb09-en0005-50-11360",
+            "score": 25.933542959381363
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 7.673162301400059
+          },
+          {
+            "document_id": "clueweb09-en0005-66-07281",
+            "score": 7.522273134300131
+          },
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 7.448512209459408
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 16.7590361504022
+          },
+          {
+            "document_id": "clueweb09-en0005-50-11360",
+            "score": 15.973545369061286
+          },
+          {
+            "document_id": "clueweb09-en0003-44-22047",
+            "score": 15.958506386302085
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 18.970100168019965
+          },
+          {
+            "document_id": "clueweb09-en0004-89-14412",
+            "score": 18.339884467836995
+          },
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 17.694092770447952
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1463,
+    "donor_facet_id": "F0835",
+    "facet_id": "F0836",
+    "identical_token_bag": false,
+    "question_id": "Q01641",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1473,
+    "topic_id": 45
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 19.038060155628084
+          },
+          {
+            "document_id": "clueweb09-en0010-04-01722",
+            "score": 18.21219019669619
+          },
+          {
+            "document_id": "clueweb09-en0005-50-11360",
+            "score": 17.859776547392368
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 7.673162301400059
+          },
+          {
+            "document_id": "clueweb09-en0005-66-07281",
+            "score": 7.522273134300131
+          },
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 7.448512209459408
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 16.7590361504022
+          },
+          {
+            "document_id": "clueweb09-en0005-50-11360",
+            "score": 15.973545369061286
+          },
+          {
+            "document_id": "clueweb09-en0003-44-22047",
+            "score": 15.958506386302085
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 18.970100168019965
+          },
+          {
+            "document_id": "clueweb09-en0004-89-14412",
+            "score": 18.339884467836995
+          },
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 17.694092770447952
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1463,
+    "donor_facet_id": "F0835",
+    "facet_id": "F0837",
+    "identical_token_bag": false,
+    "question_id": "Q01641",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 1483,
+    "topic_id": 45
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 28.351194264502375
+          },
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 26.410360547139767
+          },
+          {
+            "document_id": "clueweb09-en0009-08-27473",
+            "score": 24.860145617280505
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 7.673162301400059
+          },
+          {
+            "document_id": "clueweb09-en0005-66-07281",
+            "score": 7.522273134300131
+          },
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 7.448512209459408
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-54-06440",
+            "score": 16.129640004496697
+          },
+          {
+            "document_id": "clueweb09-en0004-54-07073",
+            "score": 15.83022973488983
+          },
+          {
+            "document_id": "clueweb09-en0009-10-42530",
+            "score": 14.6991219036595
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-69-11385",
+            "score": 20.540212284944353
+          },
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 20.055995903698943
+          },
+          {
+            "document_id": "clueweb09-en0010-96-01976",
+            "score": 19.773187256432553
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1477,
+    "donor_facet_id": "F0836",
+    "facet_id": "F0835",
+    "identical_token_bag": false,
+    "question_id": "Q03270",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1467,
+    "topic_id": 45
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-69-11385",
+            "score": 20.540212284944353
+          },
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 20.055995903698943
+          },
+          {
+            "document_id": "clueweb09-en0010-96-01976",
+            "score": 19.773187256432553
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 7.673162301400059
+          },
+          {
+            "document_id": "clueweb09-en0005-66-07281",
+            "score": 7.522273134300131
+          },
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 7.448512209459408
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-54-06440",
+            "score": 16.129640004496697
+          },
+          {
+            "document_id": "clueweb09-en0004-54-07073",
+            "score": 15.83022973488983
+          },
+          {
+            "document_id": "clueweb09-en0009-10-42530",
+            "score": 14.6991219036595
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 28.351194264502375
+          },
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 26.410360547139767
+          },
+          {
+            "document_id": "clueweb09-en0009-08-27473",
+            "score": 24.860145617280505
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1467,
+    "donor_facet_id": "F0835",
+    "facet_id": "F0836",
+    "identical_token_bag": false,
+    "question_id": "Q03270",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1477,
+    "topic_id": 45
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-89-14412",
+            "score": 24.485227630176695
+          },
+          {
+            "document_id": "clueweb09-en0004-54-06440",
+            "score": 22.920891076950955
+          },
+          {
+            "document_id": "clueweb09-en0010-60-24810",
+            "score": 22.817939448692087
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 7.673162301400059
+          },
+          {
+            "document_id": "clueweb09-en0005-66-07281",
+            "score": 7.522273134300131
+          },
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 7.448512209459408
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-54-06440",
+            "score": 16.129640004496697
+          },
+          {
+            "document_id": "clueweb09-en0004-54-07073",
+            "score": 15.83022973488983
+          },
+          {
+            "document_id": "clueweb09-en0009-10-42530",
+            "score": 14.6991219036595
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 28.351194264502375
+          },
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 26.410360547139767
+          },
+          {
+            "document_id": "clueweb09-en0009-08-27473",
+            "score": 24.860145617280505
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1467,
+    "donor_facet_id": "F0835",
+    "facet_id": "F0837",
+    "identical_token_bag": false,
+    "question_id": "Q03270",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 1487,
+    "topic_id": 45
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-80-38887",
+            "score": 22.10686499384373
+          },
+          {
+            "document_id": "clueweb09-en0005-57-09553",
+            "score": 21.351783580991427
+          },
+          {
+            "document_id": "clueweb09-en0010-15-17040",
+            "score": 20.990645513873744
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 7.673162301400059
+          },
+          {
+            "document_id": "clueweb09-en0005-66-07281",
+            "score": 7.522273134300131
+          },
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 7.448512209459408
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-04-01722",
+            "score": 15.37252991542522
+          },
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 15.157075857369994
+          },
+          {
+            "document_id": "clueweb09-en0006-05-23669",
+            "score": 13.19420163254314
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 24.06149713945701
+          },
+          {
+            "document_id": "clueweb09-en0008-80-38887",
+            "score": 23.913726616111447
+          },
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 22.982871719839647
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1469,
+    "donor_facet_id": "F0836",
+    "facet_id": "F0835",
+    "identical_token_bag": false,
+    "question_id": "Q00695",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1459,
+    "topic_id": 45
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 24.06149713945701
+          },
+          {
+            "document_id": "clueweb09-en0008-80-38887",
+            "score": 23.913726616111447
+          },
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 22.982871719839647
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 7.673162301400059
+          },
+          {
+            "document_id": "clueweb09-en0005-66-07281",
+            "score": 7.522273134300131
+          },
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 7.448512209459408
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-04-01722",
+            "score": 15.37252991542522
+          },
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 15.157075857369994
+          },
+          {
+            "document_id": "clueweb09-en0006-05-23669",
+            "score": 13.19420163254314
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-80-38887",
+            "score": 22.10686499384373
+          },
+          {
+            "document_id": "clueweb09-en0005-57-09553",
+            "score": 21.351783580991427
+          },
+          {
+            "document_id": "clueweb09-en0010-15-17040",
+            "score": 20.990645513873744
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1459,
+    "donor_facet_id": "F0835",
+    "facet_id": "F0836",
+    "identical_token_bag": false,
+    "question_id": "Q00695",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1469,
+    "topic_id": 45
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0004-89-14412",
+            "score": 23.334948039512803
+          },
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 18.553119462352534
+          },
+          {
+            "document_id": "clueweb09-en0008-80-38887",
+            "score": 18.316979265193783
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0009-33-12271",
+            "score": 7.673162301400059
+          },
+          {
+            "document_id": "clueweb09-en0005-66-07281",
+            "score": 7.522273134300131
+          },
+          {
+            "document_id": "clueweb09-en0006-51-15528",
+            "score": 7.448512209459408
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0010-04-01722",
+            "score": 15.37252991542522
+          },
+          {
+            "document_id": "clueweb09-en0010-71-02390",
+            "score": 15.157075857369994
+          },
+          {
+            "document_id": "clueweb09-en0006-05-23669",
+            "score": 13.19420163254314
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0008-80-38887",
+            "score": 22.10686499384373
+          },
+          {
+            "document_id": "clueweb09-en0005-57-09553",
+            "score": 21.351783580991427
+          },
+          {
+            "document_id": "clueweb09-en0010-15-17040",
+            "score": 20.990645513873744
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 1459,
+    "donor_facet_id": "F0835",
+    "facet_id": "F0837",
+    "identical_token_bag": false,
+    "question_id": "Q00695",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 1479,
+    "topic_id": 45
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 23.104947771259308
+          },
+          {
+            "document_id": "clueweb09-en0009-38-34014",
+            "score": 22.631494113685804
+          },
+          {
+            "document_id": "clueweb09-en0006-09-24562",
+            "score": 22.525974456022475
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-50-11034",
+            "score": 9.359180714613064
+          },
+          {
+            "document_id": "clueweb09-en0002-68-04938",
+            "score": 9.303068649811639
+          },
+          {
+            "document_id": "clueweb09-en0002-24-29962",
+            "score": 9.233498316815997
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 15.982817338163981
+          },
+          {
+            "document_id": "clueweb09-en0001-86-01572",
+            "score": 15.3971646684565
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31536",
+            "score": 14.976622774111135
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 17.707062841129634
+          },
+          {
+            "document_id": "clueweb09-en0001-86-01572",
+            "score": 16.653241720973185
+          },
+          {
+            "document_id": "clueweb09-en0009-38-34014",
+            "score": 16.60873500057706
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2271,
+    "donor_facet_id": "F0999",
+    "facet_id": "F0998",
+    "identical_token_bag": false,
+    "question_id": "Q00507",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 2257,
+    "topic_id": 83
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 17.707062841129634
+          },
+          {
+            "document_id": "clueweb09-en0001-86-01572",
+            "score": 16.653241720973185
+          },
+          {
+            "document_id": "clueweb09-en0009-38-34014",
+            "score": 16.60873500057706
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-50-11034",
+            "score": 9.359180714613064
+          },
+          {
+            "document_id": "clueweb09-en0002-68-04938",
+            "score": 9.303068649811639
+          },
+          {
+            "document_id": "clueweb09-en0002-24-29962",
+            "score": 9.233498316815997
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 15.982817338163981
+          },
+          {
+            "document_id": "clueweb09-en0001-86-01572",
+            "score": 15.3971646684565
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31536",
+            "score": 14.976622774111135
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 23.104947771259308
+          },
+          {
+            "document_id": "clueweb09-en0009-38-34014",
+            "score": 22.631494113685804
+          },
+          {
+            "document_id": "clueweb09-en0006-09-24562",
+            "score": 22.525974456022475
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2257,
+    "donor_facet_id": "F0998",
+    "facet_id": "F0999",
+    "identical_token_bag": false,
+    "question_id": "Q00507",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 2271,
+    "topic_id": 83
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-86-02642",
+            "score": 31.364513086535126
+          },
+          {
+            "document_id": "clueweb09-en0008-42-21629",
+            "score": 28.81669668029213
+          },
+          {
+            "document_id": "clueweb09-en0005-06-24060",
+            "score": 28.068895123150153
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-50-11034",
+            "score": 9.359180714613064
+          },
+          {
+            "document_id": "clueweb09-en0002-68-04938",
+            "score": 9.303068649811639
+          },
+          {
+            "document_id": "clueweb09-en0002-24-29962",
+            "score": 9.233498316815997
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 15.982817338163981
+          },
+          {
+            "document_id": "clueweb09-en0001-86-01572",
+            "score": 15.3971646684565
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31536",
+            "score": 14.976622774111135
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 23.104947771259308
+          },
+          {
+            "document_id": "clueweb09-en0009-38-34014",
+            "score": 22.631494113685804
+          },
+          {
+            "document_id": "clueweb09-en0006-09-24562",
+            "score": 22.525974456022475
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2257,
+    "donor_facet_id": "F0998",
+    "facet_id": "F1000",
+    "identical_token_bag": false,
+    "question_id": "Q00507",
+    "selector": "learned",
+    "status": "complete",
+    "target_answer_data_row": 2285,
+    "topic_id": 83
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 17.56731211249644
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31536",
+            "score": 15.56508605120774
+          },
+          {
+            "document_id": "clueweb09-en0004-76-30077",
+            "score": 15.295262139533003
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-50-11034",
+            "score": 9.359180714613064
+          },
+          {
+            "document_id": "clueweb09-en0002-68-04938",
+            "score": 9.303068649811639
+          },
+          {
+            "document_id": "clueweb09-en0002-24-29962",
+            "score": 9.233498316815997
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 16.002582301597915
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31536",
+            "score": 14.576261206650067
+          },
+          {
+            "document_id": "clueweb09-en0001-86-01572",
+            "score": 14.444561531208146
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 22.83184737813536
+          },
+          {
+            "document_id": "clueweb09-en0009-38-34014",
+            "score": 22.12513287440411
+          },
+          {
+            "document_id": "clueweb09-en0004-76-30077",
+            "score": 21.478212051001666
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2266,
+    "donor_facet_id": "F0999",
+    "facet_id": "F0998",
+    "identical_token_bag": false,
+    "question_id": "Q00176",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 2252,
+    "topic_id": 83
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 22.83184737813536
+          },
+          {
+            "document_id": "clueweb09-en0009-38-34014",
+            "score": 22.12513287440411
+          },
+          {
+            "document_id": "clueweb09-en0004-76-30077",
+            "score": 21.478212051001666
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-50-11034",
+            "score": 9.359180714613064
+          },
+          {
+            "document_id": "clueweb09-en0002-68-04938",
+            "score": 9.303068649811639
+          },
+          {
+            "document_id": "clueweb09-en0002-24-29962",
+            "score": 9.233498316815997
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 16.002582301597915
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31536",
+            "score": 14.576261206650067
+          },
+          {
+            "document_id": "clueweb09-en0001-86-01572",
+            "score": 14.444561531208146
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 17.56731211249644
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31536",
+            "score": 15.56508605120774
+          },
+          {
+            "document_id": "clueweb09-en0004-76-30077",
+            "score": 15.295262139533003
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2252,
+    "donor_facet_id": "F0998",
+    "facet_id": "F0999",
+    "identical_token_bag": false,
+    "question_id": "Q00176",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 2266,
+    "topic_id": 83
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-86-02642",
+            "score": 33.01515446586312
+          },
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 32.54583049372502
+          },
+          {
+            "document_id": "clueweb09-en0001-86-01572",
+            "score": 30.833763187794666
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-50-11034",
+            "score": 9.359180714613064
+          },
+          {
+            "document_id": "clueweb09-en0002-68-04938",
+            "score": 9.303068649811639
+          },
+          {
+            "document_id": "clueweb09-en0002-24-29962",
+            "score": 9.233498316815997
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 16.002582301597915
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31536",
+            "score": 14.576261206650067
+          },
+          {
+            "document_id": "clueweb09-en0001-86-01572",
+            "score": 14.444561531208146
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 17.56731211249644
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31536",
+            "score": 15.56508605120774
+          },
+          {
+            "document_id": "clueweb09-en0004-76-30077",
+            "score": 15.295262139533003
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2252,
+    "donor_facet_id": "F0998",
+    "facet_id": "F1000",
+    "identical_token_bag": false,
+    "question_id": "Q00176",
+    "selector": "bm25",
+    "status": "complete",
+    "target_answer_data_row": 2280,
+    "topic_id": 83
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-41-29772",
+            "score": 18.731927875449404
+          },
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 16.44493824367472
+          },
+          {
+            "document_id": "clueweb09-en0006-54-16422",
+            "score": 16.21151153010232
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-50-11034",
+            "score": 9.359180714613064
+          },
+          {
+            "document_id": "clueweb09-en0002-68-04938",
+            "score": 9.303068649811639
+          },
+          {
+            "document_id": "clueweb09-en0002-24-29962",
+            "score": 9.233498316815997
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-41-29772",
+            "score": 16.86590030255636
+          },
+          {
+            "document_id": "clueweb09-en0006-54-16422",
+            "score": 15.650718991856245
+          },
+          {
+            "document_id": "clueweb09-en0011-71-29713",
+            "score": 15.202955662793391
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 28.027412974032952
+          },
+          {
+            "document_id": "clueweb09-en0007-19-05441",
+            "score": 27.13288981846109
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31410",
+            "score": 26.440742910006204
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2272,
+    "donor_facet_id": "F0999",
+    "facet_id": "F0998",
+    "identical_token_bag": false,
+    "question_id": "Q00691",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 2258,
+    "topic_id": 83
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 28.027412974032952
+          },
+          {
+            "document_id": "clueweb09-en0007-19-05441",
+            "score": 27.13288981846109
+          },
+          {
+            "document_id": "clueweb09-en0000-09-31410",
+            "score": 26.440742910006204
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-50-11034",
+            "score": 9.359180714613064
+          },
+          {
+            "document_id": "clueweb09-en0002-68-04938",
+            "score": 9.303068649811639
+          },
+          {
+            "document_id": "clueweb09-en0002-24-29962",
+            "score": 9.233498316815997
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-41-29772",
+            "score": 16.86590030255636
+          },
+          {
+            "document_id": "clueweb09-en0006-54-16422",
+            "score": 15.650718991856245
+          },
+          {
+            "document_id": "clueweb09-en0011-71-29713",
+            "score": 15.202955662793391
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-41-29772",
+            "score": 18.731927875449404
+          },
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 16.44493824367472
+          },
+          {
+            "document_id": "clueweb09-en0006-54-16422",
+            "score": 16.21151153010232
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2258,
+    "donor_facet_id": "F0998",
+    "facet_id": "F0999",
+    "identical_token_bag": false,
+    "question_id": "Q00691",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 2272,
+    "topic_id": 83
+  },
+  {
+    "arms": {
+      "genuine": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0001-86-02642",
+            "score": 27.420160798302355
+          },
+          {
+            "document_id": "clueweb09-en0007-30-25667",
+            "score": 26.070115883016523
+          },
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 25.950300198799983
+          }
+        ]
+      },
+      "query": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0002-50-11034",
+            "score": 9.359180714613064
+          },
+          {
+            "document_id": "clueweb09-en0002-68-04938",
+            "score": 9.303068649811639
+          },
+          {
+            "document_id": "clueweb09-en0002-24-29962",
+            "score": 9.233498316815997
+          }
+        ]
+      },
+      "question": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-41-29772",
+            "score": 16.86590030255636
+          },
+          {
+            "document_id": "clueweb09-en0006-54-16422",
+            "score": 15.650718991856245
+          },
+          {
+            "document_id": "clueweb09-en0011-71-29713",
+            "score": 15.202955662793391
+          }
+        ]
+      },
+      "swapped": {
+        "judged_top3": 0,
+        "ndcg3": 0.0,
+        "top3": [
+          {
+            "document_id": "clueweb09-en0011-41-29772",
+            "score": 18.731927875449404
+          },
+          {
+            "document_id": "clueweb09-en0002-89-11931",
+            "score": 16.44493824367472
+          },
+          {
+            "document_id": "clueweb09-en0006-54-16422",
+            "score": 16.21151153010232
+          }
+        ]
+      }
+    },
+    "donor_answer_data_row": 2258,
+    "donor_facet_id": "F0998",
+    "facet_id": "F1000",
+    "identical_token_bag": false,
+    "question_id": "Q00691",
+    "selector": "generic",
+    "status": "complete",
+    "target_answer_data_row": 2286,
+    "topic_id": 83
+  }
+]

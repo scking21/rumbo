@@ -1,0 +1,24 @@
+{
+  "config": {
+    "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+    "candidate": "fbe37eb821f1b5be944548f9ade056c4cfa24141",
+    "cells": 7104,
+    "clis": {
+      "base": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+      "candidate": "051ed4b98f2b437143da0bd8dfeabdcf1adc917ec24b22b02c18ad4c12c532a7"
+    },
+    "grid_hash": "66225097541c1aac230921c883cbecf46736da2bbb0057533c255e05575d73aa",
+    "period_s": 3.6,
+    "source_hashes": {
+      "PROTOCOL.md": "47f75c7caac12b76e58eb28e15e339800baf1e7ac7260edd40bbb053921baf0c",
+      "pressure.py": "a30b9614dcd4bda5a4ee12e795d6e4e7f18f37cab0ee3f24641336f5646cd60f",
+      "questions.jsonl": "ccb5022f46bf9fa20619ee5e5d76cd64ec474ed18753855cde77216787296f6a"
+    }
+  },
+  "end_chain": "b211becb3853bc6fd3dde721f88d2b9e05dce58a3f0459cdcad05f4ac791ac51",
+  "first": 0,
+  "n": 17,
+  "sha256": "97dc165a73c807be3cdc9e141677ff2ad98aedebdadd63161d8e4d294edfb49d",
+  "start_chain": "f23d9612bc22cb22f1d08e3ae2adec4595f46298387f1418d359e7f668973f59",
+  "stop": 17
+}

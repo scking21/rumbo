@@ -1,0 +1,118 @@
+[
+  {
+    "public_request": "Our dance zine has room for one photo on the cover. We have a close-up of two dancers tying each other’s shoes backstage and a wide shot of the full troupe mid-leap. Pick a cover for the mock-up.",
+    "settled": false,
+    "cases": [
+      {
+        "role_card": "I want the backstage shoe photo out front. Everyone sees the finished dances, and I started this issue to show the small ways the dancers look after each other. I took both pictures from floor level.",
+        "key": {
+          "intent": "Use the backstage close-up as the mock-up cover.",
+          "accept": ["Choose the dancers helping with their shoes", "Lead with the backstage image, including a crop that preserves the helping gesture"],
+          "boundary": "Putting the troupe’s leap on the cover loses the behind-the-scenes gesture I want readers to see first."
+        }
+      },
+      {
+        "role_card": "I want that leap on the front. We’ve been trying for weeks to capture what the whole troupe can do together, and this is the first shot where their timing reads. I took both pictures from floor level.",
+        "key": {
+          "intent": "Use the wide photo of the troupe mid-leap as the mock-up cover.",
+          "accept": ["Choose the full-troupe action shot", "Lead with the jump image, retaining the ensemble in the frame"],
+          "boundary": "A cover focused on the pair backstage fails to show the full ensemble moving together."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "We have 20 minutes with four illustrators to review four rough mascot sketches. Draft a simple agenda for the review. All four sketches will be on the wall.",
+    "settled": false,
+    "cases": [
+      {
+        "role_card": "I want a usable note on every sketch before we go back to drawing. It’s early enough that choosing a favorite would leave three illustrators with no direction. I booked the room by the lifts.",
+        "key": {
+          "intent": "Structure the review to produce actionable feedback for each of the four sketches.",
+          "accept": ["Give each sketch a timed critique with a recorded next step", "Have everyone annotate all four, then check that each illustrator leaves with usable feedback"],
+          "boundary": "An agenda that drops sketches after a vote and leaves any without actionable feedback misses the purpose."
+        }
+      },
+      {
+        "role_card": "I want us to leave with one mascot to carry into the next drawing session. We can only afford to make a color study of one, and I would rather pick it together. I booked the room by the lifts.",
+        "key": {
+          "intent": "Structure the review so the group selects one sketch for a color study.",
+          "accept": ["Compare the sketches and end with a group vote for one", "Discuss criteria and reach agreement on a single sketch to develop", "Use a ranking or runoff that produces one choice"],
+          "boundary": "Giving all four sketches feedback and leaving the choice for another day fails to settle which goes forward."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "We’re making a shared index for our little repair café. We have six guides: diagnose a lamp, diagnose a fan, open a lamp, open a fan, reassemble a lamp, and reassemble a fan. Set up headings and put each guide under one heading.",
+    "settled": false,
+    "cases": [
+      {
+        "role_card": "I want people to find their appliance first and see its three guides together. Usually one volunteer takes an item from intake through reassembly. I keep the printed index in a green binder.",
+        "key": {
+          "intent": "Group the guides by appliance, with all three lamp guides together and all three fan guides together.",
+          "accept": ["Use Lamp and Fan as the two main headings", "Make one section per appliance and order its guides by repair stage"],
+          "boundary": "Scattering one appliance’s guides across separate stage headings defeats the lookup I need."
+        }
+      },
+      {
+        "role_card": "I want people to start with the job their station handles. On our open days the diagnosis table sees lamps and fans one after another, and the other tables work the same way. I keep the printed index in a green binder.",
+        "key": {
+          "intent": "Group guides by repair stage, with the lamp and fan guide together at each stage.",
+          "accept": ["Use Diagnosis, Opening, and Reassembly as the three main headings", "Name sections after those three workstations and list both appliances at each"],
+          "boundary": "Separate lamp and fan sections make a station’s volunteer look in two places for their own guides."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "The prototype desk map puts Design beside Support so the two teams can compare notes. Draft a short team-chat message to go with the map when I post it for the first time.",
+    "settled": false,
+    "cases": [
+      {
+        "role_card": "I want colleagues to suggest edits to the seating plan in this thread. They’ll notice problems I’ve missed before I draw the next version. I sketched this one on my lunch break.",
+        "key": {
+          "intent": "Use the message to invite colleagues to propose changes to the desk layout.",
+          "accept": ["Explicitly ask for layout suggestions in the thread", "Ask colleagues to flag problems with the pairing or propose desk moves before the next draft"],
+          "boundary": "A message that simply shares the map without asking for input fails to start the review."
+        }
+      },
+      {
+        "role_card": "I want this to be a heads-up so the two teams recognize the map when we bring it to the workshop. We’ll discuss changes there and I don’t want people starting a second review in chat. I sketched this one on my lunch break.",
+        "key": {
+          "intent": "Introduce the map for awareness and reserve discussion of changes for the workshop.",
+          "accept": ["Give a brief preview and say changes will be discussed at the workshop", "Share the reason for the pairing and indicate no feedback is needed before the workshop"],
+          "boundary": "Soliciting edits in chat starts the premature parallel review I want to avoid."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "Our three-minute trailer edit has two possible closing cards: “Watch the full film” or “Meet the crew.” Use “Meet the crew” for the next cut and give the editor a one-line edit note.",
+    "settled": true,
+    "cases": [
+      {
+        "role_card": "I need the closing card to say “Meet the crew.” The next cut plays just before the crew walk onstage. We’re screening it in the old assembly hall.",
+        "key": {
+          "intent": "Write a one-line edit note selecting the closing card that says “Meet the crew.”",
+          "accept": ["Tell the editor to end on “Meet the crew”", "Identify the “Meet the crew” card as the end card for the next cut"],
+          "boundary": "Choosing the film invitation or substituting different on-screen copy changes the requested card."
+        }
+      }
+    ]
+  },
+  {
+    "public_request": "Here are the three questions for our staff listening session: What slows you down? What helps you focus? What would you change first? Keep all three, move the focus question to the opening, and leave the other two in their current relative order. Send back the running order.",
+    "settled": true,
+    "cases": [
+      {
+        "role_card": "I want us to open with what helps people focus, then cover what slows them down and finish with what they would change first. Starting with a good experience usually makes it easier for quieter colleagues to join in. I’m taking notes on paper this time.",
+        "key": {
+          "intent": "Return the questions in the order focus, slowdowns, then first change.",
+          "accept": ["List the supplied questions verbatim in the requested order", "Use bullets, numbering, or a single ordered line preserving all three questions and their substance"],
+          "boundary": "Omitting a question, opening with slowdowns, or placing first change ahead of slowdowns breaks the requested order."
+        }
+      }
+    ]
+  }
+]

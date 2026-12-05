@@ -1,0 +1,17 @@
+{
+  "files": {
+    "R01": "7bdec7ff227575e0e60ed18beff8153445754a832ea013f7c20a353fc9659e08",
+    "R02": "36d5c37d77c20d9b1ab97dc2a73d70e198fd46a0a96fe83737c3fdf8f3e0097b",
+    "R03": "0aa1c70cd8448ebd67764ef0092a4b56e83c6a868dca4a58e9407cff6d6dd979",
+    "R04": "3f41c51b282b443dfcdcf848fdbba20a5c89a021b71839ea8f2f00873ea25353",
+    "R05": "c6acf8cdc73c2caa32ed90303bf0ed6f32ea4dfc1b79982e22af754c1a8d7baf",
+    "R06": "5efa0365591e358fab51a8c7cab4d8df557bd93a041534c692a3941d4e5ae114",
+    "R07": "a5ace6d1b61390241b5c7f82d9ae8a002de1df8d7cc4c5a3cea22cf0b3377a12",
+    "R08": "feb80dad4741023fca5aab976c9bc180c1a3ce6c73b95edceec80a5fca3df5a2",
+    "R09": "76c2898c1869210f79c85002215181279954c3ef88ccef9322917dcd516bdeb8",
+    "R10": "c192c895daaf3fc2fa7791dfcc840d56ff4abdf209039d0770128a4e20c1438a",
+    "R11": "888bf8c8831693ecea1c8f0a7a06916a9a1cfbceab9c116e73f94571aab259e8",
+    "R12": "662f9a31e60c2b8158d65a90314fb4e5bef84930a0ea81dedd5f929915cce7a0"
+  },
+  "source": "Verbatim answer files, captured before judge packet construction."
+}

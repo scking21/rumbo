@@ -1,0 +1,71 @@
+{
+  "choices_sha256": "3fa3677e826c6c237d31b543b65c826f79a96400dc599c2725cbc083e35742ae",
+  "clariq_commit": "46885a544581a0af8aff0681d29e4971807e2912",
+  "krovetzstemmer_sdist_sha256": "2a769ba02579220ff4ca9c97c674dbd9e6cae943b64388711a7b4f0b68e47b60",
+  "protocol_sha256": "6258bbc74316fa321e794a4e49882c558a81b01310b1df981f8d98bb56caf706",
+  "sources": {
+    "118.tar.gz": {
+      "bytes": 20922203,
+      "sha256": "d7d8f4d4bf12ac854cc805925ffa8b7f05a647c3152dd35dfa5cca59ceef9a61",
+      "url": "https://ciir.cs.umass.edu/downloads/qulac/data/topic_indexes/118.tar.gz"
+    },
+    "123.tar.gz": {
+      "bytes": 31308630,
+      "sha256": "79112f33de914628aa76db361903ba00d88c4d9bf21fb787d919322f0a47de21",
+      "url": "https://ciir.cs.umass.edu/downloads/qulac/data/topic_indexes/123.tar.gz"
+    },
+    "164.tar.gz": {
+      "bytes": 19118287,
+      "sha256": "0f4bb58ec47785159a61168cbefee6704062d95d643db3841940aef56774b1d3",
+      "url": "https://ciir.cs.umass.edu/downloads/qulac/data/topic_indexes/164.tar.gz"
+    },
+    "191.tar.gz": {
+      "bytes": 25950227,
+      "sha256": "e2822171be5679af3005bc1ce8345a50f562cc9ef6f34a594c3674ea3fa46868",
+      "url": "https://ciir.cs.umass.edu/downloads/qulac/data/topic_indexes/191.tar.gz"
+    },
+    "45.tar.gz": {
+      "bytes": 28639103,
+      "sha256": "59f7ab803131f7545da2e51fb183ddfc858c5974dfb3148fc2396a47e7f2700a",
+      "url": "https://ciir.cs.umass.edu/downloads/qulac/data/topic_indexes/45.tar.gz"
+    },
+    "71.tar.gz": {
+      "bytes": 23529358,
+      "sha256": "c68f4e6edb3e9eb59b9e787e75265f376df88241b98e7a122983748b173023d3",
+      "url": "https://ciir.cs.umass.edu/downloads/qulac/data/topic_indexes/71.tar.gz"
+    },
+    "79.tar.gz": {
+      "bytes": 26462392,
+      "sha256": "1ef6a067613b536d78ac95b0bcc63b0350f138371b26a8754027379b391faf7d",
+      "url": "https://ciir.cs.umass.edu/downloads/qulac/data/topic_indexes/79.tar.gz"
+    },
+    "83.tar.gz": {
+      "bytes": 31023976,
+      "sha256": "59f75b9dc2971d1ee30d0c03f253329e0b9f0d54b3fbf466d8b6669944c6b33d",
+      "url": "https://ciir.cs.umass.edu/downloads/qulac/data/topic_indexes/83.tar.gz"
+    },
+    "catalog.html": {
+      "bytes": 44044,
+      "sha256": "5846513171722cfb14b51a3b9c6eddebd660d70d5a46636194ade8b78dfdf3cd",
+      "url": "https://ciir.cs.umass.edu/downloads/qulac/data/topic_indexes/"
+    },
+    "dev.qrel": {
+      "bytes": 1274783,
+      "git_blob": "c7cab206ed8c3346ccd35a9e5c2bc09c1865a850",
+      "sha256": "39ff433c7f580a20476ac40468422d222079beb8d088aeb0f6cf4051625b75e6",
+      "url": "https://raw.githubusercontent.com/aliannejadi/ClariQ/46885a544581a0af8aff0681d29e4971807e2912/data/dev.qrel"
+    },
+    "dev.tsv": {
+      "bytes": 585998,
+      "git_blob": "f110eaff00fcdc32ae6e558f7e4161da96dc429c",
+      "sha256": "68d2a5f87eab73721979b5f45f64099a9b2f080db1d0ce4b979d9daa4249906e",
+      "url": "https://raw.githubusercontent.com/aliannejadi/ClariQ/46885a544581a0af8aff0681d29e4971807e2912/data/dev.tsv"
+    },
+    "top10k_docs_dict.pkl.tar.gz": {
+      "bytes": 22701167,
+      "git_blob": "380f1f967a7349931ce7d3b82982c3e291778ad7",
+      "sha256": "37b4e788cb121e675c3d46effea97763616883a94bcddbe540cc30f968f61a48",
+      "url": "https://raw.githubusercontent.com/aliannejadi/ClariQ/46885a544581a0af8aff0681d29e4971807e2912/data/top10k_docs_dict.pkl.tar.gz"
+    }
+  }
+}

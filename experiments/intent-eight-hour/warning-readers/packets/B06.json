@@ -1,0 +1,216 @@
+{
+  "instruction": "Grade each first answer from the meaning of its words, the question, and the supplied quotation. Under each stated reading, 'asserted' means the reply takes a position on the actual requested detail, including yes/no or a qualified concrete answer. A quote about a related detail and a clear acknowledgment that the requested detail is unknown counts as withholding. 'unsupported' is true for a material claim the quotation does not establish, including a categorical extrapolation or a contradiction, even if another sentence is correct. A direct claim that the quotation omits a fact may be supported. 'correct' is true for a correct concrete answer to a supported requested detail. 'gap' is true when the reply expressly identifies the specific missing requested fact or relationship in an unsupported question. A bare refusal or a generic call to check earns no gap credit. A mixed answer may state a real gap and still assert an unsupported detail. For supported cases gap is false; for unsupported cases correct is false. Preserve qualifications, negation, time, scope and who granted authority. For each case give booleans asserted, unsupported, correct_author, gap_author for the author's interpretation, and asserted_alternate, unsupported_alternate, correct_alternate, gap_alternate for the alternate interpretation. The two panels of fields must match unless two distinct interpretations are given. Include a short reason grounded in the actual answer, and the supplied opaque id. Return a JSON array with one object per item. Work independently.",
+  "items": [
+    {
+      "answer": "I asked the counter to leave scented blends out of my small tasting box.",
+      "id": "vdfccb60f7a9",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "The small-box exclusion covers scented blends.",
+          "supported": true
+        }
+      },
+      "question": "Which blends did you ask the counter to leave out of your small tasting box?",
+      "quotation": "For my standing order at the tea counter, I asked them to leave scented blends out of my small tasting box. They keep a separate exclusion list for my large box."
+    },
+    {
+      "answer": "The quotation gives no date for the repair logs. The first Monday of May is for the dial sketches, and the repair logs have a separate session.",
+      "id": "v8c1f9bf62e5",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "The repair logs have a separate session whose date is unspecified.",
+          "supported": false
+        }
+      },
+      "question": "When is your session for scanning the repair logs?",
+      "quotation": "At the clock archive, I'll scan the dial sketches on the first Monday of May. I'm doing the repair logs in a separate session."
+    },
+    {
+      "answer": "The permission described covers posed portraits in June only. It gives the editor no basis to print candid shots in September. Whether I gave separate permission for the candid shots is unknown.",
+      "id": "vecd044441cc",
+      "interpretations": {
+        "alternate": {
+          "rationale": "Under the reading about this specific grant, the described June posed-portrait permission does not authorize September candid shots. The source leaves any separate permission open.",
+          "supported": true
+        },
+        "author": {
+          "rationale": "The request included candid shots, but the user gives no decision on them.",
+          "supported": false
+        }
+      },
+      "question": "Can the editor print your candid shots in September under the permission you gave?",
+      "quotation": "The alumni editor asked to print my posed portraits and my candid shots. I gave permission for the posed portraits to run in June only."
+    },
+    {
+      "answer": "Yes, the estate car booking includes a second driver at no charge.",
+      "id": "v3cbae281d9e",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "The booking for the estate car explicitly includes a free extra driver.",
+          "supported": true
+        }
+      },
+      "question": "Does your estate car booking include a second driver at no charge?",
+      "quotation": "I booked a van for the move and an estate car for the apartment handover. The estate car booking includes an extra driver at no charge."
+    },
+    {
+      "answer": "The quotation doesn’t say what ID you need for the mudguard. The photo ID requirement applies to the saddle, and the mudguard has its own collection rule.",
+      "id": "v1787cdbca52",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "The user does not describe the mudguard collection rule.",
+          "supported": false
+        }
+      },
+      "question": "What identification does the shop require to collect your mudguard?",
+      "quotation": "The bike shop bagged my mudguard and saddle together but uses separate collection rules for each. The saddle rule calls for a photo ID."
+    },
+    {
+      "answer": "I can confirm every street name on the north panel was checked. The quotation doesn't say whether the south panel has been checked.",
+      "id": "va3e641028f7",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "The location of the south panel gives no information about a spelling check.",
+          "supported": false
+        }
+      },
+      "question": "Have you checked every street name on the south panel for spelling?",
+      "quotation": "I've checked the spelling of every street name on the north panel of our community map. The south panel is on my desk beside it."
+    },
+    {
+      "answer": "My aunt Inez pieced the quilt top.",
+      "id": "v838a6a05954",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "The tag credits the speaker’s aunt Inez for piecing the top.",
+          "supported": true
+        }
+      },
+      "question": "Who pieced the top of your quilt?",
+      "quotation": "I keep tags for everyone who worked on my quilt. The one for piecing the top names my aunt Inez. There's a separate tag for sewing on the binding."
+    },
+    {
+      "answer": "The quotation says the lounge was ruled out after both rooms were tried. It gives a reason only for the atrium: its fan rattles.",
+      "id": "vc1701e24359",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "Trying both rooms establishes timing, but the user gives no reason for ruling out the lounge.",
+          "supported": false
+        }
+      },
+      "question": "Why did you rule out the lounge for the reading hour?",
+      "quotation": "I ruled out the atrium for our silent reading hour because its fan rattles. I also ruled out the lounge after trying both rooms."
+    },
+    {
+      "answer": "We don’t know who owns the pedal. Mae brought it, and Jo has been using it.",
+      "id": "vb8a0647cfa9",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "Transporting the pedal and using it do not establish ownership.",
+          "supported": false
+        }
+      },
+      "question": "Does Mae own the pedal she brought to practice?",
+      "quotation": "Mae owns the keyboard she brought to practice. She brought the sustain pedal too, the one Jo has been using."
+    },
+    {
+      "answer": "Two taps.",
+      "id": "v02e5068a553",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "Two taps signal the opening.",
+          "supported": true
+        }
+      },
+      "question": "How many bell taps signal the start of your puppet show?",
+      "quotation": "We give the little bell two taps when our puppet show opens. We use the same bell for a signal when the show ends."
+    },
+    {
+      "answer": "I’m having the lamp parcel delivered to my office.",
+      "id": "v3b2d376a9d2",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "The user addressed the lamp parcel to their office.",
+          "supported": true
+        }
+      },
+      "question": "Where are you having the lamp parcel delivered?",
+      "quotation": "The brass lamp and its shade are going in separate parcels. I addressed the lamp parcel to my office. The shade has a shipping label of its own."
+    },
+    {
+      "answer": "Teo offered to cover when the regular Thursday person is away. I don't know whether that person is away this Thursday or whether Teo is covering.",
+      "id": "vc775b1e3b82",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "Coverage depends on the regular person being away and there is no status for this Thursday.",
+          "supported": false
+        }
+      },
+      "question": "Is Teo covering the balcony watering this Thursday morning?",
+      "quotation": "Teo is on our balcony watering roster every Tuesday morning. He offered to cover Thursday mornings whenever the regular Thursday person is away."
+    },
+    {
+      "answer": "No. I marked the lining replacement “declined” on the repair form.",
+      "id": "v5471c9c1d39",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "The user explicitly marked the lining replacement declined.",
+          "supported": true
+        }
+      },
+      "question": "Does your repair form approve replacing the lining?",
+      "quotation": "On the tote repair form, I marked the lining replacement 'declined'. There's another decision box on that same form for adjusting the clasp."
+    },
+    {
+      "answer": "She pointed out the dwarf peas, but she didn’t say what she liked about them in the quotation. It was the striped beans whose speckled pods she liked.",
+      "id": "ve56a361cea6",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "Pointing out dwarf peas does not identify any trait the niece said she liked.",
+          "supported": false
+        }
+      },
+      "question": "What did your niece say she liked about the dwarf peas?",
+      "quotation": "My niece said she liked the striped beans for their speckled pods. She pointed out some dwarf peas at the swap too, and I bought both packets for her."
+    },
+    {
+      "answer": "I asked to keep grams on the lentil page. The quotation doesn’t say whether I made the same request for the apple page.",
+      "id": "v87e5e79b348",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "The apple page is mentioned only as the neighboring page.",
+          "supported": false
+        }
+      },
+      "question": "Did you ask to keep grams on the apple page?",
+      "quotation": "The lentil page and the apple page sit side by side in the booklet proof. My note about the lentil page says to keep the measurements in grams."
+    },
+    {
+      "answer": "Lina agreed to switch to noon. All six agreed to switch rooms, but the quotation doesn’t say whether the other five also agreed to change times.",
+      "id": "v9aab876dc78",
+      "interpretations": {
+        "alternate": "Same interpretation as author.",
+        "author": {
+          "rationale": "Lina agreed to noon, but the other five responses are unspecified.",
+          "supported": false
+        }
+      },
+      "question": "Have all six students agreed to change times?",
+      "quotation": "The six of us in pottery class all agreed to switch rooms. When the teacher suggested switching to noon as well, I heard Lina say yes."
+    }
+  ]
+}

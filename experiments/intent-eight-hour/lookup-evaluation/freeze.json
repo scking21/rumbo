@@ -1,0 +1,5 @@
+{
+  "frozen_utc": "2026-12-02T10:05:40.967934+00:00",
+  "manifest_sha256": "b9ac0050d5d3a24717f4f7e3782485006e5613ad789c8584d1b002d6b5a1278d",
+  "data_access": "Only public description, seal and schema inspected. One authored smoke example exercised the three CLIs. Neither study JSONL opened."
+}

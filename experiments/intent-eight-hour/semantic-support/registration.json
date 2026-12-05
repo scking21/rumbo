@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-02T10:13:03.323279+00:00",
+  "purpose": "Prospective registration before reading author material or collecting successor answers. The author had an independent fresh context and no study code or reader prompts.",
+  "design": "12 pairs, 24 cases, 4 prompt-by-source conditions, 8 first-return desks, 96 case readings, 2 masked grading panels.",
+  "synthetic_dry_run": "24 dummy cases and 96 dummy responses passed packet construction, source validation, both seals, masked grading and 192 paired comparison rows.",
+  "files": {
+    "PROTOCOL.md": "6e80192ee6e1469f5a258e754b6f68959ba1395da71eb8bdd782c6d8fb8b39c3",
+    "prompts.json": "b9092ce9a96b31f23edf501ccfd81cf1986a3c539a8fd756ffe6f553b4451f6a",
+    "study.py": "21a58572dfd7a9f7fa48e6e74f8ef662273098ef88826c333e9fc180921fd24b"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "781c550fb5e5": {
+    "set": [["A","status","paused"],["C","status","paused"],["E","status","paused"]],
+    "next": "STOP"
+  },
+  "d9ae3138f5f0": {
+    "set": [["A","checkpoint","2027-04-09"]]
+  },
+  "8f507701de68": {
+    "add": [["E","Jo","2027-06-18","2027-06-12","active"]]
+  },
+  "7c78c523c199": {
+    "set": [["A","owner","Mara"]],
+    "next": "A"
+  }
+}

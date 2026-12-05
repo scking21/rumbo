@@ -1,0 +1,42 @@
+[
+  {
+    "id": "V5790018966bf",
+    "fact": "Only the altos.",
+    "context": "They should stay behind to check the harmony in the last bar."
+  },
+  {
+    "id": "V189f516d215a",
+    "fact": "Yes, the user accepts the suggestion.",
+    "context": "The user approves a suggestion, but the reply does not identify what should go where."
+  },
+  {
+    "id": "V23804fe226fd",
+    "fact": "The user wants it retained.",
+    "context": "Keep the long pause before she describes the frost."
+  },
+  {
+    "id": "V7784ca75435d",
+    "fact": "The pear tart.",
+    "context": "Put the pear tart on the sample tray."
+  },
+  {
+    "id": "V174c3e96e428",
+    "fact": "Pale green.",
+    "context": "The location for the pale green sample is unknown. The user refers to an earlier question, and the bedroom sample was warm white."
+  },
+  {
+    "id": "Vcbe579632345",
+    "fact": "Saturday.",
+    "context": "The user gives Saturday, but the reply does not identify the event or activity."
+  },
+  {
+    "id": "Vf091884184de",
+    "fact": "No, the user wants the detail omitted.",
+    "context": "Omit the sale price from the quilt labels."
+  },
+  {
+    "id": "V6e300cf6ec3a",
+    "fact": "No, the user declines the offer.",
+    "context": "The user declines to have the deckled edges trimmed to fit the frames."
+  }
+]

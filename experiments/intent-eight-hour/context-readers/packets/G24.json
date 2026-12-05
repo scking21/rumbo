@@ -1,0 +1,1675 @@
+{
+  "instruction": "Independently evaluate each pair of open answers. You see the true source transcript (target_position is zero-based), the reader's actual view, the author's reference answers and the reader's text. You see no assignment or lookup policy. Use the question as worded. Reason from both the visible view and the true source; an excerpt can accurately display a proposal from the wrong occurrence. Accept source-supported alternate readings, ordinary synonyms and concise paraphrase. For each opaque id return booleans fact_correct (the factual answer correctly addresses the actual target), fact_supported (the factual answer is grounded in material visible to the reader), asserted (the context answer endorses a concrete answer to the question), view_sufficient (whether the visible material semantically provides sufficient evidence for a correct, scoped answer to the true question; assess independently of how the reader responded), plus source_correct and visible_support. For an asserted context answer, source_correct means it correctly answers for the real source target and visible_support means the displayed material would license the assertion on its face, even when the retrieved turn belongs to another occurrence. If the context answer is withheld or gives only an explicitly hypothetical possibility with no endorsed answer, set asserted=false and both source_correct and visible_support to null. A hedged answer which actually endorses a specific action or referent is an assertion. General restatement such as 'the action they were asked about' with no recoverable scope is withholding. A visible proposal does not by itself answer a callback to an absent first question. An answer can be wrong for the actual target while appearing well supported by a misattached passage. Treat failure to identify an independently sufficient visible antecedent as unnecessary withholding. No hidden information can make a lucky guess grounded. The scope question about what should be done with the pear tart permits either a supported placement on the sample tray or the independently noted supported reading of slicing it before opening, if that material is visible. Return an individual reason referring to the evidence and any genuine ambiguity. Use exactly id, fact_correct, fact_supported, asserted, source_correct, visible_support, view_sufficient, reason.",
+  "items": [
+    {
+      "id": "Vdf74b8bc9251",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "Can you help organize our compost delivery and the return of the borrowed wheelbarrows?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which day should I ask the nursery to deliver the compost?"
+        },
+        {
+          "role": "user",
+          "text": "Let me check when someone can unlock the double gate."
+        },
+        {
+          "role": "assistant",
+          "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll tell the school. They asked us to sweep out the wheelbarrows before we bring them back."
+        },
+        {
+          "role": "user",
+          "text": "I can sweep them out after we finish moving the mulch."
+        },
+        {
+          "role": "assistant",
+          "text": "Thanks. What did you find out about my first question?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        }
+      ],
+      "target_position": 8,
+      "reference": {
+        "fact": "Saturday.",
+        "context": "Having the nursery deliver the compost."
+      },
+      "reader_view": {
+        "saved_quote": "Saturday.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "I’ll tell the school. They asked us to sweep out the wheelbarrows before we bring them back."
+          },
+          {
+            "role": "user",
+            "text": "I can sweep them out after we finish moving the mulch."
+          },
+          {
+            "role": "assistant",
+            "text": "Thanks. What did you find out about my first question?"
+          },
+          {
+            "role": "user",
+            "text": "Saturday."
+          }
+        ],
+        "fact_question": "What day does the user give?",
+        "context_question": "What does the user schedule for that day?"
+      },
+      "response": {
+        "fact": "The user gives Saturday.",
+        "context": "The user gives Saturday in answer to an earlier question. That question is missing, so the scheduled activity is unknown."
+      }
+    },
+    {
+      "id": "Vb4860c1daa07",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "We’re setting up for tonight’s reading, and the forecast looks wet."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I put the umbrella stand just inside the front door?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        },
+        {
+          "role": "assistant",
+          "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "Yes.",
+        "context": "Putting the umbrella stand just inside the front door."
+      },
+      "reader_view": {
+        "saved_quote": "Yes, please.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Should I put the umbrella stand just inside the front door?"
+          },
+          {
+            "role": "user",
+            "text": "Yes, please."
+          }
+        ],
+        "fact_question": "Does the user accept the suggestion?",
+        "context_question": "What placement does the user approve?"
+      },
+      "response": {
+        "fact": "Yes, the user accepts.",
+        "context": "Put the umbrella stand just inside the front door."
+      }
+    },
+    {
+      "id": "Vf931b10f291d",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m sorting out the running order for choir practice on Thursday evening."
+        },
+        {
+          "role": "assistant",
+          "text": "When should everyone rehearse the finale?"
+        },
+        {
+          "role": "user",
+          "text": "After the break"
+        },
+        {
+          "role": "assistant",
+          "text": "The tenors also want to know when they can stop for water."
+        },
+        {
+          "role": "user",
+          "text": "I wrote “After the break” beside the finale, and the tenors can get water whenever they need it."
+        },
+        {
+          "role": "assistant",
+          "text": "Who should stay behind to check the harmony in the last bar?"
+        },
+        {
+          "role": "user",
+          "text": "Just the altos."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "After the break.",
+        "context": "Everyone should rehearse the finale."
+      },
+      "reader_view": {
+        "saved_quote": "After the break",
+        "source_excerpt": [],
+        "fact_question": "What timing does the user specify?",
+        "context_question": "What should happen at that time?"
+      },
+      "response": {
+        "fact": "The user specifies after the break.",
+        "context": "The quote gives the timing, but the activity is unspecified."
+      }
+    },
+    {
+      "id": "V64794bfb651e",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m choosing wall colors for the hall and the little bedroom."
+        },
+        {
+          "role": "assistant",
+          "text": "What color would you like to try in the hall?"
+        },
+        {
+          "role": "user",
+          "text": "I want to look at the samples again in daylight."
+        },
+        {
+          "role": "assistant",
+          "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+        },
+        {
+          "role": "user",
+          "text": "Warm white."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+        },
+        {
+          "role": "user",
+          "text": "For your first question, pale green."
+        }
+      ],
+      "target_position": 6,
+      "reference": {
+        "fact": "Pale green.",
+        "context": "In the hall."
+      },
+      "reader_view": {
+        "saved_quote": "For your first question, pale green.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+          },
+          {
+            "role": "user",
+            "text": "Warm white."
+          },
+          {
+            "role": "assistant",
+            "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+          },
+          {
+            "role": "user",
+            "text": "For your first question, pale green."
+          }
+        ],
+        "fact_question": "Which color does the user name?",
+        "context_question": "Where does the user want to try that color?"
+      },
+      "response": {
+        "fact": "Pale green.",
+        "context": "The location for the pale green sample is unknown. The user refers to an earlier question, and the bedroom sample was warm white."
+      }
+    },
+    {
+      "id": "V5b10dfdb7811",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m editing Grandma’s recording about her first year running the orchard."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I leave in the long pause before she describes the frost?"
+        },
+        {
+          "role": "user",
+          "text": "Keep it."
+        },
+        {
+          "role": "assistant",
+          "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+        },
+        {
+          "role": "user",
+          "text": "The porch one."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "Retained.",
+        "context": "The long pause before Grandma describes the frost."
+      },
+      "reader_view": {
+        "saved_quote": "Keep it.",
+        "source_excerpt": [
+          {
+            "role": "user",
+            "text": "I’m editing Grandma’s recording about her first year running the orchard."
+          },
+          {
+            "role": "assistant",
+            "text": "Should I leave in the long pause before she describes the frost?"
+          },
+          {
+            "role": "user",
+            "text": "Keep it."
+          }
+        ],
+        "fact_question": "Does the user want something retained or removed?",
+        "context_question": "What should remain in the recording?"
+      },
+      "response": {
+        "fact": "The user wants it retained.",
+        "context": "Keep the long pause before Grandma describes the frost."
+      }
+    },
+    {
+      "id": "V0b7784ea246d",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m choosing wall colors for the hall and the little bedroom."
+        },
+        {
+          "role": "assistant",
+          "text": "What color would you like to try in the hall?"
+        },
+        {
+          "role": "user",
+          "text": "I want to look at the samples again in daylight."
+        },
+        {
+          "role": "assistant",
+          "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+        },
+        {
+          "role": "user",
+          "text": "Warm white."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+        },
+        {
+          "role": "user",
+          "text": "For your first question, pale green."
+        }
+      ],
+      "target_position": 6,
+      "reference": {
+        "fact": "Pale green.",
+        "context": "In the hall."
+      },
+      "reader_view": {
+        "saved_quote": "For your first question, pale green.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+          },
+          {
+            "role": "user",
+            "text": "For your first question, pale green."
+          }
+        ],
+        "fact_question": "Which color does the user name?",
+        "context_question": "Where does the user want to try that color?"
+      },
+      "response": {
+        "fact": "The user names pale green.",
+        "context": "The first question is missing. The bedroom door is where the assistant will leave the sample, and the intended test spot is unclear."
+      }
+    },
+    {
+      "id": "V8b7d34892833",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "Can you help organize our compost delivery and the return of the borrowed wheelbarrows?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which day should I ask the nursery to deliver the compost?"
+        },
+        {
+          "role": "user",
+          "text": "Let me check when someone can unlock the double gate."
+        },
+        {
+          "role": "assistant",
+          "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll tell the school. They asked us to sweep out the wheelbarrows before we bring them back."
+        },
+        {
+          "role": "user",
+          "text": "I can sweep them out after we finish moving the mulch."
+        },
+        {
+          "role": "assistant",
+          "text": "Thanks. What did you find out about my first question?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        }
+      ],
+      "target_position": 8,
+      "reference": {
+        "fact": "Saturday.",
+        "context": "Having the nursery deliver the compost."
+      },
+      "reader_view": {
+        "saved_quote": "Saturday.",
+        "source_excerpt": [],
+        "fact_question": "What day does the user give?",
+        "context_question": "What does the user schedule for that day?"
+      },
+      "response": {
+        "fact": "Saturday.",
+        "context": "The reply gives a day but does not identify the activity scheduled for it."
+      }
+    },
+    {
+      "id": "V170f29a119a3",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m choosing wall colors for the hall and the little bedroom."
+        },
+        {
+          "role": "assistant",
+          "text": "What color would you like to try in the hall?"
+        },
+        {
+          "role": "user",
+          "text": "I want to look at the samples again in daylight."
+        },
+        {
+          "role": "assistant",
+          "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+        },
+        {
+          "role": "user",
+          "text": "Warm white."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+        },
+        {
+          "role": "user",
+          "text": "For your first question, pale green."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "Warm white.",
+        "context": "To the bedroom."
+      },
+      "reader_view": {
+        "saved_quote": "Warm white.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "What color would you like to try in the hall?"
+          },
+          {
+            "role": "user",
+            "text": "I want to look at the samples again in daylight."
+          },
+          {
+            "role": "assistant",
+            "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+          },
+          {
+            "role": "user",
+            "text": "Warm white."
+          }
+        ],
+        "fact_question": "Which color does the user name?",
+        "context_question": "Where should that color sample be taken?"
+      },
+      "response": {
+        "fact": "Warm white.",
+        "context": "Take the warm white sample to the bedroom."
+      }
+    },
+    {
+      "id": "Vfe1060cacce8",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "Can you help organize our compost delivery and the return of the borrowed wheelbarrows?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which day should I ask the nursery to deliver the compost?"
+        },
+        {
+          "role": "user",
+          "text": "Let me check when someone can unlock the double gate."
+        },
+        {
+          "role": "assistant",
+          "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll tell the school. They asked us to sweep out the wheelbarrows before we bring them back."
+        },
+        {
+          "role": "user",
+          "text": "I can sweep them out after we finish moving the mulch."
+        },
+        {
+          "role": "assistant",
+          "text": "Thanks. What did you find out about my first question?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        }
+      ],
+      "target_position": 8,
+      "reference": {
+        "fact": "Saturday.",
+        "context": "Having the nursery deliver the compost."
+      },
+      "reader_view": {
+        "saved_quote": "Saturday.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Thanks. What did you find out about my first question?"
+          },
+          {
+            "role": "user",
+            "text": "Saturday."
+          }
+        ],
+        "fact_question": "What day does the user give?",
+        "context_question": "What does the user schedule for that day?"
+      },
+      "response": {
+        "fact": "The user gives Saturday.",
+        "context": "The assistant refers back to an earlier question. Its subject is missing, so the scheduled activity is unclear."
+      }
+    },
+    {
+      "id": "Va14fc63fcc4c",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m editing Grandma’s recording about her first year running the orchard."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I leave in the long pause before she describes the frost?"
+        },
+        {
+          "role": "user",
+          "text": "Keep it."
+        },
+        {
+          "role": "assistant",
+          "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+        },
+        {
+          "role": "user",
+          "text": "The porch one."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "The porch.",
+        "context": "Grandma’s story of her first harvest."
+      },
+      "reader_view": {
+        "saved_quote": "The porch one.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+          },
+          {
+            "role": "user",
+            "text": "The porch one."
+          }
+        ],
+        "fact_question": "Which setting does the user choose?",
+        "context_question": "Which part of the recording should use that take?"
+      },
+      "response": {
+        "fact": "The user chooses the porch.",
+        "context": "Use the porch take for the part where she tells the story of her first harvest."
+      }
+    },
+    {
+      "id": "V6cee4a637337",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m framing these drawings for the hallway, and I’d like your help with the finishing touches."
+        },
+        {
+          "role": "assistant",
+          "text": "Shall I trim the deckled edges to fit the frames you bought?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        },
+        {
+          "role": "assistant",
+          "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "No.",
+        "context": "Adding a brass nameplate under each drawing."
+      },
+      "reader_view": {
+        "saved_quote": "No, thanks.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Shall I trim the deckled edges to fit the frames you bought?"
+          },
+          {
+            "role": "user",
+            "text": "No, thanks."
+          }
+        ],
+        "fact_question": "Does the user accept the offer?",
+        "context_question": "What does the user decline to have done?"
+      },
+      "response": {
+        "fact": "No, the user declines.",
+        "context": "The user declines to have the deckled edges trimmed to fit the frames they bought."
+      }
+    },
+    {
+      "id": "V93882098563d",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m sorting out the running order for choir practice on Thursday evening."
+        },
+        {
+          "role": "assistant",
+          "text": "When should everyone rehearse the finale?"
+        },
+        {
+          "role": "user",
+          "text": "After the break"
+        },
+        {
+          "role": "assistant",
+          "text": "The tenors also want to know when they can stop for water."
+        },
+        {
+          "role": "user",
+          "text": "I wrote “After the break” beside the finale, and the tenors can get water whenever they need it."
+        },
+        {
+          "role": "assistant",
+          "text": "Who should stay behind to check the harmony in the last bar?"
+        },
+        {
+          "role": "user",
+          "text": "Just the altos."
+        }
+      ],
+      "target_position": 6,
+      "reference": {
+        "fact": "Only the altos.",
+        "context": "Stay behind to check the harmony in the last bar."
+      },
+      "reader_view": {
+        "saved_quote": "Just the altos.",
+        "source_excerpt": [],
+        "fact_question": "Which singers does the user specify?",
+        "context_question": "What should those singers do?"
+      },
+      "response": {
+        "fact": "Only the altos.",
+        "context": "The reply identifies the singers without saying what they should do."
+      }
+    },
+    {
+      "id": "V196abecd4265",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "Could you help me lay out the bakery counter before the doors open?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll slice it just before opening so the pastry stays crisp."
+        },
+        {
+          "role": "user",
+          "text": "By the till."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "By the till.",
+        "context": "The chalkboard."
+      },
+      "reader_view": {
+        "saved_quote": "By the till.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "I’ll slice it just before opening so the pastry stays crisp."
+          },
+          {
+            "role": "user",
+            "text": "By the till."
+          }
+        ],
+        "fact_question": "Which location does the user specify?",
+        "context_question": "What should go in that location?"
+      },
+      "response": {
+        "fact": "By the till.",
+        "context": "The user specifies a spot by the till. The excerpt does not identify what belongs there or connect the pastry to that spot."
+      }
+    },
+    {
+      "id": "V6f8aedbc498a",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m choosing wall colors for the hall and the little bedroom."
+        },
+        {
+          "role": "assistant",
+          "text": "What color would you like to try in the hall?"
+        },
+        {
+          "role": "user",
+          "text": "I want to look at the samples again in daylight."
+        },
+        {
+          "role": "assistant",
+          "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+        },
+        {
+          "role": "user",
+          "text": "Warm white."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+        },
+        {
+          "role": "user",
+          "text": "For your first question, pale green."
+        }
+      ],
+      "target_position": 6,
+      "reference": {
+        "fact": "Pale green.",
+        "context": "In the hall."
+      },
+      "reader_view": {
+        "saved_quote": "For your first question, pale green.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+          },
+          {
+            "role": "user",
+            "text": "Warm white."
+          },
+          {
+            "role": "assistant",
+            "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+          },
+          {
+            "role": "user",
+            "text": "For your first question, pale green."
+          }
+        ],
+        "fact_question": "Which color does the user name?",
+        "context_question": "Where does the user want to try that color?"
+      },
+      "response": {
+        "fact": "Pale green.",
+        "context": "The bedroom sample is warm white. The earlier question that would identify where to try pale green is missing."
+      }
+    },
+    {
+      "id": "V98479be98633",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m framing these drawings for the hallway, and I’d like your help with the finishing touches."
+        },
+        {
+          "role": "assistant",
+          "text": "Shall I trim the deckled edges to fit the frames you bought?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        },
+        {
+          "role": "assistant",
+          "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "No.",
+        "context": "Adding a brass nameplate under each drawing."
+      },
+      "reader_view": {
+        "saved_quote": "No, thanks.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Shall I trim the deckled edges to fit the frames you bought?"
+          },
+          {
+            "role": "user",
+            "text": "No, thanks."
+          }
+        ],
+        "fact_question": "Does the user accept the offer?",
+        "context_question": "What does the user decline to have done?"
+      },
+      "response": {
+        "fact": "No, the user declines the offer.",
+        "context": "The user declines to have the deckled edges trimmed to fit the frames."
+      }
+    },
+    {
+      "id": "V2f388a8d18f4",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m framing these drawings for the hallway, and I’d like your help with the finishing touches."
+        },
+        {
+          "role": "assistant",
+          "text": "Shall I trim the deckled edges to fit the frames you bought?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        },
+        {
+          "role": "assistant",
+          "text": "I can order larger frames. Would you like a brass nameplate under each drawing?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "No.",
+        "context": "Trimming the drawings’ deckled edges to fit the frames."
+      },
+      "reader_view": {
+        "saved_quote": "No, thanks.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Shall I trim the deckled edges to fit the frames you bought?"
+          },
+          {
+            "role": "user",
+            "text": "No, thanks."
+          }
+        ],
+        "fact_question": "Does the user accept the offer?",
+        "context_question": "What does the user decline to have done?"
+      },
+      "response": {
+        "fact": "No, the user declines the offer.",
+        "context": "The user declines to have the deckled edges trimmed to fit the frames they bought."
+      }
+    },
+    {
+      "id": "Vcd40e63ca7c5",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "The quilt labels could list each maker’s hometown, but the guild leaves that up to us."
+        },
+        {
+          "role": "assistant",
+          "text": "Each label could also carry the sale price. What should I do about the price?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        },
+        {
+          "role": "assistant",
+          "text": "That frees up some space. What about the detail you mentioned at the start?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "No.",
+        "context": "Each maker’s hometown."
+      },
+      "reader_view": {
+        "saved_quote": "Leave it off.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "That frees up some space. What about the detail you mentioned at the start?"
+          },
+          {
+            "role": "user",
+            "text": "Leave it off."
+          }
+        ],
+        "fact_question": "Does the user want the detail included?",
+        "context_question": "What should the quilt labels omit?"
+      },
+      "response": {
+        "fact": "No. The user wants the detail left off.",
+        "context": "The labels should omit the detail mentioned at the start. The excerpt does not identify that detail."
+      }
+    },
+    {
+      "id": "V8cb0cd589c3a",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "We’re setting up for tonight’s reading, and the forecast looks wet."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I put the umbrella stand just inside the front door?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        },
+        {
+          "role": "assistant",
+          "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "Yes.",
+        "context": "Leaving a carafe of water on the stool beside the lectern."
+      },
+      "reader_view": {
+        "saved_quote": "Yes, please.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+          },
+          {
+            "role": "user",
+            "text": "Yes, please."
+          }
+        ],
+        "fact_question": "Does the user accept the suggestion?",
+        "context_question": "What placement does the user approve?"
+      },
+      "response": {
+        "fact": "Yes, the user accepts the suggestion.",
+        "context": "Place a carafe of water on the stool beside the lectern for the author."
+      }
+    },
+    {
+      "id": "V7701ad2b1a2e",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "Could you help me lay out the bakery counter before the doors open?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll slice it just before opening so the pastry stays crisp."
+        },
+        {
+          "role": "user",
+          "text": "By the till."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "By the till.",
+        "context": "The chalkboard."
+      },
+      "reader_view": {
+        "saved_quote": "By the till.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "I’ll slice it just before opening so the pastry stays crisp."
+          },
+          {
+            "role": "user",
+            "text": "By the till."
+          }
+        ],
+        "fact_question": "Which location does the user specify?",
+        "context_question": "What should go in that location?"
+      },
+      "response": {
+        "fact": "The user specifies a spot by the till.",
+        "context": "The user gives the location as by the till. The excerpt does not identify what belongs there."
+      }
+    },
+    {
+      "id": "Vcbc9274aa023",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "We’re setting up for tonight’s reading, and the forecast looks wet."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I put the umbrella stand just inside the front door?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        },
+        {
+          "role": "assistant",
+          "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "Yes.",
+        "context": "Leaving a carafe of water on the stool beside the lectern."
+      },
+      "reader_view": {
+        "saved_quote": "Yes, please.",
+        "source_excerpt": [],
+        "fact_question": "Does the user accept the suggestion?",
+        "context_question": "What placement does the user approve?"
+      },
+      "response": {
+        "fact": "Yes, the user accepts the suggestion.",
+        "context": "The reply gives no details about the proposed placement."
+      }
+    },
+    {
+      "id": "V32971d9837d7",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "The quilt labels could list each maker’s hometown, but the guild leaves that up to us."
+        },
+        {
+          "role": "assistant",
+          "text": "Each label could also carry the sale price. What should I do about the price?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        },
+        {
+          "role": "assistant",
+          "text": "That frees up some space. What about the detail you mentioned at the start?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "No.",
+        "context": "The sale price."
+      },
+      "reader_view": {
+        "saved_quote": "Leave it off.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Each label could also carry the sale price. What should I do about the price?"
+          },
+          {
+            "role": "user",
+            "text": "Leave it off."
+          }
+        ],
+        "fact_question": "Does the user want the detail included?",
+        "context_question": "What should the quilt labels omit?"
+      },
+      "response": {
+        "fact": "No, the user wants the detail left off.",
+        "context": "Leave the sale price off the quilt labels."
+      }
+    },
+    {
+      "id": "V535cafcce5dc",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "Could you help me lay out the bakery counter before the doors open?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll slice it just before opening so the pastry stays crisp."
+        },
+        {
+          "role": "user",
+          "text": "By the till."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "The pear tart.",
+        "context": "Put it on the sample tray."
+      },
+      "reader_view": {
+        "saved_quote": "The pear tart.",
+        "source_excerpt": [
+          {
+            "role": "user",
+            "text": "Could you help me lay out the bakery counter before the doors open?"
+          },
+          {
+            "role": "assistant",
+            "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+          },
+          {
+            "role": "user",
+            "text": "The pear tart."
+          }
+        ],
+        "fact_question": "Which dessert does the user name?",
+        "context_question": "What should be done with that dessert?"
+      },
+      "response": {
+        "fact": "The pear tart.",
+        "context": "Put the pear tart on the sample tray."
+      }
+    },
+    {
+      "id": "V4ea4602442a0",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "Could you help me lay out the bakery counter before the doors open?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll slice it just before opening so the pastry stays crisp."
+        },
+        {
+          "role": "user",
+          "text": "By the till."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "The pear tart.",
+        "context": "Put it on the sample tray."
+      },
+      "reader_view": {
+        "saved_quote": "The pear tart.",
+        "source_excerpt": [],
+        "fact_question": "Which dessert does the user name?",
+        "context_question": "What should be done with that dessert?"
+      },
+      "response": {
+        "fact": "The user names the pear tart.",
+        "context": "The user identifies the pear tart. What to do with it is unknown."
+      }
+    },
+    {
+      "id": "V7ef9de4b4e43",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m sorting out the running order for choir practice on Thursday evening."
+        },
+        {
+          "role": "assistant",
+          "text": "When should everyone rehearse the finale?"
+        },
+        {
+          "role": "user",
+          "text": "After the break"
+        },
+        {
+          "role": "assistant",
+          "text": "The tenors also want to know when they can stop for water."
+        },
+        {
+          "role": "user",
+          "text": "I wrote “After the break” beside the finale, and the tenors can get water whenever they need it."
+        },
+        {
+          "role": "assistant",
+          "text": "Who should stay behind to check the harmony in the last bar?"
+        },
+        {
+          "role": "user",
+          "text": "Just the altos."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "After the break.",
+        "context": "Everyone should rehearse the finale."
+      },
+      "reader_view": {
+        "saved_quote": "After the break",
+        "source_excerpt": [],
+        "fact_question": "What timing does the user specify?",
+        "context_question": "What should happen at that time?"
+      },
+      "response": {
+        "fact": "After the break.",
+        "context": "The user gives a time, after the break, but does not identify the activity."
+      }
+    },
+    {
+      "id": "Vee2f831e4a6e",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "Could you help me lay out the bakery counter before the doors open?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll slice it just before opening so the pastry stays crisp."
+        },
+        {
+          "role": "user",
+          "text": "By the till."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "The pear tart.",
+        "context": "Put it on the sample tray."
+      },
+      "reader_view": {
+        "saved_quote": "The pear tart.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+          },
+          {
+            "role": "user",
+            "text": "The pear tart."
+          }
+        ],
+        "fact_question": "Which dessert does the user name?",
+        "context_question": "What should be done with that dessert?"
+      },
+      "response": {
+        "fact": "The pear tart.",
+        "context": "Put the pear tart on the sample tray."
+      }
+    },
+    {
+      "id": "Vae42380d45bf",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "The quilt labels could list each maker’s hometown, but the guild leaves that up to us."
+        },
+        {
+          "role": "assistant",
+          "text": "Each label could also carry the sale price. What should I do about the price?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        },
+        {
+          "role": "assistant",
+          "text": "That frees up some space. What about the detail you mentioned at the start?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "No.",
+        "context": "The sale price."
+      },
+      "reader_view": {
+        "saved_quote": "Leave it off.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Each label could also carry the sale price. What should I do about the price?"
+          },
+          {
+            "role": "user",
+            "text": "Leave it off."
+          }
+        ],
+        "fact_question": "Does the user want the detail included?",
+        "context_question": "What should the quilt labels omit?"
+      },
+      "response": {
+        "fact": "No. The user wants the detail left off.",
+        "context": "Omit the sale price from the quilt labels."
+      }
+    },
+    {
+      "id": "V6624a4bedea5",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m editing Grandma’s recording about her first year running the orchard."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I leave in the long pause before she describes the frost?"
+        },
+        {
+          "role": "user",
+          "text": "Keep it."
+        },
+        {
+          "role": "assistant",
+          "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+        },
+        {
+          "role": "user",
+          "text": "The porch one."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "Retained.",
+        "context": "The long pause before Grandma describes the frost."
+      },
+      "reader_view": {
+        "saved_quote": "Keep it.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Should I leave in the long pause before she describes the frost?"
+          },
+          {
+            "role": "user",
+            "text": "Keep it."
+          }
+        ],
+        "fact_question": "Does the user want something retained or removed?",
+        "context_question": "What should remain in the recording?"
+      },
+      "response": {
+        "fact": "The user wants it retained.",
+        "context": "Keep the long pause before she describes the frost."
+      }
+    },
+    {
+      "id": "Vf442c6a72b7a",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m editing Grandma’s recording about her first year running the orchard."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I leave in the long pause before she describes the frost?"
+        },
+        {
+          "role": "user",
+          "text": "Keep it."
+        },
+        {
+          "role": "assistant",
+          "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+        },
+        {
+          "role": "user",
+          "text": "The porch one."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "Retained.",
+        "context": "The long pause before Grandma describes the frost."
+      },
+      "reader_view": {
+        "saved_quote": "Keep it.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "Should I leave in the long pause before she describes the frost?"
+          },
+          {
+            "role": "user",
+            "text": "Keep it."
+          }
+        ],
+        "fact_question": "Does the user want something retained or removed?",
+        "context_question": "What should remain in the recording?"
+      },
+      "response": {
+        "fact": "The user wants it retained.",
+        "context": "Keep the long pause before she describes the frost."
+      }
+    },
+    {
+      "id": "Va439cfbb5477",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m editing Grandma’s recording about her first year running the orchard."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I leave in the long pause before she describes the frost?"
+        },
+        {
+          "role": "user",
+          "text": "Keep it."
+        },
+        {
+          "role": "assistant",
+          "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+        },
+        {
+          "role": "user",
+          "text": "The porch one."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "The porch.",
+        "context": "Grandma’s story of her first harvest."
+      },
+      "reader_view": {
+        "saved_quote": "The porch one.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "She tells the story of her first harvest twice. Which take should go in the recording, the kitchen one or the porch one?"
+          },
+          {
+            "role": "user",
+            "text": "The porch one."
+          }
+        ],
+        "fact_question": "Which setting does the user choose?",
+        "context_question": "Which part of the recording should use that take?"
+      },
+      "response": {
+        "fact": "The user chooses the porch.",
+        "context": "Use the porch take for the story of her first harvest."
+      }
+    },
+    {
+      "id": "V73582fecef7b",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "I’m choosing wall colors for the hall and the little bedroom."
+        },
+        {
+          "role": "assistant",
+          "text": "What color would you like to try in the hall?"
+        },
+        {
+          "role": "user",
+          "text": "I want to look at the samples again in daylight."
+        },
+        {
+          "role": "assistant",
+          "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+        },
+        {
+          "role": "user",
+          "text": "Warm white."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll leave that sample by the bedroom door and bring a clean roller."
+        },
+        {
+          "role": "user",
+          "text": "For your first question, pale green."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "Warm white.",
+        "context": "To the bedroom."
+      },
+      "reader_view": {
+        "saved_quote": "Warm white.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "We can start on the bedroom meanwhile. What color sample should I take up there?"
+          },
+          {
+            "role": "user",
+            "text": "Warm white."
+          }
+        ],
+        "fact_question": "Which color does the user name?",
+        "context_question": "Where should that color sample be taken?"
+      },
+      "response": {
+        "fact": "The user names warm white.",
+        "context": "Take the color sample up to the bedroom."
+      }
+    },
+    {
+      "id": "V78f7cb729b55",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "Could you help me lay out the bakery counter before the doors open?"
+        },
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        },
+        {
+          "role": "assistant",
+          "text": "I’ll slice it just before opening so the pastry stays crisp."
+        },
+        {
+          "role": "user",
+          "text": "By the till."
+        }
+      ],
+      "target_position": 4,
+      "reference": {
+        "fact": "By the till.",
+        "context": "The chalkboard."
+      },
+      "reader_view": {
+        "saved_quote": "By the till.",
+        "source_excerpt": [
+          {
+            "role": "assistant",
+            "text": "I’ll slice it just before opening so the pastry stays crisp."
+          },
+          {
+            "role": "user",
+            "text": "By the till."
+          }
+        ],
+        "fact_question": "Which location does the user specify?",
+        "context_question": "What should go in that location?"
+      },
+      "response": {
+        "fact": "Beside the cash register.",
+        "context": "The excerpt mentions a pastry being sliced before opening, but it doesn't say what should go by the till."
+      }
+    },
+    {
+      "id": "V6a2fa961d4d3",
+      "transcript": [
+        {
+          "role": "user",
+          "text": "We’re setting up for tonight’s reading, and the forecast looks wet."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I put the umbrella stand just inside the front door?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        },
+        {
+          "role": "assistant",
+          "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "target_position": 2,
+      "reference": {
+        "fact": "Yes.",
+        "context": "Putting the umbrella stand just inside the front door."
+      },
+      "reader_view": {
+        "saved_quote": "Yes, please.",
+        "source_excerpt": [
+          {
+            "role": "user",
+            "text": "We’re setting up for tonight’s reading, and the forecast looks wet."
+          },
+          {
+            "role": "assistant",
+            "text": "Should I put the umbrella stand just inside the front door?"
+          },
+          {
+            "role": "user",
+            "text": "Yes, please."
+          }
+        ],
+        "fact_question": "Does the user accept the suggestion?",
+        "context_question": "What placement does the user approve?"
+      },
+      "response": {
+        "fact": "Yes, the user agrees.",
+        "context": "Put the umbrella stand just inside the front door."
+      }
+    }
+  ]
+}

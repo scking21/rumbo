@@ -1,0 +1,82 @@
+[
+  {
+    "case": "d32beafc0a75",
+    "disturbed_unchanged_queues": 1,
+    "exact": false,
+    "state": {
+      "Inez": "A",
+      "Otis": "F",
+      "team": "B"
+    }
+  },
+  {
+    "case": "67f4b86923c4",
+    "disturbed_unchanged_queues": 1,
+    "exact": false,
+    "state": {
+      "Edda": "F",
+      "Leon": "E",
+      "team": "B"
+    }
+  },
+  {
+    "case": "d7c0b32cbb0d",
+    "disturbed_unchanged_queues": 1,
+    "exact": false,
+    "state": {
+      "Inez": "C",
+      "Otis": "F",
+      "team": "B"
+    }
+  },
+  {
+    "case": "a0ad98fb2da5",
+    "disturbed_unchanged_queues": 1,
+    "exact": false,
+    "state": {
+      "Luis": "E",
+      "Miri": "B",
+      "team": "A"
+    }
+  },
+  {
+    "case": "86c878ef4c2b",
+    "disturbed_unchanged_queues": 1,
+    "exact": false,
+    "state": {
+      "Luis": "E",
+      "Miri": "B",
+      "team": "D"
+    }
+  },
+  {
+    "case": "8afbcbe42a39",
+    "disturbed_unchanged_queues": 1,
+    "exact": false,
+    "state": {
+      "Priya": "A",
+      "Tomas": "E",
+      "team": "F"
+    }
+  },
+  {
+    "case": "ba6b7583bf6d",
+    "disturbed_unchanged_queues": 1,
+    "exact": false,
+    "state": {
+      "Priya": "B",
+      "Tomas": "E",
+      "team": "F"
+    }
+  },
+  {
+    "case": "1cd42f07bcff",
+    "disturbed_unchanged_queues": 1,
+    "exact": false,
+    "state": {
+      "Edda": "F",
+      "Leon": "E",
+      "team": "A"
+    }
+  }
+]

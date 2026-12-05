@@ -1,0 +1,6 @@
+{
+  "695bf4993193": {"set": [["A", "status", "paused"]], "next": "C"},
+  "fb25a2b804a9": {"set": [["B", "due", "2027-05-18"]]},
+  "213009322eff": {"set": [["C", "owner", "Mara"]], "next": "C"},
+  "389cdd1f64d1": {"set": [["A", "status", "replaced"]], "add": [["E", "Jo", "2027-06-18", "2027-06-12", "active"]], "next": "E"}
+}

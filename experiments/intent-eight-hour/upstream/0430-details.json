@@ -1,0 +1,62 @@
+{
+  "observed_utc": "2026-12-02T10:30:12.331768+00:00",
+  "as_of_main": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "merged_prs_at_main": [
+    {
+      "number": 85,
+      "url": "https://github.com/scking21/rumbo/pull/85",
+      "title": "Add a read-only steering receipt audit",
+      "state": "closed",
+      "draft": false,
+      "merged_at": "2026-12-02T09:46:19Z",
+      "merge_sha": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+      "head_sha": "d9bf9458706ab4df3ab3607763582f86161a17a3",
+      "checks": [
+        {
+          "name": "portability-regressions (ubuntu-24.04, 3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/scking21/rumbo/actions/runs/46808232914/job/143211670369"
+        },
+        {
+          "name": "portability-regressions (macos-15, 3.14)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/scking21/rumbo/actions/runs/46808232914/job/143211670105"
+        },
+        {
+          "name": "portability-regressions (ubuntu-24.04, 3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/scking21/rumbo/actions/runs/46808232914/job/143211669984"
+        },
+        {
+          "name": "full-verification",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/scking21/rumbo/actions/runs/46808232914/job/143211669981"
+        },
+        {
+          "name": "portability-regressions (macos-15, 3.12)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/scking21/rumbo/actions/runs/46808232914/job/143211669973"
+        },
+        {
+          "name": "deployment-smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/scking21/rumbo/actions/runs/46808232914/job/143211669939"
+        },
+        {
+          "name": "core-python39",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/scking21/rumbo/actions/runs/46808232914/job/143211669687"
+        }
+      ]
+    }
+  ],
+  "recent_other_prs": [],
+  "latest_releases": []
+}

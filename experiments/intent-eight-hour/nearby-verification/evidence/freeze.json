@@ -1,0 +1,38 @@
+{
+  "eligible_original_paragraphs": {
+    "matched": {
+      "calibration": 121,
+      "test": 488
+    },
+    "sorted": {
+      "calibration": 123,
+      "test": 515
+    }
+  },
+  "eligible_roots": {
+    "matched": {
+      "calibration": 136,
+      "test": 610
+    },
+    "sorted": {
+      "calibration": 139,
+      "test": 639
+    }
+  },
+  "manifest_sha256": "7ad5f1c2a11f1dbcdfdb5a4bdb5ae71ac7aa467fb196aef6b91ccdbf0e60b987",
+  "panel_code_sha256": "07ac9366696338e3a844ae581bda07120ea9c80624df354a14e9f50a7a72f895",
+  "prior_manifest_sha256": "ddfca886657113319f4e215f88c2991877bab82b5b6dff227020de98a87a4210",
+  "root_status": {
+    "matched": {
+      "eligible": 746,
+      "not_one_extra_unit": 32
+    },
+    "sorted": {
+      "eligible": 778
+    }
+  },
+  "source_roots": 778,
+  "tokenizer_sha256": "fb35154b5c214e4235de078bfd0890777e06bce973689112c1d06a9157ed0288",
+  "unique_eligible_inference_inputs": 12409,
+  "utc": "2026-12-02T11:58:47.388+00:00"
+}

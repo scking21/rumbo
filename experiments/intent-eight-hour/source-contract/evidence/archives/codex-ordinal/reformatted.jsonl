@@ -1,0 +1,11 @@
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "session_meta", "payload": {"session_id": "97f11bcc-733d-5984-8579-adeb95b03b16", "id": "97f11bcc-733d-5984-8579-adeb95b03b16", "timestamp": "2025-01-03T12:00:00.000Z", "cwd": ".", "originator": "test_originator", "cli_version": "test_version", "base_instructions": null, "history_mode": "paginated"}, "ordinal": 0}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "I will give you the day for the garden cart."}]}, "ordinal": 1}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "I will give you the day for the garden cart.", "kind": "plain"}, "ordinal": 2}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Saturday."}]}, "ordinal": 3}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "Saturday.", "kind": "plain"}, "ordinal": 4}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "I will give you the day for the library return."}]}, "ordinal": 5}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "I will give you the day for the library return.", "kind": "plain"}, "ordinal": 6}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Saturday."}]}, "ordinal": 7}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "Saturday.", "kind": "plain"}, "ordinal": 8}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Bring the red folder."}]}, "ordinal": 9}
+{"timestamp": "2025-01-03T12:00:00.000Z", "type": "event_msg", "payload": {"type": "user_message", "message": "Bring the red folder.", "kind": "plain"}, "ordinal": 10}

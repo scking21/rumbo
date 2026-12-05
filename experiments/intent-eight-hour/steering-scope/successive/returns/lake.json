@@ -1,0 +1,6 @@
+{
+  "a510a34b7657": {"op":"ask","focus":"team-or-person","question":"Should labeling the swatch cards come first for the room or on Tess’s own list?"},
+  "a0ad98fb2da5": {"op":"apply","set":{"team":"A"}},
+  "170530155150": {"op":"apply","set":{"June":"G"}},
+  "d7c0b32cbb0d": {"op":"apply","set":{"Inez":"C"}}
+}

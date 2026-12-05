@@ -1,0 +1,51 @@
+{
+  "data": {
+    "coqa-dev-v1.0.json": {
+      "bytes": 9090845,
+      "sha256": "dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a",
+      "url": "https://worksheets.codalab.org/rest/bundles/0xe254829ab81946198433c4da847fb485/contents/blob/"
+    },
+    "evaluate-v1.0.py": {
+      "bytes": 10564,
+      "sha256": "d42f70d686abc724a9169947a487f4509087ee69804277cc73950682cb700b4d",
+      "url": "https://raw.githubusercontent.com/stanfordnlp/coqa-baselines/693d05b39dc036a8ad4ef0f00e4e6068aafa9d02/scripts/evaluate-v1.0.py"
+    }
+  },
+  "model": {
+    "config.json": {
+      "bytes": 1532,
+      "sha256": "a405fa336368f00e595e3a3f8f445e0318996f6d277008df11a577425a58e28d",
+      "url": "https://huggingface.co/Xenova/flan-t5-small/resolve/311454e83bc784267fd7eef5940ee854144abbec/config.json"
+    },
+    "decoder_model_quantized.onnx": {
+      "bytes": 58943318,
+      "sha256": "7f090cbd1281a9c896a070b424ceb18df45da6e78d16895a14c72387708db216",
+      "url": "https://huggingface.co/Xenova/flan-t5-small/resolve/311454e83bc784267fd7eef5940ee854144abbec/onnx/decoder_model_quantized.onnx"
+    },
+    "encoder_model_quantized.onnx": {
+      "bytes": 35759127,
+      "sha256": "968ce399b8dcdfd4c36833db51e9f78f327f7272ee9e2777fc2b3c8693208e90",
+      "url": "https://huggingface.co/Xenova/flan-t5-small/resolve/311454e83bc784267fd7eef5940ee854144abbec/onnx/encoder_model_quantized.onnx"
+    },
+    "generation_config.json": {
+      "bytes": 147,
+      "sha256": "6a6163360ca1826ba86f43d38af8d46d960b14a43090b619a5604e0b0bbf896c",
+      "url": "https://huggingface.co/Xenova/flan-t5-small/resolve/311454e83bc784267fd7eef5940ee854144abbec/generation_config.json"
+    },
+    "special_tokens_map.json": {
+      "bytes": 2201,
+      "sha256": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+      "url": "https://huggingface.co/Xenova/flan-t5-small/resolve/311454e83bc784267fd7eef5940ee854144abbec/special_tokens_map.json"
+    },
+    "tokenizer.json": {
+      "bytes": 2422164,
+      "sha256": "d7af4599a1914d04aaf44839418757f40ccca4c78033edeba369484978378335",
+      "url": "https://huggingface.co/Xenova/flan-t5-small/resolve/311454e83bc784267fd7eef5940ee854144abbec/tokenizer.json"
+    },
+    "tokenizer_config.json": {
+      "bytes": 2349,
+      "sha256": "8463612fde6595bf924e405f08192e1c58887e71332db2b9b287052dd3e180e1",
+      "url": "https://huggingface.co/Xenova/flan-t5-small/resolve/311454e83bc784267fd7eef5940ee854144abbec/tokenizer_config.json"
+    }
+  }
+}

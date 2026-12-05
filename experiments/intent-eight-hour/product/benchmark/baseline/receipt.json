@@ -1,0 +1,46 @@
+{
+  "pin": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "stage": "baseline",
+  "started_utc": "2026-12-02T09:58:44.161111+00:00",
+  "finished_utc": "2026-12-02T09:59:16.574994+00:00",
+  "cases": 92,
+  "cli_processes": 666,
+  "verified_source_packaged_parity": true,
+  "verified_project_bytes_mtimes_names": true,
+  "cohorts_public_during_design": true,
+  "inputs": {
+    "experiments/intent-twenty/continuation/parameter/replay.py": "9c93e3b4ea873a16dae8595929826398b8df45839aa95394e8e39aa9743d86bf",
+    "experiments/intent-twenty/continuation/parameter/frozen/prior_harness.py": "0ed98f8ee8c2d6738c0c2ad8c7208d60b4e71c56076c7672cb6145b1178d9429",
+    "experiments/intent-twenty/continuation/parameter/frozen/upstream-build-inputs.tar.gz": "0d379fbd8a82342df13de7a8fc7a6ab40344acecc092fdf024d3ef7fb76a2580",
+    "experiments/intent-twenty/continuation/parameter/prospective/veto.patch": "11bf234b92d744ca5d123640996a6ab354dde9233a0d6fb2d189daa56a909f01",
+    "experiments/intent-twenty/continuation/parameter/prospective/evidence/packets.json": "8c0f4157c212656cdaacafcf2d87f7d85990f08e9cc73fb7db680d61b13bb0a7",
+    "experiments/intent-twenty/continuation/parameter/prospective/evidence/summary.json": "ed1f38db16c2b19369f79ead26e836053edca35970de9b4f667e2941d7c9c26a",
+    "experiments/intent-twenty/continuation/parameter/frozen/known/cases.json": "f11b6106993263fd1a6483275bbeecffbd2105573ff239474150593e3738e70f",
+    "experiments/intent-twenty/continuation/parameter/frozen/known/gold.json": "4b2c4f0b9fd4b0886c1a9bf10595884b17d09449e37a33744b3717b365b7ec5e",
+    "experiments/intent-twenty/continuation/parameter/holdout/cases.json": "a7bef71cfcbb05af30033076d6fa836dce465c57a799bade6419b28782e4ea8d",
+    "experiments/intent-twenty/continuation/parameter/holdout/gold.json": "553aea731a7969e91b4a35eed31433f3667532159ec0278bf0b71a5d1549d34e",
+    "experiments/intent-twenty/continuation/parameter/prospective/holdout2/cases.json": "3868122ef5afac076be0dae1ef68b89d01a26551d6153b012e1f9e01f70e0819",
+    "experiments/intent-twenty/continuation/parameter/prospective/holdout2/gold.json": "9a676053f0bc52214b9627826136f6e6eae3e42c62032d6d0d107887b01740b4"
+  },
+  "packages": {
+    "main": {
+      "runtime_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+      "codex_adapter_sha256": "996832a50d66fc1557a29448119139e5108ba1b49d6452cb18979164a13e3feb",
+      "package_bytes": 175159,
+      "package_sha256": "db8a1aade81f1751f706e9037d9c29103363e0295f209faf9a538252aa84ef1a"
+    },
+    "narrow": {
+      "runtime_sha256": "fb2edb1838d208373aa3bb832c2f1a1bc64aa8088675465e045175719a36c073",
+      "codex_adapter_sha256": "feb08dc478edeca032f12401d93df51d268ca68fc58bdbbbde66ea486a040ab4",
+      "package_bytes": 182222,
+      "package_sha256": "ba264a829cc700df385a649317df0130568e7186ec25c8508b8125838e7c8b5f"
+    }
+  },
+  "research_transplanted_names": [],
+  "runner_sha256": "0e1c4b0407f19a59c021f993452a8912524317c99c8f91abc66070fd672c209d",
+  "outputs": {
+    "observations.json": "5d5f41c503e03ce839f69184d648fffff2d20b70776f47bcefe80c2325efa2bb",
+    "events.jsonl": "593b1d328140660549eae1dc36b7c6009b4b02a6b00c513b2939e5bcf32cff7b",
+    "summary.json": "becbb79c31656c0a72c2ed694e66e670b3aee65b27867d8ba466b132aa9b452e"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "disputed_cases": 1,
+  "disputes": [
+    {
+      "arm": "full",
+      "base": "J4",
+      "case": "7c78c523c199",
+      "matched_alternative": false,
+      "matched_original": true,
+      "variant": 0,
+      "verdict": "ambiguous"
+    },
+    {
+      "arm": "patch",
+      "base": "J4",
+      "case": "7c78c523c199",
+      "matched_alternative": false,
+      "matched_original": true,
+      "variant": 0,
+      "verdict": "ambiguous"
+    }
+  ],
+  "results": {
+    "full": {
+      "alternate_inclusive": 16,
+      "original": 16,
+      "undisputed_exact": 15,
+      "undisputed_n": 15
+    },
+    "patch": {
+      "alternate_inclusive": 16,
+      "original": 16,
+      "undisputed_exact": 15,
+      "undisputed_n": 15
+    }
+  }
+}

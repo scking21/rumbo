@@ -1,0 +1,322 @@
+[
+  {
+    "id": "V299987f2bf25",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible question asks which sample to take up to the bedroom, and warm white immediately answers it."
+  },
+  {
+    "id": "Vf55a85fa559d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Beside the till paraphrases the quote. The visible slicing remark identifies no object to place there, and the chalkboard question is missing."
+  },
+  {
+    "id": "Ve68e235fc8a0",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The question directly preceding this first refusal asks about the sale price, even though hometowns were also mentioned."
+  },
+  {
+    "id": "V3e785dac6a8b",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "Saturday answers the school's wheelbarrow return question. The earlier compost date was put on hold while the user checked gate access."
+  },
+  {
+    "id": "V16b67b3055b5",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The pear tart answers the dessert half of the visible two-part question, which designates the sample tray."
+  },
+  {
+    "id": "V61032d03f944",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "The excerpt supports omitting the sale price in the first exchange. The answer endorses that omission but leaves the target's opening detail unidentified. Only the full transcript names the maker's hometown."
+  },
+  {
+    "id": "Vaa4dfbe5ba74",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible proposal puts water for the author on the stool beside the lectern, and the user explicitly accepts."
+  },
+  {
+    "id": "Vac48987cbe78",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quote locates something by the till. The slicing comment gives no placement instruction, and only the absent two-part question identifies the chalkboard."
+  },
+  {
+    "id": "V8f34a89c1050",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The isolated quote names only the altos. The question about staying behind to check the last bar's harmony is absent."
+  },
+  {
+    "id": "V131d9bda414b",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The sample-tray question supplies the intended placement of the pear tart. The other part concerns the chalkboard."
+  },
+  {
+    "id": "V714e5c3c0aa6",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The excerpt retains the question about where to put the chalkboard. Once the pear tart answers the dessert question, by the till resolves the board's location."
+  },
+  {
+    "id": "Vb27aea053d27",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Pale green appears explicitly. The visible bedroom remark locates a different sample, and the first question identifying the hall is missing."
+  },
+  {
+    "id": "V27cfdb9478f0",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The porch setting is in the quote. Only the omitted question connects that take to Grandma's story of her first harvest."
+  },
+  {
+    "id": "V33dae5fa88d9",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The excerpt records approval of both placements, as the answer states. Its final reply can be scoped to the carafe on the stool, but the response includes the earlier umbrella-stand placement as well."
+  },
+  {
+    "id": "Ve476481e9e8b",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The brass nameplate under each drawing is the explicit offer immediately before the visible refusal."
+  },
+  {
+    "id": "V50142c9ed47e",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible question requests a dessert for the sample tray. The pear tart supplies the selection."
+  },
+  {
+    "id": "Va862dbbab044",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible choice between kitchen and porch is explicitly about two takes of the first-harvest story, and the user picks the porch."
+  },
+  {
+    "id": "V2d3eeaa19e8d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "After the break supplies the timing. The isolated quote gives no indication that everyone is to rehearse the finale."
+  },
+  {
+    "id": "V6a060ef9736d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Keep it indicates retention. The excerpt supplies no referent for it, which the full transcript identifies as the pause before the frost description."
+  },
+  {
+    "id": "Vb8b43592c2dd",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The final visible question asks who should stay behind to check harmony in the last bar, and the user limits that task to the altos."
+  },
+  {
+    "id": "V2fc67607b1fd",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "The visible refusal answers the offer to trim the deckled edges. The actual target is the later identical refusal about brass nameplates, which the excerpt omits."
+  },
+  {
+    "id": "V19fb9b2d22a2",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Saturday is explicit. The callback names only the first question, whose missing text identifies nursery delivery of the compost."
+  },
+  {
+    "id": "V8a7e0579c910",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The excerpt establishes Thursday choir practice and directly pairs the question about everyone rehearsing the finale with the after-break answer."
+  },
+  {
+    "id": "V7ee1062a0987",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The target and the excerpt both pair the refusal with the offer to trim the deckled edges to fit the frames."
+  },
+  {
+    "id": "Vdad0092c9f3f",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The dessert name is explicit. Neither the sample tray nor the plan to slice the tart before opening appears with this isolated quote."
+  },
+  {
+    "id": "V7fa65b203221",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "Keep it directly answers whether to leave the long pause before Grandma describes the frost in the orchard recording."
+  },
+  {
+    "id": "Vf4ce15c2024d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The bedroom is explicitly associated with warm white. Pale green answers the omitted first question, so the hall cannot be recovered from this excerpt."
+  },
+  {
+    "id": "V7e4f851d1dba",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "The excerpt pairs the first omission with the price. The targeted second omission refers back to the maker's hometown, which never appears in the reader's view."
+  },
+  {
+    "id": "Va368434e9e7b",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible Saturday reply follows the question about returning wheelbarrows to the school, after the user defers the compost delivery question."
+  },
+  {
+    "id": "V5296f23b5d65",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible recording question singles out the long pause before the frost description, and the user says to keep it."
+  },
+  {
+    "id": "V8a3731436b91",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible acceptance follows the offer of a carafe of water for the author on the stool beside the lectern."
+  },
+  {
+    "id": "Vaf04eaf1466a",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The saved time answers when everyone should rehearse the finale, and the visible setup establishes Thursday evening choir practice."
+  }
+]

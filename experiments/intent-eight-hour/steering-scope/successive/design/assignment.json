@@ -1,0 +1,82 @@
+{
+  "15463a1c9874": {
+    "base": "V3",
+    "desk_index": 0,
+    "world": 0
+  },
+  "170530155150": {
+    "base": "V3",
+    "desk_index": 1,
+    "world": 1
+  },
+  "1c670406ed76": {
+    "base": "U4",
+    "desk_index": 3,
+    "world": 0
+  },
+  "1cd42f07bcff": {
+    "base": "V2",
+    "desk_index": 3,
+    "world": 0
+  },
+  "2208dccbc3cf": {
+    "base": "V4",
+    "desk_index": 2,
+    "world": 1
+  },
+  "4a9f1aa8cb9f": {
+    "base": "U3",
+    "desk_index": 2,
+    "world": 0
+  },
+  "4fef01102010": {
+    "base": "U3",
+    "desk_index": 3,
+    "world": 1
+  },
+  "67f4b86923c4": {
+    "base": "V2",
+    "desk_index": 0,
+    "world": 1
+  },
+  "86c878ef4c2b": {
+    "base": "U2",
+    "desk_index": 2,
+    "world": 1
+  },
+  "8afbcbe42a39": {
+    "base": "V1",
+    "desk_index": 2,
+    "world": 0
+  },
+  "a0ad98fb2da5": {
+    "base": "U2",
+    "desk_index": 1,
+    "world": 0
+  },
+  "a510a34b7657": {
+    "base": "V4",
+    "desk_index": 1,
+    "world": 0
+  },
+  "ba6b7583bf6d": {
+    "base": "V1",
+    "desk_index": 3,
+    "world": 1
+  },
+  "d32beafc0a75": {
+    "base": "U1",
+    "desk_index": 0,
+    "world": 0
+  },
+  "d7c0b32cbb0d": {
+    "base": "U1",
+    "desk_index": 1,
+    "world": 1
+  },
+  "dc975d37e9b2": {
+    "base": "U4",
+    "desk_index": 0,
+    "world": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "exact_across_before_distinct_rewrite": 0,
+  "exact_within_before_distinct_rewrite": 6,
+  "same_article_across_turn_pairs_before_question_filter": 1171,
+  "similar_across_before_distinct_rewrite": 4,
+  "unique_selected_dialogues": 11,
+  "within_dialogue_turn_pairs_before_question_filter": 6119
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "case": "M01",
+    "arm": "prose",
+    "writer": "W2",
+    "successor": "S1",
+    "writer_id": "N56828",
+    "successor_id": "N13609",
+    "upstream_id": "N47384",
+    "downstream_id": "N58658"
+  },
+  {
+    "case": "M02",
+    "arm": "prose",
+    "writer": "W1",
+    "successor": "S2",
+    "writer_id": "N53361",
+    "successor_id": "N40997",
+    "upstream_id": "N57991",
+    "downstream_id": "N73901"
+  },
+  {
+    "case": "M03",
+    "arm": "prose",
+    "writer": "W1",
+    "successor": "S3",
+    "writer_id": "N92850",
+    "successor_id": "N99604",
+    "upstream_id": "N86945",
+    "downstream_id": "N84089"
+  },
+  {
+    "case": "M04",
+    "arm": "prose",
+    "writer": "W2",
+    "successor": "S4",
+    "writer_id": "N12433",
+    "successor_id": "N64708",
+    "upstream_id": "N38935",
+    "downstream_id": "N31773"
+  },
+  {
+    "case": "M05",
+    "arm": "prose",
+    "writer": "W2",
+    "successor": "S1",
+    "writer_id": "N22181",
+    "successor_id": "N34852",
+    "upstream_id": "N17329",
+    "downstream_id": "N48754"
+  },
+  {
+    "case": "M06",
+    "arm": "prose",
+    "writer": "W1",
+    "successor": "S2",
+    "writer_id": "N73345",
+    "successor_id": "N19421",
+    "upstream_id": "N55476",
+    "downstream_id": "N25349"
+  },
+  {
+    "case": "M07",
+    "arm": "prose",
+    "writer": "W2",
+    "successor": "S3",
+    "writer_id": "N20459",
+    "successor_id": "N67392",
+    "upstream_id": "N84173",
+    "downstream_id": "N89194"
+  },
+  {
+    "case": "M08",
+    "arm": "prose",
+    "writer": "W1",
+    "successor": "S4",
+    "writer_id": "N89185",
+    "successor_id": "N47098",
+    "upstream_id": "N11594",
+    "downstream_id": "N28080"
+  },
+  {
+    "case": "M09",
+    "arm": "prose",
+    "writer": "W1",
+    "successor": "S1",
+    "writer_id": "N23063",
+    "successor_id": "N62350",
+    "upstream_id": "N50577",
+    "downstream_id": "N71864"
+  },
+  {
+    "case": "M10",
+    "arm": "prose",
+    "writer": "W2",
+    "successor": "S2",
+    "writer_id": "N91096",
+    "successor_id": "N11222",
+    "upstream_id": "N31434",
+    "downstream_id": "N13483"
+  },
+  {
+    "case": "M11",
+    "arm": "prose",
+    "writer": "W1",
+    "successor": "S3",
+    "writer_id": "N82434",
+    "successor_id": "N39885",
+    "upstream_id": "N53544",
+    "downstream_id": "N17151"
+  },
+  {
+    "case": "M12",
+    "arm": "prose",
+    "writer": "W2",
+    "successor": "S4",
+    "writer_id": "N27566",
+    "successor_id": "N51817",
+    "upstream_id": "N63789",
+    "downstream_id": "N95330"
+  },
+  {
+    "case": "M01",
+    "arm": "actor_check",
+    "writer": "W4",
+    "successor": "S3",
+    "writer_id": "N66143",
+    "successor_id": "N49445",
+    "upstream_id": "N55324",
+    "downstream_id": "N16557"
+  },
+  {
+    "case": "M02",
+    "arm": "actor_check",
+    "writer": "W3",
+    "successor": "S4",
+    "writer_id": "N41034",
+    "successor_id": "N54001",
+    "upstream_id": "N34508",
+    "downstream_id": "N36550"
+  },
+  {
+    "case": "M03",
+    "arm": "actor_check",
+    "writer": "W3",
+    "successor": "S1",
+    "writer_id": "N33080",
+    "successor_id": "N27286",
+    "upstream_id": "N73600",
+    "downstream_id": "N10593"
+  },
+  {
+    "case": "M04",
+    "arm": "actor_check",
+    "writer": "W4",
+    "successor": "S2",
+    "writer_id": "N40792",
+    "successor_id": "N42366",
+    "upstream_id": "N45216",
+    "downstream_id": "N10893"
+  },
+  {
+    "case": "M05",
+    "arm": "actor_check",
+    "writer": "W4",
+    "successor": "S3",
+    "writer_id": "N19816",
+    "successor_id": "N64821",
+    "upstream_id": "N14491",
+    "downstream_id": "N27710"
+  },
+  {
+    "case": "M06",
+    "arm": "actor_check",
+    "writer": "W3",
+    "successor": "S4",
+    "writer_id": "N60103",
+    "successor_id": "N45635",
+    "upstream_id": "N61107",
+    "downstream_id": "N94612"
+  },
+  {
+    "case": "M07",
+    "arm": "actor_check",
+    "writer": "W4",
+    "successor": "S1",
+    "writer_id": "N41655",
+    "successor_id": "N52897",
+    "upstream_id": "N36967",
+    "downstream_id": "N51723"
+  },
+  {
+    "case": "M08",
+    "arm": "actor_check",
+    "writer": "W3",
+    "successor": "S2",
+    "writer_id": "N26067",
+    "successor_id": "N61496",
+    "upstream_id": "N84256",
+    "downstream_id": "N80630"
+  },
+  {
+    "case": "M09",
+    "arm": "actor_check",
+    "writer": "W3",
+    "successor": "S3",
+    "writer_id": "N93163",
+    "successor_id": "N79490",
+    "upstream_id": "N99734",
+    "downstream_id": "N13404"
+  },
+  {
+    "case": "M10",
+    "arm": "actor_check",
+    "writer": "W4",
+    "successor": "S4",
+    "writer_id": "N77025",
+    "successor_id": "N12890",
+    "upstream_id": "N46736",
+    "downstream_id": "N55394"
+  },
+  {
+    "case": "M11",
+    "arm": "actor_check",
+    "writer": "W3",
+    "successor": "S1",
+    "writer_id": "N70227",
+    "successor_id": "N69525",
+    "upstream_id": "N41497",
+    "downstream_id": "N62947"
+  },
+  {
+    "case": "M12",
+    "arm": "actor_check",
+    "writer": "W4",
+    "successor": "S2",
+    "writer_id": "N32306",
+    "successor_id": "N29521",
+    "upstream_id": "N66406",
+    "downstream_id": "N41107"
+  }
+]

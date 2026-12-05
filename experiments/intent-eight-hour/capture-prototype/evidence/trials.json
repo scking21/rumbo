@@ -1,0 +1,514 @@
+{
+  "rows": [
+    {
+      "expected": "two_distinct_witnesses",
+      "group": "hook",
+      "observed": [
+        [
+          "hook-prompt",
+          "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+          "40000000-0000-4000-8000-000000000001"
+        ],
+        [
+          "hook-prompt",
+          "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+          "40000000-0000-4000-8000-000000000002"
+        ]
+      ],
+      "passed": true,
+      "test": "two_identical_prompts"
+    },
+    {
+      "expected": "same_witness_same_state",
+      "group": "hook",
+      "observed": [
+        "hook-prompt",
+        "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+        "40000000-0000-4000-8000-000000000001"
+      ],
+      "passed": true,
+      "test": "redelivery_same_identity_content"
+    },
+    {
+      "expected": "distinct_witness",
+      "group": "hook",
+      "observed": [
+        "hook-prompt",
+        "299ca90d-823b-5209-a942-9d2021fa9631",
+        "40000000-0000-4000-8000-000000000001"
+      ],
+      "passed": true,
+      "test": "same_prompt_uuid_other_session"
+    },
+    {
+      "expected": "poisoned_including_previous",
+      "group": "hook",
+      "observed": [
+        null,
+        null,
+        {
+          "authority": "source_evidence_only",
+          "binding": "unbound",
+          "display": "no_verified_text"
+        }
+      ],
+      "passed": true,
+      "test": "same_coordinate_changed_text"
+    },
+    {
+      "expected": "abstain",
+      "group": "hook",
+      "observed": null,
+      "passed": true,
+      "test": "missing_prompt_id"
+    },
+    {
+      "expected": "abstain",
+      "group": "hook",
+      "observed": null,
+      "passed": true,
+      "test": "non_uuid_id"
+    },
+    {
+      "expected": "abstain",
+      "group": "hook",
+      "observed": null,
+      "passed": true,
+      "test": "empty_prompt"
+    },
+    {
+      "expected": "abstain",
+      "group": "hook",
+      "observed": null,
+      "passed": true,
+      "test": "stop_has_id_and_transcript"
+    },
+    {
+      "expected": "abstain",
+      "group": "hook",
+      "observed": null,
+      "passed": true,
+      "test": "codex_local_quote_only"
+    },
+    {
+      "expected": "no_witness",
+      "group": "hook",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "no_verified_text"
+      },
+      "passed": true,
+      "test": "unobserved_hook"
+    },
+    {
+      "expected": "hook_witness_only",
+      "group": "hook",
+      "observed": [
+        "hook-prompt",
+        "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+        "40000000-0000-4000-8000-000000000001"
+      ],
+      "passed": true,
+      "test": "missing_transcript_at_submit"
+    },
+    {
+      "expected": "distinct_row_witnesses",
+      "group": "archive",
+      "observed": [
+        [
+          "transcript-row",
+          "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+          "ea8da710-d53c-59f5-8e46-8c14672fe137"
+        ],
+        [
+          "transcript-row",
+          "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+          "5119f0da-0e02-56cc-aa27-3043cac5a019"
+        ]
+      ],
+      "passed": true,
+      "test": "two_identical_rows_external_select"
+    },
+    {
+      "expected": "abstain",
+      "group": "archive",
+      "observed": null,
+      "passed": true,
+      "test": "no_external_row_id"
+    },
+    {
+      "expected": "abstain",
+      "group": "archive",
+      "observed": null,
+      "passed": true,
+      "test": "only_matching_text"
+    },
+    {
+      "expected": "no_automatic_join",
+      "group": "archive",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "no_verified_text"
+      },
+      "passed": true,
+      "test": "coincident_hook_id_and_row_uuid"
+    },
+    {
+      "expected": "abstain_then_recover",
+      "group": "archive",
+      "observed": [
+        null,
+        [
+          "transcript-row",
+          "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+          "ea8da710-d53c-59f5-8e46-8c14672fe137"
+        ]
+      ],
+      "passed": true,
+      "test": "unterminated_tail_then_completed"
+    },
+    {
+      "expected": "abstain",
+      "group": "archive",
+      "observed": null,
+      "passed": true,
+      "test": "malformed_line_anywhere"
+    },
+    {
+      "expected": "abstain_then_recover",
+      "group": "archive",
+      "observed": [
+        null,
+        [
+          "transcript-row",
+          "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+          "ea8da710-d53c-59f5-8e46-8c14672fe137"
+        ]
+      ],
+      "passed": true,
+      "test": "snapshots_differ_then_settle"
+    },
+    {
+      "expected": "same_witness",
+      "group": "archive",
+      "observed": [
+        [
+          "transcript-row",
+          "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+          "ea8da710-d53c-59f5-8e46-8c14672fe137"
+        ],
+        [
+          "transcript-row",
+          "353b01f7-a0c2-5f42-a84c-dd684b6ecf43",
+          "ea8da710-d53c-59f5-8e46-8c14672fe137"
+        ]
+      ],
+      "passed": true,
+      "test": "other_rows_append_or_reserialize"
+    },
+    {
+      "expected": "poisoned_including_previous",
+      "group": "archive",
+      "observed": [
+        null,
+        {
+          "authority": "source_evidence_only",
+          "binding": "unbound",
+          "display": "no_verified_text"
+        }
+      ],
+      "passed": true,
+      "test": "row_envelope_rewritten_same_text"
+    },
+    {
+      "expected": "abstain",
+      "group": "archive",
+      "observed": null,
+      "passed": true,
+      "test": "duplicate_native_row_uuid"
+    },
+    {
+      "expected": "abstain",
+      "group": "archive",
+      "observed": null,
+      "passed": true,
+      "test": "missing_target_and_surviving_twin"
+    },
+    {
+      "expected": "abstain",
+      "group": "archive",
+      "observed": null,
+      "passed": true,
+      "test": "foreign_session_same_row_uuid_and_quote"
+    },
+    {
+      "expected": "abstain_each",
+      "group": "archive",
+      "observed": {
+        "assistant": null,
+        "dialog": null,
+        "meta": null,
+        "queue": null
+      },
+      "passed": true,
+      "test": "other_authority_meta_queue_dialog_assistant"
+    },
+    {
+      "expected": "witness_without_authority",
+      "group": "archive",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "witnessed_exact_text"
+      },
+      "passed": true,
+      "test": "ordinary_missing_origin"
+    },
+    {
+      "expected": "abstain",
+      "group": "archive",
+      "observed": null,
+      "passed": true,
+      "test": "leading_host_block"
+    },
+    {
+      "expected": "abstain",
+      "group": "archive",
+      "observed": null,
+      "passed": true,
+      "test": "rumbo_claude_no_row_uuid"
+    },
+    {
+      "expected": "abstain_each",
+      "group": "archive",
+      "observed": [
+        null,
+        null
+      ],
+      "passed": true,
+      "test": "codex_plain_or_paginated_export"
+    },
+    {
+      "expected": "unbound",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "no_verified_text"
+      },
+      "passed": true,
+      "test": "normal_record_only_even_if_unique"
+    },
+    {
+      "expected": "text_witness_only",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "witnessed_exact_text"
+      },
+      "passed": true,
+      "test": "matching_valid_hook_reference"
+    },
+    {
+      "expected": "text_witness_only",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "witnessed_exact_text"
+      },
+      "passed": true,
+      "test": "matching_valid_row_reference"
+    },
+    {
+      "expected": "text_witness_only",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "witnessed_exact_text"
+      },
+      "passed": true,
+      "test": "same_quote_valid_twin_no_expected_binding"
+    },
+    {
+      "expected": "matches_separately_bound_source",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "matches_separately_bound_source",
+        "display": "witnessed_exact_text"
+      },
+      "passed": true,
+      "test": "separate_correct_creation_binding"
+    },
+    {
+      "expected": "binding_mismatch",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "binding_mismatch",
+        "display": "witnessed_exact_text"
+      },
+      "passed": true,
+      "test": "valid_twin_against_separate_creation_binding"
+    },
+    {
+      "expected": "matches_wrong_external_binding",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "matches_separately_bound_source",
+        "display": "witnessed_exact_text"
+      },
+      "passed": true,
+      "test": "wrong_expected_and_supplied_both_point_to_twin"
+    },
+    {
+      "expected": "binding_mismatch",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "binding_mismatch",
+        "display": "witnessed_exact_text"
+      },
+      "passed": true,
+      "test": "matching_quote_from_foreign_session"
+    },
+    {
+      "expected": "binding_mismatch",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "binding_mismatch",
+        "display": "witnessed_exact_text"
+      },
+      "passed": true,
+      "test": "cross_kind_same_uuid_text"
+    },
+    {
+      "expected": "text_check_fails",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "no_verified_text"
+      },
+      "passed": true,
+      "test": "changed_quote"
+    },
+    {
+      "expected": "unbound",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "no_verified_text"
+      },
+      "passed": true,
+      "test": "authored_record_ref"
+    },
+    {
+      "expected": "text_check_fails",
+      "group": "record",
+      "observed": {
+        "authority": "source_evidence_only",
+        "binding": "unbound",
+        "display": "no_verified_text"
+      },
+      "passed": true,
+      "test": "wrong_key"
+    },
+    {
+      "expected": "no_raw_text_or_full_paths",
+      "group": "record",
+      "observed": {
+        "entry_fields": [
+          "envelope_tag",
+          "text_tag"
+        ],
+        "journal_entries": 6
+      },
+      "passed": true,
+      "test": "journal_storage"
+    },
+    {
+      "expected": "no_authorization",
+      "group": "record",
+      "observed": [
+        {
+          "source_evidence_only": null
+        }
+      ],
+      "passed": true,
+      "test": "all_actions"
+    },
+    {
+      "expected": "no_record_binding",
+      "group": "normal_entry",
+      "observed": [
+        "bd2035e9a58ebab104b44f88ba79b6112683422d26684e01ee1cc23815e1c575",
+        "bd2035e9a58ebab104b44f88ba79b6112683422d26684e01ee1cc23815e1c575"
+      ],
+      "passed": true,
+      "test": "real_configured_submit_with_distinct_prompt_ids"
+    },
+    {
+      "expected": "same_record_and_ledger",
+      "group": "normal_entry",
+      "observed": [
+        {
+          "evaluator_hook_prompt_id": "40000000-0000-4000-8000-000000000001",
+          "evaluator_truth_line": 2,
+          "observed_sha256": "b1d01189d5a530d378c67e23cba60453685a9ad0929cb44fc42958a14de628c3"
+        },
+        {
+          "evaluator_hook_prompt_id": "40000000-0000-4000-8000-000000000002",
+          "evaluator_truth_line": 4,
+          "observed_sha256": "b1d01189d5a530d378c67e23cba60453685a9ad0929cb44fc42958a14de628c3"
+        }
+      ],
+      "passed": true,
+      "test": "real_configured_stop_two_truth_worlds"
+    },
+    {
+      "expected": "no_hook_receipt_or_transcript_input",
+      "group": "normal_entry",
+      "observed": {
+        "check_exit": 0,
+        "transcript_argument_exit": 2
+      },
+      "passed": true,
+      "test": "built_codex_local_helper"
+    }
+  ],
+  "synthetic_journal": {
+    "[\"hook-prompt\",\"299ca90d-823b-5209-a942-9d2021fa9631\",\"40000000-0000-4000-8000-000000000001\"]": {
+      "envelope_tag": "9693ac99dd9b683212c7f4b964f6ab399722155003ccd295989acdbc3e784a5b",
+      "text_tag": "e6c43008e35e72ffb330946a1bac9746741376472da3ed57015829a9b1101148"
+    },
+    "[\"hook-prompt\",\"353b01f7-a0c2-5f42-a84c-dd684b6ecf43\",\"40000000-0000-4000-8000-000000000001\"]": {
+      "envelope_tag": "13b067c5154b0500042ddf316a74461ce0caf82b1eee49531f45353c840d376c",
+      "text_tag": "09b47feca79d67f5e32bd0db01345e53e895cb1c8519d2b1f419a01febbb94ea"
+    },
+    "[\"hook-prompt\",\"353b01f7-a0c2-5f42-a84c-dd684b6ecf43\",\"40000000-0000-4000-8000-000000000002\"]": {
+      "envelope_tag": "a3a306dd42cd052e64634a842e4acef013da113d47339ab8c4cdfc87a72d0421",
+      "text_tag": "ad139b9b5ae1ae95c769f9b73b2645562682dcfb2fd739aab6ec62cc0900563a"
+    },
+    "[\"hook-prompt\",\"353b01f7-a0c2-5f42-a84c-dd684b6ecf43\",\"ea8da710-d53c-59f5-8e46-8c14672fe137\"]": {
+      "envelope_tag": "65ca7dc1cc4d63ef7c63a9d85791ba2ef57843a56edd8188ca1261b3f5999b9d",
+      "text_tag": "b677659723bd1d26f384b950ea4989a0a95a786d27670b4f7f1f56de4171185a"
+    },
+    "[\"transcript-row\",\"353b01f7-a0c2-5f42-a84c-dd684b6ecf43\",\"5119f0da-0e02-56cc-aa27-3043cac5a019\"]": {
+      "envelope_tag": "8e8eddefb38813da28cc46485f44e36e7b19b57ce347b3e37bd716693da3b02f",
+      "text_tag": "4b61ecd11ca4a489264d049634f0384b6ada75fdc4f2d0876336e2c092b4a6ad"
+    },
+    "[\"transcript-row\",\"353b01f7-a0c2-5f42-a84c-dd684b6ecf43\",\"ea8da710-d53c-59f5-8e46-8c14672fe137\"]": {
+      "envelope_tag": "575c8891299b0e373018b384e8bd3be364f2b13a3d8621d20f31ea948972a8ec",
+      "text_tag": "d008304c3486ffaf4fb7f86acfe38207f3a07c8f8460ccc295d21f39af2768bb"
+    }
+  }
+}

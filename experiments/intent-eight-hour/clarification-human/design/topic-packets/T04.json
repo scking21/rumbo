@@ -1,0 +1,49 @@
+{
+  "instruction": "For each separate operator question, name the decision dimension in a brief neutral noun phrase of at most 10 words. Do not repeat candidate values, recommendations, suggested answers, identities or a signal about whether the question is settled. For example, 'delivery timing' names a dimension. If the question is broad, remain broad. Return an array of objects with id and topic.",
+  "items": [
+    {
+      "id": "v80ee3591cb4f",
+      "operator_question": "ok, anything else you would like your restaurant to have?"
+    },
+    {
+      "id": "v1c4c212605b1",
+      "operator_question": "ok, how many people are riding with you?"
+    },
+    {
+      "id": "va293dc354896",
+      "operator_question": "ok, so you are ordering 3 medium gluten free meat lovers pizzas, is that correct?"
+    },
+    {
+      "id": "v070ce085b8df",
+      "operator_question": "ok, which location would you like to pick up from?"
+    },
+    {
+      "id": "v36c14baf4e4e",
+      "operator_question": "got it, let me find some options for you. i found buckhorn grill and cafeteria 15L, would you like to hear more about each option?"
+    },
+    {
+      "id": "v9a0e48a52a9f",
+      "operator_question": "so you said 3 medium hawaiian pizzas with gluten free crust. did i get that right?"
+    },
+    {
+      "id": "v341150148f75",
+      "operator_question": "Great, and did you have any particular dining preferences?"
+    },
+    {
+      "id": "v301ac0a5c355",
+      "operator_question": "What should I put on the placement request?"
+    },
+    {
+      "id": "v135354ef9748",
+      "operator_question": "Sure, which size would you like?"
+    },
+    {
+      "id": "v21fc890b8f1b",
+      "operator_question": "hi, how can i help you? sure, what city and state are your destinations in?"
+    },
+    {
+      "id": "v928bde0fbefe",
+      "operator_question": "ok, i've placed the order for pick up. I'tll be ready in 15 mins. did you need my assistance with anything else?"
+    }
+  ]
+}

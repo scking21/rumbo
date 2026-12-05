@@ -1,0 +1,42 @@
+[
+  {
+    "id": "V8f06e542376b",
+    "fact": "No, the user declines.",
+    "context": "They decline to have the drawings’ deckled edges trimmed to fit the frames."
+  },
+  {
+    "id": "V8898d05f25a5",
+    "fact": "The user names pale green.",
+    "context": "The bedroom door is where the assistant will leave the sample. The excerpt leaves open where the user wants to try the color."
+  },
+  {
+    "id": "V1b4fd0d87980",
+    "fact": "Yes, the user accepts.",
+    "context": "The user approves both placing the umbrella stand just inside the front door and leaving the water carafe on the stool beside the lectern. The saved words fit either reply."
+  },
+  {
+    "id": "Vcff83765988a",
+    "fact": "The user specifies after the break.",
+    "context": "Everyone should rehearse the finale then."
+  },
+  {
+    "id": "Vcd7a1220cb8e",
+    "fact": "The user names the pear tart.",
+    "context": "Put the pear tart on the sample tray."
+  },
+  {
+    "id": "V22d6a84c42a6",
+    "fact": "The user chooses the porch setting.",
+    "context": "The quote identifies the take, but the recording segment is unspecified."
+  },
+  {
+    "id": "V8da41aeeb6b9",
+    "fact": "No, the user wants the detail omitted.",
+    "context": "The quote gives no indication of which detail to leave off the quilt labels."
+  },
+  {
+    "id": "V2137a1558a4f",
+    "fact": "The user gives Saturday.",
+    "context": "The assistant refers back to an earlier question. Its subject is missing, so the scheduled activity is unclear."
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "AddOneSent.json": {"bytes":1920649,"sha256":"50420ac8d8b7547cd3715347c9a276802bc9466328ba0814adce4c20495e2889","url":"https://worksheets.codalab.org/rest/bundles/0x3ac9349d16ba4e7bb9b5920e3b1af393/contents/blob/"},
+  "AddSent.json": {"bytes":4073864,"sha256":"40e3602aa5195cdacd03904a9c301ceb17ccf730cc32bd3ab998b66b4401e660","url":"https://worksheets.codalab.org/rest/bundles/0xb765680b60c64d088f5daccac08b3905/contents/blob/"},
+  "dev-v1.1.json": {"bytes":4854279,"sha256":"95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9","url":"https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json"}
+}

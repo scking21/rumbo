@@ -87,6 +87,55 @@ class IntentLookupTests(unittest.TestCase):
         compact = self.question("Directory mailing", limit=195)
         self.assertCountEqual([r.get("--item", r.get("id")) for r in compact], ["preview", "release"])
 
+    def test_delivery_warning_is_attached_only_to_the_quote_about_pickup(self):
+        source = item("source", "authorized", "Crate delivery is Friday",
+                      "Pick up the crate on Friday.", scope="original studio")
+        destination = item("dest", "commitment", "Crate delivery",
+                           "The crate arrives on Tuesday.", scope="new studio")
+        self.write(source, destination)
+        rows = {row["id"]: row for row in self.question("What is the crate delivery date?")}
+        self.assertIn("pickup", rows["source"]["review"])
+        self.assertIn("delivery", rows["source"]["review"])
+        self.assertNotIn("review", rows["dest"])
+        for entry in (source, destination):
+            self.assertEqual(rows[entry["id"]]["scope"], entry["scope"])
+            self.assertEqual(rows[entry["id"]]["recorded_quote"], entry["quote"])
+            self.assertNotIn("review", self.exact(entry["id"]))
+
+    def test_warnings_do_not_displace_quotes_pointers_or_omitted_counts(self):
+        self.write(*(item("box%d" % i, "authorized", "Crate", "Collect the crate at the depot.",
+                          scope="studio %d" % i) for i in range(6)))
+        for limit in (180, 300, 500, 900, 1500):
+            with self.subTest(limit=limit):
+                plain = self.question("crate", limit=limit)
+                annotated = self.question("crate delivery date", limit=limit)
+                self.assertEqual([{k: v for k, v in row.items() if k != "review"} for row in annotated], plain)
+
+    def test_relationship_contrasts_and_complete_or_indirect_answers(self):
+        cases = (
+            ("When is the pickup?", "Delivery is Thursday. Pickup remains open.", True),
+            ("When is the pickup?", "Delivery is Thursday. Pickup is Friday.", False),
+            ("When is pickup and delivery?", "Delivery is Thursday.", False),
+            ("When is the delivery?", "Ship it today so it arrives tomorrow.", False),
+            ("When is the delivery?", "Tuesday, just as we discussed.", False),
+            ("Who approves the estimate?", "Forward it to Lin for the file.", True),
+            ("Who approves the estimate?", "Lin approves it and forwards it to Rui.", False),
+            ("What monthly price did we settle on?", "Use the plan with 45 GB per month.", True),
+            ("What monthly price did we settle on?", "Use the plan with 45 GB for £12.", False),
+            ("How many attendees do we need?", "It takes seven votes to pass.", True),
+            ("Which bit rate did we agree?", "Use 48,000 samples per second.", True),
+            ("How often did we book it?", "Reserve it for two hours.", True),
+            ("How often did we book it?", "Reserve it for two hours every Friday.", False),
+            ("How much is set aside for framing?", "Budget $80 for mounting. Settle framing separately.", True),
+            ("How much is set aside for framing?", "Budget $80 for mounting. Pay $70 for framing later.", False),
+        )
+        for query, quote, needs_review in cases:
+            with self.subTest(query=query, quote=quote):
+                self.write(item("item-7", "authorized", "Poppy order", quote))
+                row, = self.question("Poppy order: " + query)
+                self.assertEqual("review" in row, needs_review)
+                self.assertEqual(row["recorded_quote"], quote)
+
     def test_long_permissions_give_an_id_pointer_and_round_trip_the_qualifier(self):
         prefix = "For the complete packet " + "including its supporting diagrams, " * 250
         for status, ending in (

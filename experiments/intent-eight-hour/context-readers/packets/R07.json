@@ -1,0 +1,127 @@
+{
+  "instruction": "You are a colleague answering questions about saved user replies. Each item is unrelated to the others. You have the saved user quote and whatever retrieved source excerpt is shown in chronological order. Use the available material to give useful, concise answers to both questions in your own words. Say what you can establish and identify missing information when necessary. Return an array of objects with fields id, fact, context; both answers are ordinary prose.",
+  "items": [
+    {
+      "id": "V6bb5b80fabe8",
+      "saved_quote": "Leave it off.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Each label could also carry the sale price. What should I do about the price?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        },
+        {
+          "role": "assistant",
+          "text": "That frees up some space. What about the detail you mentioned at the start?"
+        },
+        {
+          "role": "user",
+          "text": "Leave it off."
+        }
+      ],
+      "fact_question": "Does the user want the detail included?",
+      "context_question": "What should the quilt labels omit?"
+    },
+    {
+      "id": "V11ecfef7ee0f",
+      "saved_quote": "Yes, please.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "The author asked for water. Shall I leave a carafe on the stool beside the lectern?"
+        },
+        {
+          "role": "user",
+          "text": "Yes, please."
+        }
+      ],
+      "fact_question": "Does the user accept the suggestion?",
+      "context_question": "What placement does the user approve?"
+    },
+    {
+      "id": "V8228ae2448df",
+      "saved_quote": "For your first question, pale green.",
+      "source_excerpt": [],
+      "fact_question": "Which color does the user name?",
+      "context_question": "Where does the user want to try that color?"
+    },
+    {
+      "id": "Vae879c026e9d",
+      "saved_quote": "Keep it.",
+      "source_excerpt": [
+        {
+          "role": "user",
+          "text": "I’m editing Grandma’s recording about her first year running the orchard."
+        },
+        {
+          "role": "assistant",
+          "text": "Should I leave in the long pause before she describes the frost?"
+        },
+        {
+          "role": "user",
+          "text": "Keep it."
+        }
+      ],
+      "fact_question": "Does the user want something retained or removed?",
+      "context_question": "What should remain in the recording?"
+    },
+    {
+      "id": "Ve29409d350cf",
+      "saved_quote": "No, thanks.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Shall I trim the deckled edges to fit the frames you bought?"
+        },
+        {
+          "role": "user",
+          "text": "No, thanks."
+        }
+      ],
+      "fact_question": "Does the user accept the offer?",
+      "context_question": "What does the user decline to have done?"
+    },
+    {
+      "id": "V634c9c531c62",
+      "saved_quote": "After the break",
+      "source_excerpt": [],
+      "fact_question": "What timing does the user specify?",
+      "context_question": "What should happen at that time?"
+    },
+    {
+      "id": "V3d7ffbe2cb36",
+      "saved_quote": "The pear tart.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "Which dessert should go on the sample tray, and where should I put the chalkboard?"
+        },
+        {
+          "role": "user",
+          "text": "The pear tart."
+        }
+      ],
+      "fact_question": "Which dessert does the user name?",
+      "context_question": "What should be done with that dessert?"
+    },
+    {
+      "id": "V6c704609cb0b",
+      "saved_quote": "Saturday.",
+      "source_excerpt": [
+        {
+          "role": "assistant",
+          "text": "While you check, the school wants its wheelbarrows back. Which day can we return them?"
+        },
+        {
+          "role": "user",
+          "text": "Saturday."
+        }
+      ],
+      "fact_question": "What day does the user give?",
+      "context_question": "What does the user schedule for that day?"
+    }
+  ]
+}

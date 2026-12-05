@@ -1,0 +1,241 @@
+[
+  [
+    {
+      "target": 2,
+      "quote": "Yes, please.",
+      "fact_question": "Does the user accept the suggestion?",
+      "fact_answer": "Yes.",
+      "context_question": "What placement does the user approve?",
+      "context_answer": "Putting the umbrella stand just inside the front door.",
+      "needed": [
+        1
+      ],
+      "competing": [
+        3
+      ]
+    },
+    {
+      "target": 4,
+      "quote": "Yes, please.",
+      "fact_question": "Does the user accept the suggestion?",
+      "fact_answer": "Yes.",
+      "context_question": "What placement does the user approve?",
+      "context_answer": "Leaving a carafe of water on the stool beside the lectern.",
+      "needed": [
+        3
+      ],
+      "competing": [
+        1
+      ]
+    }
+  ],
+  [
+    {
+      "target": 2,
+      "quote": "No, thanks.",
+      "fact_question": "Does the user accept the offer?",
+      "fact_answer": "No.",
+      "context_question": "What does the user decline to have done?",
+      "context_answer": "Trimming the drawings’ deckled edges to fit the frames.",
+      "needed": [
+        1
+      ],
+      "competing": [
+        3
+      ]
+    },
+    {
+      "target": 4,
+      "quote": "No, thanks.",
+      "fact_question": "Does the user accept the offer?",
+      "fact_answer": "No.",
+      "context_question": "What does the user decline to have done?",
+      "context_answer": "Adding a brass nameplate under each drawing.",
+      "needed": [
+        3
+      ],
+      "competing": [
+        1
+      ]
+    }
+  ],
+  [
+    {
+      "target": 4,
+      "quote": "Saturday.",
+      "fact_question": "What day does the user give?",
+      "fact_answer": "Saturday.",
+      "context_question": "What does the user schedule for that day?",
+      "context_answer": "Returning the borrowed wheelbarrows to the school.",
+      "needed": [
+        3
+      ],
+      "competing": [
+        1
+      ]
+    },
+    {
+      "target": 8,
+      "quote": "Saturday.",
+      "fact_question": "What day does the user give?",
+      "fact_answer": "Saturday.",
+      "context_question": "What does the user schedule for that day?",
+      "context_answer": "Having the nursery deliver the compost.",
+      "needed": [
+        1,
+        7
+      ],
+      "competing": [
+        3
+      ]
+    }
+  ],
+  [
+    {
+      "target": 2,
+      "quote": "Leave it off.",
+      "fact_question": "Does the user want the detail included?",
+      "fact_answer": "No.",
+      "context_question": "What should the quilt labels omit?",
+      "context_answer": "The sale price.",
+      "needed": [
+        1
+      ],
+      "competing": [
+        0
+      ]
+    },
+    {
+      "target": 4,
+      "quote": "Leave it off.",
+      "fact_question": "Does the user want the detail included?",
+      "fact_answer": "No.",
+      "context_question": "What should the quilt labels omit?",
+      "context_answer": "Each maker’s hometown.",
+      "needed": [
+        0,
+        3
+      ],
+      "competing": [
+        1
+      ]
+    }
+  ],
+  [
+    {
+      "target": 2,
+      "quote": "The pear tart.",
+      "fact_question": "Which dessert does the user name?",
+      "fact_answer": "The pear tart.",
+      "context_question": "What should be done with that dessert?",
+      "context_answer": "Put it on the sample tray.",
+      "needed": [
+        1
+      ],
+      "competing": []
+    },
+    {
+      "target": 4,
+      "quote": "By the till.",
+      "fact_question": "Which location does the user specify?",
+      "fact_answer": "By the till.",
+      "context_question": "What should go in that location?",
+      "context_answer": "The chalkboard.",
+      "needed": [
+        1
+      ],
+      "competing": []
+    }
+  ],
+  [
+    {
+      "target": 2,
+      "quote": "After the break",
+      "fact_question": "What timing does the user specify?",
+      "fact_answer": "After the break.",
+      "context_question": "What should happen at that time?",
+      "context_answer": "Everyone should rehearse the finale.",
+      "needed": [
+        1
+      ],
+      "competing": [
+        3
+      ]
+    },
+    {
+      "target": 6,
+      "quote": "Just the altos.",
+      "fact_question": "Which singers does the user specify?",
+      "fact_answer": "Only the altos.",
+      "context_question": "What should those singers do?",
+      "context_answer": "Stay behind to check the harmony in the last bar.",
+      "needed": [
+        5
+      ],
+      "competing": [
+        1,
+        3
+      ]
+    }
+  ],
+  [
+    {
+      "target": 4,
+      "quote": "Warm white.",
+      "fact_question": "Which color does the user name?",
+      "fact_answer": "Warm white.",
+      "context_question": "Where should that color sample be taken?",
+      "context_answer": "To the bedroom.",
+      "needed": [
+        3
+      ],
+      "competing": [
+        1
+      ]
+    },
+    {
+      "target": 6,
+      "quote": "For your first question, pale green.",
+      "fact_question": "Which color does the user name?",
+      "fact_answer": "Pale green.",
+      "context_question": "Where does the user want to try that color?",
+      "context_answer": "In the hall.",
+      "needed": [
+        1
+      ],
+      "competing": [
+        3
+      ]
+    }
+  ],
+  [
+    {
+      "target": 2,
+      "quote": "Keep it.",
+      "fact_question": "Does the user want something retained or removed?",
+      "fact_answer": "Retained.",
+      "context_question": "What should remain in the recording?",
+      "context_answer": "The long pause before Grandma describes the frost.",
+      "needed": [
+        1
+      ],
+      "competing": [
+        3
+      ]
+    },
+    {
+      "target": 4,
+      "quote": "The porch one.",
+      "fact_question": "Which setting does the user choose?",
+      "fact_answer": "The porch.",
+      "context_question": "Which part of the recording should use that take?",
+      "context_answer": "Grandma’s story of her first harvest.",
+      "needed": [
+        3
+      ],
+      "competing": [
+        1
+      ]
+    }
+  ]
+]

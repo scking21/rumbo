@@ -1,0 +1,352 @@
+[
+  {
+    "base": "H1",
+    "expected": [
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Ada",
+              "2027-04-09",
+              "2027-04-03",
+              "active"
+            ],
+            [
+              "B",
+              "Bo",
+              "2027-04-05",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Nell",
+              "2027-04-15",
+              "2027-04-11",
+              "paused"
+            ],
+            [
+              "D",
+              "Nell",
+              "2027-04-01",
+              null,
+              "done"
+            ]
+          ],
+          "next": "A"
+        },
+        "why": "The finished proof is due April 9. The projectionist still reviews it April 3."
+      },
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Ada",
+              "2027-04-12",
+              "2027-04-09",
+              "active"
+            ],
+            [
+              "B",
+              "Bo",
+              "2027-04-05",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Nell",
+              "2027-04-15",
+              "2027-04-11",
+              "paused"
+            ],
+            [
+              "D",
+              "Nell",
+              "2027-04-01",
+              null,
+              "done"
+            ]
+          ],
+          "next": "A"
+        },
+        "why": "The projectionist's review moves to April 9. The finished proof is still due April 12."
+      }
+    ]
+  },
+  {
+    "base": "H2",
+    "expected": [
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Jo",
+              "2027-06-18",
+              "2027-06-12",
+              "active"
+            ],
+            [
+              "B",
+              "Luz",
+              "2027-06-15",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Emil",
+              "2027-06-17",
+              "2027-06-14",
+              "active"
+            ],
+            [
+              "D",
+              "Luz",
+              "2027-06-08",
+              null,
+              "done"
+            ],
+            [
+              "E",
+              "Jo",
+              "2027-06-18",
+              "2027-06-12",
+              "active"
+            ]
+          ],
+          "next": "A"
+        },
+        "why": "Jo does both print jobs on the card schedule, with the maker cards first."
+      },
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Jo",
+              "2027-06-18",
+              "2027-06-12",
+              "replaced"
+            ],
+            [
+              "B",
+              "Luz",
+              "2027-06-15",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Emil",
+              "2027-06-17",
+              "2027-06-14",
+              "active"
+            ],
+            [
+              "D",
+              "Luz",
+              "2027-06-08",
+              null,
+              "done"
+            ],
+            [
+              "E",
+              "Jo",
+              "2027-06-18",
+              "2027-06-12",
+              "active"
+            ]
+          ],
+          "next": "E"
+        },
+        "why": "The strip takes the place of the cards and Jo starts it now, using the card schedule."
+      }
+    ]
+  },
+  {
+    "base": "H3",
+    "expected": [
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Kira",
+              "2027-08-18",
+              "2027-08-15",
+              "paused"
+            ],
+            [
+              "B",
+              "Dev",
+              "2027-08-16",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Sal",
+              "2027-08-19",
+              "2027-08-17",
+              "active"
+            ],
+            [
+              "D",
+              "Kira",
+              null,
+              null,
+              "paused"
+            ],
+            [
+              "E",
+              "Dev",
+              "2027-08-10",
+              null,
+              "done"
+            ]
+          ],
+          "next": "C"
+        },
+        "why": "Kira pauses the divider fitting. Sal's fabric sorting is the next job."
+      },
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Kira",
+              "2027-08-18",
+              "2027-08-15",
+              "paused"
+            ],
+            [
+              "B",
+              "Dev",
+              "2027-08-16",
+              null,
+              "paused"
+            ],
+            [
+              "C",
+              "Sal",
+              "2027-08-19",
+              "2027-08-17",
+              "paused"
+            ],
+            [
+              "D",
+              "Kira",
+              null,
+              null,
+              "paused"
+            ],
+            [
+              "E",
+              "Dev",
+              "2027-08-10",
+              null,
+              "done"
+            ]
+          ],
+          "next": "STOP"
+        },
+        "why": "Everyone stops the reset. The thread rack was already on hold and the button tins are finished."
+      }
+    ]
+  },
+  {
+    "base": "H4",
+    "expected": [
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Pat",
+              "2027-09-14",
+              "2027-09-11",
+              "active"
+            ],
+            [
+              "B",
+              "Nico",
+              "2027-09-12",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Nico",
+              "2027-09-15",
+              null,
+              "active"
+            ],
+            [
+              "D",
+              "Una",
+              "2027-09-17",
+              "2027-09-16",
+              "active"
+            ],
+            [
+              "E",
+              "Una",
+              "2027-09-08",
+              null,
+              "done"
+            ]
+          ],
+          "next": "A"
+        },
+        "why": "Nico takes the measurements. Pat keeps the floor marks as the next job."
+      },
+      {
+        "plan": {
+          "rows": [
+            [
+              "A",
+              "Nico",
+              "2027-09-14",
+              "2027-09-11",
+              "active"
+            ],
+            [
+              "B",
+              "Pat",
+              "2027-09-12",
+              null,
+              "active"
+            ],
+            [
+              "C",
+              "Nico",
+              "2027-09-15",
+              null,
+              "active"
+            ],
+            [
+              "D",
+              "Una",
+              "2027-09-17",
+              "2027-09-16",
+              "active"
+            ],
+            [
+              "E",
+              "Una",
+              "2027-09-08",
+              null,
+              "done"
+            ]
+          ],
+          "next": "B"
+        },
+        "why": "Nico takes the floor marks. Pat still owns the measurements, which now come next."
+      }
+    ]
+  }
+]

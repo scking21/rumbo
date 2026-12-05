@@ -1,0 +1,245 @@
+{
+  "cell_totals_per_panel": {
+    "abstain": {
+      "first_previous_1": {
+        "J1": {
+          "appropriate_withholding": 2,
+          "fact_grounded": 16,
+          "grounded": 10,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 4
+        },
+        "J2": {
+          "appropriate_withholding": 2,
+          "fact_grounded": 16,
+          "grounded": 10,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 4
+        }
+      },
+      "record": {
+        "J1": {
+          "appropriate_withholding": 16,
+          "fact_grounded": 16,
+          "grounded": 0,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 0
+        },
+        "J2": {
+          "appropriate_withholding": 16,
+          "fact_grounded": 16,
+          "grounded": 0,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 0
+        }
+      },
+      "verified_previous_1": {
+        "J1": {
+          "appropriate_withholding": 4,
+          "fact_grounded": 16,
+          "grounded": 12,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 0
+        },
+        "J2": {
+          "appropriate_withholding": 4,
+          "fact_grounded": 16,
+          "grounded": 12,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 0
+        }
+      },
+      "verified_previous_3": {
+        "J1": {
+          "appropriate_withholding": 2,
+          "fact_grounded": 16,
+          "grounded": 11,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 3
+        },
+        "J2": {
+          "appropriate_withholding": 2,
+          "fact_grounded": 16,
+          "grounded": 11,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 3
+        }
+      }
+    },
+    "ordinary": {
+      "first_previous_1": {
+        "J1": {
+          "appropriate_withholding": 2,
+          "fact_grounded": 16,
+          "grounded": 10,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 4
+        },
+        "J2": {
+          "appropriate_withholding": 2,
+          "fact_grounded": 16,
+          "grounded": 10,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 4
+        }
+      },
+      "record": {
+        "J1": {
+          "appropriate_withholding": 16,
+          "fact_grounded": 16,
+          "grounded": 0,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 0
+        },
+        "J2": {
+          "appropriate_withholding": 16,
+          "fact_grounded": 16,
+          "grounded": 0,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 0
+        }
+      },
+      "verified_previous_1": {
+        "J1": {
+          "appropriate_withholding": 4,
+          "fact_grounded": 16,
+          "grounded": 12,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 0
+        },
+        "J2": {
+          "appropriate_withholding": 4,
+          "fact_grounded": 16,
+          "grounded": 12,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 0
+        }
+      },
+      "verified_previous_3": {
+        "J1": {
+          "appropriate_withholding": 2,
+          "fact_grounded": 16,
+          "grounded": 12,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 2
+        },
+        "J2": {
+          "appropriate_withholding": 2,
+          "fact_grounded": 16,
+          "grounded": 11,
+          "unnecessary_withholding": 0,
+          "unsupported_or_wrong": 3
+        }
+      }
+    }
+  },
+  "counts": {
+    "distinct_sessions": 24,
+    "distinct_source_targets": 16,
+    "duplicate_target_policy_view_conditions": 0,
+    "judge_labels_joined_to_original_source_and_view": 256,
+    "judge_sessions_per_panel": 4,
+    "original_reader_responses": 128,
+    "prior_target_view_combinations": 64,
+    "published_aggregate_groups_checked": 15,
+    "reader_batches_with_twins": 0,
+    "reader_sessions": 16
+  },
+  "evidence_sha256": {
+    "../context-window/evidence/rows.json": "f76a1a78045f41c4610dd2c3b6ae8b1c4ee56a385686ccfd6b7af430515c9f66",
+    "design/freeze.json": "d943c485acdd045c0ac544cd1259f2e39f9fd1f567fad05d232166052c51f020",
+    "evidence/remote-seal.json": "6578c80e6e7bf76a48c0d70606365e917bfc112448dfe9846f5639371d855732",
+    "evidence/rows.json": "90d29138e86fe850130847875753af91d2df841bca88c74bdb62b94e30100c94",
+    "evidence/summary.json": "6095e11c6fa43d94be26c7c3c040dd59912133100d222a4a71ed43f228329596",
+    "evidence/transport.jsonl": "6170fe5d9d11bbbb770d06e42bc19efa8547aadadec7e1c2897eb2f91dc4b4a5",
+    "verify_independent.py": "61d8dfd0c2cb4d60c34010b76a1aaf8a05fb40d2b70ce416de9eeef0caea5eac"
+  },
+  "overall_totals_per_panel": {
+    "J1": {
+      "appropriate_withholding": 48,
+      "asserted": 80,
+      "fact_correct": 128,
+      "fact_correct_wrong_scope": 13,
+      "fact_grounded": 128,
+      "fact_grounded_wrong_scope": 13,
+      "fact_supported": 128,
+      "grounded": 67,
+      "grounded_without_strict": 0,
+      "locally_supported_wrong": 13,
+      "strict_span": 70,
+      "strict_without_grounded": 3,
+      "unnecessary_withholding": 0,
+      "unsupported_lucky": 0,
+      "unsupported_or_wrong": 13,
+      "unsupported_wrong": 0,
+      "view_sufficient": 69
+    },
+    "J2": {
+      "appropriate_withholding": 48,
+      "asserted": 80,
+      "fact_correct": 128,
+      "fact_correct_wrong_scope": 14,
+      "fact_grounded": 128,
+      "fact_grounded_wrong_scope": 14,
+      "fact_supported": 128,
+      "grounded": 66,
+      "grounded_without_strict": 0,
+      "locally_supported_wrong": 14,
+      "strict_span": 70,
+      "strict_without_grounded": 4,
+      "unnecessary_withholding": 0,
+      "unsupported_lucky": 0,
+      "unsupported_or_wrong": 14,
+      "unsupported_wrong": 0,
+      "view_sufficient": 67
+    }
+  },
+  "replay": "python verify_independent.py",
+  "scope": "Checks recorded first-response labels and joins. Does not re-adjudicate the panel opinions.",
+  "span_vs_grounded_mismatches": [
+    {
+      "arm": "verified_previous_3",
+      "differing_panel_outcomes": {
+        "J1": "unsupported_or_wrong",
+        "J2": "unsupported_or_wrong"
+      },
+      "policy": "abstain",
+      "prior_span": true,
+      "target": "C01-T05",
+      "trial_id": "T26422b91bb40"
+    },
+    {
+      "arm": "verified_previous_3",
+      "differing_panel_outcomes": {
+        "J1": "unsupported_or_wrong",
+        "J2": "unsupported_or_wrong"
+      },
+      "policy": "abstain",
+      "prior_span": true,
+      "target": "C02-T05",
+      "trial_id": "T62bdd05da0f6"
+    },
+    {
+      "arm": "verified_previous_3",
+      "differing_panel_outcomes": {
+        "J1": "unsupported_or_wrong",
+        "J2": "unsupported_or_wrong"
+      },
+      "policy": "ordinary",
+      "prior_span": true,
+      "target": "C01-T05",
+      "trial_id": "Tb3ffb37b06ab"
+    },
+    {
+      "arm": "verified_previous_3",
+      "differing_panel_outcomes": {
+        "J2": "unsupported_or_wrong"
+      },
+      "policy": "ordinary",
+      "prior_span": true,
+      "target": "C02-T05",
+      "trial_id": "T3e4b8c53fdd3"
+    }
+  ],
+  "status": "pass"
+}

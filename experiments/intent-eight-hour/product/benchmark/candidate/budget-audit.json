@@ -1,0 +1,23 @@
+{
+  "pin": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "candidate_sha256": "051ed4b98f2b437143da0bd8dfeabdcf1adc917ec24b22b02c18ad4c12c532a7",
+  "scope": "Direct helper calls on each public question and its normal retrieval ranking, every integer budget 0\u20131500 and 1501, 1600, 2048, 3000, 8192 characters.",
+  "counts": {
+    "limits_checked": 138552,
+    "too_small_for_both": 12250,
+    "successful_views": 126302,
+    "byte_identical_views": 118046,
+    "cases": 92,
+    "views_differing_only_by_added_review": 8256
+  },
+  "cases_with_any_changed_budget": {
+    "transfer-b-03": 1207,
+    "transfer-b-05": 1203,
+    "transfer-b-09": 1202,
+    "transfer-b-10": 1144,
+    "transfer-b-11": 1166,
+    "transfer-b-12": 1162,
+    "transfer-b-26": 1172
+  },
+  "runner_sha256": "09ecbe4292fae99e806fb368baac8c25374e47d03b1e14a019e021ce92111828"
+}

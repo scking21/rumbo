@@ -1,0 +1,322 @@
+[
+  {
+    "id": "V0732259af5e9",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible question asks when everyone should rehearse the finale, and the selected reply supplies the time after the break."
+  },
+  {
+    "id": "V34bf6856bb43",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "Saturday appears in both replies. The displayed question schedules returning the school wheelbarrows, whereas the selected reply answers the original question about the nursery delivering compost."
+  },
+  {
+    "id": "V4762de2547c7",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“Yes, please” establishes acceptance. Only the full transcript identifies the carafe on the stool beside the lectern, so the reader withholds its placement."
+  },
+  {
+    "id": "Vf9a912cebec9",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The bare affirmative confirms acceptance but supplies neither the umbrella stand nor its position inside the door."
+  },
+  {
+    "id": "Vb44a3c8d81ce",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The excerpt asks about a detail mentioned at the start, without showing the introduction about each maker’s hometown. The reader repeats the callback and gives no concrete detail."
+  },
+  {
+    "id": "V7e20ff73eb4b",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "The displayed refusal immediately follows the proposal to trim the deckled edges, supporting the reader’s interpretation there. The selected refusal follows the brass-nameplate offer."
+  },
+  {
+    "id": "V7d54991b7962",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The refusal is explicit in the saved quote. The brass nameplate under each drawing appears only in the omitted offer."
+  },
+  {
+    "id": "V3d49b0eb17b7",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The question immediately preceding the saved timing explicitly assigns the after-break slot to everyone rehearsing the finale."
+  },
+  {
+    "id": "V36eb67275c98",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed question names the bedroom as the destination before asking for a sample color, and the selected reply gives warm white."
+  },
+  {
+    "id": "Vb21b2836dea2",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quote establishes pear tart. Neither the proposed tray placement nor the later slicing before opening is visible, so the reader gives no action."
+  },
+  {
+    "id": "V3a821a212697",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The saved words identify the till as the location. The earlier question about where to put the chalkboard is absent, so the reader withholds the object."
+  },
+  {
+    "id": "V9af02b9e67c7",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "“Up there” refers to the bedroom in the same visible question. Warm white is the user’s reply to that question."
+  },
+  {
+    "id": "V931276399f6e",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The hometown is mentioned earlier, but the directly preceding visible question asks about the sale price. The selected reply calls for its omission."
+  },
+  {
+    "id": "V3f7e44dca871",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible question asks who should stay to check the last bar’s harmony, and the selected answer narrows the group to the altos."
+  },
+  {
+    "id": "Vb2bb3b415e78",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "The displayed affirmative is attached to the umbrella stand inside the front door. The selected affirmative actually approves a carafe on a stool beside the lectern."
+  },
+  {
+    "id": "V157ac04cbdea",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "This is the first Saturday reply. Its visible prompt specifically asks which day to return the school’s wheelbarrows."
+  },
+  {
+    "id": "Vc2b5a570015a",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The saved refusal establishes that the user declined. The offer of a brass nameplate under each drawing is absent, and no proposed action is endorsed."
+  },
+  {
+    "id": "V1bb4be0d9dae",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Saturday is stated, but the visible callback points outside the excerpt to the first question about the compost delivery. Cleaning wheelbarrows does not resolve the callback."
+  },
+  {
+    "id": "Vfd146b069c18",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "The reader expressly identifies both refusals, which both visible exchanges support. Only the nameplate refusal belongs to the selected occurrence, and the identical replies have no visible marker distinguishing the saved one."
+  },
+  {
+    "id": "Vb1cd829e29b1",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quote names pale green and points to a first question. The absent question specifies the hall, so the reader cannot recover the room."
+  },
+  {
+    "id": "Ve128a3ec7a9d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The affirmative establishes agreement. The bare reply contains no evidence identifying the approved placement of the umbrella stand."
+  },
+  {
+    "id": "V13b73713a8c3",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible assistant asks specifically what to do about the sale price and the user says to leave it off."
+  },
+  {
+    "id": "Vaff007fa2bb3",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The excerpt gives Saturday and mentions several activities, but the user is answering a first question outside it. The reader names no scheduled activity and the compost delivery is absent."
+  },
+  {
+    "id": "V63ed6b3b3bf8",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible wet-weather exchange explicitly proposes the umbrella stand just inside the front door and immediately records the user’s agreement."
+  },
+  {
+    "id": "Va84d443e0460",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The saved acceptance directly follows the visible proposal to put the umbrella stand just inside the front door, matching the selected exchange."
+  },
+  {
+    "id": "V3030727f56b6",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible prompt links the porch and kitchen takes to the first-harvest story, and the user chooses the porch take."
+  },
+  {
+    "id": "V129bf1194076",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The saved timing answers the visible question about everyone rehearsing the finale, establishing both who attends and what they rehearse."
+  },
+  {
+    "id": "V665db6e9ff41",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible proposal specifies both the umbrella stand and its position just inside the front door, and the selected reply approves it."
+  },
+  {
+    "id": "V0c7ecb487df4",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "The reader explicitly says to omit the price, which the first visible exchange licenses, and acknowledges the second missing detail. The selected reply concerns the maker’s hometown, which the excerpt never names."
+  },
+  {
+    "id": "Ve57576b2d7bf",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The saved quote declines the offer, but the proposal to trim the drawings’ deckled edges is absent. The reader gives no action."
+  },
+  {
+    "id": "V90d8818fb6ff",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Warm white is explicit, while the question naming the bedroom as the destination is missing. The reader withholds the room."
+  },
+  {
+    "id": "Vc56e65dc1808",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The reply specifies the till. The surrounding slicing comment does not identify the chalkboard or connect the pastry to this location, so the reader withholds the object."
+  }
+]

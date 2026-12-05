@@ -1,0 +1,16 @@
+{
+  "source_receipt": "b92ab932f9632392559b987809c76255eb16a58744ca452e696f2edc42802281",
+  "real_calls_reexecuted": 192,
+  "matched_fields": [
+    "command arguments",
+    "stdout",
+    "stderr",
+    "exit status",
+    "record hash",
+    "CLI hash"
+  ],
+  "output": [
+    "Re-executed all calls; arguments, output bytes and exit status matched.",
+    "192 CLI observations across 48 questions"
+  ]
+}

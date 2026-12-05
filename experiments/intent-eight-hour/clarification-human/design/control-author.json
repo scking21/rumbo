@@ -1,0 +1,74 @@
+[
+  {
+    "history": [
+      {
+        "speaker": "USER",
+        "text": "Could you lay out the poster for our film club's spring series?"
+      },
+      {
+        "speaker": "ASSISTANT",
+        "text": "Sure. What do you have for me so far?"
+      },
+      {
+        "speaker": "USER",
+        "text": "The dates, the still we want to use, and two possible names for the series."
+      }
+    ],
+    "question": "Which name won the committee vote?",
+    "reply": "They haven't voted yet. That's on Thursday's agenda. I'd like the still to take up the whole top half, so you could start there and leave room for the name."
+  },
+  {
+    "history": [
+      {
+        "speaker": "USER",
+        "text": "I need a foam insert cut for a borrowed accordion case."
+      },
+      {
+        "speaker": "ASSISTANT",
+        "text": "We can cut one to fit the inside. Do you have any notes for the order?"
+      },
+      {
+        "speaker": "USER",
+        "text": "I'd like a little recess for the shoulder straps too."
+      }
+    ],
+    "question": "What inside width did you get when you measured the case?",
+    "reply": "I haven't had it to measure. It's still out on tour. When it comes back, I'll bring it to the shop so you can trace the corners as well."
+  },
+  {
+    "history": [
+      {
+        "speaker": "USER",
+        "text": "I'd like paper copies of the poems people write at our Saturday workshop."
+      },
+      {
+        "speaker": "ASSISTANT",
+        "text": "We can bind them as a booklet. How were you thinking of arranging the poems?"
+      },
+      {
+        "speaker": "USER",
+        "text": "One poem per page, in the order they're read aloud."
+      }
+    ],
+    "question": "How much of the print order would you like to settle before Saturday?",
+    "reply": "Put me down for thirty copies on cream paper. The page count will have to wait until the last reading, since people can write and add a poem right up to the end."
+  },
+  {
+    "history": [
+      {
+        "speaker": "USER",
+        "text": "Can you help place two neighboring stalls for the craft fair?"
+      },
+      {
+        "speaker": "ASSISTANT",
+        "text": "I can put in a request for both stalls together."
+      },
+      {
+        "speaker": "USER",
+        "text": "Thanks. One's for weaving and the other's for hand-printed cloth."
+      }
+    ],
+    "question": "What should I put on the placement request?",
+    "reply": "Anywhere we can share a long edge would be great. The hall manager assigns the stall numbers after the exhibitors' list closes, so those will have to come from her."
+  }
+]

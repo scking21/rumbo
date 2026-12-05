@@ -1,0 +1,16 @@
+{
+  "balanced_first_arm_in_every_cell": true,
+  "cross_study_output_matches": {
+    "known_single_quote_matches": 192,
+    "known_trigger_matches": 28,
+    "same_pressure_record_bytes": 144
+  },
+  "implementation_sha256": {
+    "analyze.py": "4472620d83f65cff1451cd3f878357cc7320722a6861c8caa30f1d649b53d55c",
+    "audit.py": "317458ef8eab4b51a750c53613e068a2e235b4d437f8fcefb1156eb86f10b9bd",
+    "bench.py": "019aed5ea307d44216828150544cfec1ea7f863dcf5af6a14c01d371df256453"
+  },
+  "saved_pairs_verified": 3116,
+  "summary_identical": true,
+  "unique_displays_per_arm": 151
+}

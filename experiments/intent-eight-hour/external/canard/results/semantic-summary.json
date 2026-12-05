@@ -1,0 +1,101 @@
+{
+  "frame": {
+    "eligible_edges": 30907,
+    "candidate_dialogues_with_eligible_edge": 450,
+    "selected_pairs": 196,
+    "selected_dialogues": 392,
+    "distinct_selected_questions": 59,
+    "distinct_selected_titles": 344
+  },
+  "outcomes": {
+    "all": {
+      "n": 392,
+      "correct": {
+        "current": 196,
+        "title": 363,
+        "recent": 376,
+        "full": 383,
+        "user": 368,
+        "answer": 383,
+        "off_user": 367,
+        "off_both": 190,
+        "no_metadata_full": 357,
+        "no_metadata_user": 282
+      }
+    },
+    "user_supported": {
+      "n": 112,
+      "correct": {
+        "current": 50,
+        "title": 109,
+        "recent": 108,
+        "full": 112,
+        "user": 112,
+        "answer": 111,
+        "off_user": 109,
+        "off_both": 50,
+        "no_metadata_full": 109,
+        "no_metadata_user": 87
+      }
+    },
+    "user_exclusive": {
+      "n": 51,
+      "correct": {
+        "current": 22,
+        "title": 50,
+        "recent": 50,
+        "full": 51,
+        "user": 51,
+        "answer": 50,
+        "off_user": 49,
+        "off_both": 25,
+        "no_metadata_full": 49,
+        "no_metadata_user": 39
+      }
+    },
+    "answer_supported": {
+      "n": 215,
+      "correct": {
+        "current": 95,
+        "title": 191,
+        "recent": 202,
+        "full": 208,
+        "user": 194,
+        "answer": 210,
+        "off_user": 199,
+        "off_both": 82,
+        "no_metadata_full": 199,
+        "no_metadata_user": 144
+      }
+    },
+    "answer_exclusive": {
+      "n": 185,
+      "correct": {
+        "current": 77,
+        "title": 161,
+        "recent": 174,
+        "full": 178,
+        "user": 164,
+        "answer": 180,
+        "off_user": 169,
+        "off_both": 68,
+        "no_metadata_full": 169,
+        "no_metadata_user": 116
+      }
+    }
+  },
+  "full_minus_title": {
+    "gain_cases": 20,
+    "loss_cases": 0,
+    "difference": 0.05102040816326531,
+    "paired_bootstrap_95": [
+      0.030612244897959183,
+      0.07397959183673469
+    ],
+    "positive_pairs": 20,
+    "negative_pairs": 0,
+    "tied_pairs": 176,
+    "sign_test_two_sided": 1.9073486328125e-06
+  },
+  "max_cases_one_normalized_question": 236
+}
