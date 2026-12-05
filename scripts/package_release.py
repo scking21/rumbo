@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 import zipfile
 
 STAMP=(2026,10,1,0,0,0)
+CODEX_RECEIPT_EXAMPLE = 'experiments/outcome-evidence/codex-receipts.json'
 PUBLIC_FIELDS={'mcp_url','website_url','support_url','privacy_url','terms_url','video_url','attestations'}
 GATES={'https_endpoint_verified','oauth_verified','domain_verified','publisher_verified','reviewer_account_verified','host_qa_verified','legal_pages_reviewed','video_access_verified'}
 MUTATION_RECEIPT_NOTES = ('Mutations add optional response_mode=receipt and keep full snapshots by default; '
@@ -163,7 +164,7 @@ def build_local(root,target):
         files['skills/'+skill+'/SKILL.md'] += guidance
     evaluator_sources = {
         'scripts/codex_receipt_eval.py': 'skills/review-evidence/evaluate_codex_receipts.py',
-        'experiments/outcome-evidence/codex-receipts.json': 'skills/review-evidence/codex-receipts-example.json',
+        CODEX_RECEIPT_EXAMPLE: 'skills/review-evidence/codex-receipts-example.json',
     }
     for source, destination in evaluator_sources.items():
         path = root/source
@@ -192,7 +193,8 @@ def build_local(root,target):
     extension['interface']['brandColor'] = '#1466F5'
     publication = extension['publication']
     publication['release_notes'] = (
-        local_version+' can retire one named protected check observation on compatible launchers without retiring peers; older launchers do not participate. '
+        local_version+' keeps later corrections and runnable work in view, binds terminal approval to the presented evidence, and rebuilds the local ZIP from the source archive. '
+        '0.3.21 can retire one named protected check observation; older launchers do not participate. '
         '0.3.19 adds optional metadata-only Codex prompt receipt evaluation. '+publication['release_notes']
     )
     files['plugin.json'] = pretty(local_manifest)
@@ -423,6 +425,14 @@ SITES_SOURCE_FILES={
 
 def build_source(root,target):
     root=Path(root);files={}
+    # Include only the synthetic input required to rebuild the local evaluator.
+    example = Path(CODEX_RECEIPT_EXAMPLE)
+    for relative in (example, *tuple(example.parents)[:-1]):
+        if (root/relative).is_symlink():
+            raise ValueError('Symlink packaging forbidden: '+relative.as_posix())
+    if (root/example).is_file():
+        files[CODEX_RECEIPT_EXAMPLE] = (root/example).read_bytes()
+
     for name in ['README.md','LICENSE','PRIVACY.md','SECURITY.md','pyproject.toml','requirements-owner.txt','requirements-authkit.txt','.gitignore','.dockerignore']:
         if (root/name).is_file():files[name]=(root/name).read_bytes()
     for dirname in ['rumbo','tests','scripts','schemas','openai-plugin','docs','deploy','.github','.claude-plugin','openai-sites']:
@@ -440,7 +450,7 @@ def build_source(root,target):
                 if dirname=='deploy' and path.relative_to(root/'deploy').as_posix() not in {'Dockerfile','compose.yml','nginx.conf.template','render.py','entrypoint.py','healthcheck.py','server-config.template.json','ci_smoke.py','render.yaml.template'}:
                     raise ValueError('Unexpected deployment input; never package live configuration or credentials: '+relative)
                 files[relative]=path.read_bytes()
-    return write_zip(target,files,prefix='rumbo-0.3.7-source')
+    return write_zip(target,files,prefix='rumbo-0.3.8-source')
 
 
 def main():
