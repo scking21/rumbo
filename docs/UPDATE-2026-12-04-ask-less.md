@@ -7,7 +7,7 @@ Rumbo's gate told the agent to ask. When the source check could not find a value
 ## Distribution identities
 
 - The Claude adapter is **0.3.49**.
-- The Python engine **0.3.6**, the Codex local adapter **0.3.20**, the OpenAI portable adapter **0.3.18** and the Sites candidate **0.1.3** are unchanged. The Codex local package bundles this source tree's `rumbo/scripts/record.py`, so a package built from here carries this code under its own unchanged version.
+- The original evaluation branch used Python engine **0.3.6** and Codex local adapter **0.3.20**. On the integration branch, the Codex local adapter is **0.3.23** because it bundles the revised shared commitments runtime. Python engine **0.3.8**, OpenAI portable adapter **0.3.18**, and Sites candidate **0.1.3** are unchanged by this integration. This identifies source and package versions, not a host installation or public release.
 
 ## What Anthropic has published
 

@@ -9,6 +9,7 @@ from pathlib import Path
 import pty
 import re
 import select
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -125,3 +126,94 @@ class QuickstartTests(unittest.TestCase):
         # The local workflow observes later local-file changes without uploading.
         (root / 'export.csv').write_text('changed after the quickstart\n')
         self.assertEqual(Engine(root, 'test-observer', 'viewer').snapshot()['tasks'][0]['status'], 'stale')
+
+    def owner_review_fixture(self):
+        root = Path(self.tmp.name)
+        owner = Engine(root, 'fixture-owner', 'human')
+        worker = Engine(root, 'fixture-worker', 'worker')
+        reviewer = Engine(root, 'fixture-reviewer', 'reviewer')
+        owner.execute('create_contract', dict(
+            project_id='review-workflow', goal='Review the exact synthetic output',
+            original_request='Inspect one synthetic summary', decision_owner=owner.actor,
+            constraints=['Keep input synthetic'], tasks=[
+                dict(id='summary', title='Deliver the summary', dependencies=[],
+                     acceptance=[dict(id='review', kind='manual_review',
+                                      prompt='Check the summary includes every fixture value')]),
+                dict(id='other-task', title='Independent task', dependencies=[],
+                     acceptance=[dict(id='text', kind='file_contains', value='other')]),
+            ],
+        ))
+        worker.execute('claim_task', dict(task_id='summary', contract_revision=1, lease_seconds=3600))
+        (root / 'summary.txt').write_text('Synthetic summary', encoding='utf-8')
+        worker.execute('submit_artifact', dict(task_id='summary', contract_revision=1, path='summary.txt'))
+        identity = dict(task_id='summary', contract_revision=1, artifact_revision=1)
+        reviewer.execute('submit_review', dict(
+            identity, check_id='review', outcome='pass', detail='Initial assertion covers all fixture values',
+        ))
+        owner.execute('decide', dict(identity, outcome='rejected', reason='Prior owner decision to revisit'))
+        return owner, worker, reviewer, identity
+
+    def launch_owner_decision(self, owner, decision):
+        path = owner.root / 'decision.json'
+        path.write_text(json.dumps(decision), encoding='utf-8')
+        master, slave = pty.openpty()
+        self.addCleanup(os.close, master)
+        try:
+            process = self.launch(shlex.join([
+                sys.executable, '-m', 'rumbo', '--root', str(owner.root), 'operator',
+                'decide', '--owner', owner.actor, '--file', str(path),
+            ]), stdin=slave)
+        finally:
+            os.close(slave)
+        return process, master
+
+    def await_owner_decision_prompt(self, process):
+        prompt = b'As the human decision owner, type CONFIRM decide: '
+        return self.read_until(process, b'', lambda data: prompt in data)
+
+    def test_operator_decide_rejects_replaced_passing_evidence_after_preview(self):
+        owner, _, reviewer, identity = self.owner_review_fixture()
+        process, master = self.launch_owner_decision(
+            owner, dict(identity, outcome='accepted', reason='Synthetic exact review'))
+        preview = self.await_owner_decision_prompt(process)
+        self.assertIn(b'Check the summary includes every fixture value', preview)
+        self.assertIn(b'Initial assertion covers all fixture values', preview)
+        self.assertIn(b'Prior owner decision to revisit', preview)
+        recorded = reviewer.execute('submit_review', dict(
+            identity, check_id='review', outcome='pass', detail='Different passing assertion'))
+        os.write(master, b'CONFIRM decide\n')
+        result, _ = process.communicate(timeout=15)
+        self.assertEqual(process.returncode, 2, result.decode())
+        self.assertIn(b'STALE_REVIEW', result)
+        self.assertEqual(owner.snapshot()['ledger_head'], recorded['ledger_head'])
+
+    def test_operator_decide_allows_unrelated_task_progress_after_preview(self):
+        owner, worker, _, identity = self.owner_review_fixture()
+        observed = owner.snapshot()
+        expected_evidence_id = observed['tasks'][0]['evidence'][0]['id']
+        process, master = self.launch_owner_decision(
+            owner, dict(identity, outcome='accepted', reason='Synthetic exact review',
+                        expected_review_basis=Engine.review_basis(observed['tasks'][0], observed)))
+        self.await_owner_decision_prompt(process)
+        worker.execute('claim_task', dict(task_id='other-task', contract_revision=1, lease_seconds=3600))
+        os.write(master, b'CONFIRM decide\n')
+        result, _ = process.communicate(timeout=15)
+        self.assertEqual(process.returncode, 0, result.decode())
+        state = json.loads(result)
+        self.assertEqual([task['status'] for task in state['tasks']], ['accepted', 'claimed'])
+        self.assertEqual(state['tasks'][0]['decisions'][-1]['evidence_ids'], [expected_evidence_id])
+
+    def test_operator_decide_does_not_replace_a_supplied_stale_basis(self):
+        owner, _, reviewer, identity = self.owner_review_fixture()
+        observed = owner.snapshot()
+        expected_basis = Engine.review_basis(observed['tasks'][0], observed)
+        recorded = reviewer.execute('submit_review', dict(
+            identity, check_id='review', outcome='pass', detail='Different passing assertion'))
+        process, _ = self.launch_owner_decision(
+            owner, dict(identity, outcome='accepted', reason='Synthetic exact review',
+                        expected_review_basis=expected_basis))
+        result, _ = process.communicate(timeout=15)
+        self.assertEqual(process.returncode, 2, result.decode())
+        self.assertIn(b'STALE_REVIEW', result)
+        self.assertNotIn(b'CONFIRM decide', result)
+        self.assertEqual(owner.snapshot()['ledger_head'], recorded['ledger_head'])

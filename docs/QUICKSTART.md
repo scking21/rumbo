@@ -92,8 +92,7 @@ python3 -m rumbo --root "$project_root" operator decide \
   --owner quickstart-owner --file "$project_root/decision.json"
 ```
 
-Read the printed decision and type `CONFIRM decide` only if it represents your
-decision. You can instead set `outcome` to `rejected` and write your actual reason.
+Read the printed criteria, evidence, and decision. Check the exact artifact against the listed SHA-256. Type `CONFIRM decide` only if you agree with that specific review. If the evidence changes before confirmation is recorded, the command asks you to review again. You can instead set `outcome` to `rejected` and write your actual reason.
 
 ```sh
 python3 -m rumbo --root "$project_root" state
