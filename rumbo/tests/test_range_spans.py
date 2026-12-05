@@ -82,12 +82,15 @@ class QuotedRangeTests(unittest.TestCase):
         self.assertFalse(record._is_minutes_sourced(60, "Lunch starts at 12:00\nto 13:00 is free time"))
         self.assertTrue(record._is_minutes_sourced(60, "Lunch starts at 12:00 to 13:00\nis free time"))
 
-    def test_the_live_schedule_frame_keeps_the_agents_calculation_unsourced(self):
-        # The lunch is the user's range. The 180-minute morning and the 240-minute
-        # afternoon are worked out from 9:00, 12:00, 13:00 and 17:00, which no
-        # single range joins: the agent's calculation, to be called that.
-        self.assertEqual(unsourced(FRAME, "09:00", [180, 60, 240], "17:00"),
-                         ["segments_min 180", "segments_min 240"])
+    def test_the_users_times_source_the_segments_between_them(self):
+        # 0.3.49: the lunch is the user's range, and their 9:00 start, 12-1pm lunch
+        # and 17:00 end break the day into a 180-minute morning and a 240-minute
+        # afternoon. Through 0.3.48 these were the agent's calculation, and live
+        # sessions told the user "the 3- and 4-hour blocks are my calculation" on
+        # turn after turn. A break the agent adds (10:30) is still its own.
+        self.assertEqual(unsourced(FRAME, "09:00", [180, 60, 240], "17:00"), [])
+        self.assertEqual(unsourced(FRAME, "09:00", [90, 90, 60, 240], "17:00"),
+                         ["segments_min 90", "segments_min 90"])
         self.assertEqual(unsourced(PANEL, "15:45", [60], "17:00"), ["end 17:00"])
 
     def test_a_span_sources_a_segment_wherever_the_check_puts_it(self):
@@ -96,13 +99,45 @@ class QuotedRangeTests(unittest.TestCase):
         self.assertEqual(unsourced(PANEL, "16:00", [60], "17:00"), ["start 16:00", "end 17:00"])
 
     def test_the_block_asks_for_a_calculation_to_be_called_one_not_confirmed(self):
-        self.assertIn("ask the user to confirm them, and call a value you worked out from the user's own values "
-                      "your calculation, saying from which, without asking them to confirm it", record.CONFLICT_TAIL)
-        frame = document(FRAME, start="09:00", segments_min=[180, 60, 240], end="17:00")
+        self.assertIn("ask about one only if the user's answer would change the plan", record.CONFLICT_TAIL)
+        self.assertIn("call a value you worked out from the user's own values your calculation, saying from which, "
+                      "and never ask them to confirm a value they gave", record.CONFLICT_TAIL)
+        frame = document(FRAME, start="09:00", segments_min=[90, 90, 60, 240], end="17:00")
         self.assertEqual(record.stated_checks(frame, "Both days run 9:00 to 17:00 with lunch 12-1pm."), set())
-        reply = ("The 180-minute morning and the 240-minute afternoon are my calculation, from your 9:00 start, "
-                 "your 12-1pm lunch and your 17:00 end.")
+        reply = "The two 90-minute morning sessions are my calculation, from your 9:00 start and your 12-1pm lunch."
         self.assertEqual(record.stated_checks(frame, reply), {"C1"})
+
+
+class StartEndRangeTests(unittest.TestCase):
+    """One thing's start and end in two clauses state its length too (0.3.49).
+
+    Eval 14's user wrote "On day two, start the panel at 9:30 and end it at
+    11:00" and "start the lab at 13:30, ending at 16:00". A live haiku session
+    then called the 90-minute panel "my calculation from 9:30 and 11:00" and
+    asked the user to confirm it.
+    """
+
+    def test_a_start_and_end_of_one_thing_span_its_minutes(self):
+        cases = {"On day two, start the panel at 9:30 and end it at 11:00.": 90,
+                 "Then move day-two lunch to 12:30 to 1:30 and start the lab at 13:30, ending at 16:00.": 150,
+                 "It begins at 9 and finishes at 10:30am.": 90,
+                 "start the day at 9:00 and finish at 17:00": 480,
+                 "Registration starts at 8:30am, then ends at 9am": 30}
+        for text, minutes in cases.items():
+            self.assertIn(minutes, record._range_spans(text), text)
+            self.assertTrue(record._is_minutes_sourced(minutes, text), text)
+
+    def test_times_joined_by_other_words_stay_a_calculation(self):
+        for text in ("Starts at 9:00, then the lunch at 12:00", "start at 9:00 and end the keynote at 11:00",
+                     "start at $9:00 and end at 10:00", "start at 9 and end at 5",
+                     "The start is at 9:30. End it at 11:00."):
+            self.assertEqual(record._range_spans(text), set(), text)
+
+    def test_the_eval_quote_sources_the_panel_check(self):
+        quote = "Right, doors can't open before 9. On day two, start the panel at 9:30 and end it at 11:00."
+        doc = document(quote, label="day two panel", start="09:30", segments_min=[90], end="11:00")
+        labels = [label for label, _reading, _value in record._unsourced(doc, doc["checks"][0])]
+        self.assertNotIn("segments_min 90", labels)
 
 
 if __name__ == "__main__":

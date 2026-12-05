@@ -69,9 +69,13 @@ it; confirming one piece (for example a start time) does not make the rest of a
 draft decided. Once the user has chosen, do not list the choice as still open or
 ask them to decide it again.
 
+## When to ask
+
+The user reads your reply between their own turns, and each question in it costs them a turn. Ask about what only they can settle: two of their values that conflict, a choice between options they have not made, or a missing value that would change the plan. Do not ask them to confirm a value they gave, a calculation from their values, or anything you can find in the record or the files. For a routine gap (a break length, a time no one gave), choose a sensible value, say plainly that it is your assumption, and carry on; they can correct it. When the user decides something, bring the record and the files you wrote in line with it in the same turn, and say what you changed. Put the questions that remain together at the end of the reply, each with the answer you suggest, so they can reply in one line. The prompt hook repeats the short form of this on every turn.
+
 ## Sourced values
 
-A check's values must come from the user's quoted words. If you must assume a value (a start time, a shortened break), leave it visible (`check` shows it as UNSOURCED) and tell the user plainly that it is your assumption. A value you work out from the user's words (a deadline 10 days before their event, a 180-minute morning from their 9:00 start to their 12:00 lunch) is not in their words either: say it is your calculation and from which of their values, and do not ask them to confirm it, since the values are theirs. A range they write states its length: "15:45 to 16:45" sources a 60-minute segment. When a budget check's line says it `fails only with the unsourced amounts`, look at each of them. A cost you worked out from the user's prices is theirs: record it as a price per unit, so the check keeps it, and run `check` again. Once the line names only amounts you priced yourself, lead with the total on the user's figures and that it is within their budget, then say what your amounts would add, and do not call the plan over budget. Never change a value to make a check pass.
+A check's values must come from the user's quoted words. If you must assume a value (a start time, a shortened break), leave it visible (`check` shows it as UNSOURCED) and tell the user plainly that it is your assumption. A value you work out from the user's words (a deadline 10 days before their event, the end time their list of durations comes to) is not in their words either: say it is your calculation and from which of their values, and do not ask them to confirm it, since the values are theirs. A range they write states its length: "15:45 to 16:45" sources a 60-minute segment, and so does "start the panel at 15:45 and end it at 16:45". So does the gap between two of their times that a segment runs between: their 9:00 start and their 12:00 lunch source a 180-minute morning from 9:00. When a budget check's line says it `fails only with the unsourced amounts`, look at each of them. A cost you worked out from the user's prices is theirs: record it as a price per unit, so the check keeps it, and run `check` again. Once the line names only amounts you priced yourself, lead with the total on the user's figures and that it is within their budget, then say what your amounts would add, and do not call the plan over budget. Never change a value to make a check pass.
 
 When the user later gives a value you assumed, or their own plan replaces the
 one a check was about, add an item with their words and a check with their
@@ -134,8 +138,9 @@ budget cap, add a check:
 Run `check` before delivering any plan, schedule or summary. A FAIL line is a
 conflict: resolve it, or state it plainly to the user with its values.
 
-A value is sourced however the user wrote it: "March 20th", "20 March", "3/20"
-or the end of "March 18–20" for `03-20`; "9am" or "noon" for `09:00` or `12:00`;
+A value is sourced however the user wrote it: "March 20th", "20 March", "3/20",
+"March twentieth" or the end of "March 18–20" for `03-20`; "9am", "nine am",
+"9 o'clock in the morning", "noon" or "midday" for `09:00` or `12:00`;
 "2-hour", "two hours" or "1 hour 15 minutes" for minutes ("an hour and a
 half" is 90, "half an hour" 30); "twenty-minute" for 20;
 "$1.5k", "1.5 thousand" or "$1.5M" for 1500 or 1500000. Copy the user's numbers
