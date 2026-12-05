@@ -1330,10 +1330,12 @@ def _sourced_times(source_text):
     clock_words = "noon" in lowered or "midday" in lowered or "mid-day" in lowered or "midnight" in lowered
     for starts in _range_starts(_clock_words(source_text) if clock_words else source_text):
         times.update((hour, 0) for hour in starts)
-    # The hour of "half past nine am" or "quarter to 10 pm" is not a whole hour the text
-    # states: it belongs to the fractional time read below.
+    # The hour of "half past nine am" or "quarter to 10 pm", and the minutes of "eleven ten
+    # am", are not whole hours the text states: they belong to the times read below.
     fractional = [match.span(3) for match in SPOKEN_PAST.finditer(source_text)] \
         if "half" in lowered or "quarter" in lowered else []
+    fractional += [(match.end(1), match.end()) for match in SPOKEN_MINUTES.finditer(source_text)
+                   if match.group(7) or SPOKEN_HALF.match(source_text, match.end())]
 
     def in_fraction(at):
         return any(start <= at < end for start, end in fractional)
@@ -1493,7 +1495,8 @@ def _read_date_sourced(date_str, source_text):
         rf"(?<![\d/.:-])0?{date.month}/0?{date.day}(?!\d)",
         rf"(?<![\d/.:-])0?{date.day}/0?{date.month}(?!\d)",
         rf"\b{word_month}\s+(?:the\s+)?{word}\b",
-        rf"\b(?:the\s+)?{word}\s+of\s+{word_month}(?![a-z])",
+        # "the twenty-first of June" is not "the first of June" too.
+        rf"(?<![\w-])(?<!twenty\s)(?<!thirty\s)(?:the\s+)?{word}\s+of\s+{word_month}(?![a-z])",
         # "18-Sep" and "18-Sep-2027", as spreadsheets write a date ("Sep-18" can be
         # September 2018 there, so it sources nothing); "2027-9-18" and "2027.09.18";
         # and the two numbers around dots before a year, in either order, as around a

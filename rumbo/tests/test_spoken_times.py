@@ -111,6 +111,12 @@ class SpokenHourTests(unittest.TestCase):
         for text, values in cases.items():
             self.assertEqual(times(text), values, text)
 
+    def test_the_minutes_of_a_spoken_time_are_not_an_hour(self):
+        # "eleven ten am" said 11:10, not 10:00 as well.
+        self.assertEqual(times("Doors open at eleven ten am and close at noon."), {(11, 10), (12, 0)})
+        self.assertEqual(times("ten oh five in the morning"), {(10, 5)})
+        self.assertEqual(times("eleven ten am, then ten am"), {(10, 0), (11, 10)})
+
     def test_a_window_start_inside_a_fraction_stays_unsourced(self):
         doc = {"version": 1, "objective": {"text": "Plan", "quote": "Plan the talk."},
                "items": [{"id": "I1", "text": "doors", "status": "commitment",
@@ -167,6 +173,14 @@ class OrdinalDateTests(unittest.TestCase):
                  ("2027-10-04", "fourth of october"), ("2027-03-01", "Mar. first")]
         for date, text in cases:
             self.assertTrue(self.sourced(date, text), (date, text))
+
+    def test_a_compound_day_is_not_its_last_word(self):
+        # "the twenty-first of June" is June 21, not June 1 as well.
+        for text in ("delivery is the twenty-first of June", "the twenty first of June", "the thirty-first of May"):
+            self.assertFalse(record._is_date_sourced("2027-06-01", text)[0], text)
+            self.assertFalse(record._is_date_sourced("2027-05-01", text)[0], text)
+        self.assertTrue(record._is_date_sourced("2027-06-21", "the twenty-first of June")[0])
+        self.assertTrue(record._is_date_sourced("2027-06-01", "on the first of June")[0])
 
     def test_other_days_and_other_words_do_not(self):
         cases = [("2027-09-17", "September eighteenth"), ("2027-05-01", "you may first want to check"),
