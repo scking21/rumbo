@@ -258,6 +258,46 @@ class RunnerTests(unittest.TestCase):
         # Turn 2 is the second session's; a grader on it sees that turn's reply only.
         self.assertEqual(row["graders"], {"says-the-end": "PASS", "second-turn-only": "PASS"})
 
+    def interrupted(self, flag, content=""):
+        """A three-turn, two-session run cut at its last turn, as if killed before summary.json."""
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("---\nmax_turns: 3\n---\nPlan the afternoon.\n\n[new session]\n\nHello again.\n\n"
+                         "When does it end?\n")
+        home = self.env["HOME"]
+        os.makedirs(home, exist_ok=True)
+        with open(os.path.join(home, flag), "w") as handle:
+            handle.write(content)
+        done = self.runner("--allow-shell", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("INCOMPLETE", done.stdout)
+        os.remove(os.path.join(self.out, "summary.json"))
+        return len(self.turn_calls())
+
+    def test_resume_goes_on_in_the_same_session_and_asks_it_to_continue(self):
+        before = self.interrupted("limit-once")
+        self.assertIn("--out must be a new or empty directory", self.runner("--allow-shell", "--out", self.out,
+                                                                           self.case).stderr)
+        done = self.runner("--allow-shell", "--resume", "--grade", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, ["s1", "s2"], None))
+        self.assertEqual(row["graders"], {"says-the-end": "PASS"})
+        # The last prompt had reached the second session: only a continue is sent, to that session.
+        resumed = self.turn_calls()[before:]
+        self.assertEqual([(a[a.index("-p") + 1], a[a.index("--resume") + 1]) for a in resumed],
+                         [("Please continue from where you left off.", "s2")])
+        self.assertAlmostEqual(row["cost"], 0.02)
+
+    def test_resume_sends_a_turn_that_never_arrived(self):
+        before = self.interrupted("limit-before-delivery", json.dumps(["When does it end?"]))
+        done = self.runner("--allow-shell", "--resume", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, ["s1", "s2"], None))
+        resumed = self.turn_calls()[before:]
+        self.assertEqual([(a[a.index("-p") + 1], a[a.index("--resume") + 1]) for a in resumed],
+                         [("When does it end?", "s2")])
+
     def test_a_usage_limit_ends_the_session_unless_the_runner_waits_and_continues(self):
         os.makedirs(os.path.join(self.tmp.name, "home"), exist_ok=True)
         open(os.path.join(self.tmp.name, "home", "limit-once"), "w").close()

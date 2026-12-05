@@ -45,6 +45,13 @@ session, and rewrites DIR/summary.json; use it after adding or changing a
 grader. Run it from the directory the run started in, since the summary keeps
 case paths as given.
 
+--resume, with the run's cases, --out, plugin and model, goes on with a run that
+was interrupted before it wrote summary.json, for instance when the machine
+restarted while a turn waited on a usage limit. Each conversation continues in
+the session it had, from the first turn that got no result; a turn whose prompt
+already reached the transcript is not sent again, the session is asked to
+continue instead.
+
 --rerun DIR runs the incomplete sessions of an earlier run again, in place and
 with the run's plugin and model, for instance after a usage limit cut a batch
 short; add --grade to grade them. Each one starts over in a fresh project, and
@@ -126,7 +133,27 @@ def _original_turns(transcript):
         return None
 
 
-def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900):
+def _resume_state(progress, transcript_of):
+    """What an interrupted run already did: (its sessions in order, the turns that got a result,
+    each session's last cost), from its progress.jsonl."""
+    names, finished, costs = [], set(), {}
+    try:
+        with open(progress, encoding="utf-8") as handle:
+            notes = [json.loads(line) for line in handle if line.strip()]
+    except (OSError, ValueError):
+        return [], set(), {}
+    for note in notes:
+        name = note.get("session")
+        if name and name not in names:
+            names.append(name)
+        if not note.get("failure") and note.get("sent") in ("turn", "continue"):
+            finished.add(note.get("turn"))
+        if name and isinstance(note.get("cost"), (int, float)):
+            costs[names.index(name) + 1] = note["cost"]
+    return names, finished, costs
+
+
+def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900, resume=False):
     project = os.path.join(out, "project")
     os.makedirs(project, exist_ok=True)
     env = dict(os.environ, RUMBO_STATE_DIR=os.path.join(out, "state"))
@@ -139,15 +166,37 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900)
     session, sessions, costs, failure, number, done_turns = None, [None], {}, None, 0, 0
     progress = os.path.join(out, "progress.jsonl")
     delivered, expected = [], []
+    # Resuming: each conversation goes on in the session it had, from the first turn
+    # without a result. A turn whose prompt reached the transcript is not sent again.
+    earlier, finished, earlier_costs = _resume_state(progress, transcript_of) if resume else ([], set(), {})
+    costs.update(earlier_costs)
+    received = []
+
+    def enter(index):
+        nonlocal session, received
+        if index < len(earlier):
+            session = sessions[-1] = earlier[index]
+            received = _original_turns(transcript_of(session)) or []
+        else:
+            received = []
+
+    enter(0)
     for turn in turns_of(case):
         if turn == NEW_SESSION:
             if sessions[-1] is not None:
                 sessions.append(None)
             session, delivered = None, []
+            enter(len(sessions) - 1)
             continue
         number += 1
         expected.append(turn)
         text, waited, attempt = turn, 0.0, 0
+        if len(delivered) < len(received) and received[len(delivered)] == turn:
+            if number in finished or len(delivered) + 1 < len(received):
+                delivered.append(turn)
+                done_turns += 1
+                continue
+            text = CONTINUE
         while True:
             attempt += 1
             command = ["claude", "-p", text, "--model", model]
@@ -470,14 +519,14 @@ def report(rows):
             "" if not row["failure"] else ", INCOMPLETE (%s)" % row["failure"]))
 
 
-def run_one(case, n, root, plugin, model, turn_timeout, judge=None, wait_hours=0.0, poll=900):
+def run_one(case, n, root, plugin, model, turn_timeout, judge=None, wait_hours=0.0, poll=900, resume=False):
     """Run of case number n under root, as a summary row; with judge, a complete session is graded."""
     out = os.path.join(root, "%s-%d" % (os.path.basename(os.path.normpath(case)), n))
     row = dict(case=case, run=n, session=None, turns=0, cost=None, transcript=None, failure=None,
                blocks=[], naming_ids=[], holds=[])
     # One broken session, transcript or judge must not lose the others' results.
     try:
-        row.update(run_session(case, plugin, model, out, turn_timeout, wait_hours, poll))
+        row.update(run_session(case, plugin, model, out, turn_timeout, wait_hours, poll, resume))
         if row["transcript"]:
             blocks, row["naming_ids"], holds = read_session(row["transcript"])
             row["blocks"] = [{"turn": turn, "reason": reason} for turn, reason in blocks]
@@ -547,6 +596,9 @@ def main(argv=None):
                         help="wait up to HOURS in all for a turn's usage limit to reset, then send it again")
     parser.add_argument("--limit-poll", type=int, default=900, metavar="SECONDS",
                         help="with --wait-on-limit, seconds between tries when the limit names no reset")
+    parser.add_argument("--resume", action="store_true",
+                        help="go on with an interrupted run in --out, with the same cases, plugin and model: each "
+                             "conversation picks up in its own session at the first turn without a result")
     parser.add_argument("--grade", action="store_true")
     parser.add_argument("--judge-model", default="haiku")
     parser.add_argument("--allow-shell", action="store_true",
@@ -572,14 +624,14 @@ def main(argv=None):
     if args.rerun:
         return rerun(args.rerun, args.judge_model if args.grade else None, args.jobs, args.turn_timeout,
                      args.wait_on_limit, args.limit_poll)
-    if os.path.isdir(args.out) and os.listdir(args.out):
+    if os.path.isdir(args.out) and os.listdir(args.out) and not args.resume:
         parser.error("--out must be a new or empty directory")
     plugin = None if args.no_plugin else os.path.realpath(args.plugin_dir)
     jobs = [(case, n) for case in args.cases for n in range(1, args.runs + 1)]
 
     def one(job):
         return run_one(job[0], job[1], args.out, plugin, args.model, args.turn_timeout,
-                       args.judge_model if args.grade else None, args.wait_on_limit, args.limit_poll)
+                       args.judge_model if args.grade else None, args.wait_on_limit, args.limit_poll, args.resume)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         rows = list(pool.map(one, jobs))
