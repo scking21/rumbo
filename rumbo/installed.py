@@ -59,16 +59,21 @@ def installed_tool_definitions():
     ] + local
 
 
-def _verify_checks(engine, arguments):
+def _verify_checks(engine, arguments, *, supersede_observation_id=None):
     """Evaluate through the same preparation step used for recording, in a read transaction."""
     fields(arguments, {'task_id', 'contract_revision', 'artifact_revision'})
     with engine._db() as db:
-        db.execute('BEGIN')
+        db.execute('BEGIN IMMEDIATE' if supersede_observation_id is not None else 'BEGIN')
         now = engine._now()
         state = engine._project(engine._replay(db), now)
         prepared = engine._prepare('run_checks', arguments, state, now)
         task = engine._task(arguments['task_id'], state)
         artifact = task['artifact']
+        if supersede_observation_id is not None:
+            if task['status'] != 'accepted':
+                fail('APPROVAL_NOT_CURRENT', 'Explicit supersession requires a currently accepted task')
+            target = (task['id'], state['contract_revision'], artifact['revision'])
+            engine._retire_check_observation(db, state, target, supersede_observation_id)
         # Preparation computes deterministic outcomes. Only execute() can append the receipts.
         checks = [{key: row[key] for key in ('check_id', 'outcome', 'detail')}
                   for row in prepared['evidence']]
@@ -98,6 +103,9 @@ class InstalledProtocol(Protocol):
         self.clock = clock
         super().__init__(_UnboundEngine(), question_observations=True)
 
+    def _verify_observation(self, arguments):
+        return _verify_checks(self.engine, arguments)
+
     def dispatch(self, request):
         # Keep the shared protocol's validation and notification behavior. In
         # particular, notifications must never bind a project or mutate state.
@@ -120,7 +128,7 @@ class InstalledProtocol(Protocol):
                 try:
                     if self.alias is None:
                         self.engine.snapshot()  # Emits the same PROJECT_UNBOUND diagnostic as the other reads.
-                    observation = _verify_checks(self.engine, params.get('arguments', {}))
+                    observation = self._verify_observation(params.get('arguments', {}))
                     result = _success(observation, observation['notice'])
                 except RumboError as error:
                     reasons = {
