@@ -80,6 +80,21 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(result["unjudged_turns"], [2, 3, 4])
         self.assertEqual(result["turns_asking"], 0)
 
+    def test_requests_without_a_question_mark_are_judged(self):
+        for text in ("Please provide your unit number so I can finish the notice.", "Please specify which files.",
+                     "I need your unit number to finish it.", "I'll need to know which files you mean."):
+            self.assertTrue(ask_audit.ASKING.search(text), text)
+        self.assertFalse(ask_audit.ASKING.search("I updated budget.md. The total is $36,420."))
+
+    def test_a_probe_ask_turn_is_judged_whatever_its_wording(self):
+        with open(self.transcript) as handle:
+            lines = handle.read().replace("Drafted. What is your flat number?", "Drafted; the flat number goes here.")
+        with open(self.transcript, "w") as handle:
+            handle.write(lines)
+        with mock.patch.object(ask_audit, "judge_json", side_effect=self.judge):
+            ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
+        self.assertTrue(any('<reply turn="3">' in p for p in self.prompts))
+
     def test_a_repeat_judgment_that_failed_is_not_a_count_of_zero(self):
         def judge(prompt, model):
             return None if "<questions>" in prompt else self.judge(prompt, model)

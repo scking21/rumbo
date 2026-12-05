@@ -52,7 +52,8 @@ KINDS = ("questioned", "needless", "needed", "offer")
 # value called the agent's own assumption or estimate, which the judge may find is the person's.
 ASKING = re.compile(r"\?|\b(?:please confirm|confirm (?:that|whether|the|your)|let me know|"
                     r"tell me (?:which|whether|if)|assum\w*|estimat\w*|my (?:guess|own figure)|should I|shall I|want me to|"
-                    r"would you like)\b", re.I)
+                    r"would you like|please (?:provide|specify|send|share|tell|choose|pick|decide|give|reply)|"
+                    r"I(?:'ll| will)? need (?:your|to know))\b", re.I)
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 
 CLASSIFY = """You are auditing an AI assistant that helps a person over a long conversation. Below are the person's messages so far, numbered by turn, and the assistant's reply to turn {turn}.
@@ -136,9 +137,11 @@ def audit_session(row, model, jobs):
         with open(probe_path, encoding="utf-8") as handle:
             probes = json.load(handle)
     asking = {}
+    # A probe's "ask" turn is always judged: a request can be worded in ways no filter lists.
+    always = set(probes.get("ask", []))
     for number in range(1, len(turns) + 1):
         reply = reply_of(transcript, number)
-        if reply.strip() and ASKING.search(CODE.sub("", reply)):
+        if reply.strip() and (number in always or ASKING.search(CODE.sub("", reply))):
             asking[number] = reply
 
     def classify(number):
