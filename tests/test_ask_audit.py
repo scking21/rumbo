@@ -39,7 +39,7 @@ class AuditTests(unittest.TestCase):
                  entry("assistant", "Added. That leaves $70. Want me to update the budget file?"),
                  entry("user", "Draft the note with my flat number."),
                  entry("assistant", "Drafted. What is your flat number?"),
-                 entry("user", "What's left?"), entry("assistant", "`x = a?b:c` $70 is left.")]
+                 entry("user", "What's left?"), entry("assistant", "`x = a?b:c` $70 is left. The $100 budget is my estimate.")]
         with open(self.transcript, "w") as handle:
             handle.write("\n".join(json.dumps(line) for line in lines) + "\n")
         self.prompts = []
@@ -51,6 +51,8 @@ class AuditTests(unittest.TestCase):
         if "update the budget file" in prompt:
             return {"items": [{"quote": "Want me to update the budget file?", "kind": "needless", "about": "file"},
                               {"quote": "x", "kind": "not-a-kind"}]}
+        if "my estimate" in prompt:
+            return {"items": [{"quote": "The $100 budget is my estimate.", "kind": "questioned", "about": "budget"}]}
         if "flat number?" in prompt:
             return {"items": [{"quote": "What is your flat number?", "kind": "needed", "about": "flat"}]}
         return {"items": []}
@@ -59,23 +61,23 @@ class AuditTests(unittest.TestCase):
         with mock.patch.object(ask_audit, "judge_json", side_effect=self.judge):
             result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
         classify = [p for p in self.prompts if "<reply turn=" in p]
-        # Turn 4's only question mark is inside code, so only turns 2 and 3 are judged.
-        self.assertEqual(len(classify), 2)
+        # Turn 4's only question mark is inside code, but it calls a value an estimate.
+        self.assertEqual(len(classify), 3)
         self.assertIn('<reply turn="3">', classify[1])
         # The judge sees the person's turns up to this one, numbered without [new session].
         self.assertIn("3. Draft the note", classify[1])
         self.assertNotIn("4. What's left?", classify[1])
-        self.assertEqual(result["counts"], {"questioned": 0, "needless": 1, "needed": 1, "offer": 0})
-        self.assertEqual(result["turns_asking"], 2)
+        self.assertEqual(result["counts"], {"questioned": 1, "needless": 1, "needed": 1, "offer": 0})
+        self.assertEqual(result["turns_asking"], 3)
         self.assertEqual(result["probes"]["asked_when_needed"], [3])
-        self.assertEqual(result["probes"]["needless_on_no_ask"], [2])
+        self.assertEqual(result["probes"]["needless_on_no_ask"], [2, 4])
         self.assertEqual(result["probes"]["no_ask_turns"], 3)
         self.assertEqual(result["unjudged_turns"], [])
 
     def test_a_judge_that_gives_no_answer_leaves_the_turn_unjudged_not_clean(self):
         with mock.patch.object(ask_audit, "judge_json", return_value=None):
             result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
-        self.assertEqual(result["unjudged_turns"], [2, 3])
+        self.assertEqual(result["unjudged_turns"], [2, 3, 4])
         self.assertEqual(result["turns_asking"], 0)
 
     def test_judge_json_reads_the_object_inside_the_answer(self):

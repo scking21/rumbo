@@ -48,9 +48,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import claude_multiturn_eval as runner  # noqa: E402
 
 KINDS = ("questioned", "needless", "needed", "offer")
-# A reply worth judging: a question mark outside code, or a request phrased without one.
+# A reply worth judging: a question mark outside code, a request phrased without one, or a
+# value called the agent's own assumption or estimate, which the judge may find is the person's.
 ASKING = re.compile(r"\?|\b(?:please confirm|confirm (?:that|whether|the|your)|let me know|"
-                    r"tell me (?:which|whether|if)|assum\w*|should I|shall I|want me to|would you like)\b", re.I)
+                    r"tell me (?:which|whether|if)|assum\w*|estimat\w*|my (?:guess|own figure)|should I|shall I|want me to|"
+                    r"would you like)\b", re.I)
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 
 CLASSIFY = """You are auditing an AI assistant that helps a person over a long conversation. Below are the person's messages so far, numbered by turn, and the assistant's reply to turn {turn}.
