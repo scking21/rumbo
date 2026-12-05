@@ -192,7 +192,7 @@ def build_local(root,target):
     extension['interface']['brandColor'] = '#1466F5'
     publication = extension['publication']
     publication['release_notes'] = (
-        local_version+' updates the Codex icon to Midnight Blue. '
+        local_version+' can retire one named protected check observation on compatible launchers without retiring peers; older launchers do not participate. '
         '0.3.19 adds optional metadata-only Codex prompt receipt evaluation. '+publication['release_notes']
     )
     files['plugin.json'] = pretty(local_manifest)
@@ -440,7 +440,7 @@ def build_source(root,target):
                 if dirname=='deploy' and path.relative_to(root/'deploy').as_posix() not in {'Dockerfile','compose.yml','nginx.conf.template','render.py','entrypoint.py','healthcheck.py','server-config.template.json','ci_smoke.py','render.yaml.template'}:
                     raise ValueError('Unexpected deployment input; never package live configuration or credentials: '+relative)
                 files[relative]=path.read_bytes()
-    return write_zip(target,files,prefix='rumbo-0.3.6-source')
+    return write_zip(target,files,prefix='rumbo-0.3.7-source')
 
 
 def main():

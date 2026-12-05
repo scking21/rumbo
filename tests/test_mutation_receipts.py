@@ -270,7 +270,16 @@ class MutationReceiptTests(unittest.TestCase):
         responses = [json.loads(line) for line in process.stdout.splitlines()]
         self.assertEqual(len(responses), 5)
         catalog = responses[0]['result']['tools']
-        # The packaged launcher has exactly two optional connection-local controls.
+        replacement = next(tool for tool in catalog if tool['name'] == 'rumbo_replace_check_observation')
+        self.assertEqual(replacement['annotations'], dict(readOnlyHint=False, destructiveHint=True,
+                                                          openWorldHint=False, idempotentHint=False))
+        schema = replacement['inputSchema']
+        self.assertEqual(set(schema['required']), {'task_id', 'contract_revision', 'artifact_revision',
+                                                   'supersede_observation_id'})
+        self.assertEqual(schema['properties']['supersede_observation_id']['type'], 'string')
+        self.assertFalse(schema['additionalProperties'])
+        catalog.remove(replacement)
+        # All stock tools retain their semantics; only these local options are added.
         by_name = {tool['name']: tool['inputSchema'] for tool in catalog}
         for name, field, kind in [('rumbo_verify_checks', 'preserve_approval', 'boolean'),
                                   ('rumbo_run_checks', 'record_after_verification', 'string')]:

@@ -21,7 +21,7 @@ import zipfile
 
 from .core import Engine, RumboError, binder, MAX_EVENTS, MAX_INGEST, MAX_LEDGER_BYTES, MAX_UPLOAD_TOTAL
 
-MAX_DATABASE_BYTES = MAX_LEDGER_BYTES + MAX_EVENTS * 1024 + 1024 * 1024
+MAX_DATABASE_BYTES = MAX_LEDGER_BYTES + MAX_EVENTS * 1536 + 1024 * 1024
 MAX_MANIFEST_BYTES = 4 * 1024 * 1024
 MAX_ARCHIVE_BYTES = MAX_DATABASE_BYTES + MAX_UPLOAD_TOTAL + MAX_MANIFEST_BYTES + 8 * 1024 * 1024
 BACKUP_TIMEOUT_SECONDS = 30
@@ -157,9 +157,14 @@ def _database_info(root):
     _bounded_database(path)
     db = _readonly(path)
     try:
-        objects = db.execute("SELECT type,name FROM sqlite_master").fetchall()
-        if objects != [('table', 'events')]:
-            _fail('BACKUP_INVALID', 'Only the Rumbo events table is supported')
+        objects = set(db.execute("SELECT type,name FROM sqlite_master").fetchall())
+        expected_objects = {('table', 'events')}
+        has_retirements = ('table', 'retired_check_observations') in objects
+        if has_retirements:
+            expected_objects.add(('table', 'retired_check_observations'))
+        if objects != expected_objects:
+            _fail('BACKUP_INVALID', 'Unexpected objects in the Rumbo ledger')
+        retirements = Engine._read_retired_check_observations(db, 'BACKUP_INVALID', 'BACKUP_LIMIT')
         columns = db.execute('PRAGMA table_info(events)').fetchall()
         expected = [(0, 'seq', 'INTEGER', 0, None, 1), (1, 'payload', 'TEXT', 1, None, 0),
                     (2, 'previous', 'TEXT', 1, None, 0), (3, 'digest', 'TEXT', 1, None, 0)]
@@ -176,6 +181,7 @@ def _database_info(root):
     # Engine verifies the canonical hash-linked history; missing external files simply become stale.
     try:
         state = Engine(root, 'backup-operator', 'viewer').snapshot()
+        Engine._validate_retired_check_targets(retirements, state, 'BACKUP_INVALID')
         uploads, external = {}, set()
         for (raw,) in rows:
             event = json.loads(raw)
