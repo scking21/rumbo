@@ -1330,8 +1330,18 @@ def _sourced_times(source_text):
     clock_words = "noon" in lowered or "midday" in lowered or "mid-day" in lowered or "midnight" in lowered
     for starts in _range_starts(_clock_words(source_text) if clock_words else source_text):
         times.update((hour, 0) for hour in starts)
+    # The hour of "half past nine am" or "quarter to 10 pm" is not a whole hour the text
+    # states: it belongs to the fractional time read below.
+    fractional = [match.span(3) for match in SPOKEN_PAST.finditer(source_text)] \
+        if "half" in lowered or "quarter" in lowered else []
+
+    def in_fraction(at):
+        return any(start <= at < end for start, end in fractional)
+
     # "9am", "9 p.m.": an hour with a meridiem and no minutes.
     for match in HOUR_MERIDIEM.finditer(source_text):
+        if fractional and in_fraction(match.start(1)):
+            continue
         hour = int(match.group(1))
         if 1 <= hour <= 12:
             times.add((hour % 12 + (12 if match.group(2) in ("p", "P") else 0), 0))
@@ -1346,6 +1356,8 @@ def _sourced_times(source_text):
     # "9 in the morning" and "three in the afternoon" too: the half of the day makes the
     # number an hour.
     for match in SPOKEN_HOUR.finditer(source_text):
+        if fractional and in_fraction(match.start()):
+            continue
         word, digits, oclock, meridiem = match.group(1), match.group(2), match.group(3), match.group(4)
         hour = HOUR_WORDS[word.lower()] if word else int(digits)
         after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())

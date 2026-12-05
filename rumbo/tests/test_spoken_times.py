@@ -102,6 +102,24 @@ class SpokenHourTests(unittest.TestCase):
         self.assertNotIn((21, 45), times("quarter to ten in the morning"))
         self.assertFalse(times("half to nine"))
 
+    def test_the_hour_of_a_fraction_is_not_a_whole_hour_too(self):
+        # "half past nine am" said 9:30, not 9:00; "quarter to ten am" said 9:45, not 10:00.
+        cases = {"half past nine am": {(9, 30)}, "quarter to ten am": {(9, 45)},
+                 "quarter past nine in the morning": {(9, 15)}, "at half past 9 pm": {(21, 30)},
+                 "half past nine am and 9am": {(9, 0), (9, 30)},
+                 "at 9pm, then quarter past 9 pm": {(21, 0), (21, 15)}}
+        for text, values in cases.items():
+            self.assertEqual(times(text), values, text)
+
+    def test_a_window_start_inside_a_fraction_stays_unsourced(self):
+        doc = {"version": 1, "objective": {"text": "Plan", "quote": "Plan the talk."},
+               "items": [{"id": "I1", "text": "doors", "status": "commitment",
+                          "quote": "Doors open at half past nine am and close at ten am. The talk lasts one hour."}],
+               "checks": [window(refs=["I1"], start="09:00", end="10:00")]}
+        labels = [label for label, _reading, _value in record._unsourced(doc, doc["checks"][0])]
+        self.assertIn("start 09:00", labels)
+        self.assertNotIn("end 10:00", labels)
+
     def test_minutes_in_words_with_their_half(self):
         cases = {"nine thirty am": (9, 30), "nine-thirty a.m.": (9, 30), "nine fifteen pm": (21, 15),
                  "ten oh five in the morning": (10, 5), "seven forty-five in the evening": (19, 45)}
