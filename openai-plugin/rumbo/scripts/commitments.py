@@ -10,7 +10,7 @@ from pathlib import Path
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     subs = parser.add_subparsers(dest='command', required=True)
-    for name in ('init', 'validate', 'check', 'show', 'lookup', 'handoff'):
+    for name in ('init', 'validate', 'check', 'show', 'lookup', 'handoff', 'corrections'):
         sub = subs.add_parser(name, allow_abbrev=False)
         sub.add_argument('--record', required=True, help='Explicit authorized project record path')
         if name == 'init':

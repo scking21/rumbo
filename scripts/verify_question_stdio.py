@@ -70,7 +70,7 @@ def run(archive, destination):
             rows.append(dict(case=case,expected=expected,event_delta=delta,head_before=before[-1]['digest'],head_after=after[-1]['digest']))
         try:
             info=rpc('initialize',dict(protocolVersion='2025-11-25',capabilities={},clientInfo=dict(name='disposable-package-probe',version='1')))['result']
-            assert info['serverInfo']['version']=='0.3.7'
+            assert info['serverInfo']['version']=='0.3.8'
             process.stdin.write(json.dumps(dict(jsonrpc='2.0',method='notifications/initialized'))+'\n');process.stdin.flush()
             tools=rpc('tools/list',{})['result']['tools']; schemas={t['name']:t['inputSchema'] for t in tools}
             assert 'rumbo_submit_review' not in schemas
