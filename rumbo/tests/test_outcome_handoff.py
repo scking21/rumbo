@@ -342,6 +342,32 @@ class OutcomeHandoffTests(unittest.TestCase):
         self.assertIn("Handoff (recorded status; run handoff to verify artifact hashes): CONTINUE", result.stdout)
         self.assertIn("OUTCOME O2 [runnable] owner worker", result.stdout)
 
+    def test_show_prioritizes_runnable_and_blocked_work_past_the_display_cap(self):
+        finished = [self.verified("O"+str(i)) for i in range(1,9)]
+        self.write(self.base(finished + [self.blocked("O9"), self.runnable("O10")]))
+        result = self.run_cli("show", "--record", self.record_path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        shown = result.stdout
+        self.assertIn("OUTCOME O10 [runnable] owner worker", shown)
+        self.assertIn("write and read back index.txt", shown)
+        self.assertIn("OUTCOME O9 [blocked] owner project owner", shown)
+        self.assertIn("resume when owner records the decision", shown)
+        self.assertLess(shown.index("OUTCOME O10 "), shown.index("OUTCOME O9 "))
+        self.assertLess(shown.index("OUTCOME O9 "), shown.index("OUTCOME O1 "))
+        self.assertIn("... and 2 more outcomes", shown)
+
+    def test_show_keeps_next_action_visible_when_header_and_task_are_long(self):
+        finished = [self.verified("O"+str(i)) for i in range(1,9)]
+        pending = dict(self.runnable("O10"), text="Long task description. " * 125, owner="next reviewer")
+        plan = self.base(finished + [self.blocked("O9"), pending])
+        plan["target"] = "Long exact package target. " * 100
+        self.write(plan)
+        result = self.run_cli("show", "--record", self.record_path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Handoff (recorded status; run handoff to verify artifact hashes): CONTINUE", result.stdout)
+        self.assertIn("OUTCOME O10 [runnable] owner next reviewer:", result.stdout)
+        self.assertIn("write and read back index.txt", result.stdout)
+
     def test_invalid_rows_and_escaping_artifacts_are_rejected(self):
         cases = [
             self.base([{"id": "O1", "status": "runnable"}]),

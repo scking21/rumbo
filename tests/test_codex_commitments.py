@@ -103,6 +103,38 @@ class CodexCommitmentsTests(unittest.TestCase):
                         self.assertIn(item[field], result.stdout)
         self.assertEqual(self.record.read_bytes(), fixture.read_bytes())
 
+    def test_packaged_corrections_uses_only_regular_stdin_and_does_not_write(self):
+        self.record.parent.mkdir(parents=True)
+        chosen = "Approve the blue cover"
+        record = dict(version=1, objective=dict(text="Draft a report", quote="Draft a report"),
+                     items=[dict(id="cover", text="Blue cover", quote=chosen,
+                                 status="commitment")], checks=[])
+        self.record.write_text(json.dumps(record))
+        before = self.record.read_bytes()
+        args = ("corrections", "--record", str(self.record))
+        for turns, expected in (
+                ([chosen, "Cancel the blue cover."], ["cover"]),
+                (["Cancel the blue cover.", "I " + chosen.lower() + "."], []),
+                ([chosen, "Cancel the blue cover?", "Example: Cancel the blue cover."], []),
+                ([chosen, "Cancel the blue cover, if approved."], []),
+                ([chosen, "Cancel the blue cover...?"], []),
+                ([chosen, "Cancel the blue cover... unless the designer objects."], []),
+                ([chosen, "Cancel the blue cover", "I " + chosen.lower() + "."], []),
+                ([chosen, "Cancel the blue cover", "Restore the blue cover"], []),
+                ([chosen, "Cancel the blue cover", chosen + "."], [])):
+            with self.subTest(turns=turns):
+                result = self.run_cli(*args, input=json.dumps(turns))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                report = json.loads(result.stdout)
+                self.assertEqual([match["item_id"] for match in report["pending"]], expected)
+                self.assertFalse(report["verified_provenance"])
+                self.assertFalse(report["record_changed"])
+        for value in ("{}", "[]", "[1]", json.dumps(["x"*20001]), "[" + " " * 66000 + "]"):
+            self.assertEqual(self.run_cli(*args, input=value).returncode, 2)
+        self.assertEqual(self.run_cli(*args, "--transcript", "private.jsonl", input="[]").returncode, 2)
+        self.assertEqual(self.record.read_bytes(), before)
+        self.assertEqual(list(self.record.parent.iterdir()), [self.record])
+
     def test_denied_hook_and_transcript_surface_no_writes(self):
         for args in [('stop-gate',), ('pre-write',),
                      ('check','--record',str(self.record),'--transcript','private.jsonl'),

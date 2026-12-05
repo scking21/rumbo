@@ -18,12 +18,12 @@ class ReleaseIdentityTests(unittest.TestCase):
     def test_changed_distributions_have_new_consistent_identities(self):
         project = (ROOT/'pyproject.toml').read_text()
         self.assertEqual(re.search(r'^version = "([^"]+)"$', project, re.M).group(1), __version__)
-        self.assertEqual(__version__, '0.3.6')
+        self.assertEqual(__version__, '0.3.8')
         portable = json.loads((ROOT/'openai-plugin/rumbo/plugin.json').read_text())
         codex = json.loads((ROOT/'openai-plugin/rumbo/.codex-plugin/plugin.json').read_text())
         claude = json.loads((ROOT/'rumbo/.claude-plugin/plugin.json').read_text())
         self.assertEqual(portable['version'], '0.3.18')
-        self.assertEqual(codex['version'], '0.3.20')
+        self.assertEqual(codex['version'], '0.3.23')
         self.assertEqual(claude['version'], '0.3.49')
         self.assertTrue(portable['extensions']['com.openai']['publication']['release_notes'].startswith('0.3.18 '))
 
@@ -90,6 +90,25 @@ class ReleaseIdentityTests(unittest.TestCase):
                 self.assertEqual(result.stdout, '')
                 self.assertEqual(result.stderr, '')
             self.assertFalse((project/'.rumbo').exists())
+
+    def test_source_archive_rebuilds_identical_local_codex_package(self):
+        with tempfile.TemporaryDirectory(prefix='rumbo release ') as temp:
+            folder = Path(temp).resolve()
+            original, source_zip, rebuilt = (folder/name for name in ('local.zip', 'source.zip', 'rebuilt.zip'))
+            expected_digest = build_local(ROOT, original)
+            build_source(ROOT, source_zip)
+            prefix = 'rumbo-'+__version__+'-source/'
+            with zipfile.ZipFile(source_zip) as archive:
+                self.assertEqual([name for name in archive.namelist() if name.startswith(prefix+'experiments/')],
+                                 [prefix+'experiments/outcome-evidence/codex-receipts.json'])
+                archive.extractall(folder/'unpacked')
+            packager = folder/'unpacked'/prefix/'scripts/package_release.py'
+            result = subprocess.run([sys.executable, '-I', '-B', str(packager), '--kind', 'local',
+                                     '--output', str(rebuilt)], cwd=folder, capture_output=True,
+                                    text=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['sha256'], expected_digest)
+            self.assertTrue(rebuilt.read_bytes() == original.read_bytes(), 'Rebuilt Codex ZIP bytes differ')
 
     def test_local_zip_bundles_matching_engine_and_adapter_identities(self):
         with tempfile.TemporaryDirectory() as temp:

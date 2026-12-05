@@ -24,6 +24,13 @@ MAX_ARTIFACT_JSON_INTEGER_DIGITS = 4300
 ROLES = {'human', 'worker', 'reviewer', 'viewer'}
 REVISION_SCOPES = ('contract', 'task')
 IDENTIFIER = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')
+CHECK_OBSERVATION_RE = re.compile(r'[a-f0-9]{64}-[a-f0-9]{32}')
+CHECK_OBSERVATION_SCHEMA = (
+    'CREATE TABLE retired_check_observations(task_id TEXT NOT NULL, contract_revision INTEGER NOT NULL, '
+    'artifact_revision INTEGER NOT NULL, observation_id TEXT NOT NULL, '
+    'PRIMARY KEY(task_id, contract_revision, artifact_revision, observation_id)) WITHOUT ROWID'
+)
+
 ACTION_FIELDS = {
     'create_contract': ({'project_id','goal','original_request','decision_owner','constraints','tasks'}, {'demo','revision_scope'}),
     'revise_contract': ({'contract','expected_revision','reason'}, set()),
@@ -809,7 +816,63 @@ class Engine:
             recorded_contract_revision=record['contract_revision'], appended=appended)
         return state
 
-    def execute(self, action, arguments):
+    @classmethod
+    def _read_retired_check_observations(cls, db, invalid_code, limit_code):
+        schema = db.execute("SELECT type,sql FROM sqlite_master WHERE name='retired_check_observations'").fetchone()
+        if schema is None:
+            return []
+        if schema != ('table', CHECK_OBSERVATION_SCHEMA):
+            fail(invalid_code, 'Unexpected protected-observation schema')
+        if db.execute('SELECT COUNT(*) FROM retired_check_observations').fetchone()[0] > MAX_EVENTS:
+            fail(limit_code, 'Retired protected observations exceed the project limit')
+        rows = db.execute(
+            'SELECT task_id, contract_revision, artifact_revision, observation_id FROM retired_check_observations').fetchall()
+        for task_id, contract_rev, artifact_rev, observation_id in rows:
+            if (not isinstance(task_id, str) or not IDENTIFIER.fullmatch(task_id)
+                    or type(contract_rev) is not int or not 1 <= contract_rev <= MAX_EVENTS
+                    or type(artifact_rev) is not int or not 1 <= artifact_rev <= MAX_EVENTS
+                    or not isinstance(observation_id, str) or not CHECK_OBSERVATION_RE.fullmatch(observation_id)):
+                fail(invalid_code, 'Invalid retired protected observation')
+        return rows
+
+    @classmethod
+    def _validate_retired_check_targets(cls, rows, state, invalid_code):
+        for task_id, contract_rev, artifact_rev, observation_id in rows:
+            prefix = cls._check_observation_prefix(state['project_id'], (task_id, contract_rev, artifact_rev))
+            if contract_rev > state['contract_revision'] or not observation_id.startswith(prefix + '-'):
+                fail(invalid_code, 'Retired observation does not match the project and exact revisions')
+
+    @staticmethod
+    def _check_observation_prefix(project_id, target):
+        return hashlib.sha256(canonical([project_id, *target]).encode()).hexdigest()
+
+    @staticmethod
+    def _check_observation_is_retired(db, target, observation_id):
+        """Private coordination metadata, never counted as ledger evidence."""
+        present = db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='retired_check_observations'").fetchone()
+        return bool(present and db.execute(
+            'SELECT 1 FROM retired_check_observations WHERE task_id=? AND contract_revision=? '
+            'AND artifact_revision=? AND observation_id=?', (*target, observation_id)).fetchone())
+
+    @classmethod
+    def _retire_check_observation(cls, db, state, target, observation_id):
+        # The checksum detects wrong-target copies; it is not an authorization proof
+        # or attestation that an observation exists. Caller holds the append lock.
+        if (not isinstance(observation_id, str) or not CHECK_OBSERVATION_RE.fullmatch(observation_id)
+                or not observation_id.startswith(cls._check_observation_prefix(state['project_id'], target) + '-')):
+            fail('OBSERVATION_TARGET_MISMATCH', 'Supply a protected observation ID from this project and exact task revisions')
+        if not db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='retired_check_observations'").fetchone():
+            db.execute(CHECK_OBSERVATION_SCHEMA)
+        if cls._check_observation_is_retired(db, target, observation_id):
+            return
+        # Do not evict a marker for a still-usable token. Capacity is explicit.
+        if db.execute('SELECT count(*) FROM retired_check_observations').fetchone()[0] >= MAX_EVENTS:
+            fail('CHECK_OBSERVATION_LIMIT', 'Protected-observation limit reached; do not reuse the earlier recording')
+        db.execute('INSERT INTO retired_check_observations VALUES(?,?,?,?)', (*target, observation_id))
+
+    def execute(self, action, arguments, *, check_observation_id=None):
         if action not in ACTION_FIELDS:
             fail('UNKNOWN_ACTION', 'Supported actions are ' + ', '.join(sorted(ACTION_FIELDS)))
         if action in ('create_contract','revise_contract','decide') and self.role != 'human':
@@ -839,6 +902,12 @@ class Engine:
                 fail('LEDGER_LIMIT', 'Ledger holds its maximum of ' + str(MAX_EVENTS) + ' events; ask its owner to archive the project and start a new one')
             if action == 'request_decision' and 'observation' in arguments:
                 self._check_question(db, state, arguments['task_id'], arguments['observation'])
+            if check_observation_id is not None:
+                if action != 'run_checks':
+                    fail('BAD_INPUT', 'Observation fence applies only to check recording')
+                target = (arguments['task_id'], arguments['contract_revision'], arguments['artifact_revision'])
+                if self._check_observation_is_retired(db, target, check_observation_id):
+                    fail('STALE_CHECK_OBSERVATION', 'This protected check was explicitly superseded. Read current state; do not retry the old recording.')
             data = self._prepare(action, arguments, state, now)
             event = dict(action=action, data=data, actor=self.actor, role=self.role, at=now)
             raw = canonical(event); prev = state['ledger_head']

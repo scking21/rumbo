@@ -1642,6 +1642,60 @@ class RecordTest(unittest.TestCase):
             self._write(record)
             self.assertIsNone(self._gate({"session_id": "s2", "transcript_path": current}, env))
 
+    def test_only_later_named_corrections_reopen_a_same_session_approval(self):
+        approval = "Approve the blue cover"
+        cases = [
+            ((approval, "Cancel the blue cover"), True),
+            (("Cancel the blue cover", approval), False),
+            ((approval, "Cancel the red cover"), False),
+            ((approval, "Don't cancel the blue cover"), False),
+            ((approval, "Cancel the blue cover if Morgan agrees"), False),
+            ((approval, "Cancel the blue cover, if Morgan agrees."), False),
+            ((approval, "Cancel the blue cover?"), False),
+            ((approval, "Cancel the blue cover...?"), False),
+            ((approval, "Cancel the blue cover... unless the designer objects."), False),
+            ((approval, "Here is an example: Cancel the blue cover."), False),
+            (("Cancel the blue cover.", "I " + approval.lower() + "."), False),
+            ((approval, "Cancel the blue cover", approval), False),
+            ((approval, "Cancel the blue cover", approval + "."), False),
+            ((approval, "Cancel the blue cover", "I " + approval.lower() + "."), False),
+            ((approval, "Cancel the blue cover", "Restore the blue cover"), False),
+            ((approval, "Cancel the blue cover", "Restore the blue cover", "Cancel the blue cover."), True),
+            ((approval, "Cancel the blue cover", 'They wrote "Approve the blue cover"'), True),
+            ((approval, "Actually, cancel the blue cover; prepare a red cover instead"), True),
+        ]
+        for turns, expect in cases:
+            with self.subTest(turns=turns), tempfile.TemporaryDirectory() as folder:
+                env = dict(os.environ, RUMBO_STATE_DIR=os.path.join(folder, 'state'))
+                doc = {"version": 1, "objective": {"text": "Pick a cover", "quote": "Pick a cover"},
+                       "items": [{"id": "I1", "text": "Blue cover", "quote": approval,
+                                  "status": "commitment"}], "checks": []}
+                self._write(doc)
+                current = os.path.join(folder, "session.jsonl")
+                with open(current, "w", encoding="utf-8") as handle:
+                    for turn in ("Pick a cover", *turns):
+                        handle.write(json.dumps({"type": "user", "message": {"content": turn}}) + "\n")
+                hook = {"session_id": folder, "transcript_path": current}
+                result = self._gate(hook, env)
+                self.assertEqual(bool(result and "items[0].quote: LATER_CORRECTION" in result["reason"]), expect)
+                with open(self.record_path, encoding="utf-8") as handle:
+                    self.assertEqual(json.load(handle), doc)
+
+    def test_a_recorded_replacement_resolves_a_same_session_retraction(self):
+        with tempfile.TemporaryDirectory() as folder:
+            env = dict(os.environ, RUMBO_STATE_DIR=os.path.join(folder, 'state'))
+            doc = {"version": 1, "objective": {"text": "Pick a cover", "quote": "Pick a cover"},
+                   "items": [{"id": "I1", "text": "Blue cover", "quote": "Approve the blue cover",
+                              "status": "commitment"},
+                             {"id": "I2", "text": "Blue cover withdrawn", "quote": "Cancel the blue cover",
+                              "status": "rejected", "replaces": ["I1"]}], "checks": []}
+            self._write(doc)
+            current = os.path.join(folder, "session.jsonl")
+            with open(current, "w", encoding="utf-8") as handle:
+                for turn in ("Pick a cover", "Approve the blue cover", "Cancel the blue cover"):
+                    handle.write(json.dumps({"type": "user", "message": {"content": turn}}) + "\n")
+            self.assertIsNone(self._gate({"session_id": folder, "transcript_path": current}, env))
+
     def test_unrelated_instead_does_not_reopen_an_earlier_approval(self):
         with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as state:
             env = dict(os.environ, RUMBO_STATE_DIR=state)

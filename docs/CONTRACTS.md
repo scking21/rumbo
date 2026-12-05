@@ -84,7 +84,7 @@ Events are stored in `.rumbo/state.sqlite3`, serialized transactions with a hash
 
 ## Local review and recovery
 
-The Python owner form carries an `expected_review_basis` for each artifact. The browser route requires that value. A changed task receipt or owner decision returns HTTP 409 and leaves the ledger untouched. Reopen the current form before deciding. Trusted CLI clients may opt into the same guard. Each submitted decision still requires the configured human owner.
+The Python owner form carries an `expected_review_basis` for each artifact. The browser route requires that value. A changed task receipt or owner decision returns HTTP 409 and leaves the ledger untouched. Reopen the current form before deciding. Interactive `operator decide` shows the current criteria, evidence, and last recorded decision, and automatically binds that specific context before confirmation. A supplied basis must match the context. If it changes before the write, inspect again; other direct engine callers may opt into the same guard. Each submitted decision still requires the configured human owner.
 
 If the catalog advertises `include_review_context`, use it on `rumbo_read_artifact` to read the current criteria, latest evidence for this artifact, and its last recorded decision alongside its bytes. The artifact status indicates current acceptance. Read the project state for cross-task questions or history.
 
