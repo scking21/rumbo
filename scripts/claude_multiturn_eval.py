@@ -167,11 +167,13 @@ def _resume_state(progress, transcript_of):
 
 
 def _note(progress, note):
+    """Append a note to progress.jsonl; the error if it could not be written, else None."""
     try:
         with open(progress, "a", encoding="utf-8") as handle:
             handle.write(json.dumps(note) + "\n")
-    except OSError:
-        pass
+    except OSError as error:
+        return error
+    return None
 
 
 def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900, resume=False):
@@ -238,7 +240,13 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900,
                 # The runner names a new conversation and notes the name before the first
                 # call, so a run killed during that call can still find it on --resume.
                 session = sessions[-1] = str(uuid.uuid4())
-                _note(progress, {"turn": number, "attempt": attempt, "sent": "start", "session": session})
+                error = _note(progress, {"turn": number, "attempt": attempt, "sent": "start", "session": session})
+                if error:
+                    # Unnoted, the conversation could not be found on --resume, which would
+                    # send its prompt again in a new session: send nothing (review of 0.3.50).
+                    session = sessions[-1] = None
+                    failure = "turn %d: could not note the new session in %s: %s" % (number, progress, error)
+                    break
             command = ["claude", "-p", text, "--model", model]
             if plugin:
                 command += ["--plugin-dir", plugin]

@@ -361,6 +361,24 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(row["failure"].startswith("not resuming: cannot read"), row["failure"])
         self.assertEqual(len(self.turn_calls()), before)
 
+    def test_no_prompt_is_sent_when_the_new_session_cannot_be_noted(self):
+        # Review of this change: an unwritable progress log was ignored and the prompt sent,
+        # so --resume, finding no session, sent it again in a new one.
+        from unittest import mock
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import claude_multiturn_eval as runner
+        real = runner._note
+
+        def note(progress, entry):
+            return OSError("read-only") if entry.get("sent") == "start" else real(progress, entry)
+        os.makedirs(self.out)
+        with mock.patch.dict(os.environ, self.env), mock.patch.object(runner, "_note", side_effect=note):
+            row = runner.run_session(self.case, None, "sonnet", os.path.join(self.out, "agenda-1"))
+        # The stand-in CLI logs every call; it was never called.
+        self.assertFalse(os.path.exists(os.path.join(self.tmp.name, "home", "calls.jsonl")))
+        self.assertIn("turn 1: could not note the new session", row["failure"])
+        self.assertEqual((row["turns"], row["sessions"]), (0, []))
+
     def test_resume_finds_a_conversation_killed_during_its_first_call(self):
         # Review of this change: killed in the first call of the second conversation, before
         # any result, the run left no session id in progress.jsonl, and --resume started a
