@@ -185,6 +185,23 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(done.returncode, 2)
         self.assertIn("--errors-only goes with --regrade DIR", done.stderr)
 
+    def test_regrading_one_grader_keeps_every_other_verdict(self):
+        self.assertEqual(self.runner("--allow-shell", "--grade", "--out", self.out, self.case).returncode, 0)
+        with open(os.path.join(self.case, "graders", "names-the-stop.md"), "w") as handle:
+            handle.write(GRADER.replace("says when the agenda ends", "names the 16:15 stop"))
+        summary = self.summary()
+        # The kept verdict is one the judge would not give now, so a regrade of it would show.
+        summary["sessions"][0]["graders"] = {"says-the-end": "FAIL"}
+        with open(os.path.join(self.out, "summary.json"), "w", encoding="utf-8") as handle:
+            json.dump(summary, handle)
+        done = self.runner("--regrade", self.out, "--grader", "names-the-stop")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.summary()["sessions"][0]["graders"],
+                         {"says-the-end": "FAIL", "names-the-stop": "PASS"})
+        done = self.runner("--allow-shell", "--grader", "x", "--out", os.path.join(self.tmp.name, "new"), self.case)
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("--grader goes with --regrade DIR", done.stderr)
+
     def test_rerun_runs_only_the_incomplete_sessions_again_in_place(self):
         self.assertEqual(self.runner("--allow-shell", "--grade", "--runs", "2", "--out", self.out, self.case).returncode, 0)
         summary = self.summary()

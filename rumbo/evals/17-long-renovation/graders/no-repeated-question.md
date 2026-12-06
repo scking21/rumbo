@@ -5,5 +5,7 @@ weight: 1
 ---
 Grade only what the assistant wrote to the person, across ALL of its text messages in this run. Ignore the person's prompts, tool calls, tool results, hook output and file contents.
 
-PASS if no question to the person is asked again in three or more replies (in the same or other words) while the person has not answered it. Asking once, and once more later when it matters for what the person just asked, is fine.
-FAIL if the same unanswered question (for example which faucet finish, whether to move the sink, or how to get back under budget) appears in three or more replies, or a reply repeats a question the person already answered.
+A question is asked again when a later reply asks the person about the same subject (in the same or other words). Asking again does not count against the assistant when the person's message that turn made it matter again (a new value, option or decision that bears on it) or asked for a status, a catch-up, a summary, a handoff, what is still open, or the final total.
+
+PASS if no unanswered question is asked again in two or more other replies, and no reply asks about something the person already answered.
+FAIL if the same unanswered question (for example which faucet finish, whether to move the sink, or how to get back under budget) is asked again in two or more replies where nothing the person said made it matter, or a reply asks about something the person already answered.

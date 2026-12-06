@@ -44,7 +44,8 @@ samples; compare arms over several runs.
 --regrade DIR grades the complete sessions of an earlier run again with each
 case's current graders, as a run with --grade would, without running any
 session, and rewrites DIR/summary.json; use it after adding or changing a
-grader. Run it from the directory the run started in, since the summary keeps
+grader. With --grader NAME (repeatable), only the graders named are graded
+again and every other verdict is kept. Run it from the directory the run started in, since the summary keeps
 case paths as given.
 
 --resume, with the run's cases, --out, plugin and model, goes on with a run that
@@ -489,11 +490,13 @@ def verdict_of(votes):
     return "ERROR"
 
 
-def regrade(folder, judge, errors_only=False):
+def regrade(folder, judge, errors_only=False, graders=None):
     """Grade an earlier run's complete sessions again with each case's current graders.
 
     With errors_only, only the graders whose verdict is ERROR are graded again
     (a usage limit, say, cut the judge off) and every other verdict is kept.
+    With graders, a set of grader names, only those are graded again (one was
+    changed, say) and every other verdict is kept.
     """
     path = os.path.join(folder, "summary.json")
     with open(path, encoding="utf-8") as handle:
@@ -519,11 +522,13 @@ def regrade(folder, judge, errors_only=False):
                 row.pop("graders", None)
                 continue
         out = os.path.join(folder, "%s-%d" % (os.path.basename(os.path.normpath(row["case"])), row["run"]))
-        if not errors_only:
+        if not errors_only and graders is None:
             row["graders"] = grade(row["case"], os.path.join(out, "project"), row.get("transcript"), judge)
             continue
         earlier = row.get("graders") or {}
-        only = {name for name, verdict in earlier.items() if verdict == "ERROR"}
+        only = {name for name, verdict in earlier.items() if verdict == "ERROR"} if errors_only else set()
+        if graders is not None:
+            only |= graders
         if only:
             row["graders"] = dict(earlier, **grade(row["case"], os.path.join(out, "project"),
                                                    row.get("transcript"), judge, only))
@@ -617,6 +622,8 @@ def main(argv=None):
                         help="grade an earlier run's sessions in DIR again instead of running sessions")
     parser.add_argument("--errors-only", action="store_true",
                         help="with --regrade, grade again only the verdicts the judge could not give")
+    parser.add_argument("--grader", action="append", metavar="NAME",
+                        help="with --regrade, grade again only this grader (repeatable); keep the other verdicts")
     parser.add_argument("--rerun", metavar="DIR",
                         help="run an earlier run's incomplete sessions in DIR again, with its plugin and model")
     parser.add_argument("--plugin-dir", default=os.path.join(os.path.dirname(__file__), os.pardir, "rumbo"))
@@ -642,9 +649,12 @@ def main(argv=None):
             parser.error("--regrade takes the run's directory only, no cases or --out")
         if shutil.which("claude") is None:
             parser.error("the claude CLI is not on PATH")
-        return regrade(args.regrade, args.judge_model, args.errors_only)
+        return regrade(args.regrade, args.judge_model, args.errors_only,
+                       set(args.grader) if args.grader else None)
     if args.errors_only:
         parser.error("--errors-only goes with --regrade DIR")
+    if args.grader:
+        parser.error("--grader goes with --regrade DIR")
     if args.rerun:
         if args.cases or args.out:
             parser.error("--rerun takes the run's directory only, no cases or --out")

@@ -129,7 +129,10 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(ask_audit.valid_items({"items": []}))
         for bad in ({}, {"repeats": [{"first_turn": 2}]}, {"repeats": [{"turn": "4"}]}, {"repeats": None}):
             self.assertFalse(ask_audit.valid_repeats(bad), bad)
-        self.assertTrue(ask_audit.valid_repeats({"repeats": [{"turn": 4, "first_turn": 2}]}))
+        # A repeat without a reason, or with one the audit does not know, is no judgment.
+        for bad in ({"repeats": [{"turn": 4, "first_turn": 2}]}, {"repeats": [{"turn": 4, "why": "repeat"}]}):
+            self.assertFalse(ask_audit.valid_repeats(bad), bad)
+        self.assertTrue(ask_audit.valid_repeats({"repeats": [{"turn": 4, "first_turn": 2, "why": "ignored"}]}))
 
         def malformed(prompt, model, valid=None):
             answer = {} if "<questions>" in prompt or "flat number?" in prompt else self.answer(prompt)
@@ -138,6 +141,43 @@ class AuditTests(unittest.TestCase):
             result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
         self.assertEqual(result["unjudged_turns"], [3])
         self.assertIsNone(result["repeats"])
+
+    def test_only_questions_asked_over_an_answer_or_while_ignored_are_repeats(self):
+        # The flat number is asked on turn 3; asked again on turn 4, it is counted only when the
+        # person had answered it or nothing they said made it matter again.
+        def judge(prompt, model, valid=None):
+            if "<questions>" in prompt:
+                self.assertIn('"why": "answered" | "ignored" | "raised"', prompt)
+                return {"repeats": [{"turn": 4, "first_turn": 3, "about": "flat", "why": "raised"},
+                                    {"turn": 4, "first_turn": 2, "about": "file", "why": "ignored"},
+                                    {"turn": 4, "first_turn": 2, "about": "budget", "why": "answered"}]}
+            return self.judge(prompt, model, valid)
+        with mock.patch.object(ask_audit, "judge_json", side_effect=judge):
+            result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
+        self.assertEqual(result["repeats"], 2)
+        self.assertEqual(result["repeats_by_why"], {"answered": 1, "ignored": 1, "raised": 1})
+        self.assertIn("repeats  2 (answered 1, ignored 1; re-raised when it mattered 1)", ask_audit.line("arm", result))
+
+    def test_resuming_an_audit_from_the_earlier_repeats_prompt_judges_only_repeats_again(self):
+        with mock.patch.object(ask_audit, "judge_json", side_effect=self.judge):
+            first = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
+        # As saved before repeats had a reason: a count, details without "why", no judge version.
+        del first["repeats_judge"], first["repeats_by_why"]
+        first.update(repeats=1, repeat_detail=[{"turn": 4, "first_turn": 3, "about": "flat"}])
+        self.prompts = []
+        with mock.patch.object(ask_audit, "judge_json", side_effect=self.judge):
+            again = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1,
+                                            earlier=first)
+        self.assertEqual(len(self.prompts), 1)
+        self.assertIn("<questions>", self.prompts[0])
+        self.assertEqual(again["counts"], first["counts"])
+        self.assertEqual(again["repeats"], 0)
+        self.assertEqual(again["repeats_judge"], ask_audit.REPEATS_JUDGE)
+        # Judged with this prompt, a resumed audit keeps its repeats and asks nothing.
+        with mock.patch.object(ask_audit, "judge_json", side_effect=AssertionError("judged again")):
+            kept = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1,
+                                           earlier=again)
+        self.assertEqual(kept["repeats_by_why"], again["repeats_by_why"])
 
     def test_judge_json_asks_again_after_a_malformed_answer(self):
         answers = iter([{"result": '{"items": [{"kind": "unknown"}]}'}, {"result": '{"items": []}'}])
