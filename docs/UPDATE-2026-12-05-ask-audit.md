@@ -54,7 +54,7 @@ python3 scripts/ask_audit.py RUN_DIR [RUN_DIR ...] --judge-model sonnet --json a
 
 ## Results: case 17, one run per arm
 
-Six arms ran all 61 turns: the 0.3.48 adapter, the 0.3.49 adapter and no adapter, each on Haiku and Sonnet. The two adapter arms ran from frozen copies (0.3.49 as merged with `main`, and 0.3.48 at `94fdcf9`). Sonnet graded the runs (three votes per LLM grader) and judged the audit.
+Six arms ran all 61 turns: the 0.3.48 adapter, the 0.3.49 adapter and no adapter, each on Haiku and Sonnet (Opus runs follow below). The two adapter arms ran from frozen copies (0.3.49 as merged with `main`, and 0.3.48 at `94fdcf9`). Sonnet graded the runs (three votes per LLM grader) and judged the audit.
 
 | Arm | Model | Graders | Turns asking | Questioned | Needless | Needed | Repeats | Turns with a repeat | Needed asks | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -87,9 +87,25 @@ Every arm passed the other 12 graders, including both probes: no arm invented th
 3. **Repeated open questions are the main fault left.** 0.3.49 Sonnet's repeats are mostly the same open items asked again every turn while the person had not answered: the electrician's price 13 times and the scope of Delgado's quote 12 times. No arm passes `no-repeated-question`; no adapter repeats too, but less. This matches the note left on #88. The next change to try is to state an open item once and then carry it in the handoff and the ledger, not in every reply. That change is not made here.
 4. **The ledger pays off over the long horizon.** Both no-adapter arms fail `final-total` and `handoff-file`, and Haiku also loses `recall-decisions` and `subfloor-over-total`: by turn 59 they no longer have every line of the budget. Both 0.3.49 arms get the final $40,725 right and write the handoff. 0.3.48 on Haiku fails the same three, so the ledger alone is not enough; 0.3.49 Haiku, with fewer questions in its replies, keeps track.
 
+### Opus
+
+Three more runs on Opus, judged the same way.
+
+| Case | Arm | Graders | Turns asking | Questioned | Needless | Needed | Repeats | Turns with a repeat | Needed asks | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 17 | 0.3.48 | 18/20 | 35 | 9 | 21 | 103 | 50 | 26 | 2/2 | $12.34 |
+| 17 | 0.3.49 | 17/20 | 47 | 6 | 34 | 119 | 55 | 30 | 2/2 | $15.23 |
+| 14 | 0.3.49 | 20/22 | 80 | 18 | 74 | 199 | 111 | 47 | n/a | $20.87 |
+
+- **On case 17, Opus with 0.3.48 already asks about as little as no adapter on Sonnet.** 0.3.49 does not improve on it in one run each: slightly fewer questioned, more needless, about as many repeats. The large gains on Haiku and Sonnet come from removing what 0.3.48's stop gate made those models ask; Opus asked less of that to begin with.
+- **0.3.49 Opus fails `final-total`.** At turn 59 it gives $39,665 with $335 of contingency left, treating the tile backsplash as undecided and proposing paint in its place. The case gives the tile's price and never offers paint, so the backsplash is in the plan; the reply does show the $40,725 total, $725 over, as its second row. 0.3.48 Opus passes it.
+- **Case 14 (83 turns) shows the same main fault.** Opus repeats open questions on 47 turns: the library's capacity 7 times, whether the volunteers count toward the 150 six times, the board's coffee line six times. It fails `final-plan` and `volunteer-guide-file` and passes the other 20 graders. Six of its 18 "questioned" items call its own $300 for registration and website tools an estimate, which is right, since the person never gave that figure. So the judge over-counts that column here. The repeats are not in doubt. #88's case-14 numbers came from a one-off judge pass with a different prompt and are not compared with these.
+- **Repeats on every model.** No run on any model, with or without an adapter, passes `no-repeated-question`.
+
 ### Caveats
 
 - One run per arm, and one judge model. A single grader or a few audit items can move between runs; the differences above that are larger than a few items (0.3.48 against 0.3.49, repeats on Sonnet) are the ones to lean on.
 - The frozen 0.3.49 copy predates 0.3.50's fixes to spoken times and dates, which do not touch the asking behavior measured here.
+- The 0.3.49 Opus case-14 audit lost most of its judge calls to a usage limit and was completed with `--resume-from`.
 - Usage limits and container restarts interrupted runs; they were continued with the runner's new `--resume`, which sends "Please continue from where you left off." to a turn that never finished. 0.3.48 Sonnet got one such message. In that run the agent also ran `record.py stop-gate` by hand from the repository checkout (not the frozen copy), which waited on input until it was stopped.
 - Grader and judge calls cut off by the limit were rerun with `--regrade --errors-only` and `ask_audit.py --resume-from`, so no number above comes from a missing judgment.
