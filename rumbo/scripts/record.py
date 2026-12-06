@@ -5666,7 +5666,8 @@ def _stop_gate(args, hook_input):
                     if item["quote"].strip() not in whole_turns:
                         unverified.add(path)
         named_corrections = _named_corrections(messages)
-        folded = _Messages([_fold(message) for message in messages] if unverified or named_corrections else [])
+        folded_turns = [_fold(message) for message in messages] if unverified or named_corrections else []
+        folded = _Messages(folded_turns)
         saved = _read_ledger(args.record)
         if saved is None:
             ledger_parts.append(LEDGER_UNREADABLE)
@@ -5692,7 +5693,7 @@ def _stop_gate(args, hook_input):
                         ledger[key] = {"session": session_id or "", "seen": datetime.date.today().isoformat()}
                         changed = True
                 if in_force and item["id"] not in replaced and path not in strict_paths and named_corrections:
-                    said = _later_named_correction(item, quote, folded.folded, named_corrections)
+                    said = _later_named_correction(item, quote, folded_turns, named_corrections)
                     if said:
                         parts.append('%s: LATER_CORRECTION: this decision is still in the record, but the user '
                                      'later said "%s"; reconcile it before finishing. Do not infer a replacement.' % (path, said))
