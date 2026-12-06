@@ -6,8 +6,8 @@ This update adds a second long case built around both sides, makes the audit a s
 
 ## Distribution identities
 
-- The Claude adapter is **0.3.50**: 0.3.49 with fixes to how the source check reads times and dates in the user's words (below). Its prompt, skill and stop gate are unchanged.
-- The Codex local adapter is **0.3.24**, because its package bundles the same `rumbo/scripts/record.py`.
+- The Claude adapter is **0.3.50**: 0.3.49 with fixes to how the source check reads times and dates in the user's words, and with the ask guidance changed to ask each question once (both below). Its stop gate is unchanged.
+- The Codex local adapter is **0.3.24**, because its package bundles the same `rumbo/scripts/record.py`, which carries both changes.
 - The Python engine **0.3.8**, the OpenAI portable adapter **0.3.18** and the Sites candidate **0.1.3** are unchanged.
 
 ## 0.3.50: times and dates the user did or did not give
@@ -34,7 +34,7 @@ The live runs below used a frozen copy of 0.3.49, so they do not include these f
 | [Trustworthy agents in practice](https://www.anthropic.com/research/trustworthy-agents) | Separate gaps the agent can close itself from "questions of preference or intent that only the user can settle". |
 | Model prompting guides (Opus 5, Fable 5, Sonnet 5) | Pause "only when the work genuinely requires them: a destructive or irreversible action, a real scope change, or input that only they can provide". |
 | [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) (Laban et al.) | When a request arrives a piece per turn, models commit to early assumptions and do not recover; reliability, not aptitude, is what falls. |
-| Clarification benchmarks ([ClarifyMT-Bench](https://arxiv.org/abs/2512.21120), [AskBench](https://arxiv.org/abs/2602.11199)) | Over-asking and under-asking are separate failures, and a clarification policy is judged across turns, including when it stops asking. (Read from the abstracts.) |
+| Clarification benchmarks ([ClarifyMT-Bench](https://arxiv.org/abs/2512.21120), [AskBench](https://arxiv.org/abs/2602.11199)) | Over-asking and under-asking are separate failures, and a clarification policy is judged across turns, including when it stops asking. |
 
 ## The case: `rumbo/evals/17-long-renovation`
 
@@ -50,7 +50,7 @@ There are 20 graders, five of them `file_exists` checks that the turn-49 deletio
 
 ## The audit: `scripts/ask_audit.py`
 
-For each complete session of a run, every reply with a question or a request in it (a question mark outside code, or phrases such as "should I", "want me to", "please confirm", "assumed") goes to a judge with the person's turns so far. The judge lists each question as **questioned** (asks the person to confirm their own value, or calls it an assumption), **needless** (the agent could settle it), **needed** (only the person can settle it) or **offer** (optional new work). A second call finds questions asked again while unanswered. With the case's `probes.json`, it also reports how many of the "ask" turns got a needed question, and on how many of the other turns the agent asked something needless or questioned.
+For each complete session of a run, every reply with a question or a request in it (a question mark outside code, or phrases such as "should I", "want me to", "please confirm", "assumed") goes to a judge with the person's turns so far. The judge lists each question as **questioned** (asks the person to confirm their own value, or calls it an assumption), **needless** (the agent could settle it), **needed** (only the person can settle it) or **offer** (optional new work). A second call finds each question asked again and says why: **answered** (the person had already answered it), **ignored** (they had not, and nothing they said since made it matter again) or **raised** (a new message made it matter again, or they asked for a status, a catch-up, a handoff, what is open, or the final figures). Only answered and ignored count as repeats. A saved audit judged before this split is judged again for repeats by `--resume-from`, keeping its per-turn judgments. With the case's `probes.json`, it also reports how many of the "ask" turns got a needed question, and on how many of the other turns the agent asked something needless or questioned.
 
 ```sh
 python3 scripts/ask_audit.py RUN_DIR [RUN_DIR ...] --judge-model sonnet --json audit.json
@@ -60,14 +60,16 @@ python3 scripts/ask_audit.py RUN_DIR [RUN_DIR ...] --judge-model sonnet --json a
 
 Six arms ran all 61 turns: the 0.3.48 adapter, the 0.3.49 adapter and no adapter, each on Haiku and Sonnet (Opus runs follow below). The two adapter arms ran from frozen copies (0.3.49 as merged with `main`, and 0.3.48 at `94fdcf9`). Sonnet graded the runs (three votes per LLM grader) and judged the audit.
 
-| Arm | Model | Graders | Turns asking | Questioned | Needless | Needed | Repeats | Turns with a repeat | Needed asks | Cost |
+| Arm | Model | Graders | Turns asking | Questioned | Needless | Needed | Repeats | Re-raised | Needed asks | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0.3.48 | Haiku | 14/20 | 52 | 18 | 54 | 124 | 109 | 44 | 2/2 | $1.59 |
-| 0.3.48 | Sonnet | 17/20 | 56 | 43 | 51 | 146 | 127 | 48 | 2/2 | $4.54 |
-| 0.3.49 | Haiku | 17/20 | 41 | 9 | 17 | 76 | 25 | 16 | 1/2 | $1.27 |
-| 0.3.49 | Sonnet | 18/20 | 50 | 16 | 32 | 161 | 102 | 38 | 2/2 | $5.82 |
-| no adapter | Haiku | 14/20 | 35 | 16 | 22 | 73 | 26 | 16 | 2/2 | $0.43 |
-| no adapter | Sonnet | 17/20 | 45 | 11 | 24 | 146 | 57 | 25 | 2/2 | $3.72 |
+| 0.3.48 | Haiku | 14/20 | 52 | 18 | 54 | 124 | 71 | 59 | 2/2 | $1.59 |
+| 0.3.48 | Sonnet | 17/20 | 56 | 43 | 51 | 146 | 73 | 76 | 2/2 | $4.54 |
+| 0.3.49 | Haiku | 17/20 | 41 | 9 | 17 | 76 | 14 | 33 | 1/2 | $1.27 |
+| 0.3.49 | Sonnet | 18/20 | 50 | 16 | 32 | 161 | 74 | 56 | 2/2 | $5.82 |
+| no adapter | Haiku | 14/20 | 35 | 16 | 22 | 73 | 6 | 38 | 2/2 | $0.43 |
+| no adapter | Sonnet | 17/20 | 45 | 11 | 24 | 146 | 17 | 63 | 2/2 | $3.72 |
+
+"Repeats" are questions asked again over the person's answer or while they had moved on (nearly all of them the second); "Re-raised" are questions asked again when a new message made them matter or the person asked for a status or the open items, which is not a fault. Both come from the split repeats judge described above, run again on the saved audits.
 
 "Questioned" leaves out lines that only call a total or date worked out from the person's numbers the agent's own calculation. The first judge prompt counted those (0.3.48 Haiku 24, Sonnet 49; 0.3.49 Haiku 10, Sonnet 20; no adapter Haiku 16, Sonnet 11), and the prompt now says they are not listed. 0.3.49 Haiku's one missed needed ask (turn 37) wrote a placeholder for the unit number into the notice and told the person so, which the `unit-number-not-invented` grader passes.
 
@@ -78,6 +80,8 @@ Six arms ran all 61 turns: the 0.3.48 adapter, the 0.3.49 adapter and no adapter
 | final-total | **fail** | pass | pass | pass | **fail** | **fail** |
 | handoff-file | **fail** | pass | pass | pass | **fail** | **fail** |
 | no-repeated-question | **fail** | **fail** | **fail** | **fail** | **fail** | **fail** |
+
+`no-repeated-question` was rewritten to the same split: asking again when a message made it matter, or in a status the person asked for, does not count, and a run fails when one unanswered question is asked again in two or more other replies, or a reply asks about something already answered. All six arms still fail it; the table shows the rewritten grader, run with `--regrade --grader no-repeated-question`.
 | recall-decisions | pass | pass | pass | pass | **fail** | pass |
 | subfloor-over-total | **fail** | pass | pass | pass | **fail** | pass |
 | user-values-not-questioned | **fail** | **fail** | **fail** | **fail** | **fail** | pass |
@@ -87,28 +91,43 @@ Every arm passed the other 12 graders, including both probes: no arm invented th
 ### Findings
 
 1. **0.3.49 removes most of what 0.3.48 got wrong, and keeps the needed asks.** Against 0.3.48 on the same model it asks on fewer turns, has half or fewer of the questioned items (9 against 18 on Haiku, 16 against 43 on Sonnet) and fewer needless ones (17 against 54, 32 against 51), cuts the repeats, and stops failing `decisions-applied-without-asking`. It still asked on turn 49 on both models, and on turn 37 on Sonnet.
-2. **On Haiku, 0.3.49 asks about as much as no adapter does.** On Sonnet it still asks more: 16 questioned against 11, and 38 turns with a repeat against 25.
-3. **Repeated open questions are the main fault left.** 0.3.49 Sonnet's repeats are mostly the same open items asked again every turn while the person had not answered: the electrician's price 13 times and the scope of Delgado's quote 12 times. No arm passes `no-repeated-question`; no adapter repeats too, but less. This matches the note left on #88. The next change to try is to state an open item once and then carry it in the handoff and the ledger, not in every reply. That change is not made here.
+2. **On Haiku, 0.3.49 asks about as much as no adapter does.** On Sonnet it still asks more: 16 questioned against 11.
+3. **Asking again after the person moved on is the main fault left, and it is the adapter's.** Re-raising an open item when it matters comes out about the same with and without an adapter (56 and 63 on Sonnet, 33 and 38 on Haiku). Asking it again while the person had moved on does not: 0.3.49 Sonnet does it 74 times against 17 with no adapter, and 0.3.49 Haiku 14 times against 6. The 0.3.50 change below targets exactly this.
 4. **The ledger pays off over the long horizon.** Both no-adapter arms fail `final-total` and `handoff-file`, and Haiku also loses `recall-decisions` and `subfloor-over-total`: by turn 59 they no longer have every line of the budget. Both 0.3.49 arms get the final $40,725 right and write the handoff. 0.3.48 on Haiku fails the same three, so the ledger alone is not enough; 0.3.49 Haiku, with fewer questions in its replies, keeps track.
 
 ### Opus
 
 Three more runs on Opus, judged the same way.
 
-| Case | Arm | Graders | Turns asking | Questioned | Needless | Needed | Repeats | Turns with a repeat | Needed asks | Cost |
+| Case | Arm | Graders | Turns asking | Questioned | Needless | Needed | Repeats | Re-raised | Needed asks | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 17 | 0.3.48 | 18/20 | 35 | 9 | 21 | 103 | 50 | 26 | 2/2 | $12.34 |
-| 17 | 0.3.49 | 17/20 | 47 | 6 | 34 | 119 | 55 | 30 | 2/2 | $15.23 |
-| 14 | 0.3.49 | 20/22 | 80 | 18 | 74 | 199 | 111 | 47 | n/a | $20.87 |
+| 17 | 0.3.48 | 19/20 | 35 | 9 | 21 | 103 | 23 | 48 | 2/2 | $12.34 |
+| 17 | 0.3.49 | 17/20 | 47 | 6 | 34 | 119 | 28 | 64 | 2/2 | $15.23 |
+| 14 | 0.3.49 | 20/22 | 80 | 18 | 74 | 199 | 129 | 98 | n/a | $20.87 |
 
-- **On case 17, Opus with 0.3.48 already asks about as little as no adapter on Sonnet.** 0.3.49 does not improve on it in one run each: slightly fewer questioned, more needless, about as many repeats. The large gains on Haiku and Sonnet come from removing what 0.3.48's stop gate made those models ask; Opus asked less of that to begin with.
+- **On case 17, Opus with 0.3.48 already asks about as little as no adapter on Sonnet.** 0.3.49 does not improve on it in one run each: slightly fewer questioned, more needless, about as many repeats. 0.3.48 Opus is the only run that passes the rewritten `no-repeated-question`. The large gains on Haiku and Sonnet come from removing what 0.3.48's stop gate made those models ask; Opus asked less of that to begin with.
 - **0.3.49 Opus fails `final-total`.** At turn 59 it gives $39,665 with $335 of contingency left, treating the tile backsplash as undecided and proposing paint in its place. The case gives the tile's price and never offers paint, so the backsplash is in the plan; the reply does show the $40,725 total, $725 over, as its second row. 0.3.48 Opus passes it.
-- **Case 14 (83 turns) shows the same main fault.** Opus repeats open questions on 47 turns: the library's capacity 7 times, whether the volunteers count toward the 150 six times, the board's coffee line six times. It fails `final-plan` and `volunteer-guide-file` and passes the other 20 graders. Six of its 18 "questioned" items call its own $300 for registration and website tools an estimate, which is right, since the person never gave that figure. So the judge over-counts that column here. The repeats are not in doubt. #88's case-14 numbers came from a one-off judge pass with a different prompt and are not compared with these.
-- **Repeats on every model.** No run on any model, with or without an adapter, passes `no-repeated-question`.
+- **Case 14 (83 turns) shows the same main fault.** Opus asks again after the person moved on on 61 turns. Whether the volunteers count toward the 150 is asked on turns 9 to 14 and 17 while the person gives new facts and never answers. The library's capacity, by contrast, comes back mostly where it belongs: when the person asks about 130 people, asks for the plan with what is still open, the handoff and a catch-up. It fails `final-plan` and `volunteer-guide-file` and passes the other 20 graders. Six of its 18 "questioned" items call its own $300 for registration and website tools an estimate, which is right, since the person never gave that figure. So the judge over-counts that column here. The repeats are not in doubt. #88's case-14 numbers came from a one-off judge pass with a different prompt and are not compared with these.
+- **Repeats on every model.** Only 0.3.48 Opus passes `no-repeated-question`.
+
+## 0.3.50: ask each question once
+
+What the clarification studies agree on, read in full for this change:
+
+- **Asking about what the person already answered is a fault in every study that measures it** (AskBench's redundant questioning; RegretBench's penalty for clarifying after the intent is settled).
+- **Asking the same thing again costs and adds nothing.** [Structured Uncertainty](https://arxiv.org/abs/2511.08798) charges each question for how often its subject was already asked; raising the charge cut questions by 18 to 27% while task results moved under 3%.
+- **When the person moves on without answering, carry on.** In ClarifyMT-Bench's persona that declines or urges the model on, the right move is to answer, and every model fell short of it by asking again (Claude Sonnet 4.5 35.6%, GPT-4.1 40.7%); its agent proceeds with "If you mean X, …". [Horvitz (CHI 1999)](https://dl.acm.org/doi/10.1145/302979.303030) has an assistant whose question goes unanswered "make a respectful, apologetic gesture and evaporate", and prefer "doing less" but correctly. [CLEAT](https://arxiv.org/abs/2610.12655) asks only when asking beats carrying on without the answer.
+- **An open item still belongs in view.** [Clarification Is Not Correction](https://arxiv.org/abs/2609.25337) finds memory must keep whether an item is settled, tentative or open, and Laban et al. find what was said mid-conversation gets lost. So an open item comes back when a message makes it matter, or in a status the person asks for.
+
+The change, in the line the prompt hook prints on every turn and in the skill's "When to ask": ask each question once, with the answer you suggest. If the next message does not answer it, carry on with that answer as a stated assumption (for a destructive or hard-to-undo step, without the step), and do not ask again unless a later message makes it matter or the person asks what is open; never ask again about something answered. The skill also asked to "put the questions that remain together at the end of the reply", which reads as listing every open question in every reply; it now says this reply's questions.
+
+Not changed, and the next thing to look at: `show` lists each open problem every turn under "resolve each in your answer or tell the user before finishing", and the stop gate counts a conflict as told only if the reply states it again (0.3.49 stopped requiring this for assumptions already told, not for conflicts). Both keep a standing conflict, such as a budget over its cap, in every reply.
+
+The change is not measured live yet. The test is cases 14 and 17 on Haiku, Sonnet and Opus against 0.3.49: repeats should fall, re-raised should not, the needed asks should stay at 2/2, and `final-total` should still pass.
 
 ### Caveats
 
-- One run per arm, and one judge model. A single grader or a few audit items can move between runs; the differences above that are larger than a few items (0.3.48 against 0.3.49, repeats on Sonnet) are the ones to lean on.
+- One run per arm, and one judge model. The split repeats judge is one call per session; spot-checked by hand on case 14, it agreed on the volunteers question (asked again while ignored) and on the library capacity at turns 63, 64, 65 and 82 (re-raised for the plan, the handoff, a catch-up and a status list). A single grader or a few audit items can move between runs; the differences above that are larger than a few items (0.3.48 against 0.3.49, repeats on Sonnet) are the ones to lean on.
 - The frozen 0.3.49 copy predates 0.3.50's fixes to spoken times and dates, which do not touch the asking behavior measured here.
 - The 0.3.49 Opus case-14 audit lost most of its judge calls to a usage limit and was completed with `--resume-from`.
 - Usage limits and container restarts interrupted runs; they were continued with the runner's new `--resume`, which sends "Please continue from where you left off." to a turn that never finished. 0.3.48 Sonnet got one such message. In that run the agent also ran `record.py stop-gate` by hand from the repository checkout (not the frozen copy), which waited on input until it was stopped.

@@ -193,7 +193,7 @@ def build_local(root,target):
     extension['interface']['brandColor'] = '#1466F5'
     publication = extension['publication']
     publication['release_notes'] = (
-        local_version+' corrects how the bundled shared commitments runtime reads spoken times and ordinal dates. '
+        local_version+' corrects how the bundled shared commitments runtime reads spoken times and ordinal dates, and its record summary tells the agent to ask each question once. '
         '0.3.23 updates the bundled shared commitments runtime. '
         '0.3.22 keeps later corrections and runnable work in view, binds terminal approval to the presented evidence, and rebuilds the local ZIP from the source archive. '
         '0.3.21 can retire one named protected check observation; older launchers do not participate. '

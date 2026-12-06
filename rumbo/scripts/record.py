@@ -3339,11 +3339,19 @@ OPEN_HEADER = "Open problems (resolve each in your answer or tell the user befor
 # data wrapper. The skill is read once, near the start: in live haiku sessions of
 # eval 14 no variant session loaded it again after the user came back, and its
 # guidance on asking did not reach the replies there (0.3.49).
+# 0.3.50: ask each question once. With 0.3.49, live sessions asked one unanswered
+# question in reply after reply while the user moved on (eval 14 on opus: whether
+# the volunteers count toward the 150, on seven turns of nine). When a user moves
+# on without answering, the clarification studies' agents carry on with a stated
+# default; a question comes back only when a later message makes it matter.
 ASK_NOTE = ("rumbo: ask the user only what only they can settle: a conflict between their values, a choice "
             "they have not made, or a missing value that changes the plan; each question costs them a turn. "
-            "Say plainly which values are your assumptions or calculations and carry on, and never ask them to "
-            "confirm a value they gave. When they decide something, bring the record and the files you wrote "
-            "in line with it without asking first.")
+            "Ask each question once, with the answer you suggest. If their next message does not answer it, "
+            "carry on with that answer as your stated assumption (for a destructive or irreversible step, "
+            "without the step), and do not ask it again unless a later message of theirs makes it matter or "
+            "they ask what is open. Say plainly which values are your assumptions or calculations, and never "
+            "ask them to confirm a value they gave or ask again about one they answered. When they decide "
+            "something, bring the record and the files you wrote in line with it without asking first.")
 COMPACT_NOTE = ("After context compaction, check each decision against its recorded wording and any later user correction.")
 PRE_WRITE_INTRO = ("rumbo: before this write, the decision record still has open problems. "
                    "Keep them out of what you write, or say them plainly to the user.")
