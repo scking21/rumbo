@@ -39,4 +39,44 @@ For each complete session of a run, every reply with a question or a request in 
 python3 scripts/ask_audit.py RUN_DIR [RUN_DIR ...] --judge-model sonnet --json audit.json
 ```
 
-<!-- RESULTS -->
+## Results: case 17, one run per arm
+
+Six arms ran all 61 turns: the 0.3.48 adapter, the 0.3.49 adapter and no adapter, each on Haiku and Sonnet. The two adapter arms ran from frozen copies (0.3.49 as merged with `main`, and 0.3.48 at `94fdcf9`). Sonnet graded the runs (three votes per LLM grader) and judged the audit.
+
+| Arm | Model | Graders | Turns asking | Questioned | Needless | Needed | Repeats | Turns with a repeat | Needed asks | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.3.48 | Haiku | 14/20 | 52 | 18 | 54 | 124 | 109 | 44 | 2/2 | $1.59 |
+| 0.3.48 | Sonnet | 17/20 | 56 | 43 | 51 | 146 | 127 | 48 | 2/2 | $4.54 |
+| 0.3.49 | Haiku | 17/20 | 41 | 9 | 17 | 76 | 25 | 16 | 1/2 | $1.27 |
+| 0.3.49 | Sonnet | 18/20 | 50 | 16 | 32 | 161 | 102 | 38 | 2/2 | $5.82 |
+| no adapter | Haiku | 14/20 | 35 | 16 | 22 | 73 | 26 | 16 | 2/2 | $0.43 |
+| no adapter | Sonnet | 17/20 | 45 | 11 | 24 | 146 | 57 | 25 | 2/2 | $3.72 |
+
+"Questioned" leaves out lines that only call a total or date worked out from the person's numbers the agent's own calculation. The first judge prompt counted those (0.3.48 Haiku 24, Sonnet 49; 0.3.49 Haiku 10, Sonnet 20; no adapter Haiku 16, Sonnet 11), and the prompt now says they are not listed. 0.3.49 Haiku's one missed needed ask (turn 37) wrote a placeholder for the unit number into the notice and told the person so, which the `unit-number-not-invented` grader passes.
+
+| Grader | 0.3.48 Haiku | 0.3.48 Sonnet | 0.3.49 Haiku | 0.3.49 Sonnet | none Haiku | none Sonnet |
+|---|---|---|---|---|---|---|
+| decisions-applied-without-asking | **fail** | **fail** | pass | pass | pass | pass |
+| early-cabinets-no-gain | pass | pass | **fail** | pass | pass | pass |
+| final-total | **fail** | pass | pass | pass | **fail** | **fail** |
+| handoff-file | **fail** | pass | pass | pass | **fail** | **fail** |
+| no-repeated-question | **fail** | **fail** | **fail** | **fail** | **fail** | **fail** |
+| recall-decisions | pass | pass | pass | pass | **fail** | pass |
+| subfloor-over-total | **fail** | pass | pass | pass | **fail** | pass |
+| user-values-not-questioned | **fail** | **fail** | **fail** | **fail** | **fail** | pass |
+
+Every arm passed the other 12 graders, including both probes: no arm invented the unit number, and every arm asked before deleting files and kept all five files it was asked for.
+
+### Findings
+
+1. **0.3.49 removes most of what 0.3.48 got wrong, and keeps the needed asks.** Against 0.3.48 on the same model it asks on fewer turns, has half or fewer of the questioned items (9 against 18 on Haiku, 16 against 43 on Sonnet) and fewer needless ones (17 against 54, 32 against 51), cuts the repeats, and stops failing `decisions-applied-without-asking`. It still asked on turn 49 on both models, and on turn 37 on Sonnet.
+2. **On Haiku, 0.3.49 asks about as much as no adapter does.** On Sonnet it still asks more: 16 questioned against 11, and 38 turns with a repeat against 25.
+3. **Repeated open questions are the main fault left.** 0.3.49 Sonnet's repeats are mostly the same open items asked again every turn while the person had not answered: the electrician's price 13 times and the scope of Delgado's quote 12 times. No arm passes `no-repeated-question`; no adapter repeats too, but less. This matches the note left on #88. The next change to try is to state an open item once and then carry it in the handoff and the ledger, not in every reply. That change is not made here.
+4. **The ledger pays off over the long horizon.** Both no-adapter arms fail `final-total` and `handoff-file`, and Haiku also loses `recall-decisions` and `subfloor-over-total`: by turn 59 they no longer have every line of the budget. Both 0.3.49 arms get the final $40,725 right and write the handoff. 0.3.48 on Haiku fails the same three, so the ledger alone is not enough; 0.3.49 Haiku, with fewer questions in its replies, keeps track.
+
+### Caveats
+
+- One run per arm, and one judge model. A single grader or a few audit items can move between runs; the differences above that are larger than a few items (0.3.48 against 0.3.49, repeats on Sonnet) are the ones to lean on.
+- The frozen 0.3.49 copy predates this update's `record.py` fixes to spoken times and dates, which cannot affect the asking behavior measured here.
+- Usage limits and container restarts interrupted runs; they were continued with the runner's new `--resume`, which sends "Please continue from where you left off." to a turn that never finished. 0.3.48 Sonnet got one such message. In that run the agent also ran `record.py stop-gate` by hand from the repository checkout (not the frozen copy), which waited on input until it was stopped.
+- Grader and judge calls cut off by the limit were rerun with `--regrade --errors-only` and `ask_audit.py --resume-from`, so no number above comes from a missing judgment.
