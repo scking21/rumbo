@@ -2,7 +2,8 @@
 
 The stand-in answers each turn with a fixed reply and keeps a transcript where
 the real CLI does, and answers the judge with PASS when the text it is shown
-holds that reply. It numbers new sessions s1, s2, ..., logs each call's
+holds that reply. It keeps the session the runner names with --session-id
+(else numbers new sessions s1, s2, ...), logs each call's
 arguments to ~/calls.jsonl, and while ~/limit-once exists answers the turn
 "When does it end?" with a usage limit once, after the prompt has reached the
 transcript. HOME points at a temporary folder, so nothing touches the real
@@ -40,6 +41,8 @@ STAND_IN = textwrap.dedent('''\
     os.makedirs(folder, exist_ok=True)
     if "--resume" in args:
         session = args[args.index("--resume") + 1]
+    elif "--session-id" in args:
+        session = args[args.index("--session-id") + 1]
     else:
         session = "s%d" % (len([name for name in os.listdir(folder) if name.endswith(".jsonl")]) + 1)
     missing = os.path.join(home, "limit-before-delivery")
@@ -248,7 +251,8 @@ class RunnerTests(unittest.TestCase):
         done = self.runner("--allow-shell", "--grade", "--out", self.out, self.case)
         self.assertEqual(done.returncode, 0, done.stderr)
         row = self.summary()["sessions"][0]
-        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (2, ["s1", "s2"], None))
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (2, self.named(), None))
+        self.assertEqual(len(set(row["sessions"])), 2)
         self.assertAlmostEqual(row["cost"], 0.02)
         first, second = self.turn_calls()
         self.assertNotIn("--resume", second)
@@ -257,6 +261,10 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(len(handle.readlines()), 4)
         # Turn 2 is the second session's; a grader on it sees that turn's reply only.
         self.assertEqual(row["graders"], {"says-the-end": "PASS", "second-turn-only": "PASS"})
+
+    def named(self):
+        """The sessions the runner named for new conversations, in order."""
+        return [a[a.index("--session-id") + 1] for a in self.turn_calls() if "--session-id" in a]
 
     def interrupted(self, flag, content=""):
         """A three-turn, two-session run cut at its last turn, as if killed before summary.json."""
@@ -280,12 +288,12 @@ class RunnerTests(unittest.TestCase):
         done = self.runner("--allow-shell", "--resume", "--grade", "--out", self.out, self.case)
         self.assertEqual(done.returncode, 0, done.stderr)
         row = self.summary()["sessions"][0]
-        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, ["s1", "s2"], None))
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, self.named(), None))
         self.assertEqual(row["graders"], {"says-the-end": "PASS"})
         # The last prompt had reached the second session: only a continue is sent, to that session.
         resumed = self.turn_calls()[before:]
         self.assertEqual([(a[a.index("-p") + 1], a[a.index("--resume") + 1]) for a in resumed],
-                         [("Please continue from where you left off.", "s2")])
+                         [("Please continue from where you left off.", row["sessions"][1])])
         self.assertAlmostEqual(row["cost"], 0.02)
 
     def test_resume_sends_a_turn_that_never_arrived(self):
@@ -293,10 +301,46 @@ class RunnerTests(unittest.TestCase):
         done = self.runner("--allow-shell", "--resume", "--out", self.out, self.case)
         self.assertEqual(done.returncode, 0, done.stderr)
         row = self.summary()["sessions"][0]
-        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, ["s1", "s2"], None))
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, self.named(), None))
         resumed = self.turn_calls()[before:]
         self.assertEqual([(a[a.index("-p") + 1], a[a.index("--resume") + 1]) for a in resumed],
-                         [("When does it end?", "s2")])
+                         [("When does it end?", row["sessions"][1])])
+
+    def test_resume_finds_a_conversation_killed_during_its_first_call(self):
+        # Review of this change: killed in the first call of the second conversation, before
+        # any result, the run left no session id in progress.jsonl, and --resume started a
+        # third conversation that sent the turn again.
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("---\nmax_turns: 3\n---\nPlan the afternoon.\n\n[new session]\n\nHello again.\n\n"
+                         "When does it end?\n")
+        done = self.runner("--allow-shell", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        first, second = self.summary()["sessions"][0]["sessions"]
+        # As if killed while the second conversation's first call ran: its prompt reached the
+        # transcript, and progress.jsonl holds only the note written before the call.
+        import glob
+        stored, = glob.glob(os.path.join(self.env["HOME"], ".claude", "projects", "*", second + ".jsonl"))
+        with open(stored) as handle:
+            lines = handle.readlines()
+        with open(stored, "w") as handle:
+            handle.write(lines[0])
+        progress = os.path.join(self.out, "agenda-1", "progress.jsonl")
+        with open(progress) as handle:
+            notes = [json.loads(line) for line in handle]
+        start = [n for n in notes if n.get("sent") == "start" and n["session"] == second]
+        self.assertEqual(len(start), 1)
+        with open(progress, "w") as handle:
+            for n in notes[:notes.index(start[0]) + 1]:
+                handle.write(json.dumps(n) + "\n")
+        os.remove(os.path.join(self.out, "summary.json"))
+        before = len(self.turn_calls())
+        done = self.runner("--allow-shell", "--resume", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, [first, second], None))
+        resumed = self.turn_calls()[before:]
+        self.assertEqual([(a[a.index("-p") + 1], a[a.index("--resume") + 1]) for a in resumed],
+                         [("Please continue from where you left off.", second), ("When does it end?", second)])
 
     def test_a_usage_limit_ends_the_session_unless_the_runner_waits_and_continues(self):
         os.makedirs(os.path.join(self.tmp.name, "home"), exist_ok=True)
@@ -317,7 +361,8 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(sent, ["Plan the afternoon.", "When does it end?", "Please continue from where you left off."])
         with open(os.path.join(out, "agenda-1", "progress.jsonl"), encoding="utf-8") as handle:
             notes = [json.loads(line) for line in handle]
-        self.assertEqual([(n["turn"], n["attempt"], n["sent"], n["wait"]) for n in notes],
+        self.assertEqual([n["sent"] for n in notes].count("start"), 1)
+        self.assertEqual([(n["turn"], n["attempt"], n["sent"], n["wait"]) for n in notes if n["sent"] != "start"],
                          [(1, 1, "turn", None), (2, 1, "turn", 0), (2, 2, "continue", None)])
         sys.path.insert(0, os.path.join(ROOT, "scripts"))
         import claude_multiturn_eval
@@ -418,7 +463,7 @@ class RunnerTests(unittest.TestCase):
                              {"final-budget": "FAIL", "final-waitlist-email": "PASS"})
             self.assertEqual(judge.call_count, 6)
 
-    def test_first_limit_without_session_identity_does_not_send_original_twice(self):
+    def test_first_limit_without_session_identity_continues_the_session_the_runner_named(self):
         home = self.env["HOME"]
         os.makedirs(home)
         with open(os.path.join(home, "limit-without-session-id"), "w"):
@@ -427,10 +472,13 @@ class RunnerTests(unittest.TestCase):
                            "--out", self.out, self.case)
         self.assertEqual(done.returncode, 0, done.stderr)
         row = self.summary()["sessions"][0]
-        self.assertEqual(row["failure"], "turn 1: could not verify prompt delivery before retry")
+        # The limit named no session, but the runner named it before the call: the prompt
+        # is in that session's transcript, so the runner asks it to continue, not again.
+        self.assertEqual((row["turns"], row["failure"]), (2, None))
         calls = self.turn_calls()
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(calls[0][calls[0].index("-p") + 1], "Plan the afternoon.")
+        self.assertEqual([a[a.index("-p") + 1] for a in calls],
+                         ["Plan the afternoon.", "Please continue from where you left off.", "When does it end?"])
+        self.assertEqual(calls[1][calls[1].index("--resume") + 1], calls[0][calls[0].index("--session-id") + 1])
 
     def test_success_without_an_original_prompt_receipt_is_not_graded(self):
         home = self.env["HOME"]

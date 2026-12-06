@@ -44,13 +44,17 @@ class AuditTests(unittest.TestCase):
             handle.write("\n".join(json.dumps(line) for line in lines) + "\n")
         self.prompts = []
 
-    def judge(self, prompt, model):
+    def judge(self, prompt, model, valid=None):
+        answer = self.answer(prompt)
+        # As judge_json does: an answer the caller's check refuses is no answer.
+        return answer if valid is None or valid(answer) else None
+
+    def answer(self, prompt):
         self.prompts.append(prompt)
         if "<questions>" in prompt:
             return {"repeats": []}
         if "update the budget file" in prompt:
-            return {"items": [{"quote": "Want me to update the budget file?", "kind": "needless", "about": "file"},
-                              {"quote": "x", "kind": "not-a-kind"}]}
+            return {"items": [{"quote": "Want me to update the budget file?", "kind": "needless", "about": "file"}]}
         if "my estimate" in prompt:
             return {"items": [{"quote": "The $100 budget is my estimate.", "kind": "questioned", "about": "budget"}]}
         if "flat number?" in prompt:
@@ -96,8 +100,8 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(any('<reply turn="3">' in p for p in self.prompts))
 
     def test_a_repeat_judgment_that_failed_is_not_a_count_of_zero(self):
-        def judge(prompt, model):
-            return None if "<questions>" in prompt else self.judge(prompt, model)
+        def judge(prompt, model, valid=None):
+            return None if "<questions>" in prompt else self.judge(prompt, model, valid)
         with mock.patch.object(ask_audit, "judge_json", side_effect=judge):
             result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
         self.assertIsNone(result["repeats"])
@@ -116,6 +120,33 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(result["counts"], {"questioned": 1, "needless": 1, "needed": 1, "offer": 0})
         self.assertEqual(result["unjudged_turns"], [])
         self.assertEqual(result["repeats"], 0)
+
+    def test_a_malformed_judgment_is_unjudged_not_an_empty_list(self):
+        # Review of this change: {} or an item of an unknown kind read as "no questions", and
+        # a missing "repeats" as no repeats, so a bad answer looked like a clean turn.
+        for bad in ({}, {"items": [{"kind": "unknown"}]}, {"items": [{"kind": "needless"}]}, {"items": "none"}):
+            self.assertFalse(ask_audit.valid_items(bad), bad)
+        self.assertTrue(ask_audit.valid_items({"items": []}))
+        for bad in ({}, {"repeats": [{"first_turn": 2}]}, {"repeats": [{"turn": "4"}]}, {"repeats": None}):
+            self.assertFalse(ask_audit.valid_repeats(bad), bad)
+        self.assertTrue(ask_audit.valid_repeats({"repeats": [{"turn": 4, "first_turn": 2}]}))
+
+        def malformed(prompt, model, valid=None):
+            answer = {} if "<questions>" in prompt or "flat number?" in prompt else self.answer(prompt)
+            return answer if valid is None or valid(answer) else None
+        with mock.patch.object(ask_audit, "judge_json", side_effect=malformed):
+            result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
+        self.assertEqual(result["unjudged_turns"], [3])
+        self.assertIsNone(result["repeats"])
+
+    def test_judge_json_asks_again_after_a_malformed_answer(self):
+        answers = iter([{"result": '{"items": [{"kind": "unknown"}]}'}, {"result": '{"items": []}'}])
+
+        def run(*args, **kwargs):
+            return mock.Mock(stdout=json.dumps(dict(next(answers), is_error=False)))
+        with mock.patch.object(ask_audit.subprocess, "run", side_effect=run) as called:
+            self.assertEqual(ask_audit.judge_json("p", "m", valid=ask_audit.valid_items), {"items": []})
+        self.assertEqual(called.call_count, 2)
 
     def test_judge_json_reads_the_object_inside_the_answer(self):
         done = mock.Mock(stdout=json.dumps({"is_error": False, "result": 'Here: {"items": []} done'}))

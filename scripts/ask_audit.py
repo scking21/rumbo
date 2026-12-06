@@ -92,8 +92,9 @@ Find each question that repeats an earlier question (same subject, in the same o
 Answer with JSON only: {{"repeats": [{{"turn": <turn of the repeat>, "first_turn": <turn first asked>, "about": "<a few words>"}}]}}."""
 
 
-def judge_json(prompt, model, retries=2):
-    """The judge's JSON answer, or None after retries."""
+def judge_json(prompt, model, retries=2, valid=None):
+    """The judge's JSON answer, or None after retries. With valid, an answer it refuses counts
+    as no answer, so a malformed one is asked again and never read as an empty list."""
     for _ in range(retries + 1):
         try:
             done = subprocess.run(["claude", "-p", "--model", model, "--tools", "", "--output-format", "json"],
@@ -108,10 +109,28 @@ def judge_json(prompt, model, retries=2):
         if not match:
             continue
         try:
-            return json.loads(match.group(0))
+            found = json.loads(match.group(0))
         except ValueError:
             continue
+        if valid is None or valid(found):
+            return found
     return None
+
+
+def valid_items(found):
+    """{"items": [...]}, each item with a quote and one of the four kinds."""
+    items = found.get("items") if isinstance(found, dict) else None
+    return isinstance(items, list) and all(
+        isinstance(item, dict) and item.get("kind") in KINDS and isinstance(item.get("quote"), str)
+        for item in items)
+
+
+def valid_repeats(found):
+    """{"repeats": [...]}, each repeat with the turn it was asked on."""
+    repeats = found.get("repeats") if isinstance(found, dict) else None
+    return isinstance(repeats, list) and all(
+        isinstance(r, dict) and isinstance(r.get("turn"), int) and not isinstance(r.get("turn"), bool)
+        for r in repeats)
 
 
 def person_turns(case):
@@ -145,12 +164,9 @@ def audit_session(row, model, jobs, earlier=None):
             asking[number] = reply
 
     def classify(number):
-        found = judge_json(CLASSIFY.format(turn=number, turns=numbered(turns, number), reply=asking[number]), model)
-        if found is None:
-            return number, None
-        items = [item for item in found.get("items") or []
-                 if isinstance(item, dict) and item.get("kind") in KINDS]
-        return number, items
+        found = judge_json(CLASSIFY.format(turn=number, turns=numbered(turns, number), reply=asking[number]), model,
+                           valid=valid_items)
+        return number, None if found is None else found["items"]
 
     per_turn, unjudged, todo = {}, [], sorted(asking)
     if earlier:
@@ -172,10 +188,9 @@ def audit_session(row, model, jobs, earlier=None):
     elif len(questions) > 1:
         listing = "\n".join("turn %d: %s (%s)" % (number, item.get("quote", ""), item.get("about", ""))
                             for number, item in questions)
-        found = judge_json(REPEATS.format(questions=listing, turns=numbered(turns)), model)
-        # A judge that gave no answer measured nothing: None, never a count of 0.
-        repeats = None if found is None else [
-            r for r in found.get("repeats") or [] if isinstance(r, dict) and "turn" in r]
+        found = judge_json(REPEATS.format(questions=listing, turns=numbered(turns)), model, valid=valid_repeats)
+        # A judge that gave no usable answer measured nothing: None, never a count of 0.
+        repeats = None if found is None else found["repeats"]
     counts = {kind: sum(item["kind"] == kind for items in per_turn.values() for item in items) for kind in KINDS}
     result = {
         "case": case, "run": row.get("run"), "turns": len(turns),

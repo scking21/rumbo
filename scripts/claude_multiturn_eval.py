@@ -31,7 +31,9 @@ The summary counts the Stop hook's blocks, the writes the pre-write hook held
 once, the replies that named a record id such as C5 to the user, and each
 session's cost (`total_cost_usd` adds up over a resumed session, so a run's
 cost is the last value of each of its sessions, added). Each session folder
-gets progress.jsonl, a line per attempted turn, to follow a long run. --grade
+gets progress.jsonl, a line per attempted turn, to follow a long run, and a
+line naming each new conversation before its first call, so that --resume
+finds a conversation even if the run was killed during that call. --grade
 also runs the case's graders: an llm grader judges the file it focuses on
 (plan.md), or for `focus: trace` the assistant's replies, or only those to the
 turns in its `turns: [..]` front matter (counted without `[new session]`), with
@@ -68,6 +70,7 @@ import shutil
 import subprocess
 import sys
 import time
+import uuid
 
 TOOLS = ["Bash", "Read", "Write", "Edit", "Skill", "Glob", "Grep"]
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
@@ -153,6 +156,14 @@ def _resume_state(progress, transcript_of):
     return names, finished, costs
 
 
+def _note(progress, note):
+    try:
+        with open(progress, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(note) + "\n")
+    except OSError:
+        pass
+
+
 def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900, resume=False):
     project = os.path.join(out, "project")
     os.makedirs(project, exist_ok=True)
@@ -199,13 +210,18 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900,
             text = CONTINUE
         while True:
             attempt += 1
+            if not session:
+                # The runner names a new conversation and notes the name before the first
+                # call, so a run killed during that call can still find it on --resume.
+                session = sessions[-1] = str(uuid.uuid4())
+                _note(progress, {"turn": number, "attempt": attempt, "sent": "start", "session": session})
             command = ["claude", "-p", text, "--model", model]
             if plugin:
                 command += ["--plugin-dir", plugin]
             command += ["--output-format", "json", "--allowedTools", *TOOLS,
                         "--disallowedTools", "WebFetch", "WebSearch", "Agent", "Task"]
-            if session:
-                command += ["--resume", session]
+            # A named conversation with no transcript yet never started: start it under its name.
+            command += ["--resume" if os.path.isfile(transcript_of(session)) else "--session-id", session]
             failure, result, started = None, {}, time.time()
             try:
                 done = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout)
@@ -230,18 +246,12 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900,
             note = {"turn": number, "attempt": attempt, "sent": "turn" if text == turn else "continue",
                     "session": session, "seconds": round(time.time() - started, 1),
                     "cost": result.get("total_cost_usd"), "failure": failure, "wait": pause and round(pause)}
-            try:
-                with open(progress, "a", encoding="utf-8") as handle:
-                    handle.write(json.dumps(note) + "\n")
-            except OSError:
-                pass
+            _note(progress, note)
             if pause is None:
                 break
             # Check the exact original prompt at this ordinal in this session.
             # A previous continuation or identical earlier prompt proves nothing.
-            # Without a session identity the failed call might still have written
-            # the original to a newly created transcript. Do not send it again.
-            observed = _original_turns(transcript_of(session)) if session else None
+            observed = _original_turns(transcript_of(session))
             if observed == delivered + [turn]:
                 text = CONTINUE
             elif observed == delivered:
