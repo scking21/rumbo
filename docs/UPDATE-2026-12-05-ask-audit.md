@@ -6,19 +6,23 @@ This update adds a second long case built around both sides, makes the audit a s
 
 ## Distribution identities
 
-- The Claude adapter is **0.3.50**: 0.3.49 with three fixes to how the source check reads the user's words (below). Its prompt, skill and stop gate are unchanged.
+- The Claude adapter is **0.3.50**: 0.3.49 with fixes to how the source check reads times and dates in the user's words (below). Its prompt, skill and stop gate are unchanged.
 - The Codex local adapter is **0.3.24**, because its package bundles the same `rumbo/scripts/record.py`.
 - The Python engine **0.3.8**, the OpenAI portable adapter **0.3.18** and the Sites candidate **0.1.3** are unchanged.
 
-## 0.3.50: three values the user never gave
+## 0.3.50: times and dates the user did or did not give
 
-Review of this update found three readings, all from 0.3.48's values in words, that sourced a value the user had not stated. A check that uses such a value is not flagged as the agent's own, so the agent is not asked to say so.
+The source check decides whether a value in the record is the user's: one it finds in their words counts as theirs, and one it does not is the agent's, which the stop gate makes the agent name as its own. A wrong reading fails both ways. It makes the agent call the user's own value an assumption, which is the needless questioning this update measures, or it accepts a value the user never gave, so a conflict that rests on it is not flagged. All the readings below came in with 0.3.48's values in words.
 
 - **The hour of a fraction.** "half past nine am" sourced 9:00 as well as 9:30, and "quarter to ten am" sourced 10:00 as well as 9:45. The whole-hour readers now skip an hour that belongs to a "half past" or "quarter to/past" time.
 - **The minutes of a time in words.** "eleven ten am" sourced 10:00 as well as 11:10, because "ten am" was read on its own. Minutes that belong to a spoken time are no longer an hour.
 - **The last word of a compound day.** "the twenty-first of June" sourced June 1 as well as June 21. A day-before-month ordinal no longer matches after "twenty" or "thirty", or after a hyphen.
 
-`rumbo/tests/test_spoken_times.py` has a test for each, and each fails on 0.3.49. "quarter to twelve am" still reads as 11:45, as 0.3.48's tests require; whether it should read as 23:45 is left open.
+- **A fraction of noon or midnight.** "quarter to midnight" sourced 00:00 and not 23:45, and "half past noon" 12:00 and not 12:30: the fraction was dropped. "quarter to twelve noon" also sourced 23:45, and "quarter to 12 midnight" 11:45. A quarter or half of noon or midnight is now that time only.
+- **A digit hour against its am or pm.** "half past 9am" sourced 9:00 and not 9:30, as "9am" alone does, because the fraction needed a space before the am. It no longer does.
+- **"quarter to twelve am" has two readings.** The am can name the time (11:45am) or the twelve (12am is midnight, so 23:45). 0.3.48 sourced only 11:45, and review proposed only 23:45. People say both, so with am or pm after "twelve" both now count as the user's. The cost is that the check cannot tell which one they meant. "in the morning" and "at night" still give one reading.
+
+`rumbo/tests/test_spoken_times.py` has a test for each, and each fails on 0.3.49.
 
 The live runs below used a frozen copy of 0.3.49, so they do not include these fixes, which do not touch the asking behavior the runs measure.
 

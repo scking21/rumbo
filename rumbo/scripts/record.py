@@ -1209,8 +1209,9 @@ SPOKEN_HOUR_NAMES = {hour: word for word, hour in HOUR_WORDS.items()}
 _HOUR = r"(" + "|".join(HOUR_WORDS) + r"|(?<![0-9:.$\u20ac\u00a3])[0-9]{1,2}(?![0-9:.]))"
 _MERIDIEM = r"(?:[^\S\n]*([AaPp])\.?[^\S\n]*[Mm]\b\.?)?"
 # "half past nine", "a quarter past 9", "quarter to ten am" (0.3.48).
-SPOKEN_PAST = _lazy_pattern(r"\b(half|quarter)[^\S\n]+(past|after|to|before|til|till)[^\S\n]+" + _HOUR + r"\b" + _MERIDIEM,
-                            re.IGNORECASE)
+# A digit hour can touch its am or pm: "half past 9am" (0.3.50).
+SPOKEN_PAST = _lazy_pattern(r"\b(half|quarter)[^\S\n]+(past|after|to|before|til|till)[^\S\n]+" + _HOUR
+                            + r"(?:\b|(?<=[0-9])(?=[AaPp]\.?[^\S\n]*[Mm]\b))" + _MERIDIEM, re.IGNORECASE)
 # "nine thirty am", "nine-fifteen p.m.", "ten oh five in the morning": an hour word and
 # its minutes in words, with am, pm or the half of the day after them (0.3.48).
 _MINUTE_UNITS = "one two three four five six seven eight nine".split()
@@ -1231,6 +1232,10 @@ MILITARY_TIME = _lazy_pattern(r"(?<![\w.:$\u20ac\u00a3])([01][0-9]|2[0-3])([0-5]
                               re.IGNORECASE)
 # "Midday" is noon as much as "noon" is (0.3.48).
 NOON_WORD = _lazy_pattern(r"\b(?:noon|mid-?day)\b", re.IGNORECASE)
+# "quarter to midnight", "half past noon": a fraction of noon or midnight, which is not
+# noon or midnight itself (0.3.50).
+SPOKEN_PAST_CLOCK_WORD = _lazy_pattern(r"\b(half|quarter)[^\S\n]+(past|after|to|before|til|till)[^\S\n]+"
+                                       r"(?:12[^\S\n]*|twelve[^\S\n]+)?(noon|mid-?day|midnight)\b", re.IGNORECASE)
 # Words after a clock time that keep it in the morning or name its half already.
 HALF_OF_DAY = _lazy_pattern(r"[AaPp](?![A-Za-z])|\s+[AaPp](?=\s*(?:[^\w\s$€£]|$))|\s*(?:[AaPp]\.|[AaPp]\.?\s*[Mm](?![A-Za-z])|in\s+the\s+morning)",
                          re.IGNORECASE)
@@ -1332,8 +1337,11 @@ def _sourced_times(source_text):
         times.update((hour, 0) for hour in starts)
     # The hour of "half past nine am" or "quarter to 10 pm", and the minutes of "eleven ten
     # am", are not whole hours the text states: they belong to the times read below.
-    fractional = [match.span(3) for match in SPOKEN_PAST.finditer(source_text)] \
-        if "half" in lowered or "quarter" in lowered else []
+    fractions = "half" in lowered or "quarter" in lowered
+    fractional = [match.span(3) for match in SPOKEN_PAST.finditer(source_text)] if fractions else []
+    # "quarter to midnight" and "half past twelve noon": the clock word belongs to the fraction.
+    of_clock_word = list(SPOKEN_PAST_CLOCK_WORD.finditer(source_text)) if fractions and clock_words else []
+    fractional += [match.span(3) for match in of_clock_word]
     fractional += [(match.end(1), match.end()) for match in SPOKEN_MINUTES.finditer(source_text)
                    if match.group(7) or SPOKEN_HALF.match(source_text, match.end())]
 
@@ -1347,10 +1355,17 @@ def _sourced_times(source_text):
         hour = int(match.group(1))
         if 1 <= hour <= 12:
             times.add((hour % 12 + (12 if match.group(2) in ("p", "P") else 0), 0))
-    if re.search(r"\bmidnight\b", source_text, re.IGNORECASE):
+    if any(not in_fraction(match.start()) for match in re.finditer(r"\bmidnight\b", source_text, re.IGNORECASE)):
         times.add((0, 0))
-    if NOON_WORD.search(source_text):
+    if any(not in_fraction(match.start()) for match in NOON_WORD.finditer(source_text)):
         times.add((12, 0))
+    for match in of_clock_word:
+        part, direction, word = (group.lower() for group in match.groups())
+        if part == "half" and direction in ("to", "before", "til", "till"):
+            continue
+        step = (30 if part == "half" else 15) * (-1 if direction in ("to", "before", "til", "till") else 1)
+        at = (0 if word == "midnight" else 720) + step
+        times.add((at % 1440 // 60, at % 60))
     if "h" in source_text or "H" in source_text:
         for pattern in (H_TIME, MILITARY_TIME):
             times.update((int(match.group(1)), int(match.group(2))) for match in pattern.finditer(source_text))
@@ -1372,9 +1387,18 @@ def _sourced_times(source_text):
             hour = HOUR_WORDS.get(hour_text.lower()) or int(hour_text)
             if not 1 <= hour <= 12:
                 continue
+            # "quarter to twelve noon" and "half past 12 midnight" are read above.
+            if hour == 12 and of_clock_word and any(m.start() == match.start() for m in of_clock_word):
+                continue
             minute = 30 if part.lower() == "half" else 15
-            if direction.lower() in ("to", "before", "til", "till"):
+            before = direction.lower() in ("to", "before", "til", "till")
+            if before:
                 if part.lower() == "half":
+                    continue
+                if hour == 12 and meridiem:
+                    # "quarter to twelve am": 11:45am if the am is the time's, 23:45 if it is
+                    # twelve's (12am is midnight). People say both, so either is the user's (0.3.50).
+                    times.update({(11, 45), (23, 45)})
                     continue
                 hour, minute = hour - 1 or 12, 45
             after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())

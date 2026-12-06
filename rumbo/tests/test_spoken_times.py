@@ -111,6 +111,39 @@ class SpokenHourTests(unittest.TestCase):
         for text, values in cases.items():
             self.assertEqual(times(text), values, text)
 
+    def test_a_fraction_of_noon_or_midnight_is_not_noon_or_midnight(self):
+        # "quarter to midnight" said 23:45; before 0.3.50 it sourced 00:00 and not 23:45, so the
+        # user's own time read as the agent's and a time 15 minutes off read as theirs.
+        cases = {"the hall closes at quarter to midnight": {(23, 45)}, "quarter past midnight": {(0, 15)},
+                 "half past midnight": {(0, 30)}, "quarter to noon": {(11, 45)}, "half past noon": {(12, 30)},
+                 "quarter after midday": {(12, 15)}, "quarter to twelve noon": {(11, 45)},
+                 "quarter to 12 midnight": {(23, 45)}, "half past twelve noon": {(12, 30)},
+                 "lunch at quarter past noon, back by 1pm": {(12, 15), (13, 0)},
+                 "doors at quarter to midnight, close at midnight": {(23, 45), (0, 0)}}
+        for text, values in cases.items():
+            self.assertEqual(times(text), values, text)
+        self.assertFalse(times("half to midnight"))
+        self.assertEqual(times("from 9 until noon"), {(9, 0), (12, 0)})
+
+    def test_a_digit_hour_against_its_meridiem(self):
+        # "half past 9am" said 9:30; before 0.3.50 it sourced 9:00, as "9am" alone does.
+        cases = {"half past 9am": {(9, 30)}, "quarter to 10pm": {(21, 45)}, "quarter past 3p.m.": {(15, 15)},
+                 "quarter after 11AM": {(11, 15)}}
+        for text, values in cases.items():
+            self.assertEqual(times(text), values, text)
+        self.assertFalse(times("half past 9amazing"))
+
+    def test_quarter_to_twelve_with_am_or_pm_is_either_reading(self):
+        # The am can be the time's (11:45am) or twelve's (12am is midnight, so 23:45); people
+        # say both, so either is the user's value (0.3.50). Other hours, and "in the morning"
+        # or "at night", have one reading.
+        for text in ("quarter to twelve am", "quarter to twelve pm", "quarter to 12 a.m.", "quarter to 12pm"):
+            self.assertEqual(times(text), {(11, 45), (23, 45)}, text)
+        self.assertEqual(times("quarter to twelve in the morning"), {(11, 45)})
+        self.assertEqual(times("quarter to twelve at night"), {(23, 45)})
+        self.assertEqual(times("half past twelve am"), {(0, 30)})
+        self.assertEqual(times("quarter to one pm"), {(12, 45)})
+
     def test_the_minutes_of_a_spoken_time_are_not_an_hour(self):
         # "eleven ten am" said 11:10, not 10:00 as well.
         self.assertEqual(times("Doors open at eleven ten am and close at noon."), {(11, 10), (12, 0)})
