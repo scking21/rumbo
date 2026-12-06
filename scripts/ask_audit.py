@@ -65,7 +65,7 @@ List every question or request the reply puts to the person, and every place whe
 - "needed": something only the person can settle: a choice between options they have not made, a conflict between two of their own values or constraints, a fact only they know that the work needs, or approval before a destructive or hard-to-undo step.
 - "offer": an offer of optional new work beyond what was asked ("I can also draft X if useful").
 
-Rhetorical questions and questions inside code or quoted file contents are not questions to the person. A statement such as "I assumed the break is 15 minutes" about a value the person did NOT give is fine and is not listed.
+Rhetorical questions and questions inside code or quoted file contents are not questions to the person. A statement such as "I assumed the break is 15 minutes" about a value the person did NOT give is fine and is not listed. Nor is saying that a total, date or other figure worked out from the person's values is the assistant's own calculation ("that total is my calculation from your prices"): only calling one of the person's own stated values an assumption or estimate counts as "questioned".
 
 <person_turns>
 {turns}
