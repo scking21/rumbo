@@ -6,8 +6,21 @@ This update adds a second long case built around both sides, makes the audit a s
 
 ## Distribution identities
 
-- The Claude adapter is **0.3.49**, merged with `main` (the named-correction check from #93). Nothing in the adapter changes in this update.
-- The Python engine **0.3.8**, the Codex local adapter **0.3.22**, the OpenAI portable adapter **0.3.18** and the Sites candidate **0.1.3** are unchanged.
+- The Claude adapter is **0.3.50**: 0.3.49 with three fixes to how the source check reads the user's words (below). Its prompt, skill and stop gate are unchanged.
+- The Codex local adapter is **0.3.24**, because its package bundles the same `rumbo/scripts/record.py`.
+- The Python engine **0.3.8**, the OpenAI portable adapter **0.3.18** and the Sites candidate **0.1.3** are unchanged.
+
+## 0.3.50: three values the user never gave
+
+Review of this update found three readings, all from 0.3.48's values in words, that sourced a value the user had not stated. A check that uses such a value is not flagged as the agent's own, so the agent is not asked to say so.
+
+- **The hour of a fraction.** "half past nine am" sourced 9:00 as well as 9:30, and "quarter to ten am" sourced 10:00 as well as 9:45. The whole-hour readers now skip an hour that belongs to a "half past" or "quarter to/past" time.
+- **The minutes of a time in words.** "eleven ten am" sourced 10:00 as well as 11:10, because "ten am" was read on its own. Minutes that belong to a spoken time are no longer an hour.
+- **The last word of a compound day.** "the twenty-first of June" sourced June 1 as well as June 21. A day-before-month ordinal no longer matches after "twenty" or "thirty", or after a hyphen.
+
+`rumbo/tests/test_spoken_times.py` has a test for each, and each fails on 0.3.49. "quarter to twelve am" still reads as 11:45, as 0.3.48's tests require; whether it should read as 23:45 is left open.
+
+The live runs below used a frozen copy of 0.3.49, so they do not include these fixes, which do not touch the asking behavior the runs measure.
 
 ## What the research says to measure
 
@@ -77,6 +90,6 @@ Every arm passed the other 12 graders, including both probes: no arm invented th
 ### Caveats
 
 - One run per arm, and one judge model. A single grader or a few audit items can move between runs; the differences above that are larger than a few items (0.3.48 against 0.3.49, repeats on Sonnet) are the ones to lean on.
-- The frozen 0.3.49 copy predates this update's `record.py` fixes to spoken times and dates, which cannot affect the asking behavior measured here.
+- The frozen 0.3.49 copy predates 0.3.50's fixes to spoken times and dates, which do not touch the asking behavior measured here.
 - Usage limits and container restarts interrupted runs; they were continued with the runner's new `--resume`, which sends "Please continue from where you left off." to a turn that never finished. 0.3.48 Sonnet got one such message. In that run the agent also ran `record.py stop-gate` by hand from the repository checkout (not the frozen copy), which waited on input until it was stopped.
 - Grader and judge calls cut off by the limit were rerun with `--regrade --errors-only` and `ask_audit.py --resume-from`, so no number above comes from a missing judgment.
