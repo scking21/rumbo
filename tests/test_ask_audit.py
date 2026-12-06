@@ -103,6 +103,20 @@ class AuditTests(unittest.TestCase):
         self.assertIsNone(result["repeats"])
         self.assertIn("repeats unjudged", ask_audit.line("arm", result))
 
+    def test_resuming_judges_only_the_turns_left_unjudged(self):
+        with mock.patch.object(ask_audit, "judge_json", return_value=None):
+            first = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1)
+        first["items"] = {"2": [{"quote": "q", "kind": "needless", "about": "file"}]}
+        first["unjudged_turns"] = [3, 4]
+        with mock.patch.object(ask_audit, "judge_json", side_effect=self.judge):
+            result = ask_audit.audit_session({"case": self.case, "transcript": self.transcript, "run": 1}, "m", 1,
+                                             earlier=first)
+        judged = [p for p in self.prompts if "<reply turn=" in p]
+        self.assertEqual([p.count('<reply turn="3">') + 2 * p.count('<reply turn="4">') for p in judged], [1, 2])
+        self.assertEqual(result["counts"], {"questioned": 1, "needless": 1, "needed": 1, "offer": 0})
+        self.assertEqual(result["unjudged_turns"], [])
+        self.assertEqual(result["repeats"], 0)
+
     def test_judge_json_reads_the_object_inside_the_answer(self):
         done = mock.Mock(stdout=json.dumps({"is_error": False, "result": 'Here: {"items": []} done'}))
         with mock.patch.object(ask_audit.subprocess, "run", return_value=done):

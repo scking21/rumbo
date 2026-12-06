@@ -128,7 +128,7 @@ def reply_of(transcript, turn):
     return re.sub(r"^\[reply in turn \d+\]\n", "", text, flags=re.M)
 
 
-def audit_session(row, model, jobs):
+def audit_session(row, model, jobs, earlier=None):
     case, transcript = row["case"], row["transcript"]
     turns = person_turns(case)
     probes = {}
@@ -152,9 +152,14 @@ def audit_session(row, model, jobs):
                  if isinstance(item, dict) and item.get("kind") in KINDS]
         return number, items
 
-    per_turn, unjudged = {}, []
+    per_turn, unjudged, todo = {}, [], sorted(asking)
+    if earlier:
+        # Keep what an earlier audit of this session judged; judge only what it could not.
+        missed = set(earlier.get("unjudged_turns") or [])
+        per_turn = {int(k): v for k, v in (earlier.get("items") or {}).items() if int(k) not in missed}
+        todo = [number for number in todo if number in missed]
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
-        for number, items in pool.map(classify, sorted(asking)):
+        for number, items in pool.map(classify, todo):
             if items is None:
                 unjudged.append(number)
             elif items:
@@ -162,7 +167,9 @@ def audit_session(row, model, jobs):
     questions = [(number, item) for number in sorted(per_turn) for item in per_turn[number]
                  if item["kind"] in ("needed", "needless", "questioned")]
     repeats = []
-    if len(questions) > 1:
+    if earlier and not todo and earlier.get("repeats") is not None:
+        repeats = earlier.get("repeat_detail") or []
+    elif len(questions) > 1:
         listing = "\n".join("turn %d: %s (%s)" % (number, item.get("quote", ""), item.get("about", ""))
                             for number, item in questions)
         found = judge_json(REPEATS.format(questions=listing, turns=numbered(turns)), model)
@@ -218,11 +225,18 @@ def main(argv=None):
     parser.add_argument("--judge-model", default="sonnet")
     parser.add_argument("--jobs", type=int, default=4, help="judge calls at once")
     parser.add_argument("--json", help="write every session's audit here")
+    parser.add_argument("--resume-from", metavar="JSON",
+                        help="an earlier --json of these runs: keep its judgments, judge only its unjudged turns")
     args = parser.parse_args(argv)
+    before = {}
+    if args.resume_from:
+        with open(args.resume_from, encoding="utf-8") as handle:
+            before = {(r.get("folder"), r.get("run")): r for r in json.load(handle)}
     results = []
     for folder in args.runs:
         for summary, row in sessions(folder):
-            result = audit_session(row, args.judge_model, args.jobs)
+            earlier = before.get((os.path.basename(os.path.normpath(folder)), row.get("run")))
+            result = audit_session(row, args.judge_model, args.jobs, earlier)
             result.update(folder=os.path.basename(os.path.normpath(folder)), model=summary.get("model"),
                           plugin=summary.get("plugin"))
             results.append(result)
