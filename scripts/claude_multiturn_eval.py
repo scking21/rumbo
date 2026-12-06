@@ -138,13 +138,21 @@ def _original_turns(transcript):
 
 def _resume_state(progress, transcript_of):
     """What an interrupted run already did: (its sessions in order, the turns that got a result,
-    each session's last cost, the turns that got a result in each session), from its progress.jsonl."""
+    each session's last cost, the turns that got a result in each session), from its progress.jsonl.
+
+    No file means nothing was sent: the runner notes each conversation before its first call.
+    A file it cannot read whole raises ValueError, since what it lost may name a conversation
+    that already has work in the project."""
     names, finished, costs, finished_in = [], set(), {}, {}
     try:
         with open(progress, encoding="utf-8") as handle:
             notes = [json.loads(line) for line in handle if line.strip()]
-    except (OSError, ValueError):
+    except FileNotFoundError:
         return [], set(), {}, {}
+    except (OSError, ValueError) as error:
+        raise ValueError("cannot read %s, so cannot tell what was already sent: %s" % (progress, error))
+    if not all(isinstance(note, dict) for note in notes):
+        raise ValueError("cannot read %s, so cannot tell what was already sent" % progress)
     for note in notes:
         name = note.get("session")
         if name and name not in names:
@@ -180,8 +188,12 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900,
     delivered, expected = [], []
     # Resuming: each conversation goes on in the session it had, from the first turn
     # without a result. A turn whose prompt reached the transcript is not sent again.
-    earlier, finished, earlier_costs, finished_in = (_resume_state(progress, transcript_of) if resume
-                                                     else ([], set(), {}, {}))
+    try:
+        earlier, finished, earlier_costs, finished_in = (_resume_state(progress, transcript_of) if resume
+                                                         else ([], set(), {}, {}))
+    except ValueError as error:
+        return {"session": None, "sessions": [], "turns": 0, "cost": None,
+                "failure": "not resuming: %s" % error, "transcript": None}
     costs.update(earlier_costs)
     received = []
 

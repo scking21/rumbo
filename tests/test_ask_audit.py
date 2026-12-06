@@ -183,6 +183,34 @@ class AuditTests(unittest.TestCase):
             results = json.load(handle)
         self.assertEqual([r["counts"] for r in results], [first[0]["counts"]] * 2)
 
+    def test_resuming_keeps_run_folders_of_the_same_name_apart(self):
+        # Review of this change: haiku/out and sonnet/out shared a key, so one arm's saved
+        # judgments were reused for the other.
+        folders = [os.path.join(self.tmp.name, arm, "out") for arm in ("haiku", "sonnet")]
+        for folder in folders:
+            os.makedirs(folder)
+            with open(os.path.join(folder, "summary.json"), "w") as handle:
+                json.dump({"model": "m", "sessions": [{"case": self.case, "run": 1, "transcript": self.transcript}]},
+                          handle)
+        saved = os.path.join(self.tmp.name, "first.json")
+        with mock.patch.object(ask_audit, "judge_json", side_effect=self.judge), mock.patch("sys.stdout"):
+            ask_audit.main(folders + ["--json", saved])
+        with open(saved) as handle:
+            first = json.load(handle)
+        self.assertEqual([r["folder_path"] for r in first], [os.path.realpath(f) for f in folders])
+        # The second arm's saved audit says it found nothing; the first arm's must keep its own.
+        first[1].update(items={}, unjudged_turns=[], counts=dict.fromkeys(ask_audit.KINDS, 0))
+        with open(saved, "w") as handle:
+            json.dump(first, handle)
+        again = os.path.join(self.tmp.name, "again.json")
+        with mock.patch.object(ask_audit, "judge_json", side_effect=AssertionError("judged again")), \
+                mock.patch("sys.stdout"):
+            ask_audit.main(folders + ["--resume-from", saved, "--json", again])
+        with open(again) as handle:
+            results = json.load(handle)
+        self.assertEqual(results[0]["counts"], first[0]["counts"])
+        self.assertEqual(results[1]["counts"], dict.fromkeys(ask_audit.KINDS, 0))
+
     def test_judge_json_reads_the_object_inside_the_answer(self):
         done = mock.Mock(stdout=json.dumps({"is_error": False, "result": 'Here: {"items": []} done'}))
         with mock.patch.object(ask_audit.subprocess, "run", return_value=done):

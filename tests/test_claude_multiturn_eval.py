@@ -329,6 +329,21 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(len(self.turn_calls()), before, damage)
             os.remove(os.path.join(self.out, "summary.json"))
 
+    def test_resume_stops_when_the_progress_log_is_damaged(self):
+        # Review of this change: a cut-off last line made the whole log read as empty, so
+        # --resume started a new conversation and sent every prompt again.
+        done = self.runner("--allow-shell", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        with open(os.path.join(self.out, "agenda-1", "progress.jsonl"), "a") as handle:
+            handle.write('{"turn": 3, "sess')
+        os.remove(os.path.join(self.out, "summary.json"))
+        before = len(self.turn_calls())
+        done = self.runner("--allow-shell", "--resume", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertTrue(row["failure"].startswith("not resuming: cannot read"), row["failure"])
+        self.assertEqual(len(self.turn_calls()), before)
+
     def test_resume_finds_a_conversation_killed_during_its_first_call(self):
         # Review of this change: killed in the first call of the second conversation, before
         # any result, the run left no session id in progress.jsonl, and --resume started a

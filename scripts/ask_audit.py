@@ -246,15 +246,19 @@ def main(argv=None):
     before = {}
     if args.resume_from:
         with open(args.resume_from, encoding="utf-8") as handle:
-            # A folder can hold several cases, each with its own run 1, 2, ...
-            before = {(r.get("folder"), r.get("case"), r.get("run")): r for r in json.load(handle)}
+            # Run folders of two arms can share a name, and a folder can hold several cases,
+            # each with its own run 1, 2, ...: the whole path, the case and the run name one.
+            # An audit saved without its folder's path is not reused.
+            before = {(r["folder_path"], r.get("case"), r.get("run")): r
+                      for r in json.load(handle) if r.get("folder_path")}
     results = []
     for folder in args.runs:
+        path = os.path.realpath(folder)
         for summary, row in sessions(folder):
-            earlier = before.get((os.path.basename(os.path.normpath(folder)), row.get("case"), row.get("run")))
+            earlier = before.get((path, row.get("case"), row.get("run")))
             result = audit_session(row, args.judge_model, args.jobs, earlier)
-            result.update(folder=os.path.basename(os.path.normpath(folder)), model=summary.get("model"),
-                          plugin=summary.get("plugin"))
+            result.update(folder=os.path.basename(os.path.normpath(folder)), folder_path=path,
+                          model=summary.get("model"), plugin=summary.get("plugin"))
             results.append(result)
             print(line("%s %s run %s" % (result["folder"], os.path.basename(os.path.normpath(result["case"])),
                                          row.get("run")), result), flush=True)
