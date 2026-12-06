@@ -306,6 +306,29 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual([(a[a.index("-p") + 1], a[a.index("--resume") + 1]) for a in resumed],
                          [("When does it end?", row["sessions"][1])])
 
+    def test_resume_stops_when_a_transcript_with_delivered_turns_is_lost(self):
+        # Review of this change: a lost transcript read as an unstarted conversation, so
+        # --resume sent its prompts again to a project that already had their work.
+        done = self.runner("--allow-shell", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        first, = self.summary()["sessions"][0]["sessions"]
+        import glob
+        stored, = glob.glob(os.path.join(self.env["HOME"], ".claude", "projects", "*", first + ".jsonl"))
+        os.remove(os.path.join(self.out, "summary.json"))
+        for damage in ("lost", "unreadable"):
+            if damage == "lost":
+                os.remove(stored)
+            else:
+                with open(stored, "w") as handle:
+                    handle.write("{not json\n")
+            before = len(self.turn_calls())
+            done = self.runner("--allow-shell", "--resume", "--out", self.out, self.case)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            row = self.summary()["sessions"][0]
+            self.assertIn("cannot verify the prompts already delivered to session " + first, row["failure"])
+            self.assertEqual(len(self.turn_calls()), before, damage)
+            os.remove(os.path.join(self.out, "summary.json"))
+
     def test_resume_finds_a_conversation_killed_during_its_first_call(self):
         # Review of this change: killed in the first call of the second conversation, before
         # any result, the run left no session id in progress.jsonl, and --resume started a

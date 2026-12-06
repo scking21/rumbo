@@ -138,22 +138,23 @@ def _original_turns(transcript):
 
 def _resume_state(progress, transcript_of):
     """What an interrupted run already did: (its sessions in order, the turns that got a result,
-    each session's last cost), from its progress.jsonl."""
-    names, finished, costs = [], set(), {}
+    each session's last cost, the turns that got a result in each session), from its progress.jsonl."""
+    names, finished, costs, finished_in = [], set(), {}, {}
     try:
         with open(progress, encoding="utf-8") as handle:
             notes = [json.loads(line) for line in handle if line.strip()]
     except (OSError, ValueError):
-        return [], set(), {}
+        return [], set(), {}, {}
     for note in notes:
         name = note.get("session")
         if name and name not in names:
             names.append(name)
         if not note.get("failure") and note.get("sent") in ("turn", "continue"):
             finished.add(note.get("turn"))
+            finished_in.setdefault(name, set()).add(note.get("turn"))
         if name and isinstance(note.get("cost"), (int, float)):
             costs[names.index(name) + 1] = note["cost"]
-    return names, finished, costs
+    return names, finished, costs, finished_in
 
 
 def _note(progress, note):
@@ -179,25 +180,35 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900,
     delivered, expected = [], []
     # Resuming: each conversation goes on in the session it had, from the first turn
     # without a result. A turn whose prompt reached the transcript is not sent again.
-    earlier, finished, earlier_costs = _resume_state(progress, transcript_of) if resume else ([], set(), {})
+    earlier, finished, earlier_costs, finished_in = (_resume_state(progress, transcript_of) if resume
+                                                     else ([], set(), {}, {}))
     costs.update(earlier_costs)
     received = []
 
     def enter(index):
+        """Go on in the conversation this one had, or None when its receipts cannot be trusted."""
         nonlocal session, received
+        received = []
         if index < len(earlier):
             session = sessions[-1] = earlier[index]
-            received = _original_turns(transcript_of(session)) or []
-        else:
-            received = []
+            got = _original_turns(transcript_of(session))
+            # A transcript that is unreadable, or holds fewer prompts than turns that got a
+            # result in it, was lost or damaged, not unstarted: sending them again would
+            # replay work on a project that already has it.
+            if got is None or len(got) < len(finished_in.get(session, ())):
+                return "cannot verify the prompts already delivered to session %s; not resuming it" % session
+            received = got
+        return None
 
-    enter(0)
+    failure = enter(0)
     for turn in turns_of(case):
+        if failure:
+            break
         if turn == NEW_SESSION:
             if sessions[-1] is not None:
                 sessions.append(None)
             session, delivered = None, []
-            enter(len(sessions) - 1)
+            failure = enter(len(sessions) - 1)
             continue
         number += 1
         expected.append(turn)

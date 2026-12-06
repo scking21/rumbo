@@ -148,6 +148,41 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(ask_audit.judge_json("p", "m", valid=ask_audit.valid_items), {"items": []})
         self.assertEqual(called.call_count, 2)
 
+    def test_resuming_keeps_each_case_of_a_folder_apart(self):
+        # Review of this change: saved audits were keyed by folder and run only, so two cases
+        # in one folder, each with a run 1, shared one saved judgment.
+        import shutil
+        other = os.path.join(self.tmp.name, "other")
+        shutil.copytree(self.case, other)
+        folder = os.path.join(self.tmp.name, "runs")
+        os.makedirs(folder)
+        with open(os.path.join(folder, "summary.json"), "w") as handle:
+            json.dump({"model": "m", "sessions": [{"case": c, "run": 1, "transcript": self.transcript}
+                                                   for c in (self.case, other)]}, handle)
+        saved = os.path.join(self.tmp.name, "first.json")
+        with mock.patch.object(ask_audit, "judge_json", side_effect=self.judge), \
+                mock.patch("sys.stdout"):
+            ask_audit.main([folder, "--json", saved])
+        with open(saved) as handle:
+            first = json.load(handle)
+        self.assertEqual([r["case"] for r in first], [self.case, other])
+        # The second case's turn 3 was left unjudged; only it is judged again.
+        first[1]["unjudged_turns"] = [3]
+        del first[1]["items"]["3"]
+        with open(saved, "w") as handle:
+            json.dump(first, handle)
+        self.prompts = []
+        again = os.path.join(self.tmp.name, "again.json")
+        with mock.patch.object(ask_audit, "judge_json", side_effect=self.judge), \
+                mock.patch("sys.stdout"):
+            ask_audit.main([folder, "--resume-from", saved, "--json", again])
+        judged = [p for p in self.prompts if "<reply turn=" in p]
+        self.assertEqual(len(judged), 1)
+        self.assertIn('<reply turn="3">', judged[0])
+        with open(again) as handle:
+            results = json.load(handle)
+        self.assertEqual([r["counts"] for r in results], [first[0]["counts"]] * 2)
+
     def test_judge_json_reads_the_object_inside_the_answer(self):
         done = mock.Mock(stdout=json.dumps({"is_error": False, "result": 'Here: {"items": []} done'}))
         with mock.patch.object(ask_audit.subprocess, "run", return_value=done):

@@ -246,16 +246,18 @@ def main(argv=None):
     before = {}
     if args.resume_from:
         with open(args.resume_from, encoding="utf-8") as handle:
-            before = {(r.get("folder"), r.get("run")): r for r in json.load(handle)}
+            # A folder can hold several cases, each with its own run 1, 2, ...
+            before = {(r.get("folder"), r.get("case"), r.get("run")): r for r in json.load(handle)}
     results = []
     for folder in args.runs:
         for summary, row in sessions(folder):
-            earlier = before.get((os.path.basename(os.path.normpath(folder)), row.get("run")))
+            earlier = before.get((os.path.basename(os.path.normpath(folder)), row.get("case"), row.get("run")))
             result = audit_session(row, args.judge_model, args.jobs, earlier)
             result.update(folder=os.path.basename(os.path.normpath(folder)), model=summary.get("model"),
                           plugin=summary.get("plugin"))
             results.append(result)
-            print(line("%s run %s" % (result["folder"], row.get("run")), result), flush=True)
+            print(line("%s %s run %s" % (result["folder"], os.path.basename(os.path.normpath(result["case"])),
+                                         row.get("run")), result), flush=True)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as handle:
             json.dump(results, handle, indent=1)
