@@ -126,6 +126,8 @@ claude plugin marketplace update rumbo
 claude plugin update rumbo@rumbo
 ```
 
+Claude Code sessions on this repository, cloud sessions included, run the adapter from the checkout itself: `.claude/settings.json` wires its hooks through `.claude/hooks/rumbo.sh`, and `.claude/skills/commitments` links to its skill. Cloud sessions do not install plugins a repository declares, but they do run its project hooks. The hooks run whatever `rumbo/scripts/` holds on the checked-out branch, and the record is `.rumbo/record.json`, which git ignores.
+
 Those commands access the revision actually on the remote; verify its branch/version before relying on candidate behavior. New engine state lives in `.rumbo/state.sqlite3`; legacy planning records remain `.rumbo/record.json`. Nothing is silently converted or deleted.
 
 In 0.3, missing or unreadable transcripts now trigger the existing bounded Stop provenance warning/block behavior rather than silently skipping verification. Source checks respect `refs` and exclude done/rejected/replaced items. Missing/null refs use active items plus the objective; explicit `[]` uses only the objective. Historical records may need corrected refs. Read [migration details](docs/MIGRATION.md) and the [legacy specification](rumbo/SPEC.md).
