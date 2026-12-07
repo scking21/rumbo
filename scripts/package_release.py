@@ -451,7 +451,17 @@ def build_source(root,target):
                 if dirname=='deploy' and path.relative_to(root/'deploy').as_posix() not in {'Dockerfile','compose.yml','nginx.conf.template','render.py','entrypoint.py','healthcheck.py','server-config.template.json','ci_smoke.py','render.yaml.template'}:
                     raise ValueError('Unexpected deployment input; never package live configuration or credentials: '+relative)
                 files[relative]=path.read_bytes()
-    return write_zip(target,files,prefix='rumbo-0.3.8-source')
+    # Source-only packaging fixtures omit project metadata; a real release
+    # reads the identity from its own bundled project and engine.
+    version = '0.3.8'
+    if 'pyproject.toml' in files:
+        project = re.search(rb'(?m)^version = "([0-9]+\.[0-9]+\.[0-9]+)"$', files['pyproject.toml'])
+        engine = re.search(rb"(?m)^__version__ = '([0-9]+\.[0-9]+\.[0-9]+)'$",
+                           files.get('rumbo/__init__.py', b''))
+        if not project or not engine or project[1] != engine[1]:
+            raise ValueError('Source package engine and project versions must match')
+        version = project[1].decode('ascii')
+    return write_zip(target,files,prefix='rumbo-'+version+'-source')
 
 
 def main():

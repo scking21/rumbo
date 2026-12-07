@@ -19,3 +19,8 @@ Never fabricate human approval, rewrite history to suppress a failure, generate 
 If the project has no initialized contract, ask its human owner to initialize an approved contract using the documented operator flow. Do not create a replacement project or guess which root to use. If authentication fails, use the host's reconnect flow; never request tokens in chat.
 
 When preparing a decision question, use the guarded local route if advertised in `tools/list`: read `rumbo_state` with `question_task_id` first, compose from that full snapshot, then pass its exact `question_observation` as `observation` to `rumbo_request_decision` on the same project. Leave `related_task_ids` absent for conservative whole-project checking. Supply it only when you can declare all additional task references (an explicit empty array declares just the target, shared contract terms and its prerequisites). If unsure, do not narrow. `STALE_QUESTION` appends nothing: reread and reconsider the wording; never automatically retry stale words with a new token or without the guard. Unknown external context needs separate verification. Older/other catalogs may not offer the guard; do not claim they checked freshness.
+
+On `STALE_CONTRACT`, re-read the project before another write. Proceed only
+if the same task and operation remain agreed under the fresh revision. A
+task-scoped owner revision can preserve the same worker's unexpired lease for
+unaffected work. Do not reclaim it unnecessarily or write on a removed task.

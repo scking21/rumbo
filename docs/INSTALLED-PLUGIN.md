@@ -37,6 +37,23 @@ An absent `projects.json` lists no aliases, so the owner can provision one; a pr
 
 Each process gets a distinct worker actor. Concurrent sessions cannot silently share or steal another session's task lease. A lease lasts 30–3600 seconds. Restart creates a new actor; the old lease is not resumed, and the new process must wait for expiry before reclaiming that task. Choose a duration appropriate for the bounded work, and do not bypass conflict checks using the trusted CLI.
 
+On projects explicitly using task-scoped revisions, an owner edit carries an
+unexpired lease forward only when that task, all its prerequisites, and the
+shared agreement are unchanged. It keeps the same worker and original expiry.
+A worker receiving a stale revision must reread the current state and
+reconsider the operation, using the new revision only if the same task is
+still agreed and assigned to it. An obsolete mutation is never replayed
+automatically. Removed or affected tasks lose their leases; whole-contract
+revision behaviour and process-restart identity are unchanged. This applies to
+the Python runtime bundled in the local Codex package, not the Sites engine or
+the independent Claude hooks.
+
+Upgrade the owner and all Python worker runtimes that share a ledger before
+using this behaviour. Older engines refuse to read or write a ledger once it
+contains a retained-lease revision. Update the runtime rather than repairing
+or replacing that ledger. Downgrading with earlier data requires a separate
+pre-upgrade backup and does not preserve newer changes.
+
 ## Reviewer and human boundaries
 
 The installed reviewer workflow is incomplete until a separately authorized reviewer connection is available. This worker-only launcher does not expose reviewer submission, configure a reviewer role, resume another actor, or accept/revise contracts. It can inspect exact bytes and explain evidence; reviewer assertions and human decisions require their separate authorized flows. Two model names do not establish separate trusted identities by themselves.
