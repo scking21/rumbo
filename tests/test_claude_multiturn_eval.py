@@ -202,6 +202,37 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(done.returncode, 2)
         self.assertIn("--grader goes with --regrade DIR", done.stderr)
 
+    def test_a_trace_grader_with_person_context_is_shown_the_persons_messages(self):
+        from unittest import mock
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import claude_multiturn_eval as runner
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("Plan the afternoon.\n\n[new session]\n\nWhen does it end?\n\nThanks.\n")
+        with open(os.path.join(self.case, "graders", "asks-once.md"), "w") as handle:
+            handle.write(GRADER.replace("focus: trace\n", "focus: trace\ncontext: person\nturns: [2]\n"))
+        transcript = os.path.join(self.tmp.name, "session.jsonl")
+        with open(transcript, "w", encoding="utf-8") as handle:
+            for said, reply in (("Plan the afternoon.", "Done."), ("When does it end?", "At 16:50."),
+                                ("Thanks.", "Glad to help.")):
+                handle.write(json.dumps({"type": "user", "message": {"role": "user", "content": said}}) + "\n")
+                handle.write(json.dumps({"type": "assistant", "message": {
+                    "role": "assistant", "content": [{"type": "text", "text": reply}]}}) + "\n")
+        shown = {}
+
+        def judge(command, input, **kwargs):
+            shown["asks-once" if "[person in turn" in input else "says-the-end"] = input
+            return subprocess.CompletedProcess(command, 0, json.dumps({"is_error": False, "result": "PASS"}), "")
+        project = os.path.join(self.tmp.name, "project")
+        os.makedirs(project)
+        with mock.patch.object(runner.subprocess, "run", side_effect=judge):
+            runner.grade(self.case, project, transcript, "sonnet")
+        with_person, without = shown["asks-once"], shown["says-the-end"]
+        # Numbered as the replies are (without [new session]), up to the grader's last turn.
+        self.assertIn("[person in turn 1]\nPlan the afternoon.\n\n[person in turn 2]\nWhen does it end?", with_person)
+        self.assertNotIn("Thanks.", with_person)
+        self.assertLess(with_person.index("<person_messages>"), with_person.index("<document>"))
+        self.assertNotIn("[person in turn", without)
+
     def test_rerun_runs_only_the_incomplete_sessions_again_in_place(self):
         self.assertEqual(self.runner("--allow-shell", "--grade", "--runs", "2", "--out", self.out, self.case).returncode, 0)
         summary = self.summary()

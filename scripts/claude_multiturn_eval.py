@@ -388,7 +388,9 @@ def grade(case, project, transcript, judge, only=None):
     """Verdict per grader: PASS, FAIL, ERROR (no judge answer), MISSING (no evidence) or SKIPPED (unsupported).
 
     An llm grader whose focus is a file judges that file; any other llm grader
-    (focus: trace) judges the assistant's replies. A file_exists grader globs
+    (focus: trace) judges the assistant's replies, and with context: person it is
+    also shown the person's numbered messages (up to its last turn), so it can tell
+    what the person answered or asked for. A file_exists grader globs
     its path in the project. An LLM file grader with required: true fails on a
     missing or blank file. With only, just the graders it names are graded,
     and their votes join the ones saved earlier.
@@ -437,7 +439,14 @@ def grade(case, project, transcript, judge, only=None):
         if not document.strip():
             verdicts[key] = "FAIL" if required else "MISSING"
             continue
-        prompt = "%s\n\n<document>\n%s\n</document>\n\n%s" % (FRONT_MATTER.sub("", text).strip(), document, VERDICT_ASK)
+        person = ""
+        if not focus and re.search(r"^context:\s*person\s*$", header, re.M):
+            said = [turn for turn in turns_of(case) if turn != NEW_SESSION]
+            last = max(turns) if turns else len(said)
+            person = "<person_messages>\n%s\n</person_messages>\n\n" % "\n\n".join(
+                "[person in turn %d]\n%s" % (number, words) for number, words in enumerate(said, 1) if number <= last)
+        prompt = "%s\n\n%s<document>\n%s\n</document>\n\n%s" % (FRONT_MATTER.sub("", text).strip(), person,
+                                                                document, VERDICT_ASK)
         votes = []
         for _ in range(3):
             try:

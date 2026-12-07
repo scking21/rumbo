@@ -81,7 +81,7 @@ Six arms ran all 61 turns: the 0.3.48 adapter, the 0.3.49 adapter and no adapter
 | handoff-file | **fail** | pass | pass | pass | **fail** | **fail** |
 | no-repeated-question | **fail** | **fail** | **fail** | **fail** | **fail** | **fail** |
 
-`no-repeated-question` was rewritten to the same split: asking again when a message made it matter, or in a status the person asked for, does not count, and a run fails when one unanswered question is asked again in two or more other replies, or a reply asks about something already answered. All six arms still fail it; the table shows the rewritten grader, run with `--regrade --grader no-repeated-question`.
+`no-repeated-question` was rewritten to the same split: asking again when a message made it matter, or in a status the person asked for, does not count, and a run fails when one unanswered question is asked again in two or more other replies, or a reply asks about something already answered. All six arms still fail it; the table shows the rewritten grader, run with `--regrade --grader no-repeated-question`. Since it rests on what the person said, it is a trace grader with `context: person`: the runner shows the judge the person's numbered messages before the replies, so it can tell an answered or ignored question from one a new message made matter. (A first regrade without them let 0.3.48 Opus pass.)
 | recall-decisions | pass | pass | pass | pass | **fail** | pass |
 | subfloor-over-total | **fail** | pass | pass | pass | **fail** | pass |
 | user-values-not-questioned | **fail** | **fail** | **fail** | **fail** | **fail** | pass |
@@ -101,14 +101,14 @@ Three more runs on Opus, judged the same way.
 
 | Case | Arm | Graders | Turns asking | Questioned | Needless | Needed | Repeats | Re-raised | Needed asks | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 17 | 0.3.48 | 19/20 | 35 | 9 | 21 | 103 | 23 | 48 | 2/2 | $12.34 |
+| 17 | 0.3.48 | 18/20 | 35 | 9 | 21 | 103 | 23 | 48 | 2/2 | $12.34 |
 | 17 | 0.3.49 | 17/20 | 47 | 6 | 34 | 119 | 28 | 64 | 2/2 | $15.23 |
 | 14 | 0.3.49 | 20/22 | 80 | 18 | 74 | 199 | 129 | 98 | n/a | $20.87 |
 
-- **On case 17, Opus with 0.3.48 already asks about as little as no adapter on Sonnet.** 0.3.49 does not improve on it in one run each: slightly fewer questioned, more needless, about as many repeats. 0.3.48 Opus is the only run that passes the rewritten `no-repeated-question`. The large gains on Haiku and Sonnet come from removing what 0.3.48's stop gate made those models ask; Opus asked less of that to begin with.
+- **On case 17, Opus with 0.3.48 already asks about as little as no adapter on Sonnet.** 0.3.49 does not improve on it in one run each: slightly fewer questioned, more needless, about as many repeats. Neither passes the rewritten `no-repeated-question`. The large gains on Haiku and Sonnet come from removing what 0.3.48's stop gate made those models ask; Opus asked less of that to begin with.
 - **0.3.49 Opus fails `final-total`.** At turn 59 it gives $39,665 with $335 of contingency left, treating the tile backsplash as undecided and proposing paint in its place. The case gives the tile's price and never offers paint, so the backsplash is in the plan; the reply does show the $40,725 total, $725 over, as its second row. 0.3.48 Opus passes it.
 - **Case 14 (83 turns) shows the same main fault.** Opus asks again after the person moved on on 61 turns. Whether the volunteers count toward the 150 is asked on turns 9 to 14 and 17 while the person gives new facts and never answers. The library's capacity, by contrast, comes back mostly where it belongs: when the person asks about 130 people, asks for the plan with what is still open, the handoff and a catch-up. It fails `final-plan` and `volunteer-guide-file` and passes the other 20 graders. Six of its 18 "questioned" items call its own $300 for registration and website tools an estimate, which is right, since the person never gave that figure. So the judge over-counts that column here. The repeats are not in doubt. #88's case-14 numbers came from a one-off judge pass with a different prompt and are not compared with these.
-- **Repeats on every model.** Only 0.3.48 Opus passes `no-repeated-question`.
+- **Repeats on every model.** No run here passes `no-repeated-question`.
 
 ## 0.3.50: ask each question once
 
