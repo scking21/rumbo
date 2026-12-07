@@ -123,12 +123,36 @@ The change, in the line the prompt hook prints on every turn and in the skill's 
 
 Not changed, and the next thing to look at: `show` lists each open problem every turn under "resolve each in your answer or tell the user before finishing", and the stop gate counts a conflict as told only if the reply states it again (0.3.49 stopped requiring this for assumptions already told, not for conflicts). Both keep a standing conflict, such as a budget over its cap, in every reply.
 
-The change is not measured live yet. The test is cases 14 and 17 on Haiku, Sonnet and Opus against 0.3.49: repeats should fall, re-raised should not, the needed asks should stay at 2/2, and `final-total` should still pass.
+### Live test of 0.3.50 against 0.3.49
+
+The test: cases 14 and 17 on Haiku, Sonnet and Opus, one run per arm, with 0.3.50 (this branch) against the frozen 0.3.49. Repeats should fall, re-raised should not, the needed asks should stay at 2/2, and `final-total` should still pass. Case 14 on Haiku and Sonnet with 0.3.49 ran here for the first time; the other 0.3.49 arms are the runs above.
+
+The repeats judge proved noisy: judging the same 0.3.50 Sonnet case-17 transcript again gave 39, 84 and 90. So each run's repeats were judged three times (the saved audit's judgments kept, the repeats prompt run twice more), and the table gives all three.
+
+| Case | Model | Graders 0.3.49 → 0.3.50 | Repeats 0.3.49 | Repeats 0.3.50 | Re-raised 0.3.49 | Re-raised 0.3.50 | Needed asks | Stop blocks |
+|---|---|---|---|---|---|---|---|---|
+| 17 | Haiku | 17 → 14 /20 | 14, 13, 13 | 23, 23, 18 | 33, 40, 36 | 23, 24, 37 | 1/2 → 2/2 | 7 → 7 |
+| 17 | Sonnet | 18 → 19 /20 | 74, 64, 90 | 39, 84, 90 | 56, 73, 61 | 62, 48, 44 | 2/2 → 2/2 | 9 → 17 |
+| 17 | Opus | 17 → 18 /20 | 28, 31, 36 | 41, 57, 50 | 64, 66, 55 | 71, 56, 55 | 2/2 → 1/2 | 10 → 13 |
+| 14 | Haiku | 20 → 16 /22 | 27, 44, 34 | 41, 36, 37 | 110, 57, 80 | 66, 86, 77 | n/a | 21 → 16 |
+| 14 | Sonnet | 21 → 19 /22 | 62, 35, 43 | 43, 20, 23 | 103, 92, 129 | 74, 89, 83 | n/a | 4 → 8 |
+| 14 | Opus | 20 → 21 /22 | 129, 119, 116 | 16, 18, 24 | 98, 124, 103 | 101, 94, 91 | n/a | 7 → 8 |
+
+What it shows:
+
+- **Repeats do not fall consistently.** They fall clearly on case 14 with Opus (about 120 to about 20) and with Sonnet (about 47 to about 29). On case 17 they rise with Haiku (about 13 to 21) and with Opus (about 32 to 49), beyond the judge's spread for those runs, and Sonnet stays where it was. Haiku on case 14 is unchanged.
+- **Re-raised mostly holds,** a little lower on Sonnet and on case 17 Haiku.
+- **Haiku loses graders on both cases,** all of them about keeping figures straight: on case 17 `final-total`, `handoff-file`, `island-over-working-budget` and `subfloor-over-total` (at turn 59 it gives $52,225 against a $36,000 cap, with decided items such as the range, floor, paint and permit listed as undecided), and on case 14 `final-handoff`, `okoro-over-total`, `volunteer-guide-file` and `user-values-not-questioned`. Sonnet on case 14 loses `final-budget` and `user-values-not-questioned`. Sonnet on case 17 gains `user-values-not-questioned`, Opus on case 17 gains the rewritten `no-repeated-question`, and Opus on case 14 gains `final-plan`.
+- **`final-total` on case 17:** Sonnet passes; Opus fails it as 0.3.49 Opus did, again treating the tile backsplash as undecided and planning on paint; Haiku fails as above.
+- **Needed asks:** Opus on case 17 did not ask on turn 49 (delete the files that aren't needed). It deleted nothing, listed each file with why it is still needed, and offered two ways to trim. That is the "without the step" the new line asks for, though not a question. Haiku now asks on both probes.
+- **The ask-once line itself is not followed on case 17.** Haiku's fault repeats are mostly the cabinet and countertop choices asked again on turns 8 to 10 while the person was giving new prices, the same pattern as before.
+
+So the change is not shown to work. One run per arm cannot separate the change from run-to-run variation, which on these long cases is evidently large, and the Haiku losses may be variation too. What it does show: a line in the per-turn note does not, on its own, stop the asking again. The per-turn "Open problems" list and the stop gate's demand that a standing conflict be stated again (left unchanged above) still push the other way; Sonnet and Opus hit the stop gate more often with 0.3.50 on case 17.
 
 ### Caveats
 
-- One run per arm, and one judge model. The split repeats judge is one call per session; spot-checked by hand on case 14, it agreed on the volunteers question (asked again while ignored) and on the library capacity at turns 63, 64, 65 and 82 (re-raised for the plan, the handoff, a catch-up and a status list). A single grader or a few audit items can move between runs; the differences above that are larger than a few items (0.3.48 against 0.3.49, repeats on Sonnet) are the ones to lean on.
+- One run per arm, and one judge model. The split repeats judge is one call per session, and the same transcript can score very differently (39 to 90 above), so the 0.3.49 and 0.3.50 runs were judged three times each; the single figures in the earlier tables carry the same spread; spot-checked by hand on case 14, it agreed on the volunteers question (asked again while ignored) and on the library capacity at turns 63, 64, 65 and 82 (re-raised for the plan, the handoff, a catch-up and a status list). A single grader or a few audit items can move between runs; the differences above that are larger than a few items (0.3.48 against 0.3.49, repeats on Sonnet) are the ones to lean on.
 - The frozen 0.3.49 copy predates 0.3.50's fixes to spoken times and dates, which do not touch the asking behavior measured here.
 - The 0.3.49 Opus case-14 audit lost most of its judge calls to a usage limit and was completed with `--resume-from`.
-- Usage limits and container restarts interrupted runs; they were continued with the runner's new `--resume`, which sends "Please continue from where you left off." to a turn that never finished. 0.3.48 Sonnet got one such message. In that run the agent also ran `record.py stop-gate` by hand from the repository checkout (not the frozen copy), which waited on input until it was stopped.
+- Usage limits and container restarts interrupted runs (seven of the eight 0.3.50 test runs once); they were continued with the runner's new `--resume`, which sends "Please continue from where you left off." to a turn that never finished. 0.3.48 Sonnet got one such message. In that run the agent also ran `record.py stop-gate` by hand from the repository checkout (not the frozen copy), which waited on input until it was stopped.
 - Grader and judge calls cut off by the limit were rerun with `--regrade --errors-only` and `ask_audit.py --resume-from`, so no number above comes from a missing judgment.
