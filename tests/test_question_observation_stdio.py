@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 
+from rumbo import __version__
 from rumbo.protocol import tool_definitions
 from rumbo.installed import installed_tool_definitions
 from scripts.package_release import build_local
@@ -46,4 +47,4 @@ class QuestionStdioTests(unittest.TestCase):
             self.assertEqual(len(report['cases']),7)
             codex = json.loads((ROOT/'openai-plugin/rumbo/.codex-plugin/plugin.json').read_text())
             self.assertEqual(report['adapter'],codex['version'])
-            self.assertEqual(report['server']['version'],'0.3.8')
+            self.assertEqual(report['server']['version'],__version__)

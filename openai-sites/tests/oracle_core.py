@@ -160,6 +160,28 @@ def binder(task, state):
     return lambda item: item['contract_revision'] == revision
 
 
+def unchanged_lease_scope(previous, revised):
+    """Tasks with unchanged agreements, including all transitive prerequisites."""
+    if previous.get('revision_scope') != 'task' or revised.get('revision_scope') != 'task':
+        return set()
+    if any(previous.get(key) != revised.get(key)
+           for key in ('goal', 'constraints', 'original_request', 'decision_owner', 'demo')):
+        return set()
+    old = {task['id']: task for task in previous['tasks']}
+    new = {task['id']: task for task in revised['tasks']}
+    matching = {}
+
+    def unchanged(task_id):
+        if task_id not in matching:
+            item = new[task_id]
+            matching[task_id] = (task_id in old
+                and task_fingerprint(previous, old[task_id]) == task_fingerprint(revised, item)
+                and all(unchanged(dep) for dep in item['dependencies']))
+        return matching[task_id]
+
+    return {task_id for task_id in new if unchanged(task_id)}
+
+
 def project_file_path(relative):
     if not isinstance(relative, str) or not relative or len(relative) > 512 or '\\' in relative or '\x00' in relative:
         fail('PATH_INVALID', 'Use a project-relative file path of at most 512 characters with forward slashes')
@@ -336,8 +358,16 @@ class Engine:
 
     def _apply(self, state, event):
         action, data = event['action'], event['data']
-        if action in ('create_contract', 'revise_contract'):
+        if action in ('create_contract', 'revise_contract', 'revise_contract_retaining_leases'):
             prior = {t['id']: t for t in state['tasks']}
+            carried = set()
+            if action == 'revise_contract_retaining_leases':
+                ids = event['retained_task_leases']
+                if not isinstance(ids, list) or not ids or not all(isinstance(i, str) for i in ids):
+                    raise ValueError('Invalid lease carryover')
+                carried = set(ids)
+                if len(carried) != len(ids) or not carried <= unchanged_lease_scope(state, data):
+                    raise ValueError('Invalid lease carryover')
             state.update(copy.deepcopy(data))
             if 'revision_scope' not in data:
                 state.pop('revision_scope', None)
@@ -345,7 +375,13 @@ class Engine:
             for item in data['tasks']:
                 task = copy.deepcopy(item)
                 old = prior.get(task['id'], {})
-                task.update(contract_revision=data['contract_revision'], lease=None, artifact=old.get('artifact'), evidence=old.get('evidence', []), decisions=old.get('decisions', []))
+                lease = None
+                if task['id'] in carried:
+                    lease = old.get('lease')
+                    if not lease or lease['expires_at'] <= event['at']:
+                        raise ValueError('Cannot carry an absent or expired lease')
+                    lease = dict(lease, contract_revision=data['contract_revision'])
+                task.update(contract_revision=data['contract_revision'], lease=lease, artifact=old.get('artifact'), evidence=old.get('evidence', []), decisions=old.get('decisions', []))
                 tasks.append(task)
             state['tasks'] = tasks
         elif action == 'request_decision':
@@ -720,7 +756,7 @@ class Engine:
         current = None
         for payload, in db.execute('SELECT payload FROM events WHERE seq>? ORDER BY seq', (seq,)):
             event = json.loads(payload)
-            if event['action'] == 'revise_contract':
+            if event['action'] in ('revise_contract', 'revise_contract_retaining_leases'):
                 if current is None:
                     current = self._question_context(state, task_id, scope, progress=False)
                 if self._question_context(event['data'], task_id, scope, progress=False) != current:
@@ -910,6 +946,17 @@ class Engine:
                     fail('STALE_CHECK_OBSERVATION', 'This protected check was explicitly superseded. Read current state; do not retry the old recording.')
             data = self._prepare(action, arguments, state, now)
             event = dict(action=action, data=data, actor=self.actor, role=self.role, at=now)
+            # Explicitly record carryover on new events. Replaying older revisions
+            # still clears their leases, rather than reviving a previously revoked claim.
+            if action == 'revise_contract':
+                unchanged = unchanged_lease_scope(state, data)
+                retained = sorted(t['id'] for t in state['tasks']
+                                  if t['id'] in unchanged and t['lease'] and t['status'] != 'blocked')
+                if retained:
+                    # Older Python engines do not recognize this ledger event.
+                    # They must refuse it rather than see the live lease as free.
+                    event['action'] = 'revise_contract_retaining_leases'
+                    event['retained_task_leases'] = retained
             raw = canonical(event); prev = state['ledger_head']
             total=db.execute('SELECT COALESCE(SUM(length(payload)),0) FROM events').fetchone()[0]
             if total+len(raw)>MAX_LEDGER_BYTES:fail('LEDGER_LIMIT','Event payloads are limited to 16 MiB per project; ask its owner to archive or manage retention')

@@ -164,3 +164,13 @@ test('upload preconditions preserve original text and reject a superseded write'
  assert.equal((await maker.snapshot()).ledger_head,saved.ledger_head);
  assert.equal(io.blobs.size,1);
 });
+
+test('hosted JS rejects local-only task-scoped contracts instead of silently preserving claims', async () => {
+ assert.equal((await actual([step('create_contract',{...contract(),revision_scope:'task'})]))[0].error,'UNKNOWN_FIELD');
+ const [created,revision,snapshot]=await actual([step('create_contract',contract()),
+  step('revise_contract',{contract:{...contract(),revision_scope:'task'},expected_revision:1,reason:'Request local-only mode'}),
+  step('snapshot')]);
+ assert.ok(created.ok);
+ assert.equal(revision.error,'UNKNOWN_FIELD');
+ assert.equal(snapshot.ok.contract_revision,1);
+});
