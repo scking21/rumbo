@@ -63,7 +63,7 @@ The separate [OpenAI Sites runtime](openai-sites/README.md) has an **owner-priva
 
 A Sites review-draft ZIP can be prepared before portal verification, with unresolved fields omitted and a separate honest readiness report. Final submission still needs verified access, required review materials and owner review. See [draft packaging and submission sequence](docs/DRAFT-PACKAGING.md); historical local-only verification is in [the earlier release report](docs/RELEASE-REVIEW.md).
 
-The goal remains a free public plugin in the OpenAI ecosystem, using the existing Sites candidate or another supported OpenAI route without additional-cost services or an external-hosting fallback. No new dashboard work is planned. A synthetic local-engine walkthrough and approved policy review copy are published in the [OpenAI-hosted review materials](https://rumbo-review-materials.example.chatgpt.site/). Independent security-audit approval is not a mandatory submission gate; existing test coverage and its limits remain documented. See [current scope and milestones](docs/SUBMISSION-REQUIREMENTS.md#current-scope-and-milestones).
+The goal remains a free public plugin in the OpenAI ecosystem, using the existing Sites candidate or another supported OpenAI route without additional-cost services or an external-hosting fallback. No new dashboard work is planned. A synthetic local-engine walkthrough and approved policy review copy are published in the OpenAI-hosted review materials. Independent security-audit approval is not a mandatory submission gate; existing test coverage and its limits remain documented. See [current scope and milestones](docs/SUBMISSION-REQUIREMENTS.md#current-scope-and-milestones).
 
 ### What works
 
@@ -94,7 +94,7 @@ For the current Sites candidate, prepare a draft without inventing completed por
 
 ```sh
 python3 scripts/package_release.py --kind review-draft \
-  --mcp-url https://rumbo-review-candidate.example.chatgpt.site/mcp \
+  --mcp-url https://<your-site>.chatgpt.site/mcp \
   --output dist/rumbo-sites-review-draft.zip
 ```
 

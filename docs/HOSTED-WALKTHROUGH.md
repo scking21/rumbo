@@ -1,6 +1,6 @@
 # Hosted walkthrough recording plan
 
-**Synthetic film available; managed-host recording remains separate.** The user-authorized [synthetic demonstration film](https://rumbo-review-materials.example.chatgpt.site/) has been completed, with a clarity revision requested. It illustrates the workflow with synthetic material; it is not evidence of managed OAuth, real reviewer access or native-host execution. This guide describes a distinct authenticated-host recording and is not a prerequisite to local/draft packaging.
+**Synthetic film available; managed-host recording remains separate.** The user-authorized synthetic demonstration film has been completed, with a clarity revision requested. It illustrates the workflow with synthetic material; it is not evidence of managed OAuth, real reviewer access or native-host execution. This guide describes a distinct authenticated-host recording and is not a prerequisite to local/draft packaging.
 
 **Managed-host plan only. No authenticated hosted run, native-host rendering or managed OAuth proof is supplied by this document or the synthetic film.** Use this after an owner authorizes the recording target and test actions. Follow [draft packaging](DRAFT-PACKAGING.md) and [submission requirements](SUBMISSION-REQUIREMENTS.md) for release sequencing; this guide does not resolve private Sites-to-public-directory eligibility.
 
