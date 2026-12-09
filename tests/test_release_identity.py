@@ -23,8 +23,8 @@ class ReleaseIdentityTests(unittest.TestCase):
         codex = json.loads((ROOT/'openai-plugin/rumbo/.codex-plugin/plugin.json').read_text())
         claude = json.loads((ROOT/'rumbo/.claude-plugin/plugin.json').read_text())
         self.assertEqual(portable['version'], '0.3.18')
-        self.assertEqual(codex['version'], '0.3.25')
-        self.assertEqual(claude['version'], '0.3.49')
+        self.assertEqual(codex['version'], '0.3.27')
+        self.assertEqual(claude['version'], '0.3.51')
         self.assertTrue(portable['extensions']['com.openai']['publication']['release_notes'].startswith('0.3.18 '))
 
     def test_release_notes_disclose_optional_receipts_and_catalog_change(self):

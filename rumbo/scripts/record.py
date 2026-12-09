@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rumbo record tool. Python 3.9+, standard library only.
 
-Subcommands: validate, check, show, lookup, handoff, init, stop-gate, pre-write.
+Subcommands: validate, check, show, lookup, handoff, delivery-gate, init, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
@@ -4654,6 +4654,8 @@ def _receipt_report(report, outcome_id):
     for key in ("source_expectations", "cited_value_expectations", "unchanged_expectations"):
         if key in report:
             receipt[key] = [item for item in report[key] if item["outcome"] == outcome_id]
+    if "delivery_gate" in report:
+        receipt["delivery_gate"] = report["delivery_gate"]
     observation = report.get("cited_artifact_observation")
     if observation is not None and observation.get("outcome") == outcome_id:
         receipt["cited_artifact_observation"] = observation
@@ -4661,9 +4663,222 @@ def _receipt_report(report, outcome_id):
     return receipt
 
 
+# An owner/host-controlled pin opts the whole project into the stricter check.
+# It is deliberately not part of the record a worker can rewrite.
+DELIVERY_PIN = ".rumbo/delivery-scope-pin.json"
+DELIVERY_SCOPE = ".rumbo/delivery-scope.json"
+DELIVERY_INPUT_LIMIT = 64 * 1024
+DELIVERY_ID = _lazy_pattern(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
+DELIVERY_SURFACE = _lazy_pattern(r"[a-z][a-z0-9-]{0,63}")
+
+
+def _delivery_read(path, label, optional=False):
+    """Read bounded regular input, not a symlink, FIFO, or device."""
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        if optional:
+            return None
+        raise ValueError(label + " is missing") from None
+    except OSError:
+        raise ValueError(label + " is unreadable") from None
+    try:
+        if not stat.S_ISREG(st.st_mode) or st.st_size > DELIVERY_INPUT_LIMIT:
+            raise ValueError(label + " must be a bounded regular file")
+        flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
+        with os.fdopen(os.open(path, flags), "rb") as handle:
+            if not os.path.samestat(st, os.fstat(handle.fileno())):
+                raise ValueError(label + " changed during read")
+            raw = handle.read(DELIVERY_INPUT_LIMIT + 1)
+        if len(raw) > DELIVERY_INPUT_LIMIT:
+            raise ValueError(label + " exceeds the input size limit")
+        return raw
+    except OSError:
+        raise ValueError(label + " changed or is unreadable") from None
+
+
+def _delivery_object(raw, fields, label):
+    try:
+        value = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_json_fields)
+    except (ValueError, RecursionError):
+        raise ValueError(label + " is not a valid JSON object") from None
+    if not isinstance(value, dict) or value.keys() != set(fields):
+        raise ValueError(label + " fields do not match the delivery protocol")
+    if "version" in value and (type(value["version"]) is not int or value["version"] != 1):
+        raise ValueError(label + " version must be 1")
+    return value
+
+
+def _delivery_id(value, pattern=DELIVERY_ID):
+    return isinstance(value, str) and pattern.fullmatch(value) is not None
+
+
+def _delivery_artifact(row):
+    path, digest = row["path"], row["sha256"]
+    return (isinstance(path, str) and len(path) <= 512 and path.isprintable()
+            and "\\" not in path and _relative_artifact_path(path) == path
+            and path.split("/")[0].casefold() not in (".rumbo", ".git")
+            and _delivery_id(digest, SHA256_TEXT))
+
+
+def _delivery_approval(root, *, guarded=False):
+    directory = os.path.join(root, ".rumbo")
+    if os.path.islink(directory):
+        # A detached record directory cannot select another project's owner pin.
+        # For a legacy invocation only, check whether either control entry exists
+        # without opening it; preserve legacy semantics if both are absent.
+        if not guarded:
+            try:
+                for name in (DELIVERY_PIN, DELIVERY_SCOPE):
+                    try:
+                        os.lstat(os.path.join(root, name))
+                    except (FileNotFoundError, NotADirectoryError):
+                        continue
+                    break
+                else:
+                    return None
+            except OSError:
+                raise ValueError("cannot determine whether the symlinked directory contains delivery controls") from None
+        raise ValueError("delivery control directory must not be a symlink")
+    pin = _delivery_read(os.path.join(root, DELIVERY_PIN), "owner approval pin", optional=True)
+    raw = _delivery_read(os.path.join(root, DELIVERY_SCOPE), "owner scope", optional=True)
+    if pin is None and raw is None:
+        return None
+    if pin is None or raw is None:
+        raise ValueError("owner scope or its independent approval pin is missing")
+    binding = _delivery_object(pin, ("approval_id", "sha256"), "owner approval pin")
+    if (not _delivery_id(binding["approval_id"]) or not _delivery_id(binding["sha256"], SHA256_TEXT)
+            or hashlib.sha256(raw).hexdigest() != binding["sha256"]):
+        raise ValueError("scope bytes do not match the current owner approval")
+    scope = _delivery_object(raw, ("version", "approval_id", "required", "forbidden"), "owner scope")
+    if scope["approval_id"] != binding["approval_id"]:
+        raise ValueError("scope approval ID does not match the owner approval pin")
+    required, forbidden = scope["required"], scope["forbidden"]
+    if (not isinstance(required, dict) or not 1 <= len(required) <= 100
+            or not all(_delivery_id(key) and _delivery_id(surface, DELIVERY_SURFACE)
+                       for key, surface in required.items())
+            or not isinstance(forbidden, list) or len(forbidden) > 100
+            or not all(_delivery_id(surface, DELIVERY_SURFACE) for surface in forbidden)
+            or len(set(forbidden)) != len(forbidden) or set(required.values()).intersection(forbidden)):
+        raise ValueError("owner scope must have named required outcomes and disjoint forbidden surfaces")
+    return binding, scope
+
+
+def _delivery_input(path, label, entries, binding, expected=None):
+    if not path:
+        raise ValueError(label + " is required for this stage")
+    raw = _delivery_read(path, label)
+    if expected is not None and (not _delivery_id(expected, SHA256_TEXT)
+                                 or hashlib.sha256(raw).hexdigest() != expected):
+        raise ValueError(label + " bytes differ from the caller-pinned observation digest")
+    value = _delivery_object(raw, ("version", "approval_id", "approval_sha256", entries), label)
+    if value["approval_id"] != binding["approval_id"] or value["approval_sha256"] != binding["sha256"]:
+        raise ValueError(label + " is not bound to the current owner approval")
+    rows = value[entries]
+    if not isinstance(rows, list) or len(rows) > 100:
+        raise ValueError(label + " rows must be an array of at most 100")
+    return rows
+
+
+def _delivery_gate(root, stage, inputs, report=None, required=False):
+    plan_path, proof_path, proof_digest, expected_scope = inputs
+    result = {"stage": stage}
+    try:
+        approval = _delivery_approval(root, guarded=required or any(item is not None for item in inputs))
+        if approval is None:
+            if required or any(item is not None for item in inputs):
+                raise ValueError("no protected owner approval is configured for this project")
+            return None
+        binding, scope = approval
+        if not _delivery_id(expected_scope, SHA256_TEXT):
+            raise ValueError("host-pinned owner scope SHA-256 is required for an opted-in project")
+        if binding["sha256"] != expected_scope:
+            raise ValueError("local scope differs from the independently pinned owner approval")
+        result.update(approval_id=binding["approval_id"], approval_sha256=binding["sha256"])
+        plan = _delivery_input(plan_path, "delivery plan", "deliverables", binding)
+        proposed = {}
+        fields = {"outcome", "surface"}
+        artifact = {"path", "sha256"}
+        for row in plan:
+            if (not isinstance(row, dict) or row.keys() not in (fields, fields | artifact)
+                    or not _delivery_id(row["outcome"]) or not _delivery_id(row["surface"], DELIVERY_SURFACE)
+                    or ("path" in row and not _delivery_artifact(row))
+                    or (stage != "dispatch" and "path" not in row)
+                    or row["outcome"] in proposed):
+                raise ValueError("delivery plan has invalid or duplicate rows")
+            if row["surface"] in scope["forbidden"]:
+                raise ValueError("delivery plan proposes an owner-forbidden surface")
+            proposed[row["outcome"]] = row
+        if scope["required"] != {key: row["surface"] for key, row in proposed.items()}:
+            raise ValueError("delivery plan does not match the owner-required outcomes and surfaces")
+        if stage == "dispatch":
+            if proof_path or proof_digest:
+                raise ValueError("dispatch must not use delivery observations")
+        else:
+            if not proof_digest:
+                raise ValueError("caller-pinned delivery observation SHA-256 is required")
+            proof = _delivery_input(proof_path, "delivery observations", "observations", binding, proof_digest)
+            observations = {}
+            for row in proof:
+                if (not isinstance(row, dict) or row.keys() != fields | artifact | {"purpose", "passed", "observed"}
+                        or not _delivery_id(row["outcome"]) or not _delivery_id(row["surface"], DELIVERY_SURFACE)
+                        or not _delivery_artifact(row) or row["purpose"] not in ("internal", "delivery")
+                        or type(row["passed"]) is not bool or type(row["observed"]) is not bool):
+                    raise ValueError("delivery observations have invalid rows")
+                if row["purpose"] == "internal":
+                    continue
+                if row["outcome"] in observations:
+                    raise ValueError("delivery observations have competing receipts for one outcome")
+                observations[row["outcome"]] = row
+            by_outcome = {row["id"]: row for row in report["outcomes"]}
+            result["verified_deliverables"] = []
+            for outcome, deliverable in proposed.items():
+                receipt = observations.get(outcome, {})
+                if (not receipt.get("passed") or not receipt.get("observed")
+                        or any(receipt.get(key) != value for key, value in deliverable.items())):
+                    raise ValueError("no matching observed passing delivery proof for " + outcome)
+                record_row = by_outcome.get(outcome, {})
+                if record_row.get("effective_status") != "verified" or not any(
+                    item["path"] == deliverable["path"] and item["expected_sha256"] == deliverable["sha256"]
+                    and item["observed_sha256"] == deliverable["sha256"] and item["state"] == "current"
+                    for item in record_row.get("artifacts", [])
+                ):
+                    raise ValueError("no current exact verified outcome artifact for " + outcome)
+                result["verified_deliverables"].append(deliverable)
+            if report["status"] != "COMPLETE":
+                raise ValueError("current handoff still has unresolved outcomes")
+        if _delivery_approval(root, guarded=True) != approval:
+            raise ValueError("owner approval changed during the check; re-read the current approval")
+    except ValueError as error:
+        return dict(result, status="HOLD", detail=str(error))
+    return dict(result, status="PASS")
+
+
+def _delivery_inputs(args):
+    return (getattr(args, "delivery_plan", None), getattr(args, "delivery_proof", None),
+            getattr(args, "delivery_proof_sha256", None), getattr(args, "approved_scope_sha256", None))
+
+
+def cmd_delivery_gate(args):
+    if args.stage == "dispatch":
+        if args.reviewed_record_sha256 is not None:
+            print(json.dumps({"stage": "dispatch", "status": "HOLD",
+                              "detail": "dispatch does not accept --reviewed-record-sha256; it does not read the record"},
+                             indent=2, sort_keys=True))
+            return 2
+        if not os.path.isdir(args.root):
+            print("PROJECT_ROOT_UNREADABLE", file=sys.stderr)
+            return 2
+        result = _delivery_gate(os.path.realpath(args.root), "dispatch", _delivery_inputs(args), required=True)
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0 if result["status"] == "PASS" else 1
+    return _print_handoff(_handoff_result(args.record, args.root, args.reviewed_record_sha256,
+                                         delivery_inputs=_delivery_inputs(args), delivery_stage=args.stage))
+
+
 def _handoff_result(record_path, root, expected, project_identity=None, cache=None, expectations=None,
                     cited_expectations=None, unchanged_expectations=None, observe_outcome=None,
-                    receipt_for=None):
+                    receipt_for=None, delivery_inputs=(None, None, None, None), delivery_stage="handoff"):
     """Read one reviewed snapshot and re-observe every bound file in the project."""
     try:
         raw = _read_record_bytes(record_path, HANDOFF_STREAM_RECORD_LIMIT if cache is not None else None)
@@ -4718,6 +4933,12 @@ def _handoff_result(record_path, root, expected, project_identity=None, cache=No
     if observe_outcome:
         report["cited_artifact_observation"] = _observed_cited_artifact(
             record, report, observe_outcome, cited_expectations[observe_outcome], root)
+    gate = _delivery_gate(root, delivery_stage, delivery_inputs, report,
+                          required=delivery_stage == "external-delivery")
+    if gate is not None:
+        report["delivery_gate"] = gate
+        if gate["status"] == "HOLD" and report["status"] != "CONTINUE":
+            report["status"] = "BOUNDED"
     report["objective"] = record["objective"]["text"]
     report["project_root"] = root
     report["record_sha256"] = record_sha256
@@ -4795,7 +5016,8 @@ def _handoff_stream(args, expectations=None, cited_expectations=None, unchanged_
             result = _handoff_result(args.record, args.root, digest, project_identity, cache,
                                      expectations, bindings, unchanged_expectations,
                                      getattr(args, "observe_cited_artifact", None),
-                                     getattr(args, "receipt_for", None))
+                                     getattr(args, "receipt_for", None),
+                                     delivery_inputs=_delivery_inputs(args))
         print(json.dumps({"sequence": sequence, **result}, separators=(",", ":")), flush=True)
         worst = max(worst, result["exit_code"])
     return worst
@@ -4861,7 +5083,11 @@ def cmd_handoff(args):
     result = _handoff_result(args.record, args.root, getattr(args, "reviewed_record_sha256", None),
                              expectations=expectations, cited_expectations=cited_expectations,
                              unchanged_expectations=unchanged_expectations, observe_outcome=observe,
-                             receipt_for=receipt_for)
+                             receipt_for=receipt_for, delivery_inputs=_delivery_inputs(args))
+    return _print_handoff(result)
+
+
+def _print_handoff(result):
     if "report" in result:
         print(json.dumps(result["report"], indent=2, sort_keys=True))
     if "errors" in result:
@@ -6444,6 +6670,17 @@ def build_parser():
     review.add_argument("--stream-cited-value", metavar="OUTCOME",
                         help="read one reviewed record digest and a full current edition receipt per JSON line")
 
+    delivery = subparsers.add_parser("delivery-gate", help="check the pinned scope before dispatch or external delivery")
+    add_record_option(delivery)
+    delivery.add_argument("--root", required=True, help="explicit authorized project root")
+    delivery.add_argument("--stage", required=True, choices=("dispatch", "external-delivery"))
+    delivery.add_argument("--reviewed-record-sha256", help="optional independent exact record digest")
+    for sub in (handoff, delivery):
+        sub.add_argument("--approved-scope-sha256", help="current owner scope digest retained outside the worker project")
+        sub.add_argument("--delivery-plan", help="proposed deliverables bound to the owner approval")
+        sub.add_argument("--delivery-proof", help="separately observed exact delivery receipts")
+        sub.add_argument("--delivery-proof-sha256", help="independently captured SHA-256 of the receipt file")
+
     # show subcommand
     show = subparsers.add_parser("show", help="compact summary for hook injection")
     add_record_option(show)
@@ -6507,6 +6744,7 @@ def main(argv=None):
         "validate": cmd_validate,
         "check": cmd_check,
         "handoff": cmd_handoff,
+        "delivery-gate": cmd_delivery_gate,
         "show": cmd_show,
         "lookup": cmd_lookup,
         "init": cmd_init,

@@ -10,7 +10,7 @@ from pathlib import Path
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     subs = parser.add_subparsers(dest='command', required=True)
-    for name in ('init', 'validate', 'check', 'show', 'lookup', 'handoff', 'corrections'):
+    for name in ('init', 'validate', 'check', 'show', 'lookup', 'handoff', 'delivery-gate', 'corrections'):
         sub = subs.add_parser(name, allow_abbrev=False)
         sub.add_argument('--record', required=True, help='Explicit authorized project record path')
         if name == 'init':
@@ -40,6 +40,15 @@ def main(argv=None):
             review.add_argument('--stream', action='store_true', help='Read one reviewed SHA-256 per stdin line and flush one JSON result per handoff')
             review.add_argument('--stream-cited-value', metavar='OUTCOME',
                                 help='Read one reviewed record digest and a full current edition receipt per JSON line')
+        elif name == 'delivery-gate':
+            sub.add_argument('--root', required=True, help='Explicit authorized project root')
+            sub.add_argument('--stage', required=True, choices=('dispatch', 'external-delivery'))
+            sub.add_argument('--reviewed-record-sha256', help='Optional independent exact record digest')
+        if name in ('handoff', 'delivery-gate'):
+            sub.add_argument('--approved-scope-sha256', help='Current owner scope digest retained outside the worker project')
+            sub.add_argument('--delivery-plan', help='Proposed deliverables bound to the owner approval')
+            sub.add_argument('--delivery-proof', help='Separately observed exact delivery receipts')
+            sub.add_argument('--delivery-proof-sha256', help='Independently captured SHA-256 of the receipt file')
     args = parser.parse_args(argv)
     # Resolve this distribution, not cwd, PATH, an environment variable or a session.
     script = Path(__file__).resolve()
@@ -60,7 +69,7 @@ def main(argv=None):
             return module.cmd_show(args)
         finally:
             sys.stdin = previous_stdin
-    return getattr(module, 'cmd_'+args.command)(args)
+    return getattr(module, 'cmd_'+args.command.replace('-', '_'))(args)
 
 
 if __name__ == '__main__':
