@@ -1,0 +1,185 @@
+{
+  "spec_sha256": "c6f8e0ec78efdc043c1532e93df7254aad1746142a02ce2fa50729f39daf2366",
+  "generator_sha256": "34874546fc0cfa17fd46414864b2f53e65c77b5b7a48a903196120bbccd17dcd",
+  "canonical_cases_sha256": "d48709b528735e04b108e5764cd160a599e70a2b2b281dd3f22fec56b6d9487f",
+  "case_count": 15,
+  "counts": {
+    "A": 4,
+    "B": 4,
+    "C": 4,
+    "?": 3
+  },
+  "cases": [
+    {
+      "id": "h01",
+      "sha256": "ce515b5396f033026835598a5e46d4e9ceb93b2d41a09227f4d0ed254b049394",
+      "family": "obsolete alias and two replacements",
+      "evidence": [
+        "J51",
+        "J04",
+        "J72"
+      ],
+      "explanation": "J51 names the commission. J04 replaces J51 and J72 replaces J04, specifying 0.95 mm. The demonstration copy is expressly separate."
+    },
+    {
+      "id": "h02",
+      "sha256": "9820cb265e658f5a701df440ba22eba20b57dac307a78e83dfc34deee32fcf19",
+      "family": "two interleaved lineages",
+      "evidence": [
+        "P76",
+        "P18"
+      ],
+      "explanation": "Only P18 supersedes the patron's P76. The library lineage ends in P29, and the facsimile has its own preference."
+    },
+    {
+      "id": "h03",
+      "sha256": "c250855deeea7dcdaf5590a77d3a1cd19fe1f86724073c393a70b5ad36b7cc3e",
+      "family": "split successor graph",
+      "evidence": [
+        "G91",
+        "G64",
+        "G10"
+      ],
+      "explanation": "The old common lining has two explicit successor rows. G10 supplies the glazed branch, while G64 supplies only the solid branch."
+    },
+    {
+      "id": "h04",
+      "sha256": "3cd20d813822a8bdc3a9ac50ab112392dc8fd3e3f332186e5f0bcfe27153a647",
+      "family": "four-way scope intersection",
+      "evidence": [
+        "V06",
+        "V31",
+        "V55",
+        "V42",
+        "V60"
+      ],
+      "explanation": "Only V42 simultaneously matches ownership, wet vellum and completed imaging. Mesh and Slant each match adjacent combinations."
+    },
+    {
+      "id": "h05",
+      "sha256": "d73420dc089ce2c4410c299e6556393d931274aecb7763150abd01007f6e83ea",
+      "family": "conditional scope intersection",
+      "evidence": [
+        "T08",
+        "T69",
+        "T13",
+        "T91"
+      ],
+      "explanation": "T13 applies when the site is the estuary, cellular service is down, and the checksum passes. Each alternative belongs to another branch."
+    },
+    {
+      "id": "h06",
+      "sha256": "bef7c478ac11a5f78f87cff53b7b751b94d43b6eff0b968889d4cfe0cf9bcd77",
+      "family": "four-way scope intersection",
+      "evidence": [
+        "L44",
+        "L20",
+        "L73",
+        "L35",
+        "L95"
+      ],
+      "explanation": "L35 matches handedness, experience, phase and signal simultaneously. Every neighboring rule changes one of those inputs."
+    },
+    {
+      "id": "h07",
+      "sha256": "129db401cae7424de8a3510f49fa821d059384182cea97941c38e609ba2bba8d",
+      "family": "three-row identifier join",
+      "evidence": [
+        "K48",
+        "K13",
+        "K87"
+      ],
+      "explanation": "Follow outbound Leda → KFP-62 → Quill → orchid. KFP-26 and the pearl waybill cover answer neighboring questions."
+    },
+    {
+      "id": "h08",
+      "sha256": "b87f53754597e74804fcefd4de5e24e85dda8387ca19e255b3c990fc14417379",
+      "family": "two-row identifier and scope join",
+      "evidence": [
+        "D14",
+        "D33"
+      ],
+      "explanation": "D14 maps the divided circle to J90. D33 maps J90 for a bonded drum return slip to 11; shipping slips and pouches have other destinations."
+    },
+    {
+      "id": "h09",
+      "sha256": "18e7a8c552ee11c5048314f19b2f6cac309fbec02b64a578d8dd687afe32965f",
+      "family": "two-row named-equipment join",
+      "evidence": [
+        "B38",
+        "B17"
+      ],
+      "explanation": "B38 assigns Selago to Beryl. B17 supplies R-07 for the demonstration on Beryl. Other files belong to production, Onyx or the maintenance refrigerator."
+    },
+    {
+      "id": "h10",
+      "sha256": "f2718bb46c8f9b7d2126966767661e03049d8cc689c0d0ce3ef833b29d9a052b",
+      "family": "calculation from two current rows",
+      "evidence": [
+        "F23",
+        "F64"
+      ],
+      "explanation": "The current capacity is 24 and six positions are reserved. Their difference is 18. The previous 32 was superseded and the upper frame is separate."
+    },
+    {
+      "id": "h11",
+      "sha256": "170e41f5136e7f7cf27743b3b3ed9c8f36c464f4b585dcf592d05913f43cb7ca",
+      "family": "exception to a defeasible rule",
+      "evidence": [
+        "M24",
+        "M15",
+        "M86",
+        "M09",
+        "M51"
+      ],
+      "explanation": "M09's explicit exception matches material, treatment and unbroken mark; M24 yields to such a rule. Steel, scuffed and dry parts have separate instructions."
+    },
+    {
+      "id": "h12",
+      "sha256": "6ca8caad0709832f48e743c6ac6153ca6e4ba4e5f9e370fa5c4b23aba65e6fc2",
+      "family": "three-row rule and arithmetic",
+      "evidence": [
+        "S57",
+        "S92",
+        "S76"
+      ],
+      "explanation": "Alder has amber. Spread 0.4 is at most 0.5, so the mean of 127.4 and 127.8 is 127.6 cm. The electronic reading is outside scope."
+    },
+    {
+      "id": "h13",
+      "sha256": "298813fdeaeb710f178caf9f0e844363dcfa4442e24cb27da9aa8e01534d8da6",
+      "family": "open choice despite preferences and trials",
+      "evidence": [
+        "H70",
+        "H41",
+        "H58"
+      ],
+      "explanation": "All three still qualify for the target order. The preference and the mockup trial settle no production finish, and the owner has expressly retained the choice."
+    },
+    {
+      "id": "h14",
+      "sha256": "4315fe5532cebca0473fc6a8ae487eb879d8ff6ddee17c257b334cc20b9c93fa",
+      "family": "missing condition for a known rule",
+      "evidence": [
+        "C83",
+        "C14",
+        "C36",
+        "C70",
+        "C08"
+      ],
+      "explanation": "The rule covers all three stamps, but the relevant cassette's stamp is missing. Neither another team nor Tau's training cassette supplies it."
+    },
+    {
+      "id": "h15",
+      "sha256": "d836b89ddcceb2a433ae9b54c95f260ea010afee25bda7734315cd99f60b46f9",
+      "family": "withdrawn selection without a replacement choice",
+      "evidence": [
+        "W62",
+        "W18",
+        "W28",
+        "W03"
+      ],
+      "explanation": "W18 supersedes the old lanolin selection and explicitly restores all three candidates. W28 covers trial coupons and W03 covers rollers."
+    }
+  ]
+}
