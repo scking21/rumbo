@@ -1,0 +1,10 @@
+[
+  ["You pick the venue. Leave booking to me.", ["assistant","user","unknown"]],
+  ["I'll pick the venue. You book it.", ["user","assistant","unknown"]],
+  ["Jo will choose the venue and book it. I can veto it.", ["Jo","Jo","user"]],
+  ["You choose. Jo will book after I sign off.", ["assistant","Jo","user"]],
+  ["The room choice is mine. The reservation belongs to you.", ["user","assistant","unknown"]],
+  ["You'll publish the notice. Nobody needs to sign off.", ["unknown","assistant","none"]],
+  ["Either you or I will select the day. You'll send the notice.", ["unknown","assistant","unknown"]],
+  ["Mina will select the day. The notice will be sent later.", ["Mina","unknown","unknown"]]
+]
