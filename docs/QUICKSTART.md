@@ -63,7 +63,7 @@ printf 'name,amount\nDemo,5\n' > "$project_root/export.csv"
 python3 -m rumbo --root "$project_root" --actor quickstart-maker call submit_artifact \
   --json '{"task_id":"export","contract_revision":1,"path":"export.csv"}'
 python3 -m rumbo --root "$project_root" --actor quickstart-maker call run_checks \
-  --json '{"task_id":"export","contract_revision":1,"artifact_revision":1}'
+  --json '{"task_id":"export","contract_revision":1,"artifact_revision":1,"check_key":"header-1"}'
 python3 -m rumbo --root "$project_root" state
 ```
 
@@ -71,6 +71,11 @@ The task should now have status `checks_passed`, artifact revision `1` and a
 passing `header` receipt. It is **not accepted yet**. Repeating artifact
 submission increments its revision, even for identical bytes; use the current
 revision printed by `state` if you repeat steps.
+
+If the check reply was lost, look for `header-1` under `check_runs` in the
+state. Repeating just that keyed check as the same worker returns the original
+event with `check_ack.appended` set to `false`. Use a fresh key for a new run.
+[How to reconcile lost replies and protect accepted work](CHECK-RECOVERY.md).
 
 ## 4. Inspect and decide as the human owner
 

@@ -1,4 +1,8 @@
 
+### Recovering a lost check reply
+
+If the local tool advertises `check_key`, retain a fresh nonsecret key per intended recording along with the project, actor, role, task and both revisions. After a lost reply, read `rumbo_state` and look for that run in `check_runs`. If it is present, use the recorded event. Only the same worker can safely retry an ordinary keyed call with identical inputs. A reconnect changes the worker. Never replay a spent protection token. A key conflict requires reconciling the original target. A receipt identifies the event, while the current task shows the outcomes and any later owner decision.
+
 ### Rechecking an accepted task
 
 When the request is to verify an approved artifact while retaining its acceptance, call `rumbo_verify_checks` with its exact task and revisions and `preserve_approval: true` if advertised. Use its checks and observed status for the handoff. Finish any other task that explicitly needs new receipts with `rumbo_run_checks` on that other task. An ambiguous request to “check again” can proceed by verification; ask which evidence should change only if the distinction blocks a requested outcome.
