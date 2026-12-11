@@ -112,7 +112,7 @@ class SpokenHourTests(unittest.TestCase):
             self.assertEqual(times(text), values, text)
 
     def test_a_fraction_of_noon_or_midnight_is_not_noon_or_midnight(self):
-        # "quarter to midnight" said 23:45; before 0.3.50 it sourced 00:00 and not 23:45, so the
+        # "quarter to midnight" said 23:45; before 0.3.52 it sourced 00:00 and not 23:45, so the
         # user's own time read as the agent's and a time 15 minutes off read as theirs.
         cases = {"the hall closes at quarter to midnight": {(23, 45)}, "quarter past midnight": {(0, 15)},
                  "half past midnight": {(0, 30)}, "quarter to noon": {(11, 45)}, "half past noon": {(12, 30)},
@@ -126,7 +126,7 @@ class SpokenHourTests(unittest.TestCase):
         self.assertEqual(times("from 9 until noon"), {(9, 0), (12, 0)})
 
     def test_a_digit_hour_against_its_meridiem(self):
-        # "half past 9am" said 9:30; before 0.3.50 it sourced 9:00, as "9am" alone does.
+        # "half past 9am" said 9:30; before 0.3.52 it sourced 9:00, as "9am" alone does.
         cases = {"half past 9am": {(9, 30)}, "quarter to 10pm": {(21, 45)}, "quarter past 3p.m.": {(15, 15)},
                  "quarter after 11AM": {(11, 15)}}
         for text, values in cases.items():
@@ -135,7 +135,7 @@ class SpokenHourTests(unittest.TestCase):
 
     def test_quarter_to_twelve_with_am_or_pm_is_either_reading(self):
         # The am can be the time's (11:45am) or twelve's (12am is midnight, so 23:45); people
-        # say both, so either is the user's value (0.3.50). Other hours, and "in the morning"
+        # say both, so either is the user's value (0.3.52). Other hours, and "in the morning"
         # or "at night", have one reading.
         for text in ("quarter to twelve am", "quarter to twelve pm", "quarter to 12 a.m.", "quarter to 12pm"):
             self.assertEqual(times(text), {(11, 45), (23, 45)}, text)

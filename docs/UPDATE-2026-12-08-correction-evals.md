@@ -1,6 +1,6 @@
 # December 8: evals for the mistakes the owner corrected
 
-Each case below turns a correction the owner had to make during the long-horizon testing work into an eval. No adapter code changes; the Claude adapter is still 0.3.50.
+Each case below turns a correction the owner had to make during the long-horizon testing work into an eval. No adapter code changes; the Claude adapter is still 0.3.52.
 
 | Case | The correction | What the graders check |
 |---|---|---|

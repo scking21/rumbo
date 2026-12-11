@@ -152,13 +152,15 @@ class ReviewDraftPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp)/'source.zip'
             package_release.build_source(ROOT, source)
+            from rumbo import __version__
+            prefix = 'rumbo-'+__version__+'-source'
             with zipfile.ZipFile(source) as archive:
-                self.assertIn('rumbo-0.3.8-source/openai-sites/worker/protocol.js', archive.namelist())
+                self.assertIn(prefix+'/openai-sites/worker/protocol.js', archive.namelist())
                 for name in ('tests/test_json_check_cache.py', 'openai-sites/tests/json-check-cache.test.mjs'):
-                    self.assertEqual(archive.read('rumbo-0.3.8-source/'+name), (ROOT/name).read_bytes())
+                    self.assertEqual(archive.read(prefix+'/'+name), (ROOT/name).read_bytes())
                 self.assertFalse(any('/node_modules/' in name or '/dist/' in name for name in archive.namelist()))
                 archive.extractall(Path(tmp)/'extracted')
-            extracted = Path(tmp)/'extracted/rumbo-0.3.8-source'
+            extracted = Path(tmp)/'extracted'/prefix
             self.draft(extracted, Path(tmp)/'draft.zip', {'mcp_url': ENDPOINT})
 
     def test_cli_rejects_mcp_url_for_other_kinds(self):

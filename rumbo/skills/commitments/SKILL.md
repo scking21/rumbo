@@ -138,6 +138,8 @@ budget cap, add a check:
 Run `check` before delivering any plan, schedule or summary. A FAIL line is a
 conflict: resolve it, or state it plainly to the user with its values.
 
+When the owner names a required delivery surface or rejects an alternative, use the separately approved scope, not the worker's outcome list, to check the plan. For an opted-in project, run `delivery-gate --stage dispatch` before handing work to another actor, and `delivery-gate --stage external-delivery` before sharing or publishing. Include `--root`, `--record`, `--approved-scope-sha256` from the trusted host, and `--delivery-plan`; external delivery and guarded `handoff` also require the separately captured `--delivery-proof` and `--delivery-proof-sha256`. Treat `HOLD` or a nonzero result as a boundary even if a compact receipt's saved artifact is verified. A proxy experiment can remain internal; it is not the deliverable or system proof. These explicit local checks don't intercept other tools or grant delivery permission. See `docs/DELIVERY-SURFACE.md` in the Rumbo repository.
+
 A value is sourced however the user wrote it: "March 20th", "20 March", "3/20",
 "March twentieth" or the end of "March 18–20" for `03-20`; "9am", "nine am",
 "9 o'clock in the morning", "noon" or "midday" for `09:00` or `12:00`;

@@ -243,7 +243,7 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900,
                 error = _note(progress, {"turn": number, "attempt": attempt, "sent": "start", "session": session})
                 if error:
                     # Unnoted, the conversation could not be found on --resume, which would
-                    # send its prompt again in a new session: send nothing (review of 0.3.50).
+                    # send its prompt again in a new session: send nothing (review of 0.3.52).
                     session = sessions[-1] = None
                     failure = "turn %d: could not note the new session in %s: %s" % (number, progress, error)
                     break
