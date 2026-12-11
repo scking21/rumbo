@@ -43,6 +43,14 @@ The server prints `Rumbo HTTP listening on 127.0.0.1:PORT`. Open `http://127.0.0
 
 The data is visibly synthetic. It includes accepted export work, a failed dependency-baseline check, a reviewer assertion awaiting a human, a stale document and blocked/unclaimed work. Demo mode provides no writable MCP access and refuses to expose a project if its current `demo` flag is false. No model calls, accounts, passwords or telemetry are needed. The temporary project remains available for inspection in `$demo_root`.
 
+## Find what is holding up a project
+
+On the board select **Blocking work · by impact**. Open a prerequisite to see the tasks waiting on it, or open a blocked task to find where to start. A task waiting on two independent prerequisites gives each half a point. Multiple paths through the same prerequisite count once.
+
+Run `python3 -m rumbo --root "$demo_root" impact` in a second terminal with the demo directory set, or substitute your own project directory. [How impact is calculated](docs/BOARD.md#follow-blocked-work)
+
+For a budget or schedule, [explain a decision record](docs/PLANNING-MATH.md) to see the remaining time, maximum quantity at a given price, or whether reversing an uncertain price and limit changes the answer.
+
 ## Use a real project
 
 Start with [the complete local quickstart](docs/QUICKSTART.md). It creates a disposable project, supplies the exact contract and artifact used by every command, and shows the owner-confirmed acceptance step. Then adapt [the contract guide](docs/CONTRACTS.md) to the real request and use the actual task IDs and current revisions from `state`.
@@ -53,24 +61,15 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 
 ## Components and release status
 
-A separate [source-only opt-in mutation receipt v1 experiment](docs/MUTATION-RECEIPTS-v1.md) preserves full snapshots by default. It is not a deployed or installed-host capability claim.
-
 | Component | Version | What's new |
 | --- | --- | --- |
-| Python engine | **0.3.10** | Recover a lost check reply without replacing accepted evidence. Decode text once per check run. |
-| Local Codex plugin | **0.3.29** | Use keyed check receipts over stdio and catch circular replacements in decision records. |
-| Claude Code plugin | **0.3.54** | Identify the exact decisions in a replacement loop before their wording disappears from the summary. |
+| Python engine | **0.3.11** | Rank open prerequisites by the work waiting on them. Follow each dependency on the board. |
+| Local Codex plugin | **0.3.30** | Inspect exact budget margins, quantity limits and schedule slack in the bundled helper. |
+| Claude Code plugin | **0.3.55** | Catch swapped prices and budgets, preserve small overruns and review uncertain assignments. |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
-<details>
-<summary>Earlier release notes and experiments</summary>
-
-See [the 0.3.52 Claude adapter notes and ask audit](docs/UPDATE-2026-12-05-ask-audit.md), [the approved-delivery surface guard](docs/DELIVERY-SURFACE.md), [the 0.3.49 Claude adapter notes](docs/UPDATE-2026-12-04-ask-less.md), [the 0.3.48 notes](docs/UPDATE-2026-12-03-spoken-values.md), [the 0.3.47 notes](docs/UPDATE-2026-12-03-hook-speed.md), [reviewed handoffs](docs/REVIEWED-HANDOFFS.md), [the local guarded-question candidate](docs/QUESTION-OBSERVATIONS.md), [the current intent evidence update](docs/UPDATE-2026-12-01-intent-evidence.md), [the 0.3.45 Claude adapter notes](docs/UPDATE-2026-11-30-record-behind.md), [the 0.3.43 Claude adapter notes](docs/UPDATE-2026-11-30-own-amounts.md), [the 0.3.33 notes](docs/UPDATE-2026-11-29-late-blocks.md), [the 0.3.32 notes](docs/UPDATE-2026-11-29-spans.md), [the 0.3.31 notes](docs/UPDATE-2026-11-28-more-branches.md), [the 0.3.30 notes](docs/UPDATE-2026-11-28-branches.md), [the 0.3.29 notes](docs/UPDATE-2026-11-28-sub-parts.md), [the 0.3.28 notes](docs/UPDATE-2026-11-28-parts.md), [the 0.3.27 notes](docs/UPDATE-2026-11-28-outcome-handoff.md), [the 0.3.26 notes](docs/UPDATE-2026-11-26-money-reading.md), [the 0.3.25 notes](docs/UPDATE-2026-11-26-calculation.md), [the 0.3.24 notes](docs/UPDATE-2026-11-26-number-overflow.md), [the 0.3.23 notes](docs/UPDATE-2026-11-26-hook-speed.md), [the 0.3.22 notes](docs/UPDATE-2026-11-26-replaced-words.md), [the 0.3.21 notes](docs/UPDATE-2026-11-26-write-hold.md), [the 0.3.20 notes](docs/UPDATE-2026-11-25-not-decided.md), [the 0.3.19 notes](docs/UPDATE-2026-11-25-told-conflicts.md), [the 0.3.18 notes](docs/UPDATE-2026-11-25-empty-record.md), [the 0.3.17 notes](docs/UPDATE-2026-11-25-told-assumptions.md), [the 0.3.16 notes](docs/UPDATE-2026-11-25-time-ranges.md), [the 0.3.15 notes](docs/UPDATE-2026-11-24-assumed-years.md), [the 0.3.14 notes](docs/UPDATE-2026-11-24-dropped-checks.md), [the 0.3.13 notes](docs/UPDATE-2026-11-24-quote-speed.md), [the 0.3.12 notes](docs/UPDATE-2026-11-24-check-replaces.md), [the 0.3.11 notes](docs/UPDATE-2026-11-24.md), [the PR 20 landing](docs/UPDATE-2026-11-18-pr20.md), [the task-scope follow-up](docs/UPDATE-2026-11-18-task-scope.md), [the November 18 release](docs/UPDATE-2026-11-18.md), [the November 3 update](docs/UPDATE-2026-11-03-math.md), [the ledger update](docs/UPDATE-2026-10-30-ledger.md), [the prior update](docs/UPDATE-2026-10-30.md), [the October 29 update](docs/UPDATE-2026-10-29.md), [the October 18 update](docs/UPDATE-2026-10-18.md), [the earlier update](docs/UPDATE-2026-10-10.md), [the preserved prior update](docs/UPDATE-2026-10-09-B.md) and [the earlier update and rollback notes](docs/UPDATE-2026-10-09.md).
-
-</details>
-
-Rumbo now has a working provider-neutral contract/evidence engine, CLI, MCP transports, a read-only acceptance board and OpenAI plugin packaging. It records **agreed goal → bounded task → exact artifact → evidence → human decision**.
+[Optional mutation receipt experiment](docs/MUTATION-RECEIPTS-v1.md) · [Earlier release notes and experiments](docs/RELEASE-HISTORY.md)
 
 The separate [OpenAI Sites runtime](openai-sites/README.md) has an **owner-private deployment**. It is an experimental hosted upload workflow, not the Python executable engine; managed authentication and reviewer access remain unverified. No public-directory upload, submission, approval or publication is claimed. The local Python plugin remains a separate reviewable distribution.
 
@@ -97,8 +96,8 @@ The goal remains a free public plugin in the OpenAI ecosystem, using the existin
 ## OpenAI plugin packages
 
 ```sh
-python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.29-local-plugin.zip
-python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.10-source.zip
+python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.30-local-plugin.zip
+python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.11-source.zip
 ```
 
 The local archive includes portable root `plugin.json` and `mcp.json`, a compatibility manifest, workflow skills and a real stdio launcher. The installed server starts unbound. Its owner provisions approved aliases in `PLUGIN_DATA/projects.json`; the agent selects one alias once per process with a unique worker identity. Legacy `RUMBO_PROJECT_ROOT`, `RUMBO_ROLE` and `RUMBO_ACTOR` cannot configure this launcher. See [installed setup and lease limits](docs/INSTALLED-PLUGIN.md). No marketplace entry or installation is performed by packaging.
@@ -118,7 +117,7 @@ The legacy final-gated archive below is for the **Python remote profile**, not a
 ```sh
 python3 scripts/package_release.py --kind submission \
   --production-config /path/to/verified-production.json \
-  --output dist/rumbo-openai-0.3.7-public-review.zip
+  --output dist/rumbo-openai-0.3.18-public-review.zip
 ```
 
 The script never uploads. Local packaging does not establish public eligibility. The public archive excludes Claude lifecycle hooks, app references and local execution. [Current official requirements and links](docs/SUBMISSION-REQUIREMENTS.md).

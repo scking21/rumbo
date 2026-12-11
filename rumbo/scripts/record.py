@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rumbo record tool. Python 3.9+, standard library only.
 
-Subcommands: validate, check, show, lookup, handoff, delivery-gate, init, stop-gate, pre-write.
+Subcommands: validate, check, explain, show, lookup, handoff, delivery-gate, init, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
@@ -155,7 +155,7 @@ def _bounded_int(value):
     return int(value)
 
 
-def _loads(raw):
+def _loads(raw, *, parse_float=float):
     """json.loads with an explicit nesting bound; deeper input raises ValueError.
 
     The decoder's own depth limit is a CPython detail (3.14 raises
@@ -177,7 +177,7 @@ def _loads(raw):
             else:
                 depth -= 1
     try:
-        return json.loads(raw, parse_int=_bounded_int)
+        return json.loads(raw, parse_int=_bounded_int, parse_float=parse_float)
     except RecursionError:
         raise ValueError("JSON nesting exceeds limit") from None
 
@@ -199,9 +199,22 @@ def _read_record_bytes(path, limit=None):
         raise LoadError("RECORD_UNREADABLE")
 
 
+def _record_decimal(token):
+    # Keep the exact JSON significand, including digits that a float round trip
+    # would discard. Bound fixed-point display and preserve the overflow guard.
+    try:
+        value = decimal.Decimal(token)
+    except decimal.InvalidOperation:
+        return math.inf
+    if (not math.isfinite(float(value)) or len(value.as_tuple().digits) > MAX_INTEGER_DIGITS
+            or abs(value.as_tuple().exponent) > MAX_INTEGER_DIGITS):
+        return math.inf  # Report the offending field during record validation.
+    return value
+
+
 def _decode_record(raw_bytes):
     try:
-        return _loads(raw_bytes.decode("utf-8"))
+        return _loads(raw_bytes.decode("utf-8"), parse_float=_record_decimal)
     except (UnicodeDecodeError, ValueError):
         raise LoadError("RECORD_UNREADABLE")
 
@@ -246,6 +259,7 @@ def _record_memo(record):
 
 def _is_number(value):
     return (isinstance(value, int) and not isinstance(value, bool)
+            or isinstance(value, decimal.Decimal) and value.is_finite()
             or isinstance(value, float) and math.isfinite(value))
 
 
@@ -259,7 +273,7 @@ def fmt_num(value):
         return text.rstrip('0').rstrip('.') if '.' in text else text
     if isinstance(value, int) and not isinstance(value, bool):
         return str(value)
-    return "%g" % value
+    return fmt_num(decimal.Decimal(str(value)))
 
 
 def _source_text(record, check):
@@ -337,7 +351,7 @@ SCALE_FACTORS = {"k": 1000, "m": 10 ** 6, "mm": 10 ** 6, "mn": 10 ** 6, "mil": 1
 CURRENCY_WORD_AFTER = _lazy_pattern(r"[^\S\n]*(?:dollars?|euros?|pounds?|bucks)\b", re.IGNORECASE)
 # A currency sign before a decimal point with no whole part: "$.50".
 CURRENCY_POINT = _lazy_pattern(r"(?<![-\u2212\w])[$\u20ac\u00a3][^\S\n]*\.([0-9]+)(?![0-9]|\.[0-9]|[eE][-+]?[0-9])")
-# "50 cents" is also $0.50, as a budget in dollars writes it (0.3.48).
+# Read a bare cent amount in the budget's major currency unit.
 CENTS_AFTER = _lazy_pattern(r"[^\S\n]*(?:cents?|\u00a2)(?![A-Za-z])", re.IGNORECASE)
 
 
@@ -739,14 +753,100 @@ def _keep(cache, key, value, chars, limit=_SOURCED_NUMBERS_KEPT):
     _KEPT_CHARS[id(cache)] = held + chars
 
 
-def _sourced_numbers(source_text, excluded_unit=None):
-    """The set of numbers source_text states, read as _is_number_sourced reads them."""
+def _number_reading(source_text, excluded_unit):
+    """Cache the values and their local money labels together, once per text."""
     key = (source_text, excluded_unit)
     found = _SOURCED_NUMBERS.get(key)
     if found is None:
-        found = frozenset(_read_numbers(source_text, excluded_unit))
+        roles = {} if excluded_unit is MONEY_EXCLUDED_UNIT else None
+        found = frozenset(_read_numbers(source_text, excluded_unit, roles)), roles
         _keep(_SOURCED_NUMBERS, key, found, len(source_text))
     return found
+
+
+def _sourced_numbers(source_text, excluded_unit=None):
+    return _number_reading(source_text, excluded_unit)[0]
+
+
+# Classify individual occurrences, never a whole sentence or an agent's label.
+# A second mention can legitimately give the same number a different role.
+_LIMIT, _PRICE, _OTHER = 1, 2, 4
+_LIMIT_BEFORE = _lazy_pattern(
+    r"\b(?:budget(?:ed)?|cap(?:ped)?|ceiling|limit|maximum|max|at most|up to|no more than|"
+    r"(?:not|never|don't|can't) (?:exceed|go over)|(?:stay|keep it) (?:under|below))"
+    r"(?: (?:is|of|at|to|was|equals|is set at|set at|will be))? *[:=]? *\Z", re.I)
+_LIMIT_AFTER = _lazy_pattern(
+    r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
+    r"(?:is |as )?(?:(?:the|our|my) )?(?:(?:total|overall|spending|hard) )?"
+    r"(?:budget|cap|ceiling|limit|maximum|max)\b", re.I)
+_PRICE_BEFORE = _lazy_pattern(
+    r"\b(?:costs?|price|fee|charge[sd]?|rate|quote[ds]?|priced|invoice|estimate[ds]?|paid)"
+    r"(?: (?:is|of|at|was|equals|will be))? *[:=]? *\Z", re.I)
+_PRICE_AFTER = _lazy_pattern(
+    r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
+    r"(?:each|per|fee|cost|price|charge)\b", re.I)
+# A price can also define a limit ("our budget matches the quoted price
+# of $600"). Only connect the labels through an explicit relationship in
+# this phrase. Never reach across another figure, list or clause.
+_LIMIT_NOUN = r"(?:budget|cap|ceiling|limit|maximum)"
+_PRICE_NOUN = (r"(?:(?:quoted|listed|agreed|approved|final|package|contract|booking|total|unit) ){0,3}"
+               r"(?:price|cost|fee|quote|rate|estimate|charge)")
+_EQUATED_LIMIT_BEFORE = _lazy_pattern(
+    r"\b" + _LIMIT_NOUN + r" (?:is|equals?|matches?|is set at|is set to|is equal to) "
+    r"(?:(?:the|our|my) )?" + _PRICE_NOUN + r"(?: of| at)? *\Z", re.I)
+_EQUATED_LIMIT_AFTER = _lazy_pattern(
+    r" *" + _PRICE_NOUN + r" (?:is|equals?|matches?|sets?) (?:(?:the|our|my) )?"
+    r"(?:(?:overall|total|spending) )?" + _LIMIT_NOUN + r"\b", re.I)
+
+
+def _money_role(roles, value, text, start, end, before=None):
+    if roles is None:
+        return
+    if (before is not None and (before < 0 or text[before].isdecimal())
+            and not _next_letter(text, end)):
+        roles[value] = roles.get(value, 0) | _OTHER
+        return
+    # Limit lookaround per token. In particular, never carry "budget" across
+    # a line break into a different source quote.
+    left = text[max(0, start - 72):start].rsplit("\n", 1)[-1]
+    left = re.sub(r"[^\S\n]+", " ", left)
+    left = re.sub(r"(?:[$€£]|\b(?:usd|eur|gbp|cad|aud)) *\Z", "", left, flags=re.I)
+    right = re.sub(r"[^\S\n]+", " ", text[end:end + 64].split("\n", 1)[0])
+    if _EQUATED_LIMIT_BEFORE.search(left) or _EQUATED_LIMIT_AFTER.match(right):
+        kind = _LIMIT | _PRICE
+    elif _LIMIT_BEFORE.search(left) or _LIMIT_AFTER.match(right):
+        kind = _LIMIT
+    elif _PRICE_BEFORE.search(left) or _PRICE_AFTER.match(right):
+        kind = _PRICE
+    else:
+        kind = _OTHER
+    roles[value] = roles.get(value, 0) | kind
+
+
+def _budget_binding(check, source):
+    """Detect a limit used as a price with another number promoted to cap.
+
+    Keep legacy value-only sourcing for unlabeled lists and multiple possible
+    readings. Separate project and line budgets can both be limits.
+    """
+    roles = _number_reading(source, MONEY_EXCLUDED_UNIT)[1]
+    cap = decimal.Decimal(str(check["total_cap"]))
+    cap_role = roles.get(cap, 0)
+    fields, conflicts = [], []
+    for index, entry in enumerate(check["amounts"]):
+        rate = isinstance(entry, dict)
+        price = decimal.Decimal(str(entry["unit"] if rate else entry))
+        role = roles.get(price, 0)
+        field = "amounts[%d]" % index + (".unit" if rate else "")
+        # An allowance on one line may sit under a larger total. Missing
+        # labels on the total cannot by themselves contradict that reading.
+        if role == _LIMIT and cap_role == _PRICE:
+            conflicts.append((field, price))
+        if not role & _PRICE:
+            fields.append(field)
+    if not cap_role & _LIMIT:
+        fields.append("total_cap")
+    return conflicts, fields
 
 
 NUMBER_COMMA = _lazy_pattern(r"(?<=\d),(?=\d)")
@@ -780,7 +880,7 @@ def _currency_before(text, start):
     return True, pos
 
 
-def _read_numbers(source_text, excluded_unit=None):
+def _read_numbers(source_text, excluded_unit=None, roles=None):
     """Yield, as a Decimal, each number that source_text states on its own."""
     # Remove the commas inside numbers ("1,200"), not those between words: in
     # "Printing costs 20, hours for setup are flexible" 20 is no length of time.
@@ -800,7 +900,10 @@ def _read_numbers(source_text, excluded_unit=None):
         excluded = excluded_unit is not None and not (currency and excluded_unit is MONEY_EXCLUDED_UNIT)
         if excluded and excluded_unit.match(no_commas, match.end()):
             continue
-        value = decimal.Decimal(match.group(1))
+        try:
+            value = decimal.Decimal(match.group(1))
+        except decimal.InvalidOperation:
+            continue
         if excluded_unit is MONEY_EXCLUDED_UNIT and not currency and _clock_time(value, no_commas, match.end()):
             continue
         if (_after_fraction_prefix(no_commas, match.start())
@@ -816,7 +919,9 @@ def _read_numbers(source_text, excluded_unit=None):
         if scaled:
             word = (scale.group(1) or scale.group(2) or scale.group(3)).strip().lower()
             try:
-                value *= SCALE_FACTORS.get(word) or SCALE_WORDS[word]
+                with decimal.localcontext() as context:
+                    context.prec = max(context.prec, len(value.as_tuple().digits) + 10)
+                    value *= SCALE_FACTORS.get(word) or SCALE_WORDS[word]
             except decimal.DecimalException:
                 # "$1e999999k" is past what a Decimal holds: no amount anyone means, and
                 # an error here would block every stop of the session as a gate error.
@@ -838,16 +943,22 @@ def _read_numbers(source_text, excluded_unit=None):
             before_sign -= 1
         if (pos >= 0 and no_commas[pos] in "-−"
                 and (before_sign < 0 or not no_commas[before_sign].isdecimal())):
-            value = -value
-        yield value
+            value = value.copy_negate()
+        end = scale.end() if scaled else match.end()
         if not currency and not scaled and CENTS_AFTER.match(no_commas, match.end()):
-            yield value / 100
+            if not money:
+                yield value
+            value = _hundredths(value)
+        _money_role(roles, value, no_commas, match.start(), end, pos)
+        yield value
     # "$.50" is 0.5 (0.3.48). A sign before it, or a scale after it ("$.5M"), and the
     # amount is left to be read another way.
     if "." in no_commas:
         for match in CURRENCY_POINT.finditer(no_commas):
             if not SCALE_SUFFIX.match(no_commas, match.end()):
-                yield decimal.Decimal("0." + match.group(1))
+                value = decimal.Decimal("0." + match.group(1))
+                _money_role(roles, value, no_commas, match.start(), match.end())
+                yield value
     # Spelled numbers: "twelve", "four hundred fifty dollars", "five thousand".
     for start, end, value in _word_numbers(source_text):
         if value is None:
@@ -873,8 +984,19 @@ def _read_numbers(source_text, excluded_unit=None):
         hyphenated_word = (not currency and pos > 0 and source_text[pos] == "-"
                            and source_text[pos - 1].isascii() and source_text[pos - 1].isalpha())
         if negative and not hyphenated_word:
-            value = -value
+            value = value.copy_negate()
+        if money and not currency and CENTS_AFTER.match(source_text, end):
+            value = _hundredths(value)
+        _money_role(roles, value, source_text, start, end)
         yield value
+
+
+def _hundredths(value):
+    sign, digits, exponent = value.as_tuple()
+    # The local decimal context may have too few digits for the quote.
+    if exponent < decimal.MIN_ETINY + 2:
+        return value  # Outside the supported record range either way.
+    return decimal.Decimal((sign, digits, exponent - 2))
 
 
 HOUR_UNIT = r"(?:hours?\b|hrs?\b\.?|h(?=\d{2}(?:m\b|\b))|h\b\.?)"
@@ -1739,7 +1861,7 @@ def _own_split(record, check, unsourced=None):
         return None
     source = _source_text(record, check)
     caps = [check["total_cap"]] + ([check["item_cap"]] if check.get("item_cap") is not None else [])
-    if not all(_is_money_sourced(cap, source) for cap in caps):
+    if not all(_is_money_sourced(cap, source) for cap in caps) or _budget_binding(check, source)[0]:
         return None
     if unsourced is None:
         unsourced = unsourced_values(record, check)
@@ -1780,6 +1902,15 @@ def problem_line(record, check, passed, unsourced):
     """The FAIL or UNSOURCED line `check` prints and the Stop gate shows, or None for a clean check."""
     labels, note = replaced_source_note(record, check, unsourced)
     note = "" if note is None else (note if labels == unsourced else "%s %s" % (", ".join(labels), note))
+    conflicts = (_budget_binding(check, _source_text(record, check))[0]
+                 if unsourced and check["kind"] == "within_budget" else [])
+    if conflicts:
+        swapped = ", ".join("%s uses quoted limit %s as a price" % (field, fmt_num(limit))
+                            for field, limit in conflicts)
+        prefix = ("%s: UNSOURCED within_budget%s" % (check["id"], " " + check["label"] if check.get("label") else "")
+                  if passed else status_line(check))
+        return "%s: %s. Check the price and total limit against the quote (unsourced: %s)." % (
+            prefix, swapped, ", ".join(unsourced))
     if not passed:
         line = status_line(check)
         if unsourced:
@@ -1842,6 +1973,13 @@ def _read_unsourced(check, source, values_key=None):
         entry = test(source)
         if entry is not None:
             unsourced.append(entry)
+    if check["kind"] == "within_budget":
+        conflicts, _ = _budget_binding(check, source)
+        for field, limit in conflicts:
+            label = ("amounts unit " if field.endswith(".unit") else "amounts ") + fmt_num(limit)
+            unsourced.append((label, "money", limit))
+        if conflicts:
+            unsourced.append(("total_cap " + fmt_num(check["total_cap"]), "money", check["total_cap"]))
     return unsourced
 
 
@@ -3206,17 +3344,23 @@ def _validate_check_values(base, kind, check):
 # ------------------------------------------------------------ evaluation
 
 
+def _window(check):
+    end = parse_time(check["end"]) + (1440 if check.get("end_next_day") else 0)
+    total = sum(check["segments_min"])
+    return end, total, parse_time(check["start"]) + total
+
+
+def _day_margin(check):
+    leap = "02-29" in (check["first"], check["second"])
+    return (parse_date(check["second"], leap) - parse_date(check["first"], leap)).days
+
+
 def evaluate_check(check):
     """Return (passed, detail-or-None) for one validated check."""
     kind = check["kind"]
 
     if kind == "fits_window":
-        start = parse_time(check["start"])
-        end = parse_time(check["end"])
-        if check.get("end_next_day"):
-            end += 24 * 60
-        total = sum(check["segments_min"])
-        computed = start + total
+        end, total, computed = _window(check)
         if computed <= end:
             return True, None
         detail = "%s + %d min ends %s, %d min after %s" % (
@@ -3229,13 +3373,9 @@ def evaluate_check(check):
         return False, detail
 
     if kind == "before":
-        leap = "02-29" in (check["first"], check["second"])
-        first = parse_date(check["first"], leap)
-        second = parse_date(check["second"], leap)
-        if first <= second:
+        days = -_day_margin(check)
+        if days <= 0:
             return True, None
-        # Calculate day difference
-        days = (first - second).days
         unit = "day" if days == 1 else "days"
         detail = "%s is %d %s after %s" % (check["first"], days, unit, check["second"])
         if not _has_year(check["first"]) and days > 182:
@@ -3265,6 +3405,12 @@ def evaluate_check(check):
     return False, "; ".join(problems)
 
 
+def _product(unit, quantity):
+    with decimal.localcontext() as context:
+        context.prec = len(unit.as_tuple().digits) + len(quantity.as_tuple().digits) + 2
+        return unit * quantity
+
+
 def _budget(check):
     """(amounts, labels, total, cap, item_cap, total - cap) of a within_budget check, as exact Decimals.
 
@@ -3275,10 +3421,7 @@ def _budget(check):
         if isinstance(value, dict):
             unit = decimal.Decimal(str(value["unit"]))
             quantity = decimal.Decimal(str(value["quantity"]))
-            with decimal.localcontext() as context:
-                # Enough digits for an exact product.
-                context.prec = len(unit.as_tuple().digits) + len(quantity.as_tuple().digits) + 2
-                line = unit * quantity
+            line = _product(unit, quantity)
             amounts.append(line)
             labels.append("%s x %s = %s" % (fmt_num(unit), fmt_num(quantity), fmt_num(line)))
         else:
@@ -3288,16 +3431,114 @@ def _budget(check):
     item_cap = check.get("item_cap")
     if item_cap is not None:
         item_cap = decimal.Decimal(str(item_cap))
-    values = amounts + [cap] + ([] if item_cap is None else [item_cap])
-    # Keep every decimal place, including carry digits, without float overflow.
-    precision = (max(value.adjusted() for value in values)
-                 - min(value.as_tuple().exponent for value in values)
-                 + len(str(len(amounts) + 1)) + 2)
     with decimal.localcontext() as context:
-        context.prec = max(1, precision)
+        context.prec = _sum_precision(amounts + [cap] + ([] if item_cap is None else [item_cap]))
         total = sum(amounts, decimal.Decimal(0))
         excess = total - cap
     return amounts, labels, total, cap, item_cap, excess
+
+
+def _sum_precision(values):
+    """Keep all decimal places, including carry digits, without float overflow."""
+    return max(value.adjusted() for value in values) - min(
+        value.as_tuple().exponent for value in values) + len(str(len(values))) + 2
+
+
+def _capacity(unit, remaining, item_cap, other_over_item):
+    """Largest whole quantity on this line alone with every other line fixed."""
+    if other_over_item or remaining < 0:
+        return {"status": "infeasible", "other_lines_exceed": [
+            name for name, over in (("total_cap", remaining < 0), ("item_cap", other_over_item)) if over]}
+    if not unit:
+        return {"status": "no_price_limit"}
+    limit = min(remaining, item_cap) if item_cap is not None else remaining
+    # Decimal // is exact when the integral quotient fits the context. Do
+    # not round a repeating decimal before taking the floor.
+    with decimal.localcontext() as context:
+        context.prec = max(1, limit.adjusted() - unit.adjusted() + 2)
+        maximum = limit // unit
+    return {"status": "bounded", "maximum_whole_quantity": fmt_num(maximum),
+            "limited_by": [name for name, cap in (("total_cap", remaining), ("item_cap", item_cap))
+                           if cap == limit]}
+
+
+def _swapped_budget(price, quantity, cap, rest, item_cap, other_over_item):
+    """Exchange a single line's price and the total limit, holding quantities fixed."""
+    other_amount = _product(cap, quantity)
+    with decimal.localcontext() as context:
+        context.prec = _sum_precision([price, rest, other_amount])
+        new_total = rest + other_amount
+        margin = price - new_total
+    item_blocked = other_over_item or (item_cap is not None and other_amount > item_cap)
+    return {"total": fmt_num(new_total), "total_cap": fmt_num(price), "total_margin": fmt_num(margin),
+            "arithmetic_ok": margin >= 0 and not item_blocked}
+
+
+def _explain_budget(check, source):
+    amounts, _, total, cap, item_cap, excess = _budget(check)
+    over = sum(value > item_cap for value in amounts) if item_cap is not None else 0
+    conflicts, unconfirmed = _budget_binding(check, source)
+    unknown = set(unconfirmed)
+    money = _sourced_numbers(source, MONEY_EXCLUDED_UNIT)
+    lines, sensitive = [], []
+    with decimal.localcontext() as context:
+        context.prec = _sum_precision(amounts + [total, cap] + ([] if item_cap is None else [item_cap]))
+        for index, (entry, amount) in enumerate(zip(check["amounts"], amounts)):
+            line = {"amount": fmt_num(amount)}
+            rest = total - amount
+            other_over_item = over > int(item_cap is not None and amount > item_cap)
+            field = "amounts[%d]" % index
+            unit, quantity = amount, decimal.Decimal(1)
+            if item_cap is not None:
+                line["item_margin"] = fmt_num(item_cap - amount)
+            if isinstance(entry, dict):
+                field += ".unit"
+                unit = decimal.Decimal(str(entry["unit"]))
+                quantity = decimal.Decimal(str(entry["quantity"]))
+                line.update(unit=fmt_num(unit), quantity=fmt_num(quantity),
+                            capacity=_capacity(unit, cap - rest, item_cap, other_over_item))
+            if (unit != cap and cap >= 0 and unit in money and cap in money
+                    and ("total_cap" in unknown or field in unknown)):
+                swap = _swapped_budget(unit, quantity, cap, rest, item_cap, other_over_item)
+                if swap["arithmetic_ok"] != (excess <= 0 and not over):
+                    line["if_price_and_total_cap_swapped"] = swap
+                    sensitive.append(field)
+            lines.append(line)
+    result = {"total": fmt_num(total), "total_cap": fmt_num(cap),
+              "total_margin": fmt_num(excess.copy_negate()) if excess else "0",
+              "lines": lines, "price_or_total_roles_unconfirmed": unconfirmed,
+              "role_sensitive_fields": sensitive,
+              "quoted_limits_used_as_prices": [field for field, _ in conflicts]}
+    if item_cap is not None:
+        result["item_cap"] = fmt_num(item_cap)
+    return result
+
+
+def explain_checks(record, *, review_roles=False):
+    """Explain current arithmetic without turning source matches into authorization."""
+    rows = []
+    replaced = replaced_checks(record)
+    for check in record.get("checks") or []:
+        row = {"id": check["id"], "kind": check["kind"]}
+        rows.append(row)
+        if check["id"] in replaced or check.get("dropped_by") is not None:
+            row["status"] = "REPLACED" if check["id"] in replaced else "DROPPED"
+            continue
+        passed, _ = evaluate_check(check)
+        missing = unsourced_values(record, check)
+        row.update(arithmetic_ok=passed, unsourced=missing,
+                   status="FAIL" if not passed else "UNSOURCED" if missing else "PASS")
+        if check["kind"] == "within_budget":
+            row.update(_explain_budget(check, _source_text(record, check)))
+            if review_roles and row["status"] == "PASS" and row["role_sensitive_fields"]:
+                row["status"] = "REVIEW"
+        elif check["kind"] == "fits_window":
+            end, total, finish = _window(check)
+            row.update(duration_min=total, finish=fmt_minutes(finish),
+                       deadline=fmt_minutes(end), margin_min=end - finish)
+        else:
+            row.update(day_margin=_day_margin(check), assumes_same_year=not _has_year(check["first"]))
+    return rows
 
 
 def status_line(check):
@@ -4386,6 +4627,21 @@ def cmd_validate(args):
         return 1
     print("RECORD_OK")
     return 0
+
+
+def cmd_explain(args):
+    try:
+        record = load_record(args.record)
+    except LoadError as error:
+        print(error.code, file=sys.stderr)
+        return 2
+    faults = validate_record(record)
+    if faults:
+        print(json.dumps({"errors": faults}))
+        return 1
+    rows = explain_checks(record, review_roles=args.review_roles)
+    print(json.dumps({"checks": rows, "transcript_verified": False}, indent=2))
+    return int(any(row["status"] in ("FAIL", "UNSOURCED", "REVIEW") for row in rows))
 
 
 def cmd_check(args):
@@ -6707,6 +6963,11 @@ def build_parser():
     add_record_option(check_parser)
     check_parser.add_argument("--transcript", help="path to transcript JSONL for quote verification")
 
+    explain = subparsers.add_parser("explain", help="show margins and per-line capacity as JSON")
+    add_record_option(explain)
+    explain.add_argument("--review-roles", action="store_true",
+                         help="flag a pass when an uncertain price/limit swap changes the result")
+
     # explicit closeout projection; reads only the authorized root and record
     handoff = subparsers.add_parser("handoff", help="emit outcome status and verify bound artifact hashes")
     add_record_option(handoff)
@@ -6803,6 +7064,7 @@ def main(argv=None):
     handlers = {
         "validate": cmd_validate,
         "check": cmd_check,
+        "explain": cmd_explain,
         "handoff": cmd_handoff,
         "delivery-gate": cmd_delivery_gate,
         "show": cmd_show,

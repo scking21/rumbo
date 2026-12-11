@@ -1,0 +1,62 @@
+# Release history
+
+Use the [component table](../README.md#components-and-release-status) to identify the versions bundled in this checkout. The dated reports describe the release tested at that time.
+
+## Workflow references
+
+- [Pin the approved delivery surface](DELIVERY-SURFACE.md)
+- [Reviewed handoffs](REVIEWED-HANDOFFS.md)
+- [Local question observation (v2 candidate)](QUESTION-OBSERVATIONS.md)
+- [Recover a recorded check](CHECK-RECOVERY.md)
+
+## Dated reports
+
+### 2026-12
+
+- 2026-12-05 · [December 5 · testing when the agent asks, in both directions, over a long horizon](UPDATE-2026-12-05-ask-audit.md)
+- 2026-12-04 · [0.3.49 · ask only what only the user can settle](UPDATE-2026-12-04-ask-less.md)
+- 2026-12-03 · [0.3.48 · values said in words are the user's](UPDATE-2026-12-03-spoken-values.md)
+- 2026-12-03 · [0.3.47 · hooks start in a third of the time, and large records no longer time out](UPDATE-2026-12-03-hook-speed.md)
+- 2026-12-01 · [Recovering the user's actual decision](UPDATE-2026-12-01-intent-evidence.md)
+
+### 2026-11
+
+- 2026-11-30 · [0.3.45 · a record that stops following the user](UPDATE-2026-11-30-record-behind.md)
+- 2026-11-30 · [0.3.43 · a budget over only on the agent's own amounts](UPDATE-2026-11-30-own-amounts.md)
+- 2026-11-29 · [0.3.33 · new problems still get a block](UPDATE-2026-11-29-late-blocks.md)
+- 2026-11-29 · [0.3.32 · a range states its length](UPDATE-2026-11-29-spans.md)
+- 2026-11-28 · [0.3.31 · the rest of the mutants](UPDATE-2026-11-28-more-branches.md)
+- 2026-11-28 · [0.3.30 · the adapter tested branch by branch](UPDATE-2026-11-28-branches.md)
+- 2026-11-28 · [0.3.29 · the adapter tested sub-part by sub-part](UPDATE-2026-11-28-sub-parts.md)
+- 2026-11-28 · [0.3.28 · the adapter tested part by part](UPDATE-2026-11-28-parts.md)
+- 2026-11-28 · [0.3.27 · outcome handoffs, zero factors and spoken signs](UPDATE-2026-11-28-outcome-handoff.md)
+- 2026-11-26 · [0.3.26 · a length of time or a date does not source an amount](UPDATE-2026-11-26-money-reading.md)
+- 2026-11-26 · [0.3.25 · a value the reply calls its calculation is stated](UPDATE-2026-11-26-calculation.md)
+- 2026-11-26 · [0.3.24 · an enormous number in a quote no longer stops the hooks](UPDATE-2026-11-26-number-overflow.md)
+- 2026-11-26 · [0.3.23 · the hooks stay fast on records with long replaced quotes](UPDATE-2026-11-26-hook-speed.md)
+- 2026-11-26 · [0.3.22 · a value in replaced words is not the agent's assumption](UPDATE-2026-11-26-replaced-words.md)
+- 2026-11-26 · [0.3.21 · a write is held once, so its lines come first](UPDATE-2026-11-26-write-hold.md)
+- 2026-11-25 · [0.3.20 · undecided items before a write, and no record ids for the user](UPDATE-2026-11-25-not-decided.md)
+- 2026-11-25 · [0.3.19 · a conflict already told needs only a status line](UPDATE-2026-11-25-told-conflicts.md)
+- 2026-11-25 · [0.3.18 · a record with only its objective gets one nudge](UPDATE-2026-11-25-empty-record.md)
+- 2026-11-25 · [0.3.17 · an assumption already told needs only a status line](UPDATE-2026-11-25-told-assumptions.md)
+- 2026-11-25 · [0.3.16 · a schedule written as time ranges states its blocks](UPDATE-2026-11-25-time-ranges.md)
+- 2026-11-24 · [0.3.15 · no assumed years in what the agent writes](UPDATE-2026-11-24-assumed-years.md)
+- 2026-11-24 · [0.3.14 · a user's decision can drop a check](UPDATE-2026-11-24-dropped-checks.md)
+- 2026-11-24 · [0.3.13 · quote verification inside the hook timeout](UPDATE-2026-11-24-quote-speed.md)
+- 2026-11-24 · [0.3.12 · checks that replace obsolete checks](UPDATE-2026-11-24-check-replaces.md)
+- 2026-11-24 · [0.3.11](UPDATE-2026-11-24.md)
+- 2026-11-18 · [landing of PR 20](UPDATE-2026-11-18-pr20.md)
+- 2026-11-18 · [task-scope follow-up](UPDATE-2026-11-18-task-scope.md)
+- 2026-11-18 · [Stop gate and per-task staleness](UPDATE-2026-11-18.md)
+- 2026-11-03 · [time, date and money checks](UPDATE-2026-11-03-math.md)
+
+### 2026-10
+
+- 2026-10-30 · [verified-quotes ledger](UPDATE-2026-10-30-ledger.md)
+- 2026-10-30 · [Stop gate reader](UPDATE-2026-10-30.md)
+- 2026-10-29 · [logo candidate](UPDATE-2026-10-29.md)
+- 2026-10-18 · [keyboard-focus candidate](UPDATE-2026-10-18.md)
+- 2026-10-10 · [follow-on candidate](UPDATE-2026-10-10.md)
+- 2026-10-09 · [Second October 9 update](UPDATE-2026-10-09-B.md)
+- 2026-10-09 · [Versioned update and rollback](UPDATE-2026-10-09.md)

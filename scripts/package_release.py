@@ -193,7 +193,8 @@ def build_local(root,target):
     extension['interface']['brandColor'] = '#1466F5'
     publication = extension['publication']
     publication['release_notes'] = (
-        local_version+' adds optional check_key recovery, reuses decoded text within each check run, and rejects circular decision replacements. '
+        local_version+' explains planning margins and price limits, preserves exact decimal inputs, and flags swapped budget roles. '
+        '0.3.29 adds optional check_key recovery, reuses decoded text within each check run, and rejects circular decision replacements. '
         '0.3.28 corrects how the bundled shared commitments runtime reads spoken times and ordinal dates, and its record summary tells the agent to ask each question once. '
         '0.3.23 updates the bundled shared commitments runtime. '
         '0.3.22 keeps later corrections and runnable work in view, binds terminal approval to the presented evidence, and rebuilds the local ZIP from the source archive. '

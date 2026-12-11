@@ -56,6 +56,13 @@ details[open] summary{margin-bottom:8px}
 .task-button:focus-visible{outline-offset:-2px}
 .task-title{font-size:15px;font-weight:600;display:block;margin-bottom:4px}
 .task-meta{font-size:12px;color:var(--sounding);margin-top:4px;display:block}
+.impact-note{color:var(--blue);font-size:12px;display:block;margin-top:5px}
+.related{margin:16px 0 22px;background:var(--inset);padding:14px 16px;border-left:3px solid var(--blue)}
+.related p{font-size:13px;color:var(--sounding);margin-bottom:8px}
+.related button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 12px;border-color:var(--line);color:var(--blue)}
+.related button+button{margin-top:4px}
+.related button span:last-child{font-size:12px;color:var(--sounding);flex-shrink:0}
+.detail:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--sounding)}
 .status::before{content:"";flex:none;width:11px;height:11px;border:2px solid currentColor;border-radius:50%}
 .status[data-status=claimed],.status[data-status=produced]{color:var(--ink)}
@@ -148,7 +155,7 @@ h3+.surface,.explanation+.surface{border-top:0;padding-top:0}
 <section class="intro" aria-labelledby="goal"><div><h1 id="goal">Loading your acceptance board</h1><ul class="tally" aria-label="Task summary"><li class="status" data-status="accepted"><span><strong id="accepted-count">0</strong> accepted</span></li><li class="status" data-status="checks_passed"><span><strong id="review-count">0</strong> ready for review</span></li><li class="status" data-status="stale"><span><strong id="attention-count">0</strong> need attention</span></li></ul></div><dl class="contract-meta"><dt>Contract revision</dt><dd id="contract-revision">—</dd><dt>Decision owner</dt><dd id="decision-owner">—</dd></dl><details class="contract-context" id="contract-context" hidden><summary>Original request and constraints</summary><div id="context-body" class="context-body"></div></details></section>
 <div id="error" class="notice" role="alert" hidden></div>
 <div id="integrity" class="notice" role="status" hidden></div>
-<div class="workspace"><nav class="task-nav" aria-label="Tasks"><div class="filter-wrap"><label for="status-filter" class="sr-only">Filter tasks</label><select id="status-filter"><option value="all">All tasks</option><option value="review">Ready for review</option><option value="attention">Needs attention</option><option value="accepted">Accepted</option><option value="active">In progress</option></select></div><ul id="task-list" class="task-list"></ul><p id="list-empty" class="empty" hidden>No tasks yet</p></nav><article id="task-detail" class="detail" aria-label="Task details" tabindex="-1"><p class="empty large loading" id="loading">Waiting for the project snapshot…</p></article></div>
+<div class="workspace"><nav class="task-nav" aria-label="Tasks"><div class="filter-wrap"><label for="status-filter" class="sr-only">Filter tasks</label><select id="status-filter"><option value="all">All tasks</option><option value="blockers">Blocking work · by impact</option><option value="review">Ready for review</option><option value="attention">Needs attention</option><option value="accepted">Accepted</option><option value="active">In progress</option></select></div><ul id="task-list" class="task-list"></ul><p id="list-empty" class="empty" hidden>No tasks yet</p></nav><article id="task-detail" class="detail" aria-label="Task details" tabindex="-1"><p class="empty large loading" id="loading">Waiting for the project snapshot…</p></article></div>
 </main><footer class="footer"><span id="connection">Connecting…</span><span id="ledger">Read-only view · Decisions stay with the named owner</span></footer>
 </div>
 <script>
@@ -160,6 +167,7 @@ const attention = new Set(['blocked','rejected','stale']);
 const embedded = window.parent !== window;
 const pending = new Map();
 let state = null, selected = null, ready = false, canRefresh = false, hostOrigin = null, snapshotCurrent = false;
+let impact;
 let requestSequence = 0, stateSequence = 0, resizeTimer = null, lastSize = '', hostContext = {}, closed = false;
 let initialHostSequence = 0, receivedInitialHostResult = false;
 const currentStateRequest = sequence => !closed && sequence === stateSequence;
@@ -195,7 +203,52 @@ function error(message) {
     $('task-detail').replaceChildren(element('p',hostMustUpdate ? 'Open the Rumbo board tool in the host to load a project.' : 'Refresh to try again. In an MCP host, open the Rumbo board tool to load a project.','empty large'));
   }
 }
+// Same allocation as the CLI. Walk forward from each available prerequisite,
+// visiting a blocked task at most once per root, even through a diamond.
+function dependencyImpact(tasks) {
+  const children = new Map(), causes = new Map(), reach = new Map(), scores = new Map();
+  for (const task of tasks) {
+    if (task.status !== 'blocked') continue;
+    for (const id of array(task.dependencies)) {
+      if (!children.has(id)) children.set(id, []);
+      children.get(id).push(task);
+    }
+  }
+  for (const task of tasks) {
+    if (!children.has(task.id) || ['accepted', 'blocked'].includes(task.status)) continue;
+    const seen = new Map(), queue = [...children.get(task.id)];
+    for (let i = 0; i < queue.length; ++i) {
+      const child = queue[i];
+      if (seen.has(child.id)) continue;
+      seen.set(child.id, child);
+      if (!causes.has(child.id)) causes.set(child.id, []);
+      causes.get(child.id).push(task);
+      for (const next of children.get(child.id) || []) queue.push(next);
+    }
+    reach.set(task.id, [...seen.values()]);
+  }
+  // One shared integer denominator makes 1/3 + 1/6 tie exactly with 1/2.
+  let scale = 1n;
+  for (const count of new Set([...causes.values()].map(rows => rows.length))) scale *= BigInt(count);
+  for (const [id, rows] of reach) {
+    scores.set(id, rows.reduce((sum, row) => sum + scale / BigInt(causes.get(row.id).length), 0n));
+  }
+  function compare(a, b) {
+    const left = scores.get(a.id), right = scores.get(b.id);
+    if (left !== right) return left > right ? -1 : 1;
+    return a.id === b.id ? 0 : a.id < b.id ? -1 : 1;
+  }
+  for (const rows of causes.values()) rows.sort(compare);
+  function units(id) {
+    const score = scores.get(id);
+    let a = score, b = scale;
+    while (b) [a, b] = [b, a % b];
+    return String(score / a) + (scale === a ? '' : '/' + String(scale / a));
+  }
+  return {causes, reach, compare, units};
+}
 function matches(task, filter) {
+  if (filter === 'blockers') return impact.reach.has(task.id);
   return filter === 'all' || (filter === 'review' && task.status === 'checks_passed') ||
     (filter === 'attention' && attention.has(task.status)) || (filter === 'accepted' && task.status === 'accepted') ||
     (filter === 'active' && ['unclaimed','claimed','produced'].includes(task.status));
@@ -211,6 +264,7 @@ function renderList(sameProject = true) {
   const focusId = sameProject ? focusedTask : selected;
   let focusTarget = null;
   const tasks = state.tasks.filter(task => matches(task, $('status-filter').value));
+  if ($('status-filter').value === 'blockers') tasks.sort(impact.compare);
   const fragment = document.createDocumentFragment();
   for (const task of tasks) {
     const li = element('li');
@@ -220,6 +274,9 @@ function renderList(sameProject = true) {
     button.dataset.taskId = task.id;
     if (task.id === focusId) focusTarget = button;
     button.append(element('span',task.title || task.id,'task-title'),statusNode(task.status));
+    const count = impact.reach.get(task.id)?.length;
+    if (count) button.append(element('span','Impact ' + impact.units(task.id) + ' · ' +
+      count + (count === 1 ? ' task waiting' : ' tasks waiting'),'impact-note'));
     if (task.lease && task.status === 'claimed') button.append(element('span','Claimed by ' + text(task.lease.actor),'task-meta'));
     button.addEventListener('click', () => { selected = task.id; renderList(); renderDetail(); });
     li.append(button); fragment.append(li);
@@ -286,6 +343,27 @@ async function copyHandoff(task) {
     feedback.textContent = 'Select and copy the handoff summary below';
   }
 }
+function showRelated(frag, task) {
+  const causes = impact.causes.get(task.id), waiting = impact.reach.get(task.id);
+  if (!causes && !waiting) return;
+  const box = element('div', null, 'related');
+  box.append(element('h3', causes ? 'Where to start' : 'Work waiting on this task'));
+  box.append(element('p', causes
+    ? 'Follow an open prerequisite, including those further up the chain.'
+    : 'Each blocked task counts once for impact. Shared work splits its weight equally among its open prerequisites.'));
+  for (const related of causes || waiting) {
+    const link = element('button');
+    link.type = 'button';
+    link.append(element('span', related.title || related.id), element('span', labels[related.status] || 'Unknown'));
+    link.addEventListener('click', () => {
+      selected = related.id;
+      renderList(); renderDetail();
+      $('task-detail').focus();
+    });
+    box.append(link);
+  }
+  frag.append(box);
+}
 function renderDetail() {
   const root = $('task-detail');
   const task = state.tasks.find(item => item.id === selected);
@@ -303,6 +381,7 @@ function renderDetail() {
   if (task.stale_reason) frag.append(element('p',task.stale_reason,'notice detail-notice'));
   if (task.lease) frag.append(element('p','Lease: ' + text(task.lease.actor) + ' · expires ' + date(task.lease.expires_at),'metadata'));
   if (array(task.dependencies).length) frag.append(element('p','Depends on: ' + task.dependencies.map(text).join(', '),'metadata'));
+  showRelated(frag, task);
   const criteria = section('Acceptance criteria');
   if (!array(task.acceptance).length) { criteria.dataset.empty = 'true'; criteria.append(element('p','No acceptance criteria recorded','quiet')); }
   else {
@@ -380,6 +459,7 @@ function render(snapshot) {
   const sameProject = state && state.project_id === snapshot.project_id && state.hosted_project_key === snapshot.hosted_project_key;
   const sameTask = sameProject && snapshot.tasks.some(task => task.id === selected);
   state = snapshot; snapshotCurrent = true;
+  impact = dependencyImpact(state.tasks);
   if (!sameTask) selected = state.tasks[0]?.id || null;
   $('goal').textContent = state.goal || 'Untitled goal';
   $('contract-revision').textContent = text(state.contract_revision);

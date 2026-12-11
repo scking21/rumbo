@@ -269,8 +269,10 @@ class MoneyScaleTests(unittest.TestCase):
         for text in ("-$.50", "$.5M", "$.50.5", "x$.5"):
             self.assertNotIn(0.5, self.money(text), text)
 
-    def test_cents_are_also_hundredths_of_a_dollar(self):
-        self.assertEqual(self.money("50 cents each"), [0.5, 50.0])
+    def test_cents_are_hundredths_of_a_dollar(self):
+        self.assertEqual(self.money("50 cents each"), [0.5])
+        self.assertEqual(self.money("fifty cents each"), [0.5])
+        self.assertEqual(self.money("50 cents each plus $50"), [0.5, 50.0])
         self.assertEqual(self.money("$5 cents"), [5.0])
         self.assertTrue(record._is_money_sourced(0.5, "Coffee is 50 cents a cup."))
 
