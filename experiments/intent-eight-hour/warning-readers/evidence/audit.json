@@ -1,0 +1,32 @@
+{
+  "answers_over_48_words": 0,
+  "dispatch_to_last_return_seconds": 576.75626,
+  "first_dispatch_utc": "2026-12-02T11:16:37.481460+00:00",
+  "independent_grades": 192,
+  "judge_sessions": 12,
+  "last_return_utc": "2026-12-02T11:26:14.237720+00:00",
+  "matched_primary_counts": 18,
+  "maximum_answer_words": 32,
+  "minimum_answer_words": 2,
+  "notices": {
+    "always": 32,
+    "ordinary": 0,
+    "targeted": 12
+  },
+  "observed_session_seconds": {
+    "first_panel": 165.250428,
+    "reader": 247.422788,
+    "second_panel": 162.550923
+  },
+  "reader_sessions": 12,
+  "sessions_per_arm": {
+    "always": 4,
+    "ordinary": 4,
+    "targeted": 4
+  },
+  "targeted_payload_identical_to": {
+    "always": 12,
+    "ordinary": 20
+  },
+  "unique_open_answers": 96
+}

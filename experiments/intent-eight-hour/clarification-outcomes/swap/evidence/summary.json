@@ -1,0 +1,309 @@
+{
+  "genuine_selector_comparisons": {
+    "bm25_minus_generic": {
+      "losses": 1,
+      "mean": -0.015355254422393692,
+      "shared_facets": 29,
+      "shared_topics": 8,
+      "sign_test_p": 1.0,
+      "ties": 6,
+      "wins": 1
+    },
+    "learned_minus_bm25": {
+      "losses": 2,
+      "mean": -0.01781482520118402,
+      "shared_facets": 29,
+      "shared_topics": 8,
+      "sign_test_p": 0.5,
+      "ties": 6,
+      "wins": 0
+    },
+    "learned_minus_generic": {
+      "losses": 1,
+      "mean": -0.033170079623577715,
+      "shared_facets": 29,
+      "shared_topics": 8,
+      "sign_test_p": 1.0,
+      "ties": 7,
+      "wins": 0
+    }
+  },
+  "selectors": {
+    "bm25": {
+      "complete_facets": 29,
+      "contrasts": {
+        "genuine_minus_query": {
+          "losses": 1,
+          "mean": -0.02844797338723242,
+          "sign_test_p": 1.0,
+          "ties": 5,
+          "wins": 2
+        },
+        "genuine_minus_question": {
+          "losses": 1,
+          "mean": -0.01407520134000855,
+          "sign_test_p": 1.0,
+          "ties": 5,
+          "wins": 2
+        },
+        "genuine_minus_swapped": {
+          "losses": 0,
+          "mean": 0.013188545342342378,
+          "sign_test_p": 0.5,
+          "ties": 6,
+          "wins": 2
+        }
+      },
+      "identical_token_bags": 0,
+      "judged_top3": {
+        "genuine": 5,
+        "query": 13,
+        "question": 6,
+        "swapped": 4
+      },
+      "means": {
+        "genuine": 0.01781482520118402,
+        "query": 0.04626279858841644,
+        "question": 0.03189002654119257,
+        "swapped": 0.004626279858841644
+      },
+      "missing_rows": 0,
+      "per_topic_means": {
+        "45": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "71": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "79": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "83": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "118": {
+          "genuine": 0.08385876085662762,
+          "query": 0.0740204777414663,
+          "question": 0.0,
+          "swapped": 0.03701023887073315
+        },
+        "123": {
+          "genuine": 0.0,
+          "query": 0.2960819109658652,
+          "question": 0.2551202123295406,
+          "swapped": 0.0
+        },
+        "164": {
+          "genuine": 0.058659840752844555,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "191": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        }
+      },
+      "same_genuine_and_swapped_top3": 0,
+      "topic_count": 8
+    },
+    "generic": {
+      "complete_facets": 29,
+      "contrasts": {
+        "genuine_minus_query": {
+          "losses": 1,
+          "mean": -0.013092718964838726,
+          "sign_test_p": 1.0,
+          "ties": 6,
+          "wins": 1
+        },
+        "genuine_minus_question": {
+          "losses": 1,
+          "mean": -0.02007736065873899,
+          "sign_test_p": 1.0,
+          "ties": 7,
+          "wins": 0
+        },
+        "genuine_minus_swapped": {
+          "losses": 0,
+          "mean": 0.014664960188211139,
+          "sign_test_p": 1.0,
+          "ties": 7,
+          "wins": 1
+        }
+      },
+      "identical_token_bags": 0,
+      "judged_top3": {
+        "genuine": 8,
+        "query": 13,
+        "question": 11,
+        "swapped": 7
+      },
+      "means": {
+        "genuine": 0.033170079623577715,
+        "query": 0.04626279858841644,
+        "question": 0.053247440282316705,
+        "swapped": 0.018505119435366577
+      },
+      "missing_rows": 0,
+      "per_topic_means": {
+        "45": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "71": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "79": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "83": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "118": {
+          "genuine": 0.2653606369886217,
+          "query": 0.0740204777414663,
+          "question": 0.42597952225853364,
+          "swapped": 0.1480409554829326
+        },
+        "123": {
+          "genuine": 0.0,
+          "query": 0.2960819109658652,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "164": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "191": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        }
+      },
+      "same_genuine_and_swapped_top3": 0,
+      "topic_count": 8
+    },
+    "learned": {
+      "complete_facets": 29,
+      "contrasts": {
+        "genuine_minus_query": {
+          "losses": 2,
+          "mean": -0.04626279858841644,
+          "sign_test_p": 0.5,
+          "ties": 6,
+          "wins": 0
+        },
+        "genuine_minus_question": {
+          "losses": 1,
+          "mean": -0.03189002654119257,
+          "sign_test_p": 1.0,
+          "ties": 7,
+          "wins": 0
+        },
+        "genuine_minus_swapped": {
+          "losses": 0,
+          "mean": 0.0,
+          "sign_test_p": null,
+          "ties": 8,
+          "wins": 0
+        }
+      },
+      "identical_token_bags": 0,
+      "judged_top3": {
+        "genuine": 3,
+        "query": 13,
+        "question": 6,
+        "swapped": 3
+      },
+      "means": {
+        "genuine": 0.0,
+        "query": 0.04626279858841644,
+        "question": 0.03189002654119257,
+        "swapped": 0.0
+      },
+      "missing_rows": 0,
+      "per_topic_means": {
+        "45": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "71": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "79": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "83": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "118": {
+          "genuine": 0.0,
+          "query": 0.0740204777414663,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "123": {
+          "genuine": 0.0,
+          "query": 0.2960819109658652,
+          "question": 0.2551202123295406,
+          "swapped": 0.0
+        },
+        "164": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        },
+        "191": {
+          "genuine": 0.0,
+          "query": 0.0,
+          "question": 0.0,
+          "swapped": 0.0
+        }
+      },
+      "same_genuine_and_swapped_top3": 0,
+      "topic_count": 8
+    }
+  }
+}

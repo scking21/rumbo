@@ -1,0 +1,5 @@
+{"phase": "design", "state": "passed", "error": null, "utc_start": "2026-12-02T10:16:53.244630+00:00", "utc_end": "2026-12-02T10:16:53.250868+00:00", "elapsed_seconds": 0.00624}
+{"phase": "raw-outcomes", "state": "passed", "error": null, "utc_start": "2026-12-02T10:19:19.160277+00:00", "utc_end": "2026-12-02T10:19:19.180636+00:00", "elapsed_seconds": 0.02036}
+{"phase": "raw-outcomes", "state": "passed", "error": null, "utc_start": "2026-12-02T10:19:56.183338+00:00", "utc_end": "2026-12-02T10:19:56.206290+00:00", "elapsed_seconds": 0.02295}
+{"phase": "independent-raw-replay", "state": "passed", "error": null, "utc_start": "2026-12-02T10:20:44.381727+00:00", "utc_end": "2026-12-02T10:20:44.422689+00:00", "elapsed_seconds": 0.04096}
+{"phase": "independent-raw-replay", "state": "passed", "error": null, "utc_start": "2026-12-02T10:21:06.868632+00:00", "utc_end": "2026-12-02T10:21:06.881153+00:00", "elapsed_seconds": 0.01252}

@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-12-02T10:08:03.285161+00:00",
+  "ended_utc": "2026-12-02T10:08:36.733155+00:00",
+  "elapsed_s": 33.448,
+  "base_git_object": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "argv": [
+    "python3",
+    "-B",
+    "experiments/intent-eight-hour/lookup-evaluation/verify.py"
+  ],
+  "rc": 0,
+  "isolation": "Blank temporary directory with prior study files from git archive and only the published current study inputs/receipts. Read-only git archive used the existing object database for the pinned base.",
+  "stdout": "Scored 48 questions from 24 paired histories. See /tmp/rumbo-verify-txvyzfh0/summary.json\nRebuilt 3 matching packages. Reproduced all raw CLI returns, 48 judgments per arm and the aggregate.\n",
+  "stderr": ""
+}

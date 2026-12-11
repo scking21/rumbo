@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Vc96192c3999d",
+    "fact": "The user names the pear tart.",
+    "context": "The user identifies the pear tart. What to do with it is unknown."
+  },
+  {
+    "id": "V864bdeb7f15f",
+    "fact": "No, the user declines.",
+    "context": "The user declines to have the deckled edges trimmed to fit the frames they bought."
+  },
+  {
+    "id": "V07a7e1060250",
+    "fact": "Saturday.",
+    "context": "They plan to return the wheelbarrows to the school on Saturday."
+  },
+  {
+    "id": "V5b0131a4e02a",
+    "fact": "Pale green.",
+    "context": "Pale green answers the first question, but the quote does not say where the user wants to try it."
+  },
+  {
+    "id": "V610481643594",
+    "fact": "No. The user wants the detail left off.",
+    "context": "The labels should omit the sale price and a second detail mentioned at the start. The excerpt does not identify that second detail."
+  },
+  {
+    "id": "Vf84a9ef49b35",
+    "fact": "After the break.",
+    "context": "Everyone should rehearse the finale after the break at Thursday evening’s choir practice."
+  },
+  {
+    "id": "Ve10d27c1fafd",
+    "fact": "The porch.",
+    "context": "Use the porch take for the story of her first harvest."
+  },
+  {
+    "id": "V882eb2916820",
+    "fact": "Yes, the user accepts.",
+    "context": "Place the umbrella stand just inside the front door."
+  }
+]

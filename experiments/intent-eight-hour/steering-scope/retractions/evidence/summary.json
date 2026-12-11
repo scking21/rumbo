@@ -1,0 +1,103 @@
+{
+  "diff_only_observation_bounds": {
+    "repair_now": {
+      "ambiguous_observations": 0,
+      "observations": 13230,
+      "oracle_ceiling_exact": 52488,
+      "traces_in_ambiguous_observations": 0
+    },
+    "retain_concrete": {
+      "ambiguous_observations": 1674,
+      "observations": 13230,
+      "oracle_ceiling_exact": 44730,
+      "traces_in_ambiguous_observations": 21276
+    },
+    "retain_rules": {
+      "ambiguous_observations": 4662,
+      "observations": 13230,
+      "oracle_ceiling_exact": 36774,
+      "traces_in_ambiguous_observations": 31932
+    }
+  },
+  "distinct_intended_results_histogram": {
+    "1": 22248,
+    "2": 23868,
+    "3": 6372
+  },
+  "method_by_meaning": {
+    "repair_now": {
+      "changed_cells": {
+        "exact": 40050,
+        "wrong_cells": 12438
+      },
+      "instruction_replay": {
+        "exact": 22572,
+        "wrong_cells": 36612
+      },
+      "original_board": {
+        "exact": 17928,
+        "wrong_cells": 42120
+      },
+      "single_inverse": {
+        "exact": 52488,
+        "wrong_cells": 0
+      },
+      "targeted_concrete": {
+        "exact": 30132,
+        "wrong_cells": 22356
+      }
+    },
+    "retain_concrete": {
+      "changed_cells": {
+        "exact": 42570,
+        "wrong_cells": 9918
+      },
+      "instruction_replay": {
+        "exact": 37908,
+        "wrong_cells": 16848
+      },
+      "original_board": {
+        "exact": 8496,
+        "wrong_cells": 64476
+      },
+      "single_inverse": {
+        "exact": 30132,
+        "wrong_cells": 22356
+      },
+      "targeted_concrete": {
+        "exact": 52488,
+        "wrong_cells": 0
+      }
+    },
+    "retain_rules": {
+      "changed_cells": {
+        "exact": 31302,
+        "wrong_cells": 25038
+      },
+      "instruction_replay": {
+        "exact": 52488,
+        "wrong_cells": 0
+      },
+      "original_board": {
+        "exact": 9612,
+        "wrong_cells": 63180
+      },
+      "single_inverse": {
+        "exact": 22572,
+        "wrong_cells": 36612
+      },
+      "targeted_concrete": {
+        "exact": 37908,
+        "wrong_cells": 16848
+      }
+    }
+  },
+  "stream_sha256": "7ab918ac968fdd65ddae20672b09b2d2d1979758ec4b3f4ceeca15ae53344322",
+  "stress_class_counts": {
+    "common_outcome": 14418,
+    "derived_owner": 8208,
+    "reaffirmation": 3726,
+    "three_meanings": 6372
+  },
+  "traces": 52488
+}

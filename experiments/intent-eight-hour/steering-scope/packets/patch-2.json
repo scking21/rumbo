@@ -1,0 +1,221 @@
+{
+  "cases": [
+    {
+      "case": "781c550fb5e5",
+      "catalog": {
+        "A": "Fit the new trolley wheels",
+        "B": "Choose the trolley paint color",
+        "C": "Write the tea list for the side pocket",
+        "D": "Cut a liner for the lower tray",
+        "E": "Stitch a cloth for the top shelf",
+        "F": "Polish the trolley handle"
+      },
+      "owners": [
+        "Glen",
+        "Eve",
+        "Kit"
+      ],
+      "plan": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Glen",
+            "2027-03-17",
+            "2027-03-11",
+            "active"
+          ],
+          [
+            "B",
+            "Kit",
+            "2027-03-06",
+            null,
+            "done"
+          ],
+          [
+            "C",
+            "Glen",
+            "2027-03-14",
+            null,
+            "active"
+          ],
+          [
+            "D",
+            "Kit",
+            null,
+            null,
+            "paused"
+          ],
+          [
+            "E",
+            "Eve",
+            "2027-03-19",
+            "2027-03-13",
+            "active"
+          ]
+        ]
+      },
+      "setting": "The repair cafe is fitting out a rolling tea trolley. Some jobs can be done at home while the trolley is in the store room.",
+      "update": "The cafe wants the whole trolley project put on hold, even the jobs people took home. Everyone should wait for my call before picking anything up again."
+    },
+    {
+      "case": "d9ae3138f5f0",
+      "catalog": {
+        "A": "Prepare the program proof",
+        "B": "Check the running times",
+        "C": "Fold the lobby leaflets",
+        "D": "Choose the cover photo",
+        "E": "Bundle the spare programs"
+      },
+      "owners": [
+        "Ada",
+        "Bo",
+        "Nell"
+      ],
+      "plan": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Ada",
+            "2027-04-12",
+            "2027-04-03",
+            "active"
+          ],
+          [
+            "B",
+            "Bo",
+            "2027-04-05",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Nell",
+            "2027-04-15",
+            "2027-04-11",
+            "paused"
+          ],
+          [
+            "D",
+            "Nell",
+            "2027-04-01",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "setting": "The neighborhood cinema is printing a program for its April 2027 matinees. The proof review is when the projectionist can still ask for corrections.",
+      "update": "The projectionist can come on April 9 to review the program proof instead of April 3. I still need the finished proof on April 12."
+    },
+    {
+      "case": "8f507701de68",
+      "catalog": {
+        "A": "Print the maker cards",
+        "B": "Wash the display plinths",
+        "C": "Hang the linen backdrop",
+        "D": "Select the sample bowls",
+        "E": "Print a shelf price strip",
+        "F": "Photograph the window"
+      },
+      "owners": [
+        "Jo",
+        "Luz",
+        "Emil"
+      ],
+      "plan": {
+        "next": "A",
+        "rows": [
+          [
+            "A",
+            "Jo",
+            "2027-06-18",
+            "2027-06-12",
+            "active"
+          ],
+          [
+            "B",
+            "Luz",
+            "2027-06-15",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Emil",
+            "2027-06-17",
+            "2027-06-14",
+            "active"
+          ],
+          [
+            "D",
+            "Luz",
+            "2027-06-08",
+            null,
+            "done"
+          ]
+        ]
+      },
+      "setting": "The pottery co-op is preparing its front window for a sale. Jo's print jobs have a layout review before the finished pieces go into the window.",
+      "update": "We're keeping the maker cards. Jo, print a shelf price strip as well, with the same review and finish dates as the cards. Do the cards first."
+    },
+    {
+      "case": "7c78c523c199",
+      "catalog": {
+        "A": "Letter the loose key tags",
+        "B": "Match the spare keys to the register",
+        "C": "Letter the hooks on the key board",
+        "D": "Clean the glass in the board door",
+        "E": "Mount the board beside the lockers"
+      },
+      "owners": [
+        "Leon",
+        "Mara",
+        "Sol"
+      ],
+      "plan": {
+        "next": "B",
+        "rows": [
+          [
+            "A",
+            "Leon",
+            "2027-09-08",
+            "2027-09-03",
+            "active"
+          ],
+          [
+            "B",
+            "Leon",
+            "2027-09-10",
+            null,
+            "active"
+          ],
+          [
+            "C",
+            "Leon",
+            "2027-09-09",
+            "2027-09-04",
+            "active"
+          ],
+          [
+            "D",
+            "Sol",
+            "2027-09-02",
+            null,
+            "done"
+          ],
+          [
+            "E",
+            "Mara",
+            "2027-09-13",
+            null,
+            "active"
+          ]
+        ]
+      },
+      "setting": "The rowing club is sorting out the key board shared by its two sheds. Each loose key tag and each fixed hook needs its own label.",
+      "update": "Mara can take the lettering that travels with the keys off Leon's hands. Have her do that next. Leon still has the hooks."
+    }
+  ],
+  "instructions": "You maintain live project plans. Apply each user's mid-task update to the provided current plan. Preserve commitments still in force and follow genuine stops, replacements, and transfers. The catalog maps work-item IDs to actions, and the owner list names available leads. A plan row is [task ID, owner, due date, checkpoint date, status]. Dates are YYYY-MM-DD or null. Status is active, paused, done, replaced, or cancelled. A newly added task defaults to active with unspecified dates null. Keep history for a replacement, marking the old row replaced. A project-wide suspension pauses all active tasks, retains other statuses and makes next STOP. Otherwise next is the ID of the active task to do next, WAIT for waiting, or STOP when all work has explicitly stopped. Preserve the existing next action unless redirected, invalidated, or superseded by an explicit queue policy. In a row, due is its deadline and checkpoint is its interim review date. Updates are independent.\n\nRead only your assigned packet. Make the plan decisions yourself. Do not derive answers with a script, source code, another reader, network lookup or answer key. File tools may read the packet, write your original answers and confirm JSON syntax. Return one JSON object mapping each packet entry's opaque case ID to its proposal. Per proposal, the limit is 1,600 UTF-8 bytes of compact JSON excluding the case ID. No narrative. Your first returned JSON is final.\n\nScoped-edit interface: A proposal may contain \"set\", \"add\", \"remove\" and \"next\". \"set\" takes a list of [existing task ID, field, new value] cells; field is owner, due, checkpoint or status. \"add\" takes full new rows, \"remove\" takes existing task IDs, and \"next\" takes the new next action. Omitted fields leave the current state untouched. Do not set a cell twice or mix cell edits, additions or removals for the same row in contradictory ways. There is no automatic action, additional scope inference or model that repairs proposals."
+}

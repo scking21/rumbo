@@ -1,0 +1,1113 @@
+[
+  {
+    "topic_id": 8,
+    "facets": [
+      "F0985",
+      "F0986",
+      "F0987",
+      "F0988"
+    ],
+    "candidates": [
+      "Q00706",
+      "Q00756",
+      "Q01185",
+      "Q01578",
+      "Q01596",
+      "Q02191",
+      "Q02762",
+      "Q02817",
+      "Q02907",
+      "Q03340",
+      "Q03826",
+      "Q03895"
+    ],
+    "selectors": {
+      "learned": "Q03895",
+      "bm25": "Q02907",
+      "generic": "Q00706"
+    },
+    "learned_predicted_gain": 0.082618507,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 18,
+    "facets": [
+      "F0331",
+      "F0332",
+      "F0333",
+      "F0334",
+      "F0335"
+    ],
+    "candidates": [
+      "Q00102",
+      "Q00724",
+      "Q01489",
+      "Q01514",
+      "Q01515",
+      "Q01516",
+      "Q01700",
+      "Q02688",
+      "Q02717",
+      "Q02813",
+      "Q02936",
+      "Q03339",
+      "Q03835"
+    ],
+    "selectors": {
+      "learned": "Q01489",
+      "bm25": "Q02717",
+      "generic": "Q02936"
+    },
+    "learned_predicted_gain": 0.0014273587,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 20,
+    "facets": [
+      "F0410",
+      "F0411",
+      "F0412",
+      "F0413"
+    ],
+    "candidates": [
+      "Q00459",
+      "Q00503",
+      "Q00524",
+      "Q00663",
+      "Q00723",
+      "Q00797",
+      "Q01195",
+      "Q01213",
+      "Q01220",
+      "Q01251",
+      "Q01428",
+      "Q01429",
+      "Q02639",
+      "Q03924"
+    ],
+    "selectors": {
+      "learned": "Q00503",
+      "bm25": "Q00797",
+      "generic": "Q03924"
+    },
+    "learned_predicted_gain": 0.1108447175,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 24,
+    "facets": [
+      "F0554",
+      "F0555",
+      "F0556",
+      "F0557"
+    ],
+    "candidates": [
+      "Q00609",
+      "Q00669",
+      "Q00822",
+      "Q00885",
+      "Q01133",
+      "Q01653",
+      "Q01695",
+      "Q02567",
+      "Q02607",
+      "Q02912",
+      "Q03279",
+      "Q03449",
+      "Q03877"
+    ],
+    "selectors": {
+      "learned": "Q03279",
+      "bm25": "Q00609",
+      "generic": "Q00669"
+    },
+    "learned_predicted_gain": 0.1211970752,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 25,
+    "facets": [
+      "F0587",
+      "F0588",
+      "F0589"
+    ],
+    "candidates": [
+      "Q00282",
+      "Q00602",
+      "Q00679",
+      "Q01618",
+      "Q01671",
+      "Q01753",
+      "Q01951",
+      "Q02031",
+      "Q02169",
+      "Q02312",
+      "Q02450",
+      "Q02915"
+    ],
+    "selectors": {
+      "learned": "Q02915",
+      "bm25": "Q01951",
+      "generic": "Q00602"
+    },
+    "learned_predicted_gain": 0.1246995027,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 35,
+    "facets": [
+      "F0791",
+      "F0792",
+      "F0793",
+      "F0794",
+      "F0795",
+      "F0796"
+    ],
+    "candidates": [
+      "Q00009",
+      "Q00696",
+      "Q00727",
+      "Q00837",
+      "Q00858",
+      "Q00879",
+      "Q01761",
+      "Q01799",
+      "Q01831",
+      "Q02321",
+      "Q02442",
+      "Q02460",
+      "Q03604"
+    ],
+    "selectors": {
+      "learned": "Q03604",
+      "bm25": "Q01831",
+      "generic": "Q00696"
+    },
+    "learned_predicted_gain": 0.1011636538,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 37,
+    "facets": [
+      "F0799",
+      "F0800",
+      "F0801",
+      "F0802"
+    ],
+    "candidates": [
+      "Q00999",
+      "Q01349",
+      "Q01427",
+      "Q01430",
+      "Q01441",
+      "Q01448",
+      "Q01903",
+      "Q03295",
+      "Q03347",
+      "Q03349",
+      "Q03360",
+      "Q03894"
+    ],
+    "selectors": {
+      "learned": "Q01430",
+      "bm25": "Q01349",
+      "generic": "Q03894"
+    },
+    "learned_predicted_gain": 0.0795547402,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 45,
+    "facets": [
+      "F0835",
+      "F0836",
+      "F0837"
+    ],
+    "candidates": [
+      "Q00695",
+      "Q00898",
+      "Q01028",
+      "Q01061",
+      "Q01641",
+      "Q01792",
+      "Q02326",
+      "Q03246",
+      "Q03270"
+    ],
+    "selectors": {
+      "learned": "Q01641",
+      "bm25": "Q03270",
+      "generic": "Q00695"
+    },
+    "learned_predicted_gain": 0.0923582752,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 51,
+    "facets": [
+      "F0858",
+      "F0859",
+      "F0860",
+      "F0861",
+      "F0862"
+    ],
+    "candidates": [
+      "Q00025",
+      "Q00069",
+      "Q00612",
+      "Q00876",
+      "Q00899",
+      "Q01633",
+      "Q01742",
+      "Q01958",
+      "Q01980",
+      "Q02149",
+      "Q02282",
+      "Q02864",
+      "Q02947",
+      "Q03388"
+    ],
+    "selectors": {
+      "learned": "Q00899",
+      "bm25": "Q01958",
+      "generic": "Q00612"
+    },
+    "learned_predicted_gain": 0.059540848,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 71,
+    "facets": [
+      "F0949",
+      "F0950",
+      "F0951",
+      "F0952"
+    ],
+    "candidates": [
+      "Q00161",
+      "Q00328",
+      "Q00410",
+      "Q00422",
+      "Q00586",
+      "Q02030",
+      "Q02298",
+      "Q02443",
+      "Q02797",
+      "Q02856",
+      "Q03248",
+      "Q03531",
+      "Q03732",
+      "Q03803"
+    ],
+    "selectors": {
+      "learned": "Q00586",
+      "bm25": "Q03248",
+      "generic": "Q02856"
+    },
+    "learned_predicted_gain": 0.0826558362,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 74,
+    "facets": [
+      "F0960",
+      "F0961",
+      "F0962"
+    ],
+    "candidates": [
+      "Q00247",
+      "Q00412",
+      "Q00902",
+      "Q00903",
+      "Q00921",
+      "Q00922",
+      "Q01259",
+      "Q02206",
+      "Q02232",
+      "Q03484",
+      "Q03671",
+      "Q03933"
+    ],
+    "selectors": {
+      "learned": "Q00247",
+      "bm25": "Q00247",
+      "generic": "Q00902"
+    },
+    "learned_predicted_gain": 0.1202585578,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 79,
+    "facets": [
+      "F0981",
+      "F0982",
+      "F0983",
+      "F0984"
+    ],
+    "candidates": [
+      "Q00453",
+      "Q00555",
+      "Q00696",
+      "Q01283",
+      "Q01289",
+      "Q02156",
+      "Q02163",
+      "Q02166",
+      "Q02337",
+      "Q02339",
+      "Q02350",
+      "Q03098",
+      "Q03704"
+    ],
+    "selectors": {
+      "learned": "Q00453",
+      "bm25": "Q01289",
+      "generic": "Q00696"
+    },
+    "learned_predicted_gain": 0.1248204465,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 83,
+    "facets": [
+      "F0998",
+      "F0999",
+      "F1000"
+    ],
+    "candidates": [
+      "Q00176",
+      "Q00507",
+      "Q00691",
+      "Q00831",
+      "Q01121",
+      "Q01440",
+      "Q01463",
+      "Q01517",
+      "Q01956",
+      "Q02549",
+      "Q02646",
+      "Q03110",
+      "Q03485"
+    ],
+    "selectors": {
+      "learned": "Q00507",
+      "bm25": "Q00176",
+      "generic": "Q00691"
+    },
+    "learned_predicted_gain": 0.1327815676,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 85,
+    "facets": [
+      "F1004",
+      "F1005",
+      "F1006",
+      "F1007"
+    ],
+    "candidates": [
+      "Q00125",
+      "Q00697",
+      "Q01747",
+      "Q01790",
+      "Q02789",
+      "Q02823",
+      "Q02908",
+      "Q03036",
+      "Q03067",
+      "Q03068",
+      "Q03099",
+      "Q03288",
+      "Q03782"
+    ],
+    "selectors": {
+      "learned": "Q02789",
+      "bm25": "Q00125",
+      "generic": "Q00697"
+    },
+    "learned_predicted_gain": 0.0378389292,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 101,
+    "facets": [
+      "F0010",
+      "F0011",
+      "F0012",
+      "F0013"
+    ],
+    "candidates": [
+      "Q00697",
+      "Q00740",
+      "Q00808",
+      "Q01055",
+      "Q01397",
+      "Q01401",
+      "Q01457",
+      "Q01589",
+      "Q01811",
+      "Q03272",
+      "Q03282",
+      "Q03582",
+      "Q03695",
+      "Q03791"
+    ],
+    "selectors": {
+      "learned": "Q03282",
+      "bm25": "Q01811",
+      "generic": "Q00697"
+    },
+    "learned_predicted_gain": 0.0143238014,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 106,
+    "facets": [
+      "F0028",
+      "F0029",
+      "F0030"
+    ],
+    "candidates": [
+      "Q01481",
+      "Q01499",
+      "Q01500",
+      "Q01501",
+      "Q02690",
+      "Q02691",
+      "Q02695",
+      "Q03116",
+      "Q03777",
+      "Q03797",
+      "Q03838",
+      "Q03900",
+      "Q03904"
+    ],
+    "selectors": {
+      "learned": "Q01500",
+      "bm25": "Q03904",
+      "generic": "Q02690"
+    },
+    "learned_predicted_gain": -0.0123557373,
+    "asked_if_positive": false
+  },
+  {
+    "topic_id": 107,
+    "facets": [
+      "F0031",
+      "F0032",
+      "F0033",
+      "F0034",
+      "F0035",
+      "F0036"
+    ],
+    "candidates": [
+      "Q00086",
+      "Q00685",
+      "Q00848",
+      "Q00976",
+      "Q01469",
+      "Q01548",
+      "Q01995",
+      "Q02005",
+      "Q02610",
+      "Q02613",
+      "Q02671",
+      "Q03041",
+      "Q03051",
+      "Q03544"
+    ],
+    "selectors": {
+      "learned": "Q02613",
+      "bm25": "Q00976",
+      "generic": "Q02613"
+    },
+    "learned_predicted_gain": 0.0378855269,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 110,
+    "facets": [
+      "F0050",
+      "F0051",
+      "F0052"
+    ],
+    "candidates": [
+      "Q01187",
+      "Q01300",
+      "Q01730",
+      "Q01774",
+      "Q02018",
+      "Q02714",
+      "Q02748",
+      "Q02942",
+      "Q03050",
+      "Q03152",
+      "Q03188",
+      "Q03370",
+      "Q03512",
+      "Q03829"
+    ],
+    "selectors": {
+      "learned": "Q03370",
+      "bm25": "Q02714",
+      "generic": "Q02714"
+    },
+    "learned_predicted_gain": 0.0976734225,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 114,
+    "facets": [
+      "F0063",
+      "F0064",
+      "F0065"
+    ],
+    "candidates": [
+      "Q00057",
+      "Q00704",
+      "Q01600",
+      "Q01819",
+      "Q01986",
+      "Q02264",
+      "Q02336",
+      "Q02379",
+      "Q02475",
+      "Q02906"
+    ],
+    "selectors": {
+      "learned": "Q02475",
+      "bm25": "Q02379",
+      "generic": "Q00057"
+    },
+    "learned_predicted_gain": 0.0640848946,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 118,
+    "facets": [
+      "F0078",
+      "F0079",
+      "F0080",
+      "F0081"
+    ],
+    "candidates": [
+      "Q00414",
+      "Q00718",
+      "Q00829",
+      "Q01044",
+      "Q01318",
+      "Q01490",
+      "Q01502",
+      "Q01510",
+      "Q01660",
+      "Q01677",
+      "Q01723"
+    ],
+    "selectors": {
+      "learned": "Q00414",
+      "bm25": "Q01044",
+      "generic": "Q01318"
+    },
+    "learned_predicted_gain": 0.0584027118,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 123,
+    "facets": [
+      "F0100",
+      "F0101",
+      "F0102"
+    ],
+    "candidates": [
+      "Q00284",
+      "Q00509",
+      "Q01027",
+      "Q01821",
+      "Q01994",
+      "Q02107",
+      "Q02821",
+      "Q02859",
+      "Q03001",
+      "Q03091",
+      "Q03749"
+    ],
+    "selectors": {
+      "learned": "Q00509",
+      "bm25": "Q00509",
+      "generic": "Q01027"
+    },
+    "learned_predicted_gain": 0.0906580894,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 126,
+    "facets": [
+      "F0110",
+      "F0111"
+    ],
+    "candidates": [
+      "Q00087",
+      "Q01294",
+      "Q01775",
+      "Q01786",
+      "Q01910",
+      "Q02075",
+      "Q02136",
+      "Q02274",
+      "Q02277",
+      "Q02659",
+      "Q03057",
+      "Q03180",
+      "Q03214"
+    ],
+    "selectors": {
+      "learned": "Q00087",
+      "bm25": "Q00087",
+      "generic": "Q00087"
+    },
+    "learned_predicted_gain": 0.1251384799,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 128,
+    "facets": [
+      "F0114",
+      "F0115",
+      "F0116"
+    ],
+    "candidates": [
+      "Q00081",
+      "Q00146",
+      "Q00147",
+      "Q02372",
+      "Q02373",
+      "Q02428",
+      "Q02433",
+      "Q03265",
+      "Q03434",
+      "Q03506",
+      "Q03585"
+    ],
+    "selectors": {
+      "learned": "Q03265",
+      "bm25": "Q00147",
+      "generic": "Q00081"
+    },
+    "learned_predicted_gain": 0.029921035,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 133,
+    "facets": [
+      "F0134",
+      "F0135",
+      "F0136",
+      "F0137",
+      "F0138"
+    ],
+    "candidates": [
+      "Q00796",
+      "Q01384",
+      "Q01385",
+      "Q02769",
+      "Q03095",
+      "Q03101",
+      "Q03514",
+      "Q03543",
+      "Q03546",
+      "Q03598",
+      "Q03741",
+      "Q03745",
+      "Q03763",
+      "Q03764"
+    ],
+    "selectors": {
+      "learned": "Q03763",
+      "bm25": "Q00796",
+      "generic": "Q01384"
+    },
+    "learned_predicted_gain": 0.0707068927,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 139,
+    "facets": [
+      "F0156",
+      "F0157",
+      "F0158"
+    ],
+    "candidates": [
+      "Q00334",
+      "Q00570",
+      "Q00697",
+      "Q00910",
+      "Q01330",
+      "Q01337",
+      "Q01812",
+      "Q01957",
+      "Q02415",
+      "Q02464",
+      "Q02899",
+      "Q02926",
+      "Q03103",
+      "Q03784",
+      "Q03814"
+    ],
+    "selectors": {
+      "learned": "Q01330",
+      "bm25": "Q03784",
+      "generic": "Q00697"
+    },
+    "learned_predicted_gain": 0.0428824326,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 142,
+    "facets": [
+      "F0170",
+      "F0171",
+      "F0172"
+    ],
+    "candidates": [
+      "Q00241",
+      "Q00243",
+      "Q00674",
+      "Q01948",
+      "Q02300",
+      "Q02342",
+      "Q02414",
+      "Q02493",
+      "Q02651",
+      "Q02750",
+      "Q02787",
+      "Q03018",
+      "Q03240",
+      "Q03680"
+    ],
+    "selectors": {
+      "learned": "Q00243",
+      "bm25": "Q00241",
+      "generic": "Q00674"
+    },
+    "learned_predicted_gain": 0.0182646962,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 152,
+    "facets": [
+      "F0206",
+      "F0207",
+      "F0208",
+      "F0209"
+    ],
+    "candidates": [
+      "Q00008",
+      "Q00231",
+      "Q00540",
+      "Q00601",
+      "Q00767",
+      "Q01040",
+      "Q01064",
+      "Q01124",
+      "Q01125",
+      "Q02076",
+      "Q02498",
+      "Q03568"
+    ],
+    "selectors": {
+      "learned": "Q01064",
+      "bm25": "Q02498",
+      "generic": "Q01125"
+    },
+    "learned_predicted_gain": 0.0469610494,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 164,
+    "facets": [
+      "F0259",
+      "F0260",
+      "F0261",
+      "F0262"
+    ],
+    "candidates": [
+      "Q00659",
+      "Q00675",
+      "Q00789",
+      "Q00857",
+      "Q01038",
+      "Q01869",
+      "Q02032",
+      "Q02625",
+      "Q02626",
+      "Q02627",
+      "Q02629",
+      "Q02836",
+      "Q02844",
+      "Q02920",
+      "Q03117",
+      "Q03124"
+    ],
+    "selectors": {
+      "learned": "Q03117",
+      "bm25": "Q00857",
+      "generic": "Q00675"
+    },
+    "learned_predicted_gain": -0.0005870888,
+    "asked_if_positive": false
+  },
+  {
+    "topic_id": 165,
+    "facets": [
+      "F0263",
+      "F0264",
+      "F0265",
+      "F0266"
+    ],
+    "candidates": [
+      "Q00049",
+      "Q00286",
+      "Q00749",
+      "Q01412",
+      "Q01946",
+      "Q02117",
+      "Q02305",
+      "Q02385",
+      "Q02873",
+      "Q03225",
+      "Q03423",
+      "Q03441",
+      "Q03693",
+      "Q03711",
+      "Q03734",
+      "Q03735"
+    ],
+    "selectors": {
+      "learned": "Q03423",
+      "bm25": "Q00286",
+      "generic": "Q00749"
+    },
+    "learned_predicted_gain": -0.0278157574,
+    "asked_if_positive": false
+  },
+  {
+    "topic_id": 166,
+    "facets": [
+      "F0267",
+      "F0268",
+      "F0269",
+      "F0270",
+      "F0271"
+    ],
+    "candidates": [
+      "Q00079",
+      "Q00172",
+      "Q00353",
+      "Q00443",
+      "Q00631",
+      "Q00785",
+      "Q00890",
+      "Q00895",
+      "Q00953",
+      "Q01173",
+      "Q01522",
+      "Q01599",
+      "Q02085"
+    ],
+    "selectors": {
+      "learned": "Q00172",
+      "bm25": "Q00890",
+      "generic": "Q00895"
+    },
+    "learned_predicted_gain": 0.0374518873,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 169,
+    "facets": [
+      "F0283",
+      "F0284",
+      "F0285",
+      "F0286"
+    ],
+    "candidates": [
+      "Q00605",
+      "Q00667",
+      "Q00683",
+      "Q00707",
+      "Q00927",
+      "Q01048",
+      "Q01581",
+      "Q01866",
+      "Q01961",
+      "Q02050",
+      "Q02585"
+    ],
+    "selectors": {
+      "learned": "Q02585",
+      "bm25": "Q01048",
+      "generic": "Q00683"
+    },
+    "learned_predicted_gain": 0.0750785384,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 174,
+    "facets": [
+      "F0308",
+      "F0309",
+      "F0310",
+      "F0311",
+      "F0312"
+    ],
+    "candidates": [
+      "Q00058",
+      "Q00830",
+      "Q00872",
+      "Q01210",
+      "Q01388",
+      "Q01450",
+      "Q01804",
+      "Q01841",
+      "Q01852",
+      "Q01882",
+      "Q01915",
+      "Q02096",
+      "Q02481",
+      "Q03440"
+    ],
+    "selectors": {
+      "learned": "Q00872",
+      "bm25": "Q01804",
+      "generic": "Q01841"
+    },
+    "learned_predicted_gain": 0.0734394566,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 190,
+    "facets": [
+      "F0374",
+      "F0375",
+      "F0376"
+    ],
+    "candidates": [
+      "Q00159",
+      "Q00594",
+      "Q00940",
+      "Q00958",
+      "Q01139",
+      "Q01361",
+      "Q01708",
+      "Q01805",
+      "Q01830",
+      "Q01970",
+      "Q02454",
+      "Q03160",
+      "Q03420",
+      "Q03731"
+    ],
+    "selectors": {
+      "learned": "Q01708",
+      "bm25": "Q00159",
+      "generic": "Q00940"
+    },
+    "learned_predicted_gain": 0.0652739361,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 191,
+    "facets": [
+      "F0377",
+      "F0378",
+      "F0379",
+      "F0380"
+    ],
+    "candidates": [
+      "Q00100",
+      "Q00485",
+      "Q00759",
+      "Q00807",
+      "Q00826",
+      "Q00947",
+      "Q01454",
+      "Q02180",
+      "Q02318",
+      "Q02617",
+      "Q03052",
+      "Q03601"
+    ],
+    "selectors": {
+      "learned": "Q01454",
+      "bm25": "Q01454",
+      "generic": "Q00826"
+    },
+    "learned_predicted_gain": 0.1090069603,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 195,
+    "facets": [
+      "F0390",
+      "F0391",
+      "F0392",
+      "F0393"
+    ],
+    "candidates": [
+      "Q00654",
+      "Q01084",
+      "Q01137",
+      "Q01169",
+      "Q01345",
+      "Q01432",
+      "Q01444",
+      "Q01588",
+      "Q01782",
+      "Q02408",
+      "Q02477"
+    ],
+    "selectors": {
+      "learned": "Q01432",
+      "bm25": "Q02408",
+      "generic": "Q00654"
+    },
+    "learned_predicted_gain": 0.0585938205,
+    "asked_if_positive": true
+  },
+  {
+    "topic_id": 200,
+    "facets": [
+      "F0414",
+      "F0415",
+      "F0416",
+      "F0417"
+    ],
+    "candidates": [
+      "Q00532",
+      "Q01194",
+      "Q01552",
+      "Q01568",
+      "Q01586",
+      "Q01620",
+      "Q01733",
+      "Q02494",
+      "Q02621",
+      "Q02704",
+      "Q03199",
+      "Q03298",
+      "Q03301",
+      "Q03321",
+      "Q03357",
+      "Q03358",
+      "Q03520",
+      "Q03536"
+    ],
+    "selectors": {
+      "learned": "Q01586",
+      "bm25": "Q00532",
+      "generic": "Q01586"
+    },
+    "learned_predicted_gain": 0.0634233655,
+    "asked_if_positive": true
+  }
+]

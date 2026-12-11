@@ -1,0 +1,82 @@
+{
+  "10b53e396778": {
+    "fits_budget": true,
+    "full_key_bytes": 232,
+    "key_valid": true
+  },
+  "12cae1f5b323": {
+    "fits_budget": true,
+    "full_key_bytes": 240,
+    "key_valid": true
+  },
+  "213009322eff": {
+    "fits_budget": true,
+    "full_key_bytes": 234,
+    "key_valid": true
+  },
+  "2e97221dee96": {
+    "fits_budget": true,
+    "full_key_bytes": 232,
+    "key_valid": true
+  },
+  "389cdd1f64d1": {
+    "fits_budget": true,
+    "full_key_bytes": 239,
+    "key_valid": true
+  },
+  "55e5072e9e75": {
+    "fits_budget": true,
+    "full_key_bytes": 186,
+    "key_valid": true
+  },
+  "695bf4993193": {
+    "fits_budget": true,
+    "full_key_bytes": 224,
+    "key_valid": true
+  },
+  "781c550fb5e5": {
+    "fits_budget": true,
+    "full_key_bytes": 227,
+    "key_valid": true
+  },
+  "7c78c523c199": {
+    "fits_budget": true,
+    "full_key_bytes": 234,
+    "key_valid": true
+  },
+  "8cb2cd9bde99": {
+    "fits_budget": true,
+    "full_key_bytes": 224,
+    "key_valid": true
+  },
+  "8f507701de68": {
+    "fits_budget": true,
+    "full_key_bytes": 237,
+    "key_valid": true
+  },
+  "9b093fdada23": {
+    "fits_budget": true,
+    "full_key_bytes": 238,
+    "key_valid": true
+  },
+  "bb7f8307eb53": {
+    "fits_budget": true,
+    "full_key_bytes": 227,
+    "key_valid": true
+  },
+  "c1d4c3cf0680": {
+    "fits_budget": true,
+    "full_key_bytes": 192,
+    "key_valid": true
+  },
+  "d9ae3138f5f0": {
+    "fits_budget": true,
+    "full_key_bytes": 192,
+    "key_valid": true
+  },
+  "fb25a2b804a9": {
+    "fits_budget": true,
+    "full_key_bytes": 186,
+    "key_valid": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "by_arm_and_budget": {
+    "base": {
+      "200": {
+        "first_visible_pointer_is_target": 3,
+        "target_pointer": 3
+      },
+      "400": {
+        "whole_quote": 5
+      },
+      "800": {
+        "target_absent": 1,
+        "whole_quote": 4
+      },
+      "1600": {
+        "whole_quote": 4
+      }
+    },
+    "candidate": {
+      "200": {
+        "first_visible_pointer_is_target": 3,
+        "target_pointer": 3
+      },
+      "400": {
+        "whole_quote": 5
+      },
+      "800": {
+        "target_absent": 1,
+        "whole_quote": 4
+      },
+      "1600": {
+        "whole_quote": 4
+      }
+    }
+  },
+  "complete_pairs": 17,
+  "display_disagreements": 0,
+  "end_chain": "b211becb3853bc6fd3dde721f88d2b9e05dce58a3f0459cdcad05f4ac791ac51",
+  "through_checkpoint": "1006"
+}

@@ -1,0 +1,16 @@
+{
+  "generated": {
+    "design/assignment.json": "c9b5383d455ddff7f3dc9984bb2c9335c83f0746ca41036cb6a58f8791350c36",
+    "design/validation.json": "dc0c9558abb7a101c3dcd80247543b7ba7194c74681e6cb3493f0d1d1d206b28",
+    "packets/first/birch.json": "400778d7a5202bc9eaf2585be9d966255e313e487fa5e1ad41a8404fda77f677",
+    "packets/first/copper.json": "fef134101dff42a45b469c5f4c0abcd8da85e201b5b4813cc81540dbcc443bb7",
+    "packets/first/linen.json": "80709ab4209efc58b7467c313ce476a187aed2fdd0871420d5b8b5397f073efd",
+    "packets/first/slate.json": "baee64b8bd6338c9ae12f3c26bda7927f9c4c20d68df2257bc97dd26184cd15f"
+  },
+  "sources": {
+    "U-key.json": "b9a3e831627a3370c1337dbe45c8d5fea57f0d7313bcc2f1a820fcc16f0cde38",
+    "U-public.json": "ab4839e1f5f8b78e71de3d435443e3d0e063bd250468962957352a2adf54a247",
+    "V-key.json": "7aadba4cf2419a13753273fd8d5f8b2f6ba1a968e14ae37d424d2bb33853bd34",
+    "V-public.json": "16952d0657910afbca884d6b48d5e90951a9d5212132b705a9abf3488306ecb8"
+  }
+}

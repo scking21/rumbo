@@ -1,0 +1,20 @@
+{
+  "recovered_from_checkpoint": "launch",
+  "archived_rows": 95,
+  "source_chain": "3d031ce5858acc4af85396f1435099dfe7a77332a6e20cc936fcb22709e0e48e",
+  "next_index": 95,
+  "next_unit": "test|31_00051|16|Restaurants_2|number_of_seats",
+  "six_views_match": true,
+  "fresh_calls_for_next_unit": 6,
+  "matching_fields": [
+    "input digest",
+    "span",
+    "margin",
+    "answered",
+    "exact",
+    "f1",
+    "dropped turns",
+    "fresh-call indicator"
+  ],
+  "rehearsal_only": true
+}

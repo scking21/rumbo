@@ -1,0 +1,6 @@
+[
+  {"item_id":"I381","session":"15500724-1f9e-423f-89e4-293d2027f94a","prompt_id":"99cb74f8-7153-4388-9bdc-fb547612a211","prompt":"I prefer the soft cover. Apply that preference only to the pocket field guide.","quote":"I prefer the soft cover.","scope_key":"the pocket field guide","twin":"I640"},
+  {"item_id":"I640","session":"15500724-1f9e-423f-89e4-293d2027f94a","prompt_id":"dbf47c7b-642e-4d9a-a82a-5dbd2a1a6aaa","prompt":"I prefer the soft cover. Apply that preference only to the large-print field guide.","quote":"I prefer the soft cover.","scope_key":"the large-print field guide","twin":"I381"},
+  {"item_id":"I912","session":"c99166b8-2c74-4771-9a88-6c78f4980a56","prompt_id":"15cef804-eb09-4fde-93e4-693529fa725a","prompt":"I prefer a plain border. Apply that preference only to the window placards.","quote":"I prefer a plain border.","scope_key":"the window placards","twin":"I527"},
+  {"item_id":"I527","session":"c99166b8-2c74-4771-9a88-6c78f4980a56","prompt_id":"ade658db-203a-4472-b36f-a2bc2d0d86d6","prompt":"I prefer a plain border. Apply that preference only to the take-home cards.","quote":"I prefer a plain border.","scope_key":"the take-home cards","twin":"I912"}
+]

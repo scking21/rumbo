@@ -1,0 +1,5 @@
+# Two request variants share an upstream test identifier
+
+After both prediction freezes, the first scoring run halted before computing a score. The original guard required a single wording as well as a single label for every repeated topic in the test answer file. Topic 260 has two distinct strings across 248 facet/question rows, 124 per wording. Both wordings carry ordinal label 2 on every row. The challenge's separate unlabeled test file gives one canonical input for 260, which exactly matches one of the two. All other topic IDs have one request and one label. The predictors and reader had received only the official unlabeled wording.
+
+The scorer now requires a unique ordinal label and at least one exact match to the canonical unlabeled wording for every topic. It requires the same set of topic IDs in both files. It records the topic and the wording count for any exception to the single-wording expectation. This repair was made before computing the test scores. No forecasts, thresholds, inclusion decisions, or labels were changed.

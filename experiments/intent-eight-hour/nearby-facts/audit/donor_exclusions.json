@@ -1,0 +1,76 @@
+{
+  "addonesent_variants": 787,
+  "donor_pool": 1963,
+  "excluded": [
+    {
+      "authored_tokens": 606,
+      "clean_tokens": 594,
+      "id": "57265e455951b619008f70bc-high-conf-turk2",
+      "status": "over_512"
+    },
+    {
+      "authored_tokens": 624,
+      "clean_tokens": 615,
+      "id": "5726938af1498d1400e8e448-high-conf-turk0",
+      "status": "over_512"
+    },
+    {
+      "authored_tokens": 539,
+      "clean_tokens": 532,
+      "id": "57269e3bf1498d1400e8e519-high-conf-turk0",
+      "status": "over_512"
+    },
+    {
+      "authored_tokens": 659,
+      "clean_tokens": 639,
+      "id": "5726b718dd62a815002e8dbf-high-conf-turk2",
+      "status": "over_512"
+    },
+    {
+      "authored_tokens": 674,
+      "clean_tokens": 650,
+      "id": "5726b718dd62a815002e8dc2-high-conf-turk0",
+      "status": "over_512"
+    },
+    {
+      "authored_tokens": 658,
+      "clean_tokens": 645,
+      "id": "5726b929f1498d1400e8e8ea-high-conf-turk3",
+      "status": "over_512"
+    },
+    {
+      "authored_tokens": 750,
+      "clean_tokens": 723,
+      "id": "5726bc1add62a815002e8ea7-high-conf-turk0",
+      "status": "over_512"
+    },
+    {
+      "after_word_and_gold_exclusions": 1836,
+      "authored_tokens": 184,
+      "clean_tokens": 181,
+      "different_article": 1870,
+      "feasible_donors": 0,
+      "id": "57277585708984140094de2e-high-conf-turk1",
+      "minimum_absolute_full_length_difference": 4,
+      "status": "no_eligible_control",
+      "within_512": 1836
+    },
+    {
+      "after_word_and_gold_exclusions": 1886,
+      "authored_tokens": 239,
+      "clean_tokens": 235,
+      "different_article": 1918,
+      "feasible_donors": 0,
+      "id": "5733f8dc4776f419006615fb-high-conf-turk0",
+      "minimum_absolute_full_length_difference": 3,
+      "status": "no_eligible_control",
+      "within_512": 1886
+    }
+  ],
+  "manifest_sha256": "ddfca886657113319f4e215f88c2991877bab82b5b6dff227020de98a87a4210",
+  "source_sha256": {
+    "AddOneSent.json": "50420ac8d8b7547cd3715347c9a276802bc9466328ba0814adce4c20495e2889",
+    "dev-v1.1.json": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
+  },
+  "tokenizer_sha256": "fb35154b5c214e4235de078bfd0890777e06bce973689112c1d06a9157ed0288"
+}

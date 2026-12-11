@@ -1,0 +1,42 @@
+{
+  "base": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "candidate_runtime_sha256": "051ed4b98f2b437143da0bd8dfeabdcf1adc917ec24b22b02c18ad4c12c532a7",
+  "tests": [
+    {
+      "suite": "strict_project",
+      "command": "RUMBO_BROWSER_TESTS=1 RUMBO_BROWSER_EXECUTABLE=/usr/bin/chromium python scripts/run_tests.py --strict",
+      "discovered": 553,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "exit": 0,
+      "raw_log_sha256": "e61e41a923fae3b000496d1bbd02d8585858e8cd8286512df7073a688ef3cb8d"
+    },
+    {
+      "suite": "legacy_adapter",
+      "command": "python -m unittest discover -s rumbo/tests",
+      "discovered": 612,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0,
+      "exit": 0,
+      "raw_log_sha256": "a984aebc62a7e8b6a1c556c9fa5241854b72c438e4b3b14a76b494596e6711ad"
+    },
+    {
+      "suite": "reconstructed_candidate_lookup",
+      "command": "python -m unittest discover -s RECONSTRUCTED/rumbo/tests -p test_intent_lookup.py",
+      "discovered": 16,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "exit": 0,
+      "raw_log_sha256": "373af6e7eb9f2d8a382e0057f1adf9cc40d09221910e60bd3c5568a39e393f49"
+    }
+  ],
+  "additional_checks": [
+    "13 Codex-local adapter tests passed separately.",
+    "Five frozen limitations records reproduced stdout, stderr and exit code.",
+    "git diff --check passed for the candidate Python changes."
+  ],
+  "legacy_skip": "Ownership test requires root to change the temporary state directory owner."
+}

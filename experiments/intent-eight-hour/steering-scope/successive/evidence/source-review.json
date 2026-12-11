@@ -1,0 +1,44 @@
+{
+  "reviews": [
+    {
+      "base": "U1",
+      "verdict": "supported",
+      "reason": "The bench becomes crew first (D) and the sleeve becomes Inez's first (E) in both worlds. Otis keeps F. The second note retains the bench and points specifically to Inez's own list before the last note. That restores A in world 0 and C in world 1. Neither prior task is named in the dialogue."
+    },
+    {
+      "base": "U2",
+      "verdict": "supported",
+      "reason": "The signs become the first dispatch (C) and the herb packets become Miri's first (F) in both worlds. Luis keeps E. Bringing back the first crew dispatch restores A in world 0 and D in world 1. The explicit instruction to keep the herb packets rules out undoing Miri's change."
+    },
+    {
+      "base": "U3",
+      "verdict": "supported",
+      "reason": "The river panel goes first for dispatch (C), Sol's personal first becomes F, and Nia keeps A in both worlds. The cancellation explicitly covers the whole production and both personal lists until a restart. STOP with both workers at WAIT follows from the defined queue states regardless of their initial dispatch."
+    },
+    {
+      "base": "U4",
+      "verdict": "supported",
+      "reason": "Both worlds converge to crew B, Bea F and Cal E. Asking to have Bea do the labels next can set Bea's own next task to D, leaving the pegboard first for dispatch. It can also direct the coordinator to dispatch Bea's label job next, leaving Bea's worklist at F. Naming Bea fits both readings because she owns the labels. The earlier difference concerns Cal and cannot settle the question. In conversation the user might want both lists updated, but the request does not require that."
+    },
+    {
+      "base": "V1",
+      "verdict": "supported",
+      "reason": "The first note puts the lobby inserts first for dispatch (D) and the portrait first on Priya's worklist (C) in both worlds. Tomas keeps E. The second note keeps the inserts first for the room and explicitly refers back to Priya's former top task. That was A in world 0 and B in world 1."
+    },
+    {
+      "base": "V2",
+      "verdict": "supported",
+      "reason": "In both worlds clay samples become crew first (D), water pitchers become Edda's first (C), and Leon keeps E. The second note restores the crew's earlier job, A in world 0 and B in world 1, and explicitly retains Edda's new priority. Either old dispatch fits the setting."
+    },
+    {
+      "base": "V3",
+      "verdict": "supported",
+      "reason": "Both worlds put the timetable first for dispatch (E) and return slips first for June (C), with Omar at F. The second note gives June the route cards (G) and expressly preserves dispatch. Omar receives no new direction. The same final state follows in both worlds."
+    },
+    {
+      "base": "V4",
+      "verdict": "supported",
+      "reason": "Both worlds converge to room D, Tess C and Gale E. The immediately preceding reference to Tess's own list makes a personal change natural: room D and Tess A. The possessive also identifies who owns the swatch-card job, and 'come first' can rank that job for the room: room A and Tess C. Gale keeps E either way. Both queues were discussed, and knowing Tess's earlier task cannot determine the intended scope. The wording gives no clear direction to change both queues."
+    }
+  ]
+}

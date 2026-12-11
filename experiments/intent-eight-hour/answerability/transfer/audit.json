@@ -1,0 +1,30 @@
+{
+  "auditor_sha256": "9c734e496fce871c2fbdb6b698a773e4d5f639d36a5a64ae24832b1fcd6cc2fe",
+  "label_disagreements": [
+    "e2e6628caabd"
+  ],
+  "matched_labels": 31,
+  "sensitivity": {
+    "alternative_for_disputed": {
+      "lookup_correct": 17,
+      "lookup_only": 3,
+      "model_correct": 23,
+      "model_only": 9,
+      "n": 32
+    },
+    "author_key": {
+      "lookup_correct": 16,
+      "lookup_only": 2,
+      "model_correct": 24,
+      "model_only": 10,
+      "n": 32
+    },
+    "only_agreed": {
+      "lookup_correct": 16,
+      "lookup_only": 2,
+      "model_correct": 23,
+      "model_only": 9,
+      "n": 31
+    }
+  }
+}

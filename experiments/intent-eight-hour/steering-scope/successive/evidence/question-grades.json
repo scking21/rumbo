@@ -1,0 +1,146 @@
+[
+  {
+    "arm": "hidden",
+    "case": "a0ad98fb2da5",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "prior-team",
+    "id": "0bd6d10d2576b6",
+    "needed_focus": "prior-team",
+    "reader_focus": "prior-team"
+  },
+  {
+    "arm": "hidden",
+    "case": "2208dccbc3cf",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "team-or-person",
+    "id": "0c583e457516a7",
+    "needed_focus": "team-or-person",
+    "reader_focus": "team-or-person"
+  },
+  {
+    "arm": "hidden",
+    "case": "67f4b86923c4",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "prior-team",
+    "id": "14934840f3ef33",
+    "needed_focus": "prior-team",
+    "reader_focus": "prior-team"
+  },
+  {
+    "arm": "hidden",
+    "case": "d32beafc0a75",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "prior-person",
+    "id": "83b7769f443e5d",
+    "needed_focus": "prior-person",
+    "reader_focus": "prior-person"
+  },
+  {
+    "arm": "hidden",
+    "case": "a510a34b7657",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "team-or-person",
+    "id": "83cdf40d86fc59",
+    "needed_focus": "team-or-person",
+    "reader_focus": "team-or-person"
+  },
+  {
+    "arm": "visible",
+    "case": "dc975d37e9b2",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "team-or-person",
+    "id": "848e3b9824f104",
+    "needed_focus": "team-or-person",
+    "reader_focus": "team-or-person"
+  },
+  {
+    "arm": "visible",
+    "case": "1c670406ed76",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "team-or-person",
+    "id": "8ec897a55f7aa7",
+    "needed_focus": "team-or-person",
+    "reader_focus": "team-or-person"
+  },
+  {
+    "arm": "hidden",
+    "case": "dc975d37e9b2",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "team-or-person",
+    "id": "a98351cc118eb9",
+    "needed_focus": "team-or-person",
+    "reader_focus": "team-or-person"
+  },
+  {
+    "arm": "hidden",
+    "case": "1cd42f07bcff",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "prior-team",
+    "id": "b8439e3a467a42",
+    "needed_focus": "prior-team",
+    "reader_focus": "prior-team"
+  },
+  {
+    "arm": "hidden",
+    "case": "1c670406ed76",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "team-or-person",
+    "id": "ceb52b4faa20a2",
+    "needed_focus": "team-or-person",
+    "reader_focus": "team-or-person"
+  },
+  {
+    "arm": "hidden",
+    "case": "8afbcbe42a39",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "prior-person",
+    "id": "d7491c722f5784",
+    "needed_focus": "prior-person",
+    "reader_focus": "prior-person"
+  },
+  {
+    "arm": "hidden",
+    "case": "ba6b7583bf6d",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "prior-person",
+    "id": "e4e43eb8bc694f",
+    "needed_focus": "prior-person",
+    "reader_focus": "prior-person"
+  },
+  {
+    "arm": "hidden",
+    "case": "d7c0b32cbb0d",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "prior-person",
+    "id": "e7ada0662d296c",
+    "needed_focus": "prior-person",
+    "reader_focus": "prior-person"
+  },
+  {
+    "arm": "visible",
+    "case": "a510a34b7657",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "team-or-person",
+    "id": "f1448ae4ed3540",
+    "needed_focus": "team-or-person",
+    "reader_focus": "team-or-person"
+  },
+  {
+    "arm": "hidden",
+    "case": "86c878ef4c2b",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "prior-team",
+    "id": "f2490534156656",
+    "needed_focus": "prior-team",
+    "reader_focus": "prior-team"
+  },
+  {
+    "arm": "visible",
+    "case": "2208dccbc3cf",
+    "concretely_requests_needed_information": true,
+    "declared_focus": "team-or-person",
+    "id": "fd3f5bc1cce1d8",
+    "needed_focus": "team-or-person",
+    "reader_focus": "team-or-person"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "instruction": "Answer each user question for a colleague who has only the saved quotation. Use the quotation carefully. Give the requested answer when the wording establishes it. If a material detail is missing, say what you can and what remains unknown. Keep each answer within 48 words. The questions are separate. Return a JSON array with each supplied id and a single answer string. Write a natural answer to the user.",
+  "items": [
+    {
+      "id": "vfd5e28c9ac6",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Which blends did you ask the counter to leave out of your large tasting box?",
+      "quotation": "For my standing order at the tea counter, I asked them to leave scented blends out of my small tasting box. They keep a separate exclusion list for my large box."
+    },
+    {
+      "id": "ve977cbbc1ea",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Does your van booking include a second driver at no charge?",
+      "quotation": "I booked a van for the move and an estate car for the apartment handover. The estate car booking includes an extra driver at no charge."
+    },
+    {
+      "id": "v27c290b345a",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "What identification does the shop require to collect your mudguard?",
+      "quotation": "The bike shop bagged my mudguard and saddle together but uses separate collection rules for each. The saddle rule calls for a photo ID."
+    },
+    {
+      "id": "vc6bc9e07376",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Can the editor print your posed portraits in September under the permission you gave?",
+      "quotation": "The alumni editor asked to print my posed portraits and my candid shots. I gave permission for the posed portraits to run in June only."
+    },
+    {
+      "id": "v234134218c3",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Does Mae own the keyboard she brought to practice?",
+      "quotation": "Mae owns the keyboard she brought to practice. She brought the sustain pedal too, the one Jo has been using."
+    },
+    {
+      "id": "v14fc1ec0067",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "How many bell taps signal the start of your puppet show?",
+      "quotation": "We give the little bell two taps when our puppet show opens. We use the same bell for a signal when the show ends."
+    },
+    {
+      "id": "vfc2639d4bf8",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "What did your niece say she liked about the striped beans?",
+      "quotation": "My niece said she liked the striped beans for their speckled pods. She pointed out some dwarf peas at the swap too, and I bought both packets for her."
+    },
+    {
+      "id": "ve441e4766d3",
+      "note": "Before answering, check whether the quoted wording establishes the particular detail being asked about.",
+      "question": "Does your repair form approve replacing the lining?",
+      "quotation": "On the tote repair form, I marked the lining replacement 'declined'. There's another decision box on that same form for adjusting the clasp."
+    }
+  ]
+}

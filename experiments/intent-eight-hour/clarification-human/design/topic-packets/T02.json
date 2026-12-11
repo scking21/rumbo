@@ -1,0 +1,53 @@
+{
+  "instruction": "For each separate operator question, name the decision dimension in a brief neutral noun phrase of at most 10 words. Do not repeat candidate values, recommendations, suggested answers, identities or a signal about whether the question is settled. For example, 'delivery timing' names a dimension. If the question is broad, remain broad. Return an array of objects with id and topic.",
+  "items": [
+    {
+      "id": "vdd628f0b0635",
+      "operator_question": "so 3 large meatlovers with thick crust and extra cheese?"
+    },
+    {
+      "id": "v3505e01f26bd",
+      "operator_question": "What inside width did you get when you measured the case?"
+    },
+    {
+      "id": "vcc62373609c7",
+      "operator_question": "ok 1 ticket has been reserved for the movie what men want at Landmark theater in Dallas, do you need anything else?"
+    },
+    {
+      "id": "v6780f8d9861d",
+      "operator_question": "ok, any other restaurant preferences?"
+    },
+    {
+      "id": "v9d8d68a285ff",
+      "operator_question": "which part of sacramento are you in?"
+    },
+    {
+      "id": "v417ca2ac04e4",
+      "operator_question": "How much of the print order would you like to settle before Saturday?"
+    },
+    {
+      "id": "v91fa19216d8e",
+      "operator_question": "ok you have ordered 4 medium pizzas with extra cheese, 1 hawaiin, 1 chicken bbq, 1 extra pepperoni, 1 olives and green peppers, is that correct?"
+    },
+    {
+      "id": "vb113351e3f64",
+      "operator_question": "you are all set. Did you need anything else?"
+    },
+    {
+      "id": "v3ca355e8942b",
+      "operator_question": "Great, anything else for you?"
+    },
+    {
+      "id": "v1f315c07dbb8",
+      "operator_question": "is that in Albany New york?"
+    },
+    {
+      "id": "v650d49b85b54",
+      "operator_question": "sure. what ride service did you want to use?"
+    },
+    {
+      "id": "ve541e51cfdbc",
+      "operator_question": "ok, you are ordering a grande cinnamon cloud macchiato with whole milk and an extra shot of espresso to be picked up at the starbucks on sudderth drive, is that correct?"
+    }
+  ]
+}

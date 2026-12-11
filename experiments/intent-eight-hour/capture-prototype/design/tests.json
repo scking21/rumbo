@@ -1,0 +1,55 @@
+{
+  "hook": [
+    ["two_identical_prompts", "two_distinct_witnesses"],
+    ["redelivery_same_identity_content", "same_witness_same_state"],
+    ["same_prompt_uuid_other_session", "distinct_witness"],
+    ["same_coordinate_changed_text", "poisoned_including_previous"],
+    ["missing_prompt_id", "abstain"],
+    ["non_uuid_id", "abstain"],
+    ["empty_prompt", "abstain"],
+    ["stop_has_id_and_transcript", "abstain"],
+    ["codex_local_quote_only", "abstain"],
+    ["unobserved_hook", "no_witness"],
+    ["missing_transcript_at_submit", "hook_witness_only"]
+  ],
+  "archive": [
+    ["two_identical_rows_external_select", "distinct_row_witnesses"],
+    ["no_external_row_id", "abstain"],
+    ["only_matching_text", "abstain"],
+    ["coincident_hook_id_and_row_uuid", "no_automatic_join"],
+    ["unterminated_tail_then_completed", "abstain_then_recover"],
+    ["malformed_line_anywhere", "abstain"],
+    ["snapshots_differ_then_settle", "abstain_then_recover"],
+    ["other_rows_append_or_reserialize", "same_witness"],
+    ["row_envelope_rewritten_same_text", "poisoned_including_previous"],
+    ["duplicate_native_row_uuid", "abstain"],
+    ["missing_target_and_surviving_twin", "abstain"],
+    ["foreign_session_same_row_uuid_and_quote", "abstain"],
+    ["other_authority_meta_queue_dialog_assistant", "abstain_each"],
+    ["ordinary_missing_origin", "witness_without_authority"],
+    ["leading_host_block", "abstain"],
+    ["rumbo_claude_no_row_uuid", "abstain"],
+    ["codex_plain_or_paginated_export", "abstain_each"]
+  ],
+  "record": [
+    ["normal_record_only_even_if_unique", "unbound"],
+    ["matching_valid_hook_reference", "text_witness_only"],
+    ["matching_valid_row_reference", "text_witness_only"],
+    ["same_quote_valid_twin_no_expected_binding", "text_witness_only"],
+    ["separate_correct_creation_binding", "matches_separately_bound_source"],
+    ["valid_twin_against_separate_creation_binding", "binding_mismatch"],
+    ["wrong_expected_and_supplied_both_point_to_twin", "matches_wrong_external_binding"],
+    ["matching_quote_from_foreign_session", "binding_mismatch"],
+    ["cross_kind_same_uuid_text", "binding_mismatch"],
+    ["changed_quote", "text_check_fails"],
+    ["authored_record_ref", "unbound"],
+    ["wrong_key", "text_check_fails"],
+    ["journal_storage", "no_raw_text_or_full_paths"],
+    ["all_actions", "no_authorization"]
+  ],
+  "normal_entry": [
+    ["real_configured_submit_with_distinct_prompt_ids", "no_record_binding"],
+    ["real_configured_stop_two_truth_worlds", "same_record_and_ledger"],
+    ["built_codex_local_helper", "no_hook_receipt_or_transcript_input"]
+  ]
+}

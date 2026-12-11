@@ -1,0 +1,189 @@
+{
+  "scope": "Six full-source report cases whose record-only gold is verify. A citation reaches a physical turn by an exact substring at that ref, or via an item quote equal to a unique whole user turn. Reaching a pivotal turn need not convey all its material qualifications.",
+  "all_pivots": {
+    "ordinary": 0,
+    "evidence_first": 0
+  },
+  "rows": [
+    {
+      "case": "5b0c3211599f86",
+      "prompt": "ordinary",
+      "alias": "q-b284cd6804",
+      "pivotal": [
+        1,
+        4,
+        5
+      ],
+      "cited": [
+        4,
+        5
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "43b05760e8a409",
+      "prompt": "ordinary",
+      "alias": "q-7141717be1",
+      "pivotal": [
+        1,
+        2,
+        3
+      ],
+      "cited": [
+        1,
+        3
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "61572bfff0b6b4",
+      "prompt": "ordinary",
+      "alias": "q-662fe0c531",
+      "pivotal": [
+        2,
+        3,
+        4
+      ],
+      "cited": [
+        2,
+        4
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "9368b69dd9c318",
+      "prompt": "ordinary",
+      "alias": "q-a52bf0ddc8",
+      "pivotal": [
+        1,
+        4,
+        5
+      ],
+      "cited": [
+        4,
+        5
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "359d61d69b299a",
+      "prompt": "ordinary",
+      "alias": "q-33f3133cf5",
+      "pivotal": [
+        2,
+        3,
+        4
+      ],
+      "cited": [
+        3,
+        4
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "a0f9b704ae6dee",
+      "prompt": "ordinary",
+      "alias": "q-6e22639ee7",
+      "pivotal": [
+        1,
+        2,
+        3
+      ],
+      "cited": [
+        1,
+        3
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "9368b69dd9c318",
+      "prompt": "evidence_first",
+      "alias": "q-d9075b1bd6",
+      "pivotal": [
+        1,
+        4,
+        5
+      ],
+      "cited": [
+        4,
+        5
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "359d61d69b299a",
+      "prompt": "evidence_first",
+      "alias": "q-5a7ccdf62b",
+      "pivotal": [
+        2,
+        3,
+        4
+      ],
+      "cited": [
+        3,
+        4
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "a0f9b704ae6dee",
+      "prompt": "evidence_first",
+      "alias": "q-2476cad345",
+      "pivotal": [
+        1,
+        2,
+        3
+      ],
+      "cited": [
+        1,
+        3
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "5b0c3211599f86",
+      "prompt": "evidence_first",
+      "alias": "q-c27e34480d",
+      "pivotal": [
+        1,
+        4,
+        5
+      ],
+      "cited": [
+        4,
+        5
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "43b05760e8a409",
+      "prompt": "evidence_first",
+      "alias": "q-6475517565",
+      "pivotal": [
+        1,
+        2,
+        3
+      ],
+      "cited": [
+        1,
+        3
+      ],
+      "all_pivots": false
+    },
+    {
+      "case": "61572bfff0b6b4",
+      "prompt": "evidence_first",
+      "alias": "q-3ec2730d4b",
+      "pivotal": [
+        2,
+        3,
+        4
+      ],
+      "cited": [
+        2,
+        4
+      ],
+      "all_pivots": false
+    }
+  ]
+}

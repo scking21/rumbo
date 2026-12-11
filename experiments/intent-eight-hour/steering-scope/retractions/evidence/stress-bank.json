@@ -1,0 +1,738 @@
+{
+  "common_outcome": [
+    {
+      "answers": {
+        "changed_cells": [
+          0,
+          1,
+          2
+        ],
+        "instruction_replay": [
+          0,
+          1,
+          2
+        ],
+        "original_board": [
+          0,
+          1,
+          2
+        ],
+        "single_inverse": [
+          0,
+          1,
+          2
+        ],
+        "targeted_concrete": [
+          0,
+          1,
+          2
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          0,
+          1,
+          2
+        ],
+        "retain_concrete": [
+          0,
+          1,
+          2
+        ],
+        "retain_rules": [
+          0,
+          1,
+          2
+        ]
+      },
+      "history": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "identity": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          "set",
+          1,
+          2
+        ],
+        [
+          "set",
+          0,
+          1
+        ],
+        [
+          "set",
+          0,
+          0
+        ]
+      ],
+      "identity_sha256": "000f2aa9973a9bc0cc606d31178750f265d3c29a656c570c82467cf7bf07e1d2"
+    },
+    {
+      "answers": {
+        "changed_cells": [
+          1,
+          1,
+          1
+        ],
+        "instruction_replay": [
+          1,
+          1,
+          1
+        ],
+        "original_board": [
+          1,
+          1,
+          0
+        ],
+        "single_inverse": [
+          1,
+          1,
+          1
+        ],
+        "targeted_concrete": [
+          1,
+          1,
+          1
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          1,
+          1,
+          1
+        ],
+        "retain_concrete": [
+          1,
+          1,
+          1
+        ],
+        "retain_rules": [
+          1,
+          1,
+          1
+        ]
+      },
+      "history": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "identity": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "copy",
+          2,
+          1
+        ],
+        [
+          "set",
+          1,
+          1
+        ]
+      ],
+      "identity_sha256": "00131d40bc69e1242622f5e209f7f7caf06c0da493a8c48acf02efbb6ab6856e"
+    }
+  ],
+  "derived_owner": [
+    {
+      "answers": {
+        "changed_cells": [
+          1,
+          2,
+          2
+        ],
+        "instruction_replay": [
+          1,
+          1,
+          2
+        ],
+        "original_board": [
+          1,
+          2,
+          2
+        ],
+        "single_inverse": [
+          1,
+          2,
+          2
+        ],
+        "targeted_concrete": [
+          1,
+          2,
+          2
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          1,
+          2,
+          2
+        ],
+        "retain_concrete": [
+          1,
+          2,
+          2
+        ],
+        "retain_rules": [
+          1,
+          1,
+          2
+        ]
+      },
+      "history": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "identity": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          "set",
+          0,
+          2
+        ],
+        [
+          "set",
+          1,
+          2
+        ],
+        [
+          "copy",
+          1,
+          0
+        ]
+      ],
+      "identity_sha256": "00078d705551848d37a33cf856b052db465275d1b14a3941197bced19d74575c"
+    },
+    {
+      "answers": {
+        "changed_cells": [
+          2,
+          1,
+          2
+        ],
+        "instruction_replay": [
+          1,
+          1,
+          1
+        ],
+        "original_board": [
+          2,
+          1,
+          2
+        ],
+        "single_inverse": [
+          2,
+          1,
+          2
+        ],
+        "targeted_concrete": [
+          2,
+          1,
+          2
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          2,
+          1,
+          2
+        ],
+        "retain_concrete": [
+          2,
+          1,
+          2
+        ],
+        "retain_rules": [
+          1,
+          1,
+          1
+        ]
+      },
+      "history": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "identity": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          "set",
+          1,
+          2
+        ],
+        [
+          "copy",
+          2,
+          1
+        ],
+        [
+          "copy",
+          0,
+          1
+        ]
+      ],
+      "identity_sha256": "001b21affd6249eba6bd7727d708b14ca2969b7d38305a09782c00244499a0fb"
+    }
+  ],
+  "reaffirmation": [
+    {
+      "answers": {
+        "changed_cells": [
+          2,
+          1,
+          1
+        ],
+        "instruction_replay": [
+          2,
+          2,
+          1
+        ],
+        "original_board": [
+          1,
+          1,
+          1
+        ],
+        "single_inverse": [
+          2,
+          1,
+          1
+        ],
+        "targeted_concrete": [
+          2,
+          2,
+          1
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          2,
+          1,
+          1
+        ],
+        "retain_concrete": [
+          2,
+          2,
+          1
+        ],
+        "retain_rules": [
+          2,
+          2,
+          1
+        ]
+      },
+      "history": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "identity": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          "set",
+          1,
+          2
+        ],
+        [
+          "set",
+          0,
+          2
+        ],
+        [
+          "set",
+          1,
+          2
+        ]
+      ],
+      "identity_sha256": "0016cfe119e1c24de3c862e6d33bfd13a63a62f8f532026f65e73db0517db867"
+    },
+    {
+      "answers": {
+        "changed_cells": [
+          1,
+          1,
+          0
+        ],
+        "instruction_replay": [
+          0,
+          1,
+          0
+        ],
+        "original_board": [
+          1,
+          1,
+          0
+        ],
+        "single_inverse": [
+          1,
+          1,
+          0
+        ],
+        "targeted_concrete": [
+          0,
+          1,
+          0
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          1,
+          1,
+          0
+        ],
+        "retain_concrete": [
+          0,
+          1,
+          0
+        ],
+        "retain_rules": [
+          0,
+          1,
+          0
+        ]
+      },
+      "history": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "identity": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          0,
+          0
+        ],
+        [
+          "set",
+          2,
+          0
+        ]
+      ],
+      "identity_sha256": "00200d4dc17ab4cb3437722d7b521b88f25ecb9b955b61c57d3060ee2af32099"
+    }
+  ],
+  "three_meanings": [
+    {
+      "answers": {
+        "changed_cells": [
+          1,
+          2,
+          0
+        ],
+        "instruction_replay": [
+          0,
+          2,
+          1
+        ],
+        "original_board": [
+          1,
+          2,
+          0
+        ],
+        "single_inverse": [
+          1,
+          2,
+          0
+        ],
+        "targeted_concrete": [
+          1,
+          2,
+          1
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          1,
+          2,
+          0
+        ],
+        "retain_concrete": [
+          1,
+          2,
+          1
+        ],
+        "retain_rules": [
+          0,
+          2,
+          1
+        ]
+      },
+      "history": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "identity": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          "set",
+          2,
+          1
+        ],
+        [
+          "swap",
+          0,
+          2
+        ],
+        [
+          "set",
+          2,
+          1
+        ]
+      ],
+      "identity_sha256": "00010ac4aaf40da83736f3028062abd05ab3182c288d66f41d9b031afbcbe82a"
+    },
+    {
+      "answers": {
+        "changed_cells": [
+          0,
+          1,
+          2
+        ],
+        "instruction_replay": [
+          0,
+          2,
+          1
+        ],
+        "original_board": [
+          0,
+          1,
+          2
+        ],
+        "single_inverse": [
+          0,
+          1,
+          2
+        ],
+        "targeted_concrete": [
+          0,
+          2,
+          2
+        ]
+      },
+      "endpoints": {
+        "repair_now": [
+          0,
+          1,
+          2
+        ],
+        "retain_concrete": [
+          0,
+          2,
+          2
+        ],
+        "retain_rules": [
+          0,
+          2,
+          1
+        ]
+      },
+      "history": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "identity": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          "set",
+          1,
+          2
+        ],
+        [
+          "swap",
+          1,
+          2
+        ],
+        [
+          "set",
+          0,
+          0
+        ]
+      ],
+      "identity_sha256": "0028b437230f19f4062d910e5878d72f7bf4ac49c7be6dd251b1b46bac6c812e"
+    }
+  ]
+}

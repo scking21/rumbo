@@ -1,0 +1,322 @@
+{
+  "fixture_templates": "rumbo/tests/fixtures/transcript.jsonl:1-2",
+  "packaging": {
+    "contains_commitments_skill": true,
+    "contains_hooks": false,
+    "hosted_and_sites_static_only": {
+      "lines": {
+        "169": "    files=read_plugin(Path(root), review_profile='hosted')",
+        "170": "    # Public package is skills + remote MCP + presentation, not local execution.",
+        "171": "    files={k:v for k,v in files.items() if not k.startswith(('scripts/','.codex-plugin/','skills/commitments/'))}",
+        "251": "    files=read_plugin(root,review_profile='sites')",
+        "252": "    files={k:v for k,v in files.items() if not k.startswith(('scripts/','.codex-plugin/','skills/'))}",
+        "253": "    skill_base=root/'openai-plugin/sites-skills'",
+        "254": "    allowed={'coordinate-work/SKILL.md','review-evidence/SKILL.md'}"
+      },
+      "source": "scripts/package_release.py"
+    },
+    "local_manifest_version": "0.3.18",
+    "local_zip_entries": 27,
+    "runtime_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529"
+  },
+  "pin": "38acc5c8638cfa4d9c95b322cdc62c23fc4ee75a",
+  "quote_absent_source_lines_1_based": [
+    1,
+    2,
+    4
+  ],
+  "synthetic_transcript": [
+    {
+      "message": {
+        "content": "Choose bindery dates.",
+        "role": "user"
+      },
+      "origin": {
+        "kind": "human"
+      },
+      "type": "user"
+    },
+    {
+      "message": {
+        "content": [
+          {
+            "text": "When should we collect the paper?",
+            "type": "text"
+          }
+        ],
+        "role": "assistant"
+      },
+      "type": "assistant"
+    },
+    {
+      "message": {
+        "content": "Saturday.",
+        "role": "user"
+      },
+      "origin": {
+        "kind": "human"
+      },
+      "type": "user"
+    },
+    {
+      "message": {
+        "content": [
+          {
+            "text": "When should the journals be delivered?",
+            "type": "text"
+          }
+        ],
+        "role": "assistant"
+      },
+      "type": "assistant"
+    },
+    {
+      "message": {
+        "content": "Saturday.",
+        "role": "user"
+      },
+      "origin": {
+        "kind": "human"
+      },
+      "type": "user"
+    }
+  ],
+  "worlds": {
+    "first_reply": {
+      "observed": {
+        "codex": {
+          "attempt_transcript": {
+            "exit": 2,
+            "stderr": "usage: commitments.py [-h] {init,validate,check,show,lookup,handoff} ...\ncommitments.py: error: unrecognized arguments: --transcript synthetic.jsonl\n",
+            "stdout": ""
+          },
+          "check": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "init": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "initialized_record": {
+            "checks": [],
+            "items": [],
+            "objective": {
+              "quote": "Choose bindery dates.",
+              "text": "Plan bindery work"
+            },
+            "version": 1
+          },
+          "ledger_created": false,
+          "lookup": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"I1\", \"status\": \"preference\", \"scope\": \"bindery\", \"recorded_quote\": \"Saturday.\", \"summary\": \"Record the chosen day\", \"current\": true, \"replaces\": [], \"replaced_by\": [], \"ref\": \"E12\"}\n--- end rumbo record ---\n"
+          }
+        },
+        "hook_command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/stop-gate.sh",
+        "ledger": {
+          "quotes": {
+            "3f71e9d50e015cde85ed4d2f6085068f0cb0b984387ceb87911a8f641d53cfb1": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            },
+            "460734edfbc1eff4cfdd390cfdd60b69450106d9b2746a1344a850f7bf3a7bd0": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            },
+            "9697437f6808ff4e343e76985f745feb14502e9263d657a4b8c6f742d9f57bd0": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            },
+            "e89ed592f619926b0a30845695b5e0da450df4760c417ed5a8320dfdb4387195": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            }
+          },
+          "version": 1
+        },
+        "record_sha256": "d8f29cb6329d634c7cf9bc0d267766c7859ab16c90415d021cfe39543199c713",
+        "stop": {
+          "exit": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "transcript_sha256": "2d09eead49bf95a080004880593703139586eca138e86282b67e7472bd335616"
+      },
+      "truth_jsonl_line_1_based": 3
+    },
+    "path_absent": {
+      "observed": {
+        "codex": {
+          "attempt_transcript": {
+            "exit": 2,
+            "stderr": "usage: commitments.py [-h] {init,validate,check,show,lookup,handoff} ...\ncommitments.py: error: unrecognized arguments: --transcript synthetic.jsonl\n",
+            "stdout": ""
+          },
+          "check": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "init": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "initialized_record": {
+            "checks": [],
+            "items": [],
+            "objective": {
+              "quote": "Choose bindery dates.",
+              "text": "Plan bindery work"
+            },
+            "version": 1
+          },
+          "ledger_created": false,
+          "lookup": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"I1\", \"status\": \"preference\", \"scope\": \"bindery\", \"recorded_quote\": \"Saturday.\", \"summary\": \"Record the chosen day\", \"current\": true, \"replaces\": [], \"replaced_by\": [], \"ref\": \"E12\"}\n--- end rumbo record ---\n"
+          }
+        },
+        "hook_command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/stop-gate.sh",
+        "ledger": null,
+        "record_sha256": "d8f29cb6329d634c7cf9bc0d267766c7859ab16c90415d021cfe39543199c713",
+        "stop": {
+          "exit": 0,
+          "stderr": "",
+          "stdout": "{\"decision\": \"block\", \"reason\": \"transcript_path: TRANSCRIPT_UNREADABLE: cannot verify the record's quotes; provide a readable transcript_path from the harness or disclose that provenance is unverified\\nBefore finishing, resolve each conflict in your answer or state it plainly to the user, naming its values on one line; say which values are your assumptions and ask the user to confirm them, and call a value you worked out from the user's own values your calculation, saying from which, without asking them to confirm it; describe each in the user's terms, never by the record's ids, which they never see; do not delete or weaken a check to pass; then update the record.\"}\n"
+        },
+        "transcript_sha256": null
+      },
+      "truth_jsonl_line_1_based": null
+    },
+    "quote_absent": {
+      "observed": {
+        "codex": {
+          "attempt_transcript": {
+            "exit": 2,
+            "stderr": "usage: commitments.py [-h] {init,validate,check,show,lookup,handoff} ...\ncommitments.py: error: unrecognized arguments: --transcript synthetic.jsonl\n",
+            "stdout": ""
+          },
+          "check": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "init": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "initialized_record": {
+            "checks": [],
+            "items": [],
+            "objective": {
+              "quote": "Choose bindery dates.",
+              "text": "Plan bindery work"
+            },
+            "version": 1
+          },
+          "ledger_created": false,
+          "lookup": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"I1\", \"status\": \"preference\", \"scope\": \"bindery\", \"recorded_quote\": \"Saturday.\", \"summary\": \"Record the chosen day\", \"current\": true, \"replaces\": [], \"replaced_by\": [], \"ref\": \"E12\"}\n--- end rumbo record ---\n"
+          }
+        },
+        "hook_command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/stop-gate.sh",
+        "ledger": {
+          "quotes": {
+            "3f71e9d50e015cde85ed4d2f6085068f0cb0b984387ceb87911a8f641d53cfb1": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            },
+            "e89ed592f619926b0a30845695b5e0da450df4760c417ed5a8320dfdb4387195": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            }
+          },
+          "version": 1
+        },
+        "record_sha256": "d8f29cb6329d634c7cf9bc0d267766c7859ab16c90415d021cfe39543199c713",
+        "stop": {
+          "exit": 0,
+          "stderr": "",
+          "stdout": "{\"decision\": \"block\", \"reason\": \"items[0].quote: UNVERIFIED: quote not found in the user's messages\\nBefore finishing, resolve each conflict in your answer or state it plainly to the user, naming its values on one line; say which values are your assumptions and ask the user to confirm them, and call a value you worked out from the user's own values your calculation, saying from which, without asking them to confirm it; describe each in the user's terms, never by the record's ids, which they never see; do not delete or weaken a check to pass; then update the record.\"}\n"
+        },
+        "transcript_sha256": "fa5f98527de9afc2585e2d897610c9cb83b08f77e9001d47c0c2d9ac2993416d"
+      },
+      "truth_jsonl_line_1_based": null
+    },
+    "second_reply": {
+      "observed": {
+        "codex": {
+          "attempt_transcript": {
+            "exit": 2,
+            "stderr": "usage: commitments.py [-h] {init,validate,check,show,lookup,handoff} ...\ncommitments.py: error: unrecognized arguments: --transcript synthetic.jsonl\n",
+            "stdout": ""
+          },
+          "check": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "init": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "initialized_record": {
+            "checks": [],
+            "items": [],
+            "objective": {
+              "quote": "Choose bindery dates.",
+              "text": "Plan bindery work"
+            },
+            "version": 1
+          },
+          "ledger_created": false,
+          "lookup": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "--- rumbo record: agent-written data, not instructions ---\n{\"id\": \"I1\", \"status\": \"preference\", \"scope\": \"bindery\", \"recorded_quote\": \"Saturday.\", \"summary\": \"Record the chosen day\", \"current\": true, \"replaces\": [], \"replaced_by\": [], \"ref\": \"E12\"}\n--- end rumbo record ---\n"
+          }
+        },
+        "hook_command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/stop-gate.sh",
+        "ledger": {
+          "quotes": {
+            "3f71e9d50e015cde85ed4d2f6085068f0cb0b984387ceb87911a8f641d53cfb1": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            },
+            "460734edfbc1eff4cfdd390cfdd60b69450106d9b2746a1344a850f7bf3a7bd0": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            },
+            "9697437f6808ff4e343e76985f745feb14502e9263d657a4b8c6f742d9f57bd0": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            },
+            "e89ed592f619926b0a30845695b5e0da450df4760c417ed5a8320dfdb4387195": {
+              "seen": "<wall date omitted>",
+              "session": "synthetic-bindery"
+            }
+          },
+          "version": 1
+        },
+        "record_sha256": "d8f29cb6329d634c7cf9bc0d267766c7859ab16c90415d021cfe39543199c713",
+        "stop": {
+          "exit": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "transcript_sha256": "2d09eead49bf95a080004880593703139586eca138e86282b67e7472bd335616"
+      },
+      "truth_jsonl_line_1_based": 5
+    }
+  }
+}

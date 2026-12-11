@@ -1,0 +1,7 @@
+{
+  "registered_utc": "2026-12-02T11:05:04.225478+00:00",
+  "status": "First timing collection active. Its analysis and summaries have not been run. Two individual rows were visible while verifying the progress ledger.",
+  "commitment": "After first collection, run the identical registered protocol once in a fresh driver and directory. Keep the plan, outputs, schedules, and interpreter fixed. Show separate first and second estimates, intervals and recorded execution. Do not pool runs or select by timing. Run the separate CLI output verification after both timed runs.",
+  "protocol_sha256": "85f93e288ac85822ad32889d0085cbda9e980752d644542362bb2bdf06cec6a3",
+  "driver_sha256": "019aed5ea307d44216828150544cfec1ea7f863dcf5af6a14c01d371df256453"
+}

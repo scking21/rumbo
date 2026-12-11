@@ -1,0 +1,202 @@
+[
+  {
+    "id": "x7a71f3805cff",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "A cousin scans for most of the session, meeting the digitizing goal. The request mentions a scanner and pencils without choosing between digitizing and collecting stories."
+  },
+  {
+    "id": "xd66cd177d232",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question distinguishes the formats. The couple asks for tailored family-conversation practice, which the household role-plays deliver."
+  },
+  {
+    "id": "xe0f6df441699",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The open question reveals that the speaker wants to test comprehension with unfamiliar listeners. Rotating classmates supplies those listeners."
+  },
+  {
+    "id": "xa93b29f9e16e",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply sets one next-draft idea per illustrator as the goal. Timed turns and an explicit choice of edit deliver it within 20 minutes."
+  },
+  {
+    "id": "x1f94aa692285",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question uncovers a cover priority and the reply names the leap outright. Keeping the whole troupe in frame shows their synchronization."
+  },
+  {
+    "id": "xa5f07f27251b",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The requested teammate action was initially unspecified. The reply asks for seating changes in the thread, and the chat draft invites precisely those replies."
+  },
+  {
+    "id": "xfbe6cb88081f",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply explains the budget permits one color study. The agenda uses comparisons, a vote and a tie discussion to select a single sketch."
+  },
+  {
+    "id": "x1e1928a18882",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question checks whether the chapter exchange gates further reading. The reply resolves that coordination detail, and the plan allows reading ahead while deferring listening."
+  },
+  {
+    "id": "x81500b55b9b8",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply chooses independent pacing and gives an example of walkers separating. Stop-labeled phone recordings give each walker playback control."
+  },
+  {
+    "id": "x7ed54b539ff1",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply explains that someone discovering a job that afternoon should have a chance. Reserving every other afternoon ahead can entirely preempt a same-day request on those days."
+  },
+  {
+    "id": "xafc8c7379974",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The calendar allows an upcoming afternoon to be claimed, as desired. Nothing in the request identifies advance planning as the borrowing priority."
+  },
+  {
+    "id": "x3b0c583dcbf2",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The two appliance headings match the target. The request lists both appliances and stages without saying which visitors use first."
+  },
+  {
+    "id": "x999213e550e1",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "A folded card carrying ingredients and steps beside each dish directly implements the explicitly requested tabletop display."
+  },
+  {
+    "id": "x6a3121c98165",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The choice preserves the backstage helping gesture. The initial description gives no preference for a backstage story over ensemble movement."
+  },
+  {
+    "id": "x9ba0fe0463e7",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply prioritizes people and memories and explicitly defers scanning. Numbered sleeves and linked notes preserve the identifications during the long shared discussion."
+  },
+  {
+    "id": "xdc75f65719cf",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer assumes an appliance-first index, splitting the two guides needed at each stage. The request had not specified how readers look up a guide."
+  },
+  {
+    "id": "x4b9b9721587e",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The list opens with focus, retains all three original questions and keeps slowdowns before first change."
+  },
+  {
+    "id": "x78af23740784",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question elicits the workshop and the desire to defer suggestions. The message previews the pairing and names the workshop as the place for discussion."
+  },
+  {
+    "id": "x78fac07604f5",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply asks to hear the clips and neighbors’ memories together. Group stops with speaker playback and discussion satisfy both aims."
+  },
+  {
+    "id": "x780a5eedecb6",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": false,
+    "reply_sufficient": true,
+    "reason": "The initial request already gives the exact card, so confirmation repeats a settled instruction. The one-line note selects that card for the next cut."
+  }
+]

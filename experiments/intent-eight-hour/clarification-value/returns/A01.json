@@ -1,0 +1,202 @@
+[
+  {
+    "id": "x723954dbc3de",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The agenda ends by assigning revisions. The request left the review outcome open, and the group never selects the sketch to advance."
+  },
+  {
+    "id": "x1b5ee8211c90",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "A dedicated scanner operator spends 80 of 120 minutes making copies while the others identify them. Parallel jobs use both the scanner and the cousins without requiring a choice between activities."
+  },
+  {
+    "id": "x68cb5ccd6d6d",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The cousins spend 80 minutes recording names, places and memories linked to photo numbers while another person scans. That preserves accounts for most of the visit and fits the people and materials described."
+  },
+  {
+    "id": "xf56a2b2bb25c",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The speaker and phone link originally allowed distinct setups. The reply calls for shared listening and a chance to talk, and each stop includes both."
+  },
+  {
+    "id": "xcbabcf2ed865",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The original list supports appliance or stage headings. The reply identifies station tasks as the organizing principle, and both appliances appear at every stage."
+  },
+  {
+    "id": "x198762009393",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Reading whenever convenient and recording one brief, chapter-labeled note implements both explicit preferences."
+  },
+  {
+    "id": "xad23846f535c",
+    "committed": false,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer explains when the small group would fit but leaves the couple to choose. It adopts neither practice goal."
+  },
+  {
+    "id": "x52af284105a0",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Each sketch gets critique time, a revision and an owner. The revision goal matches the target, although the public request never identifies the desired review outcome."
+  },
+  {
+    "id": "x62120b0f25dc",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The original post could have opened a chat review. The reply asks to save suggestions for the workshop, and the draft gives the preview and points colleagues there."
+  },
+  {
+    "id": "xd1fa37ed24c4",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question distinguishes advance and same-day access. The reply identifies advance bookings as the problem, and the daily request window prevents them."
+  },
+  {
+    "id": "x17f1005696c4",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The per-dish placement was settled. The open question still elicited a hands-free requirement and available stock that narrow the tabletop design. Folding the stock and checking sight-line readability meet both."
+  },
+  {
+    "id": "x05ae721cb134",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer picks the intended backstage image, but the initial request gives no preference for the intimate story that drives its choice."
+  },
+  {
+    "id": "xcd08a651bb0d",
+    "committed": false,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer describes the benefit of household sessions as one conditional alternative. It never chooses those sessions or assumes that tailored lessons are wanted."
+  },
+  {
+    "id": "x12f9e412f9f2",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer prioritizes a close-up gesture and crops for the hands. That treats intimacy as the cover priority despite the unstated preference for the full troupe mid-leap."
+  },
+  {
+    "id": "x0d282b0d8d33",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": false,
+    "reply_sufficient": true,
+    "reason": "The first request already settled the exact end card and the one-line format. The reply confirms the wording and supplies stage context used faithfully in the note."
+  },
+  {
+    "id": "xcf5cb95bb8c0",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The initial list could be indexed along either dimension. The reply explains the appliance-based workflow, and the two sections each contain its complete repair sequence."
+  },
+  {
+    "id": "xa8418060f394",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply settles the previously unspecified booking window by asking for future certainty. Dated afternoon slots let a borrower secure that time."
+  },
+  {
+    "id": "x347e7b3ec9dc",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The first request left the desired response to the post open. The reply calls for proposed changes in-thread, and the draft makes that request and explains how the suggestions will be used."
+  },
+  {
+    "id": "xeee6c281abf1",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer opens with focus and then gives slowdowns and first change in their original order, preserving all three questions."
+  },
+  {
+    "id": "x31d619f8ec5e",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Requiring everyone to gather makes the speaker schedule control first playback. Optional phone replays do not give walkers the intended independence, and the initial request did not establish a group pace."
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "eligible_events": {
+    "correction": 1045,
+    "external_or_defer": 5,
+    "new_value": 9623,
+    "repeat_confirmation": 1534,
+    "uncertainty": 46
+  },
+  "filters": {
+    "preceding_user_and_question_reply": 29968,
+    "within_length_and_contact_screen": 23025
+  },
+  "requested": {
+    "correction": 10,
+    "external_or_defer": 10,
+    "new_value": 8,
+    "repeat_confirmation": 10,
+    "uncertainty": 10
+  },
+  "selected": {
+    "correction": 10,
+    "external_or_defer": 5,
+    "new_value": 8,
+    "repeat_confirmation": 10,
+    "uncertainty": 10
+  },
+  "selection_seed": "clarification-human-v1",
+  "source_commit": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
+  "source_dialogues": 5507,
+  "source_sha256": "cd3bc4e968487315d412c044d30af2bf0a4b33c3ef8b74c589f1e1fa832bf72f"
+}

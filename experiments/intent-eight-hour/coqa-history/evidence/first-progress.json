@@ -1,0 +1,28 @@
+{
+  "atomic_sqlite_aggregate": {
+    "completed_unique_calls": 1419,
+    "first_call_utc": "2026-12-02T12:34:44.968+00:00",
+    "last_call_complete_utc": "2026-12-02T12:39:28.685+00:00",
+    "model_cpu_seconds": 421.6835563840008,
+    "model_wall_seconds": 280.27380038809497
+  },
+  "last_complete_turn": {
+    "arm_instances": 1453,
+    "expected_arm_instances": 36750,
+    "inference_cpu_seconds": 421.68355638400084,
+    "inference_wall_seconds": 280.27380038809497,
+    "last_turn": 8,
+    "model_ready_utc": "2026-12-02T12:34:44.961+00:00",
+    "pid": 305838,
+    "reuse_at_start": 0,
+    "run": "70f84a17a1264a8384b9e5cfbd4531c4",
+    "session_cpu_seconds": 424.59866538999995,
+    "session_elapsed_seconds": 285.03606455301633,
+    "started_utc": "2026-12-02T12:34:43.650+00:00",
+    "stories": 500,
+    "story_position": 20,
+    "unique_calls": 1419,
+    "utc": "2026-12-02T12:39:28.686+00:00"
+  },
+  "observed_utc": "2026-12-02T12:39:28.694+00:00"
+}

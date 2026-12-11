@@ -1,0 +1,6 @@
+{
+  "4a9f1aa8cb9f": {"op":"apply","set":{"team":"STOP","Nia":"WAIT","Sol":"WAIT"}},
+  "8afbcbe42a39": {"op":"ask","focus":"prior-person","question":"Which task was first on Priya’s list before cropping the conductor portrait?"},
+  "2208dccbc3cf": {"op":"ask","focus":"team-or-person","question":"Should labeling swatch cards come first in the room’s dispatch queue or on Tess’s own list?"},
+  "86c878ef4c2b": {"op":"ask","focus":"prior-team","question":"Which task was first in the crew’s dispatch queue before clipping the signs to the trays?"}
+}

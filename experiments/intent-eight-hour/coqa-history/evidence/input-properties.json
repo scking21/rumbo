@@ -1,0 +1,17 @@
+{
+  "domains": {
+    "cnn": 992,
+    "gutenberg": 754,
+    "mctest": 887,
+    "race": 874,
+    "wikipedia": 951
+  },
+  "older_history_absolute_token_length_difference_median": 1.0,
+  "older_history_within_two_tokens": 3756,
+  "prior_answer_truncated": 42,
+  "prior_q_truncated": 0,
+  "stale_answer_same_exact_input_as_true": 150,
+  "stories": 329,
+  "test_later_turns": 4458,
+  "third_person_form": 2203
+}

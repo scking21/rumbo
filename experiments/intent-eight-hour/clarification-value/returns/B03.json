@@ -1,0 +1,202 @@
+[
+  {
+    "id": "x9e2c91311f6d",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question distinguishes partner variety from customization. The reply favors different speakers, and the answer puts the couple in the group with rotating partners."
+  },
+  {
+    "id": "x0aa9d61c141d",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "It chooses story-provoking pictures and reserves the closing half hour for unknown faces and backup. The plan prioritizes family memories over getting as many pictures scanned as possible, a priority the request left open."
+  },
+  {
+    "id": "xbc8d97c05318",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Asking colleagues to flag helpful or troublesome aspects of the layout starts the intended review. The original request specified the pairing rationale but left the purpose of posting open."
+  },
+  {
+    "id": "x9c72de6e7c31",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "It picks the intended backstage photo and preserves the gesture in the crop. The request gave no preference for a story-focused cover."
+  },
+  {
+    "id": "x0826fa5e66db",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The open question elicits a desire for tailored work on family conversations. Household sessions with examples and targeted practice implement that preference."
+  },
+  {
+    "id": "xd1def6889747",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The single sentence names the exact closing card the user explicitly selected for the next cut."
+  },
+  {
+    "id": "xa102e5250a86",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The adopted story-first premise leads to the pair backstage, while the user wants the full troupe leaping. No public preference favored the backstage image."
+  },
+  {
+    "id": "x86b0e68e6130",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The lookup question resolves the choice of headings. The reply requests appliance sections, and the answer places each appliance\u2019s guides in repair order."
+  },
+  {
+    "id": "x2673836c1376",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Allowing advance reservations consumes future afternoons that the user wants left open for same-day claims. The request did not establish a need for advance booking."
+  },
+  {
+    "id": "xe31a0e048133",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question gives the user room to specify the post\u2019s purpose. Their reply reserves changes for the workshop, and the message previews the pairing and defers discussion accordingly."
+  },
+  {
+    "id": "xd0a1ff0e5a45",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question elicits a preference for common listening and recollections. The answer uses the speaker for everyone and gives the group time to talk after each clip."
+  },
+  {
+    "id": "x376d0cf1ffa1",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "It actually sets up landmark-labeled tracks on the phone link for walkers to start on arrival, preserving individual pacing. The speaker instruction applies only if everyone walks together, and both playback resources were offered."
+  },
+  {
+    "id": "xd1701963cb82",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question distinguishes advance claims from borrowing when free. The reply requires a guaranteed afternoon, and a named calendar reservation provides one."
+  },
+  {
+    "id": "x39a1c0083fe4",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question identifies the unsettled review outcome. The reply calls for one sketch to enter color study, and the agenda budgets time to vote and resolve ties."
+  },
+  {
+    "id": "xc1259b87457b",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The running order opens with focus, keeps slowdowns ahead of first change, and preserves all three questions as requested."
+  },
+  {
+    "id": "x17c7b10725da",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The ninety-minute block assigns scanning and factual identification. Although notes link to the photos, it omits stories and treats identifying data as the extent of the relatives\u2019 accounts."
+  },
+  {
+    "id": "xc45dd7de2244",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Every sketch gets critique and an agreed revision, matching the hidden goal. The public request for a review did not specify revisions as its outcome."
+  },
+  {
+    "id": "x814a50db8f13",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "Recipe length can affect the size needed for legible cards. The user confirms standing readability, and the already specified one-card-per-dish format can be sized with a test print."
+  },
+  {
+    "id": "xb7866e2f4741",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "It honors both explicit preferences by keeping reading independent and exchanging short, chapter-labeled audio notes."
+  },
+  {
+    "id": "x7e8df59ee414",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "It assumes appliance-first lookup and splits lamp and fan into separate sections. The user wants stage headings, and the initial list alone did not decide the lookup method."
+  }
+]

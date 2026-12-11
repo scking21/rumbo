@@ -1,0 +1,13 @@
+{
+  "initialization_wall_seconds": 3.012469385022996,
+  "rumbo": {
+    "inference_cpu_seconds": 6.000800840999997,
+    "inference_wall_seconds": 3.080994490010198,
+    "n": 48
+  },
+  "squad2": {
+    "inference_cpu_seconds": 154.58797412000024,
+    "inference_wall_seconds": 77.755350994732,
+    "n": 384
+  }
+}

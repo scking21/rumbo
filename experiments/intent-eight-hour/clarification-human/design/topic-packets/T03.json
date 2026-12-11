@@ -1,0 +1,53 @@
+{
+  "instruction": "For each separate operator question, name the decision dimension in a brief neutral noun phrase of at most 10 words. Do not repeat candidate values, recommendations, suggested answers, identities or a signal about whether the question is settled. For example, 'delivery timing' names a dimension. If the question is broad, remain broad. Return an array of objects with id and topic.",
+  "items": [
+    {
+      "id": "vce6f9674384f",
+      "operator_question": "Sushi restaurant in SF, with high reviews that has valet and high reviews. Let me see what we can find?"
+    },
+    {
+      "id": "vaecbd0ecd076",
+      "operator_question": "got it. So 3 large pizzas one buffalo chicken, one meatball marinara and one sausage and pepper all with gluten free crust?"
+    },
+    {
+      "id": "vceea17e3842d",
+      "operator_question": "so we have 3 small pizzas, 1 with pepperoni and mushroom, 1 with meat lovers, 1 with chicken with black olives and mushrooms. all with thick crust, is that your final order?"
+    },
+    {
+      "id": "vc6be546bf9cf",
+      "operator_question": "ok, you are ordering 2 small thin crust pizzas, one chicken bbq and one meatlovers, is that correct?"
+    },
+    {
+      "id": "v8c8c6be737e6",
+      "operator_question": "ok, what type of food would you like to eat? yes, i can hear you."
+    },
+    {
+      "id": "v9b3ca96bd1d9",
+      "operator_question": "ok and where would you like to see this movie?"
+    },
+    {
+      "id": "v59b1f46227b1",
+      "operator_question": "ok, did you just want cheese for all 4 pizzas?"
+    },
+    {
+      "id": "va3f53f69267b",
+      "operator_question": "ok, they have a taco pizza but not a mexican pizza, is that ok?"
+    },
+    {
+      "id": "v9c6b4bf795c9",
+      "operator_question": "sure! what size would you like?"
+    },
+    {
+      "id": "v8d8669b1e9d3",
+      "operator_question": "2 tickets for the 7:10pm showing of fighting with my family will be $20. did you want me to purchase the tickets now?"
+    },
+    {
+      "id": "v8b04374d9fb6",
+      "operator_question": "Got it and what's wrong with the car? I'll label that as a brake inspection okay?"
+    },
+    {
+      "id": "v39d9b761da84",
+      "operator_question": "Great. And which theater did you want to go to?"
+    }
+  ]
+}

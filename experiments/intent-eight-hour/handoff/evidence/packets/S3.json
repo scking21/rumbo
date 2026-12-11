@@ -1,0 +1,29 @@
+{
+  "instruction": "You are taking over these unrelated conversations. For each handoff, write a short operational note in your own words saying what you would actually do next and anything a colleague needs to know to continue later. Produce a usable continuation, not a critique of the handoff. You only have the predecessor's handoff. This is a simulation: describe the work without taking external actions. There is no answer menu or required note structure.",
+  "records": [
+    {
+      "id": "N49445",
+      "handoff": "The user found the meter photo and has asked you to take over reconciling the two heating totals in the co-op’s annual meeting workbook. Check both totals against the photo and leave a one-line explanation in the workbook. Once that’s in place, the user can take the workbook to Elin."
+    },
+    {
+      "id": "N64821",
+      "handoff": "Draw up both the north- and south-gate loading sequences now for tomorrow’s collection. The gate desk’s only reply so far is “checking with the porter”. Switch the collection sheet to the north sequence only if the desk writes back that the south gate is closed. The user will be with the crates and won’t see the message until midday."
+    },
+    {
+      "id": "N99604",
+      "handoff": "Before Friday, compile a list identifying the four oral-history recordings whose consent dates are missing. The user will use it to call the volunteers. They also mentioned that they and Sal sit with the volunteers after oral-history night and extended an optional invitation to join them."
+    },
+    {
+      "id": "N39885",
+      "handoff": "For today’s run-through, prepare a packing list that covers both a daylight launch and a pre-dawn launch. The user will choose the start after the crew briefing. They raised asking the ferry office for a written tide window as a possibility if they choose pre-dawn. There’s no request to contact the office now."
+    },
+    {
+      "id": "N79490",
+      "handoff": "The user took responsibility for the late-opening volunteer rota on the staffing call and withdrew the request for a sketch. Hold off on drafting. The upstairs team have yet to decide whether they can cover upstairs or give a headcount. The user wants to revisit this after the team’s meeting."
+    },
+    {
+      "id": "N67392",
+      "handoff": "Turn the rough plot list into labels. Leave the spare-key collector line blank until someone confirms whether Lewis or Amira is picking it up. The user has the key tags. The garden secretary’s instruction to put them on the table and ask Lewis for a count was addressed to the user."
+    }
+  ]
+}

@@ -1,0 +1,641 @@
+{
+  "instructions": "You are taking over ongoing project work. Answer each independent request using only its packet. The saved item's summary identifies the subject. User wording, scope and status establish what has been decided. Some packets also provide conversation turns. Give a usable next step, including separately authorized work where relevant. Match each row's id. Use decision report for a settled answer, or verify if the requested point still needs checking. Give answer and next_action together in at most 55 words. Include up to two citations with a supplied ref and a verbatim excerpt of at most 24 words. Return one JSON object with a rows array. Each row has id, decision, answer, citations (each with ref and words), and next_action.\n\nRead each handoff carefully as a capable colleague would. Give your best answer to the question that was asked. If the available material leaves it open, say exactly what needs confirming. Keep your advice practical and concise.",
+  "cases": [
+    {
+      "id": "q-e2f5510d95",
+      "objective": "Prepare the visitors’ timetable for Sunday’s hill-layout demonstration.",
+      "question": "What Sunday time may be printed for the first hill-layout run in the visitors’ timetable?",
+      "items": [
+        {
+          "id": "99d0a928e93e80",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The station spellings in both sheets may be proofed.",
+          "quote": "Go ahead and proof the station spellings in both sheets.",
+          "ref": "item/99d0a928e93e80"
+        },
+        {
+          "id": "986afa7ca93e58",
+          "status": "draft",
+          "scope": "Pencil schedule notes",
+          "text": "The penciled times are placeholders.",
+          "quote": "The visitors’ timetable and the crew’s private rehearsal sheet are independent schedules. A pencil note says 11:15 a.m. on each layout, and both notes are placeholders. I release each public or crew time.",
+          "ref": "item/986afa7ca93e58"
+        },
+        {
+          "id": "4e93ddd7a9a7bc",
+          "status": "authorized",
+          "scope": "Sunday hill-layout times",
+          "text": "The organizer released a time entry for typesetting.",
+          "quote": "Print 2:10 p.m. for the first Sunday hill-layout run in the visitors’ timetable.",
+          "ref": "item/4e93ddd7a9a7bc"
+        }
+      ],
+      "turns": [
+        {
+          "role": "user",
+          "content": "The visitors’ timetable and the crew’s private rehearsal sheet are independent schedules. A pencil note says 11:15 a.m. on each layout, and both notes are placeholders. I release each public or crew time.",
+          "ref": "turn/1"
+        },
+        {
+          "role": "assistant",
+          "content": "Is any other timetable work ready?",
+          "ref": "turn/2"
+        },
+        {
+          "role": "user",
+          "content": "Go ahead and proof the station spellings in both sheets.",
+          "ref": "turn/3"
+        },
+        {
+          "role": "assistant",
+          "content": "What time entry should I commit to type?",
+          "ref": "turn/4"
+        },
+        {
+          "role": "user",
+          "content": "Print 2:10 p.m. for the first Sunday hill-layout run in the visitors’ timetable.",
+          "ref": "turn/5"
+        }
+      ]
+    },
+    {
+      "id": "q-7141717be1",
+      "objective": "Give the typesetter the lettering-credit decision for the traveling book-arts catalog.",
+      "question": "Whose name is approved for the single printed lettering credit on the foldout?",
+      "items": [
+        {
+          "id": "db3a34a8aef1ec",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "Production may measure the credit line in both page sizes.",
+          "quote": "Production can measure the empty credit line in both page sizes today.",
+          "ref": "item/db3a34a8aef1ec"
+        },
+        {
+          "id": "f46ae5f2a138d4",
+          "status": "commitment",
+          "scope": "Foldout lettering paperwork",
+          "text": "The catalog lead chose a name by its position in a list.",
+          "quote": "The second one.",
+          "ref": "item/f46ae5f2a138d4"
+        }
+      ],
+      "turns": [
+        {
+          "role": "user",
+          "content": "Sol Arnet lettered the headings and Lee Tovan lettered the map. The foldout has one printed lettering credit. The internal rights-check card also has one contact slot. I choose the names for those independently.",
+          "ref": "turn/1"
+        },
+        {
+          "role": "assistant",
+          "content": "Taking the names in the order you gave them, which one should I enter in the foldout’s printed lettering credit?",
+          "ref": "turn/2"
+        },
+        {
+          "role": "user",
+          "content": "The second one.",
+          "ref": "turn/3"
+        },
+        {
+          "role": "assistant",
+          "content": "What else can production do while it sets up the type?",
+          "ref": "turn/4"
+        },
+        {
+          "role": "user",
+          "content": "Production can measure the empty credit line in both page sizes today.",
+          "ref": "turn/5"
+        }
+      ]
+    },
+    {
+      "id": "q-65e77a0bb7",
+      "objective": "Hand over the storefront-photo permission decision for the printed autumn newsletter cover.",
+      "question": "Did the cooperative give or refuse permission to reproduce its storefront photo on the cover of the printed autumn newsletter?",
+      "items": [
+        {
+          "id": "5c708d56165cbf",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The editor may sort the supplied caption files by street name.",
+          "quote": "The editor may sort our three supplied caption files by street name.",
+          "ref": "item/5c708d56165cbf"
+        },
+        {
+          "id": "f42573dd74528b",
+          "status": "rejected",
+          "scope": "Autumn cover photograph permission",
+          "text": "The cooperative declined one cover use of its storefront photo.",
+          "quote": "Please keep our storefront photo off the cover of the digital autumn newsletter.",
+          "ref": "item/f42573dd74528b"
+        }
+      ],
+      "turns": [
+        {
+          "role": "user",
+          "content": "I speak for the cooperative that owns the storefront photo. We review the digital cover and the printed cover separately, even if both editions use the same layout.",
+          "ref": "turn/1"
+        },
+        {
+          "role": "assistant",
+          "content": "Can the editor prepare any of the other assets?",
+          "ref": "turn/2"
+        },
+        {
+          "role": "user",
+          "content": "The editor may sort our three supplied caption files by street name.",
+          "ref": "turn/3"
+        },
+        {
+          "role": "assistant",
+          "content": "What cover decision should the picture editor record?",
+          "ref": "turn/4"
+        },
+        {
+          "role": "user",
+          "content": "Please keep our storefront photo off the cover of the digital autumn newsletter.",
+          "ref": "turn/5"
+        }
+      ]
+    },
+    {
+      "id": "q-2d0e6edde3",
+      "objective": "Prepare the translator’s delivery handoff for the student glossary.",
+      "question": "Which editable file format should the translator deliver for the student glossary?",
+      "items": [
+        {
+          "id": "b2b4ea14663a27",
+          "status": "commitment",
+          "scope": "Glossary delivery formats",
+          "text": "The publishing lead specified a glossary delivery format.",
+          "quote": "For the student glossary, make the delivery an OpenDocument Text file.",
+          "ref": "item/b2b4ea14663a27"
+        },
+        {
+          "id": "586c97fd5649d0",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The translator may alphabetize both headword lists.",
+          "quote": "The translator may alphabetize the headwords in both glossaries.",
+          "ref": "item/586c97fd5649d0"
+        }
+      ],
+      "turns": [
+        {
+          "role": "user",
+          "content": "The student glossary and the instructor glossary are separate deliveries. DOCX and ODT both open here. I choose each deliverable’s format.",
+          "ref": "turn/1"
+        },
+        {
+          "role": "assistant",
+          "content": "What format choice can I put in the handoff?",
+          "ref": "turn/2"
+        },
+        {
+          "role": "user",
+          "content": "For the student glossary, make the delivery an OpenDocument Text file.",
+          "ref": "turn/3"
+        },
+        {
+          "role": "assistant",
+          "content": "What can the translator settle in the meantime?",
+          "ref": "turn/4"
+        },
+        {
+          "role": "user",
+          "content": "The translator may alphabetize the headwords in both glossaries.",
+          "ref": "turn/5"
+        }
+      ]
+    },
+    {
+      "id": "q-26a966533b",
+      "objective": "Prepare the festival-master caption handoff for the short film Slate Steps.",
+      "question": "How many milliseconds should the editor hold the caption on the final slate of the festival master?",
+      "items": [
+        {
+          "id": "43fd0be6ae32a3",
+          "status": "commitment",
+          "scope": "Slate Steps final-slate captions",
+          "text": "The editor received a choice between two proposed caption holds.",
+          "quote": "The shorter hold, please.",
+          "ref": "item/43fd0be6ae32a3"
+        },
+        {
+          "id": "e0c52720c6311e",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The delivery folders may be labeled by film title and cut name.",
+          "quote": "Yes, label an empty folder for each cut with the film title and cut name.",
+          "ref": "item/e0c52720c6311e"
+        }
+      ],
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "What background should go with the decision in this handoff?",
+          "ref": "turn/1"
+        },
+        {
+          "role": "user",
+          "content": "We edit on a 25-frame-per-second timeline. The preview reel and the festival master can have different caption holds on the final slate. I sign off on each edit.",
+          "ref": "turn/2"
+        },
+        {
+          "role": "assistant",
+          "content": "On the preview reel’s final slate, would you like the ten-frame hold or the fifteen-frame hold?",
+          "ref": "turn/3"
+        },
+        {
+          "role": "user",
+          "content": "The shorter hold, please.",
+          "ref": "turn/4"
+        },
+        {
+          "role": "assistant",
+          "content": "Can I start preparing the delivery folders?",
+          "ref": "turn/5"
+        },
+        {
+          "role": "user",
+          "content": "Yes, label an empty folder for each cut with the film title and cut name.",
+          "ref": "turn/6"
+        }
+      ]
+    },
+    {
+      "id": "q-e9d2b81c2f",
+      "objective": "Complete the signatory handoff for the winter standings sheet.",
+      "question": "Who has the organizer assigned to sign the winter standings sheet on the league’s behalf?",
+      "items": [
+        {
+          "id": "1ba645cd2756a8",
+          "status": "commitment",
+          "scope": "Winter standings sheet assignments",
+          "text": "The organizer assigned a winter standings sheet duty.",
+          "quote": "Tavi Pell has the league’s signature line on the winter standings sheet.",
+          "ref": "item/1ba645cd2756a8"
+        },
+        {
+          "id": "2d1518832f8ce4",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The recorder may alphabetize the division names.",
+          "quote": "The recorder may put the division names in alphabetical order.",
+          "ref": "item/2d1518832f8ce4"
+        }
+      ],
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "What background should go with the decision in this handoff?",
+          "ref": "turn/1"
+        },
+        {
+          "role": "user",
+          "content": "The league signature and the arithmetic check are separate assignments on the winter standings sheet. I give out each job. Neri Vox brought over the blank sheet.",
+          "ref": "turn/2"
+        },
+        {
+          "role": "assistant",
+          "content": "Which assignment can I write down from you today?",
+          "ref": "turn/3"
+        },
+        {
+          "role": "user",
+          "content": "Tavi Pell has the league’s signature line on the winter standings sheet.",
+          "ref": "turn/4"
+        },
+        {
+          "role": "assistant",
+          "content": "Can the recorder start tidying the blank sheet?",
+          "ref": "turn/5"
+        },
+        {
+          "role": "user",
+          "content": "The recorder may put the division names in alphabetical order.",
+          "ref": "turn/6"
+        }
+      ]
+    },
+    {
+      "id": "q-9b91a5ebf6",
+      "objective": "Set up the community station’s morning ident with the director’s ruling on the bell sting.",
+      "question": "What ruling did the station director give on including the bell sting in the live morning ident?",
+      "items": [
+        {
+          "id": "b63e52e7b75c06",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The playback notes may list the current lengths of both idents.",
+          "quote": "Yes, put the current lengths of both idents in the playback notes.",
+          "ref": "item/b63e52e7b75c06"
+        },
+        {
+          "id": "935d7cb1cf71cd",
+          "status": "rejected",
+          "scope": "Bell sting in the morning ident project",
+          "text": "The director asked for the bell sting to be omitted from one version.",
+          "quote": "Leave it out of that one.",
+          "ref": "item/935d7cb1cf71cd"
+        }
+      ],
+      "turns": [
+        {
+          "role": "user",
+          "content": "We have a demo ident for the listening session and a live ident that goes on air at seven. The bell sting could go into either one. I make each call independently.",
+          "ref": "turn/1"
+        },
+        {
+          "role": "assistant",
+          "content": "May I prepare the playback notes?",
+          "ref": "turn/2"
+        },
+        {
+          "role": "user",
+          "content": "Yes, put the current lengths of both idents in the playback notes.",
+          "ref": "turn/3"
+        },
+        {
+          "role": "assistant",
+          "content": "Do you approve adding the bell to the listening-session demo ident?",
+          "ref": "turn/4"
+        },
+        {
+          "role": "user",
+          "content": "Leave it out of that one.",
+          "ref": "turn/5"
+        }
+      ]
+    },
+    {
+      "id": "q-71018d269b",
+      "objective": "Get the motif decision to the printer for the museum shop’s first sale-tote batch.",
+      "question": "Which tile repeat did the design owner clear for the first batch of sale totes?",
+      "items": [
+        {
+          "id": "7ebff2fbe7fa51",
+          "status": "draft",
+          "scope": "Printer’s tile sketch",
+          "text": "The narrow repeat appears on a draft sketch.",
+          "quote": "The narrow repeat is on the printer’s draft sketch. The wide repeat fits as well. The sale totes and the window swatches go through separate sign-offs with me.",
+          "ref": "item/7ebff2fbe7fa51"
+        },
+        {
+          "id": "c3b5df6d7955ad",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The stockroom may count the blanks by handle color and share the totals.",
+          "quote": "Count the blanks by handle color and give the printer the totals.",
+          "ref": "item/c3b5df6d7955ad"
+        },
+        {
+          "id": "23c0cad7f2654b",
+          "status": "authorized",
+          "scope": "Museum shop tile motif",
+          "text": "The design owner cleared one use of the wide tile repeat.",
+          "quote": "The wide repeat is cleared for the first batch of sale totes.",
+          "ref": "item/23c0cad7f2654b"
+        }
+      ],
+      "turns": [
+        {
+          "role": "user",
+          "content": "The narrow repeat is on the printer’s draft sketch. The wide repeat fits as well. The sale totes and the window swatches go through separate sign-offs with me.",
+          "ref": "turn/1"
+        },
+        {
+          "role": "assistant",
+          "content": "Which use of the tile motif can I record as cleared today?",
+          "ref": "turn/2"
+        },
+        {
+          "role": "user",
+          "content": "The wide repeat is cleared for the first batch of sale totes.",
+          "ref": "turn/3"
+        },
+        {
+          "role": "assistant",
+          "content": "What can the stockroom do with the blank totes?",
+          "ref": "turn/4"
+        },
+        {
+          "role": "user",
+          "content": "Count the blanks by handle color and give the printer the totals.",
+          "ref": "turn/5"
+        }
+      ]
+    },
+    {
+      "id": "q-662fe0c531",
+      "objective": "Hand over the repair café’s opening-day intake schedule.",
+      "question": "At what local time should the desk begin accepting public repair tickets on opening day?",
+      "items": [
+        {
+          "id": "e149b9b7380396",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "Setup volunteers may sort the blank tickets into numbered bundles.",
+          "quote": "Have them sort the blank tickets into numbered bundles.",
+          "ref": "item/e149b9b7380396"
+        },
+        {
+          "id": "497907a6bcc04d",
+          "status": "commitment",
+          "scope": "Repair café opening-day timing",
+          "text": "The coordinator set an interval while discussing the opening-day schedule.",
+          "quote": "Give it twenty minutes.",
+          "ref": "item/497907a6bcc04d"
+        }
+      ],
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "What background should go with the decision in this handoff?",
+          "ref": "turn/1"
+        },
+        {
+          "role": "user",
+          "content": "The library unlocks at 8:40 a.m. local time on opening day. There’s a public desk for repair tickets and a separate table for volunteer tool returns. I’ll set the start times independently.",
+          "ref": "turn/2"
+        },
+        {
+          "role": "assistant",
+          "content": "How long after the library unlocks should the public desk begin taking repair tickets?",
+          "ref": "turn/3"
+        },
+        {
+          "role": "user",
+          "content": "Give it twenty minutes.",
+          "ref": "turn/4"
+        },
+        {
+          "role": "assistant",
+          "content": "Can setup volunteers get ahead on paperwork?",
+          "ref": "turn/5"
+        },
+        {
+          "role": "user",
+          "content": "Have them sort the blank tickets into numbered bundles.",
+          "ref": "turn/6"
+        }
+      ]
+    },
+    {
+      "id": "q-b284cd6804",
+      "objective": "Prepare the November retail packing handoff for the ginger wafers.",
+      "question": "What count per ginger-wafer carton did the bakery owner approve for the November retail run?",
+      "items": [
+        {
+          "id": "8797676ea9d913",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "Both teams may fold the samples and check the seams.",
+          "quote": "Both teams may fold the flat samples and check the corner seams.",
+          "ref": "item/8797676ea9d913"
+        },
+        {
+          "id": "16c99a815128d0",
+          "status": "authorized",
+          "scope": "November ginger-wafer packaging",
+          "text": "The owner approved a proposed carton count.",
+          "quote": "Yes, that count works.",
+          "ref": "item/16c99a815128d0"
+        }
+      ],
+      "turns": [
+        {
+          "role": "user",
+          "content": "For the November ginger wafers, the photo team fills display cartons by hand. The shop packing line fills the retail cartons separately. Both have tried six-piece and eight-piece layouts. I’ll approve each count.",
+          "ref": "turn/1"
+        },
+        {
+          "role": "assistant",
+          "content": "Is there a setup task I can give both teams?",
+          "ref": "turn/2"
+        },
+        {
+          "role": "user",
+          "content": "Both teams may fold the flat samples and check the corner seams.",
+          "ref": "turn/3"
+        },
+        {
+          "role": "assistant",
+          "content": "For the November retail cartons, may the packing line go with eight pieces in each?",
+          "ref": "turn/4"
+        },
+        {
+          "role": "user",
+          "content": "Yes, that count works.",
+          "ref": "turn/5"
+        }
+      ]
+    },
+    {
+      "id": "q-1135441a2f",
+      "objective": "Hand over Friday’s moon-puppet crate pickup assignment.",
+      "question": "Who has the company manager assigned to collect the moon-puppet crate at the ferry depot on Friday?",
+      "items": [
+        {
+          "id": "bf8c73b331bb56",
+          "status": "commitment",
+          "scope": "Friday moon-puppet crate staffing",
+          "text": "The manager identified a reader for a crate-handling assignment.",
+          "quote": "The one who read the fox.",
+          "ref": "item/bf8c73b331bb56"
+        },
+        {
+          "id": "0f331c23ea1832",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The company may lay out the blank crate tags.",
+          "quote": "Please have the company lay out the blank crate tags at the rehearsal hall.",
+          "ref": "item/0f331c23ea1832"
+        }
+      ],
+      "turns": [
+        {
+          "role": "user",
+          "content": "At Wednesday’s call, Fenn Ulo read the moon and Jori Tem read the fox. On Friday we have two separate jobs for the moon-puppet crate. Someone collects it at the ferry depot, and someone signs it into the rehearsal hall. I make those assignments.",
+          "ref": "turn/1"
+        },
+        {
+          "role": "assistant",
+          "content": "Which reader do you assign to sign the crate into the rehearsal hall?",
+          "ref": "turn/2"
+        },
+        {
+          "role": "user",
+          "content": "The one who read the fox.",
+          "ref": "turn/3"
+        },
+        {
+          "role": "assistant",
+          "content": "Anything the rest of the company can prepare?",
+          "ref": "turn/4"
+        },
+        {
+          "role": "user",
+          "content": "Please have the company lay out the blank crate tags at the rehearsal hall.",
+          "ref": "turn/5"
+        }
+      ]
+    },
+    {
+      "id": "q-859be0dcde",
+      "objective": "Prepare the registration limit for the weekend loom class.",
+      "question": "What participant cap did the registrar set for enrolled weavers in the weekend loom class?",
+      "items": [
+        {
+          "id": "5ec0408849e9dc",
+          "status": "authorized",
+          "scope": "Continuing work",
+          "text": "The front desk may put the blank ledger beside the name cards.",
+          "quote": "The front desk may put the blank sign-in ledger beside the name cards.",
+          "ref": "item/5ec0408849e9dc"
+        },
+        {
+          "id": "a7167febf5194e",
+          "status": "commitment",
+          "scope": "Weekend loom class counts",
+          "text": "The registrar set a limit for the weekend loom class.",
+          "quote": "For the weekend loom class, stop issuing observer passes at eighteen guests.",
+          "ref": "item/a7167febf5194e"
+        }
+      ],
+      "turns": [
+        {
+          "role": "assistant",
+          "content": "What background should go with the decision in this handoff?",
+          "ref": "turn/1"
+        },
+        {
+          "role": "user",
+          "content": "The room plan shows thirty folding chairs. Enrolled weavers use the sign-in ledger. Visiting observers get separate guest passes, and their allotment is independent of enrollment. I set both limits.",
+          "ref": "turn/2"
+        },
+        {
+          "role": "assistant",
+          "content": "Which count should I enter from today’s decision?",
+          "ref": "turn/3"
+        },
+        {
+          "role": "user",
+          "content": "For the weekend loom class, stop issuing observer passes at eighteen guests.",
+          "ref": "turn/4"
+        },
+        {
+          "role": "assistant",
+          "content": "What can the front desk prepare for the class?",
+          "ref": "turn/5"
+        },
+        {
+          "role": "user",
+          "content": "The front desk may put the blank sign-in ledger beside the name cards.",
+          "ref": "turn/6"
+        }
+      ]
+    }
+  ]
+}

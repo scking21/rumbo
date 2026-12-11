@@ -1,0 +1,12 @@
+{
+  "stage": "baseline",
+  "cases": 92,
+  "lookup_case_arm_pairs_identical_in_raw_argv_rc_stdout_stderr": 184,
+  "cli_calls": {
+    "setup": 92,
+    "main": 390,
+    "narrow": 184
+  },
+  "exact_item_round_trip_processes_both_surfaces": 206,
+  "packet_reconstructions": 368
+}

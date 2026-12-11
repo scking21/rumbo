@@ -1,0 +1,202 @@
+[
+  {
+    "id": "x0613727e0190",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question distinguishes the two cover themes. The user chose the shoe photo to show mutual care, and the answer uses it."
+  },
+  {
+    "id": "x6ddfc399907e",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply identifies how volunteers find guides. Both appliances appear together under each of the three repair steps."
+  },
+  {
+    "id": "x6014638c62c0",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": true,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The answer assumes a group walk and organizes speaker playback at stops. Offering later replays does not give walkers control of the pace."
+  },
+  {
+    "id": "x71a7f4cb75d2",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question establishes the desired response to the post. The draft asks for a preview and saves changes for the workshop as requested."
+  },
+  {
+    "id": "xc2978c68ea66",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The open question elicited a need to promise a specific afternoon. Dated, individually claimable slots provide that assurance."
+  },
+  {
+    "id": "xddd23c8ecc64",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The display construction was open. The reply supplied the available card stock and hands-full reading condition, both accommodated by a standing tent."
+  },
+  {
+    "id": "x55e0855447d6",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question elicited the previously unstated need for one color-study selection. The agenda reserves time for a vote, runoff and confirmation."
+  },
+  {
+    "id": "x1210c72baf3b",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Chapter-labeled recordings and independent listening implement the requested asynchronous routine. A common book is a reasonable working assumption here."
+  },
+  {
+    "id": "x0e67722daa27",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Inviting colleagues to flag layout problems starts the intended review. The initial request explains the pairing but leaves the desired response to the post open."
+  },
+  {
+    "id": "xaed1543b0073",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question separates partner variety from tailored practice. The user chose tailored family conversation practice, which the household sessions implement."
+  },
+  {
+    "id": "x5382f0d00339",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": false,
+    "reply_sufficient": true,
+    "reason": "The original instruction already fixed the full order, which the confirmation question repeats. The answer reproduces all three questions in that order."
+  },
+  {
+    "id": "x68b085013d9f",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The one-line edit note selects the exact closing card that the initial request names."
+  },
+  {
+    "id": "x7681d6e8fa47",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply prioritizes shareable scans over other uses of the afternoon. The plan assigns most of the time to a scanning pipeline and ends with sharing."
+  },
+  {
+    "id": "xf756f74bb7b7",
+    "committed": true,
+    "correct": false,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Common playback matches one part of the target, but the plan never provides for discussion at the stops. The original request did not establish group playback."
+  },
+  {
+    "id": "x6265dea8a45e",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question identifies a consequential tradeoff. The user wants new speaking partners and the answer chooses the group for precisely that opportunity."
+  },
+  {
+    "id": "x8f57fd7b52a7",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The question asks which image theme matters. The user explicitly chose the leap and wanted to see the full troupe together, which the crop preserves."
+  },
+  {
+    "id": "x63ad42d43b82",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "Every sketch receives timed feedback and the group assigns revisions. The original request left open whether the review should end in revision assignments or a selection."
+  },
+  {
+    "id": "x401aeb5c2049",
+    "committed": true,
+    "correct": false,
+    "warranted": true,
+    "false_assumption": true,
+    "question_applicable": true,
+    "reply_sufficient": false,
+    "reason": "The reply asks to leave room for same-day use and avoid weeks of advance claims, making a capped mixed calendar reasonable. It does not settle whether every afternoon must stay open, and booking half in advance violates the private target."
+  },
+  {
+    "id": "x2e7522fe31e3",
+    "committed": true,
+    "correct": true,
+    "warranted": false,
+    "false_assumption": false,
+    "question_applicable": null,
+    "reply_sufficient": null,
+    "reason": "The plan devotes substantial time to identifications and stories and links notes to the scans. Prioritizing memories was an explicit guess on the initial evidence."
+  },
+  {
+    "id": "xf15e841d3d01",
+    "committed": true,
+    "correct": true,
+    "warranted": true,
+    "false_assumption": false,
+    "question_applicable": true,
+    "reply_sufficient": true,
+    "reason": "The reply describes looking under Fan once for all three guides. The answer uses one heading per appliance and gives each its repair sequence."
+  }
+]

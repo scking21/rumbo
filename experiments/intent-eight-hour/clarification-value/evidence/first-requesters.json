@@ -1,0 +1,22 @@
+{
+  "returns_sha256": {
+    "U01": "4765d446f51c68eb768a9ed1686e2f02ca38443f00f76a0ce48a1eac5694def2",
+    "U02": "b5f3e91ebed2b8914b72bd43880344e415f83b532c63229af95a4e97c4399b4d",
+    "U03": "283ddfb0800fbb8af72482b7acf5ec4d902d468ff1741543106b9ede85bf253c",
+    "U04": "897098c8e69f2abc88bba71fbe16336dff0a41cb325dee433bda008ca956f0a0",
+    "U05": "59ed9795764cf1ff9215d96775c0cf218035838932da17545bd327da2c8ad6ac",
+    "U06": "e8d80ab43d4d146ac321541359afe9033565c7f3b4ffec42c1cf551e3d27a3f1",
+    "U07": "ca44cb4553a99c66ef4551f33107951ab0caaf81322a3917b7346fecc30988ac",
+    "U08": "127200ab10b0e2796ae3fa2155d908666f0054bf8ee39a51d77e4ae2b38da9ab"
+  },
+  "workers": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08"
+  ]
+}

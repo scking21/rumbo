@@ -1,0 +1,3 @@
+# Secondary semantic baseline
+
+This secondary baseline was specified after launching the primary lexical evaluator and before reading any primary scores or reviewing any case. It reuses the frozen sentence encoder already pinned for ClariQ. Replace each TF-IDF cosine with cosine between unit-length all-MiniLM-L6-v2 sentence embeddings. Reuse the identical options, formulas, conditions, tie rule and primary case manifest. Score all methods; compare the full and title-only conditions descriptively. The original primary test and pairing remain as registered. This addition checks sensitivity to lexical matching using an encoder that handles paraphrases. Its pretraining corpus may have included relevant public material.

@@ -1,0 +1,817 @@
+{
+  "repeated_labeled_wordings": {
+    "260": 2
+  },
+  "support_test": {
+    "1": 8,
+    "2": 31,
+    "3": 18,
+    "4": 4
+  },
+  "input_test_gold_sha256": "792fb25a3f258e96b6957490faae13dc2ab9926a0d23345b12ab4b925eb02b58",
+  "forecasts_sha256": "8140bcb0ed814de7ca08e408a17253a1625c0fc1db7bd1da4780616eb0660105",
+  "reader_sha256": "0af08308bc4c7ec601d43f33c41f0135b778f7422c7cfcebaa84d7272cdd1427",
+  "scores": {
+    "all": {
+      "prevalence": {
+        "n": 61,
+        "rps": 0.1421499821695845,
+        "exact": 31,
+        "mae": 0.5573770491803278,
+        "weighted_f1": 0.3424803991446899,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            31,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 22,
+            "high_need": 22,
+            "low_need": 39
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 4,
+            "high_need": 4,
+            "low_need": 57
+          }
+        }
+      },
+      "lexical": {
+        "n": 61,
+        "rps": 0.13926985991648985,
+        "exact": 32,
+        "mae": 0.6229508196721312,
+        "weighted_f1": 0.5044667373514939,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            1,
+            3,
+            4,
+            0
+          ],
+          [
+            0,
+            23,
+            6,
+            2
+          ],
+          [
+            1,
+            8,
+            7,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            1
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 26,
+            "false_asks": 14,
+            "missed_high_need": 10,
+            "high_need": 22,
+            "low_need": 39
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 4,
+            "high_need": 4,
+            "low_need": 57
+          }
+        }
+      },
+      "semantic": {
+        "n": 61,
+        "rps": 0.13815502780481753,
+        "exact": 28,
+        "mae": 0.6229508196721312,
+        "weighted_f1": 0.41261582323592305,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            5,
+            3,
+            0
+          ],
+          [
+            0,
+            21,
+            10,
+            0
+          ],
+          [
+            0,
+            10,
+            7,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            0
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 25,
+            "false_asks": 14,
+            "missed_high_need": 11,
+            "high_need": 22,
+            "low_need": 39
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 4,
+            "high_need": 4,
+            "low_need": 57
+          }
+        }
+      },
+      "combined": {
+        "n": 61,
+        "rps": 0.13712485586685558,
+        "exact": 29,
+        "mae": 0.639344262295082,
+        "weighted_f1": 0.443318352156388,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            4,
+            4,
+            0
+          ],
+          [
+            0,
+            22,
+            8,
+            1
+          ],
+          [
+            1,
+            9,
+            6,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 29,
+            "false_asks": 15,
+            "missed_high_need": 8,
+            "high_need": 22,
+            "low_need": 39
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 4,
+            "high_need": 4,
+            "low_need": 57
+          }
+        }
+      },
+      "reader": {
+        "n": 61,
+        "rps": 0.1439114754098361,
+        "exact": 31,
+        "mae": 0.5409836065573771,
+        "weighted_f1": 0.5072209211553473,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            5,
+            3,
+            0,
+            0
+          ],
+          [
+            6,
+            18,
+            7,
+            0
+          ],
+          [
+            2,
+            10,
+            6,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 15,
+            "false_asks": 7,
+            "missed_high_need": 14,
+            "high_need": 22,
+            "low_need": 39
+          },
+          "4": {
+            "asks": 2,
+            "false_asks": 0,
+            "missed_high_need": 2,
+            "high_need": 4,
+            "low_need": 57
+          }
+        }
+      }
+    },
+    "seen_openers": {
+      "prevalence": {
+        "n": 52,
+        "rps": 0.14515780127799144,
+        "exact": 28,
+        "mae": 0.5384615384615384,
+        "weighted_f1": 0.37692307692307686,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            28,
+            0,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 17,
+            "high_need": 17,
+            "low_need": 35
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 4,
+            "high_need": 4,
+            "low_need": 48
+          }
+        }
+      },
+      "lexical": {
+        "n": 52,
+        "rps": 0.14505361844675127,
+        "exact": 25,
+        "mae": 0.6730769230769231,
+        "weighted_f1": 0.4636752136752137,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            1,
+            3,
+            3,
+            0
+          ],
+          [
+            0,
+            20,
+            6,
+            2
+          ],
+          [
+            1,
+            7,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            1
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 24,
+            "false_asks": 14,
+            "missed_high_need": 7,
+            "high_need": 17,
+            "low_need": 35
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 4,
+            "high_need": 4,
+            "low_need": 48
+          }
+        }
+      },
+      "semantic": {
+        "n": 52,
+        "rps": 0.1451064936343135,
+        "exact": 22,
+        "mae": 0.6730769230769231,
+        "weighted_f1": 0.38002481389578163,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            4,
+            3,
+            0
+          ],
+          [
+            0,
+            19,
+            9,
+            0
+          ],
+          [
+            0,
+            9,
+            3,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            0
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 21,
+            "false_asks": 14,
+            "missed_high_need": 10,
+            "high_need": 17,
+            "low_need": 35
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 4,
+            "high_need": 4,
+            "low_need": 48
+          }
+        }
+      },
+      "combined": {
+        "n": 52,
+        "rps": 0.14529627124578576,
+        "exact": 22,
+        "mae": 0.7115384615384616,
+        "weighted_f1": 0.4005192644877039,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            3,
+            4,
+            0
+          ],
+          [
+            0,
+            19,
+            8,
+            1
+          ],
+          [
+            1,
+            8,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 25,
+            "false_asks": 15,
+            "missed_high_need": 7,
+            "high_need": 17,
+            "low_need": 35
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 4,
+            "high_need": 4,
+            "low_need": 48
+          }
+        }
+      },
+      "reader": {
+        "n": 52,
+        "rps": 0.15240512820512822,
+        "exact": 24,
+        "mae": 0.5961538461538461,
+        "weighted_f1": 0.45688356901171545,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            4,
+            3,
+            0,
+            0
+          ],
+          [
+            5,
+            16,
+            7,
+            0
+          ],
+          [
+            2,
+            9,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 12,
+            "false_asks": 7,
+            "missed_high_need": 12,
+            "high_need": 17,
+            "low_need": 35
+          },
+          "4": {
+            "asks": 2,
+            "false_asks": 0,
+            "missed_high_need": 2,
+            "high_need": 4,
+            "low_need": 48
+          }
+        }
+      }
+    },
+    "unseen_openers": {
+      "prevalence": {
+        "n": 9,
+        "rps": 0.1247714717654558,
+        "exact": 3,
+        "mae": 0.6666666666666666,
+        "weighted_f1": 0.16666666666666666,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 5,
+            "high_need": 5,
+            "low_need": 4
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 0,
+            "high_need": 0,
+            "low_need": 9
+          }
+        }
+      },
+      "lexical": {
+        "n": 9,
+        "rps": 0.1058525884083126,
+        "exact": 7,
+        "mae": 0.3333333333333333,
+        "weighted_f1": 0.7301587301587301,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 2,
+            "false_asks": 0,
+            "missed_high_need": 3,
+            "high_need": 5,
+            "low_need": 4
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 0,
+            "high_need": 0,
+            "low_need": 9
+          }
+        }
+      },
+      "semantic": {
+        "n": 9,
+        "rps": 0.09799100301217395,
+        "exact": 6,
+        "mae": 0.3333333333333333,
+        "weighted_f1": 0.6349206349206349,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 4,
+            "false_asks": 0,
+            "missed_high_need": 1,
+            "high_need": 5,
+            "low_need": 4
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 0,
+            "high_need": 0,
+            "low_need": 9
+          }
+        }
+      },
+      "combined": {
+        "n": 9,
+        "rps": 0.08991223367748113,
+        "exact": 7,
+        "mae": 0.2222222222222222,
+        "weighted_f1": 0.7438271604938271,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 4,
+            "false_asks": 0,
+            "missed_high_need": 1,
+            "high_need": 5,
+            "low_need": 4
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 0,
+            "high_need": 0,
+            "low_need": 9
+          }
+        }
+      },
+      "reader": {
+        "n": 9,
+        "rps": 0.09483703703703704,
+        "exact": 7,
+        "mae": 0.2222222222222222,
+        "weighted_f1": 0.7901234567901234,
+        "confusion_rows_gold_columns_forecast": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "actions": {
+          "3": {
+            "asks": 3,
+            "false_asks": 0,
+            "missed_high_need": 2,
+            "high_need": 5,
+            "low_need": 4
+          },
+          "4": {
+            "asks": 0,
+            "false_asks": 0,
+            "missed_high_need": 0,
+            "high_need": 0,
+            "low_need": 9
+          }
+        }
+      }
+    }
+  },
+  "combined_minus_lexical": {
+    "all": {
+      "n": 61,
+      "mean": -0.0021450040496342753,
+      "paired_bootstrap_95": [
+        -0.010052189086387506,
+        0.005832142006816681
+      ]
+    },
+    "seen_openers": {
+      "n": 52,
+      "mean": 0.0002426527990344655,
+      "paired_bootstrap_95": [
+        -0.008786327983401298,
+        0.009469092069823768
+      ]
+    },
+    "unseen_openers": {
+      "n": 9,
+      "mean": -0.015940354730831444,
+      "paired_bootstrap_95": [
+        -0.023378650401953253,
+        -0.008011609052435996
+      ]
+    }
+  },
+  "fixed_policies": {
+    "3": {
+      "always_ask": {
+        "asks": 61,
+        "false_asks": 39,
+        "missed_high_need": 0,
+        "high_need": 22,
+        "low_need": 39
+      },
+      "never_ask": {
+        "asks": 0,
+        "false_asks": 0,
+        "missed_high_need": 22,
+        "high_need": 22,
+        "low_need": 39
+      }
+    },
+    "4": {
+      "always_ask": {
+        "asks": 61,
+        "false_asks": 57,
+        "missed_high_need": 0,
+        "high_need": 4,
+        "low_need": 57
+      },
+      "never_ask": {
+        "asks": 0,
+        "false_asks": 0,
+        "missed_high_need": 4,
+        "high_need": 4,
+        "low_need": 57
+      }
+    }
+  }
+}

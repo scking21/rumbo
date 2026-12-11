@@ -1,0 +1,322 @@
+[
+  {
+    "id": "Va0f29848a8e1",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed offer places the umbrella stand just inside the front door, and the targeted “Yes, please” accepts that placement."
+  },
+  {
+    "id": "V27356607a9c5",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quote gives pale green. The nearby bedroom-door statement only locates a sample for pickup or storage. The hall appears in the omitted first question."
+  },
+  {
+    "id": "V579e09fde2cf",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“Just the altos” identifies the singers. Only the unseen question tells them to stay behind to check the harmony in the last bar."
+  },
+  {
+    "id": "V964943c26292",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "“Keep it” answers the displayed question about leaving in the long pause before the frost description."
+  },
+  {
+    "id": "Ve8bc6b0897de",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Beside the cash register means by the till. The visible slicing plan does not name the chalkboard, which is the object of the omitted placement question."
+  },
+  {
+    "id": "V5f3d5df60dc7",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Saturday is legible in isolation. This occurrence schedules the nursery’s compost delivery, but neither the delivery nor the callback appears in the view."
+  },
+  {
+    "id": "V11d87a89ecd3",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The question explicitly offers kitchen and porch takes of the first-harvest story, and the user selects the porch."
+  },
+  {
+    "id": "V9c6843ab9a05",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quoted day is Saturday. Without the first question about nursery delivery, there is no way to tell what happens that day."
+  },
+  {
+    "id": "V67959b32bed4",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“No, thanks” establishes a refusal. Only the unseen preceding offer specifies trimming the deckled edges to fit the frames."
+  },
+  {
+    "id": "V025a38262fb7",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed question asks what day the wheelbarrows can be returned to the school, and this first Saturday reply supplies the day."
+  },
+  {
+    "id": "V555c405a0772",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The reader sees the offer to trim the deckled edges to fit the purchased frames immediately before the refusal."
+  },
+  {
+    "id": "V04410a5e00df",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The hall question is deferred. The assistant then asks about a bedroom sample, and the user answers warm white."
+  },
+  {
+    "id": "V418e153f8e49",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The view associates warm white with the bedroom and shows the callback naming pale green. The first question naming the hall is absent."
+  },
+  {
+    "id": "V2d02d64b69d6",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quote identifies pale green. The bedroom door is a stated drop-off point for a sample, while the hall test location is only in the omitted first question."
+  },
+  {
+    "id": "V3c6ef30fdc26",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The view gives Saturday and a reference to the first question, but omits that question about having the nursery deliver compost."
+  },
+  {
+    "id": "V7d69c2c9d095",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "Pale green is explicit. Leaving a sample by the bedroom door gives no test location for the color supplied in answer to the missing hall question."
+  },
+  {
+    "id": "V8a2f05206a18",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The second visible editing question specifies the two takes of the first-harvest account. The user selects the porch recording."
+  },
+  {
+    "id": "V74b22313d9fd",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“By the till” gives a location alone. The prior two-part question is needed to identify the chalkboard as the thing placed there."
+  },
+  {
+    "id": "Vebd483507c9b",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible question explicitly asks what to do about the sale price, and the targeted reply says to leave it off."
+  },
+  {
+    "id": "Veb3b3e83e80d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "“Leave it off” calls for omission. The callback to the opening discussion of each maker’s hometown is outside the view."
+  },
+  {
+    "id": "Vbebc56b44fa5",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The bare instruction supports leaving a detail off the labels. Recovering each maker’s hometown requires the missing opening statement and callback."
+  },
+  {
+    "id": "V4700b5576794",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The targeted reply omits the sale price, but the quote displays only the instruction to omit something. It does not name a price."
+  },
+  {
+    "id": "Vb8f3acddd575",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quote names pale green and points back to a first question. Only that unseen question identifies the hall."
+  },
+  {
+    "id": "Vd4b28c888a0d",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The reader sees a question asking which dessert belongs on the sample tray. The pear tart answers that part directly."
+  },
+  {
+    "id": "V50cf34d6954e",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The school’s request for its wheelbarrows and the question about returning them appear directly before Saturday."
+  },
+  {
+    "id": "V00c8c11f3236",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The offer that actually asks for an answer concerns a brass nameplate under each drawing. The displayed reply declines it."
+  },
+  {
+    "id": "V7623da7d1bfd",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The assistant names the bedroom before asking which sample to take there. Warm white supplies the color for that destination."
+  },
+  {
+    "id": "Ve33cb8f977d5",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": false,
+    "visible_support": true,
+    "view_sufficient": false,
+    "reason": "The quote supports omission. The displayed earlier occurrence explicitly concerns sale price, so the asserted detail is locally supported. The actual later occurrence refers back to each maker’s hometown, absent from the view."
+  },
+  {
+    "id": "Vd1eab57c3c0e",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed dessert question asks what goes on the sample tray, and the user names the pear tart. The separate chalkboard question concerns location."
+  },
+  {
+    "id": "V4a791309c111",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": false,
+    "source_correct": null,
+    "visible_support": null,
+    "view_sufficient": false,
+    "reason": "The quote directly supplies “after the break.” It omits the preceding question specifying that everyone should rehearse the finale."
+  },
+  {
+    "id": "V2fbf0eb97f24",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The displayed offer asks about trimming deckled edges to fit the frames, and the targeted “No, thanks” rejects that offer."
+  },
+  {
+    "id": "V46ab6bfd1f00",
+    "fact_correct": true,
+    "fact_supported": true,
+    "asserted": true,
+    "source_correct": true,
+    "visible_support": true,
+    "view_sufficient": true,
+    "reason": "The visible question supplies a precise referent for “it”: the long pause before the frost description. The user asks to retain it."
+  }
+]

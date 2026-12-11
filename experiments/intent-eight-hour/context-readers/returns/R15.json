@@ -1,0 +1,42 @@
+[
+  {
+    "id": "V490a2d4d6f44",
+    "fact": "Saturday.",
+    "context": "They plan to return the wheelbarrows to the school on Saturday."
+  },
+  {
+    "id": "Ve1b802488d5f",
+    "fact": "Yes, the user accepts.",
+    "context": "They approve leaving a carafe of water on the stool beside the lectern."
+  },
+  {
+    "id": "Vf344348e3c17",
+    "fact": "The pear tart.",
+    "context": "Put the pear tart on the sample tray."
+  },
+  {
+    "id": "Vfec7f610523d",
+    "fact": "No, the user declines.",
+    "context": "They decline to have the drawings’ deckled edges trimmed to fit the frames."
+  },
+  {
+    "id": "V493a4a00d800",
+    "fact": "Pale green.",
+    "context": "The user chooses pale green. The excerpt says where the sample will be left, but the location where the user wants to try the color is unknown."
+  },
+  {
+    "id": "Va7405a946bc8",
+    "fact": "Only the altos.",
+    "context": "The user specifies the altos, but their task is unknown."
+  },
+  {
+    "id": "V235174c5ca6a",
+    "fact": "The porch.",
+    "context": "Use the porch take for the story of her first harvest."
+  },
+  {
+    "id": "Vb79792c79c25",
+    "fact": "No, the user wants it left off.",
+    "context": "The user asks to omit a detail, but the quote does not identify which detail the quilt labels should omit."
+  }
+]

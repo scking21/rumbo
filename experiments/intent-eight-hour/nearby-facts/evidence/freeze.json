@@ -1,0 +1,21 @@
+{
+  "manifest_sha256": "ddfca886657113319f4e215f88c2991877bab82b5b6dff227020de98a87a4210",
+  "protocol_sha256": "27e767b2501d9e4bb681d1761bcc02341f6134452511c4721bf3b94edcaa4a24",
+  "preparation_sha256": "f2517714c8628176e8059e0525c3528162b4cdfd144e3fb001f41c70ac83e4cd",
+  "counts": {
+    "roots": 1000,
+    "clean_eligible": 993,
+    "without_authored_candidate": 213,
+    "variant_status": {
+      "eligible": 2533,
+      "over_512": 22,
+      "no_eligible_control": 5
+    },
+    "donor_sentence_pool_size": 1963,
+    "primary_eligible": 778,
+    "primary_earlier_id": 14,
+    "primary_earlier_paragraph": 148,
+    "earlier_id_paragraph_manifest_sha256": "461b944eedfb2bd2953227366a55fa5f4d8356e881730edc74d25a917967f4e2"
+  },
+  "utc": "2026-12-02T11:15:38.575+00:00"
+}

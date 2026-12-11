@@ -1,0 +1,9 @@
+{
+  "stage": "before-authoring",
+  "remote_head": "e2e9ec7ea7d1e5b2fd64408ba03c3711b6a46f92",
+  "verified_utc": "2026-12-02T11:58:35.099616+00:00",
+  "sha256": {
+    "experiments/intent-eight-hour/clarification-value/PROTOCOL.md": "6652e27ec2c90ad1505f788ca8e68d758ae58ebec702db87051957fb86206119",
+    "experiments/intent-eight-hour/clarification-value/prompts.json": "76cbad1b5fe793d600a3f17618f0d6ad618b6059c27878b5d653e012d145f87a"
+  }
+}

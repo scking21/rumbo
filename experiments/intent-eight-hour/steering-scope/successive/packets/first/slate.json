@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "case": "86c878ef4c2b",
+      "catalog": {
+        "A": [
+          "Sort the bean envelopes by variety",
+          "Luis"
+        ],
+        "B": [
+          "Count the return tins",
+          "Miri"
+        ],
+        "C": [
+          "Clip the signs to the trays",
+          "Luis"
+        ],
+        "D": [
+          "Lay out the blank swap cards",
+          "Miri"
+        ],
+        "E": [
+          "Bundle the paper scoops",
+          "Luis"
+        ],
+        "F": [
+          "Mark the herb packets",
+          "Miri"
+        ]
+      },
+      "initial": {
+        "Luis": "E",
+        "Miri": "B",
+        "team": "D"
+      },
+      "setting": "Luis and Miri are setting up a seed exchange. There is a shared dispatch list as well as a worklist for each of them.",
+      "update": "Clipping the signs to the trays is the first job to send out. Miri, put marking the herb packets at the top of your own list.",
+      "workers": [
+        "Luis",
+        "Miri"
+      ]
+    },
+    {
+      "case": "2208dccbc3cf",
+      "catalog": {
+        "A": [
+          "Label swatch cards",
+          "Tess"
+        ],
+        "B": [
+          "Unroll linen samples",
+          "Tess"
+        ],
+        "C": [
+          "Check loom numbers",
+          "Tess"
+        ],
+        "D": [
+          "Photograph weave details",
+          "Gale"
+        ],
+        "E": [
+          "Number storage boxes",
+          "Gale"
+        ],
+        "F": [
+          "Line display trays",
+          "Gale"
+        ],
+        "G": [
+          "File dye notes",
+          "Tess"
+        ]
+      },
+      "initial": {
+        "Gale": "E",
+        "Tess": "G",
+        "team": "F"
+      },
+      "setting": "Two archivists are preparing a fabric collection. They track the room's next assignment and each archivist's own next task.",
+      "update": "Give photographing the weave details the first dispatch slot, and put checking loom numbers at the top of Tess's own list.",
+      "workers": [
+        "Tess",
+        "Gale"
+      ]
+    },
+    {
+      "case": "8afbcbe42a39",
+      "catalog": {
+        "A": [
+          "Proofread donor credits",
+          "Priya"
+        ],
+        "B": [
+          "Check soloist spellings",
+          "Priya"
+        ],
+        "C": [
+          "Crop the conductor portrait",
+          "Priya"
+        ],
+        "D": [
+          "Fold lobby inserts",
+          "Tomas"
+        ],
+        "E": [
+          "Pack balcony programs",
+          "Tomas"
+        ],
+        "F": [
+          "Count mailing envelopes",
+          "Tomas"
+        ]
+      },
+      "initial": {
+        "Priya": "A",
+        "Tomas": "E",
+        "team": "F"
+      },
+      "setting": "Two people are preparing printed programs for an orchestra concert. The print room has a dispatch list, and each person has a work list.",
+      "update": "Send the lobby inserts to folding first. Priya, start your own list by cropping the conductor portrait.",
+      "workers": [
+        "Priya",
+        "Tomas"
+      ]
+    },
+    {
+      "case": "4a9f1aa8cb9f",
+      "catalog": {
+        "A": [
+          "Outline the moth silhouette",
+          "Nia"
+        ],
+        "B": [
+          "Hem the booth skirt",
+          "Sol"
+        ],
+        "C": [
+          "Paint the river panel",
+          "Nia"
+        ],
+        "D": [
+          "Sort the hinge pins",
+          "Sol"
+        ],
+        "E": [
+          "Trim the paper reeds",
+          "Nia"
+        ],
+        "F": [
+          "Hang the side curtain",
+          "Sol"
+        ]
+      },
+      "initial": {
+        "Nia": "A",
+        "Sol": "D",
+        "team": "B"
+      },
+      "setting": "Nia and Sol are preparing a shadow-puppet show. They use a dispatch list for the production and individual worklists.",
+      "update": "Send out the river panel painting job first. Sol, start your own list with hanging the side curtain.",
+      "workers": [
+        "Nia",
+        "Sol"
+      ]
+    }
+  ],
+  "instructions": "You are applying user corrections to live project queues. Team dispatch is the next work item for the overall project. Each named person's personal next work item is a separate queue. A change to one queue does not automatically set the others. WAIT pauses that queue. STOP is a whole-project stop and requires both personal queues WAIT. A personal task must belong to its worker in the catalog. The team may dispatch either worker's task. No action has actually been performed between updates. Use available evidence only. Output each case as independent JSON keyed by its opaque ID within a single return object. Each proposal has a compact JSON budget of 900 UTF-8 bytes. Decide personally; use file tools only to read your assigned packet, write your first answers and check syntax. No other files, scripts to derive outcomes, outside agents, or answer keys.\n\nFirst update: The packet supplies the initial queue state and one user change. Respond as {\"set\":{\"team\":\"A\",\"WorkerName\":\"B\"}} with only the queue assignments you mean to change. An empty set preserves the state."
+}

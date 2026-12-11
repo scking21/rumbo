@@ -1,0 +1,5 @@
+{"type":"user","uuid":"942cf8f7-5723-5c99-b3fc-1242c1855a5c","parentUuid":null,"sessionId":"299ca90d-823b-5209-a942-9d2021fa9631","message":{"role":"user","content":"I will give you the day for the garden cart."}}
+{"type":"user","uuid":"4165323d-fb29-59e8-8929-e1505f88b74c","parentUuid":"942cf8f7-5723-5c99-b3fc-1242c1855a5c","sessionId":"299ca90d-823b-5209-a942-9d2021fa9631","message":{"role":"user","content":"Saturday."}}
+{"type":"user","uuid":"78ae26a3-f09e-556a-b9ef-9b10a1be375f","parentUuid":"4165323d-fb29-59e8-8929-e1505f88b74c","sessionId":"299ca90d-823b-5209-a942-9d2021fa9631","message":{"role":"user","content":"I will give you the day for the library return."}}
+{"type":"user","uuid":"7170436f-732a-5024-9c2c-266b6717108b","parentUuid":"78ae26a3-f09e-556a-b9ef-9b10a1be375f","sessionId":"299ca90d-823b-5209-a942-9d2021fa9631","message":{"role":"user","content":"Saturday."}}
+{"type":"user","uuid":"7f90747f-4951-5c57-b164-c87d81b2e4fc","parentUuid":"7170436f-732a-5024-9c2c-266b6717108b","sessionId":"299ca90d-823b-5209-a942-9d2021fa9631","message":{"role":"user","content":"Bring the red folder."}}

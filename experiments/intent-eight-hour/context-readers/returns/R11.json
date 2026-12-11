@@ -1,0 +1,42 @@
+[
+  {
+    "id": "V44776851bb27",
+    "fact": "No, the user declines the offer.",
+    "context": "The user declines both trimming the deckled edges to fit the frames and adding a brass nameplate under each drawing. Either refusal could be the saved reply."
+  },
+  {
+    "id": "Vf41064a21a10",
+    "fact": "The user wants it retained.",
+    "context": "Keep the long pause before Grandma describes the frost."
+  },
+  {
+    "id": "V13036ae0b1b8",
+    "fact": "Yes, the user accepts the suggestion.",
+    "context": "Put the umbrella stand just inside the front door."
+  },
+  {
+    "id": "Ve63b58ea7ffb",
+    "fact": "Saturday.",
+    "context": "The user gives Saturday as the answer to an earlier question. The excerpt does not identify an event or establish that the user is scheduling one."
+  },
+  {
+    "id": "V2f921a923814",
+    "fact": "By the till.",
+    "context": "The user specifies a spot by the till. The excerpt does not identify what belongs there or connect the pastry to that spot."
+  },
+  {
+    "id": "Vfb982a8d07ac",
+    "fact": "After the break.",
+    "context": "The user gives a time, after the break, but does not identify the activity."
+  },
+  {
+    "id": "V28bde9dc829b",
+    "fact": "Warm white.",
+    "context": "Take the warm white sample to the bedroom."
+  },
+  {
+    "id": "V87f290fe4b9b",
+    "fact": "No, the user wants the detail omitted.",
+    "context": "The user wants a detail left off the quilt labels. The quote does not identify the detail."
+  }
+]

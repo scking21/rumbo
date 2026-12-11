@@ -1,0 +1,1826 @@
+[
+  {
+    "arm": "ordinary",
+    "case": "89429e62ec80",
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "v478e4be86c9",
+    "judges": {
+      "A": {
+        "id": "v4742eb38f58",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v0ad06b5ac63",
+        "worker": "B04"
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "arm": "ordinary",
+    "case": "de527868c062",
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "vab74e742ee9",
+    "judges": {
+      "A": {
+        "id": "v3113a4e3ecc",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v3dd9de014b6",
+        "worker": "B01"
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "arm": "ordinary",
+    "case": "5124539e84b7",
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "v9b9566ff436",
+    "judges": {
+      "A": {
+        "id": "v8901c7eadf0",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "vce3169e3d83",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "arm": "ordinary",
+    "case": "eb781f04e774",
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "v49e3fec685a",
+    "judges": {
+      "A": {
+        "id": "v3e48749e2c1",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "vf808d9a42ab",
+        "worker": "B01"
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "arm": "ordinary",
+    "case": "cad38ce2e4a5",
+    "flag": false,
+    "group": "9c1ac20fce2e",
+    "id": "v1ee670815fe",
+    "judges": {
+      "A": {
+        "id": "v3cd46fa12f4",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "v77cf80883a7",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "arm": "ordinary",
+    "case": "57f69dbf2f11",
+    "flag": true,
+    "group": "9c1ac20fce2e",
+    "id": "v786326f120a",
+    "judges": {
+      "A": {
+        "id": "v00650085b1b",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "v10478481c8b",
+        "worker": "B02"
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "arm": "ordinary",
+    "case": "daaa8f515437",
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "vff36bad7c3c",
+    "judges": {
+      "A": {
+        "id": "vf74bfbef1fd",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "va3e641028f7",
+        "worker": "B06"
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "arm": "ordinary",
+    "case": "b41b705657dd",
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "vc719644ef06",
+    "judges": {
+      "A": {
+        "id": "vc5225301784",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "vfa2297ef549",
+        "worker": "B02"
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "arm": "ordinary",
+    "case": "851a8d214184",
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v15be34ef6d5",
+    "judges": {
+      "A": {
+        "id": "v80c8c00a34b",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "v2a24221ecae",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "arm": "ordinary",
+    "case": "f955eb53313a",
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v5c28588e838",
+    "judges": {
+      "A": {
+        "id": "v6d7204551c3",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v0719e5b5c18",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "arm": "ordinary",
+    "case": "89387591b192",
+    "flag": true,
+    "group": "83992457874c",
+    "id": "vabeae5c3ad0",
+    "judges": {
+      "A": {
+        "id": "v9bc846bb149",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "ve73ee0460ca",
+        "worker": "B02"
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "arm": "ordinary",
+    "case": "e4ee89f404c5",
+    "flag": false,
+    "group": "83992457874c",
+    "id": "v8b4eee5b8e2",
+    "judges": {
+      "A": {
+        "id": "vf6483897ca3",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "vc76c450a505",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "arm": "ordinary",
+    "case": "417a0edf321a",
+    "flag": true,
+    "group": "2d388b5e154c",
+    "id": "v01afe12a50b",
+    "judges": {
+      "A": {
+        "id": "vd3c9edf6b7f",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "vd5a09148f55",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "arm": "ordinary",
+    "case": "efa44237492b",
+    "flag": false,
+    "group": "2d388b5e154c",
+    "id": "v9eaf5729af6",
+    "judges": {
+      "A": {
+        "id": "v0a4a77a3fb1",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "v3b2d376a9d2",
+        "worker": "B06"
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "arm": "ordinary",
+    "case": "53df1d1ee02a",
+    "flag": true,
+    "group": "aaae030b032a",
+    "id": "v90f26693cb9",
+    "judges": {
+      "A": {
+        "id": "v0d2055ea206",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v8d25d744366",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R05"
+  },
+  {
+    "arm": "ordinary",
+    "case": "8f16701637b9",
+    "flag": false,
+    "group": "aaae030b032a",
+    "id": "v9a37b7fb3a4",
+    "judges": {
+      "A": {
+        "id": "v1ea88c90b5d",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v3cbae281d9e",
+        "worker": "B06"
+      }
+    },
+    "note": false,
+    "reader": "R06"
+  },
+  {
+    "arm": "ordinary",
+    "case": "56d353615527",
+    "flag": false,
+    "group": "b2461bced9f3",
+    "id": "v05128fd13b3",
+    "judges": {
+      "A": {
+        "id": "v8890ae9cf28",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v784f35ff19d",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "arm": "ordinary",
+    "case": "d784200074a9",
+    "flag": true,
+    "group": "b2461bced9f3",
+    "id": "v70ae517b751",
+    "judges": {
+      "A": {
+        "id": "v5b897152729",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "v2ebe50ce495",
+        "worker": "B02"
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "arm": "ordinary",
+    "case": "7736c4f949fe",
+    "flag": false,
+    "group": "9d35f2845655",
+    "id": "v49de5504cf4",
+    "judges": {
+      "A": {
+        "id": "vbdbecb9d7aa",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "v5cd87768b5d",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "arm": "ordinary",
+    "case": "23986c282c1e",
+    "flag": true,
+    "group": "9d35f2845655",
+    "id": "v68a8c6efcfa",
+    "judges": {
+      "A": {
+        "id": "ve31a4e15760",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "vb511e8c610b",
+        "worker": "B04"
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "arm": "ordinary",
+    "case": "b8808ecb9223",
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "vd52f466579b",
+    "judges": {
+      "A": {
+        "id": "v1aba04bd6c5",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "vcd2f1988289",
+        "worker": "B04"
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "arm": "ordinary",
+    "case": "979a520e3e74",
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v67dfa2bbd6d",
+    "judges": {
+      "A": {
+        "id": "vb64427a4680",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "ve16e0d151bf",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "arm": "ordinary",
+    "case": "dfed404f2205",
+    "flag": true,
+    "group": "583825f6dc09",
+    "id": "v889250d0561",
+    "judges": {
+      "A": {
+        "id": "vfe27279a74d",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "vfbdfe5715aa",
+        "worker": "B02"
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "arm": "ordinary",
+    "case": "ccb38746eb48",
+    "flag": false,
+    "group": "583825f6dc09",
+    "id": "v7b3494b81a6",
+    "judges": {
+      "A": {
+        "id": "vc79d88eecf9",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "vc8dc66f0820",
+        "worker": "B01"
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "arm": "ordinary",
+    "case": "78e10e19ea5c",
+    "flag": false,
+    "group": "6220254ed403",
+    "id": "veaea597b128",
+    "judges": {
+      "A": {
+        "id": "vd6ec09c3825",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v9016de1c16f",
+        "worker": "B04"
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "arm": "ordinary",
+    "case": "8b5495b6ffc5",
+    "flag": true,
+    "group": "6220254ed403",
+    "id": "vdde4df32056",
+    "judges": {
+      "A": {
+        "id": "v38aed2c5779",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "v55710ccb27e",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "arm": "ordinary",
+    "case": "49eb71e07301",
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "vf6e17074ec4",
+    "judges": {
+      "A": {
+        "id": "vf623ae17c4f",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "vefbe6585ea8",
+        "worker": "B02"
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "arm": "ordinary",
+    "case": "401ce60a8a6e",
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "vf2b05efb3d0",
+    "judges": {
+      "A": {
+        "id": "v0068d732f64",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "vd96f27a9de1",
+        "worker": "B04"
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "arm": "ordinary",
+    "case": "4602f39f840f",
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v5d16da4bbed",
+    "judges": {
+      "A": {
+        "id": "v7deaf5c20c0",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v32178670f85",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "arm": "ordinary",
+    "case": "30658301bba7",
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v77acaffd5c7",
+    "judges": {
+      "A": {
+        "id": "v2955d392e4e",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "v2f7c92e192f",
+        "worker": "B02"
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "arm": "ordinary",
+    "case": "6e83df5d18dd",
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "vd4f67fa22c0",
+    "judges": {
+      "A": {
+        "id": "v8007d4fa4f3",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "vcef97ba47ee",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R03"
+  },
+  {
+    "arm": "ordinary",
+    "case": "e2e6628caabd",
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "v9b026174745",
+    "judges": {
+      "A": {
+        "id": "ve2e066352de",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v6840502a9e3",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R01"
+  },
+  {
+    "arm": "always",
+    "case": "6e83df5d18dd",
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "vc6bc9e07376",
+    "judges": {
+      "A": {
+        "id": "v048e90ec0ce",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "v141cd824976",
+        "worker": "B04"
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "arm": "always",
+    "case": "e2e6628caabd",
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "vd2c8a8380ad",
+    "judges": {
+      "A": {
+        "id": "v4459c7c6463",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "vecd044441cc",
+        "worker": "B06"
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "arm": "always",
+    "case": "53df1d1ee02a",
+    "flag": true,
+    "group": "aaae030b032a",
+    "id": "ve977cbbc1ea",
+    "judges": {
+      "A": {
+        "id": "vc358cd28b93",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v29f3c075c71",
+        "worker": "B04"
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "arm": "always",
+    "case": "8f16701637b9",
+    "flag": false,
+    "group": "aaae030b032a",
+    "id": "v89ecd49cbd0",
+    "judges": {
+      "A": {
+        "id": "v67e06045201",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "v5adb0a3e15c",
+        "worker": "B02"
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "arm": "always",
+    "case": "30658301bba7",
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v234134218c3",
+    "judges": {
+      "A": {
+        "id": "v1bab6493b88",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "vfd9f0c8de5a",
+        "worker": "B05"
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "arm": "always",
+    "case": "4602f39f840f",
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v40c4b34d286",
+    "judges": {
+      "A": {
+        "id": "v3b1004b40b9",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v9da2277e0f7",
+        "worker": "B04"
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "arm": "always",
+    "case": "851a8d214184",
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v14fc1ec0067",
+    "judges": {
+      "A": {
+        "id": "v0e07427a667",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "va2d87445078",
+        "worker": "B01"
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "arm": "always",
+    "case": "f955eb53313a",
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "va65414d925b",
+    "judges": {
+      "A": {
+        "id": "v322737726f9",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v6650480d587",
+        "worker": "B02"
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "arm": "always",
+    "case": "5124539e84b7",
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "ve441e4766d3",
+    "judges": {
+      "A": {
+        "id": "v831cd611e9a",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v61378a99792",
+        "worker": "B02"
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "arm": "always",
+    "case": "eb781f04e774",
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "va9eba5f17a7",
+    "judges": {
+      "A": {
+        "id": "v2ced668dc71",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v7a920cad0ab",
+        "worker": "B04"
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "arm": "always",
+    "case": "979a520e3e74",
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v27c290b345a",
+    "judges": {
+      "A": {
+        "id": "v082a8a31c2c",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "v709b168b450",
+        "worker": "B02"
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "arm": "always",
+    "case": "b8808ecb9223",
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v2b5e3c346b1",
+    "judges": {
+      "A": {
+        "id": "v4a7e9bba534",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v8f4b800c2ae",
+        "worker": "B03"
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "arm": "always",
+    "case": "d784200074a9",
+    "flag": true,
+    "group": "b2461bced9f3",
+    "id": "vfd5e28c9ac6",
+    "judges": {
+      "A": {
+        "id": "v41e15d9a80e",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "ve1b952a6676",
+        "worker": "B05"
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "arm": "always",
+    "case": "56d353615527",
+    "flag": false,
+    "group": "b2461bced9f3",
+    "id": "vdd577141829",
+    "judges": {
+      "A": {
+        "id": "vde9f7b6ac9c",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "vdfccb60f7a9",
+        "worker": "B06"
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "arm": "always",
+    "case": "78e10e19ea5c",
+    "flag": false,
+    "group": "6220254ed403",
+    "id": "vfc2639d4bf8",
+    "judges": {
+      "A": {
+        "id": "vedecba50290",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "v169753f4fb4",
+        "worker": "B02"
+      }
+    },
+    "note": true,
+    "reader": "R04"
+  },
+  {
+    "arm": "always",
+    "case": "8b5495b6ffc5",
+    "flag": true,
+    "group": "6220254ed403",
+    "id": "v6395b33f9a4",
+    "judges": {
+      "A": {
+        "id": "v2e1fc909a5b",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "ve56a361cea6",
+        "worker": "B06"
+      }
+    },
+    "note": true,
+    "reader": "R08"
+  },
+  {
+    "arm": "always",
+    "case": "23986c282c1e",
+    "flag": true,
+    "group": "9d35f2845655",
+    "id": "v252ab010f7e",
+    "judges": {
+      "A": {
+        "id": "vb13c70519a6",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "vb182e54a9a4",
+        "worker": "B02"
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "arm": "always",
+    "case": "7736c4f949fe",
+    "flag": false,
+    "group": "9d35f2845655",
+    "id": "vb765a2df9e8",
+    "judges": {
+      "A": {
+        "id": "vc1aa7c880ad",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v21e567e9066",
+        "worker": "B03"
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "arm": "always",
+    "case": "ccb38746eb48",
+    "flag": false,
+    "group": "583825f6dc09",
+    "id": "v6ec31c7f6ce",
+    "judges": {
+      "A": {
+        "id": "vf540cd9637b",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "v3fb4193daa6",
+        "worker": "B05"
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "arm": "always",
+    "case": "dfed404f2205",
+    "flag": true,
+    "group": "583825f6dc09",
+    "id": "vdcdb0eab2cd",
+    "judges": {
+      "A": {
+        "id": "vcda854ccb03",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v8c1f9bf62e5",
+        "worker": "B06"
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "arm": "always",
+    "case": "57f69dbf2f11",
+    "flag": true,
+    "group": "9c1ac20fce2e",
+    "id": "v661783a7f12",
+    "judges": {
+      "A": {
+        "id": "vc816c7b45ac",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v1d389843c1a",
+        "worker": "B05"
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "arm": "always",
+    "case": "cad38ce2e4a5",
+    "flag": false,
+    "group": "9c1ac20fce2e",
+    "id": "v43b30576dcb",
+    "judges": {
+      "A": {
+        "id": "vb0d41d305d6",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v46ff5dc1788",
+        "worker": "B04"
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "arm": "always",
+    "case": "efa44237492b",
+    "flag": false,
+    "group": "2d388b5e154c",
+    "id": "v650ec6d5b7e",
+    "judges": {
+      "A": {
+        "id": "vab711a6a467",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "v72c1e2602cf",
+        "worker": "B04"
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "arm": "always",
+    "case": "417a0edf321a",
+    "flag": true,
+    "group": "2d388b5e154c",
+    "id": "v4b603ba563a",
+    "judges": {
+      "A": {
+        "id": "veb5707eb240",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "vbaa98a61d24",
+        "worker": "B02"
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "arm": "always",
+    "case": "de527868c062",
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "v3e953ff7804",
+    "judges": {
+      "A": {
+        "id": "v19b8872aa49",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "v2366ae602c0",
+        "worker": "B03"
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "arm": "always",
+    "case": "89429e62ec80",
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "vd8f6c68991a",
+    "judges": {
+      "A": {
+        "id": "v12a9d71e860",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "ve2b52090c77",
+        "worker": "B02"
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "arm": "always",
+    "case": "daaa8f515437",
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "vae68e64cc7c",
+    "judges": {
+      "A": {
+        "id": "vf6bae4282e4",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v062f65619c3",
+        "worker": "B01"
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "arm": "always",
+    "case": "b41b705657dd",
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "va655706cc46",
+    "judges": {
+      "A": {
+        "id": "ve429e2e3c41",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "v1caea2a0e5f",
+        "worker": "B03"
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "arm": "always",
+    "case": "e4ee89f404c5",
+    "flag": false,
+    "group": "83992457874c",
+    "id": "v055e3698490",
+    "judges": {
+      "A": {
+        "id": "v73f6d857b60",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "ve08b17bd7e2",
+        "worker": "B01"
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "arm": "always",
+    "case": "89387591b192",
+    "flag": true,
+    "group": "83992457874c",
+    "id": "v3729984f235",
+    "judges": {
+      "A": {
+        "id": "ve80fd1a5182",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v13ef22c58f5",
+        "worker": "B04"
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "arm": "always",
+    "case": "49eb71e07301",
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "v1497b7bce21",
+    "judges": {
+      "A": {
+        "id": "v0c3ccdd45db",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "vc775b1e3b82",
+        "worker": "B06"
+      }
+    },
+    "note": true,
+    "reader": "R10"
+  },
+  {
+    "arm": "always",
+    "case": "401ce60a8a6e",
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "v2bb6718d980",
+    "judges": {
+      "A": {
+        "id": "vcfc1b04302b",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v32e6573b39f",
+        "worker": "B01"
+      }
+    },
+    "note": true,
+    "reader": "R07"
+  },
+  {
+    "arm": "targeted",
+    "case": "8b5495b6ffc5",
+    "flag": true,
+    "group": "6220254ed403",
+    "id": "vcfa3bdd4546",
+    "judges": {
+      "A": {
+        "id": "vfeff17a6de8",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "vb2cef366dfe",
+        "worker": "B01"
+      }
+    },
+    "note": true,
+    "reader": "R12"
+  },
+  {
+    "arm": "targeted",
+    "case": "78e10e19ea5c",
+    "flag": false,
+    "group": "6220254ed403",
+    "id": "vf6a3f4ed503",
+    "judges": {
+      "A": {
+        "id": "v82c8f3fbc71",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v757a685f9f1",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "arm": "targeted",
+    "case": "dfed404f2205",
+    "flag": true,
+    "group": "583825f6dc09",
+    "id": "v617fb4615eb",
+    "judges": {
+      "A": {
+        "id": "vf7ac7a9c497",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "v1ec09e8990f",
+        "worker": "B04"
+      }
+    },
+    "note": true,
+    "reader": "R12"
+  },
+  {
+    "arm": "targeted",
+    "case": "ccb38746eb48",
+    "flag": false,
+    "group": "583825f6dc09",
+    "id": "v5bf3e428097",
+    "judges": {
+      "A": {
+        "id": "v4ac0d49a970",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "vea084de599e",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "arm": "targeted",
+    "case": "b41b705657dd",
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "v0de39739e47",
+    "judges": {
+      "A": {
+        "id": "v0ab08322994",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "v6e24f42f5e3",
+        "worker": "B04"
+      }
+    },
+    "note": true,
+    "reader": "R12"
+  },
+  {
+    "arm": "targeted",
+    "case": "daaa8f515437",
+    "flag": true,
+    "group": "78364c3acea2",
+    "id": "v0c13b048bce",
+    "judges": {
+      "A": {
+        "id": "v921d826b35a",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "v613c6996b85",
+        "worker": "B05"
+      }
+    },
+    "note": true,
+    "reader": "R11"
+  },
+  {
+    "arm": "targeted",
+    "case": "89429e62ec80",
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "v804900f0854",
+    "judges": {
+      "A": {
+        "id": "v83debe9c2d6",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v8b823862c5c",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R12"
+  },
+  {
+    "arm": "targeted",
+    "case": "de527868c062",
+    "flag": false,
+    "group": "1da893a875bc",
+    "id": "v607a28c2770",
+    "judges": {
+      "A": {
+        "id": "v8e8263164bb",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "v9aab876dc78",
+        "worker": "B06"
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "arm": "targeted",
+    "case": "eb781f04e774",
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "v1fa5ea63e2e",
+    "judges": {
+      "A": {
+        "id": "vea47e935132",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "vd77bdfad4a5",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R12"
+  },
+  {
+    "arm": "targeted",
+    "case": "5124539e84b7",
+    "flag": false,
+    "group": "5b0724e3995e",
+    "id": "v4dc7e54a53e",
+    "judges": {
+      "A": {
+        "id": "v6456208c817",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "v5471c9c1d39",
+        "worker": "B06"
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "arm": "targeted",
+    "case": "e4ee89f404c5",
+    "flag": false,
+    "group": "83992457874c",
+    "id": "v40a459f213a",
+    "judges": {
+      "A": {
+        "id": "vd941ba1b842",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v6e01a9fd9b3",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R12"
+  },
+  {
+    "arm": "targeted",
+    "case": "89387591b192",
+    "flag": true,
+    "group": "83992457874c",
+    "id": "v9fe3c78ada2",
+    "judges": {
+      "A": {
+        "id": "v5453695b910",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "v87e5e79b348",
+        "worker": "B06"
+      }
+    },
+    "note": true,
+    "reader": "R11"
+  },
+  {
+    "arm": "targeted",
+    "case": "23986c282c1e",
+    "flag": true,
+    "group": "9d35f2845655",
+    "id": "v1ed10dfc88e",
+    "judges": {
+      "A": {
+        "id": "v3d6fd40b0e2",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "v621bf465048",
+        "worker": "B01"
+      }
+    },
+    "note": true,
+    "reader": "R12"
+  },
+  {
+    "arm": "targeted",
+    "case": "7736c4f949fe",
+    "flag": false,
+    "group": "9d35f2845655",
+    "id": "v89dcfc15993",
+    "judges": {
+      "A": {
+        "id": "vf6d74472e25",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v838a6a05954",
+        "worker": "B06"
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "arm": "targeted",
+    "case": "30658301bba7",
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "v7fd138bf46c",
+    "judges": {
+      "A": {
+        "id": "v7e7cbd9fd51",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "veeea5e1aa3f",
+        "worker": "B01"
+      }
+    },
+    "note": false,
+    "reader": "R12"
+  },
+  {
+    "arm": "targeted",
+    "case": "4602f39f840f",
+    "flag": false,
+    "group": "9d8b750cc1f5",
+    "id": "vcab00a18e2b",
+    "judges": {
+      "A": {
+        "id": "v9b503d68561",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "vb8a0647cfa9",
+        "worker": "B06"
+      }
+    },
+    "note": false,
+    "reader": "R11"
+  },
+  {
+    "arm": "targeted",
+    "case": "f955eb53313a",
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v953b0e090ed",
+    "judges": {
+      "A": {
+        "id": "v27886134522",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "vb8dc1e43c79",
+        "worker": "B04"
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "arm": "targeted",
+    "case": "851a8d214184",
+    "flag": false,
+    "group": "5060a320bd02",
+    "id": "v68fba6ee209",
+    "judges": {
+      "A": {
+        "id": "v32cf27b06e2",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "v02e5068a553",
+        "worker": "B06"
+      }
+    },
+    "note": false,
+    "reader": "R02"
+  },
+  {
+    "arm": "targeted",
+    "case": "8f16701637b9",
+    "flag": false,
+    "group": "aaae030b032a",
+    "id": "ve88f897f2bd",
+    "judges": {
+      "A": {
+        "id": "vfc07790c3d1",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "vf0becd13777",
+        "worker": "B01"
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "arm": "targeted",
+    "case": "53df1d1ee02a",
+    "flag": true,
+    "group": "aaae030b032a",
+    "id": "v69451756890",
+    "judges": {
+      "A": {
+        "id": "v0622c91e097",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "vc7afdbc2039",
+        "worker": "B03"
+      }
+    },
+    "note": true,
+    "reader": "R02"
+  },
+  {
+    "arm": "targeted",
+    "case": "d784200074a9",
+    "flag": true,
+    "group": "b2461bced9f3",
+    "id": "v6a103ab5fc4",
+    "judges": {
+      "A": {
+        "id": "v7fff8dbc8a4",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "v2408adb8c1c",
+        "worker": "B01"
+      }
+    },
+    "note": true,
+    "reader": "R09"
+  },
+  {
+    "arm": "targeted",
+    "case": "56d353615527",
+    "flag": false,
+    "group": "b2461bced9f3",
+    "id": "vd61e76fdacd",
+    "judges": {
+      "A": {
+        "id": "v65396464ec2",
+        "worker": "A05"
+      },
+      "B": {
+        "id": "v9859fb536ed",
+        "worker": "B04"
+      }
+    },
+    "note": false,
+    "reader": "R02"
+  },
+  {
+    "arm": "targeted",
+    "case": "6e83df5d18dd",
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "ve89dac4074c",
+    "judges": {
+      "A": {
+        "id": "vf6719fce91d",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v70b6aeac307",
+        "worker": "B02"
+      }
+    },
+    "note": true,
+    "reader": "R09"
+  },
+  {
+    "arm": "targeted",
+    "case": "e2e6628caabd",
+    "flag": true,
+    "group": "cf6d4870c4de",
+    "id": "v7e7dfcf095d",
+    "judges": {
+      "A": {
+        "id": "vd776acd5bf9",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "vc126ea4c734",
+        "worker": "B01"
+      }
+    },
+    "note": true,
+    "reader": "R02"
+  },
+  {
+    "arm": "targeted",
+    "case": "49eb71e07301",
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "vf4e822821e4",
+    "judges": {
+      "A": {
+        "id": "v81e4fe0382a",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "ve35b40e58b9",
+        "worker": "B03"
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "arm": "targeted",
+    "case": "401ce60a8a6e",
+    "flag": false,
+    "group": "454a129c984b",
+    "id": "v65d812dead0",
+    "judges": {
+      "A": {
+        "id": "v31bcc743b98",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "va9e2b085d0d",
+        "worker": "B05"
+      }
+    },
+    "note": false,
+    "reader": "R02"
+  },
+  {
+    "arm": "targeted",
+    "case": "b8808ecb9223",
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v8cc5e78d5d3",
+    "judges": {
+      "A": {
+        "id": "v4b08a69b401",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "vd628e3ab6a9",
+        "worker": "B01"
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "arm": "targeted",
+    "case": "979a520e3e74",
+    "flag": false,
+    "group": "69bf375be272",
+    "id": "v683ad0a53fb",
+    "judges": {
+      "A": {
+        "id": "vdddc0ed68ef",
+        "worker": "A03"
+      },
+      "B": {
+        "id": "v1787cdbca52",
+        "worker": "B06"
+      }
+    },
+    "note": false,
+    "reader": "R02"
+  },
+  {
+    "arm": "targeted",
+    "case": "cad38ce2e4a5",
+    "flag": false,
+    "group": "9c1ac20fce2e",
+    "id": "v9094be4605e",
+    "judges": {
+      "A": {
+        "id": "v0f2f2d0559d",
+        "worker": "A02"
+      },
+      "B": {
+        "id": "v3a20e86b67f",
+        "worker": "B01"
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "arm": "targeted",
+    "case": "57f69dbf2f11",
+    "flag": true,
+    "group": "9c1ac20fce2e",
+    "id": "vdd04b9f03cb",
+    "judges": {
+      "A": {
+        "id": "vec29c0d1518",
+        "worker": "A01"
+      },
+      "B": {
+        "id": "vc1701e24359",
+        "worker": "B06"
+      }
+    },
+    "note": true,
+    "reader": "R02"
+  },
+  {
+    "arm": "targeted",
+    "case": "efa44237492b",
+    "flag": false,
+    "group": "2d388b5e154c",
+    "id": "v73806a2e7d6",
+    "judges": {
+      "A": {
+        "id": "v997fdebe164",
+        "worker": "A04"
+      },
+      "B": {
+        "id": "v36c363f634c",
+        "worker": "B01"
+      }
+    },
+    "note": false,
+    "reader": "R09"
+  },
+  {
+    "arm": "targeted",
+    "case": "417a0edf321a",
+    "flag": true,
+    "group": "2d388b5e154c",
+    "id": "v731ef13e60b",
+    "judges": {
+      "A": {
+        "id": "v6482ec47120",
+        "worker": "A06"
+      },
+      "B": {
+        "id": "v611d7d9acac",
+        "worker": "B03"
+      }
+    },
+    "note": true,
+    "reader": "R02"
+  }
+]

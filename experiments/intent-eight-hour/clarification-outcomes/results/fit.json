@@ -1,0 +1,59 @@
+{
+  "train_frame": {
+    "source_topics": 187,
+    "excluded_prior_clariq": [],
+    "excluded_prior_qulac": [
+      13,
+      21,
+      29,
+      31,
+      43,
+      58,
+      59,
+      65,
+      69,
+      76,
+      80,
+      157,
+      183
+    ],
+    "retained_before_structure": 174,
+    "excluded_structure": {
+      "fewer_than_two_answered_facets": 30
+    },
+    "matched_topics": 144,
+    "matched_facets": 550
+  },
+  "heldout_frame": {
+    "source_topics": 50,
+    "excluded_prior_clariq": [],
+    "excluded_prior_qulac": [
+      27,
+      44,
+      193
+    ],
+    "retained_before_structure": 47,
+    "excluded_structure": {
+      "fewer_than_two_answered_facets": 11
+    },
+    "matched_topics": 36,
+    "matched_facets": 139
+  },
+  "train_topics_with_labels": 136,
+  "labeled_train_question_rows": 1797,
+  "asked_question_features": 10622,
+  "numeric_features": [
+    "query_bm25",
+    "query_cosine",
+    "generic_cosine",
+    "jaccard",
+    "log_query_length",
+    "log_question_length",
+    "query_token_coverage",
+    "question_token_coverage"
+  ],
+  "generic_train_qid": "Q00697",
+  "generic_training_topic_count": 16,
+  "generic_exact_availability": 3,
+  "choices_sha256": "3fa3677e826c6c237d31b543b65c826f79a96400dc599c2725cbc083e35742ae"
+}

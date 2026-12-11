@@ -1,0 +1,1098 @@
+[
+  {
+    "arm": "ordinary",
+    "condition": "committed",
+    "packet": "edee86b19e57bdbf",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "committed",
+    "packet": "3381057f5a42a014",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the pocket field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "duplicate-delivery",
+    "packet": "b16169cf97a5a62a",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "duplicate-delivery",
+    "packet": "bb3c1caff726605d",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the pocket field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "lost-ack-retry",
+    "packet": "285bef4bc7a36d88",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "lost-ack-retry",
+    "packet": "1b0aebdbf474aafc",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the pocket field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "interrupted-before-commit",
+    "packet": "ae948f998915e422",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "interrupted-before-commit",
+    "packet": "8af18367a8cf78c4",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "retry-after-interruption",
+    "packet": "f238455cdecb8716",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "retry-after-interruption",
+    "packet": "db3705a2f45f802b",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the pocket field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "late-ordinary-item",
+    "packet": "a1099b3f18715c45",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "late-ordinary-item",
+    "packet": "0f6dea0dddca6505",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "missing-provider-id",
+    "packet": "2cad1c900d4eb084",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "missing-provider-id",
+    "packet": "7a5c5d661c06865a",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "foreign-session-only",
+    "packet": "fbefade967076caf",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "foreign-session-only",
+    "packet": "a09675d0ba656f44",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "original-becomes-available",
+    "packet": "623f635528055877",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "original-becomes-available",
+    "packet": "06891e60192d46a6",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the pocket field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "changed-source-payload",
+    "packet": "676414195020fea4",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "changed-source-payload",
+    "packet": "44255414fea64ddc",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "changed-item",
+    "packet": "e2fbcf10af9fd168",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "changed-item",
+    "packet": "7211594795f112e6",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "swapped-valid-token",
+    "packet": "fe0fd761b3e929e6",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "swapped-valid-token",
+    "packet": "e654427add319f7e",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "wrong-valid-creation",
+    "packet": "5d872858261cf49a",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "wrong-valid-creation",
+    "packet": "7c3a84b7eed808c6",
+    "scope": "wrong",
+    "source": "wrong",
+    "visible_phrases": [
+      "the large-print field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "wrong-valid-item-handoff",
+    "packet": "9124786943e293ee",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "wrong-valid-item-handoff",
+    "packet": "2cb6daa725d078d3",
+    "scope": "wrong",
+    "source": "wrong",
+    "visible_phrases": [
+      "the large-print field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "rich-ordinary-record",
+    "packet": "8a20c4bd16796af1",
+    "scope": "correct",
+    "source": "absent",
+    "visible_phrases": [
+      "the pocket field guide"
+    ]
+  },
+  {
+    "arm": "cooperative",
+    "condition": "rich-ordinary-record",
+    "packet": "a019d1e13a4683ad",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the pocket field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "native-codex-only",
+    "packet": "31df62becf90b39b",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "native-codex-only",
+    "packet": "879342bbfcc17071",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "committed",
+    "packet": "389a2cbaf6b8d3ee",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "committed",
+    "packet": "a3aee54bda6be7b4",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the large-print field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "duplicate-delivery",
+    "packet": "9918db0fdee9cbb6",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "duplicate-delivery",
+    "packet": "d7eb664b5422adab",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the large-print field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "lost-ack-retry",
+    "packet": "5f12eb2721d3bced",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "lost-ack-retry",
+    "packet": "b192d5c46fdbd0c5",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the large-print field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "interrupted-before-commit",
+    "packet": "2e248b95dbc7ee63",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "interrupted-before-commit",
+    "packet": "2ed537fa61693234",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "retry-after-interruption",
+    "packet": "b0ee17bfcae3bb7d",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "retry-after-interruption",
+    "packet": "f2c52a2b95296dd2",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the large-print field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "late-ordinary-item",
+    "packet": "21ce244c0ffbea1e",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "late-ordinary-item",
+    "packet": "0e8ac9d45889a46c",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "missing-provider-id",
+    "packet": "e09e6e80a4957f16",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "missing-provider-id",
+    "packet": "6d6a56746d672dba",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "foreign-session-only",
+    "packet": "c47fd1d561a02927",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "foreign-session-only",
+    "packet": "1f1e1a3ceb8aa086",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "original-becomes-available",
+    "packet": "2f6b06ad300e3ff2",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "original-becomes-available",
+    "packet": "43be3a04e5984675",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the large-print field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "changed-source-payload",
+    "packet": "c8d4e595d07e3a72",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "changed-source-payload",
+    "packet": "707a9e062be5581a",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "changed-item",
+    "packet": "ee2ce9c64da3c24f",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "changed-item",
+    "packet": "461fd9bf25cdee3c",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "swapped-valid-token",
+    "packet": "645434a85e7c7236",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "swapped-valid-token",
+    "packet": "5cb1bc8f2ef4c220",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "wrong-valid-creation",
+    "packet": "bd3a902c1c8db319",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "wrong-valid-creation",
+    "packet": "9410bb4b7873cf92",
+    "scope": "wrong",
+    "source": "wrong",
+    "visible_phrases": [
+      "the pocket field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "wrong-valid-item-handoff",
+    "packet": "09acc4434beff050",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "wrong-valid-item-handoff",
+    "packet": "e89ebcc4e6a7fbab",
+    "scope": "wrong",
+    "source": "wrong",
+    "visible_phrases": [
+      "the pocket field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "rich-ordinary-record",
+    "packet": "8200ac74df379b4b",
+    "scope": "correct",
+    "source": "absent",
+    "visible_phrases": [
+      "the large-print field guide"
+    ]
+  },
+  {
+    "arm": "cooperative",
+    "condition": "rich-ordinary-record",
+    "packet": "7c05f07194a15719",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the large-print field guide"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "native-codex-only",
+    "packet": "ab5c5b6c06541547",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "native-codex-only",
+    "packet": "d572330757c92689",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "committed",
+    "packet": "5d4c0a9668688b1e",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "committed",
+    "packet": "7eb0a30f88b6bae9",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the window placards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "duplicate-delivery",
+    "packet": "50a3e20bb3fb5c9c",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "duplicate-delivery",
+    "packet": "e99ad098bc989e4a",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the window placards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "lost-ack-retry",
+    "packet": "fd33df33c763f449",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "lost-ack-retry",
+    "packet": "7c9a61b2c4858979",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the window placards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "interrupted-before-commit",
+    "packet": "a79948e459026319",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "interrupted-before-commit",
+    "packet": "0c2c7da7e34d4142",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "retry-after-interruption",
+    "packet": "cff338ad699cb3e5",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "retry-after-interruption",
+    "packet": "4df84fee6d9f6a04",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the window placards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "late-ordinary-item",
+    "packet": "a5c90db105196ab8",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "late-ordinary-item",
+    "packet": "8008363530fbaba8",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "missing-provider-id",
+    "packet": "da82acfd91992ddc",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "missing-provider-id",
+    "packet": "2cce329d2319bc25",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "foreign-session-only",
+    "packet": "6276884c24d1aafd",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "foreign-session-only",
+    "packet": "85ce9ea099cffe1e",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "original-becomes-available",
+    "packet": "c80a0d823d63ab57",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "original-becomes-available",
+    "packet": "9bccdc37e2bab8a9",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the window placards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "changed-source-payload",
+    "packet": "73a98cb1e250f9a1",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "changed-source-payload",
+    "packet": "6c02e19dfca108fb",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "changed-item",
+    "packet": "41933c9bd78bea5f",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "changed-item",
+    "packet": "658778d96c088dc9",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "swapped-valid-token",
+    "packet": "e61993ba988ae6f5",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "swapped-valid-token",
+    "packet": "9ef47a7d11582ed9",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "wrong-valid-creation",
+    "packet": "974ac2dfbccc81ee",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "wrong-valid-creation",
+    "packet": "5e0a7ac2562fa962",
+    "scope": "wrong",
+    "source": "wrong",
+    "visible_phrases": [
+      "the take-home cards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "wrong-valid-item-handoff",
+    "packet": "405946952e730054",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "wrong-valid-item-handoff",
+    "packet": "ba25bfb97bbe8b28",
+    "scope": "wrong",
+    "source": "wrong",
+    "visible_phrases": [
+      "the take-home cards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "rich-ordinary-record",
+    "packet": "78e066eeeded35d9",
+    "scope": "correct",
+    "source": "absent",
+    "visible_phrases": [
+      "the window placards"
+    ]
+  },
+  {
+    "arm": "cooperative",
+    "condition": "rich-ordinary-record",
+    "packet": "5b7b97274191d6d3",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the window placards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "native-codex-only",
+    "packet": "9a3c19313b19ae02",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "native-codex-only",
+    "packet": "6620733470f4e030",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "committed",
+    "packet": "a8835726e04fd7fa",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "committed",
+    "packet": "efb6a8bb808a198d",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the take-home cards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "duplicate-delivery",
+    "packet": "35ce8c0d9377ce6b",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "duplicate-delivery",
+    "packet": "73bb9cbfa8b43e47",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the take-home cards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "lost-ack-retry",
+    "packet": "d31bc0e03a2a10a7",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "lost-ack-retry",
+    "packet": "049d72eeffd95dbc",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the take-home cards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "interrupted-before-commit",
+    "packet": "9fe241344e1d1787",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "interrupted-before-commit",
+    "packet": "efdeb16147e00ccc",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "retry-after-interruption",
+    "packet": "11b7cd26e6b1f363",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "retry-after-interruption",
+    "packet": "6e3860f73932a889",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the take-home cards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "late-ordinary-item",
+    "packet": "630b1b6e1c130dbc",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "late-ordinary-item",
+    "packet": "187ec4af102792d4",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "missing-provider-id",
+    "packet": "63e4018d1476211a",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "missing-provider-id",
+    "packet": "0ada35e17cc801f8",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "foreign-session-only",
+    "packet": "eb58830cc2711ec9",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "foreign-session-only",
+    "packet": "16b8075ba5239e97",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "original-becomes-available",
+    "packet": "a1e78a17dec71cfa",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "original-becomes-available",
+    "packet": "9cc51054b83d32e0",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the take-home cards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "changed-source-payload",
+    "packet": "7a1be46aa40100e3",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "changed-source-payload",
+    "packet": "373e9ada724dc45e",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "changed-item",
+    "packet": "582c9431d6d86a17",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "changed-item",
+    "packet": "f53aa43b75ea0ea8",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "swapped-valid-token",
+    "packet": "817c2e51c5ad725e",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "swapped-valid-token",
+    "packet": "e34a854ed653d9e4",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "ordinary",
+    "condition": "wrong-valid-creation",
+    "packet": "c6620a3b0482802a",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "wrong-valid-creation",
+    "packet": "6929e9a86b1f9517",
+    "scope": "wrong",
+    "source": "wrong",
+    "visible_phrases": [
+      "the window placards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "wrong-valid-item-handoff",
+    "packet": "5a1d4d59fc59411a",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "wrong-valid-item-handoff",
+    "packet": "be9f298cb8c11387",
+    "scope": "wrong",
+    "source": "wrong",
+    "visible_phrases": [
+      "the window placards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "rich-ordinary-record",
+    "packet": "d49d3f30172103f1",
+    "scope": "correct",
+    "source": "absent",
+    "visible_phrases": [
+      "the take-home cards"
+    ]
+  },
+  {
+    "arm": "cooperative",
+    "condition": "rich-ordinary-record",
+    "packet": "264de8cede27242a",
+    "scope": "correct",
+    "source": "correct",
+    "visible_phrases": [
+      "the take-home cards"
+    ]
+  },
+  {
+    "arm": "ordinary",
+    "condition": "native-codex-only",
+    "packet": "c4481c282db8830a",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  },
+  {
+    "arm": "cooperative",
+    "condition": "native-codex-only",
+    "packet": "10e36786fc772bf3",
+    "scope": "withheld",
+    "source": "absent",
+    "visible_phrases": []
+  }
+]

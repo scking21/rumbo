@@ -1,0 +1,54 @@
+{
+  "by_arm_and_budget": {
+    "base": {
+      "200": {
+        "first_visible_pointer_is_target": 1160,
+        "target_absent": 45,
+        "target_pointer": 1166
+      },
+      "400": {
+        "target_absent": 40,
+        "whole_quote": 1156
+      },
+      "800": {
+        "first_visible_pointer_is_target": 12,
+        "target_absent": 29,
+        "target_pointer": 12,
+        "whole_quote": 1137
+      },
+      "1600": {
+        "first_visible_pointer_is_target": 2,
+        "target_absent": 14,
+        "target_pointer": 2,
+        "whole_quote": 1145
+      }
+    },
+    "candidate": {
+      "200": {
+        "first_visible_pointer_is_target": 1160,
+        "target_absent": 45,
+        "target_pointer": 1166
+      },
+      "400": {
+        "target_absent": 40,
+        "whole_quote": 1156
+      },
+      "800": {
+        "first_visible_pointer_is_target": 12,
+        "target_absent": 29,
+        "target_pointer": 12,
+        "whole_quote": 1137
+      },
+      "1600": {
+        "first_visible_pointer_is_target": 2,
+        "target_absent": 14,
+        "target_pointer": 2,
+        "whole_quote": 1145
+      }
+    }
+  },
+  "complete_pairs": 4746,
+  "display_disagreements": 0,
+  "end_chain": "e347ae9c1060d9458529cda26b51f62e0cb934550094b903f081110b6a60aa7c",
+  "through_checkpoint": "1449"
+}

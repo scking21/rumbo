@@ -5496,7 +5496,117 @@ def _lookup_row(item):
             "recorded_quote": item["quote"]}
 
 
-def _lookup_question_rows(ranked, origins, limit):
+def _lookup_pattern(words):
+    return re.compile(r"\b(?:" + words + r")\b", re.I)
+
+
+# These contrasts identify an explicit competing detail in recorded words. They
+# never establish that a quote answers a question or that an action is authorized.
+_LOOKUP_DETAIL = _lookup_pattern(
+    r"when|where|who|whom|whose|how (?:much|many|long|often|frequently)|"
+    r"date|day|time|deadline|hour|location|place|address|person|cost|price|amount|rate|frequency|count|cadence")
+_LOOKUP_RELATIONS = tuple(
+    (_lookup_pattern(query), tuple((label, _lookup_pattern(words)) for label, words in group))
+    for query, group in (
+        (r"when|where|who|whom|date|day|time|address|location|deadline",
+         (("pickup", r"pick[- ]?ups?|pick(?:s|ed|ing)? (?:it |them )?up|collect(?:s|ed|ing|ion)?"),
+          ("delivery", r"deliver(?:s|ed|ing|y|ies)?|drop[- ]?offs?|drop(?:s|ped|ping)? (?:it |them )?off"
+                       r"|arriv(?:e|es|ed|ing|al)|reach(?:es|ed)? (?:the|our|their|your) destination"),
+          ("dispatch", r"dispatch(?:es|ed|ing)?|ship(?:s|ped|ping)?"))),
+        (r"when|where|date|day|time|address|location|deadline",
+         (("departure", r"depart(?:s|ed|ing|ure)?|check[- ]out"),
+          ("arrival", r"arriv(?:e|es|ed|ing|al)|check[- ]in"))),
+        (r"who|whom|whose|which person",
+         (("approval", r"approv(?:e|es|ed|ing|al|er)|authori[sz](?:e|es|ed|ing|ation)|sign(?:s|ed|ing)? off"),
+          ("review", r"review(?:s|ed|ing|er)?|recommend(?:s|ed|ing|ation)?"),
+          ("routing", r"(?:send(?:s|ing)?|sent|forward(?:s|ed|ing)?) (?:it |them )?to|recipient"))),
+        (r"how many|count|quorum",
+         (("attendance", r"attendance|attendees?|quorum|present for (?:a|the) meeting"),
+          ("votes", r"votes?|ballots?"))),
+        (r"rate|bits? per second|samples? per second",
+         (("bit rate", r"bit[- ]?rate|bits? (?:per|a) second|[kmg]?bps"),
+          ("sample rate", r"sampl(?:e|ing) rate|samples? (?:per|a) second|[km]?hz"))),
+        (r"how much|how many|(?:what|which) (?:[\w-]+ ){0,3}(?:price|cost|fee|allowance|budget)",
+         (("price", r"price|cost|fee|budget|charge|dollars?|euros?|pounds sterling"),
+          ("data allowance", r"(?:kilo|mega|giga|tera)bytes?|[kmgt]i?b"))),
+    ))
+_LOOKUP_CLAUSE = re.compile(r";|[!?\n]|\.(?=\s|$)|\b(?:but|whereas|while)\b|,(?!\d)", re.I)
+_LOOKUP_UNSET = _lookup_pattern(
+    r"unknown|tbd|undecided|pending|unconfirmed|unscheduled|not (?:yet )?(?:set|decided|scheduled|confirmed)"
+    r"|(?:still|remains?) open|to be confirmed|will confirm when|(?:to be|will be) (?:decided|confirmed|set) later")
+_LOOKUP_FREQUENCY = _lookup_pattern(r"how (?:often|frequently)|frequency|cadence")
+_LOOKUP_REPEATS = _lookup_pattern(
+    r"every|each|per|once|twice|thrice|alternat(?:e|ing)|daily|nightly|weekly|monthly|yearly|annually|"
+    r"(?:mon|tues|wednes|thurs|fri|satur|sun)days|a (?:day|week|month|year)")
+_LOOKUP_OCCUPANCY = _lookup_pattern(
+    r"for (?:a|an|\d+|one|two|three|four|five|six|seven|eight|nine|ten|several) "
+    r"(?:seconds?|minutes?|hours?|days?|nights?|weeks?|months?|years?)")
+_LOOKUP_WORK = _lookup_pattern(
+    r"(?:for|before|after) (?:(?:starting|beginning) to ([a-z]+)|(?:the )?([a-z]{2,}ing))")
+_LOOKUP_OPEN_WORK = _lookup_pattern(
+    r"separately|later|once (?:we|they|you|I) (?:call|confirm|approve)|"
+    r"still open|pending|unknown|tbd|undecided")
+_LOOKUP_MONEY_VALUE = re.compile(
+    r"[$£€¥]\s*\d|\b(?:\d+(?:[,.]\d+)?|\w+ty|one|two|three|four|five|six|seven|eight|nine|ten) "
+    r"(?:dollars?|euros?|pounds?|crowns?|cents?|yen)\b|\b(?:free|complimentary)\b", re.I)
+_LOOKUP_WAIT_VALUE = _lookup_pattern(
+    r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -]"
+    r"(?:minutes?|hours?|days?|nights?|weeks?|months?|years?)")
+
+
+def _lookup_open_work(question, quote):
+    """A numeric detail for one task and a separate, explicitly open instruction for another."""
+    work = _LOOKUP_WORK.search(question)
+    if not work:
+        return None
+    if re.search(r"\bhow much\b", question, re.I):
+        value = _LOOKUP_MONEY_VALUE
+    elif re.search(r"\bhow (?:long|many (?:minutes|hours|days|nights|weeks|months|years))\b", question, re.I):
+        value = _LOOKUP_WAIT_VALUE
+    else:
+        return None
+    name = work[1] or work[2]
+    # Match inflections of the named task. A loose stem could bind an unrelated
+    # word, so retain the complete gerund or the base verb with ordinary endings.
+    task = _lookup_pattern(re.escape(name) + (r"(?:s|es|ed|ing)?" if work[1] else ""))
+    clauses = _LOOKUP_CLAUSE.split(quote)
+    relevant = [clause for clause in clauses if task.search(clause)]
+    if (relevant and all(_LOOKUP_OPEN_WORK.search(clause) and not value.search(clause) for clause in relevant)
+            and any(value.search(clause) and not task.search(clause) for clause in clauses)):
+        return "The quote gives a value for another task. Verify the detail for %s." % name
+    return None
+
+
+def _lookup_relation_review(question, quote):
+    """Explain a positive contrast, using only the question and this item's complete quote."""
+    if not _LOOKUP_DETAIL.search(question):
+        return None
+    for query, group in _LOOKUP_RELATIONS:
+        if not query.search(question):
+            continue
+        wanted = [(label, pattern) for label, pattern in group if pattern.search(question)]
+        # A comparison or an explicit instruction connecting both actions can be a
+        # legitimate answer. An unfamiliar synonym alone is never a reason to warn.
+        if len(wanted) != 1:
+            continue
+        label, pattern = wanted[0]
+        other = next((name for name, cue in group if name != label and cue.search(quote)), None)
+        if other is None:
+            continue
+        if label == "price" and _LOOKUP_MONEY_VALUE.search(quote):
+            continue
+        if pattern.search(quote):
+            clauses = [clause for clause in _LOOKUP_CLAUSE.split(quote) if pattern.search(clause)]
+            if not clauses or any(not _LOOKUP_UNSET.search(clause) for clause in clauses):
+                continue
+        return "The quote mentions %s. Verify the requested %s detail." % (other, label)
+    if (_LOOKUP_FREQUENCY.search(question) and _LOOKUP_OCCUPANCY.search(quote)
+            and not _LOOKUP_REPEATS.search(quote)):
+        return "The quote gives a duration. Verify how often the event recurs."
+    return _lookup_open_work(question, quote)
+
+
+def _lookup_question_rows(ranked, origins, limit, question):
     """Complete JSON lines, or None if even the first pointer and framing cannot fit."""
     remaining = limit - len(RECORD_BEGIN) - len(RECORD_END) - 2
     if not ranked:
@@ -5513,6 +5623,7 @@ def _lookup_question_rows(ranked, origins, limit):
         return len(omitted(count)) + 1 if count else 0
 
     lines = []
+    complete_rows = []
     for index, item in enumerate(ranked):
         later = len(ranked) - index - 1
         reserve = reserve_for_count(later)
@@ -5531,6 +5642,7 @@ def _lookup_question_rows(ranked, origins, limit):
             full = _display_json(row)
             if len(full) <= room:
                 line = full
+                complete_rows.append((index, row))
         if len(line) > room:
             break
         lines.append(line)
@@ -5539,6 +5651,17 @@ def _lookup_question_rows(ranked, origins, limit):
         return None
     if len(lines) < len(ranked):
         lines.append(omitted(len(ranked) - len(lines)))
+        remaining -= len(lines[-1]) + 1
+    # Spend only unused space. A review can never displace a complete quote,
+    # a scope, a competing item pointer, or the omitted-match count.
+    for index, row in complete_rows:
+        review = _lookup_relation_review(question, row["recorded_quote"])
+        if review:
+            annotated = _display_json(dict(row, review=review))
+            cost = len(annotated) - len(lines[index])
+            if cost <= remaining:
+                lines[index] = annotated
+                remaining -= cost
     return lines
 
 
@@ -5560,7 +5683,7 @@ def cmd_lookup(args):
     if args.question is not None:
         ranked, origins = _lookup_rank(items, newer_of, args.question)
         limit = args.max_chars if args.max_chars is not None else 1500
-        lines = _lookup_question_rows(ranked, origins, limit)
+        lines = _lookup_question_rows(ranked, origins, limit, args.question)
         if lines is None:
             print("LOOKUP_LIMIT_TOO_SMALL: increase --max-chars", file=sys.stderr)
             return 2

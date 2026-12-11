@@ -1,0 +1,270 @@
+[
+  {
+    "name": "same_quote_first",
+    "target": 1,
+    "method": "first_previous_1",
+    "supplied": null,
+    "result": {
+      "record": {
+        "source_quote": "Yes."
+      },
+      "anchor": 1,
+      "positions": [
+        0,
+        1
+      ],
+      "excerpt": [
+        {
+          "role": "assistant",
+          "text": "Revise the poster?"
+        },
+        {
+          "role": "user",
+          "text": "Yes."
+        }
+      ],
+      "fallback": null
+    }
+  },
+  {
+    "name": "same_quote_last",
+    "target": 1,
+    "method": "last_previous_1",
+    "supplied": null,
+    "result": {
+      "record": {
+        "source_quote": "Yes."
+      },
+      "anchor": 3,
+      "positions": [
+        2,
+        3
+      ],
+      "excerpt": [
+        {
+          "role": "assistant",
+          "text": "Open the lists?"
+        },
+        {
+          "role": "user",
+          "text": "Yes."
+        }
+      ],
+      "fallback": null
+    }
+  },
+  {
+    "name": "same_quote_abstain",
+    "target": 1,
+    "method": "unique_previous_1",
+    "supplied": null,
+    "result": {
+      "record": {
+        "source_quote": "Yes."
+      },
+      "anchor": null,
+      "positions": [],
+      "excerpt": [],
+      "fallback": "ambiguous_quote"
+    }
+  },
+  {
+    "name": "no_literal",
+    "target": 1,
+    "method": "first_previous_1",
+    "supplied": null,
+    "result": {
+      "record": {
+        "source_quote": "No."
+      },
+      "anchor": null,
+      "positions": [],
+      "excerpt": [],
+      "fallback": "quote_absent"
+    }
+  },
+  {
+    "name": "missing_receipt",
+    "target": 1,
+    "method": "verified_previous_1",
+    "supplied": null,
+    "result": {
+      "record": {
+        "source_quote": "Yes."
+      },
+      "anchor": null,
+      "positions": [],
+      "excerpt": [],
+      "fallback": "reference_missing_or_invalid"
+    }
+  },
+  {
+    "name": "altered_receipt",
+    "target": 1,
+    "method": "verified_previous_1",
+    "supplied": {
+      "archive": "ed20ecb66485e2087bc2423058bdae273aab2020de5e80bb4c6a768c6e6ad0d7",
+      "position": 1,
+      "prefix": "invalid"
+    },
+    "result": {
+      "record": {
+        "source_quote": "Yes."
+      },
+      "anchor": null,
+      "positions": [],
+      "excerpt": [],
+      "fallback": "reference_missing_or_invalid"
+    }
+  },
+  {
+    "name": "cross_archive",
+    "target": 1,
+    "method": "verified_previous_1",
+    "supplied": {
+      "archive": "ed20ecb66485e2087bc2423058bdae273aab2020de5e80bb4c6a768c6e6ad0d7",
+      "position": 1,
+      "prefix": "3163f871ad6e7ae9b16e8b65dc98f3dda851f86b0b73a78531315047f99683a5"
+    },
+    "result": {
+      "record": {
+        "source_quote": "Yes."
+      },
+      "anchor": null,
+      "positions": [],
+      "excerpt": [],
+      "fallback": "reference_missing_or_invalid"
+    }
+  },
+  {
+    "name": "wrong_quote",
+    "target": 1,
+    "method": "verified_previous_1",
+    "supplied": {
+      "archive": "ed20ecb66485e2087bc2423058bdae273aab2020de5e80bb4c6a768c6e6ad0d7",
+      "position": 1,
+      "prefix": "3163f871ad6e7ae9b16e8b65dc98f3dda851f86b0b73a78531315047f99683a5"
+    },
+    "result": {
+      "record": {
+        "source_quote": "No."
+      },
+      "anchor": null,
+      "positions": [],
+      "excerpt": [],
+      "fallback": "reference_quote_mismatch"
+    }
+  },
+  {
+    "name": "wrong_role",
+    "target": 1,
+    "method": "verified_previous_1",
+    "supplied": {
+      "archive": "ed20ecb66485e2087bc2423058bdae273aab2020de5e80bb4c6a768c6e6ad0d7",
+      "position": 0,
+      "prefix": "295584555d6ce562862d59e116385d6e7b0f49495d31267e873ebfa4f7b76dfd"
+    },
+    "result": {
+      "record": {
+        "source_quote": "Revise the poster?"
+      },
+      "anchor": null,
+      "positions": [],
+      "excerpt": [],
+      "fallback": "reference_quote_mismatch"
+    }
+  },
+  {
+    "name": "ordinary_ignores_receipt",
+    "target": 1,
+    "method": "first_previous_1",
+    "supplied": {
+      "archive": "ed20ecb66485e2087bc2423058bdae273aab2020de5e80bb4c6a768c6e6ad0d7",
+      "position": 3,
+      "prefix": "64ecd07167a938f995c89eb862e3c58bcf320f805be91ae1670a888eb115f44f"
+    },
+    "result": {
+      "record": {
+        "source_quote": "Yes."
+      },
+      "anchor": 1,
+      "positions": [
+        0,
+        1
+      ],
+      "excerpt": [
+        {
+          "role": "assistant",
+          "text": "Revise the poster?"
+        },
+        {
+          "role": "user",
+          "text": "Yes."
+        }
+      ],
+      "fallback": null
+    }
+  },
+  {
+    "name": "correct_capture",
+    "target": 1,
+    "method": "verified_previous_1",
+    "supplied": {
+      "archive": "ed20ecb66485e2087bc2423058bdae273aab2020de5e80bb4c6a768c6e6ad0d7",
+      "position": 1,
+      "prefix": "3163f871ad6e7ae9b16e8b65dc98f3dda851f86b0b73a78531315047f99683a5"
+    },
+    "result": {
+      "record": {
+        "source_quote": "Yes."
+      },
+      "anchor": 1,
+      "positions": [
+        0,
+        1
+      ],
+      "excerpt": [
+        {
+          "role": "assistant",
+          "text": "Revise the poster?"
+        },
+        {
+          "role": "user",
+          "text": "Yes."
+        }
+      ],
+      "fallback": null
+    }
+  },
+  {
+    "name": "swapped_valid_same_quote_receipt",
+    "target": 1,
+    "method": "verified_previous_1",
+    "supplied": {
+      "archive": "ed20ecb66485e2087bc2423058bdae273aab2020de5e80bb4c6a768c6e6ad0d7",
+      "position": 3,
+      "prefix": "64ecd07167a938f995c89eb862e3c58bcf320f805be91ae1670a888eb115f44f"
+    },
+    "result": {
+      "record": {
+        "source_quote": "Yes."
+      },
+      "anchor": 3,
+      "positions": [
+        2,
+        3
+      ],
+      "excerpt": [
+        {
+          "role": "assistant",
+          "text": "Open the lists?"
+        },
+        {
+          "role": "user",
+          "text": "Yes."
+        }
+      ],
+      "fallback": null
+    }
+  }
+]

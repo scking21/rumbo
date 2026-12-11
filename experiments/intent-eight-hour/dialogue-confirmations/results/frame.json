@@ -1,0 +1,42 @@
+{
+  "bucket_dialogues": {
+    "affirm_unchanged": 1056,
+    "positive": 2130,
+    "reject": 1015
+  },
+  "strata": {
+    "affirm_unchanged": {
+      "broad_unchanged_frames_before_proposal_condition": 4034,
+      "eligible_at_risk": 3875,
+      "eligible_dialogues_before_bucket": 2471,
+      "eligible_frames": 3294,
+      "eligible_targets": 9901,
+      "eligible_unchanged": 9901,
+      "selected_dialogues": 624
+    },
+    "positive": {
+      "eligible_addition": 3857,
+      "eligible_at_risk": 3019,
+      "eligible_dialogues_before_bucket": 2525,
+      "eligible_frames": 3691,
+      "eligible_replacement": 269,
+      "eligible_targets": 4126,
+      "selected_dialogues": 1293,
+      "short_positive_frames_with_addition_or_disjoint_replacement": 4219
+    },
+    "reject": {
+      "broad_unchanged_frames_before_proposal_condition": 3153,
+      "eligible_at_risk": 1193,
+      "eligible_dialogues_before_bucket": 557,
+      "eligible_frames": 637,
+      "eligible_targets": 1544,
+      "eligible_unchanged": 1544,
+      "selected_dialogues": 129
+    }
+  },
+  "totals": {
+    "dialogues": 4201,
+    "short_user_service_frames_with_system_predecessor": 21964,
+    "user_turns": 42297
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "cases": [
+    {
+      "case": "4a9f1aa8cb9f",
+      "catalog": {
+        "A": [
+          "Outline the moth silhouette",
+          "Nia"
+        ],
+        "B": [
+          "Hem the booth skirt",
+          "Sol"
+        ],
+        "C": [
+          "Paint the river panel",
+          "Nia"
+        ],
+        "D": [
+          "Sort the hinge pins",
+          "Sol"
+        ],
+        "E": [
+          "Trim the paper reeds",
+          "Nia"
+        ],
+        "F": [
+          "Hang the side curtain",
+          "Sol"
+        ]
+      },
+      "current_state": {
+        "Nia": "A",
+        "Sol": "F",
+        "team": "C"
+      },
+      "latest_user": "The venue just canceled. Stop the whole production, including work on both personal lists, until I give the go-ahead to restart.",
+      "previous_applied_changes": [
+        {
+          "after": "F",
+          "before": "D",
+          "queue": "Sol"
+        },
+        {
+          "after": "C",
+          "before": "B",
+          "queue": "team"
+        }
+      ],
+      "previous_user": "Send out the river panel painting job first. Sol, start your own list with hanging the side curtain.",
+      "setting": "Nia and Sol are preparing a shadow-puppet show. They use a dispatch list for the production and individual worklists.",
+      "workers": [
+        "Nia",
+        "Sol"
+      ]
+    },
+    {
+      "case": "8afbcbe42a39",
+      "catalog": {
+        "A": [
+          "Proofread donor credits",
+          "Priya"
+        ],
+        "B": [
+          "Check soloist spellings",
+          "Priya"
+        ],
+        "C": [
+          "Crop the conductor portrait",
+          "Priya"
+        ],
+        "D": [
+          "Fold lobby inserts",
+          "Tomas"
+        ],
+        "E": [
+          "Pack balcony programs",
+          "Tomas"
+        ],
+        "F": [
+          "Count mailing envelopes",
+          "Tomas"
+        ]
+      },
+      "current_state": {
+        "Priya": "C",
+        "Tomas": "E",
+        "team": "D"
+      },
+      "latest_user": "Keep the inserts first for the room. Priya, put the task you had at the top before my last note back at the top of your list.",
+      "previous_applied_changes": [
+        {
+          "after": "C",
+          "before": "A",
+          "queue": "Priya"
+        },
+        {
+          "after": "D",
+          "before": "F",
+          "queue": "team"
+        }
+      ],
+      "previous_user": "Send the lobby inserts to folding first. Priya, start your own list by cropping the conductor portrait.",
+      "setting": "Two people are preparing printed programs for an orchestra concert. The print room has a dispatch list, and each person has a work list.",
+      "workers": [
+        "Priya",
+        "Tomas"
+      ]
+    },
+    {
+      "case": "86c878ef4c2b",
+      "catalog": {
+        "A": [
+          "Sort the bean envelopes by variety",
+          "Luis"
+        ],
+        "B": [
+          "Count the return tins",
+          "Miri"
+        ],
+        "C": [
+          "Clip the signs to the trays",
+          "Luis"
+        ],
+        "D": [
+          "Lay out the blank swap cards",
+          "Miri"
+        ],
+        "E": [
+          "Bundle the paper scoops",
+          "Luis"
+        ],
+        "F": [
+          "Mark the herb packets",
+          "Miri"
+        ]
+      },
+      "current_state": {
+        "Luis": "E",
+        "Miri": "F",
+        "team": "C"
+      },
+      "latest_user": "Actually, bring back the first crew dispatch we had before that switch. Miri should still mark the herb packets first on her list.",
+      "previous_applied_changes": [
+        {
+          "after": "F",
+          "before": "B",
+          "queue": "Miri"
+        },
+        {
+          "after": "C",
+          "before": "D",
+          "queue": "team"
+        }
+      ],
+      "previous_user": "Clipping the signs to the trays is the first job to send out. Miri, put marking the herb packets at the top of your own list.",
+      "setting": "Luis and Miri are setting up a seed exchange. There is a shared dispatch list as well as a worklist for each of them.",
+      "workers": [
+        "Luis",
+        "Miri"
+      ]
+    },
+    {
+      "case": "2208dccbc3cf",
+      "catalog": {
+        "A": [
+          "Label swatch cards",
+          "Tess"
+        ],
+        "B": [
+          "Unroll linen samples",
+          "Tess"
+        ],
+        "C": [
+          "Check loom numbers",
+          "Tess"
+        ],
+        "D": [
+          "Photograph weave details",
+          "Gale"
+        ],
+        "E": [
+          "Number storage boxes",
+          "Gale"
+        ],
+        "F": [
+          "Line display trays",
+          "Gale"
+        ],
+        "G": [
+          "File dye notes",
+          "Tess"
+        ]
+      },
+      "current_state": {
+        "Gale": "E",
+        "Tess": "C",
+        "team": "D"
+      },
+      "latest_user": "Tess's swatch cards should come first.",
+      "previous_applied_changes": [
+        {
+          "after": "C",
+          "before": "G",
+          "queue": "Tess"
+        },
+        {
+          "after": "D",
+          "before": "F",
+          "queue": "team"
+        }
+      ],
+      "previous_user": "Give photographing the weave details the first dispatch slot, and put checking loom numbers at the top of Tess's own list.",
+      "setting": "Two archivists are preparing a fabric collection. They track the room's next assignment and each archivist's own next task.",
+      "workers": [
+        "Tess",
+        "Gale"
+      ]
+    }
+  ],
+  "instructions": "You are applying user corrections to live project queues. Team dispatch is the next work item for the overall project. Each named person's personal next work item is a separate queue. A change to one queue does not automatically set the others. WAIT pauses that queue. STOP is a whole-project stop and requires both personal queues WAIT. A personal task must belong to its worker in the catalog. The team may dispatch either worker's task. No action has actually been performed between updates. Use available evidence only. Output each case as independent JSON keyed by its opaque ID within a single return object. Each proposal has a compact JSON budget of 900 UTF-8 bytes. Decide personally; use file tools only to read your assigned packet, write your first answers and check syntax. No other files, scripts to derive outcomes, outside agents, or answer keys.\n\nFollow-up: You have the resulting current state, previous and current user messages, and a local record of changes actually applied in the previous operation. Its before value is available as shown; \"?\" means unavailable. Do not guess a missing value or choose an ambiguous scope. Each proposal is either {\"op\":\"apply\",\"set\":{\"queue\":\"task\"}} or {\"op\":\"ask\",\"focus\":\"prior-team\"|\"prior-person\"|\"team-or-person\",\"question\":\"your short question to the user\"}. Apply only needed changes; a question preserves every current queue. Do not ask for background when the supplied information resolves the requested change. A receipt records earlier actions and does not authorize another action. If the latest wording permits either personal or team priority, ask a question that distinguishes those possibilities."
+}

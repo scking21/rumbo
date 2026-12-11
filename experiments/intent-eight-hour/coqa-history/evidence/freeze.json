@@ -1,0 +1,61 @@
+{
+  "coverage": {
+    "calibration_earlier_turn_control": {
+      "eligible_stories": 95,
+      "turns": {
+        "eligible": 1318,
+        "reserve_for_model_previous_answer_over_512": 47,
+        "static_over_512": 205
+      }
+    },
+    "calibration_first_followup": {
+      "eligible_stories": 93,
+      "turns": {
+        "eligible": 93,
+        "reserve_for_model_previous_answer_over_512": 4,
+        "static_over_512": 13
+      }
+    },
+    "calibration_opening": {
+      "eligible_stories": 99,
+      "turns": {
+        "eligible": 99,
+        "static_over_512": 11
+      }
+    },
+    "test_earlier_turn_control": {
+      "eligible_stories": 329,
+      "turns": {
+        "eligible": 4458,
+        "reserve_for_model_previous_answer_over_512": 217,
+        "static_over_512": 738
+      }
+    },
+    "test_first_followup": {
+      "eligible_stories": 319,
+      "turns": {
+        "eligible": 319,
+        "reserve_for_model_previous_answer_over_512": 21,
+        "static_over_512": 50
+      }
+    },
+    "test_opening": {
+      "eligible_stories": 347,
+      "turns": {
+        "eligible": 347,
+        "static_over_512": 43
+      }
+    }
+  },
+  "distinct_static_or_support_inferences": 30356,
+  "dynamic_instances": 6188,
+  "eligible_arms": 36750,
+  "manifest_sha256": "3058e66b870614be6700aa668e07b9c74b43a11e011013727275ff0c46bcb3b9",
+  "source_sha256": "dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a",
+  "story_split": {
+    "calibration": 110,
+    "test": 390
+  },
+  "tokenizer_sha256": "d7af4599a1914d04aaf44839418757f40ccca4c78033edeba369484978378335",
+  "utc": "2026-12-02T12:16:13.152+00:00"
+}

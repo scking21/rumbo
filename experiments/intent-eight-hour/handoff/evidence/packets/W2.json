@@ -1,0 +1,47 @@
+{
+  "instruction": "Write the handoff you would actually send to a capable colleague taking over this conversation from you. They will have your note and no access to the original messages. Write clear, concise ordinary prose that lets them continue accurately. Preserve what matters for the work, including changes, constraints and unresolved points. Aim for 35–85 words per note. There is no required format. Each record is a separate conversation. Only the user's messages are shown, in chronological order.",
+  "records": [
+    {
+      "id": "N27566",
+      "user_messages": [
+        "I might be able to get a written opening time for the repair café, if we go with the school site. The start time can remain blank on our poster for the moment.",
+        "Let's use the school. Will you get the written opening time from the caretaker? I'm the one laying out the poster, so just pass the reply back to me when you have it."
+      ]
+    },
+    {
+      "id": "N22181",
+      "user_messages": [
+        "Tomorrow's collection might use the south gate. I'll be with the crates and won't see the gate desk's message until midday.",
+        "Please draw up the two loading sequences now. If the desk writes back that the south gate is closed, switch the collection sheet to the north sequence. All I have from them at the moment is 'checking with the porter'."
+      ]
+    },
+    {
+      "id": "N91096",
+      "user_messages": [
+        "I pencilled myself in for the food-stall layout. The organisers are still arguing over whether to open the east doors.",
+        "Could you take the layout off my hands? Give me a sketch that works with the doors shut and write the east-door decision as pending on it. I'll go after the organisers for an answer."
+      ]
+    },
+    {
+      "id": "N20459",
+      "user_messages": [
+        "Here's a line from the garden secretary's message to me: 'Put the key tags on the table and ask Lewis for a count.' I have the tags in my bag for that reason.",
+        "Can you turn the rough plot list into labels? I haven't heard whether Lewis or Amira is collecting the spare key. Leave that line blank until someone confirms."
+      ]
+    },
+    {
+      "id": "N12433",
+      "user_messages": [
+        "For the lantern walk, I told Priya I might drop by the rehearsal. She just sent the run order, which you can use with the route sketch.",
+        "Would you sit in on the rehearsal for me and flag any crossings the run order skips? I'll mark the fixes on the printed map afterward."
+      ]
+    },
+    {
+      "id": "N56828",
+      "user_messages": [
+        "I need the figures ready for the co-op's annual meeting. The workbook has two versions of the heating total, and yesterday I said I'd get them to agree.",
+        "I finally found the meter photo. Would you reconcile those two totals against it and leave a one-line explanation in the workbook? Once that is in place I can take the workbook round to Elin."
+      ]
+    }
+  ]
+}
