@@ -112,6 +112,12 @@ class CalendarSourcesTests(unittest.TestCase):
                 self.assertEqual(record._range_spans(quote), set())
                 self.assertNotIn((10, 12), record._sourced_times(quote))
 
+    def test_attached_until_preserves_the_range_connector(self):
+        self.assertEqual(record._range_spans("From:10:12:00 until:10:15:00"), {3})
+        self.assertEqual(record._range_spans("From:23:35 UNTIL:00:15"), {40})
+        self.assertFalse(record._range_spans("From:10:12:00 until:10:15:00.9"))
+        self.assertFalse(record._range_spans("From:10:12:00 End:10:15:00"))
+
     def test_only_attached_time_labels_introduce_clocks(self):
         self.assertEqual(record._range_spans("START:10:12 to Finish:10:15"), {3})
         for label in ("Ratio", "ID", "Count", "Restart"):

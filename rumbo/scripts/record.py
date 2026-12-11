@@ -1467,7 +1467,7 @@ def _spoken_time(hour, minute, meridiem, after):
 
 _CLOCK_WITH_SECONDS = _lazy_pattern(r"(?<!\d)\d+(?::\d+){2,}(?:[.,]\d+(?:[:.hH]\d+)*)?")
 _ATTACHED_CLOCK_LABEL = _lazy_pattern(
-    r"(?<![\w:])(?:start|end|finish|window|time|from|until):"
+    r"(?<![\w:])(?:(until)|start|end|finish|window|time|from):"
     r"(?=\d{1,2}:\d{2}(?::\d{2})?(?![\d:]|[.,]\d))", re.IGNORECASE)
 
 
@@ -1480,7 +1480,8 @@ def _whole_minute_clocks(text):
     # numeric prefix cannot donate a clock ("9:10:12:00").  Only remove explicit time labels, as in
     # "Start:10:12:00" and "End:10:15:00" at either end of a range.
     # Other labels like "Ratio:10:12" do not establish a clock.
-    text = _ATTACHED_CLOCK_LABEL.sub(" ", text)
+    # "until:" can itself be the connector, as in "From:10:12 until:10:15".
+    text = _ATTACHED_CLOCK_LABEL.sub(r"\1 ", text)
 
     def keep(match):
         # The tail of "Start:10:12:00,9" cannot start a new bare hour,
