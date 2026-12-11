@@ -5,6 +5,9 @@ estimate, a probability, or a prediction that completing one task will cause
 Rumbo (or the owner) to accept another task.
 """
 from fractions import Fraction
+from functools import cache
+
+from .core import RumboError, identifier
 
 
 def _fraction(value):
@@ -12,14 +15,58 @@ def _fraction(value):
     return str(value.numerator) + '/' + str(value.denominator)
 
 
-def analyze_impact(state):
+def _acceptance_scenario(tasks, blocked, if_accepted):
+    """Project one simultaneous set of assumptions on the original task DAG."""
+    assumed = {identifier(value, '--if-accepted task ID') for value in if_accepted}
+    for task_id in sorted(assumed):
+        if task_id not in tasks:
+            raise RumboError('UNKNOWN_TASK', f'{task_id} is absent. Choose a current next_tasks ID.')
+        status = tasks[task_id]['status']
+        if status == 'accepted':
+            raise RumboError('ALREADY_ACCEPTED', f'{task_id} is already accepted. Remove it from the preview.')
+        if status == 'blocked':
+            raise RumboError('DEPENDENCY_BLOCKED', f'{task_id} is blocked. Choose its open prerequisites first.')
+
+    @cache
+    def finish(task_id, projected):
+        # The longest unfinished prerequisite chain sets the earliest round.
+        # Each remaining task, including a newly freed one, needs its own turn.
+        task = tasks[task_id]
+        if task['status'] == 'accepted' or (projected and task_id in assumed):
+            return 0
+        return 1 + max((finish(dep, projected) for dep in task['dependencies']), default=0)
+
+    unblocked = []
+    remaining = []
+    for task in blocked:
+        missing = sorted(dep for dep in task['dependencies'] if finish(dep, True))
+        if missing:
+            remaining.append({'id': task['id'], 'missing_ids': missing,
+                              'rounds': finish(task['id'], True) - 1})
+        else:
+            unblocked.append(task['id'])
+    return {
+        'assumed_ids': sorted(assumed),
+        'newly_unblocked_ids': unblocked,
+        'remaining': remaining,
+        'rounds_before': max((finish(task_id, False) for task_id in tasks), default=0),
+        'rounds_after': max((finish(task_id, True) for task_id in tasks), default=0),
+    }
+
+
+def analyze_impact(state, *, if_accepted=()):
     """Return a deterministic, read-only explanation of dependency impact.
 
     Every currently blocked task contributes one unit, split equally among its
     distinct first nonblocked, unaccepted prerequisites.  A prerequisite found
     through two sides of a diamond is therefore counted once for that blocked
     task.  Aggregated units measure structural downstream reach only.
+
+    A sequence of open task IDs in if_accepted adds a separate scenario.
+    Rankings and snapshot identity always describe the real project.
     """
+    if not isinstance(if_accepted, (tuple, list)):
+        raise RumboError('BAD_INPUT', 'Supply a sequence of --if-accepted task IDs')
     tasks = {task['id']: task for task in state['tasks']}
     blocked = sorted(
         (task for task in state['tasks'] if task['status'] == 'blocked'),
@@ -130,7 +177,7 @@ def analyze_impact(state):
         next_tasks.append(row)
 
     allocated = sum(totals.values(), Fraction(0, 1))
-    return {
+    report = {
         'project_id': state['project_id'],
         'snapshot': {
             'contract_revision': state['contract_revision'],
@@ -154,3 +201,6 @@ def analyze_impact(state):
             'tie_breaker': 'Equal exact impact fractions are ordered by task id ascending.',
         },
     }
+    if if_accepted:
+        report['scenario'] = _acceptance_scenario(tasks, blocked, if_accepted)
+    return report

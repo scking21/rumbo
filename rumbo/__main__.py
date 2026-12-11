@@ -65,7 +65,10 @@ def main(argv=None):
     steer=sub.add_parser('steering',help='Inspect a normalized steering trace; does not authorize work')
     steer.add_argument('--input',required=True,help='Local JSON array of observed events')
     sub.add_parser('verify',help='Read-only verification of an existing event chain and its current checkpoint')
-    sub.add_parser('impact',help='Read-only exact allocation of current task blockers and next tasks')
+    impact=sub.add_parser('impact',help='Read-only exact allocation of current task blockers and next tasks')
+    impact.add_argument('--if-accepted', action='append', default=[], metavar='TASK',
+                        help='Preview an open task after any repairs and acceptance (repeatable). '
+                             'Parallel rounds count dependency steps. No decision is recorded.')
     call=sub.add_parser('call',help='Invoke an agent-safe action with a JSON object')
     call.add_argument('action',choices=['claim_task','submit_artifact','ingest_artifact','run_checks','submit_review','request_decision']);call.add_argument('--json',required=True)
     operator=sub.add_parser('operator',help='Trusted local human operator flow; interactive confirmation required')
@@ -129,7 +132,7 @@ def main(argv=None):
                 snapshot=engine.snapshot()
                 if not snapshot['contract_revision']:
                     raise RumboError('NO_CONTRACT', 'The existing ledger has no owner-approved contract')
-                result=analyze_impact(snapshot)
+                result=analyze_impact(snapshot, if_accepted=args.if_accepted)
             elif args.command=='state' and args.question_task is not None:
                 result=engine.observe_question(args.question_task, related_task_ids=args.related_task if args.declare_question_context else None)
             else:
