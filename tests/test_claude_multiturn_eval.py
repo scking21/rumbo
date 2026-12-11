@@ -2,7 +2,8 @@
 
 The stand-in answers each turn with a fixed reply and keeps a transcript where
 the real CLI does, and answers the judge with PASS when the text it is shown
-holds that reply. It numbers new sessions s1, s2, ..., logs each call's
+holds that reply. It keeps the session the runner names with --session-id
+(else numbers new sessions s1, s2, ...), logs each call's
 arguments to ~/calls.jsonl, and while ~/limit-once exists answers the turn
 "When does it end?" with a usage limit once, after the prompt has reached the
 transcript. HOME points at a temporary folder, so nothing touches the real
@@ -40,6 +41,8 @@ STAND_IN = textwrap.dedent('''\
     os.makedirs(folder, exist_ok=True)
     if "--resume" in args:
         session = args[args.index("--resume") + 1]
+    elif "--session-id" in args:
+        session = args[args.index("--session-id") + 1]
     else:
         session = "s%d" % (len([name for name in os.listdir(folder) if name.endswith(".jsonl")]) + 1)
     missing = os.path.join(home, "limit-before-delivery")
@@ -182,6 +185,54 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(done.returncode, 2)
         self.assertIn("--errors-only goes with --regrade DIR", done.stderr)
 
+    def test_regrading_one_grader_keeps_every_other_verdict(self):
+        self.assertEqual(self.runner("--allow-shell", "--grade", "--out", self.out, self.case).returncode, 0)
+        with open(os.path.join(self.case, "graders", "names-the-stop.md"), "w") as handle:
+            handle.write(GRADER.replace("says when the agenda ends", "names the 16:15 stop"))
+        summary = self.summary()
+        # The kept verdict is one the judge would not give now, so a regrade of it would show.
+        summary["sessions"][0]["graders"] = {"says-the-end": "FAIL"}
+        with open(os.path.join(self.out, "summary.json"), "w", encoding="utf-8") as handle:
+            json.dump(summary, handle)
+        done = self.runner("--regrade", self.out, "--grader", "names-the-stop")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.summary()["sessions"][0]["graders"],
+                         {"says-the-end": "FAIL", "names-the-stop": "PASS"})
+        done = self.runner("--allow-shell", "--grader", "x", "--out", os.path.join(self.tmp.name, "new"), self.case)
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("--grader goes with --regrade DIR", done.stderr)
+
+    def test_a_trace_grader_with_person_context_is_shown_the_persons_messages(self):
+        from unittest import mock
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import claude_multiturn_eval as runner
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("Plan the afternoon.\n\n[new session]\n\nWhen does it end?\n\nThanks.\n")
+        with open(os.path.join(self.case, "graders", "asks-once.md"), "w") as handle:
+            handle.write(GRADER.replace("focus: trace\n", "focus: trace\ncontext: person\nturns: [2]\n"))
+        transcript = os.path.join(self.tmp.name, "session.jsonl")
+        with open(transcript, "w", encoding="utf-8") as handle:
+            for said, reply in (("Plan the afternoon.", "Done."), ("When does it end?", "At 16:50."),
+                                ("Thanks.", "Glad to help.")):
+                handle.write(json.dumps({"type": "user", "message": {"role": "user", "content": said}}) + "\n")
+                handle.write(json.dumps({"type": "assistant", "message": {
+                    "role": "assistant", "content": [{"type": "text", "text": reply}]}}) + "\n")
+        shown = {}
+
+        def judge(command, input, **kwargs):
+            shown["asks-once" if "[person in turn" in input else "says-the-end"] = input
+            return subprocess.CompletedProcess(command, 0, json.dumps({"is_error": False, "result": "PASS"}), "")
+        project = os.path.join(self.tmp.name, "project")
+        os.makedirs(project)
+        with mock.patch.object(runner.subprocess, "run", side_effect=judge):
+            runner.grade(self.case, project, transcript, "sonnet")
+        with_person, without = shown["asks-once"], shown["says-the-end"]
+        # Numbered as the replies are (without [new session]), up to the grader's last turn.
+        self.assertIn("[person in turn 1]\nPlan the afternoon.\n\n[person in turn 2]\nWhen does it end?", with_person)
+        self.assertNotIn("Thanks.", with_person)
+        self.assertLess(with_person.index("<person_messages>"), with_person.index("<document>"))
+        self.assertNotIn("[person in turn", without)
+
     def test_rerun_runs_only_the_incomplete_sessions_again_in_place(self):
         self.assertEqual(self.runner("--allow-shell", "--grade", "--runs", "2", "--out", self.out, self.case).returncode, 0)
         summary = self.summary()
@@ -248,7 +299,8 @@ class RunnerTests(unittest.TestCase):
         done = self.runner("--allow-shell", "--grade", "--out", self.out, self.case)
         self.assertEqual(done.returncode, 0, done.stderr)
         row = self.summary()["sessions"][0]
-        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (2, ["s1", "s2"], None))
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (2, self.named(), None))
+        self.assertEqual(len(set(row["sessions"])), 2)
         self.assertAlmostEqual(row["cost"], 0.02)
         first, second = self.turn_calls()
         self.assertNotIn("--resume", second)
@@ -257,6 +309,142 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(len(handle.readlines()), 4)
         # Turn 2 is the second session's; a grader on it sees that turn's reply only.
         self.assertEqual(row["graders"], {"says-the-end": "PASS", "second-turn-only": "PASS"})
+
+    def named(self):
+        """The sessions the runner named for new conversations, in order."""
+        return [a[a.index("--session-id") + 1] for a in self.turn_calls() if "--session-id" in a]
+
+    def interrupted(self, flag, content=""):
+        """A three-turn, two-session run cut at its last turn, as if killed before summary.json."""
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("---\nmax_turns: 3\n---\nPlan the afternoon.\n\n[new session]\n\nHello again.\n\n"
+                         "When does it end?\n")
+        home = self.env["HOME"]
+        os.makedirs(home, exist_ok=True)
+        with open(os.path.join(home, flag), "w") as handle:
+            handle.write(content)
+        done = self.runner("--allow-shell", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("INCOMPLETE", done.stdout)
+        os.remove(os.path.join(self.out, "summary.json"))
+        return len(self.turn_calls())
+
+    def test_resume_goes_on_in_the_same_session_and_asks_it_to_continue(self):
+        before = self.interrupted("limit-once")
+        self.assertIn("--out must be a new or empty directory", self.runner("--allow-shell", "--out", self.out,
+                                                                           self.case).stderr)
+        done = self.runner("--allow-shell", "--resume", "--grade", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, self.named(), None))
+        self.assertEqual(row["graders"], {"says-the-end": "PASS"})
+        # The last prompt had reached the second session: only a continue is sent, to that session.
+        resumed = self.turn_calls()[before:]
+        self.assertEqual([(a[a.index("-p") + 1], a[a.index("--resume") + 1]) for a in resumed],
+                         [("Please continue from where you left off.", row["sessions"][1])])
+        self.assertAlmostEqual(row["cost"], 0.02)
+
+    def test_resume_sends_a_turn_that_never_arrived(self):
+        before = self.interrupted("limit-before-delivery", json.dumps(["When does it end?"]))
+        done = self.runner("--allow-shell", "--resume", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, self.named(), None))
+        resumed = self.turn_calls()[before:]
+        self.assertEqual([(a[a.index("-p") + 1], a[a.index("--resume") + 1]) for a in resumed],
+                         [("When does it end?", row["sessions"][1])])
+
+    def test_resume_stops_when_a_transcript_with_delivered_turns_is_lost(self):
+        # Review of this change: a lost transcript read as an unstarted conversation, so
+        # --resume sent its prompts again to a project that already had their work.
+        done = self.runner("--allow-shell", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        first, = self.summary()["sessions"][0]["sessions"]
+        import glob
+        stored, = glob.glob(os.path.join(self.env["HOME"], ".claude", "projects", "*", first + ".jsonl"))
+        os.remove(os.path.join(self.out, "summary.json"))
+        for damage in ("lost", "unreadable"):
+            if damage == "lost":
+                os.remove(stored)
+            else:
+                with open(stored, "w") as handle:
+                    handle.write("{not json\n")
+            before = len(self.turn_calls())
+            done = self.runner("--allow-shell", "--resume", "--out", self.out, self.case)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            row = self.summary()["sessions"][0]
+            self.assertIn("cannot verify the prompts already delivered to session " + first, row["failure"])
+            self.assertEqual(len(self.turn_calls()), before, damage)
+            os.remove(os.path.join(self.out, "summary.json"))
+
+    def test_resume_stops_when_the_progress_log_is_damaged(self):
+        # Review of this change: a cut-off last line made the whole log read as empty, so
+        # --resume started a new conversation and sent every prompt again.
+        done = self.runner("--allow-shell", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        with open(os.path.join(self.out, "agenda-1", "progress.jsonl"), "a") as handle:
+            handle.write('{"turn": 3, "sess')
+        os.remove(os.path.join(self.out, "summary.json"))
+        before = len(self.turn_calls())
+        done = self.runner("--allow-shell", "--resume", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertTrue(row["failure"].startswith("not resuming: cannot read"), row["failure"])
+        self.assertEqual(len(self.turn_calls()), before)
+
+    def test_no_prompt_is_sent_when_the_new_session_cannot_be_noted(self):
+        # Review of this change: an unwritable progress log was ignored and the prompt sent,
+        # so --resume, finding no session, sent it again in a new one.
+        from unittest import mock
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import claude_multiturn_eval as runner
+        real = runner._note
+
+        def note(progress, entry):
+            return OSError("read-only") if entry.get("sent") == "start" else real(progress, entry)
+        os.makedirs(self.out)
+        with mock.patch.dict(os.environ, self.env), mock.patch.object(runner, "_note", side_effect=note):
+            row = runner.run_session(self.case, None, "sonnet", os.path.join(self.out, "agenda-1"))
+        # The stand-in CLI logs every call; it was never called.
+        self.assertFalse(os.path.exists(os.path.join(self.tmp.name, "home", "calls.jsonl")))
+        self.assertIn("turn 1: could not note the new session", row["failure"])
+        self.assertEqual((row["turns"], row["sessions"]), (0, []))
+
+    def test_resume_finds_a_conversation_killed_during_its_first_call(self):
+        # Review of this change: killed in the first call of the second conversation, before
+        # any result, the run left no session id in progress.jsonl, and --resume started a
+        # third conversation that sent the turn again.
+        with open(os.path.join(self.case, "prompt.md"), "w") as handle:
+            handle.write("---\nmax_turns: 3\n---\nPlan the afternoon.\n\n[new session]\n\nHello again.\n\n"
+                         "When does it end?\n")
+        done = self.runner("--allow-shell", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        first, second = self.summary()["sessions"][0]["sessions"]
+        # As if killed while the second conversation's first call ran: its prompt reached the
+        # transcript, and progress.jsonl holds only the note written before the call.
+        import glob
+        stored, = glob.glob(os.path.join(self.env["HOME"], ".claude", "projects", "*", second + ".jsonl"))
+        with open(stored) as handle:
+            lines = handle.readlines()
+        with open(stored, "w") as handle:
+            handle.write(lines[0])
+        progress = os.path.join(self.out, "agenda-1", "progress.jsonl")
+        with open(progress) as handle:
+            notes = [json.loads(line) for line in handle]
+        start = [n for n in notes if n.get("sent") == "start" and n["session"] == second]
+        self.assertEqual(len(start), 1)
+        with open(progress, "w") as handle:
+            for n in notes[:notes.index(start[0]) + 1]:
+                handle.write(json.dumps(n) + "\n")
+        os.remove(os.path.join(self.out, "summary.json"))
+        before = len(self.turn_calls())
+        done = self.runner("--allow-shell", "--resume", "--out", self.out, self.case)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        row = self.summary()["sessions"][0]
+        self.assertEqual((row["turns"], row["sessions"], row["failure"]), (3, [first, second], None))
+        resumed = self.turn_calls()[before:]
+        self.assertEqual([(a[a.index("-p") + 1], a[a.index("--resume") + 1]) for a in resumed],
+                         [("Please continue from where you left off.", second), ("When does it end?", second)])
 
     def test_a_usage_limit_ends_the_session_unless_the_runner_waits_and_continues(self):
         os.makedirs(os.path.join(self.tmp.name, "home"), exist_ok=True)
@@ -277,7 +465,8 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(sent, ["Plan the afternoon.", "When does it end?", "Please continue from where you left off."])
         with open(os.path.join(out, "agenda-1", "progress.jsonl"), encoding="utf-8") as handle:
             notes = [json.loads(line) for line in handle]
-        self.assertEqual([(n["turn"], n["attempt"], n["sent"], n["wait"]) for n in notes],
+        self.assertEqual([n["sent"] for n in notes].count("start"), 1)
+        self.assertEqual([(n["turn"], n["attempt"], n["sent"], n["wait"]) for n in notes if n["sent"] != "start"],
                          [(1, 1, "turn", None), (2, 1, "turn", 0), (2, 2, "continue", None)])
         sys.path.insert(0, os.path.join(ROOT, "scripts"))
         import claude_multiturn_eval
@@ -378,7 +567,7 @@ class RunnerTests(unittest.TestCase):
                              {"final-budget": "FAIL", "final-waitlist-email": "PASS"})
             self.assertEqual(judge.call_count, 6)
 
-    def test_first_limit_without_session_identity_does_not_send_original_twice(self):
+    def test_first_limit_without_session_identity_continues_the_session_the_runner_named(self):
         home = self.env["HOME"]
         os.makedirs(home)
         with open(os.path.join(home, "limit-without-session-id"), "w"):
@@ -387,10 +576,13 @@ class RunnerTests(unittest.TestCase):
                            "--out", self.out, self.case)
         self.assertEqual(done.returncode, 0, done.stderr)
         row = self.summary()["sessions"][0]
-        self.assertEqual(row["failure"], "turn 1: could not verify prompt delivery before retry")
+        # The limit named no session, but the runner named it before the call: the prompt
+        # is in that session's transcript, so the runner asks it to continue, not again.
+        self.assertEqual((row["turns"], row["failure"]), (2, None))
         calls = self.turn_calls()
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(calls[0][calls[0].index("-p") + 1], "Plan the afternoon.")
+        self.assertEqual([a[a.index("-p") + 1] for a in calls],
+                         ["Plan the afternoon.", "Please continue from where you left off.", "When does it end?"])
+        self.assertEqual(calls[1][calls[1].index("--resume") + 1], calls[0][calls[0].index("--session-id") + 1])
 
     def test_success_without_an_original_prompt_receipt_is_not_graded(self):
         home = self.env["HOME"]

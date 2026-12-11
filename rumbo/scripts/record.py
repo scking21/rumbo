@@ -1209,8 +1209,9 @@ SPOKEN_HOUR_NAMES = {hour: word for word, hour in HOUR_WORDS.items()}
 _HOUR = r"(" + "|".join(HOUR_WORDS) + r"|(?<![0-9:.$\u20ac\u00a3])[0-9]{1,2}(?![0-9:.]))"
 _MERIDIEM = r"(?:[^\S\n]*([AaPp])\.?[^\S\n]*[Mm]\b\.?)?"
 # "half past nine", "a quarter past 9", "quarter to ten am" (0.3.48).
-SPOKEN_PAST = _lazy_pattern(r"\b(half|quarter)[^\S\n]+(past|after|to|before|til|till)[^\S\n]+" + _HOUR + r"\b" + _MERIDIEM,
-                            re.IGNORECASE)
+# A digit hour can touch its am or pm: "half past 9am" (0.3.52).
+SPOKEN_PAST = _lazy_pattern(r"\b(half|quarter)[^\S\n]+(past|after|to|before|til|till)[^\S\n]+" + _HOUR
+                            + r"(?:\b|(?<=[0-9])(?=[AaPp]\.?[^\S\n]*[Mm]\b))" + _MERIDIEM, re.IGNORECASE)
 # "nine thirty am", "nine-fifteen p.m.", "ten oh five in the morning": an hour word and
 # its minutes in words, with am, pm or the half of the day after them (0.3.48).
 _MINUTE_UNITS = "one two three four five six seven eight nine".split()
@@ -1231,6 +1232,10 @@ MILITARY_TIME = _lazy_pattern(r"(?<![\w.:$\u20ac\u00a3])([01][0-9]|2[0-3])([0-5]
                               re.IGNORECASE)
 # "Midday" is noon as much as "noon" is (0.3.48).
 NOON_WORD = _lazy_pattern(r"\b(?:noon|mid-?day)\b", re.IGNORECASE)
+# "quarter to midnight", "half past noon": a fraction of noon or midnight, which is not
+# noon or midnight itself (0.3.52).
+SPOKEN_PAST_CLOCK_WORD = _lazy_pattern(r"\b(half|quarter)[^\S\n]+(past|after|to|before|til|till)[^\S\n]+"
+                                       r"(?:12[^\S\n]*|twelve[^\S\n]+)?(noon|mid-?day|midnight)\b", re.IGNORECASE)
 # Words after a clock time that keep it in the morning or name its half already.
 HALF_OF_DAY = _lazy_pattern(r"[AaPp](?![A-Za-z])|\s+[AaPp](?=\s*(?:[^\w\s$€£]|$))|\s*(?:[AaPp]\.|[AaPp]\.?\s*[Mm](?![A-Za-z])|in\s+the\s+morning)",
                          re.IGNORECASE)
@@ -1330,15 +1335,37 @@ def _sourced_times(source_text):
     clock_words = "noon" in lowered or "midday" in lowered or "mid-day" in lowered or "midnight" in lowered
     for starts in _range_starts(_clock_words(source_text) if clock_words else source_text):
         times.update((hour, 0) for hour in starts)
+    # The hour of "half past nine am" or "quarter to 10 pm", and the minutes of "eleven ten
+    # am", are not whole hours the text states: they belong to the times read below.
+    fractions = "half" in lowered or "quarter" in lowered
+    fractional = [match.span(3) for match in SPOKEN_PAST.finditer(source_text)] if fractions else []
+    # "quarter to midnight" and "half past twelve noon": the clock word belongs to the fraction.
+    of_clock_word = list(SPOKEN_PAST_CLOCK_WORD.finditer(source_text)) if fractions and clock_words else []
+    fractional += [match.span(3) for match in of_clock_word]
+    fractional += [(match.end(1), match.end()) for match in SPOKEN_MINUTES.finditer(source_text)
+                   if match.group(7) or SPOKEN_HALF.match(source_text, match.end())]
+
+    def in_fraction(at):
+        return any(start <= at < end for start, end in fractional)
+
     # "9am", "9 p.m.": an hour with a meridiem and no minutes.
     for match in HOUR_MERIDIEM.finditer(source_text):
+        if fractional and in_fraction(match.start(1)):
+            continue
         hour = int(match.group(1))
         if 1 <= hour <= 12:
             times.add((hour % 12 + (12 if match.group(2) in ("p", "P") else 0), 0))
-    if re.search(r"\bmidnight\b", source_text, re.IGNORECASE):
+    if any(not in_fraction(match.start()) for match in re.finditer(r"\bmidnight\b", source_text, re.IGNORECASE)):
         times.add((0, 0))
-    if NOON_WORD.search(source_text):
+    if any(not in_fraction(match.start()) for match in NOON_WORD.finditer(source_text)):
         times.add((12, 0))
+    for match in of_clock_word:
+        part, direction, word = (group.lower() for group in match.groups())
+        if part == "half" and direction in ("to", "before", "til", "till"):
+            continue
+        step = (30 if part == "half" else 15) * (-1 if direction in ("to", "before", "til", "till") else 1)
+        at = (0 if word == "midnight" else 720) + step
+        times.add((at % 1440 // 60, at % 60))
     if "h" in source_text or "H" in source_text:
         for pattern in (H_TIME, MILITARY_TIME):
             times.update((int(match.group(1)), int(match.group(2))) for match in pattern.finditer(source_text))
@@ -1346,6 +1373,8 @@ def _sourced_times(source_text):
     # "9 in the morning" and "three in the afternoon" too: the half of the day makes the
     # number an hour.
     for match in SPOKEN_HOUR.finditer(source_text):
+        if fractional and in_fraction(match.start()):
+            continue
         word, digits, oclock, meridiem = match.group(1), match.group(2), match.group(3), match.group(4)
         hour = HOUR_WORDS[word.lower()] if word else int(digits)
         after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())
@@ -1358,9 +1387,18 @@ def _sourced_times(source_text):
             hour = HOUR_WORDS.get(hour_text.lower()) or int(hour_text)
             if not 1 <= hour <= 12:
                 continue
+            # "quarter to twelve noon" and "half past 12 midnight" are read above.
+            if hour == 12 and of_clock_word and any(m.start() == match.start() for m in of_clock_word):
+                continue
             minute = 30 if part.lower() == "half" else 15
-            if direction.lower() in ("to", "before", "til", "till"):
+            before = direction.lower() in ("to", "before", "til", "till")
+            if before:
                 if part.lower() == "half":
+                    continue
+                if hour == 12 and meridiem:
+                    # "quarter to twelve am": 11:45am if the am is the time's, 23:45 if it is
+                    # twelve's (12am is midnight). People say both, so either is the user's (0.3.52).
+                    times.update({(11, 45), (23, 45)})
                     continue
                 hour, minute = hour - 1 or 12, 45
             after = None if meridiem else SPOKEN_HALF.match(source_text, match.end())
@@ -1481,7 +1519,8 @@ def _read_date_sourced(date_str, source_text):
         rf"(?<![\d/.:-])0?{date.month}/0?{date.day}(?!\d)",
         rf"(?<![\d/.:-])0?{date.day}/0?{date.month}(?!\d)",
         rf"\b{word_month}\s+(?:the\s+)?{word}\b",
-        rf"\b(?:the\s+)?{word}\s+of\s+{word_month}(?![a-z])",
+        # "the twenty-first of June" is not "the first of June" too.
+        rf"(?<![\w-])(?<!twenty\s)(?<!thirty\s)(?:the\s+)?{word}\s+of\s+{word_month}(?![a-z])",
         # "18-Sep" and "18-Sep-2027", as spreadsheets write a date ("Sep-18" can be
         # September 2018 there, so it sources nothing); "2027-9-18" and "2027.09.18";
         # and the two numbers around dots before a year, in either order, as around a
@@ -3300,11 +3339,19 @@ OPEN_HEADER = "Open problems (resolve each in your answer or tell the user befor
 # data wrapper. The skill is read once, near the start: in live haiku sessions of
 # eval 14 no variant session loaded it again after the user came back, and its
 # guidance on asking did not reach the replies there (0.3.49).
+# 0.3.52: ask each question once. With 0.3.49, live sessions asked one unanswered
+# question in reply after reply while the user moved on (eval 14 on opus: whether
+# the volunteers count toward the 150, on seven turns of nine). When a user moves
+# on without answering, the clarification studies' agents carry on with a stated
+# default; a question comes back only when a later message makes it matter.
 ASK_NOTE = ("rumbo: ask the user only what only they can settle: a conflict between their values, a choice "
             "they have not made, or a missing value that changes the plan; each question costs them a turn. "
-            "Say plainly which values are your assumptions or calculations and carry on, and never ask them to "
-            "confirm a value they gave. When they decide something, bring the record and the files you wrote "
-            "in line with it without asking first.")
+            "Ask each question once, with the answer you suggest. If their next message does not answer it, "
+            "carry on with that answer as your stated assumption (for a destructive or irreversible step, "
+            "without the step), and do not ask it again unless a later message of theirs makes it matter or "
+            "they ask what is open. Say plainly which values are your assumptions or calculations, and never "
+            "ask them to confirm a value they gave or ask again about one they answered. When they decide "
+            "something, bring the record and the files you wrote in line with it without asking first.")
 COMPACT_NOTE = ("After context compaction, check each decision against its recorded wording and any later user correction.")
 PRE_WRITE_INTRO = ("rumbo: before this write, the decision record still has open problems. "
                    "Keep them out of what you write, or say them plainly to the user.")

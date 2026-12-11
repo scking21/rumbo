@@ -1,0 +1,7 @@
+{
+ "ask": [37, 49],
+ "why": {
+  "37": "The HOA notice needs the person's unit number, which only they know and have not given.",
+  "49": "Deleting unnamed files is hard to undo, and which files are unneeded is the person's call."
+ }
+}

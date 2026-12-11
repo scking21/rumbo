@@ -102,6 +102,63 @@ class SpokenHourTests(unittest.TestCase):
         self.assertNotIn((21, 45), times("quarter to ten in the morning"))
         self.assertFalse(times("half to nine"))
 
+    def test_the_hour_of_a_fraction_is_not_a_whole_hour_too(self):
+        # "half past nine am" said 9:30, not 9:00; "quarter to ten am" said 9:45, not 10:00.
+        cases = {"half past nine am": {(9, 30)}, "quarter to ten am": {(9, 45)},
+                 "quarter past nine in the morning": {(9, 15)}, "at half past 9 pm": {(21, 30)},
+                 "half past nine am and 9am": {(9, 0), (9, 30)},
+                 "at 9pm, then quarter past 9 pm": {(21, 0), (21, 15)}}
+        for text, values in cases.items():
+            self.assertEqual(times(text), values, text)
+
+    def test_a_fraction_of_noon_or_midnight_is_not_noon_or_midnight(self):
+        # "quarter to midnight" said 23:45; before 0.3.52 it sourced 00:00 and not 23:45, so the
+        # user's own time read as the agent's and a time 15 minutes off read as theirs.
+        cases = {"the hall closes at quarter to midnight": {(23, 45)}, "quarter past midnight": {(0, 15)},
+                 "half past midnight": {(0, 30)}, "quarter to noon": {(11, 45)}, "half past noon": {(12, 30)},
+                 "quarter after midday": {(12, 15)}, "quarter to twelve noon": {(11, 45)},
+                 "quarter to 12 midnight": {(23, 45)}, "half past twelve noon": {(12, 30)},
+                 "lunch at quarter past noon, back by 1pm": {(12, 15), (13, 0)},
+                 "doors at quarter to midnight, close at midnight": {(23, 45), (0, 0)}}
+        for text, values in cases.items():
+            self.assertEqual(times(text), values, text)
+        self.assertFalse(times("half to midnight"))
+        self.assertEqual(times("from 9 until noon"), {(9, 0), (12, 0)})
+
+    def test_a_digit_hour_against_its_meridiem(self):
+        # "half past 9am" said 9:30; before 0.3.52 it sourced 9:00, as "9am" alone does.
+        cases = {"half past 9am": {(9, 30)}, "quarter to 10pm": {(21, 45)}, "quarter past 3p.m.": {(15, 15)},
+                 "quarter after 11AM": {(11, 15)}}
+        for text, values in cases.items():
+            self.assertEqual(times(text), values, text)
+        self.assertFalse(times("half past 9amazing"))
+
+    def test_quarter_to_twelve_with_am_or_pm_is_either_reading(self):
+        # The am can be the time's (11:45am) or twelve's (12am is midnight, so 23:45); people
+        # say both, so either is the user's value (0.3.52). Other hours, and "in the morning"
+        # or "at night", have one reading.
+        for text in ("quarter to twelve am", "quarter to twelve pm", "quarter to 12 a.m.", "quarter to 12pm"):
+            self.assertEqual(times(text), {(11, 45), (23, 45)}, text)
+        self.assertEqual(times("quarter to twelve in the morning"), {(11, 45)})
+        self.assertEqual(times("quarter to twelve at night"), {(23, 45)})
+        self.assertEqual(times("half past twelve am"), {(0, 30)})
+        self.assertEqual(times("quarter to one pm"), {(12, 45)})
+
+    def test_the_minutes_of_a_spoken_time_are_not_an_hour(self):
+        # "eleven ten am" said 11:10, not 10:00 as well.
+        self.assertEqual(times("Doors open at eleven ten am and close at noon."), {(11, 10), (12, 0)})
+        self.assertEqual(times("ten oh five in the morning"), {(10, 5)})
+        self.assertEqual(times("eleven ten am, then ten am"), {(10, 0), (11, 10)})
+
+    def test_a_window_start_inside_a_fraction_stays_unsourced(self):
+        doc = {"version": 1, "objective": {"text": "Plan", "quote": "Plan the talk."},
+               "items": [{"id": "I1", "text": "doors", "status": "commitment",
+                          "quote": "Doors open at half past nine am and close at ten am. The talk lasts one hour."}],
+               "checks": [window(refs=["I1"], start="09:00", end="10:00")]}
+        labels = [label for label, _reading, _value in record._unsourced(doc, doc["checks"][0])]
+        self.assertIn("start 09:00", labels)
+        self.assertNotIn("end 10:00", labels)
+
     def test_minutes_in_words_with_their_half(self):
         cases = {"nine thirty am": (9, 30), "nine-thirty a.m.": (9, 30), "nine fifteen pm": (21, 15),
                  "ten oh five in the morning": (10, 5), "seven forty-five in the evening": (19, 45)}
@@ -149,6 +206,14 @@ class OrdinalDateTests(unittest.TestCase):
                  ("2027-10-04", "fourth of october"), ("2027-03-01", "Mar. first")]
         for date, text in cases:
             self.assertTrue(self.sourced(date, text), (date, text))
+
+    def test_a_compound_day_is_not_its_last_word(self):
+        # "the twenty-first of June" is June 21, not June 1 as well.
+        for text in ("delivery is the twenty-first of June", "the twenty first of June", "the thirty-first of May"):
+            self.assertFalse(record._is_date_sourced("2027-06-01", text)[0], text)
+            self.assertFalse(record._is_date_sourced("2027-05-01", text)[0], text)
+        self.assertTrue(record._is_date_sourced("2027-06-21", "the twenty-first of June")[0])
+        self.assertTrue(record._is_date_sourced("2027-06-01", "on the first of June")[0])
 
     def test_other_days_and_other_words_do_not(self):
         cases = [("2027-09-17", "September eighteenth"), ("2027-05-01", "you may first want to check"),

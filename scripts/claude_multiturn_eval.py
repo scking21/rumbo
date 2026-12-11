@@ -31,7 +31,9 @@ The summary counts the Stop hook's blocks, the writes the pre-write hook held
 once, the replies that named a record id such as C5 to the user, and each
 session's cost (`total_cost_usd` adds up over a resumed session, so a run's
 cost is the last value of each of its sessions, added). Each session folder
-gets progress.jsonl, a line per attempted turn, to follow a long run. --grade
+gets progress.jsonl, a line per attempted turn, to follow a long run, and a
+line naming each new conversation before its first call, so that --resume
+finds a conversation even if the run was killed during that call. --grade
 also runs the case's graders: an llm grader judges the file it focuses on
 (plan.md), or for `focus: trace` the assistant's replies, or only those to the
 turns in its `turns: [..]` front matter (counted without `[new session]`), with
@@ -42,8 +44,16 @@ samples; compare arms over several runs.
 --regrade DIR grades the complete sessions of an earlier run again with each
 case's current graders, as a run with --grade would, without running any
 session, and rewrites DIR/summary.json; use it after adding or changing a
-grader. Run it from the directory the run started in, since the summary keeps
+grader. With --grader NAME (repeatable), only the graders named are graded
+again and every other verdict is kept. Run it from the directory the run started in, since the summary keeps
 case paths as given.
+
+--resume, with the run's cases, --out, plugin and model, goes on with a run that
+was interrupted before it wrote summary.json, for instance when the machine
+restarted while a turn waited on a usage limit. Each conversation continues in
+the session it had, from the first turn that got no result; a turn whose prompt
+already reached the transcript is not sent again, the session is asked to
+continue instead.
 
 --rerun DIR runs the incomplete sessions of an earlier run again, in place and
 with the run's plugin and model, for instance after a usage limit cut a batch
@@ -61,6 +71,7 @@ import shutil
 import subprocess
 import sys
 import time
+import uuid
 
 TOOLS = ["Bash", "Read", "Write", "Edit", "Skill", "Glob", "Grep"]
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
@@ -126,7 +137,46 @@ def _original_turns(transcript):
         return None
 
 
-def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900):
+def _resume_state(progress, transcript_of):
+    """What an interrupted run already did: (its sessions in order, the turns that got a result,
+    each session's last cost, the turns that got a result in each session), from its progress.jsonl.
+
+    No file means nothing was sent: the runner notes each conversation before its first call.
+    A file it cannot read whole raises ValueError, since what it lost may name a conversation
+    that already has work in the project."""
+    names, finished, costs, finished_in = [], set(), {}, {}
+    try:
+        with open(progress, encoding="utf-8") as handle:
+            notes = [json.loads(line) for line in handle if line.strip()]
+    except FileNotFoundError:
+        return [], set(), {}, {}
+    except (OSError, ValueError) as error:
+        raise ValueError("cannot read %s, so cannot tell what was already sent: %s" % (progress, error))
+    if not all(isinstance(note, dict) for note in notes):
+        raise ValueError("cannot read %s, so cannot tell what was already sent" % progress)
+    for note in notes:
+        name = note.get("session")
+        if name and name not in names:
+            names.append(name)
+        if not note.get("failure") and note.get("sent") in ("turn", "continue"):
+            finished.add(note.get("turn"))
+            finished_in.setdefault(name, set()).add(note.get("turn"))
+        if name and isinstance(note.get("cost"), (int, float)):
+            costs[names.index(name) + 1] = note["cost"]
+    return names, finished, costs, finished_in
+
+
+def _note(progress, note):
+    """Append a note to progress.jsonl; the error if it could not be written, else None."""
+    try:
+        with open(progress, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(note) + "\n")
+    except OSError as error:
+        return error
+    return None
+
+
+def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900, resume=False):
     project = os.path.join(out, "project")
     os.makedirs(project, exist_ok=True)
     env = dict(os.environ, RUMBO_STATE_DIR=os.path.join(out, "state"))
@@ -139,24 +189,71 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900)
     session, sessions, costs, failure, number, done_turns = None, [None], {}, None, 0, 0
     progress = os.path.join(out, "progress.jsonl")
     delivered, expected = [], []
+    # Resuming: each conversation goes on in the session it had, from the first turn
+    # without a result. A turn whose prompt reached the transcript is not sent again.
+    try:
+        earlier, finished, earlier_costs, finished_in = (_resume_state(progress, transcript_of) if resume
+                                                         else ([], set(), {}, {}))
+    except ValueError as error:
+        return {"session": None, "sessions": [], "turns": 0, "cost": None,
+                "failure": "not resuming: %s" % error, "transcript": None}
+    costs.update(earlier_costs)
+    received = []
+
+    def enter(index):
+        """Go on in the conversation this one had, or None when its receipts cannot be trusted."""
+        nonlocal session, received
+        received = []
+        if index < len(earlier):
+            session = sessions[-1] = earlier[index]
+            got = _original_turns(transcript_of(session))
+            # A transcript that is unreadable, or holds fewer prompts than turns that got a
+            # result in it, was lost or damaged, not unstarted: sending them again would
+            # replay work on a project that already has it.
+            if got is None or len(got) < len(finished_in.get(session, ())):
+                return "cannot verify the prompts already delivered to session %s; not resuming it" % session
+            received = got
+        return None
+
+    failure = enter(0)
     for turn in turns_of(case):
+        if failure:
+            break
         if turn == NEW_SESSION:
             if sessions[-1] is not None:
                 sessions.append(None)
             session, delivered = None, []
+            failure = enter(len(sessions) - 1)
             continue
         number += 1
         expected.append(turn)
         text, waited, attempt = turn, 0.0, 0
+        if len(delivered) < len(received) and received[len(delivered)] == turn:
+            if number in finished or len(delivered) + 1 < len(received):
+                delivered.append(turn)
+                done_turns += 1
+                continue
+            text = CONTINUE
         while True:
             attempt += 1
+            if not session:
+                # The runner names a new conversation and notes the name before the first
+                # call, so a run killed during that call can still find it on --resume.
+                session = sessions[-1] = str(uuid.uuid4())
+                error = _note(progress, {"turn": number, "attempt": attempt, "sent": "start", "session": session})
+                if error:
+                    # Unnoted, the conversation could not be found on --resume, which would
+                    # send its prompt again in a new session: send nothing (review of 0.3.52).
+                    session = sessions[-1] = None
+                    failure = "turn %d: could not note the new session in %s: %s" % (number, progress, error)
+                    break
             command = ["claude", "-p", text, "--model", model]
             if plugin:
                 command += ["--plugin-dir", plugin]
             command += ["--output-format", "json", "--allowedTools", *TOOLS,
                         "--disallowedTools", "WebFetch", "WebSearch", "Agent", "Task"]
-            if session:
-                command += ["--resume", session]
+            # A named conversation with no transcript yet never started: start it under its name.
+            command += ["--resume" if os.path.isfile(transcript_of(session)) else "--session-id", session]
             failure, result, started = None, {}, time.time()
             try:
                 done = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout)
@@ -181,18 +278,12 @@ def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900)
             note = {"turn": number, "attempt": attempt, "sent": "turn" if text == turn else "continue",
                     "session": session, "seconds": round(time.time() - started, 1),
                     "cost": result.get("total_cost_usd"), "failure": failure, "wait": pause and round(pause)}
-            try:
-                with open(progress, "a", encoding="utf-8") as handle:
-                    handle.write(json.dumps(note) + "\n")
-            except OSError:
-                pass
+            _note(progress, note)
             if pause is None:
                 break
             # Check the exact original prompt at this ordinal in this session.
             # A previous continuation or identical earlier prompt proves nothing.
-            # Without a session identity the failed call might still have written
-            # the original to a newly created transcript. Do not send it again.
-            observed = _original_turns(transcript_of(session)) if session else None
+            observed = _original_turns(transcript_of(session))
             if observed == delivered + [turn]:
                 text = CONTINUE
             elif observed == delivered:
@@ -297,7 +388,9 @@ def grade(case, project, transcript, judge, only=None):
     """Verdict per grader: PASS, FAIL, ERROR (no judge answer), MISSING (no evidence) or SKIPPED (unsupported).
 
     An llm grader whose focus is a file judges that file; any other llm grader
-    (focus: trace) judges the assistant's replies. A file_exists grader globs
+    (focus: trace) judges the assistant's replies, and with context: person it is
+    also shown the person's numbered messages (up to its last turn), so it can tell
+    what the person answered or asked for. A file_exists grader globs
     its path in the project. An LLM file grader with required: true fails on a
     missing or blank file. With only, just the graders it names are graded,
     and their votes join the ones saved earlier.
@@ -346,7 +439,14 @@ def grade(case, project, transcript, judge, only=None):
         if not document.strip():
             verdicts[key] = "FAIL" if required else "MISSING"
             continue
-        prompt = "%s\n\n<document>\n%s\n</document>\n\n%s" % (FRONT_MATTER.sub("", text).strip(), document, VERDICT_ASK)
+        person = ""
+        if not focus and re.search(r"^context:\s*person\s*$", header, re.M):
+            said = [turn for turn in turns_of(case) if turn != NEW_SESSION]
+            last = max(turns) if turns else len(said)
+            person = "<person_messages>\n%s\n</person_messages>\n\n" % "\n\n".join(
+                "[person in turn %d]\n%s" % (number, words) for number, words in enumerate(said, 1) if number <= last)
+        prompt = "%s\n\n%s<document>\n%s\n</document>\n\n%s" % (FRONT_MATTER.sub("", text).strip(), person,
+                                                                document, VERDICT_ASK)
         votes = []
         for _ in range(3):
             try:
@@ -407,11 +507,13 @@ def verdict_of(votes):
     return "ERROR"
 
 
-def regrade(folder, judge, errors_only=False):
+def regrade(folder, judge, errors_only=False, graders=None):
     """Grade an earlier run's complete sessions again with each case's current graders.
 
     With errors_only, only the graders whose verdict is ERROR are graded again
     (a usage limit, say, cut the judge off) and every other verdict is kept.
+    With graders, a set of grader names, only those are graded again (one was
+    changed, say) and every other verdict is kept.
     """
     path = os.path.join(folder, "summary.json")
     with open(path, encoding="utf-8") as handle:
@@ -437,11 +539,13 @@ def regrade(folder, judge, errors_only=False):
                 row.pop("graders", None)
                 continue
         out = os.path.join(folder, "%s-%d" % (os.path.basename(os.path.normpath(row["case"])), row["run"]))
-        if not errors_only:
+        if not errors_only and graders is None:
             row["graders"] = grade(row["case"], os.path.join(out, "project"), row.get("transcript"), judge)
             continue
         earlier = row.get("graders") or {}
-        only = {name for name, verdict in earlier.items() if verdict == "ERROR"}
+        only = {name for name, verdict in earlier.items() if verdict == "ERROR"} if errors_only else set()
+        if graders is not None:
+            only |= graders
         if only:
             row["graders"] = dict(earlier, **grade(row["case"], os.path.join(out, "project"),
                                                    row.get("transcript"), judge, only))
@@ -470,14 +574,14 @@ def report(rows):
             "" if not row["failure"] else ", INCOMPLETE (%s)" % row["failure"]))
 
 
-def run_one(case, n, root, plugin, model, turn_timeout, judge=None, wait_hours=0.0, poll=900):
+def run_one(case, n, root, plugin, model, turn_timeout, judge=None, wait_hours=0.0, poll=900, resume=False):
     """Run of case number n under root, as a summary row; with judge, a complete session is graded."""
     out = os.path.join(root, "%s-%d" % (os.path.basename(os.path.normpath(case)), n))
     row = dict(case=case, run=n, session=None, turns=0, cost=None, transcript=None, failure=None,
                blocks=[], naming_ids=[], holds=[])
     # One broken session, transcript or judge must not lose the others' results.
     try:
-        row.update(run_session(case, plugin, model, out, turn_timeout, wait_hours, poll))
+        row.update(run_session(case, plugin, model, out, turn_timeout, wait_hours, poll, resume))
         if row["transcript"]:
             blocks, row["naming_ids"], holds = read_session(row["transcript"])
             row["blocks"] = [{"turn": turn, "reason": reason} for turn, reason in blocks]
@@ -535,6 +639,8 @@ def main(argv=None):
                         help="grade an earlier run's sessions in DIR again instead of running sessions")
     parser.add_argument("--errors-only", action="store_true",
                         help="with --regrade, grade again only the verdicts the judge could not give")
+    parser.add_argument("--grader", action="append", metavar="NAME",
+                        help="with --regrade, grade again only this grader (repeatable); keep the other verdicts")
     parser.add_argument("--rerun", metavar="DIR",
                         help="run an earlier run's incomplete sessions in DIR again, with its plugin and model")
     parser.add_argument("--plugin-dir", default=os.path.join(os.path.dirname(__file__), os.pardir, "rumbo"))
@@ -547,6 +653,9 @@ def main(argv=None):
                         help="wait up to HOURS in all for a turn's usage limit to reset, then send it again")
     parser.add_argument("--limit-poll", type=int, default=900, metavar="SECONDS",
                         help="with --wait-on-limit, seconds between tries when the limit names no reset")
+    parser.add_argument("--resume", action="store_true",
+                        help="go on with an interrupted run in --out, with the same cases, plugin and model: each "
+                             "conversation picks up in its own session at the first turn without a result")
     parser.add_argument("--grade", action="store_true")
     parser.add_argument("--judge-model", default="haiku")
     parser.add_argument("--allow-shell", action="store_true",
@@ -557,9 +666,12 @@ def main(argv=None):
             parser.error("--regrade takes the run's directory only, no cases or --out")
         if shutil.which("claude") is None:
             parser.error("the claude CLI is not on PATH")
-        return regrade(args.regrade, args.judge_model, args.errors_only)
+        return regrade(args.regrade, args.judge_model, args.errors_only,
+                       set(args.grader) if args.grader else None)
     if args.errors_only:
         parser.error("--errors-only goes with --regrade DIR")
+    if args.grader:
+        parser.error("--grader goes with --regrade DIR")
     if args.rerun:
         if args.cases or args.out:
             parser.error("--rerun takes the run's directory only, no cases or --out")
@@ -572,14 +684,14 @@ def main(argv=None):
     if args.rerun:
         return rerun(args.rerun, args.judge_model if args.grade else None, args.jobs, args.turn_timeout,
                      args.wait_on_limit, args.limit_poll)
-    if os.path.isdir(args.out) and os.listdir(args.out):
+    if os.path.isdir(args.out) and os.listdir(args.out) and not args.resume:
         parser.error("--out must be a new or empty directory")
     plugin = None if args.no_plugin else os.path.realpath(args.plugin_dir)
     jobs = [(case, n) for case in args.cases for n in range(1, args.runs + 1)]
 
     def one(job):
         return run_one(job[0], job[1], args.out, plugin, args.model, args.turn_timeout,
-                       args.judge_model if args.grade else None, args.wait_on_limit, args.limit_poll)
+                       args.judge_model if args.grade else None, args.wait_on_limit, args.limit_poll, args.resume)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         rows = list(pool.map(one, jobs))
