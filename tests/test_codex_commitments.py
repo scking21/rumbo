@@ -58,6 +58,23 @@ class CodexCommitmentsTests(unittest.TestCase):
         self.assertNotEqual(outcome['effective_status'], 'verified')
         self.assertIn('total_cap', result.stdout)
 
+    def test_price_that_also_defines_the_budget_keeps_a_verified_handoff(self):
+        self.record.parent.mkdir(parents=True)
+        check = dict(id='B', kind='within_budget', amounts=[200], total_cap=600)
+        outcome = dict(id='plan', text='Plan', owner='agent', acceptance='Fits budget',
+                       status='verified', evidence='Recorded quote', required_checks=['B'])
+        for quote in ('The food budget is capped at $200. The total budget matches the quoted price of $600.',
+                      'Food can cost up to $200. Our total budget equals the package price $600.',
+                      'Food can cost up to $200. The $600 package price is our total budget.'):
+            record = dict(version=1, objective=dict(text='Plan', quote=quote), items=[],
+                          target='Event', checks=[check], outcomes=[outcome])
+            self.record.write_text(json.dumps(record))
+            check_result = self.run_cli('check', '--record', str(self.record))
+            self.assertEqual(check_result.returncode, 0, check_result.stdout)
+            result = self.run_cli('handoff', '--record', str(self.record), '--root', str(self.record.parents[1]))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(json.loads(result.stdout)['outcomes'][0]['effective_status'], 'verified')
+
     def test_packaged_validator_refuses_a_circular_replacement_without_hiding_decisions(self):
         self.record.parent.mkdir(parents=True)
         items = [dict(id=name, text=name, quote=name, status='commitment', replaces=[prior])

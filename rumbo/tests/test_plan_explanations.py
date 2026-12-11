@@ -90,6 +90,13 @@ class PlanExplanationTests(unittest.TestCase):
         self.assertEqual(row["quoted_limits_used_as_prices"], [])
         self.assertIn("total_cap", row["price_or_total_roles_unconfirmed"])
 
+    def test_adjacent_limit_and_price_mentions_do_not_imply_equality(self):
+        for text in ("Our budget is one hundred and the price is $600.",
+                     "Budget $100. The total budget is below the quoted price of $600.",
+                     "Budget $100. The budget is not the package price $600."):
+            row = record.explain_checks(document(text, budget([100], 600)))[0]
+            self.assertEqual(row["status"], "UNSOURCED", text)
+
     def test_unlabeled_records_keep_value_only_behavior_and_name_missing_roles(self):
         row = record.explain_checks(document("$10 and $100", budget([10], 100)))[0]
         self.assertEqual(row["status"], "PASS")

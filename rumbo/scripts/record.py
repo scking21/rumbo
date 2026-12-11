@@ -785,6 +785,18 @@ _PRICE_BEFORE = _lazy_pattern(
 _PRICE_AFTER = _lazy_pattern(
     r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
     r"(?:each|per|fee|cost|price|charge)\b", re.I)
+# A price can also define a limit ("our budget matches the quoted price
+# of $600"). Only connect the labels through an explicit relationship in
+# this phrase. Never reach across another figure, list or clause.
+_LIMIT_NOUN = r"(?:budget|cap|ceiling|limit|maximum)"
+_PRICE_NOUN = (r"(?:(?:quoted|listed|agreed|approved|final|package|contract|booking|total|unit) ){0,3}"
+               r"(?:price|cost|fee|quote|rate|estimate|charge)")
+_EQUATED_LIMIT_BEFORE = _lazy_pattern(
+    r"\b" + _LIMIT_NOUN + r" (?:is|equals?|matches?|is set at|is set to|is equal to) "
+    r"(?:(?:the|our|my) )?" + _PRICE_NOUN + r"(?: of| at)? *\Z", re.I)
+_EQUATED_LIMIT_AFTER = _lazy_pattern(
+    r" *" + _PRICE_NOUN + r" (?:is|equals?|matches?|sets?) (?:(?:the|our|my) )?"
+    r"(?:(?:overall|total|spending) )?" + _LIMIT_NOUN + r"\b", re.I)
 
 
 def _money_role(roles, value, text, start, end, before=None):
@@ -800,7 +812,9 @@ def _money_role(roles, value, text, start, end, before=None):
     left = re.sub(r"[^\S\n]+", " ", left)
     left = re.sub(r"(?:[$€£]|\b(?:usd|eur|gbp|cad|aud)) *\Z", "", left, flags=re.I)
     right = re.sub(r"[^\S\n]+", " ", text[end:end + 64].split("\n", 1)[0])
-    if _LIMIT_BEFORE.search(left) or _LIMIT_AFTER.match(right):
+    if _EQUATED_LIMIT_BEFORE.search(left) or _EQUATED_LIMIT_AFTER.match(right):
+        kind = _LIMIT | _PRICE
+    elif _LIMIT_BEFORE.search(left) or _LIMIT_AFTER.match(right):
         kind = _LIMIT
     elif _PRICE_BEFORE.search(left) or _PRICE_AFTER.match(right):
         kind = _PRICE
