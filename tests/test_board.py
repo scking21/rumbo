@@ -89,7 +89,7 @@ class Element {
   focus(){this.focused=true;} select(){this.selected=true;}
 }
 const nodes={};
-for(const id of ['goal','demo','refresh','error','integrity','contract-revision','decision-owner','accepted-count','review-count','attention-count','context-body','contract-context','connection','ledger','task-list','list-empty','task-detail','status-filter'])nodes[id]=new Element('div');
+for(const id of ['goal','demo','refresh','error','integrity','contract-revision','decision-owner','accepted-count','review-count','attention-count','context-body','contract-context','preview','connection','ledger','task-list','list-empty','task-detail','status-filter'])nodes[id]=new Element('div');
 nodes['status-filter'].value='all';
 function findId(node,id){return node.id===id?node:node.children.map(c=>findId(c,id)).find(Boolean);}
 const document={documentElement:new Element('html'),body:new Element('body'),createElement:tag=>new Element(tag),createDocumentFragment:()=>new Element('fragment'),getElementById:id=>nodes[id]||Object.values(nodes).map(n=>findId(n,id)).find(Boolean)};
@@ -163,6 +163,21 @@ class BoardRuntimeTests(unittest.TestCase):
         self.assertIn('Awaiting Maya Chen', detail)
         self.assertEqual(result['fetches'], ['/api/state'])
         self.assertFalse(result['demoHidden'])
+
+    def test_only_offer_previews_for_a_complete_trusted_graph(self):
+        state = copy.deepcopy(STATE)
+        tasks = state['tasks']
+        tasks.append(dict(id='done', title='Final', status='blocked', dependencies=['totals']))
+        tasks[2]['title'] = tasks[0]['title']
+        summary = self.run_ui(state=state)['texts']['preview']
+        self.assertIn('Validate checkout totals (totals)', summary)
+        self.assertIn('Validate checkout totals (retry)', summary)
+        for dependencies in [['gone'], ['totals', 'done']]:
+            tasks[-1]['dependencies'] = dependencies
+            self.assertEqual(self.run_ui(state=state)['texts']['preview'], '')
+        tasks[-1]['dependencies'] = ['totals']
+        state['integrity']['valid'] = 'false'
+        self.assertEqual(self.run_ui(state=state)['texts']['preview'], '')
 
     def test_impact_order_matches_exact_engine_fractions_for_shared_paths(self):
         from fractions import Fraction
@@ -416,6 +431,60 @@ class BoardBrowserTests(unittest.TestCase):
             self.assertTrue(heading.is_visible())
         self.assertEqual(self.page.locator('#task-list button').count(), 3)
         self.assertEqual(self.page.get_by_role('button', name=re.compile(r'^(Accept|Approve|Reject|Authorize)$')).count(), 0)
+
+    def test_preview_uses_joint_prerequisites_without_writing_or_changing_statuses(self):
+        tasks = type(self).current_state['tasks']
+        tasks[2]['dependencies'] = []
+        tasks.extend([
+            dict(id='launch', title='Open store', status='blocked', dependencies=['retry', 'totals']),
+            dict(id='report', title='Report results', status='blocked', dependencies=['launch']),
+        ])
+        self.open_board()
+        panel = self.page.locator('#preview')
+        panel.locator('summary').press('Enter')
+        choices = panel.get_by_role('checkbox')
+        expect(choices).to_have_count(2)
+        expect(panel).to_contain_text('0 tasks open · 3 rounds to finish')
+        calls = type(self).requests.count('/api/state')
+        panel.get_by_role('checkbox', name='Validate checkout totals').press('Space')
+        expect(panel).to_contain_text('1 round until start · Needs Harden retry behavior')
+        expect(panel).to_contain_text('2 rounds until start · Needs Open store')
+        panel.get_by_role('checkbox', name='Harden retry behavior').press('Space')
+        expect(panel).to_contain_text('1 task opens · 3 → 2 rounds to finish')
+        expect(panel).to_contain_text('1 round until start · Needs Open store')
+        expect(self.page.locator('#accepted-count')).to_have_text('1')
+        expect(self.page.locator('#task-list')).to_contain_text('Blocked')
+        self.assertEqual(calls, type(self).requests.count('/api/state'))
+        self.page.set_viewport_size({'width': 320, 'height': 720})
+        self.assertTrue(self.page.evaluate("document.body.scrollWidth <= innerWidth"))
+        panel.get_by_role('button', name='Clear preview').press('Enter')
+        expect(choices.first).to_be_focused()
+        expect(choices.last).not_to_be_checked()
+        expect(panel).to_contain_text('0 tasks open · 3 rounds to finish')
+        panel.get_by_role('checkbox', name='Validate checkout totals').press('Space')
+        self.page.get_by_role('button', name='Refresh', exact=True).click()
+        expect(choices.first).not_to_be_visible()
+        panel.locator('summary').click()
+        expect(panel.locator('input:checked')).to_have_count(0)
+
+    def test_preview_closes_when_state_is_unknown_or_integrity_fails(self):
+        tasks = type(self).current_state['tasks']
+        tasks.append(dict(id='launch', title='Open store', status='blocked', dependencies=['totals']))
+        self.open_board()
+        panel = self.page.locator('#preview')
+        panel.locator('summary').click()
+        panel.get_by_role('checkbox').first.check()
+        expect(panel).to_contain_text('1 task opens')
+        type(self).api_error = True
+        refresh = self.page.get_by_role('button', name='Refresh', exact=True)
+        refresh.click()
+        expect(self.page.locator('#error')).to_be_visible()
+        expect(panel).to_be_hidden()
+        type(self).api_error = False
+        type(self).current_state['integrity']['valid'] = False
+        refresh.click()
+        expect(self.page.locator('#integrity')).to_be_visible()
+        expect(panel).to_be_hidden()
 
     def test_impact_filter_and_keyboard_navigation_across_a_diamond(self):
         tasks = type(self).current_state['tasks']
