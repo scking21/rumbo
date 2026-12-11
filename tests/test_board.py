@@ -164,6 +164,25 @@ class BoardRuntimeTests(unittest.TestCase):
         self.assertEqual(result['fetches'], ['/api/state'])
         self.assertFalse(result['demoHidden'])
 
+    def test_impact_order_matches_exact_engine_fractions_for_shared_paths(self):
+        from fractions import Fraction
+        from rumbo.impact import analyze_impact
+        # A sixth plus a third ties a half. Deliberately list the tasks in
+        # reverse order and share paths to the final deliverable.
+        state = copy.deepcopy(STATE)
+        tasks = [dict(id=k, title='Root-' + k, status='unclaimed', dependencies=[])
+                 for k in 'ihgfedcba']
+        for name, deps in [('x', list('abcdef')), ('y', list('abc')), ('z', list('gh')),
+                           ('end', ['y', 'z', 'a', 'd', 'e', 'f'])]:
+            tasks.append(dict(id=name, title=name, status='blocked', dependencies=deps))
+        state['tasks'] = tasks
+        expected = analyze_impact(state)['ranked_frontier']
+        result = self.run_ui(state=state, steps=[{'filter': 'blockers'}])
+        listing = result['stages'][0]['list']
+        self.assertEqual(re.findall(r'Root-([a-i])', listing), [row['id'] for row in expected])
+        self.assertEqual(re.findall(r'Impact ([0-9/]+)', listing),
+                         [str(Fraction(row['impact_units'])) for row in expected])
+
     def test_uploaded_source_is_not_presented_as_repository_provenance(self):
         state=copy.deepcopy(STATE);state['tasks'][0]['artifact']['source']='uploaded_text'
         result=self.run_ui(state=state)
@@ -397,6 +416,41 @@ class BoardBrowserTests(unittest.TestCase):
             self.assertTrue(heading.is_visible())
         self.assertEqual(self.page.locator('#task-list button').count(), 3)
         self.assertEqual(self.page.get_by_role('button', name=re.compile(r'^(Accept|Approve|Reject|Authorize)$')).count(), 0)
+
+    def test_impact_filter_and_keyboard_navigation_across_a_diamond(self):
+        tasks = type(self).current_state['tasks']
+        for name, dependencies in [('Billing', ['retry']), ('Tax', ['retry']),
+                                   ('Invoice', ['Billing', 'Tax', 'totals'])]:
+            tasks.append(dict(id=name, title=name, status='blocked', dependencies=dependencies))
+        errors = []
+        self.page.on('pageerror', lambda error: errors.append(str(error)))
+        self.open_board()
+        control = self.page.get_by_label('Filter tasks')
+        control.select_option('blockers')
+        rows = self.page.locator('#task-list button')
+        expect(rows).to_have_count(2)
+        expect(rows.first).to_contain_text('Harden retry behavior')
+        expect(rows.first).to_contain_text('Impact 5/2 · 3 tasks waiting')
+        expect(rows.last).to_contain_text('Impact 1/2 · 1 task waiting')
+        rows.first.click()
+        self.page.locator('.related button').filter(has_text='Invoice').press('Enter')
+        expect(self.page.locator('#task-detail')).to_be_focused()
+        expect(self.page.locator('#task-detail h2')).to_have_text('Invoice')
+        expect(self.page.locator('#filter-notice')).to_be_visible()
+        expect(self.page.locator('.related button')).to_have_count(2)
+        self.page.locator('.related button').first.press('Enter')
+        expect(self.page.locator('#task-detail h2')).to_have_text('Harden retry behavior')
+        expect(control).to_have_value('blockers')
+        expect(self.page.locator('#filter-notice')).to_be_hidden()
+        self.page.set_viewport_size({'width': 375, 'height': 812})
+        self.assertTrue(self.page.evaluate("document.body.scrollWidth <= innerWidth"))
+        tasks[2]['status'] = 'accepted'
+        tasks[3]['status'] = tasks[4]['status'] = 'accepted'
+        self.page.get_by_role('button', name='Refresh', exact=True).click()
+        expect(rows).to_have_count(1)
+        expect(rows.first).to_contain_text('Impact 1 · 1 task waiting')
+        expect(self.page.locator('.related')).to_have_count(0)
+        self.assertEqual(errors, [])
 
     def test_actual_engine_http_board_and_live_artifact_change(self):
         from rumbo.demo import create_demo

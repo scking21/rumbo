@@ -25,6 +25,16 @@ logic. “Checks passed” is never labeled as human acceptance. A local hash ch
 checks record consistency; it does not independently prove real-world correctness
 or authenticate a human beyond the engine's configured principal boundary.
 
+## Follow blocked work
+
+Choose **Blocking work · by impact** to see open tasks that other work depends on. Select a task to see what is waiting on it. From a blocked task, **Where to start** jumps over blocked intermediates to the open prerequisites. The filter stays in place. Refresh recomputes the links from the new snapshot.
+
+Each blocked task contributes one point. Follow its unfinished dependencies until you reach tasks that can be worked on now. Ignore accepted branches and count each remaining prerequisite once, even when several paths lead to it. Split the point equally among those prerequisites. The waiting count includes every affected task. The impact score divides credit for shared work.
+
+For example, two tasks each depend on A, and a third task depends on both of them and B. A gets two whole points and half of the third. B gets the other half. The scores sum to three, the number of blocked tasks. Ties use task ID order.
+
+Run `python3 -m rumbo --root "$project_root" impact` for the exact shares, direct dependencies, next tasks and current ledger head. This reads an existing project without creating storage or changing the ledger. It uses the same live artifact and acceptance checks as a snapshot. Impact describes which work depends on a task. Effort, urgency and the owner's next decision remain separate.
+
 ## Standalone local mode
 
 A top-level page reads `GET /api/state` on the same origin and only on load or an
