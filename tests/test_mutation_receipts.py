@@ -50,7 +50,9 @@ class MutationReceiptTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.root = Path(self.tmp.name)
+        # The installed registry requires canonical paths, including on macOS
+        # where the system temporary directory may start with /var.
+        self.root = Path(self.tmp.name).resolve()
         self.now = 1000
         self.owner = Engine(self.root, 'owner', 'human', clock=lambda: self.now)
         self.worker = Engine(self.root, 'maker', 'worker', clock=lambda: self.now)
@@ -261,14 +263,19 @@ class MutationReceiptTests(unittest.TestCase):
                     request('rumbo_connect_project', {'alias':'sample'}, 2),
                     request('rumbo_request_decision', dict(task_id='export', question='One question', response_mode='receipt'), 3),
                     request('rumbo_state', {}, 4),
-                    request('rumbo_submit_review', {}, 5)]
+                    request('rumbo_submit_review', {}, 5),
+                    request('rumbo_claim_task', dict(task_id='export', contract_revision=1, lease_seconds=300), 6),
+                    request('rumbo_submit_artifact', dict(task_id='export', contract_revision=1, path='export.csv'), 7)]
+        target = dict(task_id='export', contract_revision=1, artifact_revision=1, check_key='header-1')
+        requests.extend([request('rumbo_run_checks', dict(target, response_mode='receipt'), 8),
+                         request('rumbo_run_checks', target, 9)])
         env = dict(os.environ, PLUGIN_DATA=str(data)); env.pop('PYTHONPATH', None)
         process = subprocess.run([sys.executable, '-I', str(plugin/'scripts/run_mcp.py')], cwd=plugin,
                                  env=env, input=''.join(json.dumps(r)+'\n' for r in requests), text=True,
                                  capture_output=True, timeout=10)
         self.assertEqual(process.returncode, 0, process.stderr)
         responses = [json.loads(line) for line in process.stdout.splitlines()]
-        self.assertEqual(len(responses), 5)
+        self.assertEqual(len(responses), len(requests))
         catalog = responses[0]['result']['tools']
         replacement = next(tool for tool in catalog if tool['name'] == 'rumbo_replace_check_observation')
         self.assertEqual(replacement['annotations'], dict(readOnlyHint=False, destructiveHint=True,
@@ -292,6 +299,16 @@ class MutationReceiptTests(unittest.TestCase):
         self.assertEqual(state['events_count'], 2)
         self.assertEqual(len(state['requests']), 1)
         self.assertEqual(responses[4]['error']['message'], 'Unknown tool')
+        self.assertNotIn('check_key', by_name['rumbo_run_checks']['required'])
+        self.assertEqual(by_name['rumbo_run_checks']['properties']['check_key']['type'], 'string')
+        receipt = responses[7]['result']['structuredContent']
+        retried = responses[8]['result']['structuredContent']
+        self.assertEqual(receipt['kind'], 'rumbo.check_receipt.v1')
+        self.assertTrue(receipt['check_ack']['appended'])
+        self.assertEqual(retried['check_ack'], dict(receipt['check_ack'], appended=False))
+        self.assertEqual(retried['ledger_head'], receipt['ledger']['head'])
+        self.assertEqual(len(retried['tasks'][0]['evidence']), 1)
+        self.assertEqual(self.owner.snapshot()['events_count'], 5)
 
     def test_actual_stdio_lost_reply_readback_precedes_any_retry(self):
         # One real process commits and emits the response; simulate a consumer losing it.

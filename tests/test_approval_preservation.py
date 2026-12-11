@@ -74,6 +74,28 @@ class ApprovalPreservationTests(unittest.TestCase):
         self.assertEqual(repeated['structuredContent']['code'], 'APPROVAL_PRESERVED')
         self.assertEqual(self.owner.snapshot(), recorded)
 
+    def test_keyed_recording_respects_the_one_use_override_and_can_be_found_after_restart(self):
+        catalog = self.target('catalog')
+        verified = self.call('rumbo_verify_checks', **catalog, preserve_approval=True)['structuredContent']
+        args = dict(catalog, check_key='correction-1', response_mode='receipt')
+        before = self.owner.checkpoint()
+        blocked = self.call('rumbo_run_checks', **args)
+        self.assertEqual(blocked['structuredContent']['code'], 'APPROVAL_PRESERVED')
+        self.assertEqual(before, self.owner.checkpoint())
+        args['record_after_verification'] = verified['approval_preservation']['record_after_verification']
+        ack = self.call('rumbo_run_checks', **args)['structuredContent']['check_ack']
+        self.assertTrue(ack.pop('appended'))
+        after = self.owner.checkpoint()
+        self.assertEqual(after['events_count'], before['events_count'] + 1)
+        spent = self.call('rumbo_run_checks', **args)
+        self.assertEqual(spent['structuredContent']['code'], 'APPROVAL_PRESERVED')
+        self.worker = launcher_protocol()(self.data)
+        self.call('rumbo_connect_project', alias='book')
+        self.addCleanup(self.worker.engine.close)
+        self.assertNotEqual(self.worker.actor, ack['actor'])
+        self.assertEqual(self.call('rumbo_state')['structuredContent']['check_runs'], [ack])
+        self.assertEqual(after, self.owner.checkpoint())
+
     def test_correcting_rejected_options_preserves_one_use(self):
         catalog = self.target('catalog')
         before = self.owner.snapshot()
