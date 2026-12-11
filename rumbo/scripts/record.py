@@ -1411,7 +1411,7 @@ DOT_TIME = _lazy_pattern(r"(?<![0-9:.$€£])([0-9]{1,2})\.([0-9]{2})(?![0-9])[^
 # pm. An end with neither minutes nor am/pm ("June 3-5", "9 to 5") makes no time.
 BARE_HOUR_RANGE = _lazy_pattern(
     r"(?<![0-9:.$€£])([0-9]{1,2})(?:[^\S\n]*[-\u2013\u2014][^\S\n]*|[^\S\n]+(?:to|until|till)[^\S\n]+)([0-9]{1,2})"
-    r"(?::([0-9]{2})(?::([0-9]{2})(?![.,][0-9]))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b)?"
+    r"(?::([0-9]{2})(?::([0-9]{2}))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b)?"
     r"|\.([0-9]{2})(?![0-9])[^\S\n]*([AaPp])\.?[^\S\n]*[Mm]\b"
     r"|(?![0-9])\s*([AaPp])\.?\s*[Mm]\b)", re.IGNORECASE)
 
@@ -1446,7 +1446,7 @@ def _range_starts(text):
             yield {start, other}
 
 
-TIME_TOKEN = _lazy_pattern(r"(?<![0-9:])([0-9]{1,2}):([0-9]{2})(?::([0-9]{2})(?![.,][0-9]))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b\.?)?")
+TIME_TOKEN = _lazy_pattern(r"(?<![0-9:])([0-9]{1,2}):([0-9]{2})(?::([0-9]{2}))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b\.?)?")
 HOUR_MERIDIEM = _lazy_pattern(r"(?<![0-9:.$])([0-9]{1,2})\s*([AaPp])\.?\s*[Mm]\b")
 # As for numbers, which times a text states does not depend on the time looked
 # for, so each text is read once (see _SOURCED_NUMBERS).
@@ -1465,12 +1465,20 @@ def _spoken_time(hour, minute, meridiem, after):
     return {(hour % 12, minute), (hour % 12 + 12, minute)}
 
 
-def _without_subseconds(text):
-    # A decimal tail such as ",9" cannot start a second clock, bare hour
-    # or meridiem token. Keep a separator between the surrounding clauses.
-    if ":" in text and ("," in text or "." in text):
-        return re.sub(r"(?<![\d:])\d{1,2}:\d{2}:\d{2}[.,]\d+", "#", text)
-    return text
+_CLOCK_WITH_SECONDS = _lazy_pattern(r"(?<!\d)\d+(?::\d+){2,}(?:[.,]\d+(?:[:.hH]\d+)*)?")
+
+
+def _whole_minute_clocks(text):
+    """Mask an unusable timestamp once, before any clock reader sees it."""
+    if text.count(":") < 2:
+        return text
+
+    def keep(match):
+        # The tail of "Start:10:12:00,9" cannot start a new bare hour,
+        # meridiem, or range. Keep neighboring tokens separate.
+        return match[0] if re.fullmatch(r"\d{1,2}:\d{2}:00", match[0]) else "#"
+
+    return _CLOCK_WITH_SECONDS.sub(keep, text)
 
 
 def _sourced_times(source_text):
@@ -1479,7 +1487,7 @@ def _sourced_times(source_text):
     if found is not None:
         return found
     original = source_text
-    source_text = _without_subseconds(source_text)
+    source_text = _whole_minute_clocks(source_text)
     times = set()
     for match in TIME_TOKEN.finditer(source_text):
         hour_group, minute_group, seconds_group, meridiem = match.groups()
@@ -6626,12 +6634,12 @@ def _clock_words(line):
 
 def _range_spans(line):
     """Minutes spanned by each clock-time range in line ("9:20-10:35" is 75)."""
+    line = _whole_minute_clocks(line)
     lowered = line.lower()
     if "noon" in lowered or "midday" in lowered or "mid-day" in lowered or "midnight" in lowered:
         line = _clock_words(line)
     if ":" not in line and not re.search(r"\d\s*[ap]\.?\s*m", line, re.IGNORECASE):
         return set()
-    line = _without_subseconds(line)
     spans = set()
     for match in START_END.finditer(line):
         spans |= _range_spans("%s to %s" % (match.group("a"), match.group("b")))

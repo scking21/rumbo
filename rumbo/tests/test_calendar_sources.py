@@ -101,6 +101,16 @@ class CalendarSourcesTests(unittest.TestCase):
                 self.assertFalse(record._is_time_sourced("09:00", quote), quote)
         self.assertEqual(record._range_spans("10:12:00, 9 to 10:15:00"), {75})
 
+    def test_prefixed_fraction_is_not_a_second_time_in_another_notation(self):
+        for tail in ("9", "9am", "09:00", "9h30", "0900h", "9.15pm", "9 o’clock"):
+            for prefix in ("Start:", "Start: ", "(", "9:", ""):
+                quote = prefix + "10:12:00," + tail + " to 10:15:00"
+                with self.subTest(quote=quote):
+                    self.assertEqual(record._sourced_times(quote), {(10, 15)})
+                    self.assertEqual(record._range_spans(quote), set())
+        self.assertTrue(record._is_time_sourced("09:00", "9:00: welcome"))
+        self.assertTrue(record._is_time_sourced("09:00", "10:12:00, 9am"))
+
     def test_nonzero_or_partial_seconds_and_disconnected_times_give_no_span(self):
         for quote in ("23:35:20 to 00:15:00", "23:35:00 to 00:15:01", "23:35:00 to 00:15:00.9",
                       "23:35:00.2 to 00:15:00", "23:35:00 to 00:15:000", "23:35:00 to 00:15:00:00",
