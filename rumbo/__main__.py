@@ -15,6 +15,18 @@ def _json(text,source):
         raise RumboError('BAD_INPUT',source+' is not one valid JSON value: '+str(e))
 
 
+def _schedule_input(filename):
+    path = Path(filename)
+    if not path.is_file():
+        raise RumboError('BAD_INPUT', '--schedule requires a regular file: ' + filename)
+    limit = 128 * 1024
+    with path.open('rb') as stream:
+        raw = stream.read(limit + 1)
+    if len(raw) > limit:
+        raise RumboError('BAD_INPUT', 'Schedule exceeds 128 KiB')
+    return _json(raw.decode('utf-8'), filename)
+
+
 def _decision_review(engine, payload):
     """Capture the review basis once, before the human confirmation prompt."""
     fields(payload, *ACTION_FIELDS['decide'])
@@ -66,6 +78,11 @@ def main(argv=None):
     steer.add_argument('--input',required=True,help='Local JSON array of observed events')
     sub.add_parser('verify',help='Read-only verification of an existing event chain and its current checkpoint')
     impact=sub.add_parser('impact',help='Read-only exact allocation of current task blockers and next tasks')
+    schedule = impact.add_mutually_exclusive_group()
+    schedule.add_argument('--schedule-template', action='store_true',
+                          help='Print a blank JSON estimate sheet for the current project and contract.')
+    schedule.add_argument('--schedule', metavar='PATH',
+                        help='Read workday estimates from JSON and forecast dates, slack and deadline margin.')
     impact.add_argument('--if-accepted', action='append', default=[], metavar='TASK',
                         help='Preview an open task after any repairs and acceptance (repeatable). '
                              'Parallel rounds count dependency steps. No decision is recorded.')
@@ -132,7 +149,20 @@ def main(argv=None):
                 snapshot=engine.snapshot()
                 if not snapshot['contract_revision']:
                     raise RumboError('NO_CONTRACT', 'The existing ledger has no owner-approved contract')
-                result=analyze_impact(snapshot, if_accepted=args.if_accepted)
+                if args.schedule_template:
+                    if args.if_accepted:
+                        raise RumboError('BAD_INPUT', 'Use --if-accepted with --schedule, not --schedule-template')
+                    from .schedule import template
+                    result = template(snapshot)
+                else:
+                    result=analyze_impact(snapshot, if_accepted=args.if_accepted)
+                if args.schedule is not None:
+                    from .schedule import forecast
+                    spec = _schedule_input(args.schedule)
+                    result['schedule'] = forecast(snapshot, spec)
+                    if 'scenario' in result:
+                        scenario = result['scenario']
+                        scenario['schedule'] = forecast(snapshot, spec, assumed_ids=scenario['assumed_ids'])
             elif args.command=='state' and args.question_task is not None:
                 result=engine.observe_question(args.question_task, related_task_ids=args.related_task if args.declare_question_context else None)
             else:

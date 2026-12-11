@@ -53,3 +53,47 @@ To use the same sensitivity check when handing off verified work, bind the budge
 This review recognizes a limited set of English labels near a value. It cannot establish a complete interpretation, associate every quantity with its item, or verify the source transcript. The alternative calculation never edits a decision. The ordinary check and handoff retain their default behavior when the option is absent.
 
 Exit 0 means no active problem was reported. Exit 1 covers an invalid record, a failed or unsourced check, and an opt-in review. Exit 2 indicates a tool or file error. See the [record specification](../rumbo/SPEC.md) for the input rules.
+
+## Keep years with their dates
+
+“Review on 2027-03-20. Deadline 2026-03-21.” misses the deadline by 364 days. If someone exchanges just the years in a `before` check, the recorded arithmetic shows 366 days to spare. The source check now marks the swapped years `UNSOURCED`. A year stated once for otherwise undated month and day pairs still counts. A yearless check still compares dates within a single reference year.
+
+The reader recognizes explicit numeric dates and common month names with a four-digit year. Two different dates can still be assigned to the wrong events, and a slash date such as 3/4 can be ambiguous. Check the original wording. In a `fits_window` check, a direct range such as 23:35:00 to 00:15:00 supplies 40 minutes. The end still requires `end_next_day: true`. The reader does not round nonzero or fractional seconds.
+
+## Check which quantity goes with each price
+
+A quote for two tickets at $20 and ten passes at $90 totals **$940**. Exchanging the group sizes gives **$380** and looks affordable under a $500 limit. Every number still appears in the quote. Run this example from the source checkout to see both assignments.
+
+```sh
+example="$(mktemp -d)"
+cat > "$example/group.json" <<'JSON'
+{
+  "version": 1,
+  "objective": {
+    "text": "Price the visit",
+    "quote": "Tickets cost $20 each for 2 people. Passes cost $90 each for 10 people. Total budget $500."
+  },
+  "items": [],
+  "checks": [{
+    "id": "visit",
+    "kind": "within_budget",
+    "amounts": [{"unit": 20, "quantity": 10}, {"unit": 90, "quantity": 2}],
+    "total_cap": 500
+  }]
+}
+JSON
+python3 rumbo/scripts/record.py explain --record "$example/group.json" --review-pairings
+```
+
+The command reports `REVIEW` and exits 1. In `quantity_pairings`, each entry in `quantity_from` identifies the original line supplying the quantity for the corresponding entry in `rate_lines`. Indices start at zero. A fixed amount stays on its own line.
+
+| Assignment | Quantity source lines | Total | Largest line | Within limits |
+| --- | --- | ---: | ---: | --- |
+| Minimum | `[0, 1]` | $380 | $200 | Yes |
+| Maximum | `[1, 0]` | $940 | $900 | No |
+
+The two extremes cover both the total cap and a common per-line cap. Pairing higher rates with lower counts minimizes both. For rates a ≤ b and counts x ≤ y, changing ax + by to ay + bx reduces the sum by (b − a)(y − x), and neither new product exceeds by. Repeating this exchange sorts the assignments. Pairing high rates with high counts maximizes both. Sorting the rates and quantities takes O(n log n) comparisons for n unit lines.
+
+Only passing budgets with two or more unit prices can change to `REVIEW` under this option. A failed or unsourced check keeps its original result. `sensitive` means some assignments pass and others fail. When counts refer to incompatible units, an alternative may be physically meaningless. Verify against the original wording even when the assignment would fit either way. No number is corrected automatically.
+
+Add the option to a [reviewed handoff](REVIEWED-HANDOFFS.md#review-uncertain-budget-assignments) to check budgets attached to requested outcomes. Use it alongside `--review-roles` to check uncertain price and limit assignments as well.

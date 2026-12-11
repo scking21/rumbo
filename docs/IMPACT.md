@@ -2,6 +2,8 @@
 
 Run `impact` on an existing project to see the [current blocker ranking](BOARD.md#follow-blocked-work). Add `--if-accepted TASK` for each open task you want to try together. This is a local, read-only calculation. It records no decision and grants no permission.
 
+Parallel rounds count steps. With remaining work estimates, use a [workday forecast](SCHEDULE.md) to compare dates, find critical tasks and measure deadline margin.
+
 ## Try the demo
 
 From the source directory, create a synthetic project in a new temporary folder. Skip the first two commands if you already have a demo at `$demo_root`.

@@ -5,6 +5,8 @@ Use the [component table](../README.md#components-and-release-status) to identif
 ## Workflow references
 
 - [Pin the approved delivery surface](DELIVERY-SURFACE.md)
+- [Preview dependencies](IMPACT.md) and [forecast workdays](SCHEDULE.md)
+- [Check prices and quantities](PLANNING-MATH.md)
 - [Reviewed handoffs](REVIEWED-HANDOFFS.md)
 - [Local question observation (v2 candidate)](QUESTION-OBSERVATIONS.md)
 - [Recover a recorded check](CHECK-RECOVERY.md)

@@ -18,6 +18,7 @@ import venv
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_FILES = ('test_core.py', 'test_protocol.py', 'test_demo.py', 'test_impact.py',
+              'test_schedule.py', 'test_schedule_cli.py',
               'test_backup.py', 'test_installed.py', 'test_cli_workflows.py',
               'test_readonly_verify.py', 'test_artifact_json_policy.py',
               'test_decision_clock.py', 'test_json_check_cache.py', 'test_http_disconnect.py')
@@ -51,7 +52,7 @@ def validate_import_paths(source_root, install_prefix, paths):
 def installed_checks(tests):
     """Invoked only by the fresh venv, with isolated (-I) Python startup."""
     modules = {name: importlib.import_module(name) for name in
-               ('rumbo', 'rumbo.core', 'rumbo.protocol', 'rumbo.registry', 'rumbo.installed', 'rumbo.impact')}
+               ('rumbo', 'rumbo.core', 'rumbo.protocol', 'rumbo.registry', 'rumbo.installed', 'rumbo.impact', 'rumbo.schedule')}
     paths = {name: module.__file__ for name, module in modules.items()}
     validate_import_paths(ROOT, sys.prefix, paths)
     entrypoint = Path(sys.executable).with_name('rumbo')

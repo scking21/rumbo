@@ -1411,7 +1411,7 @@ DOT_TIME = _lazy_pattern(r"(?<![0-9:.$€£])([0-9]{1,2})\.([0-9]{2})(?![0-9])[^
 # pm. An end with neither minutes nor am/pm ("June 3-5", "9 to 5") makes no time.
 BARE_HOUR_RANGE = _lazy_pattern(
     r"(?<![0-9:.$€£])([0-9]{1,2})(?:[^\S\n]*[-\u2013\u2014][^\S\n]*|[^\S\n]+(?:to|until|till)[^\S\n]+)([0-9]{1,2})"
-    r"(?::([0-9]{2})(?::([0-9]{2}))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b)?"
+    r"(?::([0-9]{2})(?::([0-9]{2})(?![.,][0-9]))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b)?"
     r"|\.([0-9]{2})(?![0-9])[^\S\n]*([AaPp])\.?[^\S\n]*[Mm]\b"
     r"|(?![0-9])\s*([AaPp])\.?\s*[Mm]\b)", re.IGNORECASE)
 
@@ -1446,7 +1446,7 @@ def _range_starts(text):
             yield {start, other}
 
 
-TIME_TOKEN = _lazy_pattern(r"(?<![0-9:])([0-9]{1,2}):([0-9]{2})(?::([0-9]{2}))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b\.?)?")
+TIME_TOKEN = _lazy_pattern(r"(?<![0-9:])([0-9]{1,2}):([0-9]{2})(?::([0-9]{2})(?![.,][0-9]))?(?![0-9]|:[0-9])(?:\s*([AaPp])\.?\s*[Mm]\b\.?)?")
 HOUR_MERIDIEM = _lazy_pattern(r"(?<![0-9:.$])([0-9]{1,2})\s*([AaPp])\.?\s*[Mm]\b")
 # As for numbers, which times a text states does not depend on the time looked
 # for, so each text is read once (see _SOURCED_NUMBERS).
@@ -1634,6 +1634,34 @@ def _is_date_sourced(date_str, source_text):
     return found
 
 
+def _date_year_matches(date_str, text, date, month, day, word_month, word):
+    """A year elsewhere must not override the year attached to this date.
+
+    Preserve the standalone-year convention for undated month/day references.
+    A repeated month/day can have several explicit years. Any matching pair
+    suffices. Whitespace beside the year must stay within a single quote.
+    """
+    year = date_str[:4]
+    if not re.search(rf"(?<!\d){year}(?!\d)", text):
+        return False
+    m, d = rf"0?{date.month}", rf"0?{date.day}"
+    named = (rf"(?:{month}[ \t]+{day}|{day}[ \t]+(?:of[ \t]+)?{month}|"
+             rf"{word_month}[ \t]+(?:the[ \t]+)?{word}|"
+             rf"(?<!twenty )(?<!thirty ){word}[ \t]+of[ \t]+{word_month})")
+    patterns = (
+        rf"(?<![\d/.:-])(\d{{4}})(?:-{m}-{d}|/{m}/{d}|\.{m}\.{d})(?!\d)",
+        rf"(?<![\d/.:-])(?:{m}/{d}/|{d}/{m}/|{m}\.{d}\.|{d}\.{m}\.|{day}-{month}-)(\d{{4}})(?!\d)",
+        rf"(?<![\w-]){named}(?:,[ \t]*|[ \t]+)(\d{{4}})(?!\d|[-./]\d)",
+    )
+    paired = False
+    for pattern in patterns:
+        for match in re.finditer(pattern, text, re.IGNORECASE):
+            paired = True
+            if match[1] == year:
+                return True
+    return not paired
+
+
 def _read_date_sourced(date_str, source_text):
     """Return (month_day_sourced, year_sourced) for a YYYY-MM-DD or MM-DD date.
 
@@ -1645,7 +1673,7 @@ def _read_date_sourced(date_str, source_text):
     March"), by "20-Mar", "2026-3-20" or "2026.03.20", or by the two numbers
     around dots before a year ("20.03.2026", "3.20.26"; 0.3.48). A range's two
     ends count, joined by a dash or by "to", "through", "thru", "until" or
-    "till". The year only by the 4-digit year. An MM-DD date has no year, so
+    "till". Explicit dates bind their four-digit years. An MM-DD date has no year, so
     year_sourced is False.
     """
     date = parse_date(date_str)
@@ -1702,7 +1730,8 @@ def _read_date_sourced(date_str, source_text):
             break
         if month_day:
             break
-    year = _has_year(date_str) and re.search(rf"(?<!\d){date.year}(?!\d)", source_text) is not None
+    year = _has_year(date_str) and _date_year_matches(
+        date_str, source_text, date, month, day, word_month, word)
     return (month_day, year)
 
 
@@ -2626,7 +2655,13 @@ def _named_corrections(messages):
         if re.search(r"\b(?:unless|if|except)\b", clause, re.IGNORECASE) or re.match(
                 r"^\s*(?:unless|if|except)\b", following, re.IGNORECASE):
             continue
-        target = re.split(r"\s+(?:but|then|because)\b|,", clause, maxsplit=1, flags=re.IGNORECASE)[0]
+        # "Cancel the cover and use the sketch" has a second instruction.
+        # Keep noun pairs like "cover and spine" together. Check the entire
+        # clause for conditions above before isolating the named target.
+        target = re.split(
+            r"\s+(?:but|then|because)\b|,|\s+and\s+(?:then\s+)?(?:please\s+)?"
+            r"(?:use|choose|pick|adopt|try|keep|switch to|go with|replace it with|move to)\s+",
+            clause, maxsplit=1, flags=re.IGNORECASE)[0]
         words = _named_correction_words(target)
         if words and len(target) <= 180:
             result.append((index, words, match["verb"].lower() in _REINSTATEMENT,
@@ -3555,7 +3590,47 @@ def _explain_budget(check, source):
     return result
 
 
-def explain_checks(record, *, review_roles=False):
+def _quantity_pairings(check):
+    """Exact extremes over all assignments of existing quantities to unit lines.
+
+    For 0 <= a <= b and 0 <= x <= y, exchanging ax + by for ay + bx
+    reduces the total by (b-a)(y-x). Both new products are at most by.
+    Thus opposite orders minimize both the sum and largest line. Like
+    orders maximize both. This is a sensitivity test, never a proposed edit.
+    """
+    fixed, rates, quantities = [], {}, {}
+    for i, entry in enumerate(check["amounts"]):
+        if isinstance(entry, dict):
+            rates[i] = decimal.Decimal(str(entry["unit"]))
+            quantities[i] = decimal.Decimal(str(entry["quantity"]))
+        else:
+            fixed.append(decimal.Decimal(str(entry)))
+    if len(rates) < 2:
+        return None
+    cap = decimal.Decimal(str(check["total_cap"]))
+    item_cap = check.get("item_cap")
+    if item_cap is not None:
+        item_cap = decimal.Decimal(str(item_cap))
+    ascending = sorted(rates, key=rates.get)
+
+    def bound(reverse):
+        order = sorted(quantities, key=quantities.get, reverse=reverse)
+        sources = dict(zip(ascending, order))
+        amounts = fixed + [_product(rates[i], quantities[sources[i]]) for i in rates]
+        with decimal.localcontext() as context:
+            context.prec = _sum_precision(amounts)
+            total = sum(amounts, decimal.Decimal(0))
+        largest = max(amounts)
+        fits = total <= cap and (item_cap is None or largest <= item_cap)
+        return {"total": fmt_num(total), "largest_line": fmt_num(largest),
+                "arithmetic_ok": fits, "quantity_from": [sources[i] for i in rates]}
+
+    low, high = bound(True), bound(False)
+    return {"rate_lines": list(rates), "minimum": low, "maximum": high,
+            "sensitive": low["arithmetic_ok"] != high["arithmetic_ok"]}
+
+
+def explain_checks(record, *, review_roles=False, review_pairings=False):
     """Explain current arithmetic without turning source matches into authorization."""
     rows = []
     replaced = replaced_checks(record)
@@ -3571,7 +3646,11 @@ def explain_checks(record, *, review_roles=False):
                    status="FAIL" if not passed else "UNSOURCED" if missing else "PASS")
         if check["kind"] == "within_budget":
             row.update(_explain_budget(check, _source_text(record, check)))
-            if review_roles and row["status"] == "PASS" and row["role_sensitive_fields"]:
+            pairings = _quantity_pairings(check) if review_pairings else None
+            if pairings:
+                row["quantity_pairings"] = pairings
+            if row["status"] == "PASS" and ((review_roles and row["role_sensitive_fields"])
+                                               or (pairings and pairings["sensitive"])):
                 row["status"] = "REVIEW"
         elif check["kind"] == "fits_window":
             end, total, finish = _window(check)
@@ -3809,25 +3888,25 @@ def _binding_observation(artifact, observations):
     return dict(observed, expected_sha256=expected, state=state)
 
 
-def _required_check_results(record, outcomes, *, review_roles=False):
+def _required_check_results(record, outcomes, *, review_roles=False, review_pairings=False):
     """Evaluate only explicitly bound checks, once per ID and review mode."""
     required = {check_id for row in outcomes for check_id in row.get("required_checks", [])}
     if not required:
         return {}
-    if not review_roles or _record_memo(record) is not None:
-        return _bound_results(record, required, review_roles)
+    if not (review_roles or review_pairings) or _record_memo(record) is not None:
+        return _bound_results(record, required, review_roles, review_pairings)
     # Handoff decodes a pinned snapshot directly, bypassing load_record. Reuse
     # its active quote index while checking roles, then release it even in a stream.
     global _READING
     previous = _READING
     try:
         _start_reading(record)
-        return _bound_results(record, required, review_roles)
+        return _bound_results(record, required, review_roles, review_pairings)
     finally:
         _READING = previous
 
 
-def _bound_results(record, required, review_roles):
+def _bound_results(record, required, review_roles, review_pairings):
     retired = retired_checks(record)
     results = {check_id: {"id": check_id, "state": "missing", "detail": "No check with this ID in the record"}
                for check_id in required}
@@ -3845,13 +3924,24 @@ def _bound_results(record, required, review_roles):
                 state = "unsourced" if unsourced else "passed"
             result = {"id": check_id, "state": state,
                       "detail": problem_line(record, check, passed, unsourced) or detail}
-            if review_roles and state == "passed" and check["kind"] == "within_budget":
-                sensitive = _explain_budget(check, _source_text(record, check))["role_sensitive_fields"]
-                if sensitive:
-                    result.update(state="review", detail=(
-                        "Confirm the quoted prices in %s and the budget limit in total_cap. "
-                        "Swapping an uncertain price and the limit changes whether the plan fits."
-                        % ", ".join(sensitive)))
+            if (review_roles or review_pairings) and state == "passed" and check["kind"] == "within_budget":
+                details = []
+                if review_roles:
+                    sensitive = _explain_budget(check, _source_text(record, check))["role_sensitive_fields"]
+                    if sensitive:
+                        details.append("Confirm the quoted prices in %s and the budget limit in total_cap. "
+                                       "Swapping an uncertain price and the limit changes whether the plan fits."
+                                       % ", ".join(sensitive))
+                if review_pairings:
+                    bounds = _quantity_pairings(check)
+                    if bounds and bounds["sensitive"]:
+                        details.append("Reassigning quantities among unit prices can break a budget limit. "
+                                       "Verify each rate and quantity against the quote.")
+                        result["pairing_review"] = True
+                        if review_roles and sensitive:
+                            result["role_review"] = True
+                if details:
+                    result.update(state="review", detail=" ".join(details))
         results[check_id] = result
     return results
 
@@ -4558,14 +4648,15 @@ def _source_check_result(record, outcome, root, plan=None):
     return dict(result, state="passed")
 
 
-def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectations=None, *, review_roles=False):
+def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectations=None, *,
+                   review_roles=False, review_pairings=False):
     """Project the optional outcome ledger into CONTINUE, BOUNDED or COMPLETE."""
     outcomes = record.get("outcomes") or []
     if not outcomes and not unchanged_expectations:
         return {"status": "UNTRACKED", "target": record.get("target"), "outcomes": []}
     # Never let an unqualified precomputed default result satisfy a strict request.
-    if checks is None or review_roles:
-        checks = _required_check_results(record, outcomes, review_roles=review_roles)
+    if checks is None or review_roles or review_pairings:
+        checks = _required_check_results(record, outcomes, review_roles=review_roles, review_pairings=review_pairings)
     bindings = outcomes
     if unchanged_expectations:
         retained = [{"path": path, "sha256": digest} for (_, path), digest in unchanged_expectations.items()]
@@ -4593,8 +4684,11 @@ def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectat
             if open_checks:
                 actions.append("Reconcile the acceptance criteria with required checks: %s" %
                                ", ".join("%s (%s)" % (check["id"], check["state"]) for check in open_checks))
-                if any(check["state"] == "review" for check in open_checks):
+                reviews = [check for check in open_checks if check["state"] == "review"]
+                if any(not check.get("pairing_review") or check.get("role_review") for check in reviews):
                     actions.append("Use explain --review-roles to compare prices and limits with the quoted terms")
+                if any(check.get("pairing_review") for check in reviews):
+                    actions.append("Use explain --review-pairings to check which quantity belongs to each rate")
             if source_problem:
                 actions.append("Reconcile the reviewed source check: " + source_check["detail"])
             next_action = ". ".join(actions)
@@ -4704,7 +4798,8 @@ def cmd_explain(args):
     if faults:
         print(json.dumps({"errors": faults}))
         return 1
-    rows = explain_checks(record, review_roles=args.review_roles)
+    rows = explain_checks(record, review_roles=args.review_roles,
+                          review_pairings=getattr(args, "review_pairings", False))
     print(json.dumps({"checks": rows, "transcript_verified": False}, indent=2))
     return int(any(row["status"] in ("FAIL", "UNSOURCED", "REVIEW") for row in rows))
 
@@ -5242,15 +5337,16 @@ def _delivery_inputs(args):
 
 def cmd_delivery_gate(args):
     review_roles = getattr(args, "review_roles", False)
+    review_pairings = getattr(args, "review_pairings", False)
     if args.stage == "dispatch":
         if args.reviewed_record_sha256 is not None:
             print(json.dumps({"stage": "dispatch", "status": "HOLD",
                               "detail": "dispatch does not accept --reviewed-record-sha256; it does not read the record"},
                              indent=2, sort_keys=True))
             return 2
-        if review_roles:
+        if review_roles or review_pairings:
             print(json.dumps({"stage": "dispatch", "status": "HOLD",
-                              "detail": "dispatch does not read the record. Use --review-roles with external-delivery."},
+                              "detail": "dispatch does not read the record. Use --review-roles or --review-pairings with external-delivery."},
                              indent=2, sort_keys=True))
             return 2
         if not os.path.isdir(args.root):
@@ -5261,13 +5357,13 @@ def cmd_delivery_gate(args):
         return 0 if result["status"] == "PASS" else 1
     return _print_handoff(_handoff_result(args.record, args.root, args.reviewed_record_sha256,
                                          delivery_inputs=_delivery_inputs(args), delivery_stage=args.stage,
-                                         review_roles=review_roles))
+                                         review_roles=review_roles, review_pairings=review_pairings))
 
 
 def _handoff_result(record_path, root, expected, project_identity=None, cache=None, expectations=None,
                     cited_expectations=None, unchanged_expectations=None, observe_outcome=None,
                     receipt_for=None, delivery_inputs=(None, None, None, None), delivery_stage="handoff",
-                    *, review_roles=False):
+                    *, review_roles=False, review_pairings=False):
     """Read one reviewed snapshot and re-observe every bound file in the project."""
     try:
         raw = _read_record_bytes(record_path, HANDOFF_STREAM_RECORD_LIMIT if cache is not None else None)
@@ -5311,10 +5407,11 @@ def _handoff_result(record_path, root, expected, project_identity=None, cache=No
         if not reuse:
             cache.update(sha256=record_sha256, record=record, checks=checks_by_mode)
         checks_by_mode = cache["checks"]
-    if review_roles not in checks_by_mode:
-        checks_by_mode[review_roles] = _required_check_results(
-            record, record.get("outcomes") or [], review_roles=review_roles)
-    report = outcome_report(record, root, checks=checks_by_mode[review_roles],
+    mode = (review_roles, review_pairings)
+    if mode not in checks_by_mode:
+        checks_by_mode[mode] = _required_check_results(
+            record, record.get("outcomes") or [], review_roles=review_roles, review_pairings=review_pairings)
+    report = outcome_report(record, root, checks=checks_by_mode[mode],
                             unchanged_expectations=unchanged_expectations)
     if expectations:
         _apply_bound_expectations(report, expectations)
@@ -5409,7 +5506,8 @@ def _handoff_stream(args, expectations=None, cited_expectations=None, unchanged_
                                      getattr(args, "observe_cited_artifact", None),
                                      getattr(args, "receipt_for", None),
                                      delivery_inputs=_delivery_inputs(args),
-                                     review_roles=getattr(args, "review_roles", False))
+                                     review_roles=getattr(args, "review_roles", False),
+                                     review_pairings=getattr(args, "review_pairings", False))
         print(json.dumps({"sequence": sequence, **result}, separators=(",", ":")), flush=True)
         worst = max(worst, result["exit_code"])
     return worst
@@ -5476,7 +5574,8 @@ def cmd_handoff(args):
                              expectations=expectations, cited_expectations=cited_expectations,
                              unchanged_expectations=unchanged_expectations, observe_outcome=observe,
                              receipt_for=receipt_for, delivery_inputs=_delivery_inputs(args),
-                             review_roles=getattr(args, "review_roles", False))
+                             review_roles=getattr(args, "review_roles", False),
+                             review_pairings=getattr(args, "review_pairings", False))
     return _print_handoff(result)
 
 
@@ -5789,9 +5888,23 @@ def _mentions_history_id(question, item_id):
     return bool(re.search(prefix + re.escape(item_id) + r"(?!\w|[-.]\w)", question))
 
 
+_DECISION_QUERY = _lazy_pattern(
+    r"\b(?:decid(?:e|ed)|decision|status|superseded|replaced|still (?:active|valid|approved)"
+    r"|what happened to|what (?:about|became of)|where (?:is|are|do we stand on))\b",
+    re.IGNORECASE)
+
+
+def _title_phrase(value):
+    # Surround the normalized title with boundaries so a short name cannot
+    # match a prefix of another name. Keep word order and internal articles.
+    words = re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", value).casefold())
+    return " " + " ".join(words) + " "
+
+
 def _lookup_rank(items, newer_of, question):
     terms = _lookup_terms(question)
     former_name = FORMER_NAME.search(question)
+    decision = _title_phrase(question) if _DECISION_QUERY.search(question) else None
     history_terms = terms - HISTORY_CUE_WORDS
     matches = []
     frequency = {}
@@ -5804,8 +5917,14 @@ def _lookup_rank(items, newer_of, question):
             # longer ID such as E17 in E170 or E17-old is not an exact reference.
             exact_id = _mentions_history_id(question, item_id)
             if not former_name and not exact_id:
-                continue
-            lookup_terms = history_terms
+                # A plain status question can name a retired title without
+                # knowing it changed. Require the full title, never a word
+                # picked up from an old quote or a coincidental scope.
+                if not decision or _title_phrase(item["text"]) not in decision:
+                    continue
+                lookup_terms = history_terms & _lookup_terms(item["text"])
+            else:
+                lookup_terms = history_terms
         elif item["status"] == "done":
             continue
         words = " ".join((item["id"], item["text"], item["quote"], item.get("scope") or ""))
@@ -6459,14 +6578,16 @@ def _minutes_phrase(minutes, line):
 # The end has its minutes or a meridiem, and so does the start unless it is a bare
 # hour, which reads as BARE_HOUR_RANGE reads it ("2-4pm" is 120): "30-50" stays a
 # number range, and "$2-4pm" a price.
-CLOCK_END = r"(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?\s*m\b\.?)?"
+# A whole-minute range may include :00 seconds. Reject a partial match
+# before extra digits or fractional seconds, even if only one end has them.
+CLOCK_END = r"(\d{1,2})(?::(\d{2})(?::00)?)?(?![\d:]|[.,]\d)\s*(?:([ap])\.?\s*m\b\.?)?"
 TIME_RANGE = _lazy_pattern(r"(?<![\d:.])" + CLOCK_END + r"\s*(?:-|\u2013|\u2014|to|until|till)\s*" + CLOCK_END + r"(?![\d:])",
                         re.IGNORECASE)
 # "Start the panel at 9:30 and end it at 11:00" and "start the lab at 13:30, ending at
 # 16:00" give one thing's range in two clauses, as eval 14's user did: its length is
 # the user's, as "9:30 to 11:00" is. Two times joined by other words (a 9:00 start and
 # a 12:00 lunch) still make the agent's calculation, as the commitments skill says.
-_CLOCK_TEXT = r"\d{1,2}(?::\d{2})?(?:\s*[ap]\.?\s*m\b\.?)?"
+_CLOCK_TEXT = r"\d{1,2}(?::\d{2}(?::00)?)?(?![\d:]|[.,]\d)(?:\s*[ap]\.?\s*m\b\.?)?"
 START_END = _lazy_pattern(
     r"\b(?:start|starts|starting|begin|begins|beginning)\b[^.;!?\n]{0,30}?\b(?:at|from)\s+(?<![\d:.$\u20ac\u00a3])"
     r"(?P<a>" + _CLOCK_TEXT + r")\s*,?\s*(?:and\s+)?(?:then\s+)?"
@@ -7073,6 +7194,9 @@ def build_parser():
     delivery.add_argument("--root", required=True, help="explicit authorized project root")
     delivery.add_argument("--stage", required=True, choices=("dispatch", "external-delivery"))
     delivery.add_argument("--reviewed-record-sha256", help="optional independent exact record digest")
+    for sub in (explain, handoff, delivery):
+        sub.add_argument("--review-pairings", action="store_true",
+                         help="test reassigning quantities among unit prices. Review a pass if any pairing fails")
     for sub in (handoff, delivery):
         sub.add_argument("--review-roles", action="store_true",
                          help="reopen outcomes when an uncertain price/limit swap changes a required budget pass "

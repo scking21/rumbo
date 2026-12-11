@@ -51,7 +51,9 @@ Run `python3 -m rumbo --root "$demo_root" impact` in a second terminal with the 
 
 To see what could start next, open **Preview dependency changes**. Select the dependency check alone, then add the review. The release can start only when both prerequisites are accepted. Try the [read-only CLI example](docs/IMPACT.md) to compare those two scenarios.
 
-For a budget or schedule, [explain a decision record](docs/PLANNING-MATH.md) to see the remaining time, maximum quantity at a given price, or whether reversing an uncertain price and limit changes the answer.
+To compare dates, start with `impact --schedule-template`, fill in the open tasks’ remaining workdays and run `impact --schedule PATH`. The [forecast example](docs/SCHEDULE.md) shows how two plans with the same number of rounds can finish on different days.
+
+For a budget or schedule, [explain a decision record](docs/PLANNING-MATH.md) to see the remaining time, maximum quantity at a given price, or whether reversing an uncertain price and limit changes the answer. Use [quantity review](docs/PLANNING-MATH.md#check-which-quantity-goes-with-each-price) when each price has its own headcount.
 
 ## Use a real project
 
@@ -65,9 +67,9 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 
 | Component | Version | What's new |
 | --- | --- | --- |
-| Python engine | **0.3.12** | Preview what a group of decisions would unblock and how many parallel rounds would remain. |
-| Local Codex plugin | **0.3.31** | Carry optional budget review into handoffs, receipts and streams. |
-| Claude Code plugin | **0.3.56** | Recognize more price and limit phrases and distinguish fixed allocations from unit prices. |
+| Python engine | **0.3.13** | Forecast completion dates, critical tasks and slack from your workday estimates. |
+| Local Codex plugin | **0.3.32** | Check how matching quantities to different prices changes a budget. |
+| Claude Code plugin | **0.3.57** | Follow full former titles in decision questions and recognize more named cancellations. |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -98,8 +100,8 @@ The goal remains a free public plugin in the OpenAI ecosystem, using the existin
 ## OpenAI plugin packages
 
 ```sh
-python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.31-local-plugin.zip
-python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.12-source.zip
+python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.32-local-plugin.zip
+python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.13-source.zip
 ```
 
 The local archive includes portable root `plugin.json` and `mcp.json`, a compatibility manifest, workflow skills and a real stdio launcher. The installed server starts unbound. Its owner provisions approved aliases in `PLUGIN_DATA/projects.json`; the agent selects one alias once per process with a unique worker identity. Legacy `RUMBO_PROJECT_ROOT`, `RUMBO_ROLE` and `RUMBO_ACTOR` cannot configure this launcher. See [installed setup and lease limits](docs/INSTALLED-PLUGIN.md). No marketplace entry or installation is performed by packaging.
