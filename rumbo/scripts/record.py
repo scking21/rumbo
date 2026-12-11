@@ -780,11 +780,11 @@ _LIMIT_AFTER = _lazy_pattern(
     r"(?:is |as )?(?:(?:the|our|my) )?(?:(?:total|overall|spending|hard) )?"
     r"(?:budget|cap|ceiling|limit|maximum|max)\b", re.I)
 _PRICE_BEFORE = _lazy_pattern(
-    r"\b(?:costs?|price|fee|charge[sd]?|rate|quote[ds]?|priced|invoice|estimate[ds]?|pay|paid)"
+    r"\b(?:costs?|price|fee|charge[sd]?|rate|quote[ds]?|priced|invoice|estimate[ds]?|paid)"
     r"(?: (?:is|of|at|was|equals|will be))? *[:=]? *\Z", re.I)
 _PRICE_AFTER = _lazy_pattern(
     r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
-    r"(?:each|per|fee|cost|price|charge|for)\b", re.I)
+    r"(?:each|per|fee|cost|price|charge)\b", re.I)
 
 
 def _money_role(roles, value, text, start, end, before=None):
@@ -824,8 +824,9 @@ def _budget_binding(check, source):
         price = decimal.Decimal(str(entry["unit"] if rate else entry))
         role = roles.get(price, 0)
         field = "amounts[%d]" % index + (".unit" if rate else "")
-        if (price != cap and role == _LIMIT and cap_role and not cap_role & _LIMIT
-                and (cap_role & _PRICE or price != check.get("item_cap"))):
+        # An allowance on one line may sit under a larger total. Missing
+        # labels on the total cannot by themselves contradict that reading.
+        if role == _LIMIT and cap_role == _PRICE:
             conflicts.append((field, price))
         if not role & _PRICE:
             fields.append(field)

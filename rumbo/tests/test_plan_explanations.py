@@ -65,6 +65,16 @@ class PlanExplanationTests(unittest.TestCase):
                 row = record.explain_checks(doc)[0]
                 self.assertEqual((row["status"], row["unsourced"], row["total_margin"]), ("FAIL", [], "-800"))
 
+    def test_a_line_allowance_and_an_unlabeled_total_do_not_prove_a_reversal(self):
+        for ending in ("We have $600 total.", "We have $600 for the evening.",
+                       "We can pay $600 in total.", "We have a $600 budget."):
+            doc = document("They'll cover up to $200 for food. " + ending, budget([200], 600))
+            row = record.explain_checks(doc)[0]
+            self.assertEqual((row["status"], row["unsourced"]), ("PASS", []), ending)
+        price = document("The booking price is up to $200 and we can spend $500.", budget([200], 500))
+        self.assertEqual(record.explain_checks(price)[0]["status"], "PASS")
+        self.assertEqual(record.explain_checks(price, review_roles=True)[0]["status"], "REVIEW")
+
     def test_only_active_referenced_quotes_supply_roles(self):
         items = [dict(id="prior", text="price", quote="Cost $10", status="commitment"),
                  dict(id="now", text="price", quote="Cost $20", status="commitment", replaces=["prior"]),

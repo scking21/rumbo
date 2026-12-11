@@ -42,7 +42,7 @@ The room costs $40 and the tickets cost $48, leaving $12 of the $100 budget. A f
 
 ## Check a questionable assignment
 
-Suppose a quote says “The venue costs $900. Our total budget is $100.” A record that puts 100 in `amounts` and 900 in `total_cap` fits mathematically. The ordinary check flags the quoted limit used as a price. A handoff requiring that check cannot count the outcome as verified.
+Suppose a quote says “The venue costs $900. Our total budget is $100.” A record that puts 100 in `amounts` and 900 in `total_cap` fits mathematically. The ordinary check flags the reversal when the recorded price appears only as a limit and the recorded limit appears only as a price. A line allowance within a larger unlabeled total can still pass. A handoff requiring that check cannot count the outcome as verified.
 
 When the words just list numbers, the original value check can still pass. Inspect `price_or_total_roles_unconfirmed` for prices and total limits lacking a recognized label. For each uncertain pair of quoted values, the helper exchanges one price with the total cap, keeps the quantity and other lines fixed, and reports the alternative only if the arithmetic outcome changes. `role_sensitive_fields` lists those prices. With `--review-roles`, an otherwise passing sensitive check returns `REVIEW`. Compare the actual quote with the proposed plan before proceeding. This option can flag valid plans too.
 
