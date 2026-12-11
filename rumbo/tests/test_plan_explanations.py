@@ -94,6 +94,39 @@ class PlanExplanationTests(unittest.TestCase):
                 correct = record.explain_checks(document(quote, budget([480], 120)))[0]
                 self.assertEqual((correct["status"], correct["unsourced"]), ("FAIL", []))
 
+    def test_cost_qualifiers_never_convert_a_price_into_a_limit(self):
+        for cost in ("The repairs cost $480 altogether.",
+                     "The supplier quoted $480 altogether.",
+                     "The total cost is 480 dollars altogether.",
+                     "The invoice is $480 available on request.",
+                     "The fee is $480 for all services."):
+            doc = document("Our $120 budget for repairs falls short. " + cost, budget([120], 480))
+            for strict in (True, False):
+                with self.subTest(cost=cost, strict=strict):
+                    row = record.explain_checks(doc, review_roles=strict)[0]
+                    self.assertEqual(row["status"], "UNSOURCED")
+                    self.assertNotIn("basis", row["lines"][0])
+
+    def test_equal_roles_can_straddle_the_amount_but_not_a_clause(self):
+        for ending in ("Our total budget is the $480 bid.",
+                       "The invoice of $480 sets our budget.",
+                       "The $480 package price is also our budget.",
+                       "Our total limit matches the 480 dollar quote.",
+                       "Our budget equals the quoted price of $480."):
+            doc = document("We allocated $120 to repairs. " + ending, budget([120], 480))
+            row = record.explain_checks(doc, review_roles=True)[0]
+            self.assertEqual((row["status"], row["lines"][0].get("basis")), ("PASS", "allocation"), ending)
+
+        for ending in ("Our total budget is below the $480 bid.",
+                       "Our budget is not the $480 bid.",
+                       "The invoice of $480 is over our budget.",
+                       "The invoice of $480. That sets our budget.",
+                       "The invoice of $480 could set our budget.",
+                       "The bid of $480 and the fee of $15 set our budget.",
+                       "The $480 bid is also above our budget."):
+            doc = document("We allocated $120 to repairs. " + ending, budget([120], 480))
+            self.assertEqual(record.explain_checks(doc)[0]["status"], "UNSOURCED", ending)
+
     def test_fixed_allocation_is_distinct_from_a_unit_rate(self):
         for quote in ("Total budget $480. $120 is reserved for food.",
                       "We have $480 altogether. A separate $120 cap for food applies.",

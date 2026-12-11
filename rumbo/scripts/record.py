@@ -770,7 +770,7 @@ def _sourced_numbers(source_text, excluded_unit=None):
 
 # Classify individual occurrences, never a whole sentence or an agent's label.
 # A second mention can legitimately give the same number a different role.
-_LIMIT, _PRICE, _OTHER, _ALLOCATION = 1, 2, 4, 8
+_LIMIT, _PRICE, _OTHER, _ALLOCATION, _EQUAL = 1, 2, 4, 8, 16
 _MONEY_WORDS = r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
 _LIMIT_WORD = r"(?:budget|cap|ceiling|limit|maximum|max|allowance|allocation)"
 # Keep names between a value and its label short. A second number, punctuation,
@@ -785,7 +785,11 @@ _LIMIT_BEFORE = _lazy_pattern(
     r"(?: (?:only|just|exactly))? *[:=]? *\Z", re.I)
 _LIMIT_AFTER = _lazy_pattern(
     _MONEY_WORDS + r"(?:(?:is |as )?(?:(?:the|our|my) )?(?:(?:total|overall|spending|hard) )?"
-    r"(?:" + _CATEGORY + r")?" + _LIMIT_WORD + r"|available|altogether|(?:total )?(?:fund|grant))\b", re.I)
+    r"(?:" + _CATEGORY + r")?" + _LIMIT_WORD + r"|(?:total )?(?:fund|grant))\b", re.I)
+# "Altogether" can qualify a cost as easily as a limit. Require explicit
+# possession or availability and give direct price labels precedence.
+_FUNDS_BEFORE = _lazy_pattern(r"\b(?:have|has|with|got)(?: only| just)? *\Z", re.I)
+_FUNDS_AFTER = _lazy_pattern(_MONEY_WORDS + r"(?:available|altogether|in total)\b", re.I)
 _PRICE_BEFORE = _lazy_pattern(
     r"\b(?:costs?|price|fee|charge[sd]?|rate|quote[ds]?(?: us| me)?|priced|invoice|estimate[ds]?|"
     r"paid|bill|bid|rent|outlay|claimed expenses|(?:forecast|expected|actual|projected) spend|asks?(?: for)?)"
@@ -806,12 +810,20 @@ _ALLOCATION_AFTER = _lazy_pattern(
 _LIMIT_NOUN = r"(?:budget|cap|ceiling|limit|maximum)"
 _PRICE_NOUN = (r"(?:(?:quoted|listed|agreed|approved|final|package|contract|booking|total|unit) ){0,3}"
                r"(?:price|cost|fee|quote|rate|estimate|charge|bid|bill|invoice|rent|outlay)")
-_EQUATED_LIMIT_BEFORE = _lazy_pattern(
-    r"\b" + _LIMIT_NOUN + r" (?:is|equals?|matches?|is set at|is set to|is equal to) "
-    r"(?:(?:the|our|my) )?" + _PRICE_NOUN + r"(?: of| at)? *\Z", re.I)
-_EQUATED_LIMIT_AFTER = _lazy_pattern(
-    r" *" + _PRICE_NOUN + r" (?:is|equals?|matches?|sets?) (?:(?:the|our|my) )?"
-    r"(?:(?:overall|total|spending) )?" + _LIMIT_NOUN + r"\b", re.I)
+_LIMIT_TO_PRICE = (r"\b" + _LIMIT_NOUN + r" (?:is|equals?|matches?|is set at|is set to|is equal to) "
+                   r"(?:(?:the|our|my) )?")
+_PRICE_TO_LIMIT = (r"(?:is(?: also)?|equals?|matches?|sets?) (?:(?:the|our|my) )?"
+                   r"(?:(?:overall|total|spending) )?" + _LIMIT_NOUN + r"\b")
+# In "the budget equals the $60 fee" the equality straddles the
+# amount. Both sides must attach to this occurrence without a clause break.
+_PRICE_PREFIX = r"\b" + _PRICE_NOUN + r"(?: of| at)? *\Z"
+_PRICE_SUFFIX = _MONEY_WORDS + _PRICE_NOUN + r"\b"
+_EQUATED_LIMIT_BEFORE = _lazy_pattern(_LIMIT_TO_PRICE + _PRICE_PREFIX, re.I)
+_EQUATED_LIMIT_AFTER = _lazy_pattern(_PRICE_SUFFIX + " " + _PRICE_TO_LIMIT, re.I)
+_LIMIT_LEFT = _lazy_pattern(_LIMIT_TO_PRICE + r"\Z", re.I)
+_LIMIT_RIGHT = _lazy_pattern(_MONEY_WORDS + _PRICE_TO_LIMIT, re.I)
+_PRICE_LEFT = _lazy_pattern(_PRICE_PREFIX, re.I)
+_PRICE_RIGHT = _lazy_pattern(_PRICE_SUFFIX, re.I)
 
 
 def _money_role(roles, value, text, start, end, before=None):
@@ -827,8 +839,10 @@ def _money_role(roles, value, text, start, end, before=None):
     left = re.sub(r"[^\S\n]+", " ", left)
     left = re.sub(r"(?:[$€£]|\b(?:usd|eur|gbp|cad|aud)) *\Z", "", left, flags=re.I)
     right = re.sub(r"[^\S\n]+", " ", text[end:end + 64].split("\n", 1)[0])
-    if _EQUATED_LIMIT_BEFORE.search(left) or _EQUATED_LIMIT_AFTER.match(right):
-        kind = _LIMIT | _PRICE
+    if (_EQUATED_LIMIT_BEFORE.search(left) or _EQUATED_LIMIT_AFTER.match(right)
+            or (_LIMIT_LEFT.search(left) and _PRICE_RIGHT.match(right))
+            or (_PRICE_LEFT.search(left) and _LIMIT_RIGHT.match(right))):
+        kind = _LIMIT | _PRICE | _EQUAL
     elif (_ALLOCATION_BEFORE.search(left) or _ALLOCATION_AFTER.match(right)
           or (left.lower().endswith((" own ", " separate ")) and _LIMIT_AFTER.match(right))):
         kind = _LIMIT | _ALLOCATION
@@ -836,6 +850,8 @@ def _money_role(roles, value, text, start, end, before=None):
         kind = _LIMIT
     elif _PRICE_BEFORE.search(left) or _PRICE_AFTER.match(right):
         kind = _PRICE
+    elif _FUNDS_BEFORE.search(left) and _FUNDS_AFTER.match(right):
+        kind = _LIMIT
     else:
         kind = _OTHER
     roles[value] = roles.get(value, 0) | kind
@@ -862,7 +878,8 @@ def _budget_binding(check, source):
             conflicts.append((field, price))
         # An explicit fixed allocation can be counted under a larger
         # budget. It does not establish a price for each of several units.
-        if not rate and price < cap and role == (_LIMIT | _ALLOCATION) and cap_role == _LIMIT:
+        if (not rate and price < cap and role == (_LIMIT | _ALLOCATION)
+                and cap_role in (_LIMIT, _LIMIT | _PRICE | _EQUAL)):
             allocations.add(field)
         elif not role & _PRICE:
             fields.append(field)

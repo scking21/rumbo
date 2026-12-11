@@ -147,6 +147,25 @@ class CodexCommitmentsTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(json.loads(result.stdout)['outcomes'][0]['effective_status'], 'verified')
 
+    def test_qualified_price_and_explicit_budget_equivalence_in_packaged_handoff(self):
+        self.record.parent.mkdir(parents=True)
+        check = dict(id='B', kind='within_budget', amounts=[120], total_cap=480)
+        outcome = dict(id='plan', text='Plan', owner='agent', acceptance='Fits budget',
+                       status='verified', evidence='Original quote', required_checks=['B'])
+        for quote, expected in [
+            ('Our $120 budget for repairs falls short. The repairs cost $480 altogether.', 'CONTINUE'),
+            ('We allocated $120 to repairs. Our total budget is the $480 bid.', 'COMPLETE'),
+            ('We allocated $120 to repairs. The invoice of $480 sets our budget.', 'COMPLETE')
+        ]:
+            doc = dict(version=1, objective=dict(text='Repairs', quote=quote), items=[], checks=[check],
+                       target='Plan', outcomes=[outcome])
+            self.record.write_text(json.dumps(doc))
+            for opts in ([], ['--review-roles']):
+                reply = self.run_cli('handoff', '--record', str(self.record),
+                                     '--root', str(self.record.parents[1]), *opts)
+                self.assertEqual(reply.returncode, int(expected == 'CONTINUE'), reply.stdout + reply.stderr)
+                self.assertEqual(json.loads(reply.stdout)['status'], expected)
+
     def test_packaged_validator_refuses_a_circular_replacement_without_hiding_decisions(self):
         self.record.parent.mkdir(parents=True)
         items = [dict(id=name, text=name, quote=name, status='commitment', replaces=[prior])
