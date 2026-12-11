@@ -4,8 +4,8 @@ A check can commit just before the connection drops. Recording it a second time
 creates new evidence. If the owner accepted the first evidence in between,
 the second recording can reopen that decision and block dependent tasks.
 
-Use a fresh, nonsecret `check_key` for each intended recording. Local Python
-engine 0.3.10, its CLI and stdio server, and Codex plugin 0.3.29 support this.
+Use a fresh, nonsecret `check_key` for each intended recording. This option first shipped in Python
+engine 0.3.10 (CLI and stdio) and local Codex plugin 0.3.29.
 On MCP, first confirm that `rumbo_run_checks` advertises the field in
 `tools/list`. The Python HTTP and Sites catalogs do not offer this option.
 
