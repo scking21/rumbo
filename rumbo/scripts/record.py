@@ -770,27 +770,42 @@ def _sourced_numbers(source_text, excluded_unit=None):
 
 # Classify individual occurrences, never a whole sentence or an agent's label.
 # A second mention can legitimately give the same number a different role.
-_LIMIT, _PRICE, _OTHER = 1, 2, 4
+_LIMIT, _PRICE, _OTHER, _ALLOCATION = 1, 2, 4, 8
+_MONEY_WORDS = r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
+_LIMIT_WORD = r"(?:budget|cap|ceiling|limit|maximum|max|allowance|allocation)"
+# Keep names between a value and its label short. A second number, punctuation,
+# a conjunction or an unrelated verb must not transfer a role across a clause.
+_CATEGORY = (r"(?!(?:and|or|but|for|is|are|was|were|has|with|plus|of|to|in|on|if|vs|against|"
+             r"over|under|above|below|within|from|more|less|beyond|exceeds?|before|after) )[a-z][a-z-]{0,19} ")
 _LIMIT_BEFORE = _lazy_pattern(
-    r"\b(?:budget(?:ed)?|cap(?:ped)?|ceiling|limit|maximum|max|at most|up to|no more than|"
+    r"\b(?:" + _LIMIT_WORD + r"|budgeted|capped|limited|funding|approved amount|fund|grant|"
+    r"at most|up to|no more than|(?:can|may) (?:only )?spend|"
     r"(?:not|never|don't|can't) (?:exceed|go over)|(?:stay|keep it) (?:under|below))"
-    r"(?: (?:is|of|at|to|was|equals|is set at|set at|will be))? *[:=]? *\Z", re.I)
+    r"(?: (?:is|of|at|to|was|equals|is set at|set at|will be|stops at|totals|available))?"
+    r"(?: (?:only|just|exactly))? *[:=]? *\Z", re.I)
 _LIMIT_AFTER = _lazy_pattern(
-    r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
-    r"(?:is |as )?(?:(?:the|our|my) )?(?:(?:total|overall|spending|hard) )?"
-    r"(?:budget|cap|ceiling|limit|maximum|max)\b", re.I)
+    _MONEY_WORDS + r"(?:(?:is |as )?(?:(?:the|our|my) )?(?:(?:total|overall|spending|hard) )?"
+    r"(?:" + _CATEGORY + r")?" + _LIMIT_WORD + r"|available|altogether|(?:total )?(?:fund|grant))\b", re.I)
 _PRICE_BEFORE = _lazy_pattern(
-    r"\b(?:costs?|price|fee|charge[sd]?|rate|quote[ds]?|priced|invoice|estimate[ds]?|paid)"
-    r"(?: (?:is|of|at|was|equals|will be))? *[:=]? *\Z", re.I)
+    r"\b(?:costs?|price|fee|charge[sd]?|rate|quote[ds]?(?: us| me)?|priced|invoice|estimate[ds]?|"
+    r"paid|bill|bid|rent|outlay|claimed expenses|(?:forecast|expected|actual|projected) spend|asks?(?: for)?)"
+    r"(?: (?:is|are|of|at|was|equals|will be|comes? to|totals?))? *[:=]? *\Z", re.I)
 _PRICE_AFTER = _lazy_pattern(
-    r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
-    r"(?:each|per|fee|cost|price|charge)\b", re.I)
+    _MONEY_WORDS + r"(?:each|per|fee|cost|price|charge|rate|quote|estimate|bid|rent|"
+    r"(?:" + _CATEGORY + r")?(?:invoice|bill))\b", re.I)
+_ALLOCATION_BEFORE = _lazy_pattern(
+    r"\b(?:set aside|earmarked|allocated|reserved|(?:sub-?)?(?:allocation|allowance) (?:is|of)(?: exactly)?|"
+    r"sub-?(?:limit|budget|cap)(?: of| is)?) *[:=]? *\Z", re.I)
+_ALLOCATION_AFTER = _lazy_pattern(
+    _MONEY_WORDS + r"(?:(?:is |was )?(?:set aside|allocated|earmarked|reserved) (?:for|to)|"
+    r"(?:" + _CATEGORY + r")?(?:allocation|allowance|sub-?(?:limit|budget|cap))|"
+    r"(?:(?:spending|hard) )?(?:cap|limit|ceiling|budget) for)\b", re.I)
 # A price can also define a limit ("our budget matches the quoted price
 # of $600"). Only connect the labels through an explicit relationship in
 # this phrase. Never reach across another figure, list or clause.
 _LIMIT_NOUN = r"(?:budget|cap|ceiling|limit|maximum)"
 _PRICE_NOUN = (r"(?:(?:quoted|listed|agreed|approved|final|package|contract|booking|total|unit) ){0,3}"
-               r"(?:price|cost|fee|quote|rate|estimate|charge)")
+               r"(?:price|cost|fee|quote|rate|estimate|charge|bid|bill|invoice|rent|outlay)")
 _EQUATED_LIMIT_BEFORE = _lazy_pattern(
     r"\b" + _LIMIT_NOUN + r" (?:is|equals?|matches?|is set at|is set to|is equal to) "
     r"(?:(?:the|our|my) )?" + _PRICE_NOUN + r"(?: of| at)? *\Z", re.I)
@@ -814,6 +829,9 @@ def _money_role(roles, value, text, start, end, before=None):
     right = re.sub(r"[^\S\n]+", " ", text[end:end + 64].split("\n", 1)[0])
     if _EQUATED_LIMIT_BEFORE.search(left) or _EQUATED_LIMIT_AFTER.match(right):
         kind = _LIMIT | _PRICE
+    elif (_ALLOCATION_BEFORE.search(left) or _ALLOCATION_AFTER.match(right)
+          or (left.lower().endswith((" own ", " separate ")) and _LIMIT_AFTER.match(right))):
+        kind = _LIMIT | _ALLOCATION
     elif _LIMIT_BEFORE.search(left) or _LIMIT_AFTER.match(right):
         kind = _LIMIT
     elif _PRICE_BEFORE.search(left) or _PRICE_AFTER.match(right):
@@ -832,7 +850,7 @@ def _budget_binding(check, source):
     roles = _number_reading(source, MONEY_EXCLUDED_UNIT)[1]
     cap = decimal.Decimal(str(check["total_cap"]))
     cap_role = roles.get(cap, 0)
-    fields, conflicts = [], []
+    fields, conflicts, allocations = [], [], set()
     for index, entry in enumerate(check["amounts"]):
         rate = isinstance(entry, dict)
         price = decimal.Decimal(str(entry["unit"] if rate else entry))
@@ -840,13 +858,17 @@ def _budget_binding(check, source):
         field = "amounts[%d]" % index + (".unit" if rate else "")
         # An allowance on one line may sit under a larger total. Missing
         # labels on the total cannot by themselves contradict that reading.
-        if role == _LIMIT and cap_role == _PRICE:
+        if role in (_LIMIT, _LIMIT | _ALLOCATION) and cap_role == _PRICE:
             conflicts.append((field, price))
-        if not role & _PRICE:
+        # An explicit fixed allocation can be counted under a larger
+        # budget. It does not establish a price for each of several units.
+        if not rate and price < cap and role == (_LIMIT | _ALLOCATION) and cap_role == _LIMIT:
+            allocations.add(field)
+        elif not role & _PRICE:
             fields.append(field)
     if not cap_role & _LIMIT:
         fields.append("total_cap")
-    return conflicts, fields
+    return conflicts, fields, allocations
 
 
 NUMBER_COMMA = _lazy_pattern(r"(?<=\d),(?=\d)")
@@ -1974,7 +1996,7 @@ def _read_unsourced(check, source, values_key=None):
         if entry is not None:
             unsourced.append(entry)
     if check["kind"] == "within_budget":
-        conflicts, _ = _budget_binding(check, source)
+        conflicts, _, _ = _budget_binding(check, source)
         for field, limit in conflicts:
             label = ("amounts unit " if field.endswith(".unit") else "amounts ") + fmt_num(limit)
             unsourced.append((label, "money", limit))
@@ -3477,7 +3499,7 @@ def _swapped_budget(price, quantity, cap, rest, item_cap, other_over_item):
 def _explain_budget(check, source):
     amounts, _, total, cap, item_cap, excess = _budget(check)
     over = sum(value > item_cap for value in amounts) if item_cap is not None else 0
-    conflicts, unconfirmed = _budget_binding(check, source)
+    conflicts, unconfirmed, allocations = _budget_binding(check, source)
     unknown = set(unconfirmed)
     money = _sourced_numbers(source, MONEY_EXCLUDED_UNIT)
     lines, sensitive = [], []
@@ -3497,8 +3519,10 @@ def _explain_budget(check, source):
                 quantity = decimal.Decimal(str(entry["quantity"]))
                 line.update(unit=fmt_num(unit), quantity=fmt_num(quantity),
                             capacity=_capacity(unit, cap - rest, item_cap, other_over_item))
-            if (unit != cap and cap >= 0 and unit in money and cap in money
-                    and ("total_cap" in unknown or field in unknown)):
+            if field in allocations:
+                line["basis"] = "allocation"
+            elif (unit != cap and cap >= 0 and unit in money and cap in money
+                  and ("total_cap" in unknown or field in unknown)):
                 swap = _swapped_budget(unit, quantity, cap, rest, item_cap, other_over_item)
                 if swap["arithmetic_ok"] != (excess <= 0 and not over):
                     line["if_price_and_total_cap_swapped"] = swap
