@@ -2739,6 +2739,7 @@ def validate_record(record):
         else:
             item_ids.add(item_id)
 
+    item_edges = {}
     for index, item in enumerate(items):
         base = "items[%d]" % index
         if not isinstance(item, dict):
@@ -2793,6 +2794,15 @@ def validate_record(record):
                             "RECORD_BAD_REF",
                             "replace an id that exists in items",
                         )
+                    elif isinstance(item.get("id"), str):
+                        item_edges.setdefault(item["id"], []).append(ref_id)
+
+    # A cycle would retire all its members from summaries and source checks.
+    cyclic = _on_a_cycle(item_edges, include_self=True)
+    if cyclic:
+        for index, item in enumerate(items):
+            if isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"] in cyclic:
+                fault("items[%d].replaces" % index, "RECORD_BAD_REF", "replaces must not form a cycle")
 
     faults.extend(_validate_outcomes(record))
 
@@ -2895,12 +2905,15 @@ def _validate_check_replaces(checks, check_ids):
     return faults
 
 
-def _on_a_cycle(edges):
-    """Ids on a cycle of edges, with no edge from an id to itself.
+def _on_a_cycle(edges, include_self=False):
+    """Ids on a cycle of edges, optionally including self edges.
 
     Tarjan's strongly connected components, without recursion, so it takes
     time linear in the record however long its chains of replacements are:
-    an id is on a cycle when its component has another member.
+    an id is on a cycle when its component has another member.  The check
+    replacement validator keeps the historical default of excluding self
+    edges because it reports those links separately; item replacement
+    validation passes ``include_self=True``.
     """
     order, low, on_stack, stack, cyclic = {}, {}, set(), [], set()
     for root in edges:
@@ -2934,7 +2947,7 @@ def _on_a_cycle(edges):
                         component.append(member)
                         if member == node:
                             break
-                    if len(component) > 1:
+                    if len(component) > 1 or (include_self and node in edges.get(node, ())):
                         cyclic.update(component)
     return cyclic
 

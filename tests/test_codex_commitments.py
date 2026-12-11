@@ -24,6 +24,21 @@ class CodexCommitmentsTests(unittest.TestCase):
         self.record = self.base/'project space/.rumbo/record.json'
     def run_cli(self, *args, input=None):
         return subprocess.run([sys.executable, '-I', '-S', str(self.plugin/'scripts/commitments.py'), *args], input=input, text=True, capture_output=True, cwd=self.base, timeout=10)
+    def test_packaged_validator_refuses_a_circular_replacement_without_hiding_decisions(self):
+        self.record.parent.mkdir(parents=True)
+        items = [dict(id=name, text=name, quote=name, status='commitment', replaces=[prior])
+                 for name, prior in [('a', 'b'), ('b', 'a')]]
+        record = dict(version=1, objective=dict(text='Ship', quote='Ship'), items=items, checks=[])
+        self.record.write_text(json.dumps(record))
+        before = self.record.read_bytes()
+        result = self.run_cli('validate', '--record', str(self.record))
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout.count('replaces must not form a cycle'), 2)
+        self.assertEqual(self.record.read_bytes(), before)
+        del items[0]['replaces']
+        self.record.write_text(json.dumps(record))
+        self.assertEqual(self.run_cli('validate', '--record', str(self.record)).returncode, 0)
+
     def test_pinned_handoff_uses_the_record_that_is_projected(self):
         import hashlib
         project = self.record.parent.parent
