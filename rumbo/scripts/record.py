@@ -770,33 +770,60 @@ def _sourced_numbers(source_text, excluded_unit=None):
 
 # Classify individual occurrences, never a whole sentence or an agent's label.
 # A second mention can legitimately give the same number a different role.
-_LIMIT, _PRICE, _OTHER = 1, 2, 4
+_LIMIT, _PRICE, _OTHER, _ALLOCATION, _EQUAL = 1, 2, 4, 8, 16
+_MONEY_WORDS = r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
+_LIMIT_WORD = r"(?:budget|cap|ceiling|limit|maximum|max|allowance|allocation)"
+# Keep names between a value and its label short. A second number, punctuation,
+# a conjunction or an unrelated verb must not transfer a role across a clause.
+_CATEGORY = (r"(?!(?:and|or|but|for|is|are|was|were|has|with|plus|of|to|in|on|if|vs|against|"
+             r"over|under|above|below|within|from|more|less|beyond|exceeds?|before|after) )[a-z][a-z-]{0,19} ")
 _LIMIT_BEFORE = _lazy_pattern(
-    r"\b(?:budget(?:ed)?|cap(?:ped)?|ceiling|limit|maximum|max|at most|up to|no more than|"
+    r"\b(?:" + _LIMIT_WORD + r"|budgeted|capped|limited|funding|approved amount|fund|grant|"
+    r"at most|up to|no more than|(?:can|may) (?:only )?spend|"
     r"(?:not|never|don't|can't) (?:exceed|go over)|(?:stay|keep it) (?:under|below))"
-    r"(?: (?:is|of|at|to|was|equals|is set at|set at|will be))? *[:=]? *\Z", re.I)
+    r"(?: (?:is|of|at|to|was|equals|is set at|set at|will be|stops at|totals|available))?"
+    r"(?: (?:only|just|exactly))? *[:=]? *\Z", re.I)
 _LIMIT_AFTER = _lazy_pattern(
-    r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
-    r"(?:is |as )?(?:(?:the|our|my) )?(?:(?:total|overall|spending|hard) )?"
-    r"(?:budget|cap|ceiling|limit|maximum|max)\b", re.I)
+    _MONEY_WORDS + r"(?:(?:is |as )?(?:(?:the|our|my) )?(?:(?:total|overall|spending|hard) )?"
+    r"(?:" + _CATEGORY + r")?" + _LIMIT_WORD + r"|(?:total )?(?:fund|grant))\b", re.I)
+# "Altogether" can qualify a cost as easily as a limit. Require explicit
+# possession or availability and give direct price labels precedence.
+_FUNDS_BEFORE = _lazy_pattern(r"\b(?:have|has|with|got)(?: only| just)? *\Z", re.I)
+_FUNDS_AFTER = _lazy_pattern(_MONEY_WORDS + r"(?:available|altogether|in total)\b", re.I)
 _PRICE_BEFORE = _lazy_pattern(
-    r"\b(?:costs?|price|fee|charge[sd]?|rate|quote[ds]?|priced|invoice|estimate[ds]?|paid)"
-    r"(?: (?:is|of|at|was|equals|will be))? *[:=]? *\Z", re.I)
+    r"\b(?:costs?|price|fee|charge[sd]?|rate|quote[ds]?(?: us| me)?|priced|invoice|estimate[ds]?|"
+    r"paid|bill|bid|rent|outlay|claimed expenses|(?:forecast|expected|actual|projected) spend|asks?(?: for)?)"
+    r"(?: (?:is|are|of|at|was|equals|will be|comes? to|totals?))? *[:=]? *\Z", re.I)
 _PRICE_AFTER = _lazy_pattern(
-    r" *(?:(?:dollars?|euros?|pounds?|usd|eur|gbp|cad|aud|cents?) +)?"
-    r"(?:each|per|fee|cost|price|charge)\b", re.I)
+    _MONEY_WORDS + r"(?:each|per|fee|cost|price|charge|rate|quote|estimate|bid|rent|"
+    r"(?:" + _CATEGORY + r")?(?:invoice|bill))\b", re.I)
+_ALLOCATION_BEFORE = _lazy_pattern(
+    r"\b(?:set aside|earmarked|allocated|reserved|(?:sub-?)?(?:allocation|allowance) (?:is|of)(?: exactly)?|"
+    r"sub-?(?:limit|budget|cap)(?: of| is)?) *[:=]? *\Z", re.I)
+_ALLOCATION_AFTER = _lazy_pattern(
+    _MONEY_WORDS + r"(?:(?:is |was )?(?:set aside|allocated|earmarked|reserved) (?:for|to)|"
+    r"(?:" + _CATEGORY + r")?(?:allocation|allowance|sub-?(?:limit|budget|cap))|"
+    r"(?:(?:spending|hard) )?(?:cap|limit|ceiling|budget) for)\b", re.I)
 # A price can also define a limit ("our budget matches the quoted price
 # of $600"). Only connect the labels through an explicit relationship in
 # this phrase. Never reach across another figure, list or clause.
 _LIMIT_NOUN = r"(?:budget|cap|ceiling|limit|maximum)"
 _PRICE_NOUN = (r"(?:(?:quoted|listed|agreed|approved|final|package|contract|booking|total|unit) ){0,3}"
-               r"(?:price|cost|fee|quote|rate|estimate|charge)")
-_EQUATED_LIMIT_BEFORE = _lazy_pattern(
-    r"\b" + _LIMIT_NOUN + r" (?:is|equals?|matches?|is set at|is set to|is equal to) "
-    r"(?:(?:the|our|my) )?" + _PRICE_NOUN + r"(?: of| at)? *\Z", re.I)
-_EQUATED_LIMIT_AFTER = _lazy_pattern(
-    r" *" + _PRICE_NOUN + r" (?:is|equals?|matches?|sets?) (?:(?:the|our|my) )?"
-    r"(?:(?:overall|total|spending) )?" + _LIMIT_NOUN + r"\b", re.I)
+               r"(?:price|cost|fee|quote|rate|estimate|charge|bid|bill|invoice|rent|outlay)")
+_LIMIT_TO_PRICE = (r"\b" + _LIMIT_NOUN + r" (?:is|equals?|matches?|is set at|is set to|is equal to) "
+                   r"(?:(?:the|our|my) )?")
+_PRICE_TO_LIMIT = (r"(?:is(?: also)?|equals?|matches?|sets?) (?:(?:the|our|my) )?"
+                   r"(?:(?:overall|total|spending) )?" + _LIMIT_NOUN + r"\b")
+# In "the budget equals the $60 fee" the equality straddles the
+# amount. Both sides must attach to this occurrence without a clause break.
+_PRICE_PREFIX = r"\b" + _PRICE_NOUN + r"(?: of| at)? *\Z"
+_PRICE_SUFFIX = _MONEY_WORDS + _PRICE_NOUN + r"\b"
+_EQUATED_LIMIT_BEFORE = _lazy_pattern(_LIMIT_TO_PRICE + _PRICE_PREFIX, re.I)
+_EQUATED_LIMIT_AFTER = _lazy_pattern(_PRICE_SUFFIX + " " + _PRICE_TO_LIMIT, re.I)
+_LIMIT_LEFT = _lazy_pattern(_LIMIT_TO_PRICE + r"\Z", re.I)
+_LIMIT_RIGHT = _lazy_pattern(_MONEY_WORDS + _PRICE_TO_LIMIT, re.I)
+_PRICE_LEFT = _lazy_pattern(_PRICE_PREFIX, re.I)
+_PRICE_RIGHT = _lazy_pattern(_PRICE_SUFFIX, re.I)
 
 
 def _money_role(roles, value, text, start, end, before=None):
@@ -812,12 +839,19 @@ def _money_role(roles, value, text, start, end, before=None):
     left = re.sub(r"[^\S\n]+", " ", left)
     left = re.sub(r"(?:[$€£]|\b(?:usd|eur|gbp|cad|aud)) *\Z", "", left, flags=re.I)
     right = re.sub(r"[^\S\n]+", " ", text[end:end + 64].split("\n", 1)[0])
-    if _EQUATED_LIMIT_BEFORE.search(left) or _EQUATED_LIMIT_AFTER.match(right):
-        kind = _LIMIT | _PRICE
+    if (_EQUATED_LIMIT_BEFORE.search(left) or _EQUATED_LIMIT_AFTER.match(right)
+            or (_LIMIT_LEFT.search(left) and _PRICE_RIGHT.match(right))
+            or (_PRICE_LEFT.search(left) and _LIMIT_RIGHT.match(right))):
+        kind = _LIMIT | _PRICE | _EQUAL
+    elif (_ALLOCATION_BEFORE.search(left) or _ALLOCATION_AFTER.match(right)
+          or (left.lower().endswith((" own ", " separate ")) and _LIMIT_AFTER.match(right))):
+        kind = _LIMIT | _ALLOCATION
     elif _LIMIT_BEFORE.search(left) or _LIMIT_AFTER.match(right):
         kind = _LIMIT
     elif _PRICE_BEFORE.search(left) or _PRICE_AFTER.match(right):
         kind = _PRICE
+    elif _FUNDS_BEFORE.search(left) and _FUNDS_AFTER.match(right):
+        kind = _LIMIT
     else:
         kind = _OTHER
     roles[value] = roles.get(value, 0) | kind
@@ -832,7 +866,7 @@ def _budget_binding(check, source):
     roles = _number_reading(source, MONEY_EXCLUDED_UNIT)[1]
     cap = decimal.Decimal(str(check["total_cap"]))
     cap_role = roles.get(cap, 0)
-    fields, conflicts = [], []
+    fields, conflicts, allocations = [], [], set()
     for index, entry in enumerate(check["amounts"]):
         rate = isinstance(entry, dict)
         price = decimal.Decimal(str(entry["unit"] if rate else entry))
@@ -840,13 +874,18 @@ def _budget_binding(check, source):
         field = "amounts[%d]" % index + (".unit" if rate else "")
         # An allowance on one line may sit under a larger total. Missing
         # labels on the total cannot by themselves contradict that reading.
-        if role == _LIMIT and cap_role == _PRICE:
+        if role in (_LIMIT, _LIMIT | _ALLOCATION) and cap_role == _PRICE:
             conflicts.append((field, price))
-        if not role & _PRICE:
+        # An explicit fixed allocation can be counted under a larger
+        # budget. It does not establish a price for each of several units.
+        if (not rate and price < cap and role == (_LIMIT | _ALLOCATION)
+                and cap_role in (_LIMIT, _LIMIT | _PRICE | _EQUAL)):
+            allocations.add(field)
+        elif not role & _PRICE:
             fields.append(field)
     if not cap_role & _LIMIT:
         fields.append("total_cap")
-    return conflicts, fields
+    return conflicts, fields, allocations
 
 
 NUMBER_COMMA = _lazy_pattern(r"(?<=\d),(?=\d)")
@@ -1974,7 +2013,7 @@ def _read_unsourced(check, source, values_key=None):
         if entry is not None:
             unsourced.append(entry)
     if check["kind"] == "within_budget":
-        conflicts, _ = _budget_binding(check, source)
+        conflicts, _, _ = _budget_binding(check, source)
         for field, limit in conflicts:
             label = ("amounts unit " if field.endswith(".unit") else "amounts ") + fmt_num(limit)
             unsourced.append((label, "money", limit))
@@ -3477,7 +3516,7 @@ def _swapped_budget(price, quantity, cap, rest, item_cap, other_over_item):
 def _explain_budget(check, source):
     amounts, _, total, cap, item_cap, excess = _budget(check)
     over = sum(value > item_cap for value in amounts) if item_cap is not None else 0
-    conflicts, unconfirmed = _budget_binding(check, source)
+    conflicts, unconfirmed, allocations = _budget_binding(check, source)
     unknown = set(unconfirmed)
     money = _sourced_numbers(source, MONEY_EXCLUDED_UNIT)
     lines, sensitive = [], []
@@ -3497,8 +3536,10 @@ def _explain_budget(check, source):
                 quantity = decimal.Decimal(str(entry["quantity"]))
                 line.update(unit=fmt_num(unit), quantity=fmt_num(quantity),
                             capacity=_capacity(unit, cap - rest, item_cap, other_over_item))
-            if (unit != cap and cap >= 0 and unit in money and cap in money
-                    and ("total_cap" in unknown or field in unknown)):
+            if field in allocations:
+                line["basis"] = "allocation"
+            elif (unit != cap and cap >= 0 and unit in money and cap in money
+                  and ("total_cap" in unknown or field in unknown)):
                 swap = _swapped_budget(unit, quantity, cap, rest, item_cap, other_over_item)
                 if swap["arithmetic_ok"] != (excess <= 0 and not over):
                     line["if_price_and_total_cap_swapped"] = swap
@@ -3768,11 +3809,25 @@ def _binding_observation(artifact, observations):
     return dict(observed, expected_sha256=expected, state=state)
 
 
-def _required_check_results(record, outcomes):
-    """Evaluate only explicitly bound checks, once per ID, using the normal check semantics."""
+def _required_check_results(record, outcomes, *, review_roles=False):
+    """Evaluate only explicitly bound checks, once per ID and review mode."""
     required = {check_id for row in outcomes for check_id in row.get("required_checks", [])}
     if not required:
         return {}
+    if not review_roles or _record_memo(record) is not None:
+        return _bound_results(record, required, review_roles)
+    # Handoff decodes a pinned snapshot directly, bypassing load_record. Reuse
+    # its active quote index while checking roles, then release it even in a stream.
+    global _READING
+    previous = _READING
+    try:
+        _start_reading(record)
+        return _bound_results(record, required, review_roles)
+    finally:
+        _READING = previous
+
+
+def _bound_results(record, required, review_roles):
     retired = retired_checks(record)
     results = {check_id: {"id": check_id, "state": "missing", "detail": "No check with this ID in the record"}
                for check_id in required}
@@ -3790,6 +3845,13 @@ def _required_check_results(record, outcomes):
                 state = "unsourced" if unsourced else "passed"
             result = {"id": check_id, "state": state,
                       "detail": problem_line(record, check, passed, unsourced) or detail}
+            if review_roles and state == "passed" and check["kind"] == "within_budget":
+                sensitive = _explain_budget(check, _source_text(record, check))["role_sensitive_fields"]
+                if sensitive:
+                    result.update(state="review", detail=(
+                        "Confirm the quoted prices in %s and the budget limit in total_cap. "
+                        "Swapping an uncertain price and the limit changes whether the plan fits."
+                        % ", ".join(sensitive)))
         results[check_id] = result
     return results
 
@@ -4496,13 +4558,14 @@ def _source_check_result(record, outcome, root, plan=None):
     return dict(result, state="passed")
 
 
-def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectations=None):
+def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectations=None, *, review_roles=False):
     """Project the optional outcome ledger into CONTINUE, BOUNDED or COMPLETE."""
     outcomes = record.get("outcomes") or []
     if not outcomes and not unchanged_expectations:
         return {"status": "UNTRACKED", "target": record.get("target"), "outcomes": []}
-    if checks is None:
-        checks = _required_check_results(record, outcomes)
+    # Never let an unqualified precomputed default result satisfy a strict request.
+    if checks is None or review_roles:
+        checks = _required_check_results(record, outcomes, review_roles=review_roles)
     bindings = outcomes
     if unchanged_expectations:
         retained = [{"path": path, "sha256": digest} for (_, path), digest in unchanged_expectations.items()]
@@ -4530,6 +4593,8 @@ def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectat
             if open_checks:
                 actions.append("Reconcile the acceptance criteria with required checks: %s" %
                                ", ".join("%s (%s)" % (check["id"], check["state"]) for check in open_checks))
+                if any(check["state"] == "review" for check in open_checks):
+                    actions.append("Use explain --review-roles to compare prices and limits with the quoted terms")
             if source_problem:
                 actions.append("Reconcile the reviewed source check: " + source_check["detail"])
             next_action = ". ".join(actions)
@@ -5176,10 +5241,16 @@ def _delivery_inputs(args):
 
 
 def cmd_delivery_gate(args):
+    review_roles = getattr(args, "review_roles", False)
     if args.stage == "dispatch":
         if args.reviewed_record_sha256 is not None:
             print(json.dumps({"stage": "dispatch", "status": "HOLD",
                               "detail": "dispatch does not accept --reviewed-record-sha256; it does not read the record"},
+                             indent=2, sort_keys=True))
+            return 2
+        if review_roles:
+            print(json.dumps({"stage": "dispatch", "status": "HOLD",
+                              "detail": "dispatch does not read the record. Use --review-roles with external-delivery."},
                              indent=2, sort_keys=True))
             return 2
         if not os.path.isdir(args.root):
@@ -5189,12 +5260,14 @@ def cmd_delivery_gate(args):
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0 if result["status"] == "PASS" else 1
     return _print_handoff(_handoff_result(args.record, args.root, args.reviewed_record_sha256,
-                                         delivery_inputs=_delivery_inputs(args), delivery_stage=args.stage))
+                                         delivery_inputs=_delivery_inputs(args), delivery_stage=args.stage,
+                                         review_roles=review_roles))
 
 
 def _handoff_result(record_path, root, expected, project_identity=None, cache=None, expectations=None,
                     cited_expectations=None, unchanged_expectations=None, observe_outcome=None,
-                    receipt_for=None, delivery_inputs=(None, None, None, None), delivery_stage="handoff"):
+                    receipt_for=None, delivery_inputs=(None, None, None, None), delivery_stage="handoff",
+                    *, review_roles=False):
     """Read one reviewed snapshot and re-observe every bound file in the project."""
     try:
         raw = _read_record_bytes(record_path, HANDOFF_STREAM_RECORD_LIMIT if cache is not None else None)
@@ -5233,14 +5306,16 @@ def _handoff_result(record_path, root, expected, project_identity=None, cache=No
         return {"exit_code": 2, "errors": ["PROJECT_ROOT_UNREADABLE"]}
     # Keep at most one parsed record and its solely record-derived check results.
     # The reviewed digest is derived from a fresh read; artifact observations are never reused.
-    checks = None
+    checks_by_mode = {}
     if cache is not None and len(raw) <= HANDOFF_CACHE_RECORD_LIMIT:
         if not reuse:
-            checks = _required_check_results(record, record.get("outcomes") or [])
-            cache.update(sha256=record_sha256, record=record, checks=checks)
-        else:
-            checks = cache["checks"]
-    report = outcome_report(record, root, checks=checks, unchanged_expectations=unchanged_expectations)
+            cache.update(sha256=record_sha256, record=record, checks=checks_by_mode)
+        checks_by_mode = cache["checks"]
+    if review_roles not in checks_by_mode:
+        checks_by_mode[review_roles] = _required_check_results(
+            record, record.get("outcomes") or [], review_roles=review_roles)
+    report = outcome_report(record, root, checks=checks_by_mode[review_roles],
+                            unchanged_expectations=unchanged_expectations)
     if expectations:
         _apply_bound_expectations(report, expectations)
     if cited_expectations:
@@ -5333,7 +5408,8 @@ def _handoff_stream(args, expectations=None, cited_expectations=None, unchanged_
                                      expectations, bindings, unchanged_expectations,
                                      getattr(args, "observe_cited_artifact", None),
                                      getattr(args, "receipt_for", None),
-                                     delivery_inputs=_delivery_inputs(args))
+                                     delivery_inputs=_delivery_inputs(args),
+                                     review_roles=getattr(args, "review_roles", False))
         print(json.dumps({"sequence": sequence, **result}, separators=(",", ":")), flush=True)
         worst = max(worst, result["exit_code"])
     return worst
@@ -5399,7 +5475,8 @@ def cmd_handoff(args):
     result = _handoff_result(args.record, args.root, getattr(args, "reviewed_record_sha256", None),
                              expectations=expectations, cited_expectations=cited_expectations,
                              unchanged_expectations=unchanged_expectations, observe_outcome=observe,
-                             receipt_for=receipt_for, delivery_inputs=_delivery_inputs(args))
+                             receipt_for=receipt_for, delivery_inputs=_delivery_inputs(args),
+                             review_roles=getattr(args, "review_roles", False))
     return _print_handoff(result)
 
 
@@ -6997,6 +7074,9 @@ def build_parser():
     delivery.add_argument("--stage", required=True, choices=("dispatch", "external-delivery"))
     delivery.add_argument("--reviewed-record-sha256", help="optional independent exact record digest")
     for sub in (handoff, delivery):
+        sub.add_argument("--review-roles", action="store_true",
+                         help="reopen outcomes when an uncertain price/limit swap changes a required budget pass "
+                              "(handoff or external-delivery only)")
         sub.add_argument("--approved-scope-sha256", help="current owner scope digest retained outside the worker project")
         sub.add_argument("--delivery-plan", help="proposed deliverables bound to the owner approval")
         sub.add_argument("--delivery-proof", help="separately observed exact delivery receipts")

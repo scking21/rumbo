@@ -46,6 +46,10 @@ Suppose a quote says “The venue costs $900. Our total budget is $100.” A rec
 
 When the words just list numbers, the original value check can still pass. Inspect `price_or_total_roles_unconfirmed` for prices and total limits lacking a recognized label. For each uncertain pair of quoted values, the helper exchanges one price with the total cap, keeps the quantity and other lines fixed, and reports the alternative only if the arithmetic outcome changes. `role_sensitive_fields` lists those prices. With `--review-roles`, an otherwise passing sensitive check returns `REVIEW`. Compare the actual quote with the proposed plan before proceeding. This option can flag valid plans too.
 
-This review recognizes a limited set of English labels near a value. It cannot establish a complete interpretation, associate every quantity with its item, or verify the source transcript. The alternative calculation never edits a decision. The optional review leaves the normal check and handoff policy unchanged.
+A line such as “We allocated $35 to printing” under a separate “Total budget $150” can carry `"basis": "allocation"` in the output. A fixed allowance can cover the printing line. It does not establish a $35 price per copy. Two unspecified caps, a bare number and a budget with several competing interpretations can still require review.
+
+To use the same sensitivity check when handing off verified work, bind the budget ID to an outcome with `required_checks` and run [handoff with role review](REVIEWED-HANDOFFS.md#review-uncertain-budget-assignments).
+
+This review recognizes a limited set of English labels near a value. It cannot establish a complete interpretation, associate every quantity with its item, or verify the source transcript. The alternative calculation never edits a decision. The ordinary check and handoff retain their default behavior when the option is absent.
 
 Exit 0 means no active problem was reported. Exit 1 covers an invalid record, a failed or unsourced check, and an opt-in review. Exit 2 indicates a tool or file error. See the [record specification](../rumbo/SPEC.md) for the input rules.

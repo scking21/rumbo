@@ -25,6 +25,14 @@ logic. “Checks passed” is never labeled as human acceptance. A local hash ch
 checks record consistency; it does not independently prove real-world correctness
 or authenticate a human beyond the engine's configured principal boundary.
 
+## Preview dependency changes
+
+Open **Preview dependency changes** on a verified board with blocked work. Select any combination of open tasks. The preview assumes those tasks have been repaired as needed and accepted. It lists work that could start immediately and the prerequisites that still stand in the way. When two tasks have the same title, use the ID to tell them apart.
+
+One parallel round finishes every task that can run at its start. The figure for the whole project includes the last task. The figure for an individual waiting task counts only the rounds before it could start. A round has no fixed duration. See the [CLI example](IMPACT.md) to reproduce a preview.
+
+Selecting a task here never records acceptance, changes the reported counts or adds assumptions to the copied handoff. Clear the preview to compare another set. Refresh discards all selections, including after a failed read.
+
 ## Follow blocked work
 
 Choose **Blocking work · by impact** to see open tasks that other work depends on. Select a task to see what is waiting on it. From a blocked task, **Where to start** jumps over blocked intermediates to the open prerequisites. The filter stays in place. Refresh recomputes the links from the new snapshot.

@@ -75,6 +75,101 @@ class PlanExplanationTests(unittest.TestCase):
         self.assertEqual(record.explain_checks(price)[0]["status"], "PASS")
         self.assertEqual(record.explain_checks(price, review_roles=True)[0]["status"], "REVIEW")
 
+    def test_alternate_money_labels_preserve_direction_and_arithmetic(self):
+        for quote in ("They quoted us $480, but we can only spend $120.",
+                      "The supplier bill comes to $480. Funding is $120.",
+                      "We have a $120 spending cap. The quote is $480 before taxes.",
+                      "With $120 available in total, the $480 service invoice is too high.",
+                      "The bid is $480 against a $120 overall travel cap.",
+                      "We are limited to $120. The shop asks $480.",
+                      "Approved amount: USD 120. Expected spend: USD 480.",
+                      "Our limit is just £120. The projected outlay totals £480.",
+                      "The budget stops at $120. Claimed expenses are $480.",
+                      "Our $120 allowance won't cover the $480 repair bill.",
+                      "The rent is 480 dollars and we have 120 dollars available."):
+            with self.subTest(quote=quote):
+                swapped = record.explain_checks(document(quote, budget([120], 480)))[0]
+                self.assertEqual(swapped["status"], "UNSOURCED")
+                self.assertEqual(swapped["quoted_limits_used_as_prices"], ["amounts[0]"])
+                correct = record.explain_checks(document(quote, budget([480], 120)))[0]
+                self.assertEqual((correct["status"], correct["unsourced"]), ("FAIL", []))
+
+    def test_cost_qualifiers_never_convert_a_price_into_a_limit(self):
+        for cost in ("The repairs cost $480 altogether.",
+                     "The supplier quoted $480 altogether.",
+                     "The total cost is 480 dollars altogether.",
+                     "The invoice is $480 available on request.",
+                     "The fee is $480 for all services."):
+            doc = document("Our $120 budget for repairs falls short. " + cost, budget([120], 480))
+            for strict in (True, False):
+                with self.subTest(cost=cost, strict=strict):
+                    row = record.explain_checks(doc, review_roles=strict)[0]
+                    self.assertEqual(row["status"], "UNSOURCED")
+                    self.assertNotIn("basis", row["lines"][0])
+
+    def test_equal_roles_can_straddle_the_amount_but_not_a_clause(self):
+        for ending in ("Our total budget is the $480 bid.",
+                       "The invoice of $480 sets our budget.",
+                       "The $480 package price is also our budget.",
+                       "Our total limit matches the 480 dollar quote.",
+                       "Our budget equals the quoted price of $480."):
+            doc = document("We allocated $120 to repairs. " + ending, budget([120], 480))
+            row = record.explain_checks(doc, review_roles=True)[0]
+            self.assertEqual((row["status"], row["lines"][0].get("basis")), ("PASS", "allocation"), ending)
+
+        for ending in ("Our total budget is below the $480 bid.",
+                       "Our budget is not the $480 bid.",
+                       "The invoice of $480 is over our budget.",
+                       "The invoice of $480. That sets our budget.",
+                       "The invoice of $480 could set our budget.",
+                       "The bid of $480 and the fee of $15 set our budget.",
+                       "The $480 bid is also above our budget."):
+            doc = document("We allocated $120 to repairs. " + ending, budget([120], 480))
+            self.assertEqual(record.explain_checks(doc)[0]["status"], "UNSOURCED", ending)
+
+    def test_fixed_allocation_is_distinct_from_a_unit_rate(self):
+        for quote in ("Total budget $480. $120 is reserved for food.",
+                      "We have $480 altogether. A separate $120 cap for food applies.",
+                      "The $480 project budget includes a $120 travel allowance.",
+                      "Our grant totals $480. We allocated $120 to supplies.",
+                      "Of the $480 total grant, the sub-allowance is $120.",
+                      "We have a $480 budget. Printing has its own $120 spending limit."):
+            with self.subTest(quote=quote):
+                doc = document(quote, budget([120], 480))
+                row = record.explain_checks(doc, review_roles=True)[0]
+                self.assertEqual((row["status"], row["role_sensitive_fields"]), ("PASS", []))
+                self.assertEqual(row["lines"][0]["basis"], "allocation")
+                self.assertNotIn("if_price_and_total_cap_swapped", row["lines"][0])
+                rate = budget([dict(unit=120, quantity=2)], 480)
+                two = document(quote + " Two people.", rate)
+                row = record.explain_checks(two, review_roles=True)[0]
+                self.assertEqual(row["status"], "REVIEW")
+                self.assertNotIn("basis", row["lines"][0])
+
+    def test_ambiguous_caps_do_not_silence_review(self):
+        for quote in ("The limit is $120. Another limit is $480.",
+                      "The $120 cap is our total budget. Food has a $480 allowance.",
+                      "We set aside $120. The other number is $480.",
+                      "The rate is $120. Another $120 allocation. The other figure is $480.",
+                      "Price $120. The price changed to $480."):
+            with self.subTest(quote=quote):
+                row = record.explain_checks(document(quote, budget([120], 480)), review_roles=True)[0]
+                self.assertEqual(row["status"], "REVIEW")
+                self.assertNotIn("basis", row["lines"][0])
+
+    def test_role_cues_stop_at_clause_boundaries(self):
+        for quote in ("Budget $120. The repair, unlike the invoice, is $480.",
+                      "Limit $120. The total project budget is $480.",
+                      "Budget $120. The $480 monthly rental budget is provisional.",
+                      "Budget $120. The $480 cap for an invoice is separate.",
+                      "Budget $120. The invoice number is $480.",
+                      "Food limit $120. Our total budget equals the invoice of $480.",
+                      "Food limit $120. The $480 bid sets our total limit.",
+                      "We requested a fee.\n$480. Budget $120."):
+            with self.subTest(quote=quote):
+                row = record.explain_checks(document(quote, budget([120], 480)))[0]
+                self.assertEqual(row["status"], "PASS")
+
     def test_only_active_referenced_quotes_supply_roles(self):
         items = [dict(id="prior", text="price", quote="Cost $10", status="commitment"),
                  dict(id="now", text="price", quote="Cost $20", status="commitment", replaces=["prior"]),

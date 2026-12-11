@@ -56,6 +56,26 @@ details[open] summary{margin-bottom:8px}
 .task-button:focus-visible{outline-offset:-2px}
 .task-title{font-size:15px;font-weight:600;display:block;margin-bottom:4px}
 .task-meta{font-size:12px;color:var(--sounding);margin-top:4px;display:block}
+.preview{border-top:1px solid var(--line);background:var(--inset);padding:0 24px}
+.preview summary{padding:12px 0;color:var(--blue);font-weight:600;min-height:44px}
+.preview[open] summary{margin-bottom:0}
+.preview .explanation{margin:0;max-width:88ch}
+.preview-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;padding:16px 0 20px}
+.preview fieldset{min-width:0;border:0;padding:0;margin:0}
+.preview legend{padding:0;margin-bottom:6px;font-weight:600}
+.preview-choices,.preview-results{max-height:280px;overflow:auto}
+.preview label{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.preview label:hover,.preview label:has(:checked){background:var(--shoal)}
+.preview input{width:18px;height:18px;flex:none;accent-color:var(--blue)}
+.preview input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.preview .task-meta{margin-top:0}
+.preview button{margin-top:10px}
+.preview button:disabled{cursor:default}
+.preview-output{background:var(--paper);border:1px solid var(--line);padding:14px 16px;align-self:start}
+.preview-result{font-size:17px;line-height:1.3;font-weight:600;color:var(--blue)}
+.preview-results h3{margin:12px 0 4px}
+.preview-results ul{padding-left:18px;margin:0}
+.preview-results li+li{margin-top:7px}
 .impact-note{color:var(--blue);font-size:12px;display:block;margin-top:5px}
 .related{margin:16px 0 22px;background:var(--inset);padding:14px 16px;border-left:3px solid var(--blue)}
 .related p{font-size:13px;color:var(--sounding);margin-bottom:8px}
@@ -132,6 +152,11 @@ h3+.surface,.explanation+.surface{border-top:0;padding-top:0}
 .contract-meta{grid-template-columns:auto 1fr}
 .contract-context{grid-column:auto}
 .workspace{grid-template-columns:minmax(0,1fr);min-height:0}
+.preview{padding:0 16px}
+.preview-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.preview-choices{max-height:220px}
+.preview-output{grid-row:1}
+.preview-results{max-height:140px}
 .task-nav{border-right:0;border-bottom:1px solid var(--line)}
 .task-list{max-height:270px;overflow:auto}
 .task-button{min-height:64px;padding:12px 16px 12px 20px}
@@ -155,6 +180,7 @@ h3+.surface,.explanation+.surface{border-top:0;padding-top:0}
 <section class="intro" aria-labelledby="goal"><div><h1 id="goal">Loading your acceptance board</h1><ul class="tally" aria-label="Task summary"><li class="status" data-status="accepted"><span><strong id="accepted-count">0</strong> accepted</span></li><li class="status" data-status="checks_passed"><span><strong id="review-count">0</strong> ready for review</span></li><li class="status" data-status="stale"><span><strong id="attention-count">0</strong> need attention</span></li></ul></div><dl class="contract-meta"><dt>Contract revision</dt><dd id="contract-revision">—</dd><dt>Decision owner</dt><dd id="decision-owner">—</dd></dl><details class="contract-context" id="contract-context" hidden><summary>Original request and constraints</summary><div id="context-body" class="context-body"></div></details></section>
 <div id="error" class="notice" role="alert" hidden></div>
 <div id="integrity" class="notice" role="status" hidden></div>
+<details class="preview" id="preview" hidden></details>
 <div class="workspace"><nav class="task-nav" aria-label="Tasks"><div class="filter-wrap"><label for="status-filter" class="sr-only">Filter tasks</label><select id="status-filter"><option value="all">All tasks</option><option value="blockers">Blocking work · by impact</option><option value="review">Ready for review</option><option value="attention">Needs attention</option><option value="accepted">Accepted</option><option value="active">In progress</option></select></div><ul id="task-list" class="task-list"></ul><p id="list-empty" class="empty" hidden>No tasks yet</p></nav><article id="task-detail" class="detail" aria-label="Task details" tabindex="-1"><p class="empty large loading" id="loading">Waiting for the project snapshot…</p></article></div>
 </main><footer class="footer"><span id="connection">Connecting…</span><span id="ledger">Read-only view · Decisions stay with the named owner</span></footer>
 </div>
@@ -191,6 +217,7 @@ function date(value) {
   return Number.isNaN(valueDate.getTime()) ? text(value) : valueDate.toLocaleString();
 }
 function error(message) {
+  clearPreview();
   if (state) snapshotCurrent = false;
   $('error').textContent = message + (state ? ' Showing the last snapshot; it may be out of date.' : ' No project snapshot is available.');
   $('error').hidden = false;
@@ -246,6 +273,130 @@ function dependencyImpact(tasks) {
     return String(score / a) + (scale === a ? '' : '/' + String(scale / a));
   }
   return {causes, reach, compare, units};
+}
+// Recompute the two longest open paths for this snapshot only. An assumed
+// acceptance can open the next task, but cannot also complete that task.
+function dependencyScenario(tasks, assumed) {
+  const byId = new Map(tasks.map(task => [task.id, task]));
+  if (byId.size !== tasks.length) return null;
+  const before = new Map(), after = new Map(), visiting = new Set();
+  function visit(id) {
+    if (before.has(id)) return true;
+    const task = byId.get(id);
+    if (!task || visiting.has(id)) return false;
+    visiting.add(id);
+    let now = 0, next = 0;
+    for (const parent of array(task.dependencies)) {
+      if (!visit(parent)) return false;
+      now = Math.max(now, before.get(parent));
+      next = Math.max(next, after.get(parent));
+    }
+    visiting.delete(id);
+    before.set(id, task.status === 'accepted' ? 0 : now + 1);
+    after.set(id, task.status === 'accepted' || assumed.has(id) ? 0 : next + 1);
+    return true;
+  }
+  const result = {assumed_ids:[...assumed].sort(), newly_unblocked_ids:[], remaining:[],
+                  rounds_before:0, rounds_after:0};
+  for (const id of [...byId.keys()].sort()) {
+    if (!visit(id)) return null;
+    const task = byId.get(id);
+    result.rounds_before = Math.max(result.rounds_before, before.get(id));
+    result.rounds_after = Math.max(result.rounds_after, after.get(id));
+    if (task.status !== 'blocked') continue;
+    const missing = array(task.dependencies).filter(parent => after.get(parent)).sort();
+    if (missing.length) result.remaining.push({id, missing_ids:missing, rounds:after.get(id)-1});
+    else result.newly_unblocked_ids.push(id);
+  }
+  return result;
+}
+function clearPreview() {
+  const panel = $('preview');
+  if (document.activeElement && panel.contains(document.activeElement)) $('status-filter').focus();
+  panel.hidden = true; panel.open = false; panel.replaceChildren();
+}
+function renderPreview() {
+  clearPreview();
+  if (!snapshotCurrent || state.integrity?.valid !== true || !impact.reach.size) return;
+  const panel = $('preview'), tasks = state.tasks;
+  const choices = tasks.filter(t => t.status !== 'accepted' && t.status !== 'blocked');
+  choices.sort((a,b) => {
+    const x = impact.reach.has(a.id), y = impact.reach.has(b.id);
+    if (x && y) return impact.compare(a,b);
+    return Number(y) - Number(x);
+  });
+  const titles = new Map();
+  for (const task of tasks) {
+    if (!Object.hasOwn(labels,task.status)) return;
+    const title = task.title || task.id;
+    titles.set(title,(titles.get(title) || 0) + 1);
+  }
+  const names = new Map(tasks.map(task => {
+    const title = task.title || task.id;
+    return [task.id,titles.get(title) === 1 ? title : title + ' (' + task.id + ')'];
+  }));
+  const chosen = new Set(), inputs = [];
+  const base = dependencyScenario(tasks, chosen);
+  if (!base || base.newly_unblocked_ids.length) return;
+  const grid = element('div', null, 'preview-grid');
+  const options = element('fieldset'), output = element('div', null, 'preview-output');
+  options.append(element('legend','Assume these tasks are accepted'));
+  const list = element('div',null,'preview-choices');
+  const reset = element('button', 'Clear preview', 'small-button');
+  reset.type = 'button';
+  const summary = element('p',null,'preview-result');
+  summary.setAttribute('role','status');
+  const results = element('div',null,'preview-results');
+  output.append(summary,results);
+  function update() {
+    const plan = chosen.size ? dependencyScenario(tasks, chosen) : base;
+    const count = plan.newly_unblocked_ids.length;
+    const unit = plan.rounds_after === 1 ? ' round' : ' rounds';
+    const steps = plan.rounds_before === plan.rounds_after ? plan.rounds_after + unit
+      : plan.rounds_before + ' → ' + plan.rounds_after + unit;
+    summary.textContent = count + (count === 1 ? ' task opens' : ' tasks open') +
+      ' · ' + steps + ' to finish';
+    reset.disabled = !chosen.size;
+    results.replaceChildren();
+    if (count) {
+      results.append(element('h3','Could start next'));
+      const ready = element('ul');
+      for (const id of plan.newly_unblocked_ids) ready.append(element('li',names.get(id)));
+      results.append(ready);
+    }
+    if (plan.remaining.length) {
+      results.append(element('h3','Still waiting'));
+      const waiting = element('ul');
+      for (const row of plan.remaining) {
+        const entry = element('li', names.get(row.id));
+        entry.append(element('span',row.rounds + (row.rounds === 1 ? ' round' : ' rounds') +
+          ' until start · Needs ' + row.missing_ids.map(id => names.get(id)).join(', '),'task-meta'));
+        waiting.append(entry);
+      }
+      results.append(waiting);
+    }
+  }
+  for (const task of choices) {
+    const label = element('label'), box = element('input');
+    box.type = 'checkbox'; box.value = task.id;
+    box.addEventListener('change', () => {
+      if (box.checked) chosen.add(task.id); else chosen.delete(task.id);
+      update();
+    });
+    const title = element('span', names.get(task.id));
+    title.append(element('span',labels[task.status] || 'Unknown','task-meta'));
+    label.append(box,title); list.append(label); inputs.push(box);
+  }
+  reset.addEventListener('click', () => {
+    for (const input of inputs) input.checked = false;
+    chosen.clear(); update(); inputs[0].focus();
+  });
+  options.append(list,reset);
+  grid.append(options,output);
+  panel.append(element('summary','Preview dependency changes'),
+    element('p','Each round finishes all tasks that can run together, including any repairs. This preview changes nothing and clears on refresh.','explanation'),grid);
+  panel.hidden = false;
+  update();
 }
 function matches(task, filter) {
   if (filter === 'blockers') return impact.reach.has(task.id);
@@ -479,6 +630,7 @@ function render(snapshot) {
   $('ledger').textContent = text(state.events_count) + ' ledger events · ' + (integrity ? 'Hash chain verified locally' : 'Integrity not verified');
   $('ledger').title = 'Ledger head: ' + text(state.ledger_head) + '. A local hash chain does not prove real-world correctness.';
   $('connection').textContent = (embedded ? 'MCP host snapshot' : 'Local snapshot') + (state.demo ? ' · demonstration data' : '') + ' · refreshed ' + new Date().toLocaleTimeString();
+  renderPreview();
   renderList(sameProject);renderDetail();
   // Rebuilt handoff controls must not strand focus or preserve stale summary bytes.
   if (restoreDetailFocus) (sameTask ? detail.querySelector('button') : $('status-filter')).focus({preventScroll:true});
