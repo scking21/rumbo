@@ -89,6 +89,8 @@ Per-session markers (`.nudged`, `.enforced`, `.prompts`, `.blocks`, `.ledger-blo
 
 ### Looking up a recorded decision
 
+Use [title lookup](../docs/TITLE-LOOKUP.md) with `lookup --record PATH --title TEXT` to follow a full current or former item title through explicit replacements. The input may contain 1 to 4,096 characters, including at least one non-whitespace character. Matching collapses whitespace, normalizes to NFC and folds case. Punctuation remains significant. A split returns each current branch and a merge returns each current item once. The title view uses the same output budget as the question view.
+
 Use `lookup --record PATH --question TEXT` to search current decision items in a crowded record. The question view can show competing items. A reference to a former name or a historical ID can lead to several current successors through explicit replacement links. A status or decision question can also follow a full former title. A bare name keeps the current-item search. When a quote exceeds the display budget, use `lookup --record PATH --item ID` to read its complete stored wording, agent-written summary, scope and status. Exact lookup also covers historical items and reports replacement relationships. The default question budget is 1,500 characters and can be set with `--max-chars N`. The helper reads the explicit local record. A disagreement about what the user actually said requires the original conversation when available.
 
 ## Tests
@@ -97,7 +99,7 @@ Use `lookup --record PATH --question TEXT` to search current decision items in a
 
 ## Packaging
 
-- `.claude-plugin/plugin.json`: name `rumbo`, version `0.3.57`, MIT; `.claude-plugin/icon.svg` is the listing icon: an SVG holding only the Midnight Blue PNG that the GitHub README and the Codex adapter use (`openai-plugin/rumbo/assets/icon-midnight-blue.png`), whose bytes are also `.claude-plugin/icon.png`.
+- `.claude-plugin/plugin.json`: name `rumbo`, version `0.3.58`, MIT; `.claude-plugin/icon.svg` is the listing icon: an SVG holding only the Midnight Blue PNG that the GitHub README and the Codex adapter use (`openai-plugin/rumbo/assets/icon-midnight-blue.png`), whose bytes are also `.claude-plugin/icon.png`.
 - `hooks/hooks.json`: `UserPromptSubmit` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/show.sh`; `SessionStart` with matcher `compact` runs the same `show.sh`, so the record is back in context right after a compaction, even in the middle of a long autonomous turn when no new prompt arrives; `PreToolUse` with matcher `Write|Edit|MultiEdit|NotebookEdit` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/pre-write.sh`; `Stop` runs `"${CLAUDE_PLUGIN_ROOT}"/scripts/stop-gate.sh`. Each is a two-line shell script that runs `scripts/hook.py` against `${CLAUDE_PROJECT_DIR}/.rumbo/record.json`; `hook.py` imports `record.py` and runs its command line, so Python reuses `record.py`'s cached bytecode instead of compiling it on every call (0.3.47), and `record.py` reads the exact hook command line (`show`, `pre-write` or `stop-gate`, then `--record PATH`) to the same arguments argparse would give, importing argparse only for any other command line (0.3.48); the hook command itself names only a literal path inside the plugin, as the directory validator requires.
 - `skills/commitments/SKILL.md`: when and how the agent maintains the record.
 - The repository root's `.claude-plugin/marketplace.json` lists `rumbo` with source `./rumbo`.

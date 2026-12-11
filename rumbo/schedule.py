@@ -62,7 +62,45 @@ def template(state):
             'start': None, 'workdays': dict.fromkeys(keys)}
 
 
-def forecast(state, spec, *, assumed_ids=()):
+def _deadline_options(tasks, graph, first, releases, durations,
+                      latest, finish, deadline, calendar):
+    """Find the unique smallest extra set, or explain a fixed lower bound.
+
+    A path can begin at any task's own earliest start (including a wait).
+    Its tail length in workdays is the project finish minus that task's
+    latest finish. A presently open task has no unfinished predecessors.
+    Treating it as accepted can remove only paths starting at that task.
+    """
+    paths = {}
+    successor = {}
+    for key in graph:
+        start = max(first, releases.get(key, first))
+        paths[key] = start + durations[key] - 1 + finish - latest[key]
+        for dep in graph[key]:
+            if latest[dep] == latest[key] - durations[key]:
+                successor.setdefault(dep, key)
+
+    # An originally blocked task never becomes a second assumption. Even
+    # after every open task is removed, its own start and duration count.
+    fixed = [k for k in paths if tasks[k]['status'] == 'blocked']
+    bound = max(fixed, key=paths.get, default=None)
+    best = paths.get(bound)
+    result = {'earliest_finish': calendar.iso(best) if best is not None else None}
+    if best is not None and best > deadline:
+        chain = [bound]
+        while chain[-1] in successor:
+            chain.append(successor[chain[-1]])
+        result.update(status='out_of_reach', required_ids=None, limiting_path=chain,
+                      shortfall_workdays=best - deadline)
+    else:
+        required = [key for key, end in paths.items() if end > deadline]
+        target = max((end for end in paths.values() if end <= deadline), default=None)
+        result.update(status='recoverable' if required else 'on_time', required_ids=required,
+                      finish_with_required=calendar.iso(target) if target is not None else None)
+    return result
+
+
+def forecast(state, spec, *, assumed_ids=(), deadline_options=False):
     """Apply calendar constraints, assuming independent work runs in parallel.
 
     Validate estimates against the original snapshot even when previewing a
@@ -84,6 +122,8 @@ def forecast(state, spec, *, assumed_ids=()):
     first = calendar.through(_ordinal(spec['start'], 'start') - 1) + 1
     if 'deadline' in spec:
         deadline = calendar.through(_ordinal(spec['deadline'], 'deadline'))
+    if deadline_options and ('deadline' not in spec or spec['deadline'] < spec['start']):
+        fail('BAD_INPUT', 'Deadline options need a deadline on or after the requested start date.')
 
     tasks = {t['id']: t for t in state['tasks'] if t['status'] != 'accepted'}
     durations = _task_map(spec['workdays'], 'workdays', tasks)
@@ -137,4 +177,7 @@ def forecast(state, spec, *, assumed_ids=()):
     if 'deadline' in spec:
         result['deadline'] = spec['deadline']
         result['deadline_margin_workdays'] = deadline - finish if order else None
+        if deadline_options:
+            result['deadline_options'] = _deadline_options(
+                tasks, graph, first, ready, durations, latest, finish, deadline, calendar)
     return result

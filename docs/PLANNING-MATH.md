@@ -58,7 +58,7 @@ Exit 0 means no active problem was reported. Exit 1 covers an invalid record, a 
 
 “Review on 2027-03-20. Deadline 2026-03-21.” misses the deadline by 364 days. If someone exchanges just the years in a `before` check, the recorded arithmetic shows 366 days to spare. The source check now marks the swapped years `UNSOURCED` and names the two unsupported dates. A year stated once for otherwise undated month and day pairs still counts. A yearless check still compares dates within a single reference year.
 
-The reader recognizes explicit numeric dates and common month names with a four-digit year. Two different dates can still be assigned to the wrong events, and a slash date such as 3/4 can be ambiguous. Check the original wording. In a `fits_window` check, a direct range such as 23:35:00 to 00:15:00 supplies 40 minutes. The end still requires `end_next_day: true`. The reader does not round nonzero or fractional seconds.
+The reader recognizes explicit numeric dates and common month names with a four-digit year. Two different dates can still be assigned to the wrong events, and a slash date such as 3/4 can be ambiguous. Check the original wording. In a `fits_window` check, a direct range such as 23:35:00 to 00:15:00 supplies 40 minutes. The end still requires `end_next_day: true`. An explicit clock label can touch the time, as in `Start:23:35:00 to End:00:15:00`. Supported labels are start, end, finish, window, time, from and until. The reader does not round nonzero or fractional seconds.
 
 ## Check which quantity goes with each price
 

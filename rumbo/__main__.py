@@ -83,6 +83,12 @@ def main(argv=None):
                           help='Print a blank JSON estimate sheet for the current project and contract.')
     schedule.add_argument('--schedule', metavar='PATH',
                         help='Read workday estimates from JSON and forecast dates, slack and deadline margin.')
+    impact.add_argument('--deadline-options', action='store_true',
+                        help='With --schedule, find the smallest set of open tasks whose hypothetical '
+                             'acceptance would meet the deadline, or show a limiting path.')
+    impact.add_argument('--timeline', action='store_true',
+                        help='With --schedule, print an offline HTML report instead of JSON. '
+                             'The report contains project and task names.')
     impact.add_argument('--if-accepted', action='append', default=[], metavar='TASK',
                         help='Preview an open task after any repairs and acceptance (repeatable). '
                              'Parallel rounds count dependency steps. No decision is recorded.')
@@ -149,6 +155,8 @@ def main(argv=None):
                 snapshot=engine.snapshot()
                 if not snapshot['contract_revision']:
                     raise RumboError('NO_CONTRACT', 'The existing ledger has no owner-approved contract')
+                if (args.deadline_options or args.timeline) and args.schedule is None:
+                    raise RumboError('BAD_INPUT', '--deadline-options and --timeline require --schedule PATH')
                 if args.schedule_template:
                     if args.if_accepted:
                         raise RumboError('BAD_INPUT', 'Use --if-accepted with --schedule, not --schedule-template')
@@ -159,10 +167,15 @@ def main(argv=None):
                 if args.schedule is not None:
                     from .schedule import forecast
                     spec = _schedule_input(args.schedule)
-                    result['schedule'] = forecast(snapshot, spec)
+                    result['schedule'] = forecast(snapshot, spec, deadline_options=args.deadline_options)
                     if 'scenario' in result:
                         scenario = result['scenario']
-                        scenario['schedule'] = forecast(snapshot, spec, assumed_ids=scenario['assumed_ids'])
+                        scenario['schedule'] = forecast(snapshot, spec, assumed_ids=scenario['assumed_ids'],
+                                                        deadline_options=args.deadline_options)
+                    if args.timeline:
+                        from .timeline import render
+                        sys.stdout.buffer.write(render(snapshot, spec, result).encode('utf-8'))
+                        return 0
             elif args.command=='state' and args.question_task is not None:
                 result=engine.observe_question(args.question_task, related_task_ids=args.related_task if args.declare_question_context else None)
             else:

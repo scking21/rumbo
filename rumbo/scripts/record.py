@@ -1466,12 +1466,21 @@ def _spoken_time(hour, minute, meridiem, after):
 
 
 _CLOCK_WITH_SECONDS = _lazy_pattern(r"(?<!\d)\d+(?::\d+){2,}(?:[.,]\d+(?:[:.hH]\d+)*)?")
+_ATTACHED_CLOCK_LABEL = _lazy_pattern(
+    r"(?<![\w:])(?:start|end|finish|window|time|from|until):"
+    r"(?=\d{1,2}:\d{2}(?::\d{2})?(?![\d:]|[.,]\d))", re.IGNORECASE)
 
 
 def _whole_minute_clocks(text):
     """Mask an unusable timestamp once, before any clock reader sees it."""
     if text.count(":") < 2:
         return text
+
+    # TIME_TOKEN and TIME_RANGE deliberately reject a clock after a colon so a
+    # numeric prefix cannot donate a clock ("9:10:12:00").  Only remove explicit time labels, as in
+    # "Start:10:12:00" and "End:10:15:00" at either end of a range.
+    # Other labels like "Ratio:10:12" do not establish a clock.
+    text = _ATTACHED_CLOCK_LABEL.sub(" ", text)
 
     def keep(match):
         # The tail of "Start:10:12:00,9" cannot start a new bare hour,
@@ -5881,6 +5890,7 @@ def cmd_show(args):
     return 0
 
 
+LOOKUP_TITLE_LIMIT = 4096
 LOOKUP_STOPWORDS = STOPWORDS | set((
     "a an the and or as at by for in of on to is am are be been was were can do does did "
     "had has i me my we our us you he she it its who why how where whether these those "
@@ -5927,6 +5937,11 @@ def _title_phrase(value):
     return " " + " ".join(words) + " "
 
 
+def _lookup_title_key(value):
+    # Keep punctuation and word order, including words the question search drops.
+    return unicodedata.normalize("NFC", _normalize(value)).casefold()
+
+
 def _lookup_rank(items, newer_of, question):
     terms = _lookup_terms(question)
     former_name = FORMER_NAME.search(question)
@@ -5962,11 +5977,16 @@ def _lookup_rank(items, newer_of, question):
     # A distinctive place or item name outweighs a word repeated on every row.
     # Stable sorting keeps record order on ties. Status never breaks a tie.
     matches.sort(key=lambda match: (not match[2], -sum(1 / frequency[word] for word in match[1])))
+    return _lookup_current(items, newer_of, (match[0] for match in matches))
+
+
+def _lookup_current(items, newer_of, matched_ids):
+    """Follow explicit replacements from each match, keeping each current item once."""
     by_id = {item["id"]: item for item in items}
     ranked, origins, seen = [], {}, set()
-    for matched_id, _, _ in matches:
+    for matched_id in matched_ids:
         # Walk each edge once across all matches. A split can lead to several
-        # current candidates; a merge keeps just the highest ranked origin.
+        # current candidates. A merge keeps the first matching origin.
         pending = [matched_id]
         while pending:
             key = pending.pop()
@@ -5987,11 +6007,11 @@ def _lookup_row(item):
             "recorded_quote": item["quote"]}
 
 
-def _lookup_question_rows(ranked, origins, limit):
+def _lookup_candidate_rows(ranked, origins, limit, no_match_message):
     """Complete JSON lines, or None if even the first pointer and framing cannot fit."""
     remaining = limit - len(RECORD_BEGIN) - len(RECORD_END) - 2
     if not ranked:
-        line = _display_json({"matches": 0, "message": "No current item matches the question's terms."})
+        line = _display_json({"matches": 0, "message": no_match_message})
         return [line] if len(line) + 1 <= remaining else None
 
     def pointer(item):
@@ -6035,7 +6055,11 @@ def _lookup_question_rows(ranked, origins, limit):
 
 def cmd_lookup(args):
     if args.item is not None and args.max_chars is not None:
-        print("--max-chars applies only to --question", file=sys.stderr)
+        print("--max-chars applies only to --question or --title", file=sys.stderr)
+        return 2
+    if args.title is not None and (len(args.title) > LOOKUP_TITLE_LIMIT or not args.title.strip()):
+        print("LOOKUP_INVALID_TITLE: use nonblank --title text up to %d characters" % LOOKUP_TITLE_LIMIT,
+              file=sys.stderr)
         return 2
     try:
         record = load_record(args.record)
@@ -6048,10 +6072,17 @@ def cmd_lookup(args):
 
     items = record.get("items") or []
     newer_of = _item_replacements(items)
-    if args.question is not None:
-        ranked, origins = _lookup_rank(items, newer_of, args.question)
+    if args.item is None:
+        if args.title is not None:
+            key = _lookup_title_key(args.title)
+            matches = (item["id"] for item in items if _lookup_title_key(item["text"]) == key)
+            ranked, origins = _lookup_current(items, newer_of, matches)
+            no_match = "No current item found for this title."
+        else:
+            ranked, origins = _lookup_rank(items, newer_of, args.question)
+            no_match = "No current item matches the question's terms."
         limit = args.max_chars if args.max_chars is not None else 1500
-        lines = _lookup_question_rows(ranked, origins, limit)
+        lines = _lookup_candidate_rows(ranked, origins, limit, no_match)
         if lines is None:
             print("LOOKUP_LIMIT_TOO_SMALL: increase --max-chars", file=sys.stderr)
             return 2
@@ -7243,8 +7274,9 @@ def build_parser():
     add_record_option(lookup)
     selector = lookup.add_mutually_exclusive_group(required=True)
     selector.add_argument("--question", help="rank current items by wording; follow replacements for a former name or ID")
+    selector.add_argument("--title", metavar="TEXT", help="find current items by exact current or former title")
     selector.add_argument("--item", help="read one complete item by exact ID, including history")
-    lookup.add_argument("--max-chars", type=int, help="question output limit including framing (default 1500)")
+    lookup.add_argument("--max-chars", type=int, help="question or title output limit including framing (default 1500)")
 
     # init subcommand
     init = subparsers.add_parser("init", help="create a new record")

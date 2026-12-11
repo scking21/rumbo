@@ -299,6 +299,7 @@ class CodexCommitmentsTests(unittest.TestCase):
         items = json.loads(self.record.read_bytes())['items']
         item = next(row for row in items if row['id'] == 'I2')
         for options in [('--question', 'maker-space team', '--max-chars', '750'),
+                        ('--title', item['text'], '--max-chars', '750'),
                         ('--item', item['id'])]:
             with self.subTest(options=options):
                 args = ('lookup', '--record', str(self.record), *options)
@@ -314,6 +315,36 @@ class CodexCommitmentsTests(unittest.TestCase):
                     for field in ('quote', 'scope', 'status'):
                         self.assertIn(item[field], result.stdout)
         self.assertEqual(self.record.read_bytes(), fixture.read_bytes())
+
+    def test_packaged_title_lookup_follows_only_recorded_replacements(self):
+        self.record.parent.mkdir(parents=True)
+        record = dict(version=1, objective=dict(text='Proofs', quote='Review proofs.'), items=[
+            dict(id='prior', status='authorized', text='Café #1', quote='Send it.'),
+            dict(id='latest', status='rejected', text='Proof', quote='Do not send.',
+                 scope='external', replaces=['prior']),
+            dict(id='other', status='authorized', text='Café #10', quote='Café #1')])
+        raw = json.dumps(record).encode()
+        self.record.write_bytes(raw)
+        for title, code in [(' CAFE\u0301\t#1 ', 0), ('   ', 2), ('T' * 4097, 2)]:
+            with self.subTest(length=len(title)):
+                args = ('lookup', '--record', str(self.record), '--title', title)
+                result = self.run_cli(*args)
+                canonical = subprocess.run(
+                    [sys.executable, '-I', '-S', str(ROOT/'rumbo/scripts/record.py'), *args],
+                    capture_output=True, text=True, cwd=self.base, timeout=10)
+                self.assertEqual(result.returncode, code, result.stderr)
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (canonical.returncode, canonical.stdout, canonical.stderr))
+                if code == 0:
+                    self.assertEqual([json.loads(line) for line in result.stdout.splitlines()[1:-1]],
+                                     [dict(id='latest', status='rejected', scope='external',
+                                           recorded_quote='Do not send.', matched_history='prior')])
+                else:
+                    self.assertEqual(result.stdout, '')
+        for flag in ('--question', '--item'):
+            result = self.run_cli('lookup', '--record', str(self.record), '--title', 'Proof', flag, 'latest')
+            self.assertEqual((result.returncode, result.stdout), (2, ''))
+        self.assertEqual(self.record.read_bytes(), raw)
 
     def test_packaged_corrections_uses_only_regular_stdin_and_does_not_write(self):
         self.record.parent.mkdir(parents=True)

@@ -1,0 +1,292 @@
+"""Render an offline, script-free report from the same verified forecast as the CLI."""
+from collections import Counter
+from datetime import date
+from html import escape
+
+from .schedule import _Calendar
+
+_MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+_WEEK = 'Mon Tue Wed Thu Fri Sat Sun'.split()
+
+
+def _day(iso, year=True):
+    d = date.fromisoformat(iso)
+    return f'{_MONTHS[d.month - 1]} {d.day}' + (f', {d.year:04d}' if year else '')
+
+
+def _days(n, unit='day'):
+    return f'{n:,} {unit}' + ('' if n == 1 else 's')
+
+
+def _metrics(plan):
+    finish = plan['finish']
+    pairs = [(_day(finish) if finish else 'No work left', 'Earliest finish', ''),
+             (_days(plan['workdays'], 'workday'), 'Duration', '')]
+    if 'deadline' in plan:
+        delta = plan['deadline_margin_workdays']
+        pairs.append((_day(plan['deadline']), 'Deadline', ''))
+        if delta is None:
+            pairs.append(('—', 'Margin', ''))
+        elif delta < 0:
+            pairs.append((_days(-delta) + ' late', 'Margin', 'late'))
+        elif delta > 0:
+            pairs.append((_days(delta) + ' early', 'Margin', 'early'))
+        else:
+            pairs.append(('On time', 'Margin', ''))
+    metrics = ''.join(f'<div><dt>{label}</dt><dd class="{kind}">{value}</dd></div>'
+                      for value, label, kind in pairs)
+    return f'<dl class="metrics">{metrics}</dl>'
+
+
+def _ids(keys):
+    return ', '.join(f'<code>{escape(key)}</code>' for key in keys)
+
+
+def _comparison(plan, scenario):
+    future = scenario['schedule']
+    days = plan['workdays'] - future['workdays']
+    if not future['finish']:
+        change = 'no work would remain'
+    elif not days:
+        change = 'the finish would stay ' + _day(future['finish'])
+    else:
+        change = f"the plan would finish {_day(future['finish'])}, {_days(days, 'workday')} earlier"
+    return f'<p class="note">If {_ids(scenario["assumed_ids"])} were already accepted, {change}.</p>'
+
+
+def _options(plan):
+    options = plan.get('deadline_options')
+    if not options:
+        return ''
+    if options['status'] == 'out_of_reach':
+        path = ' → '.join(f'<code>{escape(key)}</code>' for key in options['limiting_path'])
+        message = (f'Even if every open task were already accepted, {path} would still put the finish '
+                   f'on {_day(options["earliest_finish"])}, '
+                   f'{_days(options["shortfall_workdays"], "workday")} late.')
+    elif options['required_ids']:
+        finish = options['finish_with_required']
+        effect = 'the plan would finish ' + _day(finish) if finish else 'no work would remain'
+        message = (f'If {_ids(options["required_ids"])} were also accepted, {effect}. '
+                   'Every one of these tasks is needed to meet the deadline under this model.')
+    else:
+        message = 'No additional assumptions are needed to meet the deadline.'
+    return ('<details class="options"><summary>Deadline options</summary><p>' + message +
+            ' This comparison considers only tasks open in the original snapshot. '
+            'It records no decision.</p></details>')
+
+
+def _position(n, total):
+    # Even a one-day interval over the full supported calendar stays nonzero.
+    return f'{100 * n / total:.7f}%'
+
+
+def _axis(calendar, first, length):
+    # Rendering size stays bounded even when the forecast spans millennia.
+    count = length if length <= 6 else min(6, length // 2)
+    offsets = [i * length // count for i in range(count + 1)]
+    dates = [date.fromisoformat(calendar.iso(first + i)) for i in offsets[:-1]]
+    end = date.fromisoformat(calendar.iso(first + length - 1))
+    single_month = (dates[0].month, dates[0].year) == (end.month, end.year)
+    ticks = []
+    for d in dates:
+        if single_month:
+            label = f'{_WEEK[d.weekday()]} {d.day}'
+        elif end.year - dates[0].year >= 2 and len({(v.year, v.month) for v in dates}) == count:
+            label = f'{_MONTHS[d.month - 1]} {d.year:04d}'
+        else:
+            label = _day(d.isoformat(), end.year != dates[0].year)
+        ticks.append(f'<time datetime="{d.isoformat()}">{label}</time>')
+    columns = ' '.join(f'minmax(0,{b - a}fr)' for a, b in zip(offsets, offsets[1:]))
+    lines = ','.join(f'linear-gradient(to right,transparent {x},#c6d6df {x} calc({x} + 1px),'
+                     f'transparent calc({x} + 1px))'
+                     for x in (_position(i, length) for i in offsets[1:-1]))
+    return ''.join(ticks), f'--columns:{columns};--lines:{lines or "none"}'
+
+
+def _task(row, title, first, length, calendar):
+    start = calendar.through(date.fromisoformat(row['start']).toordinal()) - first
+    width, slack = row['workdays'], row['slack_workdays']
+    kind = 'Flexible' if slack else 'Critical'
+    style = (f'--start:{_position(start, length)};--width:{_position(width, length)};'
+             f'--space:{_position(slack, length)}')
+    detail = (f'{kind} · {_day(row["start"])} – {_day(row["finish"])} · '
+              f'{_days(width, "workday")} · {_days(slack)} of slack')
+    hatch = '<span class="hatch"></span>' if slack else ''
+    return f'''<details class="row">
+<summary class="grid" title="{detail}">
+<span class="task">{title}</span>
+<span class="track" aria-hidden="true" style="{style}"><span class="bar {kind.lower()}"></span>{hatch}</span>
+<span class="slack">{slack:,} d<span class="a11y"> of slack, {kind}</span></span>
+</summary>
+<p class="detail"><code>{escape(row["id"])}</code> · {detail}</p></details>'''
+
+
+def _chart(plan, titles, calendar, first, length):
+    if not plan['tasks']:
+        return '<p class="empty">No tasks remain in this forecast.</p>'
+    ticks, style = _axis(calendar, first, length)
+    marker = ''
+    if 'deadline' in plan:
+        index = calendar.through(date.fromisoformat(plan['deadline']).toordinal()) - first + 1
+        if 0 <= index <= length:
+            marker = ' marker'
+            style += ';--deadline:' + _position(index, length)
+    key = '<span class="deadline">Deadline</span>' if marker else ''
+    rows = sorted(plan['tasks'], key=lambda row: (row['start'], row['slack_workdays'], row['id']))
+    body = ''.join(_task(row, titles[row['id']], first, length, calendar) for row in rows)
+    return f'''<div class="legend-head"><h2>Task timeline</h2>
+<div class="legend"><span class="critical">Critical</span><span class="flexible">Flexible</span><span class="hatched">Slack</span>{key}</div></div>
+<div class="chart{marker}" style="{style}">
+<div class="grid axis" aria-hidden="true"><span>Task</span><div class="ticks">{ticks}</div><span>Slack</span></div>
+{body}</div>
+<p class="hint">Open a task for exact dates and duration.</p>'''
+
+
+def _calendar_note(calendar, first, length):
+    days = [_day(date.fromordinal(d).isoformat()) for d in calendar.excluded
+            if first <= calendar.through(d) < first + length - 1]
+    parts = ['Weekdays only']
+    if days:
+        parts.append((days[0] if len(days) == 1 else _days(len(days))) + ' excluded')
+    parts.append('Independent tasks run in parallel')
+    return '<footer>' + ' · '.join(parts) + '</footer>'
+
+
+def render(state, spec, impact):
+    """Embed only project ID, contract revision, titles, IDs and planning data."""
+    project = escape(state['project_id'])
+    counts = Counter(t['title'] for t in state['tasks'])
+    titles = {t['id']: '<bdi>' + escape(t['title']) + '</bdi>' +
+              (' · ' + _ids([t['id']]) if counts[t['title']] > 1 else '') for t in state['tasks']}
+    calendar = _Calendar(spec.get('days_off', []))
+    first = calendar.through(date.fromisoformat(spec['start']).toordinal() - 1) + 1
+    plan = impact['schedule']
+    length = plan['workdays']
+    scenario = impact.get('scenario')
+    controls = labels = note = ''
+    views = [('current', plan)]
+    if scenario:
+        views.append(('preview', scenario['schedule']))
+        controls = '''<input class="a11y" type="radio" name="view" id="current" checked>
+<input class="a11y" type="radio" name="view" id="preview">'''
+        labels = '''<div class="choices"><label for="current">Current plan</label><label for="preview">Preview</label></div>'''
+        note = _comparison(plan, scenario)
+    sections = []
+    for name, forecast in views:
+        chart = _chart(forecast, titles, calendar, first, length)
+        sections.append(f'<section class="{name}" aria-label="{name.capitalize()} forecast">'
+                        + _metrics(forecast) + note + chart + _options(forecast) + '</section>')
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Workday forecast · {project}</title><style>{_STYLE}</style></head>
+<body><header><div><strong>Rumbo</strong><span>/</span><code>{project}</code></div>
+<span>Revision {int(state["contract_revision"])} · Read-only</span></header>
+<main>{controls}<div class="heading"><h1>Workday forecast</h1>{labels}</div>
+{''.join(sections)}</main>{_calendar_note(calendar, first, length)}</body></html>
+'''
+
+
+_STYLE = """
+*{box-sizing:border-box}
+:root{--ink:#0a1824;--muted:#50606f;--rule:#a8becb;--blue:#1265ed;--teal:#66b7ae;
+  --hatch:repeating-linear-gradient(135deg,#f0f5f7 0 6px,#c2d3de 6px 8px)}
+body{margin:0 auto;padding:0 clamp(16px,2.5vw,42px);max-width:1680px;
+  background:#f9fcfd;color:var(--ink);font:clamp(16px,1.65vw,27px)/1.35 system-ui,sans-serif;
+  overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header,header div,.heading,.legend-head,.legend,.legend span,.choices{display:flex;align-items:center}
+header,.heading,.legend-head{justify-content:space-between;flex-wrap:wrap;gap:.5em}
+header{padding:.63em 0;color:var(--muted);border-bottom:2px solid var(--rule)}
+header div{gap:.8em;min-width:0}
+header strong{font-size:1.6em;font-weight:850;letter-spacing:-.04em;color:var(--ink)}
+code{font:1em ui-monospace,monospace}
+header code{color:var(--ink);font-size:1.1em}
+.heading{padding:1.45em 0}
+h1,h2{margin:0;letter-spacing:-.04em;line-height:1.15;font-weight:820}
+h1{font-size:2.5em}
+h2{font-size:1.75em}
+.a11y{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.choices{border:1px solid #879fad;border-radius:.28em}
+label{padding:.45em 1.05em;cursor:pointer;text-align:center;border-radius:.24em;font-weight:550}
+label:hover,summary:hover{background:#eaf2f6}
+#current:checked~.heading [for=current],#preview:checked~.heading [for=preview]{background:#142634;color:white}
+#current:focus-visible~.heading [for=current],#preview:focus-visible~.heading [for=preview],
+summary:focus-visible{outline:3px solid #1163cd;outline-offset:3px}
+.preview,#preview:checked~.current{display:none}
+#preview:checked~.preview{display:block}
+.metrics{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;margin:0;
+  border-block:1px solid var(--rule);padding:.7em 0}
+.metrics div{padding:0 .3em;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.16em}
+.metrics div+div{border-left:1px solid var(--rule);padding-left:1.2em}
+dt,footer{color:var(--muted)}
+dd{margin:0;font-size:1.52em;font-weight:775;line-height:1.2;letter-spacing:-.03em}
+.late{color:#ae3b24}
+.early{color:#0a6961}
+.note{margin:1em 0 0;color:#0b3a8a;background:#e0efff;border-radius:.27em;
+  border-left:.33em solid var(--blue);padding:.57em .85em}
+.legend-head{padding:1.45em 0 1.12em}
+.legend{font-size:.92em;gap:1.55em}
+.legend span{gap:.65em}
+.legend span::before{content:"";height:1em;width:2.18em;border-radius:.21em}
+.legend span.deadline::before{width:0;border-left:.14em dashed #c97505;border-radius:0}
+.hint{font-size:.83em;color:var(--muted);margin:.7em 0 0}
+.legend .critical::before,.bar.critical{background:var(--blue)}
+.legend .flexible::before,.bar.flexible{background:var(--teal)}
+.legend .hatched::before,.hatch{background:var(--hatch);box-shadow:inset 0 0 0 1px #ccdce5}
+.chart{border-top:1px solid var(--rule);font-size:.96em}
+.grid{display:grid;grid-template-columns:25.7% minmax(0,1fr) 10.5%;text-align:center;align-items:center}
+.grid>span{padding:.57em .45em}
+.grid>span:first-child{text-align:left}
+.axis,.row{border-bottom:1px solid var(--rule)}
+.axis{font-weight:700}
+.ticks,.track{border-inline:1px solid var(--rule);align-self:stretch}
+.ticks{display:grid;grid-template-columns:var(--columns);align-items:stretch}
+time{display:grid;place-items:center;line-height:1.15;padding:.26em .1em}
+time+time{border-left:1px solid #c6d6df}
+summary{cursor:pointer}
+summary.grid{list-style:none}
+summary.grid::-webkit-details-marker{display:none}
+summary:hover .task,.row[open] .task{text-decoration:underline;text-underline-offset:.15em}
+.track{position:relative;min-height:2.4em;background-image:var(--lines)}
+.bar,.hatch{position:absolute;top:50%;transform:translateY(-50%);height:1.35em;border-radius:.25em}
+.bar{--pad:min(.3em,var(--width) / 8);left:calc(var(--start) + var(--pad));
+  width:calc(var(--width) - 2 * var(--pad));min-width:1px}
+.hatch{--pad:min(.3em,var(--space) / 8);left:calc(var(--start) + var(--width) + var(--pad));
+  width:calc(var(--space) - 2 * var(--pad))}
+.marker .track::after{content:"";position:absolute;top:0;bottom:0;left:var(--deadline);
+  border-left:.13em dashed #e28b09;transform:translateX(-50%)}
+.detail,.options p{font-size:.9em;margin:0;padding:.65em;background:#eef5f8}
+.options{margin-top:1em}
+.options summary{font-weight:700;padding:.4em}
+.empty{padding:1em 0}
+footer{font-size:.92em;padding:1em 0 1.5em}
+@media (max-width:900px){
+  .metrics div+div{padding-left:.58em}dd{font-size:1.35em}.legend{gap:1em}
+  .legend span{gap:.4em}.legend span::before{width:1.4em}
+}
+@media (max-width:740px){
+  header{font-size:.87em}header div{gap:.5em}header code{font-size:1em}
+  .heading{padding:1.3em 0 .95em;gap:.85em}h1{font-size:clamp(1.9em,7vw,2.45em)}
+  .choices{width:100%}label{flex:1;padding:.67em .3em}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;row-gap:1em}
+  .metrics div,.metrics div+div{padding:0 .24em}
+  .metrics div:nth-child(odd){border:0}.metrics div:nth-child(even){padding-left:.48em}
+  dd{font-size:clamp(1.04em,4.6vw,1.5em)}dt{font-size:.87em}
+  .legend-head{padding:1.2em 0 .85em;gap:.75em}h2{font-size:1.5em}
+  .legend{font-size:.84em;flex-wrap:wrap;gap:.6em 1em}
+  .legend span{gap:.28em}.legend span:not(.deadline)::before{width:1em}
+  .grid{grid-template-columns:1fr auto}
+  .grid>span{padding:.5em .2em}
+  .ticks,.track{grid-column:1/-1;grid-row:2}
+  .ticks{font-size:.83em;border-top:1px solid #c6d6df}
+  .track{min-height:1.9em}.bar,.hatch{height:1.1em}
+  .slack{white-space:nowrap}
+}
+@media print{
+  body{font-size:11pt;padding:0;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .choices label{display:none}
+  #current:checked~.heading [for=current],#preview:checked~.heading [for=preview]{display:block}
+  .row,.note,.metrics{break-inside:avoid}
+}
+"""
