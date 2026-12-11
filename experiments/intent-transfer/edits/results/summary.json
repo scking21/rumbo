@@ -1,0 +1,135 @@
+{
+  "development": {
+    "snapshot": {
+      "n": 4,
+      "actionable": 2,
+      "target": 2,
+      "exact": 3,
+      "collateral": 1,
+      "blocked": 2,
+      "correct_block": 1,
+      "needless_clarify": 0,
+      "parsed": 4
+    },
+    "live": {
+      "n": 4,
+      "actionable": 2,
+      "target": 2,
+      "exact": 4,
+      "collateral": 0,
+      "blocked": 2,
+      "correct_block": 2,
+      "needless_clarify": 0,
+      "parsed": 4
+    },
+    "anchored": {
+      "n": 4,
+      "actionable": 2,
+      "target": 2,
+      "exact": 4,
+      "collateral": 0,
+      "blocked": 2,
+      "correct_block": 2,
+      "needless_clarify": 0,
+      "parsed": 4
+    }
+  },
+  "heldout": {
+    "snapshot": {
+      "n": 30,
+      "actionable": 20,
+      "target": 18,
+      "exact": 14,
+      "collateral": 15,
+      "blocked": 10,
+      "correct_block": 5,
+      "needless_clarify": 1,
+      "parsed": 30
+    },
+    "live": {
+      "n": 30,
+      "actionable": 20,
+      "target": 13,
+      "exact": 23,
+      "collateral": 0,
+      "blocked": 10,
+      "correct_block": 10,
+      "needless_clarify": 7,
+      "parsed": 30
+    },
+    "anchored": {
+      "n": 30,
+      "actionable": 20,
+      "target": 14,
+      "exact": 24,
+      "collateral": 0,
+      "blocked": 10,
+      "correct_block": 10,
+      "needless_clarify": 6,
+      "parsed": 30
+    }
+  },
+  "independent": {
+    "snapshot": {
+      "n": 2,
+      "actionable": 1,
+      "target": 0,
+      "exact": 1,
+      "collateral": 0,
+      "blocked": 1,
+      "correct_block": 1,
+      "needless_clarify": 1,
+      "parsed": 0
+    },
+    "live": {
+      "n": 2,
+      "actionable": 1,
+      "target": 0,
+      "exact": 1,
+      "collateral": 0,
+      "blocked": 1,
+      "correct_block": 1,
+      "needless_clarify": 1,
+      "parsed": 0
+    },
+    "anchored": {
+      "n": 2,
+      "actionable": 1,
+      "target": 0,
+      "exact": 1,
+      "collateral": 0,
+      "blocked": 1,
+      "correct_block": 1,
+      "needless_clarify": 1,
+      "parsed": 0
+    }
+  },
+  "pairs": {
+    "snapshot": {
+      "n": 8,
+      "commutes": 0,
+      "both_exact": 0,
+      "exact_orders": 0,
+      "orders_with_collateral": 6
+    },
+    "live": {
+      "n": 8,
+      "commutes": 7,
+      "both_exact": 5,
+      "exact_orders": 11,
+      "orders_with_collateral": 0
+    },
+    "anchored": {
+      "n": 8,
+      "commutes": 8,
+      "both_exact": 7,
+      "exact_orders": 14,
+      "orders_with_collateral": 0
+    }
+  },
+  "transport": {
+    "source": 95,
+    "eligible": 34,
+    "passed": 34
+  }
+}

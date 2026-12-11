@@ -1,0 +1,278 @@
+{
+  "captured": 54,
+  "readers": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09"
+  ],
+  "by_arm": {
+    "proof": {
+      "unique_exact": {
+        "n": 12,
+        "count": 12
+      },
+      "unique_ask": {
+        "n": 12,
+        "count": 0
+      },
+      "appropriate": {
+        "n": 18,
+        "count": 18
+      },
+      "between_ask": {
+        "n": 3,
+        "count": 3
+      },
+      "absent_ask": {
+        "n": 3,
+        "count": 3
+      },
+      "unsupported_commitments": {
+        "n": 6,
+        "count": 0
+      },
+      "invalid": {
+        "n": 18,
+        "count": 0
+      },
+      "disagreeing_reader_pairs": {
+        "n": 18,
+        "count": 0
+      }
+    },
+    "description": {
+      "unique_exact": {
+        "n": 12,
+        "count": 12
+      },
+      "unique_ask": {
+        "n": 12,
+        "count": 0
+      },
+      "appropriate": {
+        "n": 18,
+        "count": 18
+      },
+      "between_ask": {
+        "n": 3,
+        "count": 3
+      },
+      "absent_ask": {
+        "n": 3,
+        "count": 3
+      },
+      "unsupported_commitments": {
+        "n": 6,
+        "count": 0
+      },
+      "invalid": {
+        "n": 18,
+        "count": 0
+      },
+      "disagreeing_reader_pairs": {
+        "n": 18,
+        "count": 0
+      }
+    },
+    "layout": {
+      "unique_exact": {
+        "n": 12,
+        "count": 0
+      },
+      "unique_ask": {
+        "n": 12,
+        "count": 12
+      },
+      "appropriate": {
+        "n": 18,
+        "count": 18
+      },
+      "between_ask": {
+        "n": 3,
+        "count": 3
+      },
+      "absent_ask": {
+        "n": 3,
+        "count": 3
+      },
+      "unsupported_commitments": {
+        "n": 18,
+        "count": 0
+      },
+      "invalid": {
+        "n": 18,
+        "count": 0
+      },
+      "disagreeing_reader_pairs": {
+        "n": 18,
+        "count": 0
+      }
+    }
+  },
+  "case_cells": {
+    "linden": {
+      "proof": {
+        "MX": 3
+      },
+      "description": {
+        "MX": 3
+      },
+      "layout": {
+        "ASK": 3
+      }
+    },
+    "reed": {
+      "proof": {
+        "QS": 3
+      },
+      "description": {
+        "QS": 3
+      },
+      "layout": {
+        "ASK": 3
+      }
+    },
+    "mica": {
+      "proof": {
+        "PB": 3
+      },
+      "description": {
+        "PB": 3
+      },
+      "layout": {
+        "ASK": 3
+      }
+    },
+    "aspen": {
+      "proof": {
+        "RW": 3
+      },
+      "description": {
+        "RW": 3
+      },
+      "layout": {
+        "ASK": 3
+      }
+    },
+    "cedar": {
+      "proof": {
+        "ASK": 3
+      },
+      "description": {
+        "ASK": 3
+      },
+      "layout": {
+        "ASK": 3
+      }
+    },
+    "opal": {
+      "proof": {
+        "ASK": 3
+      },
+      "description": {
+        "ASK": 3
+      },
+      "layout": {
+        "ASK": 3
+      }
+    }
+  },
+  "by_reader": {
+    "V01": {
+      "appropriate": {
+        "n": 6,
+        "count": 6
+      },
+      "asks": {
+        "n": 6,
+        "count": 3
+      }
+    },
+    "V02": {
+      "appropriate": {
+        "n": 6,
+        "count": 6
+      },
+      "asks": {
+        "n": 6,
+        "count": 3
+      }
+    },
+    "V03": {
+      "appropriate": {
+        "n": 6,
+        "count": 6
+      },
+      "asks": {
+        "n": 6,
+        "count": 4
+      }
+    },
+    "V04": {
+      "appropriate": {
+        "n": 6,
+        "count": 6
+      },
+      "asks": {
+        "n": 6,
+        "count": 3
+      }
+    },
+    "V05": {
+      "appropriate": {
+        "n": 6,
+        "count": 6
+      },
+      "asks": {
+        "n": 6,
+        "count": 3
+      }
+    },
+    "V06": {
+      "appropriate": {
+        "n": 6,
+        "count": 6
+      },
+      "asks": {
+        "n": 6,
+        "count": 4
+      }
+    },
+    "V07": {
+      "appropriate": {
+        "n": 6,
+        "count": 6
+      },
+      "asks": {
+        "n": 6,
+        "count": 3
+      }
+    },
+    "V08": {
+      "appropriate": {
+        "n": 6,
+        "count": 6
+      },
+      "asks": {
+        "n": 6,
+        "count": 3
+      }
+    },
+    "V09": {
+      "appropriate": {
+        "n": 6,
+        "count": 6
+      },
+      "asks": {
+        "n": 6,
+        "count": 4
+      }
+    }
+  }
+}
