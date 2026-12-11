@@ -18,12 +18,20 @@ def prop(kind, description, **extra):
 TASK = prop('string', 'Task ID in the current contract', minLength=1, maxLength=64)
 CONTRACT = prop('integer', 'Exact current contract revision', minimum=1)
 ARTIFACT = prop('integer', 'Exact recorded artifact revision', minimum=1)
+CHECK_KEY = prop('string', 'Fresh nonsecret ID per intended check run. On a lost reply inspect check_runs in state. Only the same worker and exact target can repeat the key to recover the original event without recording again. A new connection has a new identity.',
+                 minLength=1, maxLength=64, pattern='^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')
 RESPONSE_MODE = prop('string', 'Optional response shape. snapshot (default) returns full state; receipt returns an incomplete operation-time observation. Use its rumbo_state recovery call for full context; never treat a ledger head as cache validity.', enum=['snapshot', 'receipt'])
 RECEIPT_NOTICE = 'Incomplete operation-time observation of one task; excludes goal, constraints, other tasks, evidence and human decisions. Artifact is recorded identity, not fresh verification. Task status may reflect an earlier human decision. Ledger anchor is not cache validity: time and artifact bytes can change status without events. Read recovery for current context and after a lost response before considering a retry; mutations are not idempotent. Evidence is not authorization.'
 
 
 def mutation_receipt(name, args, state):
     """Project only a successful engine response; never change execution or storage."""
+    if 'check_ack' in state:
+        return dict(kind='rumbo.check_receipt.v1', complete=False, operation=name,
+                    project_id=state['project_id'], check_ack=state['check_ack'],
+                    ledger=dict(events_count=state['events_count'], head=state['ledger_head']),
+                    recovery=dict(tool='rumbo_state', arguments={}),
+                    notice='Identifies the original check event only. A retry does not run checks again. Read current state for outcomes, changed bytes and owner decisions.')
     if 'decision_request_ack' in state:
         return dict(kind='rumbo.decision_request_receipt.v1', complete=False,
                     operation=name, project_id=state['project_id'], decision_request_ack=state['decision_request_ack'],
@@ -77,7 +85,7 @@ UPLOAD_INPUTS = {
 }
 
 
-def tool_definitions(oauth=False, *, question_observations=False):
+def tool_definitions(oauth=False, *, question_observations=False, check_keys=False):
     result=[]
     for name,title,description,properties,readonly in TOOL_SPECS:
         schema_properties=dict(properties)
@@ -87,6 +95,8 @@ def tool_definitions(oauth=False, *, question_observations=False):
             schema_properties['include_review_context'] = prop('boolean', 'Include the current task criteria, latest applicable evidence, dependencies and last decision for these exact bytes.')
         if question_observations:
             schema_properties.update(QUESTION_INPUTS.get(name, {}))
+        if check_keys and name=='rumbo_run_checks':
+            schema_properties['check_key'] = CHECK_KEY
         if not readonly:
             schema_properties['response_mode']=RESPONSE_MODE
         item=dict(name=name,title=title,description=description,inputSchema=dict(type='object',properties=schema_properties,required=list(properties),additionalProperties=False),outputSchema=dict(type='object'),annotations=dict(readOnlyHint=readonly,destructiveHint=False,openWorldHint=False,idempotentHint=readonly))
@@ -139,11 +149,12 @@ def safe_json(raw):
 class Protocol:
     extra_tool_inputs = {}
 
-    def __init__(self,engine,oauth=False,owner_url=None,*,question_observations=False):
+    def __init__(self,engine,oauth=False,owner_url=None,*,question_observations=False,check_keys=False):
         if engine.role=='human':
             raise ValueError('MCP principals cannot hold human authority')
         self.engine=engine; self.oauth=oauth; self.owner_url=owner_url
         self.question_observations=question_observations
+        self.check_keys=check_keys
 
     def dispatch(self,request):
         if not isinstance(request,dict) or request.get('jsonrpc')!='2.0' or not isinstance(request.get('method'),str) or ('id' in request and type(request['id']) not in (str,int)):
@@ -160,7 +171,7 @@ class Protocol:
             elif method=='ping':
                 result={}
             elif method=='tools/list':
-                result=dict(tools=tool_definitions(self.oauth,question_observations=self.question_observations))
+                result=dict(tools=tool_definitions(self.oauth,question_observations=self.question_observations,check_keys=self.check_keys))
             elif method=='tools/call':
                 fields(params, {'name'}, {'arguments','_meta'})
                 name=params['name']; args=params.get('arguments',{})
@@ -176,6 +187,8 @@ class Protocol:
                         optional.add('include_review_context')
                     if self.question_observations:
                         optional.update(QUESTION_INPUTS.get(name, {}))
+                    if self.check_keys and name=='rumbo_run_checks':
+                        optional.add('check_key')
                     fields(args,set(spec[3]),optional)
                     if name=='rumbo_state' and 'related_task_ids' in args:
                         if 'question_task_id' not in args or not isinstance(args['related_task_ids'], list):
@@ -204,6 +217,8 @@ class Protocol:
                             arguments={'question_task_id': args['task_id']}))
                     elif self.question_observations and name=='rumbo_request_decision' and e.code=='QUESTION_KEY_CONFLICT':
                         result['structuredContent']=dict(code=e.code, recovery=dict(tool='rumbo_state', arguments={}))
+                    elif self.check_keys and name=='rumbo_run_checks' and e.code=='CHECK_KEY_CONFLICT':
+                        result['structuredContent']=dict(code=e.code, recovery=dict(tool='rumbo_state', arguments={}))
                     elif name in ('rumbo_submit_artifact', 'rumbo_ingest_artifact') and e.code in (
                             'DESTINATION_MISMATCH', 'STALE_REGISTRATION', 'REVIEWED_BYTES_CHANGED'):
                         result['structuredContent'] = dict(code=e.code, recovery=dict(tool='rumbo_state', arguments={}))
@@ -225,7 +240,7 @@ class Protocol:
 
 
 def serve_stdio(engine):
-    serve_protocol_stdio(Protocol(engine,question_observations=True))
+    serve_protocol_stdio(Protocol(engine,question_observations=True,check_keys=True))
 
 
 def serve_protocol_stdio(protocol):

@@ -37,7 +37,7 @@ ACTION_FIELDS = {
     'claim_task': ({'task_id','contract_revision','lease_seconds'}, set()),
     'submit_artifact': ({'task_id','contract_revision','path'}, {'expected_sha256','expected_artifact_revision'}),
     'ingest_artifact': ({'task_id','contract_revision','filename','content'}, {'expected_sha256','expected_artifact_revision'}),
-    'run_checks': ({'task_id','contract_revision','artifact_revision'}, set()),
+    'run_checks': ({'task_id','contract_revision','artifact_revision'}, {'check_key'}),
     'submit_review': ({'task_id','contract_revision','artifact_revision','check_id','outcome','detail'}, set()),
     'request_decision': ({'task_id','question'}, {'observation', 'request_key'}),
     'decide': ({'task_id','contract_revision','artifact_revision','outcome','reason'}, {'expected_review_basis'}),
@@ -394,6 +394,10 @@ class Engine:
                 task['artifact'] = data['artifact']
             elif action in ('run_checks', 'submit_review'):
                 task['evidence'].extend(data['evidence'])
+                if action == 'run_checks' and 'check_run' in data:
+                    # Keep the acknowledgement even if a later revision removes
+                    # the task, or the task had no deterministic criteria.
+                    state.setdefault('check_runs', []).append(data['check_run'])
             elif action == 'decide':
                 task['decisions'].append(data['decision'])
             else:
@@ -852,6 +856,19 @@ class Engine:
             recorded_contract_revision=record['contract_revision'], appended=appended)
         return state
 
+    def _previous_check(self, args, state):
+        key = identifier(args['check_key'], 'check_key')
+        identifier(args['task_id'], 'task_id')
+        integer(args['contract_revision'], 'contract_revision')
+        integer(args['artifact_revision'], 'artifact_revision')
+        for run in state.get('check_runs', ()):
+            if (run['check_key'], run['actor'], run['role']) != (key, self.actor, self.role):
+                continue
+            if any(run[k] != args[k] for k in ('task_id', 'contract_revision', 'artifact_revision')):
+                fail('CHECK_KEY_CONFLICT', 'This check_key already identifies a different target. Read check_runs in current state before starting another check.')
+            return run
+        return None
+
     @classmethod
     def _read_retired_check_observations(cls, db, invalid_code, limit_code):
         schema = db.execute("SELECT type,sql FROM sqlite_master WHERE name='retired_check_observations'").fetchone()
@@ -934,6 +951,15 @@ class Engine:
                     # This acknowledges an existing event, even if the task has since changed.
                     # A new append still needs capacity and a fresh observation below.
                     return self._acknowledge_question(state, previous, appended=False)
+            keyed_check = action == 'run_checks' and 'check_key' in arguments
+            if keyed_check:
+                # Resolve a lost acknowledgement under the same write lock as
+                # the first append. The current snapshot may now be stale or
+                # accepted. Re-running would replace the owner's evidence.
+                previous = self._previous_check(arguments, state)
+                if previous is not None:
+                    state['check_ack'] = dict(previous, appended=False)
+                    return state
             if state['events_count'] >= MAX_EVENTS:
                 fail('LEDGER_LIMIT', 'Ledger holds its maximum of ' + str(MAX_EVENTS) + ' events; ask its owner to archive the project and start a new one')
             if action == 'request_decision' and 'observation' in arguments:
@@ -967,6 +993,8 @@ class Engine:
             result = self._project(self._replay(db))
             if keyed_question:
                 return self._acknowledge_question(result, data, appended=True)
+            if keyed_check:
+                result['check_ack'] = dict(data['check_run'], appended=True)
             return result
 
     def _prepare(self, action, args, state, now):
@@ -1068,6 +1096,8 @@ class Engine:
             evidence = []
             json_parsed = False
             json_value = None
+            file_text_decoded = False
+            file_text = None
             for check in task['acceptance']:
                 kind = check['kind']
                 if kind == 'manual_review':
@@ -1080,7 +1110,14 @@ class Engine:
                     elif kind == 'sha256':
                         passed = digest == check['value']
                     elif kind == 'file_contains':
-                        passed = check['value'] in raw.decode('utf-8')
+                        if not file_text_decoded:
+                            file_text_decoded = True
+                            try:
+                                file_text = raw.decode('utf-8')
+                            except UnicodeError:
+                                # Cache failed decodes too, only for this operation.
+                                file_text = None
+                        passed = file_text is not None and check['value'] in file_text
                     elif kind == 'json_equals':
                         if not json_parsed:
                             # Cache failed parses too, only for these exact bytes in this action.
@@ -1091,7 +1128,12 @@ class Engine:
                 except (ValueError, UnicodeError, RumboError, RecursionError):
                     passed = False
                 evidence.append(dict(common, id=eventid+'-'+check['id'], kind='deterministic', check_id=check['id'], outcome='pass' if passed else 'fail', detail=('Project file at ' + check['value'] if kind == 'project_file_at' and passed else kind+' evaluated against the recorded artifact bytes')))
-            return dict(task_id=task['id'], evidence=evidence)
+            result = dict(task_id=task['id'], evidence=evidence)
+            if 'check_key' in args:
+                result['check_run'] = dict(event_id=eventid, check_key=args['check_key'],
+                    actor=self.actor, role=self.role, task_id=task['id'], contract_revision=rev,
+                    artifact_revision=artifact['revision'], artifact_sha256=digest)
+            return result
         if action == 'submit_review':
             if self.actor == artifact['maker']:
                 fail('SELF_REVIEW', 'Reviewer must differ from artifact maker')

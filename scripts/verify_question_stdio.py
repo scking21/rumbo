@@ -4,7 +4,7 @@ from pathlib import Path
 
 def run(archive, destination):
     with tempfile.TemporaryDirectory() as td:
-        root=Path(td); alias='notebook'; project=root/'project'; project.mkdir()
+        root=Path(td).resolve(); alias='notebook'; project=root/'project'; project.mkdir()
         data=root/'private-plugin-data'; data.mkdir(mode=0o700)
         with zipfile.ZipFile(archive) as z:
             assert z.testzip() is None

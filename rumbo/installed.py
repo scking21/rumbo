@@ -44,7 +44,7 @@ SUBMISSION_INPUTS = {
 
 
 def installed_tool_definitions():
-    local = [tool for tool in tool_definitions(question_observations=True) if tool['name'] != 'rumbo_submit_review']
+    local = [tool for tool in tool_definitions(question_observations=True, check_keys=True) if tool['name'] != 'rumbo_submit_review']
     for tool in local:
         tool['inputSchema']['properties'].update(SUBMISSION_INPUTS.get(tool['name'], {}))
         if tool['name'] == 'rumbo_run_checks':
@@ -101,7 +101,7 @@ class InstalledProtocol(Protocol):
         self.actor = 'worker-' + uuid.uuid4().hex
         self.alias = None
         self.clock = clock
-        super().__init__(_UnboundEngine(), question_observations=True)
+        super().__init__(_UnboundEngine(), question_observations=True, check_keys=True)
 
     def _verify_observation(self, arguments):
         return _verify_checks(self.engine, arguments)

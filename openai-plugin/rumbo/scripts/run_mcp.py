@@ -157,7 +157,7 @@ class ApprovalProtocol(InstalledProtocol):
         # Use the same protocol validation and receipt formatting as ordinary check recording.
         # A transport option rejected before execute() leaves this exact observation available.
         recorder = _OneUseCheckRecorder(self.engine, self.protected, target, local[1])
-        response = Protocol(recorder).dispatch(dict(request, params=dict(params, arguments=clean_args)))
+        response = Protocol(recorder, check_keys=True).dispatch(dict(request, params=dict(params, arguments=clean_args)))
         result = response.get('result', {})
         if result.get('isError') and result['content'][0]['text'].startswith(SUPERSEDED + ':'):
             return rejection(request['id'], SUPERSEDED,
