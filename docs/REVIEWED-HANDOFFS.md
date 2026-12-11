@@ -2,6 +2,18 @@
 
 The Claude and local Codex adapters can check successive handoffs in a single project process. A report can also check that a saved result agrees with the CSV and output filename the owner chose. See the [component table](../README.md#components-and-release-status) for the bundled versions.
 
+## Review uncertain budget assignments
+
+A quote can support two numbers without specifying which is a price. If exchanging them would change whether a budget fits, review the original wording. Run the command below from the project root, using the path to the source reader.
+
+```sh
+python3 /path/to/rumbo/scripts/record.py handoff --record .rumbo/record.json --root . --review-roles
+```
+
+In the local Codex package, use `scripts/commitments.py`. The option applies only to active budgets bound to outcomes by `required_checks`. It leaves unbound checks, ordinary failures and unsourced values alone. For a sensitive passing budget, the required check reports `review` and lists the fields. A verified outcome that depends on it becomes runnable. The command returns `CONTINUE` and exits 1. Compare [the alternative calculation](PLANNING-MATH.md) with the original quote and correct the record only from evidence.
+
+Use the same option for each new stream, for a single-outcome receipt or with `delivery-gate --stage external-delivery`. A receipt for a different outcome still carries the overall verdict. Dispatch reads no record and rejects this option. No mode changes the record, grants permission or verifies a source transcript.
+
 ## Repeated reviews
 
 Start the normal handoff helper with `--stream`, a fixed record path and the project root. Use `scripts/record.py` in the Claude distribution or `scripts/commitments.py` in the installed Codex distribution. Keep its standard input open. For every handoff, send the lowercase SHA-256 of the record the caller reviewed, followed by a newline. Read one JSON line from standard output before using the decision.

@@ -33,6 +33,8 @@ If a crowded handoff hides the relevant wording, try `lookup --record PATH --que
 
 Run `explain --record PATH --review-roles` for JSON margins, per-line quantity limits and uncertain prices. If a price and total limit could be reversed and that changes the calculation, `REVIEW` exits 1. Read the active quotes before using those figures. Treat the alternative as a hypothetical calculation. The helper never edits the record or verifies a transcript.
 
+For an outcome that depends on a budget, use `required_checks` to name its check ID. Add `--review-roles` to the handoff when a price and total limit may be confused. On check state `review`, compare the named fields to the active quote before relying on the outcome.
+
 Supported deterministic checks include `fits_window` (explicit `end_next_day: true` for an overnight window), `before` with real dates, and `within_budget` with exact decimal amounts or `unit * quantity`. Populate a check only when its values, units and quote references are supported. Inspect the validator's diagnostics rather than inventing schema fields. Tests of numeric consistency are not independent proof of the underlying facts or a complete natural-language interpretation.
 
 On a conflict or unknown result, preserve the failing record, explain the exact uncertainty, and fix only from evidence or ask the smallest necessary question. Never delete a commitment, change its status, weaken a check or invent a quote merely to get a pass. Review the full record if the candidates omit a relevant decision or correction. Before a final answer, confirm the actual check output and unresolved issues; command completion alone is not task completion.

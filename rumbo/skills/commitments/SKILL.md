@@ -16,6 +16,7 @@ miss a scheduling conflict. The record is a memory aid, nothing more.
 - `validate` — print `RECORD_OK`, or one fault line per problem.
 - `check` — validate, then print `PASS`/`FAIL` per check, `REPLACED` for a check a newer one replaces, and `DROPPED` for one a decision dropped; exit 1 if any check fails or is unsourced.
 - `explain --review-roles` — read JSON margins and quantity limits. On `REVIEW`, compare the sensitive fields with the current quotes. A hypothetical swap shows a risk and never changes the record.
+- `handoff --review-roles --root "<absolute project root>"` — for uncertain prices, check budgets named in `required_checks`. On state `review`, compare the named fields with the source quote.
 - `handoff --root "<absolute project root>"` — emit the exact record SHA-256, target, every requested outcome and current bound-artifact observations; `CONTINUE` or `BOUNDED` exits 1, `COMPLETE` exits 0. For the standard project record, `HANDOFF_PROJECT_MISMATCH` exits 2. Recover both paths from the intended project and retry. Add `--reviewed-record-sha256 DIGEST` to hand off only the record you reviewed: if its bytes changed since, `HANDOFF_RECORD_CHANGED` exits 2.
 - `show [--max-chars N]` — compact summary; silent when no record exists.
 - `lookup --question TEXT` finds candidate items for a question. Ask “What replaced Osprey?” or include an old item ID to follow recorded replacements to current items. `lookup --item ID` opens that item's own stored wording, status and scope.
