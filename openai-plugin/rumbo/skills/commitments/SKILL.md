@@ -29,9 +29,11 @@ For a bounded check before relying on or handing off a corrected commitment, run
 
 Check each decision you report against its recorded quote, status, scope and any later correction. A refusal rules out the named option within its stated scope. Treat another option as chosen only if the user selected it.
 
-If a crowded handoff hides the relevant wording, try `lookup --record PATH --question 'What did the user say about the workshop team?'` with your question. Ask “What replaced Osprey?” or include an old item ID to follow recorded replacements to current items. Open a candidate by ID with `lookup --record PATH --item ID` when you need the full item. If the stored quote is disputed, compare it with the original user turns when supplied. Continue unrelated work while the decision remains open.
+A decision question with the complete former title can follow replacements to current items. Check all resulting scopes. If a crowded handoff hides the relevant wording, try `lookup --record PATH --question 'What did the user say about the workshop team?'` with your question. Ask “What replaced Osprey?” or include an old item ID to follow recorded replacements to current items. Open a candidate by ID with `lookup --record PATH --item ID` when you need the full item. If the stored quote is disputed, compare it with the original user turns when supplied. Continue unrelated work while the decision remains open.
 
 Run `explain --record PATH --review-roles` for JSON margins, per-line quantity limits and uncertain prices. If a price and total limit could be reversed and that changes the calculation, `REVIEW` exits 1. Read the active quotes before using those figures. Treat the alternative as a hypothetical calculation. The helper never edits the record or verifies a transcript.
+
+For two or more unit prices, add `--review-pairings` to `explain` or `handoff` to see if swapping quantities can change a pass. On review, check each pairing against the quote. Never substitute a hypothetical assignment.
 
 For an outcome that depends on a budget, use `required_checks` to name its check ID. Add `--review-roles` to the handoff when a price and total limit may be confused. On check state `review`, compare the named fields to the active quote before relying on the outcome.
 

@@ -14,6 +14,8 @@ In the local Codex package, use `scripts/commitments.py`. The option applies onl
 
 Use the same option for each new stream, for a single-outcome receipt or with `delivery-gate --stage external-delivery`. A receipt for a different outcome still carries the overall verdict. Dispatch reads no record and rejects this option. No mode changes the record, grants permission or verifies a source transcript.
 
+If a budget has multiple rates, add `--review-pairings` to ask whether exchanging quantities could break a limit. It works alone or alongside `--review-roles`. A passing required check becomes `review` only when the selected test detects sensitivity. The outcome’s next action identifies which explanation to run. Compare the [two assignments](PLANNING-MATH.md#check-which-quantity-goes-with-each-price) with the original quote. Neither option applies to dispatch, which does not read the record.
+
 ## Repeated reviews
 
 Start the normal handoff helper with `--stream`, a fixed record path and the project root. Use `scripts/record.py` in the Claude distribution or `scripts/commitments.py` in the installed Codex distribution. Keep its standard input open. For every handoff, send the lowercase SHA-256 of the record the caller reviewed, followed by a newline. Read one JSON line from standard output before using the decision.

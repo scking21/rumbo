@@ -201,6 +201,33 @@ class IntentLookupTests(unittest.TestCase):
         for stale in (first, finished):
             self.assertNotIn(stale["quote"], json.dumps(rows))
 
+    def test_ordinary_decision_question_with_a_renamed_title_follows_all_scopes(self):
+        self.write(item("I1", "commitment", "Osprey", "Print a run of 400."),
+                   item("I2", "commitment", "Bunting", "Review a sample.", replaces=["I1"]),
+                   item("I3", "rejected", "Elm", "No public copies.", replaces=["I2"]),
+                   item("I4", "authorized", "Birch", "Try a staff copy.", scope="staff", replaces=["I2"]),
+                   item("I5", "done", "Counter", "Pilot over.", replaces=["I2"]))
+        for prompt in ("What did we decide about Osprey?", "What is the current decision about OSPREY?",
+                       "What happened when Osprey was superseded?", "What about the old Osprey option?",
+                       "What is the latest status of Bunting?"):
+            with self.subTest(prompt=prompt):
+                rows = self.question(prompt)
+                self.assertEqual({r["id"] for r in rows}, {"I3", "I4"})
+                self.assertEqual({r["matched_history"] for r in rows},
+                                 {"I2" if "Bunting" in prompt else "I1"})
+                self.assertNotIn("Print a run", json.dumps(rows))
+
+    def test_history_inference_needs_a_title_and_a_decision_question(self):
+        self.write(item("U1", "commitment", "South Point", "Make the box tall."),
+                   item("U2", "rejected", "Meadow", "Hold for approval.", replaces=["U1"]))
+        for prompt in ("South Point", "What did we decide about Point?",
+                       "What is the status of South Pointed?", "What did we decide about the box?",
+                       "Translate ‘South Point’ into Spanish."):
+            with self.subTest(prompt=prompt):
+                self.assertEqual(self.question(prompt)[0]["matches"], 0)
+        row, = self.question("What is the current decision about South Point?")
+        self.assertEqual((row["id"], row["matched_history"]), ("U2", "U1"))
+
     def test_no_match_and_too_little_space_do_not_return_an_unrelated_or_partial_row(self):
         self.write(item("I5", "authorized", "Room trial", "Try it only on Monday."))
         no_match, = self.question("glaciology")

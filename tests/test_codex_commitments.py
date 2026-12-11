@@ -89,6 +89,42 @@ class CodexCommitmentsTests(unittest.TestCase):
         self.assertEqual((rows[0]['report'], rows[2]['report']), (receipt, receipt))
         self.assertEqual(self.record.read_bytes(), raw)
 
+    def test_quantity_review_can_be_used_alone_or_with_price_review(self):
+        self.record.parent.mkdir(parents=True)
+        plan = dict(version=1, objective=dict(text='Event', quote=(
+            'Rates $20 and $90. Groups of 10 and 2. Total budget $500.')),
+            items=[], target='Event',
+            checks=[dict(id='B', kind='within_budget', total_cap=500,
+                         amounts=[dict(unit=20, quantity=10), dict(unit=90, quantity=2)])],
+            outcomes=[dict(id='event', text='Cost', owner='planner', status='verified',
+                           acceptance='Fits budget', evidence='Original quote', required_checks=['B'])])
+        raw = json.dumps(plan).encode()
+        self.record.write_bytes(raw)
+        args = ['--record', str(self.record), '--review-pairings']
+        explain = self.run_cli('explain', *args)
+        self.assertEqual(explain.returncode, 1, explain.stderr)
+        row, = json.loads(explain.stdout)['checks']
+        self.assertEqual(row['status'], 'REVIEW')
+        self.assertEqual(row['quantity_pairings']['maximum']['total'], '940')
+        self.assertEqual(row['quantity_pairings']['maximum']['quantity_from'], [1, 0])
+        args += ['--root', str(self.record.parents[1])]
+        for options in ([], ['--review-roles']):
+            cmd = ['handoff', *args, *options, '--receipt-for', 'event']
+            result = self.run_cli(*cmd)
+            original = subprocess.run([sys.executable, '-I', '-S', str(ROOT/'rumbo/scripts/record.py'), *cmd],
+                                      text=True, capture_output=True, timeout=8)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertEqual((result.returncode, result.stdout), (original.returncode, original.stdout))
+            receipt = json.loads(result.stdout)
+            self.assertEqual(receipt['status'], 'CONTINUE')
+            self.assertEqual(receipt['outcome']['required_checks'][0]['state'], 'review')
+            self.assertIn('--review-pairings', receipt['outcome']['next_action'])
+            self.assertEqual('--review-roles' in receipt['outcome']['next_action'], bool(options))
+        dispatch = self.run_cli('delivery-gate', *args, '--stage', 'dispatch')
+        self.assertEqual(dispatch.returncode, 2)
+        self.assertEqual(json.loads(dispatch.stdout)['status'], 'HOLD')
+        self.assertEqual(self.record.read_bytes(), raw)
+
     def test_review_roles_holds_external_delivery_despite_matching_proof(self):
         import hashlib
 
@@ -129,6 +165,25 @@ class CodexCommitmentsTests(unittest.TestCase):
         dispatch = self.run_cli(*common, '--stage', 'dispatch', '--review-roles')
         self.assertEqual(dispatch.returncode, 2)
         self.assertIn('does not read the record', json.loads(dispatch.stdout)['detail'])
+
+        # The same correctly pinned proof cannot override a budget whose
+        # outcome changes when the quantities are assigned to different rates.
+        paired = json.loads(self.record.read_text())
+        paired['objective']['quote'] = ('Tickets cost $20 each for 2 people. '
+                                        'Passes cost $90 each for 10 people. Total budget $500.')
+        paired['checks'][0].update(total_cap=500, amounts=[
+            dict(unit=20, quantity=10), dict(unit=90, quantity=2)])
+        pin = save(self.record, paired)
+        cmd = [*args, '--reviewed-record-sha256', pin]
+        accepted = self.run_cli(*cmd)
+        self.assertEqual(accepted.returncode, 0, accepted.stdout + accepted.stderr)
+        for options in (['--review-pairings'], ['--review-pairings', '--review-roles']):
+            result = self.run_cli(*cmd, *options)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual((report['status'], report['delivery_gate']['status']), ('CONTINUE', 'HOLD'))
+            self.assertIn('--review-pairings', report['outcomes'][0]['next_action'])
+        self.assertEqual(hashlib.sha256(self.record.read_bytes()).hexdigest(), pin)
 
     def test_price_that_also_defines_the_budget_keeps_a_verified_handoff(self):
         self.record.parent.mkdir(parents=True)

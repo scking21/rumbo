@@ -193,7 +193,8 @@ def build_local(root,target):
     extension['interface']['brandColor'] = '#1466F5'
     publication = extension['publication']
     publication['release_notes'] = (
-        local_version+' previews dependency changes, distinguishes fixed allocations, and supports opt-in price review on required handoff checks. '
+        local_version+' forecasts workdays, checks quantity assignments on request and follows renamed decisions. '
+        '0.3.31 previews dependency changes, distinguishes fixed allocations, and supports opt-in price review on required handoff checks. '
         '0.3.30 explains planning margins and price limits, preserves exact decimal inputs, and flags swapped budget roles. '
         '0.3.29 adds optional check_key recovery, reuses decoded text within each check run, and rejects circular decision replacements. '
         '0.3.28 corrects how the bundled shared commitments runtime reads spoken times and ordinal dates, and its record summary tells the agent to ask each question once. '

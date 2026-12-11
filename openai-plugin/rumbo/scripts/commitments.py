@@ -47,6 +47,9 @@ def main(argv=None):
             sub.add_argument('--root', required=True, help='Explicit authorized project root')
             sub.add_argument('--stage', required=True, choices=('dispatch', 'external-delivery'))
             sub.add_argument('--reviewed-record-sha256', help='Optional independent exact record digest')
+        if name in ('explain', 'handoff', 'delivery-gate'):
+            sub.add_argument('--review-pairings', action='store_true',
+                             help='Test reassigning quantities among unit prices. Review a pass if any pairing fails')
         if name in ('handoff', 'delivery-gate'):
             sub.add_argument('--review-roles', action='store_true',
                              help='Reopen outcomes when an uncertain price/limit swap changes a required budget pass '
