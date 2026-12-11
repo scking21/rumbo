@@ -58,6 +58,78 @@ class CodexCommitmentsTests(unittest.TestCase):
         self.assertNotEqual(outcome['effective_status'], 'verified')
         self.assertIn('total_cap', result.stdout)
 
+    def test_review_roles_matches_both_readers_through_pinned_and_streamed_receipts(self):
+        import hashlib
+        self.record.parent.mkdir(parents=True)
+        doc = dict(version=1, objective=dict(text='Book', quote='$50 and $250. 3 seats.'),
+                   items=[], target='Workshop', checks=[dict(id='B', kind='within_budget',
+                      amounts=[dict(unit=50, quantity=3)], total_cap=250)],
+                   outcomes=[dict(id='plan', text='Plan', owner='agent', acceptance='Fits budget',
+                                  status='verified', evidence='Recorded quote', required_checks=['B'])])
+        self.record.write_text(json.dumps(doc))
+        raw = self.record.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        args = ['handoff', '--root', str(self.record.parents[1]), '--record', str(self.record)]
+        self.assertEqual(self.run_cli(*args).returncode, 0)
+        args += ['--review-roles', '--receipt-for', 'plan']
+        pinned = [*args, '--reviewed-record-sha256', digest]
+        bundled = self.run_cli(*pinned)
+        canonical = subprocess.run([sys.executable, '-I', '-S', str(ROOT/'rumbo/scripts/record.py'), *pinned],
+                                   text=True, capture_output=True, timeout=10)
+        self.assertEqual((bundled.returncode, canonical.returncode), (1, 1))
+        self.assertEqual(bundled.stdout, canonical.stdout)
+        receipt = json.loads(bundled.stdout)
+        self.assertEqual(receipt['status'], 'CONTINUE')
+        self.assertEqual(receipt['outcome']['required_checks'][0]['state'], 'review')
+        stream = self.run_cli(*args, '--stream', input='\n'.join([digest, '0' * 64, digest]))
+        rows = [json.loads(line) for line in stream.stdout.splitlines()]
+        self.assertEqual(stream.returncode, 2)
+        self.assertEqual([row['exit_code'] for row in rows], [1, 2, 1])
+        self.assertIn('HANDOFF_RECORD_CHANGED', rows[1]['errors'][0])
+        self.assertEqual((rows[0]['report'], rows[2]['report']), (receipt, receipt))
+        self.assertEqual(self.record.read_bytes(), raw)
+
+    def test_review_roles_holds_external_delivery_despite_matching_proof(self):
+        import hashlib
+
+        def save(path, value):
+            path.write_text(json.dumps(value))
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+
+        self.record.parent.mkdir(parents=True)
+        root = self.record.parents[1]
+        artifact = root/'plan.txt'
+        artifact.write_text('Synthetic itinerary')
+        binding = dict(path=artifact.name, sha256=hashlib.sha256(artifact.read_bytes()).hexdigest())
+        save(self.record, dict(version=1, objective=dict(text='Book', quote='$10 and $100.'),
+                              items=[], target='Itinerary', checks=[dict(id='B', kind='within_budget',
+                                                                    amounts=[10], total_cap=100)],
+                              outcomes=[dict(id='plan', text='Plan', owner='agent', acceptance='Fits budget',
+                                             status='verified', evidence='Read plan', artifacts=[binding],
+                                             required_checks=['B'])]))
+        scope = save(self.record.parent/'delivery-scope.json', dict(
+            version=1, approval_id='fixture', required={'plan': 'local-file'}, forbidden=[]))
+        save(self.record.parent/'delivery-scope-pin.json', dict(approval_id='fixture', sha256=scope))
+        anchor = dict(version=1, approval_id='fixture', approval_sha256=scope)
+        item = dict(binding, outcome='plan', surface='local-file')
+        proposal, proof = self.base/'plan.json', self.base/'proof.json'
+        save(proposal, dict(anchor, deliverables=[item]))
+        digest = save(proof, dict(anchor, observations=[dict(item, purpose='delivery', passed=True, observed=True)]))
+        common = ['delivery-gate', '--root', str(root), '--record', str(self.record)]
+        args = [*common, '--stage', 'external-delivery', '--approved-scope-sha256', scope,
+                '--delivery-plan', str(proposal), '--delivery-proof', str(proof), '--delivery-proof-sha256', digest]
+        regular = self.run_cli(*args)
+        self.assertEqual(regular.returncode, 0, regular.stdout + regular.stderr)
+        self.assertEqual(json.loads(regular.stdout)['delivery_gate']['status'], 'PASS')
+        strict = self.run_cli(*args, '--review-roles')
+        self.assertEqual(strict.returncode, 1, strict.stdout + strict.stderr)
+        report = json.loads(strict.stdout)
+        self.assertEqual((report['status'], report['delivery_gate']['status']), ('CONTINUE', 'HOLD'))
+        self.assertEqual(report['outcomes'][0]['required_checks'][0]['state'], 'review')
+        dispatch = self.run_cli(*common, '--stage', 'dispatch', '--review-roles')
+        self.assertEqual(dispatch.returncode, 2)
+        self.assertIn('does not read the record', json.loads(dispatch.stdout)['detail'])
+
     def test_price_that_also_defines_the_budget_keeps_a_verified_handoff(self):
         self.record.parent.mkdir(parents=True)
         check = dict(id='B', kind='within_budget', amounts=[200], total_cap=600)

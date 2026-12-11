@@ -48,6 +48,9 @@ def main(argv=None):
             sub.add_argument('--stage', required=True, choices=('dispatch', 'external-delivery'))
             sub.add_argument('--reviewed-record-sha256', help='Optional independent exact record digest')
         if name in ('handoff', 'delivery-gate'):
+            sub.add_argument('--review-roles', action='store_true',
+                             help='Reopen outcomes when an uncertain price/limit swap changes a required budget pass '
+                                  '(handoff or external-delivery only)')
             sub.add_argument('--approved-scope-sha256', help='Current owner scope digest retained outside the worker project')
             sub.add_argument('--delivery-plan', help='Proposed deliverables bound to the owner approval')
             sub.add_argument('--delivery-proof', help='Separately observed exact delivery receipts')
