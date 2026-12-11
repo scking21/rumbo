@@ -1465,11 +1465,21 @@ def _spoken_time(hour, minute, meridiem, after):
     return {(hour % 12, minute), (hour % 12 + 12, minute)}
 
 
+def _without_subseconds(text):
+    # A decimal tail such as ",9" cannot start a second clock, bare hour
+    # or meridiem token. Keep a separator between the surrounding clauses.
+    if ":" in text and ("," in text or "." in text):
+        return re.sub(r"(?<![\d:])\d{1,2}:\d{2}:\d{2}[.,]\d+", "#", text)
+    return text
+
+
 def _sourced_times(source_text):
     """The (hour, minute) times source_text states, read as _is_time_sourced reads them."""
     found = _SOURCED_TIMES.get(source_text)
     if found is not None:
         return found
+    original = source_text
+    source_text = _without_subseconds(source_text)
     times = set()
     for match in TIME_TOKEN.finditer(source_text):
         hour_group, minute_group, seconds_group, meridiem = match.groups()
@@ -1579,7 +1589,7 @@ def _sourced_times(source_text):
                 _MINUTE_UNITS.index(match.group(6).lower()) + 1 if match.group(6) else 0)
         times.update(_spoken_time(hour, minute, meridiem, after))
     found = frozenset(times)
-    _keep(_SOURCED_TIMES, source_text, found, len(source_text))
+    _keep(_SOURCED_TIMES, original, found, len(original))
     return found
 
 
@@ -1634,32 +1644,26 @@ def _is_date_sourced(date_str, source_text):
     return found
 
 
-def _date_year_matches(date_str, text, date, month, day, word_month, word):
-    """A year elsewhere must not override the year attached to this date.
-
-    Preserve the standalone-year convention for undated month/day references.
-    A repeated month/day can have several explicit years. Any matching pair
-    suffices. Whitespace beside the year must stay within a single quote.
-    """
-    year = date_str[:4]
-    if not re.search(rf"(?<!\d){year}(?!\d)", text):
-        return False
-    m, d = rf"0?{date.month}", rf"0?{date.day}"
-    named = (rf"(?:{month}[ \t]+{day}|{day}[ \t]+(?:of[ \t]+)?{month}|"
-             rf"{word_month}[ \t]+(?:the[ \t]+)?{word}|"
-             rf"(?<!twenty )(?<!thirty ){word}[ \t]+of[ \t]+{word_month})")
-    patterns = (
-        rf"(?<![\d/.:-])(\d{{4}})(?:-{m}-{d}|/{m}/{d}|\.{m}\.{d})(?!\d)",
-        rf"(?<![\d/.:-])(?:{m}/{d}/|{d}/{m}/|{m}\.{d}\.|{d}\.{m}\.|{day}-{month}-)(\d{{4}})(?!\d)",
-        rf"(?<![\w-]){named}(?:,[ \t]*|[ \t]+)(\d{{4}})(?!\d|[-./]\d)",
-    )
-    paired = False
-    for pattern in patterns:
-        for match in re.finditer(pattern, text, re.IGNORECASE):
-            paired = True
-            if match[1] == year:
-                return True
-    return not paired
+def _attached_year(match):
+    """Read the year on this exact month/day span, including range ends."""
+    span = match[0]
+    if "\n" in span:
+        return None
+    # Full numeric dates already include the year in the matched span.
+    year = re.search(r"\d{4}", span)
+    if year:
+        return year[0]
+    # MM-DD can be the tail of an ISO date, including after a label like
+    # "Deadline:". A start date for a range may also have a shorter match.
+    if re.fullmatch(r"\d{2}-\d{2}", span):
+        prefix = match.string[max(0, match.start() - 6):match.start()]
+        year = re.search(r"(?<!\d)(\d{4})-$", prefix)
+        if year:
+            return year[1]
+    # Years following written dates, 20-Mar-2026 or 3/20/2026. Avoid
+    # joining records across a newline or stealing the next date's year.
+    suffix = re.compile(r"(?:[-/]|,?[ \t]+|,)(\d{4})(?!\d|[-./]\d)").match(match.string, match.end())
+    return suffix[1] if suffix else None
 
 
 def _read_date_sourced(date_str, source_text):
@@ -1720,6 +1724,11 @@ def _read_date_sourced(date_str, source_text):
         rf"(?<![\w/.:-])0?{date.month}\.0?{date.day}\.(?:\d{{4}}|\d{{2}})(?:(?=[Tt]\d)|(?!\w|[.:-]\d))",
     ]
     month_day = False
+    year = _has_year(date_str) and re.search(rf"(?<!\d){date_str[:4]}(?!\d)", source_text) is not None
+    # Most quotes have one shared year or none. With competing years, use
+    # the same month/day grammar for both tests, including all range forms.
+    check_pairs = year and re.search(rf"(?<!\d)(?!{date_str[:4]})\d{{4}}(?!\d)", source_text)
+    conflict = False
     for index, pattern in enumerate(patterns):
         for found in re.finditer(pattern, source_text, re.IGNORECASE):
             # The start of a day-first range must not carry a month of its own.
@@ -1727,12 +1736,14 @@ def _read_date_sourced(date_str, source_text):
                                         re.IGNORECASE):
                 continue
             month_day = True
-            break
-        if month_day:
-            break
-    year = _has_year(date_str) and _date_year_matches(
-        date_str, source_text, date, month, day, word_month, word)
-    return (month_day, year)
+            if not check_pairs:
+                return (True, year)
+            paired = _attached_year(found)
+            if paired == date_str[:4]:
+                return (True, True)
+            if paired is not None:
+                conflict = True
+    return (month_day, year and not conflict)
 
 
 def unsourced_values(record, check):
@@ -2027,8 +2038,8 @@ def _unsourced(record, check, source=None, values_key=None):
 def _read_unsourced(check, source, values_key=None):
     """The (label, reading, value) entries of check's values that source does not source.
 
-    What each value is tested with and the label it gets do not depend on the text, so
-    they are worked out once per check's values (see _value_tests): a large record asks
+    The tests depend on the check's values and can be reused across texts.
+    Their labels can distinguish a missing year from a mispaired one. A large record asks
     each check of every replaced item's quote, one text after another.
     """
     tests = _VALUE_TESTS.get(values_key) if values_key is not None else None
@@ -2114,9 +2125,16 @@ def _value_tests(check):
             tests.append(missing(lambda field=field, date_val=date_val: f"{field} month-day {date_val}", "date",
                                  date_val, lambda source, date_val=date_val: _is_date_sourced(date_val, source)[0]))
             if _has_year(date_val):
-                tests.append(missing(lambda field=field, date_val=date_val: f"{field} year {date_val[:4]}", "year",
-                                     date_val[:4],
-                                     lambda source, date_val=date_val: _is_date_sourced(date_val, source)[1]))
+                def year_test(source, field=field, date_val=date_val):
+                    if _is_date_sourced(date_val, source)[1]:
+                        return None
+                    year = date_val[:4]
+                    # A year present on a different date is not missing.
+                    # Show which complete date lacks support in that case.
+                    paired = re.search(rf"(?<!\d){year}(?!\d)", source)
+                    label = f"{field} date {date_val}" if paired else f"{field} year {year}"
+                    return (label, "year", year)
+                tests.append(year_test)
 
     elif kind == "within_budget":
         for amt in check["amounts"]:
@@ -6580,7 +6598,7 @@ def _minutes_phrase(minutes, line):
 # number range, and "$2-4pm" a price.
 # A whole-minute range may include :00 seconds. Reject a partial match
 # before extra digits or fractional seconds, even if only one end has them.
-CLOCK_END = r"(\d{1,2})(?::(\d{2})(?::00)?)?(?![\d:]|[.,]\d)\s*(?:([ap])\.?\s*m\b\.?)?"
+CLOCK_END = r"(\d{1,2})(?::(\d{2})(?::(00))?)?(?![\d:]|[.,]\d)\s*(?:([ap])\.?\s*m\b\.?)?"
 TIME_RANGE = _lazy_pattern(r"(?<![\d:.])" + CLOCK_END + r"\s*(?:-|\u2013|\u2014|to|until|till)\s*" + CLOCK_END + r"(?![\d:])",
                         re.IGNORECASE)
 # "Start the panel at 9:30 and end it at 11:00" and "start the lab at 13:30, ending at
@@ -6613,11 +6631,12 @@ def _range_spans(line):
         line = _clock_words(line)
     if ":" not in line and not re.search(r"\d\s*[ap]\.?\s*m", line, re.IGNORECASE):
         return set()
+    line = _without_subseconds(line)
     spans = set()
     for match in START_END.finditer(line):
         spans |= _range_spans("%s to %s" % (match.group("a"), match.group("b")))
     for match in TIME_RANGE.finditer(line):
-        hour1, minute1, half1, hour2, minute2, half2 = match.groups()
+        hour1, minute1, seconds1, half1, hour2, minute2, seconds2, half2 = match.groups()
         if not (minute2 or half2):
             continue
         # Words after the end name its half as they do a time's ("10:00 in the
@@ -6637,9 +6656,10 @@ def _range_spans(line):
             return ((hour % 12 + (12 if half.lower() == "p" else 0)) if half else hour) * 60 + minute
 
         # An end is on a known clock when it has a meridiem or is a 24-hour
-        # time ("18:00", "09:00"); a bare "9:00" could be either half of the day.
-        known1 = bool(half1) or h1 > 12 or hour1.startswith("0")
-        known2 = bool(half2) or h2 > 12 or hour2.startswith("0")
+        # time ("18:00", "09:00", "9:00:00"). Match the single-clock
+        # reader, which allows either half of the day for a bare "9:00".
+        known1 = bool(half1 or seconds1) or h1 > 12 or hour1.startswith("0")
+        known2 = bool(half2 or seconds2) or h2 > 12 or hour2.startswith("0")
         if (known1 and known2) or (not half1 and not half2 and (known1 or known2)):
             # Both ends known, or a 24-hour time with no meridiem anywhere: an end
             # earlier than the start is the next day ("6pm-9am", "18:00-09:00"

@@ -32,7 +32,7 @@ class CalendarSourcesTests(unittest.TestCase):
                 doc = plan(quote, dates)
                 row, = record.explain_checks(doc)
                 self.assertEqual((row["status"], row["day_margin"]), ("UNSOURCED", 366))
-                self.assertEqual(len(row["unsourced"]), 2)
+                self.assertEqual(row["unsourced"], ["first date 2026-03-20", "second date 2027-03-21"])
                 correct = plan(quote, dict(dates, first="2027-03-20", second="2026-03-21"))
                 actual, = record.explain_checks(correct)
                 self.assertEqual((actual["status"], actual["day_margin"], actual["unsourced"]),
@@ -41,6 +41,23 @@ class CalendarSourcesTests(unittest.TestCase):
             report = record.outcome_report(doc, tmp)
             self.assertEqual(report["status"], "CONTINUE")
             self.assertEqual(report["outcomes"][0]["required_checks"][0]["state"], "unsourced")
+
+    def test_punctuation_and_the_far_end_of_a_range_do_not_separate_a_year(self):
+        for label in ("Review:", "Review-", "Review #", "Review, ", "Review — ", ""):
+            text = label + "2027-03-20. Deadline:2026-03-21."
+            self.assertEqual(record._is_date_sourced("2026-03-20", text), (True, False), text)
+            self.assertEqual(record._is_date_sourced("2027-03-21", text), (True, False), text)
+            self.assertEqual(record._is_date_sourced("2027-03-20", text), (True, True), text)
+        for quote in ("March 20–23, 2027. March 21–25, 2026.",
+                      "20–23 March 2027. 21–25 March 2026.",
+                      "March 20 through 23, 2027. March 21 to 25, 2026."):
+            with self.subTest(quote=quote):
+                for day in ("20", "23"):
+                    self.assertEqual(record._is_date_sourced("2026-03-" + day, quote), (True, False))
+                    self.assertEqual(record._is_date_sourced("2027-03-" + day, quote), (True, True))
+        # An adjacent quote or another full date cannot donate an explicit year.
+        self.assertEqual(record._is_date_sourced("2026-03-20", "In 2026, March 20\n2027"), (True, True))
+        self.assertEqual(record._is_date_sourced("2026-03-20", "2026 March 20, 2027-03-21"), (True, True))
 
     def test_standalone_years_unambiguous_dates_and_dates_without_years(self):
         for quote in ("In 2026, review March 20 and send March 21.",
@@ -68,6 +85,21 @@ class CalendarSourcesTests(unittest.TestCase):
         for text in ("Start at 23:35:00.5", "Start at 23:35:00,250", "Start at 23:35:55"):
             self.assertFalse(record._is_time_sourced("23:35", text), text)
         self.assertTrue(record._is_time_sourced("23:35", "Start at 23:35:00."))
+
+    def test_explicit_seconds_use_the_same_clock_as_the_individual_endpoints(self):
+        for quote in ("11:00:00 to 1:00:00 am", "11:00:00–1:00:00",
+                      "Start at 11:00:00 and finish at 1:00:00 am."):
+            self.assertEqual(record._range_spans(quote), {840}, quote)
+            self.assertFalse(record._is_time_sourced("23:00", quote))
+        self.assertEqual(record._range_spans("11:00 to 1:00 am"), {120})
+
+    def test_fractional_tail_cannot_become_a_new_clock(self):
+        for separator in (",", "."):
+            for suffix in ("9", "09", "9am", "09:00"):
+                quote = "10:12:00" + separator + suffix + " to 10:15:00"
+                self.assertEqual(record._range_spans(quote), set(), quote)
+                self.assertFalse(record._is_time_sourced("09:00", quote), quote)
+        self.assertEqual(record._range_spans("10:12:00, 9 to 10:15:00"), {75})
 
     def test_nonzero_or_partial_seconds_and_disconnected_times_give_no_span(self):
         for quote in ("23:35:20 to 00:15:00", "23:35:00 to 00:15:01", "23:35:00 to 00:15:00.9",
