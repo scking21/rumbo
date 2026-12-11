@@ -10,12 +10,15 @@ from pathlib import Path
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     subs = parser.add_subparsers(dest='command', required=True)
-    for name in ('init', 'validate', 'check', 'show', 'lookup', 'handoff', 'delivery-gate', 'corrections'):
+    for name in ('init', 'validate', 'check', 'explain', 'show', 'lookup', 'handoff', 'delivery-gate', 'corrections'):
         sub = subs.add_parser(name, allow_abbrev=False)
         sub.add_argument('--record', required=True, help='Explicit authorized project record path')
         if name == 'init':
             sub.add_argument('--objective', required=True)
             sub.add_argument('--quote', required=True, help='Exact user quote; use - for stdin')
+        elif name == 'explain':
+            sub.add_argument('--review-roles', action='store_true',
+                             help='Flag a pass when an uncertain price/limit swap changes the result')
         elif name == 'show':
             sub.add_argument('--max-chars', type=int, default=1500)
         elif name == 'lookup':

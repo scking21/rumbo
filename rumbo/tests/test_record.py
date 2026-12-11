@@ -1278,7 +1278,7 @@ class RecordTest(unittest.TestCase):
             json.dump(record, handle, indent=2)
         code, out, err = run_record(["check", "--record", self.record_path])
         self.assertEqual(code, 1)  # fails due to unsourced
-        self.assertIn("amounts 1.23457", out)  # fmt_num formats 1.234567 as 1.23457
+        self.assertIn("amounts 1.234567,", out)  # Show the recorded value with every digit.
         self.assertEqual(err, "")
 
     def test_doors_9_45pm_close_11_30pm_unsourced_start(self):

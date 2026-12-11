@@ -24,6 +24,40 @@ class CodexCommitmentsTests(unittest.TestCase):
         self.record = self.base/'project space/.rumbo/record.json'
     def run_cli(self, *args, input=None):
         return subprocess.run([sys.executable, '-I', '-S', str(self.plugin/'scripts/commitments.py'), *args], input=input, text=True, capture_output=True, cwd=self.base, timeout=10)
+
+    def test_explain_matches_canonical_output_and_reviews_only_on_request(self):
+        self.record.parent.mkdir(parents=True)
+        record = dict(version=1, objective=dict(text='Workshop', quote='$50 and $250. 3 seats.'),
+                      items=[], checks=[dict(id='B', kind='within_budget',
+                                            amounts=[dict(unit=50, quantity=3)], total_cap=250)])
+        self.record.write_text(json.dumps(record))
+        before = self.record.read_bytes()
+        for option, expected in [([], 0), (['--review-roles'], 1)]:
+            args = ['explain', '--record', str(self.record), *option]
+            bundled = self.run_cli(*args)
+            canonical = subprocess.run([sys.executable, '-I', '-S', str(ROOT/'rumbo/scripts/record.py'), *args],
+                                       text=True, capture_output=True, timeout=10)
+            self.assertEqual((bundled.returncode, canonical.returncode), (expected, expected))
+            self.assertEqual(bundled.stdout, canonical.stdout)
+            row = json.loads(bundled.stdout)['checks'][0]
+            self.assertEqual(row['lines'][0]['capacity']['maximum_whole_quantity'], '5')
+            self.assertEqual(row['status'], 'REVIEW' if option else 'PASS')
+        self.assertEqual(self.record.read_bytes(), before)
+
+    def test_swapped_budget_reopens_a_verified_handoff(self):
+        self.record.parent.mkdir(parents=True)
+        record = dict(version=1, objective=dict(text='Book', quote='Venue costs $900. Budget $100.'),
+                      items=[], target='Venue plan', checks=[dict(id='B', kind='within_budget',
+                                                                  amounts=[100], total_cap=900)],
+                      outcomes=[dict(id='plan', text='Plan', owner='agent', acceptance='Fits budget',
+                                     status='verified', evidence='Recorded quote', required_checks=['B'])])
+        self.record.write_text(json.dumps(record))
+        result = self.run_cli('handoff', '--record', str(self.record), '--root', str(self.record.parents[1]))
+        self.assertEqual(result.returncode, 1, result.stderr)
+        outcome = json.loads(result.stdout)['outcomes'][0]
+        self.assertNotEqual(outcome['effective_status'], 'verified')
+        self.assertIn('total_cap', result.stdout)
+
     def test_packaged_validator_refuses_a_circular_replacement_without_hiding_decisions(self):
         self.record.parent.mkdir(parents=True)
         items = [dict(id=name, text=name, quote=name, status='commitment', replaces=[prior])
