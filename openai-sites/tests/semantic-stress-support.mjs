@@ -2,6 +2,9 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {closeSync,mkdtempSync,openSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Engine,RumboError} from '../worker/engine.js';
 import {canonical,clone,parseJSON,FloatValue} from '../worker/codec.js';
@@ -41,7 +44,14 @@ export async function actual(steps,{invariants=true,io=memory()}={}){
  }
  return {results,counts,io};
 }
-export function oracle(steps,full=false){const result=spawnSync('python3',[fileURLToPath(new URL('./semantic-stress-oracle.py',import.meta.url))],{input:canonical({steps,full}),encoding:'utf8',maxBuffer:64*1024*1024});assert.equal(result.status,0,result.stderr);return parseJSON(result.stdout,128);}
+export function oracle(steps,full=false){
+ const root=mkdtempSync(join(tmpdir(),'rumbo-semantic-oracle-')),request=join(root,'request.json');let input;
+ try{
+  // A seekable stdin avoids macOS spawnSync pipe stalls on the 128 KiB boundary fixtures.
+  writeFileSync(request,canonical({steps,full}),'utf8');input=openSync(request,'r');
+  const result=spawnSync('python3',[fileURLToPath(new URL('./semantic-stress-oracle.py',import.meta.url))],{stdio:[input,'pipe','pipe'],encoding:'utf8',maxBuffer:64*1024*1024,timeout:30000});assert.ifError(result.error);assert.equal(result.status,0,result.stderr);return parseJSON(result.stdout,128);
+ }finally{try{if(input!==undefined)closeSync(input)}finally{rmSync(root,{recursive:true,force:true})}}
+}
 export async function compare(steps,{invariants=true}={}){const observed=await actual(steps,{invariants}),expected=oracle(steps);return {...observed,mismatch:observed.results.findIndex((v,i)=>hash(v)!==expected[i].digest),expected};}
 export function random(seed){let state=seed>>>0;return()=>{state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296}}
 export function generate(seed,randomSteps=64){
