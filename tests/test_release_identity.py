@@ -52,6 +52,10 @@ class ReleaseIdentityTests(unittest.TestCase):
                     with zipfile.ZipFile(target) as archive:
                         manifest = json.loads(archive.read('rumbo/plugin.json'))
                     notes = manifest['extensions']['com.openai']['publication']['release_notes']
+                    if kind == 'local':
+                        # Keep each note tied to the release that introduced it.
+                        self.assertTrue(notes.startswith(manifest['version'] + ' '))
+                        self.assertIn('0.3.36 compares deadline options', notes)
                     self.assertIn('response_mode=receipt', notes)
                     self.assertIn('full snapshots by default', notes)
                     self.assertIn('tools/list schemas are larger even without opt-in', notes)
