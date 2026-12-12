@@ -1,9 +1,9 @@
 """Regression tests for the independent finite-slot integer scheduler."""
 from collections import deque
-from itertools import combinations
+from itertools import combinations, permutations
 import unittest
 
-from rumbo.capacity import plan
+from rumbo.capacity import _gap, _list_plan, _reserve, plan
 
 
 def unit_optimum(graph, heads, slots):
@@ -142,3 +142,47 @@ class CapacityPlanTests(unittest.TestCase):
         finish = max(end for _, end, _ in rows.values())
         self.assertEqual((lower, finish), (25, 25))
         self.assertEqual(len(rows), 100)
+
+    def test_same_length_tasks_recompute_gaps_after_each_reservation(self):
+        # Free slots are interchangeable. Equal candidates still take the
+        # lowest numbered slot, in ID order, after each new reservation.
+        names = "jihgfedcba"
+        graph = {key: [] for key in names}
+        starts = tails = dict.fromkeys(names, 0)
+        durations = dict.fromkeys(names, 3)
+        expected = {key: (i // 2 * 3, i // 2 * 3 + 3, i % 2 + 1)
+                    for i, key in enumerate(sorted(names))}
+        self.assertEqual(plan(graph, starts, tails, durations, 2), (15, expected))
+
+    def test_fan_in_waits_for_latest_finish_even_if_booked_first(self):
+        # Two longer jobs push both parents past their release times.
+        # "a" is placed before "b" yet finishes three days later.
+        graph = {"x": [], "y": [], "a": [], "b": [], "c": ["a", "b"]}
+        children = {"x": [], "y": [], "a": ["c"], "b": ["c"], "c": []}
+        heads = dict.fromkeys(graph, 0)
+        heads["c"] = 7
+        tails = {"x": 0, "y": 0, "a": 1, "b": 1, "c": 0}
+        durations = {"x": 10, "y": 9, "a": 7, "b": 3, "c": 1}
+        rows = _list_plan(graph, children, heads, tails, durations, 2,
+                          lambda start, size, tail: (start, -size))
+        self.assertEqual(rows["a"][:2], (9, 16))
+        self.assertEqual(rows["b"][:2], (10, 13))
+        self.assertEqual(rows["c"][:2], (16, 17))
+
+    def test_gap_search_matches_individual_days_in_any_booking_order(self):
+        # Join bookings from either side and across a hole. Retain the
+        # one-day gaps while answering queries from inside a booking.
+        for order in permutations([(1, 3), (3, 5), (5, 6), (7, 9)]):
+            lanes = [[], [(0, 4), (6, 9)]]
+            busy = [set(), {0, 1, 2, 3, 6, 7, 8}]
+            for first, last in order:
+                _reserve(lanes[0], first, last)
+                busy[0].update(range(first, last))
+                for release in range(11):
+                    for length in range(1, 5):
+                        expected = next((day, slot)
+                                        for day in range(release, 12)
+                                        for slot in (0, 1)
+                                        if busy[slot].isdisjoint(range(day, day + length)))
+                        self.assertEqual(_gap(lanes, release, length), expected)
+            self.assertEqual(lanes[0], [(1, 6), (7, 9)])

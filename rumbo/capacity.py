@@ -4,6 +4,8 @@ Use integer workdays from zero and half-open intervals internally. No wall clock
 external solver, random seed or iteration over the calendar is needed.
 """
 
+from bisect import bisect_left
+
 
 def _lower_bound(heads, tails, durations, slots):
     # A job cannot start before its head, or end less than its tail before
@@ -28,6 +30,17 @@ def _lower_bound(heads, tails, durations, slots):
     return bound
 
 
+def _reserve(intervals, start, end):
+    """Book a free gap, joining any reservations touching either end."""
+    i = bisect_left(intervals, (start,))
+    if i and intervals[i - 1][1] == start:
+        i -= 1
+        start = intervals.pop(i)[0]
+    if i < len(intervals) and intervals[i][0] == end:
+        end = intervals.pop(i)[1]
+    intervals.insert(i, (start, end))
+
+
 def _gap(lanes, earliest, length):
     """Find the first free interval on any slot, breaking ties by slot."""
     best = None
@@ -36,7 +49,8 @@ def _gap(lanes, earliest, length):
         for left, right in intervals:
             if start + length <= left:
                 break
-            start = max(start, right)
+            if start < right:
+                start = right
         if start == earliest:
             return start, lane
         if best is None or start < best[0]:
@@ -44,26 +58,40 @@ def _gap(lanes, earliest, length):
     return best
 
 
-def _list_plan(graph, heads, tails, durations, slots, rule):
+def _list_plan(graph, successors, heads, tails, durations, slots, rule):
     # Each row is (start, end, one-based slot). Reserving time for a
     # later task can leave an earlier gap open for independent work.
     rows = {}
     lanes = [[] for _ in range(slots)]
 
+    # Keep each eligible job's earliest start current. A predecessor is
+    # processed once, when it receives its slot, even if that is far ahead.
+    remaining = {key: len(deps) for key, deps in graph.items()}
+    earliest = dict(heads)
+    ready = {key for key in graph if not remaining[key]}
+
     def candidates():
-        for key, deps in graph.items():
-            if key in rows or not all(p in rows for p in deps):
-                continue
-            earliest = max([heads[key]] + [rows[p][1] for p in deps])
-            start, lane = _gap(lanes, earliest, durations[key])
+        # Equal releases and lengths share the same first gap until
+        # the next booking. The key still breaks ties between jobs.
+        gaps = {}
+        for key in ready:
+            pair = earliest[key], durations[key]
+            if pair not in gaps:
+                gaps[pair] = _gap(lanes, *pair)
+            start, lane = gaps[pair]
             yield rule(start, durations[key], tails[key]), key, start, lane
 
     while len(rows) < len(graph):
         _, key, start, lane = min(candidates())
         end = start + durations[key]
-        lanes[lane].append((start, end))
-        lanes[lane].sort()
+        _reserve(lanes[lane], start, end)
         rows[key] = (start, end, lane + 1)
+        ready.remove(key)
+        for child in successors[key]:
+            earliest[child] = max(earliest[child], end)
+            remaining[child] -= 1
+            if not remaining[child]:
+                ready.add(child)
     return rows
 
 
@@ -167,20 +195,15 @@ def _replay(order, graph, heads, durations, slots):
         earliest = max([heads[key]] + [rows[p][1] for p in graph[key]])
         start, lane = _gap(lanes, earliest, durations[key])
         end = start + durations[key]
-        lanes[lane].append((start, end))
-        lanes[lane].sort()
+        _reserve(lanes[lane], start, end)
         rows[key] = start, end, lane + 1
     return rows
 
 
-def _refine(graph, heads, tails, durations, slots, lower, best):
+def _refine(graph, successors, heads, tails, durations, slots, lower, best):
     # Pack backward from the end, putting each successor before its
     # predecessors. Use the resulting order only. A fresh forward replay
     # enforces the real release dates and can fill earlier gaps.
-    successors = {k: [] for k in graph}
-    for key, deps in graph.items():
-        for dep in deps:
-            successors[dep].append(key)
     finish = max(row[1] for row in best.values())
     for priority in (
         lambda k: (-heads[k] - durations[k], -heads[k], k),
@@ -217,6 +240,10 @@ def plan_options(graph, heads, tails, durations, slots):
     if not graph:
         return 0, ({},)
     lower = _lower_bound(heads, tails, durations, slots)
+    successors = {k: [] for k in graph}
+    for key, deps in graph.items():
+        for dep in deps:
+            successors[dep].append(key)
     best, finish = None, None
     for rule in (
         lambda start, size, tail: (start, -size - tail, -tail),
@@ -225,7 +252,7 @@ def plan_options(graph, heads, tails, durations, slots):
         lambda start, size, tail: (start, -size, -tail),
         lambda start, size, tail: (start, size, -tail),
     ):
-        rows = _list_plan(graph, heads, tails, durations, slots, rule)
+        rows = _list_plan(graph, successors, heads, tails, durations, slots, rule)
         end = max(row[1] for row in rows.values())
         if finish is None or end < finish:
             best, finish = rows, end
@@ -240,7 +267,7 @@ def plan_options(graph, heads, tails, durations, slots):
         best = _exact(graph, heads, tails, durations, slots, lower, best)
         lower = max(row[1] for row in best.values())
     else:
-        improved = _refine(graph, heads, tails, durations, slots, lower, best)
+        improved = _refine(graph, successors, heads, tails, durations, slots, lower, best)
         if improved is not best:
             return lower, (improved, best)
     return lower, (best,)

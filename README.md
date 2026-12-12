@@ -51,7 +51,7 @@ Run `python3 -m rumbo --root "$demo_root" impact` in a second terminal with the 
 
 To see what could start next, open **Preview dependency changes**. Select the dependency check alone, then add the review. The release can start only when both prerequisites are accepted. Try the [read-only CLI example](docs/IMPACT.md) to compare those two scenarios.
 
-To compare dates, start with `impact --schedule-template`, fill in the open tasks’ remaining workdays and run `impact --schedule PATH`. The [forecast example](docs/SCHEDULE.md) shows how two plans with the same number of rounds can finish on different days. Add `--deadline-options` to see which open tasks would have to be accepted to meet a deadline. Add `--timeline` to [compare both plans offline](docs/SCHEDULE.md#open-an-offline-timeline).
+To compare dates, start with `impact --schedule-template`, fill in the open tasks’ remaining workdays and run `impact --schedule PATH`. The [forecast example](docs/SCHEDULE.md) shows how two plans with the same number of rounds can finish on different days. Add `--deadline-options` to see which open tasks would have to be accepted to meet a deadline. Add `--timeline` for an [offline report](docs/SCHEDULE.md#open-an-offline-timeline) of the current plan. Include `--if-accepted TASK` to compare it with a hypothetical preview.
 
 If only two tasks can run at a time, add `--slots 2`. Combine it with `--deadline-options` to see which [sets of decisions](docs/CAPACITY.md#compare-deadline-options) could change a late finish. See [how the two-slot calculation works](docs/CAPACITY.md#two-slots-with-independent-tasks) and check whether the proposed finish is proved earliest.
 
@@ -69,9 +69,9 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 
 | Component | Version | What's new |
 | --- | --- | --- |
-| Python engine | **0.3.19** | Locate [possible changes](docs/CORRECTIONS.md#find-passages-to-reread) in a list of supplied user turns. |
-| Local Codex plugin | **0.3.38** | Add `--review-links` to an explicit correction check to find wording worth rereading. |
-| Claude Code plugin | **0.3.62** | Run the same optional search in the local reader. The automatic hook is unchanged. |
+| Python engine | **0.3.20** | Spend less time searching for free slots in [larger schedules](docs/CAPACITY.md). |
+| Local Codex plugin | **0.3.39** | Preview deadline options faster when tasks compete for the same slots. |
+| Claude Code plugin | **0.3.63** | Use the same faster planner for local forecasts. |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -102,8 +102,8 @@ The goal remains a free public plugin in the OpenAI ecosystem, using the existin
 ## OpenAI plugin packages
 
 ```sh
-python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.38-local-plugin.zip
-python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.19-source.zip
+python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.39-local-plugin.zip
+python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.20-source.zip
 ```
 
 The local archive includes portable root `plugin.json` and `mcp.json`, a compatibility manifest, workflow skills and a real stdio launcher. The installed server starts unbound. Its owner provisions approved aliases in `PLUGIN_DATA/projects.json`; the agent selects one alias once per process with a unique worker identity. Legacy `RUMBO_PROJECT_ROOT`, `RUMBO_ROLE` and `RUMBO_ACTOR` cannot configure this launcher. See [installed setup and lease limits](docs/INSTALLED-PLUGIN.md). No marketplace entry or installation is performed by packaging.
@@ -123,7 +123,7 @@ The legacy final-gated archive below is for the **Python remote profile**, not a
 ```sh
 python3 scripts/package_release.py --kind submission \
   --production-config /path/to/verified-production.json \
-  --output dist/rumbo-openai-0.3.19-public-review.zip
+  --output dist/rumbo-openai-0.3.20-public-review.zip
 ```
 
 The script never uploads. Local packaging does not establish public eligibility. The public archive excludes Claude lifecycle hooks, app references and local execution. [Current official requirements and links](docs/SUBMISSION-REQUIREMENTS.md).
