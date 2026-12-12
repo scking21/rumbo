@@ -30,7 +30,7 @@ The source release includes test commands, a deterministic synthetic demo, deplo
 
 ## Midnight Blue icon
 
-The local package uses the same folded glass R as the GitHub README. The Codex composer icon and logo both point to the bundled PNG. This release changes the icon, not the engine, MCP behavior, or registry. The hosted listing and Claude adapter are unchanged.
+The local package uses the same folded glass R as the GitHub README. The Codex composer icon and logo both point to the bundled PNG.
 
 ## Local commitments
 
