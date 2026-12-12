@@ -29,9 +29,9 @@ def _metrics(plan):
         if delta is None:
             pairs.append(('—', 'Margin', ''))
         elif delta < 0:
-            pairs.append((_days(-delta) + ' late', 'Margin', 'late'))
+            pairs.append((_days(-delta, 'workday') + ' late', 'Margin', 'late'))
         elif delta > 0:
-            pairs.append((_days(delta) + ' early', 'Margin', 'early'))
+            pairs.append((_days(delta, 'workday') + ' early', 'Margin', 'early'))
         else:
             pairs.append(('On time', 'Margin', ''))
     metrics = ''.join(f'<div><dt>{label}</dt><dd class="{kind}">{value}</dd></div>'
@@ -146,7 +146,7 @@ def _task(row, title, first, length, calendar):
     else:
         slack = row['slack_workdays']
         kind = 'Flexible' if slack else 'Critical'
-        detail = f'{kind} · {dates} · {_days(slack)} of slack'
+        detail = f"{kind} · {dates} · {_days(slack, 'workday')} of slack"
         value = f'{slack:,} d<span class="a11y"> of slack, {kind}</span>'
     space = row.get('slack_workdays', 0)
     style = (f'--start:{_position(start, length)};--width:{_position(width, length)};'

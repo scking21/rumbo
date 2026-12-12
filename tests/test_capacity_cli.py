@@ -53,6 +53,7 @@ class CapacityForecastTests(unittest.TestCase):
         self.assertIn('A different assignment might meet the deadline', html)
         self.assertIn('Feb 12, 2027', html)
         self.assertIn('Feb 15, 2027', html)
+        self.assertIn('1 workday late', html)
         self.assertNotIn('out of reach', html)
 
     def test_preview_cannot_get_slower_by_removing_open_work(self):
