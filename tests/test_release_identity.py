@@ -18,13 +18,13 @@ class ReleaseIdentityTests(unittest.TestCase):
     def test_changed_distributions_have_new_consistent_identities(self):
         project = (ROOT/'pyproject.toml').read_text()
         self.assertEqual(re.search(r'^version = "([^"]+)"$', project, re.M).group(1), __version__)
-        self.assertEqual(__version__, '0.3.15')
+        self.assertEqual(__version__, '0.3.16')
         portable = json.loads((ROOT/'openai-plugin/rumbo/plugin.json').read_text())
         codex = json.loads((ROOT/'openai-plugin/rumbo/.codex-plugin/plugin.json').read_text())
         claude = json.loads((ROOT/'rumbo/.claude-plugin/plugin.json').read_text())
         self.assertEqual(portable['version'], '0.3.18')
-        self.assertEqual(codex['version'], '0.3.34')
-        self.assertEqual(claude['version'], '0.3.58')
+        self.assertEqual(codex['version'], '0.3.35')
+        self.assertEqual(claude['version'], '0.3.59')
         self.assertTrue(portable['extensions']['com.openai']['publication']['release_notes'].startswith('0.3.18 '))
 
     def test_release_notes_disclose_optional_receipts_and_catalog_change(self):

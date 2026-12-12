@@ -1,12 +1,14 @@
-# Rumbo 0.3.34 local plugin review candidate
+# Rumbo 0.3.35 local plugin review candidate
 
-The package bundles Codex adapter 0.3.34 and Python engine 0.3.15. Run `python3 scripts/commitments.py explain --record PATH --review-roles` to see remaining budget, maximum quantities, sensitive price assignments and schedule margins. The helper reads only the specified record. An optional `check_key` recovers a lost check reply without writing duplicate evidence. Text checks share one UTF-8 decode per run. The bundled record validator identifies circular replacements before they can hide the current decision. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
+The package bundles Codex adapter 0.3.35 and Python engine 0.3.16. Run `python3 scripts/commitments.py explain --record PATH --review-roles` to see remaining budget, maximum quantities, sensitive price assignments and schedule margins. The helper reads only the specified record. An optional `check_key` recovers a lost check reply without writing duplicate evidence. Text checks share one UTF-8 decode per run. The bundled record validator identifies circular replacements before they can hide the current decision. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
 
 The board lets you preview combinations of open tasks. For the local command line, run `python3 -m rumbo --root PROJECT impact --schedule-template`. Fill in the start date and open tasks’ remaining workdays, then use `impact --schedule PATH`. Independent tasks run in parallel Monday through Friday. Add `--if-accepted TASK` to compare the finish with an open task already accepted.
 
 To limit simultaneous tasks, use `impact --schedule PATH --slots 2`. Read `schedule.capacity` for the proposed assignment and the lower bound. If `deadline_status` is `unresolved`, another assignment might still meet the deadline. Add `--timeline` to see the slot for each task. All tasks use one slot at a time and share the workday calendar.
 
 For the unrestricted forecast with a deadline on or after the start, add `--deadline-options` to identify the smallest group of originally open tasks whose hypothetical acceptance would meet it. If that cannot work, the report shows a remaining path and the shortfall. Add `--timeline` to output a self-contained HTML report in place of JSON. Save it to a new private file. It contains project and task information.
+
+If the user changed a decision, run `python3 scripts/commitments.py corrections --record PATH --trace` with the original and later user turns as a chronological JSON array on standard input. Compare `pending` with the full wording at the indicated turn numbers. `mentions` can include questions and examples. An empty report cannot confirm permission.
 
 Use `python3 scripts/commitments.py lookup --record PATH --title TEXT` for a complete current or former decision title. Check all returned scopes and follow any `--item` pointers to the full wording.
 
@@ -32,7 +34,7 @@ The local package uses the same folded glass R as the GitHub README. The Codex c
 
 The local package adds `skills/commitments/SKILL.md` and
 `scripts/commitments.py`. This explicit workflow provides `init`, `validate`,
-`check`, `explain`, `show`, `lookup`, `corrections` and `handoff`, each requiring an authorized `--record` path. It packages
+`check`, `explain`, `show`, `lookup`, `corrections`, `handoff` and `delivery-gate`, each requiring an authorized `--record` path. It packages
 the exact canonical `rumbo/scripts/record.py` bytes at build time as
 `scripts/_commitments_record.py`; no independently maintained parser fork is
 introduced. Build the local ZIP before running the wrapper; a missing or symlinked bundled runtime fails closed. The wrapper does not search ancestor directories for another runtime.

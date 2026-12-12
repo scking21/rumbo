@@ -4,6 +4,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ## Workflow references
 
+- [Find later changes to a recorded decision](CORRECTIONS.md)
 - [Find a decision by current or former title](TITLE-LOOKUP.md)
 - [Pin the approved delivery surface](DELIVERY-SURFACE.md)
 - [Preview dependencies](IMPACT.md), [forecast workdays](SCHEDULE.md) and [limit concurrent tasks](CAPACITY.md)

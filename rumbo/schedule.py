@@ -123,20 +123,29 @@ def _timing(tasks, assumed, first, ready, durations):
     return graph, starts, finishes, latest, finish
 
 
-def _slot_plan(timing, durations, slots, first, original=None):
-    from .capacity import plan, reuse_slots
+def _slot_options(timing, durations, slots, first):
+    from .capacity import plan_options
 
     graph, starts, _, latest, finish = timing
     heads = {key: starts[key] - first for key in graph}
     tails = {key: finish - latest[key] for key in graph}
-    lower, rows = plan(graph, heads, tails, durations, slots)
-    # A fresh heuristic can produce a worse schedule even after removing
-    # work. Also try the original slot assignments if optimality is open.
+    lower, choices = plan_options(graph, heads, tails, durations, slots)
+    return graph, heads, lower, choices
+
+
+def _slot_plan(timing, durations, slots, first, original=None):
+    from .capacity import reuse_slots
+
+    graph, heads, lower, choices = _slot_options(timing, durations, slots, first)
+    rows = choices[0]
+    # The fastest original plan need not compact best after removing work.
+    # Keep both slot orders if refinement changed the original assignment.
     if original and rows and lower < max(end for _, end, _ in rows.values()):
-        _, prior = _slot_plan(original(), durations, slots, first)
-        compact = reuse_slots(graph, heads, durations, prior)
-        if max(v[1] for v in compact.values()) < max(v[1] for v in rows.values()):
-            rows = compact
+        _, _, _, originals = _slot_options(original(), durations, slots, first)
+        for prior in originals:
+            compact = reuse_slots(graph, heads, durations, prior)
+            if max(v[1] for v in compact.values()) < max(v[1] for v in rows.values()):
+                rows = compact
     return lower, rows
 
 

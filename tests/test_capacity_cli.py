@@ -56,6 +56,18 @@ class CapacityForecastTests(unittest.TestCase):
         self.assertIn('1 workday late', html)
         self.assertNotIn('out of reach', html)
 
+    def test_preview_keeps_the_original_slot_order_when_it_compacts_better(self):
+        # Refinement cuts the original finish from 23 to 22. After removing
+        # C, the prior slot order fits 61 days of work into 21 on three slots.
+        state, spec = example([1, 8, 3, 2, 8, 11, 5, 6, 11, 9], E='C')
+        spec.update(not_before={'D': '2027-01-19'}, deadline='2027-02-08')
+        current = forecast(state, spec, slots=3)['capacity']
+        preview = forecast(state, spec, slots=3, assumed_ids=['C'])['capacity']
+        self.assertEqual((current['workdays'], preview['workdays']), (22, 21))
+        self.assertTrue(preview['optimal'])
+        self.assertEqual(preview['deadline_status'], 'met')
+        self.assertNotIn('C', [t['id'] for t in preview['tasks']])
+
     def test_preview_cannot_get_slower_by_removing_open_work(self):
         # A fresh greedy assignment can take 13 days after removing A. Reusing
         # the original order on each slot keeps a 12-day witness available.

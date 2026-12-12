@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rumbo record tool. Python 3.9+, standard library only.
 
-Subcommands: validate, check, explain, show, lookup, handoff, delivery-gate, init, stop-gate, pre-write.
+Subcommands: validate, check, explain, show, lookup, corrections, handoff, delivery-gate, init, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
@@ -2732,6 +2732,244 @@ def _later_named_correction(item, quote, folded, candidates):
     return None
 
 
+# Only the explicit corrections command reads this additional language.
+# The automatic hook retains its narrower standalone-command rule.
+_WITHDRAWAL = _lazy_pattern(
+    r"^(?:(?:actually|sorry|no|also|on second thought),?\s+)?(?:please\s+)?"
+    r"(?:(?:i|we)\s+(?:hereby\s+)?)?"
+    r"(?:revoke|withdraw|rescind|cancel|scrap|drop|scratch|take back|undo|stop|call off|abandon|"
+    r"(?:(?:i['’]m|i am|we are|we['’]re)\s+)?"
+    r"(?:cancell?ing|revoking|withdrawing|rescinding|dropping|backing out of|calling off|abandoning)|"
+    r"do not|don['’]t|won['’]t|will not|no longer (?:want|agree to))\s+"
+    r"(?:(?:my|our|the)\s+)?(?:(?:permission|authorization|approval|go-ahead|commitment)\s+(?:for|to|of)\s+)?"
+    r"(.+)$", re.IGNORECASE)
+_WITHDRAWN = _lazy_pattern(
+    r"^(.+?)\s+(?:(?:is|are|has been|have been)\s+)?"
+    r"(?:revoked|withdrawn|rescinded|cancell?ed|called off|off the table|a no-go|no longer (?:approved|authorized))$", re.IGNORECASE)
+_UNCERTAIN_DIRECTIVE = _lazy_pattern(
+    r"\b(?:if|unless|except|assuming|provided|depending|whether|might|maybe|would|"
+    r"hypothetical|suppose|example|imagine|instead of|only when|as long as|should we)\b", re.IGNORECASE)
+_UNDO_WORDS = _lazy_pattern(
+    r"\b(?:cancel|drop|scrap|revoke|suspend|withdraw|rescind|undo|restore|reinstate|"
+    r"stop|forbid|reject|avoid|not|never|no)\b", re.IGNORECASE)
+
+
+def _advisory_words(name):
+    # Keep numbers whole and distinguish versions such as 2.1 and 2.10.
+    text = re.sub(r"['’]s\b", "", name.casefold())
+    return re.findall(r"[$€£]?\w+(?:[./-]\w+)*%?", text)
+
+
+_CANCEL_LIST = _lazy_pattern(r"(?:please )?(?:cancel|withdraw|drop|scratch)(?: [\w ]+)?:", re.I)
+
+
+def _advisory_context(message):
+    """Skip quotations and conditions before breaking a turn into statements."""
+    if (any(c in message for c in '"“”`') or
+            re.search(r"\b(?:example|translate this|imagine|fictional|hypothetical|script reads|"
+                      r"old (?:wording|instruction)|for reference|only if|only when|"
+                      r"assuming|provided|depending|unless|if)\b", message, re.I)):
+        return False
+    # A later, separate question need not qualify a clear withdrawal.
+    # A question leading into an example must not supply an instruction.
+    if "?" in message and not re.search(
+            r"(?<!\.)[.!;]\s+(?:can|could|do|did|will|is|would|are|where|when|which|who|what|why|how)\b",
+            message.split("?", 1)[0], re.I):
+        return False
+    for raw in message.splitlines():
+        line = raw.strip()
+        if line.endswith(":") and not _CANCEL_LIST.fullmatch(line) and not re.fullmatch(
+                r"(?:revised plan|correction|update|final decision):", line, re.I):
+            return False
+    return True
+
+
+def _withdrawals(message):
+    """Extract potential withdrawals. Never use fragments to resolve a warning."""
+    bullets = False
+    for raw in message.splitlines():
+        line = raw.strip()
+        if line.endswith(":"):
+            bullets = bool(_CANCEL_LIST.fullmatch(line))
+            continue
+        bullet = re.match(r"^(?:[-*•]|[0-9]+[.)])\s+", line)
+        if bullet:
+            line = ('Cancel ' if bullets else '') + line[bullet.end():]
+        else:
+            bullets = False
+        for phrase in re.split(r"(?<!\.)[.!;](?=\s|$)", line):
+            clause = re.sub(r"^(?:correction|update|final decision):\s*", "", phrase.strip(), flags=re.I)
+            if not clause or len(clause) > 300 or "?" in clause or "…" in clause or _UNCERTAIN_DIRECTIVE.search(clause):
+                continue
+            request = _WITHDRAWAL.fullmatch(clause)
+            passive = _WITHDRAWN.fullmatch(clause) if not request else None
+            if request or passive:
+                target = (request or passive)[1]
+                if passive:
+                    target = re.sub(r"\s+(?:permission|approval|authorization)$", "", target, flags=re.I)
+            elif re.fullmatch(r"[\w -]+:\s*(?:cancel|revoke|withdraw)", clause, re.I):
+                target = clause.split(':')[0]
+            else:
+                continue
+            if _UNDO_WORDS.search(target):
+                continue
+            personal = re.search(r"\b(i|we) (?:won['’]t|will not)\b", clause, re.I)
+            actor = personal[1].lower() if personal else None
+            target = re.sub(r"\s+(?:after all|as planned|as originally agreed|only|"
+                            r"from (?:my|our) (?:commitments|calendar)(?: for good)?)$", "", target, flags=re.I)
+            target = re.sub(r"^both\s+", "", target, flags=re.I)
+            for part in re.split(r"\s+and\s+", target, flags=re.I):
+                terms = _advisory_words(part)
+                if len(set(terms) - _CORRECTION_FILLER) >= 2:
+                    # Point at the matching line, without a synthetic bullet verb.
+                    yield _subject(terms), actor, _normalize(phrase if phrase in raw else raw)[:120]
+
+
+_ACTION_NOUNS = {
+    "distribution": "distribute", "installation": "install", "publication": "publish",
+    "translation": "translate", "delivery": "deliver", "submission": "submit",
+    "registration": "register", "reservation": "reserve", "migration": "migrate",
+    "activation": "activate", "deployment": "deploy", "creation": "create",
+    "implementation": "implement", "maintenance": "maintain", "validation": "validate",
+}
+
+
+def _subject(words):
+    return [word for word in words if word not in ("a", "an", "the", "of")]
+
+
+def _gerund(verb):
+    if verb in ("submit", "run", "plan", "drop", "ship", "cut", "set"):
+        return verb + verb[-1] + "ing"
+    return (verb[:-1] if verb.endswith("e") and not verb.endswith("ee") else verb) + "ing"
+
+
+def _advisory_match(target, title):
+    if not target or not title:
+        return False
+    if any(title[i:i + len(target)] == target for i in range(len(title) - len(target) + 1)):
+        return True
+    if len(target) < 2 or len(title) < 2:
+        return False
+    action = title[0]
+
+    def same(word):
+        return word == action or _ACTION_NOUNS.get(word) == action or word == _gerund(action)
+    return ((target[1:] == title[1:] and same(target[0])) or
+            (target[:-1] == title[1:] and same(target[-1])))
+
+
+def _renewal_body(text):
+    """Normalize a few action forms without losing identifiers, units or dates."""
+    verb, _, rest = text.partition(" ")
+    for noun, action in _ACTION_NOUNS.items():
+        if verb.lower() == noun and rest.startswith("of "):
+            return action + " " + rest[3:]
+        if verb.lower() == _gerund(action):
+            return action + " " + rest
+    return text
+
+
+def _same_instruction(claim, turn, item):
+    # Require a complete restatement. A quoted command inside a longer explanation
+    # or a changed qualifier cannot undo a pending warning.
+    claim = claim.rstrip(".!")
+    turn = re.sub(r"^(?:update:|i take that back\.) ", "", turn.rstrip(".!"), flags=re.I)
+    if not claim or _UNCERTAIN_DIRECTIVE.search(turn) or re.search(r"[;?!]|\.\s", turn):
+        return False
+    if claim == turn:
+        return True
+    if item["status"] == "rejected":
+        return False
+    original = re.fullmatch(r"(i|we)(?:'ll| will) (.+)", claim, re.I)
+    if original:
+        renewed = re.fullmatch(r"(i|we)(?:'ll| will) (.+)", turn, re.I)
+        return bool(renewed and renewed[1].lower() == original[1].lower() and
+                    (original[2] == renewed[2] or original[2] == re.sub(
+                        r" (?:after all|as planned|as originally agreed)$", "", renewed[2], flags=re.I)))
+    approval = re.fullmatch(r"(?:(i|we) )?(approve|authorize) (.+)", claim, re.I)
+    if approval:
+        # A bare choice can be restored by naming it. Restoring an asset alone
+        # does not renew permission for an action such as publishing that asset.
+        restore = re.fullmatch(r"(?:restore|reinstate) (.+)", turn, re.I)
+        if restore and not approval[1] and not item.get("scope") and restore[1] == approval[3]:
+            return True
+        renewal = re.fullmatch(r"(i|we) (?:now )?(?:re)?(approve|authorize) (.+)", turn, re.I)
+        return bool(renewal and renewal[1].lower() == (approval[1] or 'i').lower() and
+                    renewal[2].lower() == approval[2].lower() and
+                    _renewal_body(renewal[3]) == _renewal_body(approval[3]))
+    if item["status"] != "authorized":
+        return False
+    action = re.sub(r"^(?:please|go ahead and) ", "", claim, flags=re.I)
+    renewal = re.fullmatch(r"(?:go ahead and|please|i (?:now )?(?:reapprove|reauthorize)) (.+)", turn, re.I)
+    return bool(renewal and _renewal_body(renewal[1]) == action[:1].lower() + action[1:])
+
+
+def _word_pairs(text):
+    # Cross-reference phrases for human inspection even when there is no
+    # clear directive. A repeated phrase alone cannot raise or clear an alert.
+    for clause in re.split(r"[.!?;](?=\s)|[\r\n]+", text):
+        words = _subject(_advisory_words(clause))
+        yield from zip(words, words[1:])
+
+
+def _mention_index(messages):
+    index = {}
+    for number, message in enumerate(messages, 1):
+        for pair in _word_pairs(message):
+            index.setdefault(pair, set()).add(number)
+    return index
+
+
+def _review_turns(item, folded, legacy, directives, contexts):
+    claim = _fold(item["quote"])
+    source = next((i for i, turn in enumerate(folded) if _quote_in(claim, turn)), None)
+    if source is None:
+        return None, dict(status="quote_missing")
+    title = _subject(_advisory_words(item["text"]))
+    words = _named_correction_words(" ".join((item["text"], item["quote"], item.get("scope") or "")))
+    rejection = item["status"] == "rejected"
+    trace = dict(status="no_named_change", source_turn=source + 1)
+    warning = None
+    standalone = folded[source].rstrip(".!") == claim.rstrip(".!")
+    for index in range(source, len(folded)):
+        if not contexts[index]:
+            continue
+        if index == source:
+            # Only a complete first sentence gives an unambiguous boundary
+            # inside the source turn. Skip all earlier and overlapping text.
+            if rejection or not claim.endswith((".", "!")) or not folded[source].startswith(claim + " "):
+                continue
+            candidates = _withdrawals(folded[source][len(claim):])
+        else:
+            candidates = directives[index]
+        excerpt = None
+        if index > source and index in legacy:
+            target, restores, fragment = legacy[index]
+            if restores == rejection and target <= words:
+                excerpt = fragment
+        if not rejection:
+            for tokens, actor, fragment in candidates:
+                if actor and (item["status"] != "commitment" or not re.match(
+                        actor + r"\b", claim, re.I)):
+                    continue
+                if _advisory_match(tokens, title):
+                    excerpt = fragment
+        # The decision itself can be negative. Its repetition is not a
+        # withdrawal, even when its wording matches a cancellation verb.
+        repeated = index > source and folded[index].rstrip(".!") == claim.rstrip(".!")
+        if excerpt and not repeated:
+            warning = excerpt
+            trace.update(status="review", change_turn=index + 1)
+        elif warning and standalone and _same_instruction(claim, folded[index], item):
+            if index + 1 < len(folded) and re.match(
+                    r"^(?:but )?(?:only )?(?:if|when|after|once|unless|provided|except)\b", folded[index + 1], re.I):
+                continue
+            warning = None
+            trace.update(status="reaffirmed", change_turn=index + 1)
+    return warning, trace
+
+
 def cmd_corrections(args):
     """Explicit advisory using only caller-supplied, chronologically ordered turns."""
     try:
@@ -2750,20 +2988,41 @@ def cmd_corrections(args):
     except (LoadError, ValueError, RecursionError) as error:
         print("Cannot check corrections: " + str(error), file=sys.stderr)
         return 2
-    candidates = _named_corrections(messages)
-    folded = [_fold(message) for message in messages] if candidates else []
+    # The original single-name reader treats punctuation as a boundary.
+    # Leave versions, amounts and compound identifiers to the phrase matcher.
+    legacy = {i: (terms, restores, excerpt)
+              for i, terms, restores, excerpt in _named_corrections(messages)
+              if not re.search(r"\w[./-]\w|[$€£%]", messages[i])}
+    contexts = [_advisory_context(message) for message in messages]
+    directives = [list(_withdrawals(message)) if allowed else [] for message, allowed in zip(messages, contexts)]
+    folded = [_fold(message) for message in messages]
     items = record.get("items") or []
     replaced = {ref for item in items for ref in item.get("replaces") or []}
     dropping = {check["dropped_by"] for check in record.get("checks") or [] if check.get("dropped_by") is not None}
-    pending = []
-    for item in items:
-        if item["id"] in replaced or not (item["status"] in ("commitment", "authorized") or
-                (item["status"] == "rejected" and item["id"] in dropping)):
-            continue
-        excerpt = _later_named_correction(item, item["quote"], folded, candidates)
+    eligible = [item for item in items if item["id"] not in replaced and
+                (item["status"] in ("commitment", "authorized") or
+                 (item["status"] == "rejected" and item["id"] in dropping))]
+    pending, trace, mentions = [], [], []
+    if args.trace:
+        index = _mention_index(messages)
+        # Phrases shared by multiple decisions, such as "publish version",
+        # would make a single mention look like a change to every sibling.
+        phrases = {item["id"]: set(_word_pairs(item["text"])) | set(_word_pairs(item.get("scope") or ""))
+                   for item in eligible}
+        frequency = Counter(pair for pairs in phrases.values() for pair in pairs)
+    for item in eligible:
+        excerpt, info = _review_turns(item, folded, legacy, directives, contexts)
+        if args.trace:
+            trace.append(dict(item_id=item["id"], **info))
+            if "source_turn" in info:
+                matches = {n for pair in phrases[item["id"]] if frequency[pair] == 1
+                           for n in index.get(pair, ()) if n > info["source_turn"]}
+                if matches:
+                    mentions.append(dict(item_id=item["id"], turns=sorted(matches)))
         if excerpt:
             pending.append(dict(item_id=item["id"], later_named_correction=excerpt))
-    print(json.dumps(dict(pending=pending, verified_provenance=False, record_changed=False,
+    extra = dict(trace=trace, mentions=mentions) if args.trace else {}
+    print(json.dumps(dict(pending=pending, verified_provenance=False, record_changed=False, **extra,
                           notice="Advisory based only on supplied turns. No match does not establish that no correction exists. Reconcile with the actual user wording.")))
     return 0
 
@@ -7279,6 +7538,11 @@ def build_parser():
     selector.add_argument("--item", help="read one complete item by exact ID, including history")
     lookup.add_argument("--max-chars", type=int, help="question or title output limit including framing (default 1500)")
 
+    corrections = subparsers.add_parser("corrections", allow_abbrev=False,
+                                         help="review changes in a JSON array of supplied user turns on stdin")
+    add_record_option(corrections)
+    corrections.add_argument("--trace", action="store_true", help="include source turns, changes and later phrase matches")
+
     # init subcommand
     init = subparsers.add_parser("init", help="create a new record")
     add_record_option(init)
@@ -7312,7 +7576,7 @@ def _hook_args(argv):
     """The arguments for the command line a hook script runs ("show --record PATH"), or None.
 
     Every prompt, write and stop runs one of these. Importing argparse and building
-    the parser for all eight commands took about 5 ms of each call, so this exact form
+    the full parser took about 5 ms of each call, so this exact form
     is read directly; any other form, including one argparse would refuse, goes to
     build_parser() as before.
     """
@@ -7334,6 +7598,7 @@ def main(argv=None):
         "delivery-gate": cmd_delivery_gate,
         "show": cmd_show,
         "lookup": cmd_lookup,
+        "corrections": cmd_corrections,
         "init": cmd_init,
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
