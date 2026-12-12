@@ -366,6 +366,30 @@ class CodexCommitmentsTests(unittest.TestCase):
         self.assertEqual(data['pending'][0]['later_named_correction'], change.rstrip('.'))
         self.assertEqual(self.record.read_bytes(), before)
 
+    def test_review_links_match_the_source_and_keep_existing_fields(self):
+        self.record.parent.mkdir(parents=True)
+        quote = 'Publish the Lake bulletin.'
+        doc = dict(version=1, objective=dict(text='Plan', quote='Plan.'),
+                   items=[dict(id='lake', text=quote, quote=quote, status='authorized')], checks=[])
+        raw = json.dumps(doc).encode()
+        self.record.write_bytes(raw)
+        turns = json.dumps([quote, 'New plan. Hold the Lake bulletin until we hear back.'])
+        args = ['corrections', '--record', str(self.record)]
+        for opts in ([], ['--trace']):
+            before = self.run_cli(*args, *opts, input=turns)
+            linked = self.run_cli(*args, *opts, '--review-links', input=turns)
+            source = subprocess.run([sys.executable, '-I', '-S', str(ROOT/'rumbo/scripts/record.py'),
+                                     *args, *opts, '--review-links'], input=turns, text=True,
+                                    capture_output=True, timeout=10, cwd=self.base)
+            self.assertEqual((before.returncode, linked.returncode, source.returncode), (0, 0, 0))
+            self.assertEqual(linked.stdout, source.stdout)
+            report = json.loads(linked.stdout)
+            self.assertEqual(report.pop('omitted_review_links'), 0)
+            self.assertEqual(report.pop('review_links'), [dict(item_id='lake', source_turn=1, turn=2,
+                                                             cue='Hold', start=10, terms=['bulletin', 'lake'])])
+            self.assertEqual(report, json.loads(before.stdout))
+        self.assertEqual(raw, self.record.read_bytes())
+
     def test_packaged_corrections_uses_only_regular_stdin_and_does_not_write(self):
         self.record.parent.mkdir(parents=True)
         chosen = "Approve the blue cover"

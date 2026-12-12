@@ -23,6 +23,7 @@ def main(argv=None):
             sub.add_argument('--max-chars', type=int, default=1500)
         elif name == 'corrections':
             sub.add_argument('--trace', action='store_true', help='Include source turns, changes and later phrase matches')
+            sub.add_argument('--review-links', action='store_true', help='Locate wording to review without changing warnings')
         elif name == 'lookup':
             source = sub.add_mutually_exclusive_group(required=True)
             source.add_argument('--question', help='Find candidate items for this question')

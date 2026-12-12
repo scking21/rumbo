@@ -193,6 +193,7 @@ def build_local(root,target):
     extension['interface']['brandColor'] = '#1466F5'
     publication = extension['publication']
     publication['release_notes'] = (
+        '0.3.38 locates possible changes in user-supplied turns with optional review links. '
         '0.3.37 proves more two-slot finishes and tries smaller groups of deadline options. '
         '0.3.36 compares deadline options with limited slots and keeps names distinct in decision review. '
         '0.3.35 adds correction traces, later phrase matches and more candidate schedules for limited slots. '

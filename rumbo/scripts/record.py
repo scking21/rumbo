@@ -2998,6 +2998,88 @@ def _review_turns(item, folded, legacy, directives, contexts):
     return warning, trace
 
 
+# Retrieval only. The caller can inspect the linked passage. These
+# results never add, clear or resolve warnings or update the record.
+_REVIEW_CUE = _lazy_pattern(
+    r"\b(?:cancel(?:l?ed|l?ing)?|withdraw(?:n|ing)?|revoke[ds]?|replac(?:e|ing|ed)|"
+    r"paus(?:e|ed|ing)|suspend(?:ed|ing)?|on hold|put off|"
+    r"drop(?:ped|ping)?|skip(?:ped|ping)?|remove|scrap|backing out of|"
+    r"superseded|instead of|no longer|off the table|forget|"
+    r"defer|postpone|switch|stop|declining|"
+    r"(?:do|will|am|are|should|must) not|cannot|don['’]t|won['’]t|can['’]t)\b", re.I)
+_REVIEW_ACTION = _lazy_pattern(
+    r"^\s*(?:(?:actually|please|instead|update|correction)[:,]?\s+)*(hold|change|move|release)\b", re.I)
+_REVIEW_SKIP = _lazy_pattern(
+    r"\b(?:\w+n['’]t|not|never|cannot)\s+(?:cancel|withdraw|revok|replac|paus|drop|remov|"
+    r"stop|chang|forget|skip|hold|suspend|call off|rescind|postpon|defer|delay|ask|ready|lose)|"
+    r"\b(?:no change|unchanged|still (?:stand|stands|on)|undecided|not sure|probably|not decided|"
+    r"might|perhaps|whether|maybe|example|suppose|suggested|asked|quoted|wrote|said|if|unless|"
+    r"would|could|not (?:a |an )?(?:request|instruction|decision))\b", re.I)
+_REVIEW_BREAK = _lazy_pattern(r"(?<!\.)[.!?](?=\s|$)|[;\n—]|,\s+(?:but|so|and)\s+|\Z", re.I)
+_REVIEW_COMMON = set((
+    "so but only again still after before until through yet want use take let keep go not no "
+    "anymore today next tomorrow later send publish delete approve draft create").split())
+
+
+def _review_passages(text):
+    if not _advisory_context(text):
+        return
+    start = 0
+    for boundary in _REVIEW_BREAK.finditer(text):
+        offset, start = start, boundary.end()
+        part = text[offset:boundary.start()]
+        if not part or len(part) > 300 or _REVIEW_SKIP.search(part):
+            continue
+        match = _REVIEW_CUE.search(part) or _REVIEW_ACTION.match(part)
+        if match:
+            left, right = match.span(match.lastindex or 0)
+            yield offset + left, part[left:right], part[:left], part[right:]
+
+
+def _review_links(items, messages, trace):
+    # Only distinctive terms can locate one item. Count all eligible
+    # decisions, including those with a warning or a missing source.
+    owners, terms = {}, {}
+    for item in items:
+        key = item["id"]
+        names = terms[key] = set()
+        for text in (item["text"], item["quote"], item.get("scope") or ""):
+            names.update(_advisory_words(text))
+        for word in names - LOOKUP_STOPWORDS - _CORRECTION_FILLER - _REVIEW_COMMON:
+            if 3 <= len(word) <= 64:
+                owners[word] = key if word not in owners else None
+    current = {r["item_id"]: r for r in trace if r["status"] in ("no_named_change", "reaffirmed")}
+    statuses = {item["id"]: item["status"] for item in items}
+    links = []
+    for n, text in enumerate(messages, 1):
+        seen = set()
+        for offset, cue, before, after in _review_passages(text):
+            words = _advisory_words(before + " " + after)
+            distinct = {word for word in words if owners.get(word)}
+            keys = {owners[word] for word in distinct}
+            if len(keys) != 1:
+                continue
+            key = keys.pop()
+            info = current.get(key)
+            if not info or key in seen or n <= info.get("change_turn", info["source_turn"]):
+                continue
+            if len(distinct) == 1 and len(next(iter(distinct))) < 5:
+                continue
+            if NEGATION.search(_fold(cue)):
+                if len(distinct) < 2:
+                    continue
+                if re.search(r"\b(?:i|we)\s+$", before, re.I) and statuses[key] != "commitment":
+                    continue
+                if cue.lower().startswith("do"):
+                    target = _subject(_advisory_words(after))
+                    if not target or target[0] not in terms[key]:
+                        continue
+            links.append(dict(item_id=key, source_turn=info["source_turn"], turn=n,
+                              cue=cue, start=offset, terms=sorted(distinct)[:4]))
+            seen.add(key)
+    return links
+
+
 def cmd_corrections(args):
     """Explicit advisory using only caller-supplied, chronologically ordered turns."""
     try:
@@ -3031,6 +3113,7 @@ def cmd_corrections(args):
                 (item["status"] in ("commitment", "authorized") or
                  (item["status"] == "rejected" and item["id"] in dropping))]
     pending, trace, mentions = [], [], []
+    review_links = getattr(args, "review_links", False)
     if args.trace:
         index = _mention_index(messages)
         # Phrases shared by multiple decisions, such as "publish version",
@@ -3040,8 +3123,9 @@ def cmd_corrections(args):
         frequency = Counter(pair for pairs in phrases.values() for pair in pairs)
     for item in eligible:
         excerpt, info = _review_turns(item, folded, legacy, directives, contexts)
-        if args.trace:
+        if args.trace or review_links:
             trace.append(dict(item_id=item["id"], **info))
+        if args.trace:
             if "source_turn" in info:
                 matches = {n for pair in phrases[item["id"]] if frequency[pair] == 1
                            for n in index.get(pair, ()) if n > info["source_turn"]}
@@ -3050,6 +3134,9 @@ def cmd_corrections(args):
         if excerpt:
             pending.append(dict(item_id=item["id"], later_named_correction=excerpt))
     extra = dict(trace=trace, mentions=mentions) if args.trace else {}
+    if review_links:
+        links = _review_links(eligible, messages, trace)
+        extra.update(review_links=links[-20:], omitted_review_links=max(0, len(links) - 20))
     print(json.dumps(dict(pending=pending, verified_provenance=False, record_changed=False, **extra,
                           notice="Advisory based only on supplied turns. No match does not establish that no correction exists. Reconcile with the actual user wording.")))
     return 0
@@ -7570,6 +7657,7 @@ def build_parser():
                                          help="review changes in a JSON array of supplied user turns on stdin")
     add_record_option(corrections)
     corrections.add_argument("--trace", action="store_true", help="include source turns, changes and later phrase matches")
+    corrections.add_argument("--review-links", action="store_true", help="locate wording to review without changing warnings")
 
     # init subcommand
     init = subparsers.add_parser("init", help="create a new record")
