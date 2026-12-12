@@ -281,6 +281,30 @@ def _limited_options(tasks, assumed, graph, first, ready, durations, slots,
             right = middle - 1
         else:
             left = middle + 1
+    # If a gap remains, try the smallest counts first. Spend a bounded
+    # number of extra trials. Only raise the lower bound after ruling out
+    # every group at that count, including those we tried earlier.
+    if len(graph) <= 24:
+        budget = 24
+        stop = len(best['assume_ids']) if best else len(candidates) + 1
+        for size in range(bound, stop):
+            ruled_out = True
+            for subset in combinations(optional, size - len(forced)):
+                if not budget:
+                    break
+                ids = forced.union(subset)
+                earliest, days = evaluate(ids)
+                budget -= 1
+                if days <= available:
+                    best = option(ids, days)
+                    break
+                if earliest <= available:
+                    ruled_out = False
+            else:
+                if ruled_out and bound == size:
+                    bound += 1
+                continue
+            break
     if best is None:
         return dict(status='unresolved', count_lower_bound=bound, minimum_count=None,
                     minimum_set_count=None, choices=[])

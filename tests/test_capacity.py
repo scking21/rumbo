@@ -96,6 +96,40 @@ class CapacityPlanTests(unittest.TestCase):
         self.assertEqual(rows["child"][:2], (13, 16))
         self.assertEqual(lower, 16)
 
+    def test_two_slot_releases_match_all_partitions(self):
+        # On each slot process the assigned jobs in release order.
+        # Enumerate partitions independently of the scheduler.
+        names = 'ABCDEFGHIJK'
+        graph = {key: [] for key in names}
+        tails = dict.fromkeys(names, 0)
+        for seed in range(7):
+            heads = {key: (n * 7 + seed) % 13 for n, key in enumerate(names)}
+            durations = {key: 1 + (n * (seed + 2)) % 12 for n, key in enumerate(names)}
+            durations['removed'] = 1_000_000
+            order = sorted(names, key=heads.get)
+
+            def finish(mask):
+                free = [0, 0]
+                for i, key in enumerate(order):
+                    lane = (mask >> i) & 1
+                    free[lane] = max(free[lane], heads[key]) + durations[key]
+                return max(free)
+
+            expected = min(finish(mask) for mask in range(1 << (len(names) - 1)))
+            lower, rows = plan(graph, heads, tails, durations, 2)
+            self.assert_feasible(graph, heads, durations, 2, lower, rows)
+            self.assertEqual((lower, max(r[1] for r in rows.values())), (expected, expected))
+
+    def test_huge_values_use_the_bounded_fallback(self):
+        lengths = [8, 4, 6, 7, 6, 3, 6, 3, 7]
+        durations = {str(i): 20_000 * n for i, n in enumerate(lengths)}
+        graph = {key: [] for key in durations}
+        heads = tails = dict.fromkeys(graph, 0)
+        lower, rows = plan(graph, heads, tails, durations, 2)
+        self.assert_feasible(graph, heads, durations, 2, lower, rows)
+        self.assertEqual(lower, 500_000)
+        self.assertEqual(max(r[1] for r in rows.values()), 520_000)
+
     def test_more_than_eight_jobs_keeps_safe_bound_and_cap_at_100(self):
         names = ["j%03d" % number for number in range(100)]
         graph = {key: [] for key in names}

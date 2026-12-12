@@ -38,8 +38,51 @@ class CapacityForecastTests(unittest.TestCase):
         result = forecast(state, spec, slots=2)['capacity']
         self.assertEqual((result['deadline_status'], result['deadline_margin_workdays']), ('met', 0))
 
-    def test_unproved_gap_does_not_rule_out_a_possible_deadline(self):
+    def test_two_slots_can_meet_the_deadline_without_an_extra_decision(self):
         state, spec = example([8, 4, 6, 7, 6, 3, 6, 3, 7])
+        spec.update(deadline='2027-02-12')
+        raw = forecast(state, spec, slots=2, deadline_options=True)
+        plan = raw['capacity']
+        self.assertEqual((plan['workdays'], plan['lower_bound_workdays']), (25, 25))
+        self.assertEqual(plan['finish'], spec['deadline'])
+        self.assertEqual(plan['deadline_status'], 'met')
+        self.assertEqual(plan['deadline_options']['minimum_count'], 0)
+        self.assertNotIn('A different assignment might meet', render(state, spec, {'schedule': raw}))
+
+    def test_removed_dependency_exposes_an_independent_two_slot_plan(self):
+        state, spec = example([1, 8, 4, 6, 7, 6, 3, 6, 3, 7], **dict.fromkeys('BCDEFGHIJ', 'A'))
+        spec.update(deadline='2027-02-12')
+        plan = forecast(state, spec, slots=2, deadline_options=True)['capacity']
+        info = plan['deadline_options']
+        self.assertEqual(info['minimum_count'], 1)
+        self.assertEqual(info['choices'], [dict(assume_ids=['A'], workdays=25, finish='2027-02-12')])
+        preview = forecast(state, spec, slots=2, assumed_ids=['A'])['capacity']
+        self.assertTrue(preview['optimal'])
+        self.assertEqual(preview['finish'], spec['deadline'])
+
+    def test_smaller_group_can_leave_an_open_task_in_the_plan(self):
+        state, spec = example([4, 4, 5, 1, 4, 4, 7, 7, 8, 3, 7],
+                              C='B', E='D', F='D', G='AC', H='EF', I='C', K='AD')
+        spec.update(deadline='2027-01-29')
+        info = forecast(state, spec, slots=3, deadline_options=True)['capacity']['deadline_options']
+        self.assertEqual(info['minimum_count'], 3)
+        self.assertEqual(info['choices'], [dict(assume_ids=['A', 'B', 'D'], workdays=15, finish='2027-01-29')])
+        self.assertIsNone(info['minimum_set_count'])
+
+    def test_only_raise_the_count_bound_after_excluding_all_smaller_groups(self):
+        state, spec = example([6, 9, 5, 4, 10, 8, 7, 4, 5, 10], J='ACH')
+        spec.update(deadline='2027-01-27')
+        info = forecast(state, spec, slots=2, deadline_options=True)['capacity']['deadline_options']
+        self.assertEqual((info['count_lower_bound'], info['minimum_count']), (7, 7))
+        state, spec = example([6, 8, 2, 2, 6, 8, 3, 6, 2, 2, 6], F='C', J='H', K='AC')
+        spec.update(deadline='2027-01-25')
+        info = forecast(state, spec, slots=2, deadline_options=True)['capacity']['deadline_options']
+        self.assertEqual(info['count_lower_bound'], 5)
+        self.assertEqual(len(info['choices'][0]['assume_ids']), 6)
+        self.assertIsNone(info['minimum_count'])
+
+    def test_unproved_gap_does_not_rule_out_a_possible_deadline(self):
+        state, spec = example([8, 4, 6, 7, 6, 3, 6, 3, 7], F="A")
         # The two groups (8, 4, 6, 7) and (6, 3, 6, 3, 7) each take 25.
         spec.update(deadline='2027-02-12')
         raw = forecast(state, spec, slots=2)
@@ -94,7 +137,7 @@ class CapacityForecastTests(unittest.TestCase):
 
     def test_a_large_uncertain_gap_is_not_proof_of_a_required_decision(self):
         lengths = [8, 4, 6, 7, 6, 3, 6, 3, 7]
-        state, spec = example(lengths)
+        state, spec = example(lengths, F="A")
         spec.update(deadline='2027-02-12')
         info = forecast(state, spec, slots=2, deadline_options=True)['capacity']['deadline_options']
         self.assertEqual(info['count_lower_bound'], 0)
@@ -102,7 +145,7 @@ class CapacityForecastTests(unittest.TestCase):
         self.assertIsNone(info['minimum_set_count'])
         self.assertEqual(info['status'], 'recoverable')
         self.assertEqual(len(info['choices'][0]['assume_ids']), 1)
-        state, spec = example([1] + lengths, **{key: 'A' for key in 'BCDEFGHIJ'})
+        state, spec = example([1] + lengths, **{key: 'AB' if key == 'G' else 'A' for key in 'BCDEFGHIJ'})
         spec.update(deadline='2027-02-12')
         preview = forecast(state, spec, slots=2, deadline_options=True, assumed_ids=['A'])
         info = preview['capacity']['deadline_options']
