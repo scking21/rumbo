@@ -39,7 +39,41 @@ When a deadline is supplied, read `deadline_status` as well as the margin.
 - **impossible** means even the lower bound misses the deadline.
 - **unresolved** means this assignment misses the deadline and another one might still fit. Inspect the slot order before changing a commitment.
 
-Without a deadline, both deadline fields are absent. Without work, both finish dates are null, both day counts are zero, and the margin is null if requested. Select `--deadline-options` separately for the unlimited calculation. Its proof relies on independent paths being able to run simultaneously.
+Without a deadline, both deadline fields are absent. Without work, both finish dates are null, both day counts are zero, and the margin is null if requested. Add `--deadline-options` when the deadline is on or after the start.
+
+## Compare deadline options
+
+The demo needs two changes with one slot. The review must already be accepted, plus one of three other tasks. Accepting only the review would leave the plan one workday late. The equivalent two-slot plan could meet the deadline with the review alone.
+
+```sh
+python3 -m rumbo --root "$demo_root" impact --schedule "$demo_root/schedule.json" --slots 1 --deadline-options
+python3 -m rumbo --root "$demo_root" impact --schedule "$demo_root/schedule.json" --slots 1 --deadline-options --if-accepted review --timeline > "$demo_root/options.html"
+```
+
+| Tasks assumed already accepted | One-slot finish |
+| --- | --- |
+| `review` and `dependencies` | Jan 15 |
+| `review` and `accessibility` | Jan 18 |
+| `review` and `docs` | Jan 18 |
+
+Look in `schedule.capacity.deadline_options` for the limited answer. In a preview, `scenario.schedule.capacity.deadline_options` counts only **additional** assumptions beyond your selection. The original `schedule.deadline_options` still describes unlimited slots. Open the timeline's **Deadline options** section to compare alternatives with their finish dates.
+
+| Status | Interpretation |
+| --- | --- |
+| `on_time` | The current assignment fits. The minimum is zero. |
+| `recoverable` | At least one tested combination fits. Check the count bounds before assuming any changes are necessary. |
+| `out_of_reach` | Removing every open task would still leave at least `shortfall_workdays_at_least` workdays of delay. |
+| `unresolved` | No fitting assignment was found and the lower bound leaves the deadline possible. |
+
+Each example in `choices` has `assume_ids`, `workdays` and a `finish` date. A null finish means no work remains. With up to eight tasks remaining, the calculation finds the exact `minimum_count` and counts every smallest set in `minimum_set_count`. It displays up to five examples, ordered by earliest finish then task IDs.
+
+With more tasks, the search may return just one feasible example. The minimum lies between `count_lower_bound` and the number of IDs in that example. A null `minimum_count` means the minimum is unproved or no set works. A null `minimum_set_count` means alternatives were not counted. Only originally open tasks can be assumed accepted. None of these comparisons changes a decision.
+
+### Why the count is a lower bound
+
+A task required in the unlimited calculation must also be absent from the remaining work here. For each release date, all tasks that become available on or after that date must fit between then and the deadline. Check these windows from latest to earliest. When a window is overloaded, remove the longest eligible task in it until the load fits. Each removal saves as much time as any other single choice in every larger window still to come. Earlier, tighter windows already fit. This gives a lower bound because it leaves out constraints such as uninterrupted work and waiting on other tasks.
+
+Small plans test every combination at the first feasible count using the exact scheduler. Large plans try the window selection and sample groups of long tasks. A failed trial never proves that all sets of that size would fail. Only a concrete schedule establishes that an example fits.
 
 ## What the calculation assumes
 

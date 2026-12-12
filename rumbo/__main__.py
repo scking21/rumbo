@@ -86,8 +86,8 @@ def main(argv=None):
     impact.add_argument('--slots', type=int, metavar='N',
                         help='With --schedule, also plan for a maximum of N simultaneous tasks (1–100).')
     impact.add_argument('--deadline-options', action='store_true',
-                        help='With --schedule, find the smallest set of open tasks whose hypothetical '
-                             'acceptance would meet the deadline, or show a limiting path.')
+                        help='With --schedule, compare hypothetical acceptances that could '
+                             'meet the deadline. Large slot-limited plans may have unproved alternatives.')
     impact.add_argument('--timeline', action='store_true',
                         help='With --schedule, print an offline HTML report instead of JSON. '
                              'The report contains project and task names.')

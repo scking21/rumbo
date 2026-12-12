@@ -56,4 +56,6 @@ In a local check with 72 independently written synthetic conversations, both the
 
 Use only relevant user turns you are authorized to review, in chronological order. Include the original quote. Supply 1 to 128 nonempty strings of at most 20,000 characters each and at most 65,536 characters of JSON in total. Keep the output as private as the input.
 
+The explicit reader keeps the final A in “Guide A” so a cancellation does not also flag “Guide B”. It can distinguish dotted names, versions such as 2.1 and 2.10, and amounts such as $1 and $1,000. A letter within a longer name can still be confused with an article. Check the full title and scope.
+
 The reader looks for explicit English phrases. It can miss indirect reversals, mixed instructions, unusual names, exceptions, paraphrases and changes expressed only by pronouns. It can also keep a warning after a genuine renewal, particularly when one turn contains several decisions. Neither a match nor an empty list establishes the current decision. Both `verified_provenance` and `record_changed` stay false. Exit 0 means the report was produced, even with pending items. An invalid record or input returns 2.

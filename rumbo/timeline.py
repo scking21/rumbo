@@ -64,12 +64,13 @@ def _limits(plan):
     if plan.get('deadline_status') == 'unresolved':
         message += ' This plan is late. A different assignment might meet the deadline.'
     elif plan.get('deadline_status') == 'impossible':
-        message += ' The deadline is out of reach.'
+        message += (' The current assignment cannot meet the deadline.' if 'deadline_options' in plan
+                    else ' The deadline is out of reach.')
     return (f'<p class="limits"><strong>{slots}</strong> · {message} '
             f'With no slot limit, the forecast ends {_day(plan["unlimited"])}.</p>')
 
 
-def _comparison(plan, scenario):
+def _comparison(plan, scenario, titles):
     future = _view(scenario['schedule'])
     days = plan['workdays'] - future['workdays']
     if not future['finish']:
@@ -80,13 +81,70 @@ def _comparison(plan, scenario):
         direction = 'earlier' if days > 0 else 'later'
         change = (f"the plan would finish {_day(future['finish'])}, "
                   f"{_days(abs(days), 'workday')} {direction}")
-    return f'<p class="note">If {_ids(scenario["assumed_ids"])} were already accepted, {change}.</p>'
+    keys = scenario["assumed_ids"]
+    names = (', '.join(titles[k] for k in keys)
+             if 'deadline_options' in plan and 'slots' in plan else _ids(keys))
+    return f'<p class="note">If {names} were already accepted, {change}.</p>'
 
 
-def _options(plan):
+def _limited_view(options, titles):
+    choices = options['choices']
+    if options['status'] == 'out_of_reach':
+        gap = _days(options['shortfall_workdays_at_least'], 'workday')
+        message = (f'Even with every open task already accepted, the remaining work would finish '
+                   f'at least {gap} late.')
+    elif options['status'] == 'unresolved':
+        message = 'No feasible option was found. Another assignment might still meet the deadline.'
+    elif options['status'] == 'on_time':
+        message = 'This assignment meets the deadline without any additional assumptions.'
+    elif options['minimum_count'] is None:
+        lower = options['count_lower_bound']
+        upper = len(choices[0]['assume_ids'])
+        message = (f"One option fits with {_days(upper, 'additional task')} already accepted. "
+                   f'The smallest number is between {lower} and {upper}.')
+    else:
+        count = _days(options['minimum_count'], 'additional task')
+        message = f'To meet the deadline, at least {count} would need to be accepted in advance.'
+        if options['minimum_set_count'] is None:
+            message += ' One smallest set is shown.'
+        elif 1 < options['minimum_set_count'] <= len(choices):
+            message += ' Any one of the sets below would work.'
+        elif options['minimum_set_count'] > len(choices):
+            message += f' Showing {len(choices)} of {options["minimum_set_count"]} equally small sets.'
+
+    rows = []
+    for option in choices:
+        if not option['assume_ids']:
+            continue
+        names = ', '.join(titles[key] for key in option['assume_ids'])
+        done = 'No work left' if not option['finish'] else 'Finish ' + _day(option['finish'])
+        rows.append(f'<li><span>{names}</span><strong>{done}</strong></li>')
+    alternatives = '<ol>' + ''.join(rows) + '</ol>' if rows else ''
+    return ('<details class="options limited" open><summary>Deadline options</summary><p>' + message
+            + '</p>' + alternatives + '<p>Only tasks open in the original plan are eligible. '
+            'No decision is recorded.</p></details>')
+
+
+_LIMITED_STYLE = """
+.limited ol{list-style:none;padding:0;margin:0;font-size:.9em;counter-reset:choice}
+.limited li{display:flex;align-items:baseline;gap:.7em;padding:.72em .65em;border-top:1px solid var(--rule)}
+.limited li::before{counter-increment:choice;content:counter(choice,decimal-leading-zero);
+  font:600 .95em ui-monospace,monospace;color:var(--muted)}
+.limited li span{min-width:0;flex:1}
+.limited strong{color:#0a6961}
+@media(max-width:620px){
+  .limited li{display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:.24em}
+  .limited strong{grid-column:2}
+}
+"""
+
+
+def _options(plan, titles):
     options = plan.get('deadline_options')
     if not options:
         return ''
+    if 'slots' in plan:
+        return _limited_view(options, titles)
     if options['status'] == 'out_of_reach':
         path = ' → '.join(f'<code>{escape(key)}</code>' for key in options['limiting_path'])
         message = (f'Even if every open task were already accepted, {path} would still put the finish '
@@ -212,6 +270,7 @@ def render(state, spec, impact):
     calendar = _Calendar(spec.get('days_off', []))
     first = calendar.through(date.fromisoformat(spec['start']).toordinal() - 1) + 1
     plan = _view(impact['schedule'])
+    style = _STYLE + (_LIMITED_STYLE if 'slots' in plan and 'deadline_options' in plan else '')
     length = plan['workdays']
     scenario = impact.get('scenario')
     controls = labels = note = ''
@@ -223,17 +282,17 @@ def render(state, spec, impact):
         controls = '''<input class="a11y" type="radio" name="view" id="current" checked>
 <input class="a11y" type="radio" name="view" id="preview">'''
         labels = '''<div class="choices"><label for="current">Current plan</label><label for="preview">Preview</label></div>'''
-        note = _comparison(plan, scenario)
+        note = _comparison(plan, scenario, titles)
     sections = []
     for name, forecast in views:
         chart = _chart(forecast, titles, calendar, first, length)
         sections.append(f'<section class="{name}" aria-label="{name.capitalize()} forecast">'
-                        + _metrics(forecast) + _limits(forecast) + note + chart + _options(forecast) + '</section>')
+                        + _metrics(forecast) + _limits(forecast) + note + chart + _options(forecast, titles) + '</section>')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Workday forecast · {project}</title><style>{_STYLE}</style></head>
+<title>Workday forecast · {project}</title><style>{style}</style></head>
 <body><header><div><strong>Rumbo</strong><span>/</span><code>{project}</code></div>
 <span>Revision {int(state["contract_revision"])} · Read-only</span></header>
 <main>{controls}<div class="heading"><h1>Workday forecast</h1>{labels}</div>

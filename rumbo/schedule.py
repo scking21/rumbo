@@ -179,6 +179,116 @@ def _capacity(timing, durations, slots, first, deadline, calendar, original):
     return result
 
 
+def _window_omissions(graph, forced, optional, ready, durations, slots, first, deadline):
+    """Smallest omission count for the nested release windows alone."""
+    from heapq import heappop, heappush
+
+    # Starting at each release date, all work that cannot begin earlier
+    # has to fit before the deadline. When it doesn't, some eligible job
+    # already in this window must go. Take the longest. By exchange that
+    # saves at least as much work in every larger window we have yet to
+    # visit, and removing it cannot spoil a tighter window already met.
+    windows = {}
+    for key in graph:
+        if key not in forced:
+            windows.setdefault(max(first, ready.get(key, first)), []).append(key)
+    load = 0
+    selected, available = set(forced), []
+    for start in sorted(windows, reverse=True):
+        for key in windows[start]:
+            load += durations[key]
+            if key in optional:
+                heappush(available, (-durations[key], key))
+        while load > slots * max(0, deadline - start + 1):
+            # Fixed work alone was checked with all open tasks removed.
+            _, key = heappop(available)
+            selected.add(key)
+            load -= durations[key]
+    return selected
+
+
+def _limited_options(tasks, assumed, graph, first, ready, durations, slots,
+                     deadline, calendar, unlimited, current):
+    """Find additional open-task assumptions, retaining uncertainty for large plans."""
+    from itertools import combinations
+
+    available = deadline - first + 1
+    candidates = {k for k in graph if tasks[k]['status'] != 'blocked'}
+
+    def option(ids, days):
+        return dict(assume_ids=sorted(ids), workdays=days,
+                    finish=calendar.iso(first + days - 1) if days else None)
+
+    if current['deadline_status'] == 'met':
+        return dict(status='on_time', count_lower_bound=0, minimum_count=0,
+                    minimum_set_count=1, choices=[option([], current['workdays'])])
+
+    def evaluate(extra):
+        # Never promote an originally blocked task into the assumption set.
+        if not extra:
+            return current['lower_bound_workdays'], current['workdays']
+        timing = _timing(tasks, assumed.union(extra), first, ready, durations)
+        lower, rows = _slot_plan(timing, durations, slots, first,
+                                 lambda: _timing(tasks, set(), first, ready, durations))
+        return lower, max((end for _, end, _ in rows.values()), default=0)
+
+    lower, all_days = evaluate(candidates)
+    if lower > available:
+        return dict(status='out_of_reach', count_lower_bound=None, minimum_count=None,
+                    minimum_set_count=0, choices=[], remaining_lower_bound_workdays=lower,
+                    shortfall_workdays_at_least=lower - available)
+
+    # Every path that is too long with unlimited slots is also too long
+    # here. Its originally open first task must be absent from any solution.
+    forced = set(unlimited['required_ids'])
+    optional = candidates - forced
+    selected = _window_omissions(graph, forced, optional, ready, durations, slots, first, deadline)
+    bound = len(selected)
+    if current['deadline_status'] == 'impossible':
+        bound = max(1, bound)
+    if len(graph) <= 8:
+        # Each residual schedule has a proven optimum. Finish a whole
+        # cardinality level so tied solutions are not labeled mandatory.
+        for size in range(bound, len(candidates) + 1):
+            winners = []
+            for subset in combinations(sorted(optional), size - len(forced)):
+                ids = forced.union(subset)
+                days = all_days if ids == candidates else evaluate(ids)[1]
+                if days <= available:
+                    winners.append(option(ids, days))
+            if winners:
+                winners.sort(key=lambda row: (row['workdays'], row['assume_ids']))
+                return dict(status='recoverable', count_lower_bound=size, minimum_count=size,
+                            minimum_set_count=len(winners), choices=winners[:5])
+
+    # Try the tight window selection, then sample prefixes of the longest
+    # optional tasks. A failed trial can guide the next sample but cannot
+    # prove that fewer assumptions would fail.
+    best = option(candidates, all_days) if all_days <= available else None
+    optional = sorted(optional, key=lambda k: (-durations[k], k))
+    left, right = max(1, bound) - len(forced), len(optional) - 1
+    if selected and selected != candidates:
+        _, days = evaluate(selected)
+        if days <= available:
+            return dict(status='recoverable', count_lower_bound=bound, minimum_count=bound,
+                        minimum_set_count=None, choices=[option(selected, days)])
+    while left <= right:
+        middle = (left + right) // 2
+        ids = forced.union(optional[:middle])
+        _, days = evaluate(ids)
+        if days <= available:
+            best = option(ids, days)
+            right = middle - 1
+        else:
+            left = middle + 1
+    if best is None:
+        return dict(status='unresolved', count_lower_bound=bound, minimum_count=None,
+                    minimum_set_count=None, choices=[])
+    proved = bound if len(best['assume_ids']) == bound else None
+    return dict(status='recoverable', count_lower_bound=bound, minimum_count=proved,
+                minimum_set_count=None, choices=[best])
+
+
 def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None):
     """Apply calendar constraints, assuming independent work runs in parallel.
 
@@ -192,8 +302,6 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
     if slots is not None:
         if type(slots) is not int or not 1 <= slots <= 100:
             fail('BAD_INPUT', 'Use a whole number of simultaneous tasks from 1 through 100 for --slots.')
-        if deadline_options:
-            fail('BAD_INPUT', 'Run --deadline-options separately. It assumes unlimited parallel work.')
     if 'contract' in spec:
         contract = spec['contract']
         fields(contract, {'project_id', 'revision'})
@@ -255,4 +363,8 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
             return _timing(tasks, set(), first, ready, durations)
         result['capacity'] = _capacity(timing, durations, slots, first, deadline, calendar,
                                        original if assumed else None)
+        if deadline_options:
+            result['capacity']['deadline_options'] = _limited_options(
+                tasks, assumed, graph, first, ready, durations, slots, deadline, calendar,
+                result['deadline_options'], result['capacity'])
     return result
