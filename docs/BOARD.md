@@ -102,29 +102,10 @@ For real browser regression checks on a machine with Playwright and Chromium:
 RUMBO_BROWSER_TESTS=1 python -m unittest discover -s tests -p test_board.py -v
 ```
 
-The six optional browser tests exercise visible rendering, selection/filtering,
-copying, error recovery, narrow-width overflow, hostile text, and iframe bridge
-behavior using a temporary loopback fixture server. They are off by default so
-The runtime does not acquire a browser dependency. The repository CI workflow installs pinned development-only Playwright/Chromium on a standard Ubuntu runner and executes scripts/run_tests.py --strict, which fails on any skipped test. It stores only synthetic board screenshots for one day. A CI run must be checked on its exact commit; inclusion of the workflow does not claim that it has run.
+The browser suite covers rendering, selection, filtering, keyboard navigation, copying, dependency previews, error recovery, narrow layouts, hostile text and the iframe bridge. One test uses Rumbo's own HTTP handler and a real change to a demo artifact. It checks that Refresh shows stale acceptance. The other cases use a temporary fixture server.
 
-### Current environment limitations (2026-10-01)
+Browser checks are off by default. For a local run, use a development environment with the [Playwright version used in CI](../.github/workflows/verify.yml) and its Chromium build. The application runs without either dependency. The strict CI job runs the browser tests, fails on a skipped test and stores synthetic screenshots for one day. Check the run for the commit you plan to use.
 
-Source and Node runtime checks passed. Local browser execution remains unavailable; independent GitHub CI evidence is described below. Two local routes were unavailable:
-
-- Cloud browser (CUA) opening `http://127.0.0.1:8767/` returned
-  `Browser Use cannot open http://127.0.0.1:8767 in tab 18. Browser reported: net::ERR_BLOCKED_BY_CLIENT`
-- Installed Chromium launched by the optional test suite failed before loading
-  the board, including when tool escalation was requested:
-  `FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)`
-  with `chrome_crashpad_handler: --database is required`
-
-No approval-reviewer denial was returned. No file/data-URL alternative was used
-because the loopback block could reflect a policy restriction.
-
-### Independent CI evidence
-
-The first GitHub Actions run on commit `a279ca480b6c879ee99dc60a5f2d76f240b95476` ran all five then-existing Chromium cases and saved five synthetic-fixture screenshots. Four browser cases passed; the content case found a brittle assertion because rendered `inner_text()` applies CSS uppercase to headings. The updated assertion checks exact, visible level-3 heading DOM text within the selected task instead of visual casing. Desktop and narrow fixture screenshots were inspected for readable layout and literal injection text.
-
-A sixth browser case now creates the deterministic demo with the real Engine, serves it through the actual Rumbo HTTP handler, verifies real acceptance criteria, artifacts, failed receipts and reviewer assertions, then changes a real backing artifact and verifies stale acceptance through Refresh. It saves `actual-engine-board.png`; the fixture-host bridge cases remain separate simulated-host evidence. That added path subsequently passed on baseline commit `cf61658517f41471f0a3617c6948cc4d2ba5a2ae`: all114 new tests (including6 Chromium cases) and95 legacy tests were green. Later readiness changes require another exact-head CI run.
+### Coverage limits
 
 Neither fixture screenshots nor real local-backend CI establish actual ChatGPT host behavior, live OAuth sign-in, a full screen-reader audit or production deployment. These are coverage limits, not universal release gates; a full screen-reader audit is not a published prerequisite to plugin submission. No new dashboard work is planned. Existing useful UI remains supported.
