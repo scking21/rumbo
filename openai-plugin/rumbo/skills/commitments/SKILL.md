@@ -29,7 +29,9 @@ For a bounded check before relying on or handing off a corrected commitment, run
 
 Check each decision you report against its recorded quote, status, scope and any later correction. A refusal rules out the named option within its stated scope. Treat another option as chosen only if the user selected it.
 
-A decision question with the complete former title can follow replacements to current items. Check all resulting scopes. If a crowded handoff hides the relevant wording, try `lookup --record PATH --question 'What did the user say about the workshop team?'` with your question. Ask “What replaced Osprey?” or include an old item ID to follow recorded replacements to current items. Open a candidate by ID with `lookup --record PATH --item ID` when you need the full item. If the stored quote is disputed, compare it with the original user turns when supplied. Continue unrelated work while the decision remains open.
+Use `lookup --record PATH --title TEXT` for a complete current or former item title. Check the status, scope and wording of **each** current result. Follow `--item` pointers and raise `--max-chars` if the report counts omitted matches. A missing result leaves the question open.
+
+If a crowded handoff hides the relevant wording, try `lookup --record PATH --question 'What did the user say about the workshop team?'` with your question. Ask “What replaced Osprey?” or include an old item ID to follow recorded replacements to current items. Open a candidate by ID with `lookup --record PATH --item ID` when you need the full item. If the stored quote is disputed, compare it with the original user turns when supplied. Continue unrelated work while the decision remains open.
 
 Run `explain --record PATH --review-roles` for JSON margins, per-line quantity limits and uncertain prices. If a price and total limit could be reversed and that changes the calculation, `REVIEW` exits 1. Read the active quotes before using those figures. Treat the alternative as a hypothetical calculation. The helper never edits the record or verifies a transcript.
 

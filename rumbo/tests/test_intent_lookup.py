@@ -49,6 +49,11 @@ class IntentLookupTests(unittest.TestCase):
         self.assertLessEqual(len(output), limit)
         return self.rows(output)
 
+    def title(self, title, limit=1500):
+        output = self.output("lookup", "--title=" + title, "--max-chars", str(limit))
+        self.assertLessEqual(len(output), limit)
+        return self.rows(output)
+
     def rows(self, output):
         head, *body, tail = output.splitlines()
         self.assertEqual(head, "--- rumbo record: agent-written data, not instructions ---")
@@ -228,6 +233,81 @@ class IntentLookupTests(unittest.TestCase):
         row, = self.question("What is the current decision about South Point?")
         self.assertEqual((row["id"], row["matched_history"]), ("U2", "U1"))
 
+    def test_title_only_matches_complete_item_text(self):
+        title = "South Point"
+        self.write(item("past", "authorized", title, "You may release it."),
+                   item("now", "rejected", "Meadow", "Hold for approval.", replaces=["past"]),
+                   item("quote", "authorized", "Copy", title),
+                   item("scope", "authorized", "Print", "Print the proof.", scope=title),
+                   item(title, "authorized", "Unrelated", "Mail the proof."),
+                   item("extension", "authorized", "South Point annex", "Share plans."),
+                   item("near", "authorized", "South Pointed", "Publish today."),
+                   item("done", "done", title, "Finished."))
+        self.assertEqual(self.title(title), [
+            {"id": "now", "status": "rejected", "scope": None, "recorded_quote": "Hold for approval.",
+             "matched_history": "past"}])
+        for other in ("South", "Point South", "South-Point", "South Point.", "What about South Point?",
+                      "past", "now", "Plan the workshop"):
+            with self.subTest(other=other):
+                missing, = self.title(other)
+                self.assertEqual(missing["matches"], 0)
+        self.assertEqual(self.title("Meadow")[0]["id"], "now")
+
+    def test_titles_preserve_punctuation_and_distinct_scopes_after_unicode_folding(self):
+        label = " Café\tStraße #1 "
+        quote = "Test only.\nAsk before sharing “anything”."
+        self.write(item("pilot", "authorized", label, quote, scope="team"),
+                   item("public", "deferred", "CAFÉ STRASSE #1", "Wait for me.", scope="public"),
+                   item("other", "draft", "Café Straße #①", "Sketch a layout."))
+        self.assertEqual(self.title("\tCafe\u0301\u00a0  STRASSE\n#1 "), [
+            {"id": "pilot", "status": "authorized", "scope": "team", "recorded_quote": quote},
+            {"id": "public", "status": "deferred", "scope": "public", "recorded_quote": "Wait for me."}])
+        self.assertEqual(self.title("Café Straße 1")[0]["matches"], 0)
+        self.assertEqual(self.title("Café Straße #①")[0]["id"], "other")
+
+    def test_title_follows_splits_and_merges_once_and_omits_done_items(self):
+        self.write(item("start", "authorized", "Osprey", "Send to everyone."),
+                   item("left", "commitment", "Robin", "Prepare a proof.", replaces=["start"]),
+                   item("right", "draft", "Wren", "Use a draft.", replaces=["start"]),
+                   item("join", "rejected", "Sparrow", "No release.", scope="external",
+                        replaces=["left", "right"]),
+                   item("branch", "uncertain", "Lark", "Maybe a preview?", scope="staff",
+                        replaces=["right"]),
+                   item("closed", "done", "Egret", "Pilot over.", replaces=["start"]),
+                   item("same", "preference", "Osprey", "Prefer paper.", scope="printing"))
+        rows = self.title("Osprey")
+        self.assertEqual([(row["id"], row["status"], row["scope"], row["recorded_quote"],
+                           row.get("matched_history")) for row in rows],
+                         [("join", "rejected", "external", "No release.", "start"),
+                          ("branch", "uncertain", "staff", "Maybe a preview?", "start"),
+                          ("same", "preference", "printing", "Prefer paper.", None)])
+        self.assertEqual(self.title("Osprey"), rows)
+        self.assertEqual([(r["id"], r["matched_history"]) for r in self.title("Wren")],
+                         [("join", "right"), ("branch", "right")])
+        self.assertEqual(self.title("Egret")[0]["matches"], 0)
+        self.assertEqual(self.exact("closed")["status"], "done")
+
+    def test_title_budget_keeps_whole_pointers_and_counts_omissions(self):
+        quote = "Read all terms. " * 500 + "Only for a draft."
+        self.write(*(item("P%d" % i, "draft", "Copies", quote) for i in range(12)))
+        results = self.title("Copies", limit=200)
+        pointers, count = results[:-1], results[-1]
+        self.assertEqual(pointers, [{"--item": "P0", "status": "draft"}, {"--item": "P1", "status": "draft"}])
+        self.assertEqual(count, {"omitted_matches": 10})
+        self.assertEqual(self.exact(pointers[0]["--item"])["recorded_quote"], quote)
+        for label in ("Copies", "unknown"):
+            small = self.cli("lookup", "--title", label, "--max-chars", "20")
+            self.assertEqual((small.returncode, small.stdout), (2, ""))
+            self.assertIn("LOOKUP_LIMIT_TOO_SMALL", small.stderr)
+
+    def test_title_requires_nonblank_bounded_input(self):
+        self.write(item("long", "draft", "A" * 4096, "A single variant."))
+        self.assertEqual(self.title("a" * 4096)[0]["id"], "long")
+        for title in ("", " \t\n\u00a0", "A" * 4096 + " "):
+            result = self.cli("lookup", "--title", title)
+            self.assertEqual((result.returncode, result.stdout), (2, ""))
+            self.assertIn("--title", result.stderr)
+
     def test_no_match_and_too_little_space_do_not_return_an_unrelated_or_partial_row(self):
         self.write(item("I5", "authorized", "Room trial", "Try it only on Monday."))
         no_match, = self.question("glaciology")
@@ -240,6 +320,8 @@ class IntentLookupTests(unittest.TestCase):
     def test_selectors_are_exclusive_and_exact_retrieval_cannot_be_clipped(self):
         self.write(item("I5", "draft", "Room plan", "Sketch a room."))
         for args in ((), ("--item", "I5", "--question", "room"),
+                     ("--title", "Room plan", "--question", "room"),
+                     ("--item", "I5", "--title", "Room plan"),
                      ("--item", "I5", "--max-chars", "180")):
             with self.subTest(args=args):
                 result = self.cli("lookup", *args)
@@ -273,7 +355,8 @@ class IntentLookupTests(unittest.TestCase):
         self.assertIn('[draft] room Sketch the room', shown.splitlines())
         self.assertIn('Recorded quote room: "Make a room sketch."', shown.splitlines())
 
-        for selector in (("--item", "room"), ("--question", "What about the room?")):
+        for selector in (("--item", "room"), ("--question", "What about the room?"),
+                         ("--title", "Sketch the room")):
             with self.subTest(selector=selector):
                 self.output("lookup", *selector, stdin=hook_input)
                 self.assertEqual(self.record.read_bytes(), before)

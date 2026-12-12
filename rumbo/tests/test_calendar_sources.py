@@ -93,6 +93,39 @@ class CalendarSourcesTests(unittest.TestCase):
             self.assertFalse(record._is_time_sourced("23:00", quote))
         self.assertEqual(record._range_spans("11:00 to 1:00 am"), {120})
 
+    def test_attached_alphabetic_clock_labels_keep_whole_minute_clocks(self):
+        for quote in ("Start:10:12:00 to 10:15:00",
+                      "Start:10:12:00 to End:10:15:00",
+                      "Window:10:12:00–End:10:15:00"):
+            with self.subTest(quote=quote):
+                self.assertEqual(record._sourced_times(quote), {(10, 12), (10, 15)})
+                self.assertEqual(record._range_spans(quote), {3})
+
+    def test_attached_labels_do_not_relax_seconds_or_numeric_prefix_guards(self):
+        for quote in ("Start:10:12:01 to End:10:15:00",
+                      "Start:10:12:00.9 to End:10:15:00",
+                      "11:11:10:00 to 11:15:00",
+                      "9:10:12:00 to 10:15:00",
+                      "9Start:10:12:00 to 10:15:00",
+                      "9:Start:10:12:00 to 10:15:00"):
+            with self.subTest(quote=quote):
+                self.assertEqual(record._range_spans(quote), set())
+                self.assertNotIn((10, 12), record._sourced_times(quote))
+
+    def test_attached_until_preserves_the_range_connector(self):
+        self.assertEqual(record._range_spans("From:10:12:00 until:10:15:00"), {3})
+        self.assertEqual(record._range_spans("From:23:35 UNTIL:00:15"), {40})
+        self.assertFalse(record._range_spans("From:10:12:00 until:10:15:00.9"))
+        self.assertFalse(record._range_spans("From:10:12:00 End:10:15:00"))
+
+    def test_only_attached_time_labels_introduce_clocks(self):
+        self.assertEqual(record._range_spans("START:10:12 to Finish:10:15"), {3})
+        for label in ("Ratio", "ID", "Count", "Restart"):
+            quote = label + ":10:12 to End:10:15"
+            self.assertNotIn((10, 12), record._sourced_times(quote))
+            self.assertFalse(record._range_spans(quote))
+        self.assertNotIn((10, 12), record._sourced_times("Start:10:12.09"))
+
     def test_fractional_tail_cannot_become_a_new_clock(self):
         for separator in (",", "."):
             for suffix in ("9", "09", "9am", "09:00"):

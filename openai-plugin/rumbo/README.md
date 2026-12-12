@@ -1,8 +1,12 @@
-# Rumbo 0.3.32 local plugin review candidate
+# Rumbo 0.3.33 local plugin review candidate
 
-The package bundles Codex adapter 0.3.32 and Python engine 0.3.13. Run `python3 scripts/commitments.py explain --record PATH --review-roles` to see remaining budget, maximum quantities, sensitive price assignments and schedule margins. The helper reads only the specified record. An optional `check_key` recovers a lost check reply without writing duplicate evidence. Text checks share one UTF-8 decode per run. The bundled record validator identifies circular replacements before they can hide the current decision. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
+The package bundles Codex adapter 0.3.33 and Python engine 0.3.14. Run `python3 scripts/commitments.py explain --record PATH --review-roles` to see remaining budget, maximum quantities, sensitive price assignments and schedule margins. The helper reads only the specified record. An optional `check_key` recovers a lost check reply without writing duplicate evidence. Text checks share one UTF-8 decode per run. The bundled record validator identifies circular replacements before they can hide the current decision. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
 
 The board lets you preview combinations of open tasks. For the local command line, run `python3 -m rumbo --root PROJECT impact --schedule-template`. Fill in the start date and open tasks’ remaining workdays, then use `impact --schedule PATH`. Independent tasks run in parallel Monday through Friday. Add `--if-accepted TASK` to compare the finish with an open task already accepted.
+
+With a deadline on or after the start, add `--deadline-options` to identify the smallest group of originally open tasks whose hypothetical acceptance would meet it. If that cannot work, the report shows a remaining path and the shortfall. Add `--timeline` to output a self-contained HTML report in place of JSON. Save it to a new private file. It contains project and task information.
+
+Use `python3 scripts/commitments.py lookup --record PATH --title TEXT` for a complete current or former decision title. Check all returned scopes and follow any `--item` pointers to the full wording.
 
 For a budget with two or more unit prices, `explain --review-pairings` shows the cheapest and most expensive assignments of the same quantities. Compare a sensitive result with the actual quote. Use the option on `handoff` to reopen affected outcomes.
 
@@ -22,11 +26,11 @@ The source release includes test commands, a deterministic synthetic demo, deplo
 
 The local package uses the same folded glass R as the GitHub README. The Codex composer icon and logo both point to the bundled PNG. This release changes the icon, not the engine, MCP behavior, or registry. The hosted listing and Claude adapter are unchanged.
 
-## Codex-local commitments (adapter 0.3.7 candidate)
+## Local commitments
 
 The local package adds `skills/commitments/SKILL.md` and
 `scripts/commitments.py`. This explicit workflow provides `init`, `validate`,
-`check`, `show`, `lookup` and `handoff`, each requiring an authorized `--record` path. It packages
+`check`, `explain`, `show`, `lookup`, `corrections` and `handoff`, each requiring an authorized `--record` path. It packages
 the exact canonical `rumbo/scripts/record.py` bytes at build time as
 `scripts/_commitments_record.py`; no independently maintained parser fork is
 introduced. Build the local ZIP before running the wrapper; a missing or symlinked bundled runtime fails closed. The wrapper does not search ancestor directories for another runtime.

@@ -24,8 +24,9 @@ def main(argv=None):
         elif name == 'lookup':
             source = sub.add_mutually_exclusive_group(required=True)
             source.add_argument('--question', help='Find candidate items for this question')
+            source.add_argument('--title', metavar='TEXT', help='Find current items by exact current or former title')
             source.add_argument('--item', help='Read the full stored wording for this item ID')
-            sub.add_argument('--max-chars', type=int, help='Limit the candidate view for --question')
+            sub.add_argument('--max-chars', type=int, help='Limit the candidate view for --question or --title')
         elif name == 'handoff':
             sub.add_argument('--root', required=True, help='Explicit authorized project root')
             sub.add_argument('--expect-source-check', nargs=3, action='append', metavar=('OUTCOME', 'SOURCE', 'TARGET'),
