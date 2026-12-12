@@ -72,8 +72,8 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | Component | Version | What's new |
 | --- | --- | --- |
 | Python engine | **0.3.21** | Find the [least time to save](docs/COMPRESSION.md) to meet a deadline with all remaining tasks. |
-| Local Codex plugin | **0.3.40** | Compare shorter estimates in JSON and the offline timeline. |
-| Claude Code plugin | **0.3.64** | Compare shorter estimates for both parallel work and the displayed slot order. |
+| Local Codex plugin | **0.3.41** | Keep conflict summaries scoped to the current work record. |
+| Claude Code plugin | **0.3.65** | Keep named conflicts separate when switching between projects with open conflicts. |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -104,7 +104,7 @@ The goal remains a free public plugin in the OpenAI ecosystem, using the existin
 ## OpenAI plugin packages
 
 ```sh
-python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.40-local-plugin.zip
+python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.41-local-plugin.zip
 python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.21-source.zip
 ```
 

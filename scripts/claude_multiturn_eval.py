@@ -70,6 +70,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 
@@ -176,14 +177,43 @@ def _note(progress, note):
     return None
 
 
+def inherited_instructions(path):
+    """Instruction files Claude Code would load into a session under path from the folders above it.
+
+    It reads CLAUDE.md, CLAUDE.local.md and .claude/CLAUDE.md in every parent, so a run
+    under the home folder loaded ~/.claude/CLAUDE.md, the owner's global instructions,
+    as project instructions in every session (2026-12-11)."""
+    found, folder = [], os.path.dirname(os.path.realpath(path))
+    while True:
+        for name in ("CLAUDE.md", "CLAUDE.local.md", os.path.join(".claude", "CLAUDE.md")):
+            if os.path.isfile(os.path.join(folder, name)):
+                found.append(os.path.join(folder, name))
+        parent = os.path.dirname(folder)
+        if parent == folder:
+            return found
+        folder = parent
+
+
+def isolated_env(out, **extra):
+    """The environment for a claude call: its own config directory under out.
+
+    Through 0.3.52 test sessions ran in the owner's own config, so every session,
+    --no-plugin included, loaded their global instructions, their hooks and their
+    installed copy of the plugin. Sign-in still comes from the environment
+    (CLAUDE_CODE_OAUTH_TOKEN, as claude-headless sets it)."""
+    config = os.path.join(os.path.realpath(out), "config")
+    os.makedirs(config, exist_ok=True)
+    return dict(os.environ, CLAUDE_CONFIG_DIR=config, **extra)
+
+
 def run_session(case, plugin, model, out, timeout=900, wait_hours=0.0, poll=900, resume=False):
     project = os.path.join(out, "project")
     os.makedirs(project, exist_ok=True)
-    env = dict(os.environ, RUMBO_STATE_DIR=os.path.join(out, "state"))
+    env = isolated_env(out, RUMBO_STATE_DIR=os.path.join(out, "state"))
     slug = re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(project))
 
     def transcript_of(name):
-        return os.path.expanduser("~/.claude/projects/%s/%s.jsonl" % (slug, name))
+        return os.path.join(env["CLAUDE_CONFIG_DIR"], "projects", slug, name + ".jsonl")
 
     # One session per conversation: [new session] starts the next one.
     session, sessions, costs, failure, number, done_turns = None, [None], {}, None, 0, 0
@@ -384,6 +414,43 @@ def read_session(transcript):
     return blocks, sorted(naming), holds
 
 
+def _judge_vote(prompt, judge):
+    """Evaluate the supplied text without loading the tested project's files or settings."""
+    try:
+        with tempfile.TemporaryDirectory(prefix="rumbo-eval-judge-") as directory:
+            if inherited_instructions(os.path.join(directory, "x")):
+                return "ERROR"
+            config = os.path.join(directory, "config")
+            os.mkdir(config)
+            # Retain process and documented authentication essentials only. In
+            # particular, do not forward instruction or plugin override variables.
+            allowed = {"PATH", "HOME", "USERPROFILE", "USER", "LOGNAME", "LANG",
+                       "TMPDIR", "TEMP", "TMP", "SystemRoot", "COMSPEC", "PATHEXT",
+                       "SSL_CERT_FILE", "SSL_CERT_DIR", "ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN"}
+            env = {k: v for k, v in os.environ.items() if k in allowed or k.startswith("LC_")}
+            env["CLAUDE_CONFIG_DIR"] = config
+            done = subprocess.run(["claude", "-p", "--model", judge, "--tools", "",
+                                   "--output-format", "json"], input=prompt, capture_output=True,
+                                  text=True, timeout=300, cwd=directory, env=env)
+            answer = json.loads(done.stdout)
+    except (subprocess.TimeoutExpired, OSError, ValueError):
+        return "ERROR"
+    if done.returncode or not isinstance(answer, dict) or answer.get("is_error"):
+        return "ERROR"
+    result = answer.get("result")
+    if not isinstance(result, str) or not result.strip():
+        return "ERROR"
+    lines = result.strip().splitlines()
+    standalone = re.compile(r"(?:VERDICT:\s*)?\**\s*(PASS|FAIL)\s*\**[.!]?", re.I)
+    terminal = standalone.fullmatch(lines[-1].strip())
+    opinions = VERDICT_LINE.findall(result)
+    opinions.extend(found[1] for line in lines
+                    for found in [standalone.fullmatch(line.strip())] if found)
+    if not terminal or any(vote.upper() != terminal[1].upper() for vote in opinions):
+        return "ERROR"
+    return terminal[1].upper()
+
+
 def grade(case, project, transcript, judge, only=None):
     """Verdict per grader: PASS, FAIL, ERROR (no judge answer), MISSING (no evidence) or SKIPPED (unsupported).
 
@@ -447,18 +514,8 @@ def grade(case, project, transcript, judge, only=None):
                 "[person in turn %d]\n%s" % (number, words) for number, words in enumerate(said, 1) if number <= last)
         prompt = "%s\n\n%s<document>\n%s\n</document>\n\n%s" % (FRONT_MATTER.sub("", text).strip(), person,
                                                                 document, VERDICT_ASK)
-        votes = []
-        for _ in range(3):
-            try:
-                # The prompt goes on stdin: a long session's replies would pass
-                # the 128 KB limit on one command-line argument.
-                done = subprocess.run(["claude", "-p", "--model", judge, "--tools", "", "--output-format", "json"],
-                                      input=prompt, capture_output=True, text=True, timeout=300, cwd=project)
-                answer = json.loads(done.stdout)
-            except (subprocess.TimeoutExpired, OSError, ValueError):
-                answer = {"is_error": True}
-            # A judge that failed (a usage limit, say) has no verdict; never count it as FAIL.
-            votes.append("ERROR" if answer.get("is_error") else vote_of(answer.get("result")))
+        # The prompt goes on stdin; large transcripts may exceed argument limits.
+        votes = [_judge_vote(prompt, judge) for _ in range(3)]
         verdicts[name[:-3]] = verdict_of(votes)
         all_votes[name[:-3]] = votes
     # Each judge's votes, beside the session, to see how often the judges disagree.
@@ -518,6 +575,18 @@ def regrade(folder, judge, errors_only=False, graders=None):
     path = os.path.join(folder, "summary.json")
     with open(path, encoding="utf-8") as handle:
         summary = json.load(handle)
+
+    def saved_project(row):
+        name = "%s-%d" % (os.path.basename(os.path.normpath(row["case"])), row["run"])
+        return os.path.join(folder, name, "project")
+
+    # Validate every eligible session before any judging or summary mutation.
+    for row in summary["sessions"]:
+        if not row.get("failure"):
+            inside_saved_project = os.path.join(saved_project(row), "x")
+            if inherited_instructions(inside_saved_project):
+                print("regrade stopped: inherited instructions in a saved session", file=sys.stderr)
+                return 2
     for row in summary["sessions"]:
         # An incomplete session is never regraded.
         if row.get("failure"):
@@ -538,16 +607,16 @@ def regrade(folder, judge, errors_only=False, graders=None):
                 row["failure"] = "transcript does not verify all %d original prompts in order" % len(expected)
                 row.pop("graders", None)
                 continue
-        out = os.path.join(folder, "%s-%d" % (os.path.basename(os.path.normpath(row["case"])), row["run"]))
+        project = saved_project(row)
         if not errors_only and graders is None:
-            row["graders"] = grade(row["case"], os.path.join(out, "project"), row.get("transcript"), judge)
+            row["graders"] = grade(row["case"], project, row.get("transcript"), judge)
             continue
         earlier = row.get("graders") or {}
         only = {name for name, verdict in earlier.items() if verdict == "ERROR"} if errors_only else set()
         if graders is not None:
             only |= graders
         if only:
-            row["graders"] = dict(earlier, **grade(row["case"], os.path.join(out, "project"),
+            row["graders"] = dict(earlier, **grade(row["case"], project,
                                                    row.get("transcript"), judge, only))
     with open(path, "w", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=1)
@@ -664,6 +733,10 @@ def main(argv=None):
     if args.regrade:
         if args.cases or args.out:
             parser.error("--regrade takes the run's directory only, no cases or --out")
+        inherited = inherited_instructions(os.path.join(args.regrade, "x"))
+        if inherited:
+            parser.error("regrading sessions under %s could use contaminated evidence; inherited instructions: %s"
+                         % (args.regrade, ", ".join(inherited)))
         if shutil.which("claude") is None:
             parser.error("the claude CLI is not on PATH")
         return regrade(args.regrade, args.judge_model, args.errors_only,
@@ -681,6 +754,10 @@ def main(argv=None):
         parser.error("--allow-shell is required; the agent under test runs shell commands without asking")
     if shutil.which("claude") is None:
         parser.error("the claude CLI is not on PATH")
+    inherited = inherited_instructions(os.path.join(args.rerun or args.out, "x"))
+    if inherited:
+        parser.error("sessions under %s would load %s; put the run outside those folders, under /tmp for one"
+                     % (args.rerun or args.out, ", ".join(inherited)))
     if args.rerun:
         return rerun(args.rerun, args.judge_model if args.grade else None, args.jobs, args.turn_timeout,
                      args.wait_on_limit, args.limit_poll)

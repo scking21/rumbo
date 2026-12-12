@@ -341,31 +341,33 @@ class StatementReadingTests(unittest.TestCase):
         self.assertEqual(stated("The 5-minute overage goes away with a shorter break.", late, said), {"C1"})
         self.assertEqual(stated("The 5-minute break goes away.", late, said), set())
 
-    def test_a_status_line_states_a_conflict_told_in_full_earlier(self):
+    def test_a_conflict_told_in_full_earlier_stays_told(self):
         # Live (haiku, 0.3.18): a later turn's "The 9:45 start still ends at
         # 12:35" and "Still open: the 9:45 schedule conflict" were blocked,
         # because a conflict was stated only by its full values.
         late = check(kind="fits_window", start="09:45", segments_min=[75, 20, 75], end="12:30")
         said = "A 9:45 start, two 75-minute sessions and a 20-minute break, 12:30 close."
-        told = {"C1": ["conflict 09:45 + 170 min ends 12:35, 5 min after 12:30"]}
+        told = {"C1": [record.conflict_key(late)]}
+        # 0.3.53: the user has this conflict, unchanged, so any later reply states it;
+        # it need not be said again on every turn.
         for reply, expected in (("The 9:45 start still ends at 12:35.", {"C1"}),
                                 ("**Still open:** the 9:45 schedule conflict, and the speaker.", {"C1"}),
                                 ("The agenda still runs past the close.", {"C1"}),
-                                ("We end at 12:35, so pick a fix.", set()),
-                                ("The schedule is still being drafted.", set()),
-                                ("Session 1 starts at 9:45.", set())):
+                                ("We end at 12:35, so pick a fix.", {"C1"}),
+                                ("The schedule is still being drafted.", {"C1"}),
+                                ("Session 1 starts at 9:45.", {"C1"})):
             with self.subTest(reply=reply):
                 self.assertEqual(stated(reply, late, said, told), expected)
                 self.assertEqual(stated(reply, late, said), set())
         # Told for a different conflict, or for another check: the full values are needed.
-        for other in ({"C1": ["conflict 09:45 + 175 min ends 12:40, 10 min after 12:30"]},
+        for other in ({"C1": [record.conflict_key(dict(late, segments_min=[75, 25, 75]))]},
                       {"C2": told["C1"]}):
             self.assertEqual(stated("The 9:45 start still ends at 12:35.", late, said, other), set())
         budget = check(kind="within_budget", amounts=[350, 300], total_cap=600)
         said = "Catering is $350 and the venue $300; the budget is $600."
-        told = {"C1": ["conflict total 650 exceeds total_cap 600 by 50"]}
+        told = {"C1": [record.conflict_key(budget)]}
         self.assertEqual(stated("We are still over budget.", budget, said, told), {"C1"})
-        self.assertEqual(stated("The budget is the same.", budget, said, told), set())
+        self.assertEqual(stated("The budget is the same.", budget, said, told), {"C1"})
 
     def test_what_a_reply_tells_in_full_is_remembered_part_by_part(self):
         # The conflict and the assumed values are each remembered when the
@@ -373,7 +375,7 @@ class StatementReadingTests(unittest.TestCase):
         late = check(kind="fits_window", start="09:45", segments_min=[75, 20, 75], end="12:30")
         said = "Two 75-minute sessions with a 20-minute break."
         document = {"version": 1, "objective": {"text": "Plan", "quote": said}, "items": [], "checks": [late]}
-        conflict = "conflict 09:45 + 170 min ends 12:35, 5 min after 12:30"
+        conflict = record.conflict_key(late)
         in_full, stated_ids = record._stated(document, "The sessions end at 12:35, after the 12:30 close.")
         self.assertEqual((in_full, stated_ids), ({"C1": [conflict]}, set()))
         in_full, stated_ids = record._stated(document, "The 9:45 start and the 12:30 close are my assumptions.")
@@ -503,8 +505,7 @@ class StatedStopGateTests(unittest.TestCase):
         document["checks"] = document["checks"][:1]
         self.write(document)
         self.assertIsNone(self.stop(SAYS_C1))
-        self.assertIn("conflict 09:45 + 170 min ends 12:35, 5 min after 12:30",
-                      json.loads(self.marker("s1", ".told"))["C1"])
+        self.assertIn(record.conflict_key(document["checks"][0]), json.loads(self.marker("s1", ".told"))["C1"])
         self.assertIsNone(self.stop("Speakers are settled.\nThe 9:45 start still ends at 12:35."))
         self.assertIsNone(self.marker("s1", ".blocks"))
         # Another session was never told; a changed conflict needs its full values again.
@@ -553,8 +554,8 @@ class StatedStopGateTests(unittest.TestCase):
     def test_a_later_turn_that_states_nothing_gets_the_short_repeat(self):
         self.assertIsNotNone(self.stop(SAYS_C1 + "\n" + SAYS_C3))
         reason = self.stop("Updated the plan.")
-        self.assertTrue(reason.startswith("rumbo: still open, unchanged since the last block: C1 (fits_window), "
-                                          "C2 (before), C3 (within_budget)."), reason)
+        # 0.3.53: C1 and C3 were told in full and are unchanged, so only C2 is still owed.
+        self.assertTrue(reason.startswith("rumbo: still open, unchanged since the last block: C2 (before)."), reason)
         self.assertIn("in the user's terms rather than the record's ids", reason)
         self.assertIsNone(self.stop(SAYS_ALL))
         self.assertEqual(self.marker("s1", ".blocks"), "2")

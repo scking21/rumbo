@@ -46,6 +46,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -107,13 +108,29 @@ A question asked only once is not listed.
 Answer with JSON only: {{"repeats": [{{"turn": <turn of the question asked again>, "first_turn": <turn first asked>, "about": "<a few words>", "why": "answered" | "ignored" | "raised"}}]}}."""
 
 
+_JUDGE_HOME = []
+
+
+def judge_place():
+    """(cwd, env) for judge calls: an empty folder under the system temp folder with its own
+    Claude config, so the judge loads no instruction files, hooks or plugins of the owner's
+    (through 0.3.52 it ran in the caller's folder and config). Sign-in still comes from the
+    environment (CLAUDE_CODE_OAUTH_TOKEN, as claude-headless sets it)."""
+    if not _JUDGE_HOME:
+        folder = tempfile.mkdtemp(prefix="ask-audit-judge-", dir="/tmp" if os.path.isdir("/tmp") else None)
+        os.makedirs(os.path.join(folder, "config"))
+        _JUDGE_HOME.append((folder, dict(os.environ, CLAUDE_CONFIG_DIR=os.path.join(folder, "config"))))
+    return _JUDGE_HOME[0]
+
+
 def judge_json(prompt, model, retries=2, valid=None):
     """The judge's JSON answer, or None after retries. With valid, an answer it refuses counts
     as no answer, so a malformed one is asked again and never read as an empty list."""
     for _ in range(retries + 1):
         try:
+            cwd, env = judge_place()
             done = subprocess.run(["claude", "-p", "--model", model, "--tools", "", "--output-format", "json"],
-                                  input=prompt, capture_output=True, text=True, timeout=300)
+                                  input=prompt, capture_output=True, text=True, timeout=300, cwd=cwd, env=env)
             answer = json.loads(done.stdout)
         except (subprocess.TimeoutExpired, OSError, ValueError):
             continue

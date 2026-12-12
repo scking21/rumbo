@@ -231,7 +231,8 @@ class OwnAmountsGateTests(unittest.TestCase):
         self.assertIsNone(self.stop("On your figures the plan comes to $8,560, within your $10,500 budget.\n"
                                     "My own estimates would add marketing $600, insurance $300 and a $1,200 "
                                     "contingency."))
-        self.assertIn("fails only with the unsourced amounts 600, 300, 1200", self.stop())
+        # 0.3.53: told in full and unchanged, so a later reply need not say it again.
+        self.assertIsNone(self.stop())
 
     def test_the_change_to_failing_only_on_own_lines_gets_its_own_block(self):
         # Over on the user's figures too: lunch counted twice.

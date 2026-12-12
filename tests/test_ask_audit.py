@@ -303,5 +303,13 @@ class RenovationCaseTests(unittest.TestCase):
             self.assertNotIn("$HDR", text, name)
 
 
+class JudgePlaceTests(unittest.TestCase):
+    def test_the_judge_runs_outside_the_owner_folders_with_its_own_config(self):
+        cwd, env = ask_audit.judge_place()
+        self.assertEqual(runner.inherited_instructions(os.path.join(cwd, "x")), [])
+        self.assertEqual(env["CLAUDE_CONFIG_DIR"], os.path.join(cwd, "config"))
+        self.assertEqual(os.listdir(cwd), ["config"])
+
+
 if __name__ == "__main__":
     unittest.main()

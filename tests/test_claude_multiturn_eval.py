@@ -37,7 +37,7 @@ STAND_IN = textwrap.dedent('''\
         sys.exit()
     turn = args[args.index("-p") + 1]
     slug = re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(os.getcwd()))
-    folder = os.path.expanduser("~/.claude/projects/" + slug)
+    folder = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "projects", slug)
     os.makedirs(folder, exist_ok=True)
     if "--resume" in args:
         session = args[args.index("--resume") + 1]
@@ -361,7 +361,7 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
         first, = self.summary()["sessions"][0]["sessions"]
         import glob
-        stored, = glob.glob(os.path.join(self.env["HOME"], ".claude", "projects", "*", first + ".jsonl"))
+        stored, = glob.glob(os.path.join(self.out, "*", "config", "projects", "*", first + ".jsonl"))
         os.remove(os.path.join(self.out, "summary.json"))
         for damage in ("lost", "unreadable"):
             if damage == "lost":
@@ -423,7 +423,7 @@ class RunnerTests(unittest.TestCase):
         # As if killed while the second conversation's first call ran: its prompt reached the
         # transcript, and progress.jsonl holds only the note written before the call.
         import glob
-        stored, = glob.glob(os.path.join(self.env["HOME"], ".claude", "projects", "*", second + ".jsonl"))
+        stored, = glob.glob(os.path.join(self.out, "*", "config", "projects", "*", second + ".jsonl"))
         with open(stored) as handle:
             lines = handle.readlines()
         with open(stored, "w") as handle:
@@ -709,6 +709,21 @@ class RunnerTests(unittest.TestCase):
         done = self.runner("--allow-shell", self.case)
         self.assertEqual(done.returncode, 2)
         self.assertIn("give the case directories and --out, --regrade DIR or --rerun DIR", done.stderr)
+
+
+class InheritedInstructionTests(unittest.TestCase):
+    def test_a_run_below_a_folder_with_instructions_is_refused(self):
+        with tempfile.TemporaryDirectory() as base:
+            base = os.path.realpath(base)
+            os.makedirs(os.path.join(base, "home", ".claude"))
+            global_file = os.path.join(base, "home", ".claude", "CLAUDE.md")
+            with open(global_file, "w") as handle:
+                handle.write("owner's rules")
+            out = os.path.join(base, "home", "runs", "a")
+            sys.path.insert(0, os.path.dirname(RUNNER))
+            import claude_multiturn_eval
+            self.assertEqual(claude_multiturn_eval.inherited_instructions(os.path.join(out, "x")), [global_file])
+            self.assertEqual(claude_multiturn_eval.inherited_instructions(os.path.join(base, "elsewhere", "x")), [])
 
 
 if __name__ == "__main__":

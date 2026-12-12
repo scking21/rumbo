@@ -226,8 +226,9 @@ def load_record_snapshot(path):
 
 
 def load_record(path):
-    record = load_record_snapshot(path)[0]
+    record, digest = load_record_snapshot(path)
     _start_reading(record)
+    _record_memo(record)["record_sha256"] = digest
     return record
 
 
@@ -4119,6 +4120,10 @@ OWN_AMOUNTS_ACTION = ("if one of them is a cost you worked out from the user's p
 ASSUMPTION_ACTION = ("tell the user plainly it is your assumption and carry on; ask only if their answer would "
                      "change the plan and only they can give it; never change a value to pass")
 OPEN_HEADER = "Open problems (resolve each in your answer or tell the user before finishing, in their terms rather than the record's ids):"
+# 0.3.53: a problem told in full this session stays listed, apart, so the agent
+# keeps it in mind without telling it again on every reply (see _stated).
+TOLD_HEADER = ("Already told the user this session (do not repeat these; raise one again only if the user's new "
+               "message makes it matter, they ask what is open, or you write a status or handoff):")
 # Printed after the record on every prompt in a session with a record, outside the
 # data wrapper. The skill is read once, near the start: in live haiku sessions of
 # eval 14 no variant session loaded it again after the user came back, and its
@@ -6018,7 +6023,7 @@ def _open_marker(path, mode="r"):
     local user could own it or plant links: never follow one or trust theirs.
     """
     directory = os.path.dirname(path)
-    if mode == "w":
+    if mode in ("w", "a+"):
         os.makedirs(directory, mode=0o700, exist_ok=True)
     info = os.lstat(directory)
     if not stat.S_ISDIR(info.st_mode):
@@ -6028,7 +6033,8 @@ def _open_marker(path, mode="r"):
             raise OSError("state directory belongs to another user")
         if info.st_mode & 0o077:
             os.chmod(directory, 0o700)
-    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC if mode == "w" else os.O_RDONLY
+    flags = {"r": os.O_RDONLY, "w": os.O_WRONLY | os.O_CREAT | os.O_TRUNC,
+             "a+": os.O_RDWR | os.O_CREAT | os.O_APPEND}[mode]
     fd = os.open(path, flags | getattr(os, "O_NOFOLLOW", 0), 0o600)
     try:
         # A marker left by an earlier version may be readable by others.
@@ -6155,7 +6161,7 @@ def _crowded_summary(header, status_groups, limit):
 def cmd_show(args):
     payload = _hook_payload()
     try:
-        record = load_record(args.record)
+        record, snapshot = _load_hook_record(args.record)
     except LoadError as error:
         if error.code == "RECORD_NOT_FOUND":
             maybe_nudge(args, payload)
@@ -6176,9 +6182,16 @@ def cmd_show(args):
         lines.append(COMPACT_NOTE)
     # Open problems come first, so they lead the context and survive truncation.
     problems = open_problem_lines(record)
+    session_id = payload.get("session_id") if isinstance(payload, dict) else None
+    told, _, _ = _current_told(session_id, record, snapshot)
+    told_lines = [line for line in problems if _problem_told(record, told, line)]
+    problems = [line for line in problems if line not in told_lines]
     if problems:
         lines.append(OPEN_HEADER)
         lines.extend(problems)
+    if told_lines:
+        lines.append(TOLD_HEADER)
+        lines.extend(told_lines)
     lines.append("Objective: %s" % _summary_field(record["objective"]["text"]))
     lines.extend(_recorded_outcome_lines(record))
     if empty:
@@ -6743,7 +6756,7 @@ def _stop_gate(args, hook_input):
         return 0
 
     try:
-        record = load_record(args.record)
+        record, snapshot = _load_hook_record(args.record)
     except LoadError as error:
         if error.code != "RECORD_NOT_FOUND":
             return _block_bounded(session_id, [BROKEN_RECORD, error.code], BROKEN_TAIL, chained=chained)
@@ -6789,9 +6802,13 @@ def _stop_gate(args, hook_input):
     reply = hook_input.get("last_assistant_message") if isinstance(hook_input, dict) else None
     # An assumption stated in full stays told for the session: while the values
     # are the same, a later reply's status line that names one of them states them.
-    told = _read_told(session_id)
+    told, suffix, scopes = _current_told(session_id, record, snapshot)
     in_full, stated = _stated(record, reply, told)
-    _remember_told(session_id, told, in_full)
+    for key, labels in in_full.items():
+        if key in scopes and labels[0].startswith("conflict "):
+            # Keep assumption multiplicity and a single trailing pair on disk.
+            labels[:] = labels[1:] + [labels[0], scopes[key]]
+    _remember_told(session_id, told, in_full, suffix, snapshot)
     stated_parts = {part for part, check_id in zip(parts, problem_ids) if check_id in stated}
     for check_id in _read_failed_ids(session_id):
         if check_id not in {c.get("id") for c in record.get("checks") or []}:
@@ -6884,8 +6901,9 @@ def _stop_gate(args, hook_input):
 
     if not parts:
         ledger_markers = () if ledger_parts else (".ledger-blocks", ".ledger-lastreason", ".ledger-named")
-        for suffix in (".blocks", ".failed", ".lastreason", ".told", ".named") + ledger_markers:
-            path = _marker_path(session_id, suffix)
+        _update_told(session_id, suffix, snapshot)
+        for ending in (".blocks", ".failed", ".lastreason", ".named", suffix + ".named") + ledger_markers:
+            path = _marker_path(session_id, ending)
             if path:
                 try:
                     os.remove(path)
@@ -6907,15 +6925,18 @@ def _stop_gate(args, hook_input):
         _remember_failed(session_id, remembered)
         # A problem settled at this stop leaves the named set here too, so it is
         # new again if it comes back (review of 0.3.33).
+        # All conflicts are disclosed. Retire their scoped block keys too.
         _prune_named(session_id, ".", ledger_parts + parts)
+        _prune_named(session_id, suffix + ".", [])
         if ledger_parts:
             return _block_bounded(session_id, ledger_parts, CONFLICT_TAIL, chained=chained, marker=".ledger-")
         return 0
     labels = {check["id"]: check.get("label") or check["kind"] for check in record.get("checks") or []}
     # The short repeat names an outcome by its text, as it names a check by its label.
     labels.update({"OUTCOME %s" % row["id"]: row["text"] for row in record.get("outcomes") or []})
+    conflict_scopes = {part: scopes[key] for part, key in zip(parts, problem_ids) if key in scopes}
     return _block_bounded(session_id, ledger_parts + parts, CONFLICT_TAIL, remembered, chained,
-                          shown=ledger_parts + shown, labels=labels)
+                          shown=ledger_parts + shown, labels=labels, scopes=conflict_scopes, record_suffix=suffix)
 
 
 BROKEN_RECORD = "rumbo: the decision record is unreadable or invalid"
@@ -7224,12 +7245,10 @@ def stated_checks(record, reply, told=None):
 def _stated(record, reply, told=None):
     """(check id -> labels of the assumed values, for each check the reply states in full;
     ids of every check it states, in full or by a told value), as stated_checks reads them."""
-    if not isinstance(reply, str):
-        return {}, set()
+    # With no readable reply only what was told earlier this session can state a check.
+    reply = reply if isinstance(reply, str) else ""
     lines = [line for line in reply[:STATED_MAX_CHARS].splitlines() if line.strip() and len(line) <= STATED_MAX_LINE]
-    if not lines:
-        return {}, set()
-    sections = _sections(lines)
+    sections = _sections(lines) if lines else []
     cued = set()
     for index, (first, last) in enumerate(sections):
         if any(_calls_own(line) for line in lines[first:last]):
@@ -7273,7 +7292,7 @@ def _stated(record, reply, told=None):
             ways and unsourced and check["kind"] == "within_budget") else None
         if split:
             ways = [alternatives + [[("money", split[1]), ("money", check["total_cap"])]] for alternatives in ways]
-        conflict = "conflict " + evaluate_check(check)[1] if ways else None
+        conflict = conflict_key(check) if ways else None
         conflict_in_full = all(any(all(says(reading, value, index) for reading, value in alternative)
                                    for alternative in alternatives for index in range(len(lines)))
                                for alternatives in ways)
@@ -7297,6 +7316,14 @@ def _stated(record, reply, told=None):
         # session's blocks on it. A conflict must still be stated again.
         labels = [label for label, _reading, _value, _totals in unsourced]
         if not ways and labels and all(labels.count(label) <= counts.get(label, 0) for label in set(labels)):
+            stated.add(check["id"])
+            continue
+        # 0.3.53: a conflict told in full earlier this session, unchanged, is told too.
+        # Through 0.3.52 every later reply had to state it again, and the per-turn
+        # list asked for it on every prompt. Its key holds every value of the check
+        # (see conflict_key), so a changed plan with the same total is told again; a
+        # value only replaced words give is a new problem and is not told by this.
+        if ways and _told_unchanged(record, check, counts, labels):
             stated.add(check["id"])
             continue
         # A conflict told in full before is still stated by a line that names
@@ -7350,34 +7377,294 @@ def _unit_products(check):
     return products
 
 
-def _told_counts(told, record, check):
-    """Label -> times told this session, for check or any check it replaces, directly or through others."""
-    if not isinstance(told, dict) or not told:
-        return {}
-    by_id = {other.get("id"): other for other in record.get("checks") or []}
-    counts, seen, waiting = {}, set(), [check["id"]]
+def _told_lineage(by_id, check, scopes=None):
+    """Traverse replacements once. A conflict needs an unbroken matching chain."""
+    seen, waiting = set(), [check["id"]]
     while waiting:
         check_id = waiting.pop()
         if check_id in seen:
             continue
         seen.add(check_id)
+        if scopes is not None and scopes.get(check_id) != scopes[check["id"]]:
+            continue
+        yield check_id
+        waiting.extend(older for older in by_id.get(check_id, {}).get("replaces") or [] if isinstance(older, str))
+
+
+def _told_counts(told, record, check):
+    """Label -> times told this session, for check or any check it replaces, directly or through others."""
+    if not isinstance(told, dict) or not told:
+        return {}
+    by_id = {other.get("id"): other for other in record.get("checks") or []}
+    counts = {}
+    for check_id in _told_lineage(by_id, check):
         earlier = told.get(check_id)
         if isinstance(earlier, list):
             for label in set(earlier):
                 counts[label] = max(counts.get(label, 0), earlier.count(label))
-        waiting.extend(older for older in by_id.get(check_id, {}).get("replaces") or [] if isinstance(older, str))
     return counts
 
 
-def _read_told(session_id):
-    """Check id -> labels of the assumed values that a reply this session stated in full."""
-    path = _marker_path(session_id, ".told")
+def _problem_told(record, told, line):
+    """True when an open problem line's check was told in full this session and is unchanged.
+
+    A CONFLICT line is told when its conflict text and every assumed value were told,
+    an ASSUMPTION line when every assumed value was; a SOURCE line never is."""
+    match = re.match(r"(CONFLICT|ASSUMPTION) (\S+): ", line)
+    if not match or not told:
+        return False
+    check = next((c for c in record.get("checks") or [] if c.get("id") == match.group(2)), None)
+    if check is None:
+        return False
+    counts = _told_counts(told, record, check)
+    labels = [label for label, _reading, _value in _unsourced(record, check)]
+    if match.group(1) == "ASSUMPTION":
+        return bool(labels) and all(labels.count(label) <= counts.get(label, 0) for label in set(labels))
+    return _told_unchanged(record, check, counts, labels)
+
+
+def conflict_key(check):
+    """What the told marker keeps for a failing check's conflict: its detail and every value
+    the check reads, so a different plan that fails by the same amount is a new conflict."""
+    values = _check_values_key(check) + repr(check.get("label"))
+    return "conflict %s #%s" % (evaluate_check(check)[1], hashlib.sha1(values.encode("utf-8")).hexdigest()[:10])
+
+
+def _told_unchanged(record, check, counts, labels):
+    """True when check's conflict and every assumed value were told this session, unchanged,
+    and none of its values is now given only by words a later item replaced."""
+    if not counts.get(conflict_key(check)):
+        return False
+    if not all(labels.count(label) <= counts.get(label, 0) for label in set(labels)):
+        return False
+    return not replaced_source_note(record, check, unsourced_values(record, check))[0]
+
+
+def _told_suffix(record_path):
+    """Keep separate markers for records in one session. Do not reuse pre-scope files."""
+    canonical = os.path.normcase(os.path.realpath(record_path))
+    return "." + hashlib.sha256(os.fsencode(canonical)).hexdigest() + ".told"
+
+
+def _conflict_scopes(session_id, suffix, record, checks):
+    """Bind a failure to the record, plan, subject and effective sources.
+
+    Use the ledger's full item identity and _source_text's selection rule.
+    Only the hash is stored. Check id is handled separately by _told_lineage.
+    """
+    if not checks or not isinstance(session_id, str) or not session_id:
+        return {}
+    objective = _fingerprints(record, "objective.quote")[0]
+    positions, by_id = _active_quotes(record)
+    sources, groups, scopes = {}, {}, {}
+    for check in checks:
+        refs = check.get("refs")
+        group = None if refs is None else frozenset(refs)
+        if group not in groups:
+            selected = positions if group is None else sorted(
+                entry for ref in group for entry in by_id.get(ref, ()))
+            for i, _ in selected:
+                if i not in sources:
+                    identity = _fingerprints(record, "items[%d].quote" % i)[0]
+                    sources[i] = (identity, record["items"][i].get("ref"))
+            evidence = json.dumps([sources[i] for i, _ in selected]).encode("utf-8")
+            groups[group] = hashlib.sha256(evidence).hexdigest()
+        subject = [check.get(k) for k in ("label", "subject", "scope")]
+        context = [session_id, suffix, objective, subject, groups[group], _check_values_key(check)]
+        encoded = json.dumps(context, sort_keys=True, default=repr).encode("utf-8")
+        scopes[check["id"]] = "scope:v1:" + hashlib.sha256(encoded).hexdigest()
+    return scopes
+
+
+def _told_revision(path):
+    info = os.stat(path)
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def _load_hook_record(path):
+    suffix = _told_suffix(path)
+    record = load_record(path)
+    return record, dict(path=path, suffix=suffix, digest=_record_memo(record)["record_sha256"])
+
+
+def _stable_told_read(path, suffix):
+    """Under the marker lock, retry once if an editor moved the file during the read.
+
+    A touch or same-byte save before this read does not invalidate an observed
+    settlement. The digest identifies content, the stamp guards just this read.
+    """
+    for _ in range(2):
+        if _told_suffix(path) != suffix:
+            break
+        before = _told_revision(path)
+        digest = hashlib.sha256(_read_record_bytes(path)).hexdigest()
+        if _told_suffix(path) != suffix:
+            break
+        if before == _told_revision(path):
+            return digest, before
+    return None, None
+
+
+def _told_epoch(previous, digest, active):
+    """A pending reply can keep a continuously open sibling, never a recurrence."""
+    if previous.get("digest") == digest:
+        return previous
+    token = os.urandom(16).hex()
+    old = previous.get("active", {})
+    live = {}
+    for key, scope in active.items():
+        pair = old.get(key)
+        live[key] = pair if pair and pair[0] == scope else [scope, token]
+    return dict(digest=digest, token=token, active=live)
+
+
+def _told_proof(labels):
+    return hashlib.sha256(json.dumps(labels or {}, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _update_told(session_id, suffix, snapshot, *, prune=None, additions=None):
+    """Observe, merge a reply or clear an all-settled record, under a stable lock.
+
+    Open the private staging file before taking the lock. Inside it, re-read
+    both inputs, validate the revision and publish only the re-computed result.
+    """
+    path = _marker_path(session_id, suffix)
+    if not path:
+        return {}
+    source, digest = snapshot["path"], snapshot["digest"]
+    try:
+        import fcntl
+        import tempfile
+        import time
+        from contextlib import ExitStack
+        with _open_marker(path + ".lock", "a+") as lock, ExitStack() as stack:
+            stage = None
+            preview = {}
+            if prune:
+                initial = _read_told(session_id, suffix)
+                preview = prune(initial)
+            if additions or (prune and preview != initial):
+                directory = stack.enter_context(tempfile.TemporaryDirectory(dir=os.path.dirname(path)))
+                stage = os.path.join(directory, "next.told")
+                try:
+                    output = stack.enter_context(_open_marker(stage, "w"))
+                except OSError:
+                    stage = None  # Still invalidate a stale marker on an observed resolution.
+            deadline = time.monotonic() + 0.25
+            while True:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        return {}
+                    time.sleep(0.005)
+            lock.seek(0)
+            old = _loads(lock.read() or "{}")
+            if (not isinstance(old, dict) or not isinstance(old.get("active", {}), dict)
+                    or any(not isinstance(pair, list) or len(pair) != 2 for pair in old.get("active", {}).values())
+                    or (old and not all(isinstance(old.get(k), str) for k in ("token", "digest", "proof")))):
+                return {}
+            saved = _read_told(session_id, suffix)
+            actual, stamp = _stable_told_read(source, suffix)
+            if actual is None:
+                return {}
+            if "proof" in old and old["proof"] != _told_proof(saved):
+                saved = {}
+            if prune:
+                if actual != digest:
+                    return preview if saved == initial else {}  # Never publish a stale projection.
+                epoch = _told_epoch(old, digest, snapshot["active"])
+                current = prune(saved)
+            else:
+                seen = snapshot.get("epoch")
+                if not seen or old.get("digest") != actual:
+                    return {}
+                epoch = old
+                if seen["token"] != old.get("token"):
+                    if not additions:
+                        return {}  # A late all-clear must not delete later work.
+                    additions = {key: labels for key, labels in additions.items()
+                                 if key in seen["active"] and seen["active"][key] == old["active"].get(key)}
+                current = _merged_told(saved, additions) if additions is not None else None
+            committed = dict(epoch, proof=_told_proof(current))
+            # An editor need not take our lock. Check again before publishing.
+            if _told_suffix(source) != suffix or (_told_revision(source) != stamp and
+                                                   _stable_told_read(source, suffix)[0] != actual):
+                return {}
+            if prune:
+                snapshot["epoch"] = epoch
+            if committed != old:
+                lock.truncate(0)
+                lock.write(json.dumps(committed))
+                lock.flush()
+            if current is None:
+                os.remove(path)
+            elif saved != current and stage:
+                json.dump(current, output)
+                output.close()
+                os.replace(stage, path)
+            return current or {}
+    except (ImportError, OSError, ValueError, LoadError):
+        return {}
+
+
+def _current_told(session_id, record, snapshot):
+    """Keep a conflict only while it is still open with the same subject and sources.
+
+    Reconcile on show as well as Stop. A settled check can return before another
+    Stop, and a different open problem can keep the marker alive indefinitely.
+    """
+    suffix = snapshot["suffix"]
+    failures = failing_checks(record)
+    # Include intervening replacement steps, but only live failures get block keys.
+    scopes = _conflict_scopes(session_id, suffix, record, record.get("checks") if failures else [])
+    active = {check["id"]: scopes[check["id"]] for check, _ in failures if check["id"] in scopes}
+    snapshot["active"] = active
+    current = _update_told(session_id, suffix, snapshot,
+                           prune=lambda saved: _pruned_told(saved, record, failures, scopes))
+    return current, suffix, active
+
+
+def _pruned_told(saved, record, failures, scopes):
+    if not saved:
+        return {}
+    # Assumption labels have their own value/count rules. Only conflict evidence
+    # needs a paired scope label. An old or incomplete conflict alone proves nothing.
+    current = {}
+    for key, labels in saved.items():
+        assumptions = [s for s in labels if not s.startswith(("conflict ", "scope:"))]
+        if assumptions:
+            current[key] = assumptions
+    by_id = {c["id"]: c for c in record.get("checks") or []}
+    for check, _ in failures:
+        conflict = conflict_key(check)
+        scope = scopes[check["id"]]
+        for older in _told_lineage(by_id, check, scopes):
+            labels = saved.get(older, ())
+            # Accept only one unambiguous conflict/scope pair, never a mix
+            # of legacy and scoped entries or an unknown marker version.
+            if ([s for s in labels if s.startswith("conflict ")] == [conflict] and
+                    [s for s in labels if s.startswith("scope:")] == [scope]):
+                # Move a matching disclosure forward, never leave a retired copy.
+                current.setdefault(check["id"], []).extend((conflict, scope))
+                break
+    return current
+
+
+def _read_told(session_id, suffix=".told"):
+    """Check id -> disclosure labels. Production hooks always supply a record suffix."""
+    path = _marker_path(session_id, suffix)
     try:
         if not path:
             return {}
         with _open_marker(path) as handle:
             told = _loads(handle.read())
-    except (OSError, ValueError):
+    except (FileNotFoundError, ValueError):
+        return {}
+    except OSError:
+        if suffix != ".told":  # A failed locked read must never overwrite another reply.
+            raise
         return {}
     if not isinstance(told, dict):
         return {}
@@ -7385,21 +7672,35 @@ def _read_told(session_id):
             for key, labels in told.items() if isinstance(key, str) and isinstance(labels, list)}
 
 
-def _remember_told(session_id, told, in_full):
-    """Add the assumed values this reply stated in full to the ones told this session."""
-    path = _marker_path(session_id, ".told")
-    if not path or not any(in_full.values()):
+def _remember_told(session_id, told, in_full, suffix=".told", snapshot=None):
+    """Merge only what this reply disclosed. The initial read may be stale."""
+    if not any(in_full.values()):
         return
+    if snapshot is not None:
+        _update_told(session_id, suffix, snapshot, additions=in_full)
+    elif suffix == ".told":
+        merged = _merged_told(told, in_full)
+        if merged != told:
+            _write_told(session_id, suffix, merged)
+
+
+def _merged_told(told, in_full):
+    """Keep the conflict pair and the largest disclosed count of each assumption."""
     merged = {key: list(labels) for key, labels in told.items()}
     for check_id, labels in in_full.items():
         have = merged.setdefault(check_id, [])
-        for label in set(labels):
+        for label in dict.fromkeys(labels):
             have.extend([label] * (labels.count(label) - have.count(label)))
-    if merged == told:
+    return merged
+
+
+def _write_told(session_id, suffix, labels):
+    path = _marker_path(session_id, suffix)
+    if not path:
         return
     try:
         with _open_marker(path, "w") as handle:
-            json.dump(merged, handle)
+            json.dump(labels, handle)
     except OSError:
         pass
 
@@ -7486,7 +7787,7 @@ def _prune_named(session_id, marker, parts):
 
 
 def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, marker=".", shown=None,
-                   labels=None):
+                   labels=None, scopes=None, record_suffix=None):
     """Print a Stop-hook block, at most MAX_BLOCKS times per session, then once for each problem
     no block has named, at a stop that is not right after a block; always exit 0.
 
@@ -7497,7 +7798,7 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
     parts to print; a repeat is still judged on all of parts, so stating one
     problem and then another cannot keep a stop blocking. labels maps a check
     id to what the short repeat calls it, so the agent can tell the user what
-    is open without the record's ids.
+    is open without the record's ids. scopes maps failing lines to disclosure keys.
     """
     reason = "\n".join(parts) + "\n" + tail
     display = reason if shown is None else "\n".join(shown) + "\n" + tail
@@ -7515,6 +7816,32 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
                 repeat = handle.read() == compared
         except (OSError, ValueError):
             pass
+        # Two plans can produce the same reason and id. Count a visible
+        # conflict by scope, and retire its key once it has been disclosed.
+        # Other problems keep the usual wording-independent key.
+        visible = parts if shown is None else shown
+        keys = {part: _problem_key(part) for part in parts}
+        named_path = _marker_path(session_id, marker + "named")
+        # The block counter and ordinary problems stay session-wide. A
+        # different project cannot retire this record's named conflicts.
+        local_path = _marker_path(session_id, record_suffix + ".named") if record_suffix else None
+        local = _read_named(local_path) if local_path else set()
+        named = _read_named(named_path) | local
+        conflicts = set()
+        for part in visible:
+            if scopes and part in scopes:
+                keys[part] += " " + scopes[part]
+                conflicts.add(keys[part])
+                if keys[part] not in named:
+                    repeat = False
+
+        def remember(keys_to_keep):
+            _write_named(named_path, keys_to_keep - conflicts)
+            if local_path and local != keys_to_keep & conflicts:
+                _write_named(local_path, keys_to_keep & conflicts)
+
+        named &= set(keys.values())
+        fresh = [part for part in visible if keys[part] not in named]
         if repeat and chained:
             # The agent already replied to this exact block in this stop. Blocking
             # again only makes it repeat itself, and it uses up the session's
@@ -7525,20 +7852,13 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
                 count = int(handle.read().strip() or "0")
         except (OSError, ValueError):
             count = 0
-        # The problems the session's blocks have named, by what each is about and
-        # what is wrong with it. A problem that is gone leaves the set, so one that
-        # comes back is new again.
-        named_path = _marker_path(session_id, marker + "named")
-        named = _read_named(named_path) & {_problem_key(part) for part in parts}
-        visible = parts if shown is None else shown
-        fresh = [part for part in visible if _problem_key(part) not in named]
         late = count >= MAX_BLOCKS
         if late and (chained or not fresh):
             # The session's blocks are spent on problems already named. In a long
             # live run they were spent within a few turns, and every later
             # conflict passed; so a problem no block has named still gets one,
             # once, at a stop the agent reached on its own.
-            _write_named(named_path, named)
+            remember(named)
             return 0
         if not late:
             try:
@@ -7557,7 +7877,7 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
                     json.dump(problem_ids, handle)
         except OSError:
             pass
-        _write_named(named_path, named | {_problem_key(part) for part in visible})
+        remember(named | {keys[part] for part in visible})
         if late:
             display = "\n".join(fresh) + "\n" + tail
         elif repeat:
