@@ -56,6 +56,77 @@ class CapacityForecastTests(unittest.TestCase):
         self.assertIn('1 workday late', html)
         self.assertNotIn('out of reach', html)
 
+    def test_count_all_minimal_sets_but_keep_the_report_bounded(self):
+        state, spec = example([2] * 8)
+        spec.update(deadline='2027-01-14')
+        plan = forecast(state, spec, slots=2, deadline_options=True)
+        options = plan['capacity']['deadline_options']
+        self.assertEqual(plan['deadline_options']['status'], 'on_time')
+        self.assertEqual((options['minimum_count'], options['minimum_set_count']), (4, 70))
+        self.assertEqual(options['count_lower_bound'], 4)
+        self.assertEqual(len(options['choices']), 5)
+        self.assertEqual(options['choices'][0]['assume_ids'], list('ABCD'))
+        for choice in options['choices']:
+            replay = forecast(state, spec, slots=2, assumed_ids=choice['assume_ids'])['capacity']
+            self.assertEqual(replay['finish'], choice['finish'])
+            self.assertEqual(replay['deadline_status'], 'met')
+        self.assertIn('Showing 5 of 70', render(state, spec, dict(schedule=plan)))
+
+    def test_blocked_work_is_never_an_extra_choice(self):
+        state, spec = example([1, 2, 2], B='A', C='A')
+        spec.update(deadline='2027-01-12')
+        for assumed in ([], ['A']):
+            plan = forecast(state, spec, slots=1, deadline_options=True, assumed_ids=assumed)
+            result = plan['capacity']['deadline_options']
+            self.assertEqual(result, dict(status='out_of_reach', count_lower_bound=None,
+                                          minimum_count=None, minimum_set_count=0, choices=[],
+                                          remaining_lower_bound_workdays=4, shortfall_workdays_at_least=2))
+            self.assertIn('at least 2 workdays late', render(state, spec, dict(schedule=plan)))
+
+    def test_weekend_deadline_allows_no_work_and_empty_preview(self):
+        state, spec = example([2, 9])
+        spec.update(start='2027-01-09', deadline='2027-01-10')
+        result = forecast(state, spec, slots=2, deadline_options=True)['capacity']['deadline_options']
+        self.assertEqual(result['choices'], [dict(assume_ids=['A', 'B'], workdays=0, finish=None)])
+        done = forecast(state, spec, slots=2, deadline_options=True, assumed_ids=['B', 'A'])
+        self.assertEqual(done['capacity']['deadline_options']['minimum_count'], 0)
+        self.assertEqual(done['capacity']['deadline_options']['status'], 'on_time')
+
+    def test_a_large_uncertain_gap_is_not_proof_of_a_required_decision(self):
+        lengths = [8, 4, 6, 7, 6, 3, 6, 3, 7]
+        state, spec = example(lengths)
+        spec.update(deadline='2027-02-12')
+        info = forecast(state, spec, slots=2, deadline_options=True)['capacity']['deadline_options']
+        self.assertEqual(info['count_lower_bound'], 0)
+        self.assertIsNone(info['minimum_count'])
+        self.assertIsNone(info['minimum_set_count'])
+        self.assertEqual(info['status'], 'recoverable')
+        self.assertEqual(len(info['choices'][0]['assume_ids']), 1)
+        state, spec = example([1] + lengths, **{key: 'A' for key in 'BCDEFGHIJ'})
+        spec.update(deadline='2027-02-12')
+        preview = forecast(state, spec, slots=2, deadline_options=True, assumed_ids=['A'])
+        info = preview['capacity']['deadline_options']
+        self.assertEqual(info['status'], 'unresolved')
+        self.assertFalse(info['choices'])
+        self.assertIsNone(info['minimum_count'])
+
+    def test_nested_releases_can_require_two_removals(self):
+        # One slot, 12 days, 17 total workdays. No single omission can
+        # remove five days overall and also make the final three days fit.
+        state, spec = example([6, 2, 2, 2, 1, 1, 1, 1, 1])
+        spec.update(deadline='2027-01-26', not_before={'B': '2027-01-22', 'C': '2027-01-22'})
+        plan = forecast(state, spec, slots=1, deadline_options=True)
+        info = plan['capacity']['deadline_options']
+        self.assertEqual(info['minimum_count'], 2)
+        self.assertEqual(info['count_lower_bound'], 2)
+        self.assertIn(info['choices'][0]['assume_ids'], [['A', 'B'], ['A', 'C']])
+
+    def test_deadline_options_need_a_deadline_in_both_models(self):
+        state, spec = example([1])
+        for slots in (1, None):
+            with self.assertRaises(RumboError):
+                forecast(state, spec, slots=slots, deadline_options=True)
+
     def test_preview_keeps_the_original_slot_order_when_it_compacts_better(self):
         # Refinement cuts the original finish from 23 to 22. After removing
         # C, the prior slot order fits 61 days of work into 21 on three slots.
@@ -120,8 +191,15 @@ class CapacityForecastTests(unittest.TestCase):
 
             read(error=True)
             read('--schedule-template', error=True)
-            read('--schedule', str(spec), '--deadline-options', error=True)
             args = ('--schedule', str(spec), '--if-accepted', 'review')
+            combined = json.loads(read(*args, '--deadline-options'))
+            baseline = combined['schedule']['capacity']['deadline_options']
+            after = combined['scenario']['schedule']['capacity']['deadline_options']
+            self.assertEqual((baseline['minimum_count'], baseline['minimum_set_count']), (2, 3))
+            self.assertEqual((after['minimum_count'], after['minimum_set_count']), (1, 3))
+            self.assertEqual(after['choices'][0]['assume_ids'], ['dependencies'])
+            self.assertEqual(baseline['choices'][0]['finish'], '2027-01-15')
+            self.assertEqual(read(*args, '--deadline-options', '--timeline').count('Deadline options'), 2)
             report = json.loads(read(*args))
             self.assertEqual(report['schedule']['capacity']['finish'], '2027-01-25')
             self.assertEqual(report['scenario']['schedule']['capacity']['finish'], '2027-01-19')

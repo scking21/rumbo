@@ -2674,7 +2674,7 @@ def _named_correction_words(text):
     return set(re.findall(r"[a-z0-9]+", text.lower())) - _CORRECTION_FILLER
 
 
-def _named_corrections(messages):
+def _named_corrections(messages, *, tokenize=_named_correction_words):
     result = []
     for index, message in enumerate(messages):
         if len(message) > 20000:
@@ -2698,7 +2698,7 @@ def _named_corrections(messages):
             r"\s+(?:but|then|because)\b|,|\s+and\s+(?:then\s+)?(?:please\s+)?"
             r"(?:use|choose|pick|adopt|try|keep|switch to|go with|replace it with|move to)\s+",
             clause, maxsplit=1, flags=re.IGNORECASE)[0]
-        words = _named_correction_words(target)
+        words = tokenize(target)
         if words and len(target) <= 180:
             result.append((index, words, match["verb"].lower() in _REINSTATEMENT,
                            _normalize(message)[:120]))
@@ -2756,8 +2756,32 @@ _UNDO_WORDS = _lazy_pattern(
 
 def _advisory_words(name):
     # Keep numbers whole and distinguish versions such as 2.1 and 2.10.
-    text = re.sub(r"['’]s\b", "", name.casefold())
-    return re.findall(r"[$€£]?\w+(?:[./-]\w+)*%?", text)
+    text = re.sub(r"['’]s\b", "", name, flags=re.I)
+    words = re.findall(r"[$€£]?\w+(?:[./-]\w+|(?<=\d),\d+)*%?", text)
+    # A trailing letter labels a choice. Within a phrase, keep articles
+    # after the action ("Publish A Red Guide") even in title case.
+    mixed = not text.isupper()
+    folded = [word.casefold() for word in words]
+    for i, word in enumerate(words):
+        if not i or folded[i] != "a":
+            continue
+        if i + 1 == len(words):
+            folded[i] = "A"
+        elif folded[i - 1] not in _ACTION_NOUNS.values() and folded[i - 1] not in ("approve", "authorize"):
+            if (word == "A" and mixed) or folded[i + 1] in _LABEL_QUALIFIERS:
+                folded[i] = "A"
+    return folded
+
+
+_LABEL_QUALIFIERS = set("for from in on at by to with without after before until today tomorrow tonight".split())
+
+
+def _advisory_names(text):
+    words = _advisory_words(text)
+    names = set(words) - _CORRECTION_FILLER
+    # A suffix belongs to its noun, even in the unordered name matcher.
+    names.update((words[i - 1], word) for i, word in enumerate(words) if word == "A")
+    return names
 
 
 _CANCEL_LIST = _lazy_pattern(r"(?:please )?(?:cancel|withdraw|drop|scratch)(?: [\w ]+)?:", re.I)
@@ -2820,7 +2844,9 @@ def _withdrawals(message):
             target = re.sub(r"^both\s+", "", target, flags=re.I)
             for part in re.split(r"\s+and\s+", target, flags=re.I):
                 terms = _advisory_words(part)
-                if len(set(terms) - _CORRECTION_FILLER) >= 2:
+                # One whole compound, version or amount also identifies a target.
+                if (len(set(terms) - _CORRECTION_FILLER) >= 2 or "A" in terms or
+                        (len(terms) == 1 and re.search(r"[./$€£%-]", terms[0]))):
                     # Point at the matching line, without a synthetic bullet verb.
                     yield _subject(terms), actor, _normalize(phrase if phrase in raw else raw)[:120]
 
@@ -2851,6 +2877,8 @@ def _advisory_match(target, title):
         return True
     if len(target) < 2 or len(title) < 2:
         return False
+    if title[0] == "please" and len(title) > 2:
+        title = title[1:]
     action = title[0]
 
     def same(word):
@@ -2927,7 +2955,7 @@ def _review_turns(item, folded, legacy, directives, contexts):
     if source is None:
         return None, dict(status="quote_missing")
     title = _subject(_advisory_words(item["text"]))
-    words = _named_correction_words(" ".join((item["text"], item["quote"], item.get("scope") or "")))
+    words = _advisory_names(item["text"]) | _advisory_names(item["quote"]) | _advisory_names(item.get("scope") or "")
     rejection = item["status"] == "rejected"
     trace = dict(status="no_named_change", source_turn=source + 1)
     warning = None
@@ -2991,8 +3019,8 @@ def cmd_corrections(args):
     # The original single-name reader treats punctuation as a boundary.
     # Leave versions, amounts and compound identifiers to the phrase matcher.
     legacy = {i: (terms, restores, excerpt)
-              for i, terms, restores, excerpt in _named_corrections(messages)
-              if not re.search(r"\w[./-]\w|[$€£%]", messages[i])}
+              for i, terms, restores, excerpt in _named_corrections(messages, tokenize=_advisory_names)
+              if not re.search(r"\w[./-]\w|\d,\d|[$€£%]", messages[i])}
     contexts = [_advisory_context(message) for message in messages]
     directives = [list(_withdrawals(message)) if allowed else [] for message, allowed in zip(messages, contexts)]
     folded = [_fold(message) for message in messages]

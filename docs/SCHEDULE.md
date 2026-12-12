@@ -75,7 +75,7 @@ python3 -m rumbo --root "$demo_root" impact --schedule "$demo_root/schedule.json
 
 The review is the only task in `required_ids`. If it were already accepted, the plan would finish January 15. The earliest finish after assuming **all** open tasks were accepted is January 12. The release still needs two days. A January 11 deadline would be out of reach.
 
-The calculation needs a deadline on or after the requested start and assumes unlimited slots. Run it separately from `--slots`. Read `schedule.deadline_options` in the current plan and `scenario.schedule.deadline_options` for any `--if-accepted` preview. In the preview, the required IDs are **additional** assumptions beyond the selected tasks.
+Supply a deadline on or after the requested start. The calculation below assumes unlimited slots. Add `--slots N` for [a second answer with limited capacity](CAPACITY.md#compare-deadline-options). Read `schedule.deadline_options` in the current plan and `scenario.schedule.deadline_options` for any `--if-accepted` preview. In the preview, the required IDs are **additional** assumptions beyond the selected tasks.
 
 | Status | Meaning |
 | --- | --- |
