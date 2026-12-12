@@ -346,6 +346,26 @@ class CodexCommitmentsTests(unittest.TestCase):
             self.assertEqual((result.returncode, result.stdout), (2, ''))
         self.assertEqual(self.record.read_bytes(), raw)
 
+    def test_correction_trace_matches_canonical_and_points_to_matching_line(self):
+        self.record.parent.mkdir(parents=True)
+        chosen = 'Publish the Beacon guide.'
+        doc = dict(version=1, objective=dict(text='Plan', quote='Plan the day.'),
+                   items=[dict(id='guide', text=chosen, quote=chosen, status='authorized')], checks=[])
+        self.record.write_text(json.dumps(doc))
+        before = self.record.read_bytes()
+        change = 'Publication of the Beacon guide is canceled.'
+        turns = json.dumps([chosen, 'Other work.\n' * 20 + change, 'Previous wording:\n' + chosen])
+        args = ['corrections', '--trace', '--record', str(self.record)]
+        bundled = self.run_cli(*args, input=turns)
+        canonical = subprocess.run([sys.executable, '-I', '-S', str(ROOT/'rumbo/scripts/record.py'), *args],
+                                   input=turns, text=True, capture_output=True, timeout=10)
+        self.assertEqual((bundled.returncode, canonical.returncode), (0, 0))
+        self.assertEqual(bundled.stdout, canonical.stdout)
+        data = json.loads(bundled.stdout)
+        self.assertEqual(data['trace'], [dict(item_id='guide', source_turn=1, change_turn=2, status='review')])
+        self.assertEqual(data['pending'][0]['later_named_correction'], change.rstrip('.'))
+        self.assertEqual(self.record.read_bytes(), before)
+
     def test_packaged_corrections_uses_only_regular_stdin_and_does_not_write(self):
         self.record.parent.mkdir(parents=True)
         chosen = "Approve the blue cover"

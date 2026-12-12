@@ -25,7 +25,7 @@ If a row requires an existing numeric or date check to pass, list its IDs in `re
 
 Run `validate --record PATH` after an authorized record edit. Run `check --record PATH` before using a plan, schedule or budget in an answer, and `show --record PATH --max-chars 3000` to recover context after a break. Use the same absolute helper prefix for each command.
 
-For a bounded check before relying on or handing off a corrected commitment, run `corrections --record PATH` with a JSON array of exact relevant user turns in chronological order on stdin. Include the original decision and later named correction from the authorized current conversation; never find session files or supply unrelated messages. Read the advisory `pending` items, compare the owner’s actual wording, and reconcile the record only when authorized. The helper does not verify who authored supplied turns, mutate the record, decide a replacement, or establish that there were no other changes.
+Use `corrections --record PATH --trace` to review a possible reversal. Supply only authorized relevant user turns, including the original quote, in a chronological JSON array on stdin. Compare `pending` with the exact wording at the one-based `source_turn` and `change_turn`. Check `mentions` for other references, including questions. On `quote_missing`, recover the original wording. Never infer permission from this report or search session files. An empty result can miss a change.
 
 Check each decision you report against its recorded quote, status, scope and any later correction. A refusal rules out the named option within its stated scope. Treat another option as chosen only if the user selected it.
 

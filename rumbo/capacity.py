@@ -102,6 +102,50 @@ def _exact(graph, heads, tails, durations, slots, lower, best):
     return best
 
 
+def _replay(order, graph, heads, durations, slots):
+    """Reserve each job's earliest free gap in the given priority order."""
+    rows = {}
+    lanes = [[] for _ in range(slots)]
+    for key in order:
+        if any(p not in rows for p in graph[key]):
+            return None  # A caller may supply unpropagated releases.
+        earliest = max([heads[key]] + [rows[p][1] for p in graph[key]])
+        start, lane = _gap(lanes, earliest, durations[key])
+        end = start + durations[key]
+        lanes[lane].append((start, end))
+        lanes[lane].sort()
+        rows[key] = start, end, lane + 1
+    return rows
+
+
+def _refine(graph, heads, tails, durations, slots, lower, best):
+    # Pack backward from the end, putting each successor before its
+    # predecessors. Use the resulting order only. A fresh forward replay
+    # enforces the real release dates and can fill earlier gaps.
+    successors = {k: [] for k in graph}
+    for key, deps in graph.items():
+        for dep in deps:
+            successors[dep].append(key)
+    finish = max(row[1] for row in best.values())
+    for priority in (
+        lambda k: (-heads[k] - durations[k], -heads[k], k),
+        lambda k: (-heads[k], -durations[k], k),
+        lambda k: (-best[k][1], -best[k][0], k),
+        lambda k: (tails[k], -heads[k] - durations[k], k),
+    ):
+        backward = _replay(sorted(graph, key=priority), successors, tails, durations, slots)
+        if backward is None:
+            continue
+        order = sorted(graph, key=lambda k: (-backward[k][1], backward[k][2]))
+        rows = _replay(order, graph, heads, durations, slots)
+        end = max(row[1] for row in rows.values())
+        if end < finish:
+            best, finish = rows, end
+            if finish == lower:
+                break
+    return best
+
+
 def plan(graph, heads, tails, durations, slots):
     """Return a proved lower bound and one concrete feasible schedule.
 
@@ -109,8 +153,14 @@ def plan(graph, heads, tails, durations, slots):
     without resource limits. Tails count work on the longest remaining
     dependency path after each task. Durations may include previewed tasks.
     """
+    lower, choices = plan_options(graph, heads, tails, durations, slots)
+    return lower, choices[0]
+
+
+def plan_options(graph, heads, tails, durations, slots):
+    """Keep the prior slot order as a fallback for previews that remove jobs."""
     if not graph:
-        return 0, {}
+        return 0, ({},)
     lower = _lower_bound(heads, tails, durations, slots)
     best, finish = None, None
     for rule in (
@@ -125,11 +175,15 @@ def plan(graph, heads, tails, durations, slots):
         if finish is None or end < finish:
             best, finish = rows, end
         if finish == lower:
-            return lower, best
+            return lower, (best,)
     if len(graph) <= 8:
         best = _exact(graph, heads, tails, durations, slots, lower, best)
         lower = max(row[1] for row in best.values())
-    return lower, best
+    else:
+        improved = _refine(graph, heads, tails, durations, slots, lower, best)
+        if improved is not best:
+            return lower, (improved, best)
+    return lower, (best,)
 
 
 def reuse_slots(graph, heads, durations, original):

@@ -21,6 +21,8 @@ def main(argv=None):
                              help='Flag a pass when an uncertain price/limit swap changes the result')
         elif name == 'show':
             sub.add_argument('--max-chars', type=int, default=1500)
+        elif name == 'corrections':
+            sub.add_argument('--trace', action='store_true', help='Include source turns, changes and later phrase matches')
         elif name == 'lookup':
             source = sub.add_mutually_exclusive_group(required=True)
             source.add_argument('--question', help='Find candidate items for this question')
