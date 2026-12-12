@@ -41,6 +41,8 @@ When a deadline is supplied, read `deadline_status` as well as the margin.
 
 Without a deadline, both deadline fields are absent. Without work, both finish dates are null, both day counts are zero, and the margin is null if requested. Add `--deadline-options` when the deadline is on or after the start.
 
+To [keep every remaining task](COMPRESSION.md), add `minimum_workdays` to your schedule along with a deadline. Read `schedule.capacity.compression` for the least time to save if you keep the displayed order on each slot. Reassigning tasks may change the answer.
+
 ## Compare deadline options
 
 The demo needs two changes with one slot. The review must already be accepted, plus one of three other tasks. Accepting only the review would leave the plan one workday late. The equivalent two-slot plan could meet the deadline with the review alone.

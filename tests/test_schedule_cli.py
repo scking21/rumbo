@@ -58,6 +58,20 @@ class ScheduleCliTests(unittest.TestCase):
         self.assertEqual(after['critical_ids'], ['dependencies', 'release'])
         self.assertEqual(self.spec.read_bytes(), before)
 
+    def test_minimum_durations_compare_savings_without_changing_estimates(self):
+        self.data['minimum_workdays'] = dict(review=2)
+        self.spec.write_text(json.dumps(self.data), encoding='utf-8')
+        before = self.spec.read_bytes()
+        impact = self.preview('--schedule', self.spec, '--slots', 1, '--if-accepted', 'review')
+        self.assertEqual(self.spec.read_bytes(), before)
+        current = impact['schedule']
+        self.assertEqual(current['compression']['minimum_reduction_workdays'], 1)
+        self.assertEqual(current['capacity']['compression']['shortfall_workdays'], 3)
+        self.assertEqual(impact['scenario']['schedule']['compression']['status'], 'on_time')
+        self.data['minimum_workdays']['review'] = 5
+        self.spec.write_text(json.dumps(self.data), encoding='utf-8')
+        self.preview('--schedule', self.spec, error='minimum_workdays.review')
+
     def test_reject_estimates_that_do_not_match_the_current_project(self):
         del self.data['workdays']['review']
         self.spec.write_text(json.dumps(self.data), encoding='utf-8')

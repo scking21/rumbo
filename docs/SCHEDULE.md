@@ -54,6 +54,7 @@ Use a UTF-8 JSON object up to 128 KiB. All dates use `YYYY-MM-DD` in years 0001 
 - **Optional** `days_off` lists up to 10,000 dates to exclude. The calendar uses Monday through Friday. Duplicate dates and weekends have no extra effect. List any holidays you observe.
 - **Optional** `not_before` maps any subset of the same IDs to inclusive earliest start dates. A task waits for both its date and its prerequisites.
 - **Optional** `deadline` is the last acceptable finish date. It sets the margin and enables deadline comparisons. It never changes the task dates.
+- **Optional** `minimum_workdays` maps the tasks you can shorten to their shortest realistic durations. With a deadline it adds a [comparison that keeps every remaining task](COMPRESSION.md). Unlisted estimates stay fixed.
 
 ## Read the dates and slack
 

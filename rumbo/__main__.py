@@ -82,7 +82,8 @@ def main(argv=None):
     schedule.add_argument('--schedule-template', action='store_true',
                           help='Print a blank JSON estimate sheet for the current project and contract.')
     schedule.add_argument('--schedule', metavar='PATH',
-                        help='Read workday estimates from JSON and forecast dates, slack and deadline margin.')
+                        help='Read workday estimates from JSON and forecast dates, slack and deadline margin. '
+                             'Include minimum_workdays and a deadline to compare shorter estimates.')
     impact.add_argument('--slots', type=int, metavar='N',
                         help='With --schedule, also plan for a maximum of N simultaneous tasks (1–100).')
     impact.add_argument('--deadline-options', action='store_true',

@@ -322,7 +322,8 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
     """
     if isinstance(spec, dict) and any(not isinstance(key, str) for key in spec):
         fail('BAD_INPUT', 'Schedule fields must be strings')
-    fields(spec, {'start', 'workdays'}, {'days_off', 'not_before', 'deadline', 'contract'})
+    fields(spec, {'start', 'workdays'},
+           {'days_off', 'not_before', 'deadline', 'contract', 'minimum_workdays'})
     if slots is not None:
         if type(slots) is not int or not 1 <= slots <= 100:
             fail('BAD_INPUT', 'Use a whole number of simultaneous tasks from 1 through 100 for --slots.')
@@ -350,6 +351,14 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
         fail('BAD_INPUT', 'Provide workdays for ' + ', '.join(missing))
     for key, value in durations.items():
         integer(value, f'workdays.{key} (positive whole days)', maximum=calendar.last)
+    if 'minimum_workdays' in spec:
+        if deadline is None or spec['deadline'] < spec['start']:
+            fail('BAD_INPUT', 'minimum_workdays needs a deadline on or after the start date.')
+        floors = dict(durations)
+        minimums = _task_map(spec['minimum_workdays'], 'minimum_workdays', tasks)
+        for key, value in minimums.items():
+            integer(value, f'minimum_workdays.{key} (1 through {durations[key]})', maximum=durations[key])
+            floors[key] = value
     releases = _task_map(spec.get('not_before', {}), 'not_before', tasks)
     ready = {key: calendar.through(_ordinal(day, f'not_before.{key}') - 1) + 1
              for key, day in releases.items()}
@@ -391,4 +400,19 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
             result['capacity']['deadline_options'] = _limited_options(
                 tasks, assumed, graph, first, ready, durations, slots, deadline, calendar,
                 result['deadline_options'], result['capacity'])
+    if 'minimum_workdays' in spec:
+        from .compression import compression
+
+        # Only explicit release dates survive a change in task length.
+        # Recompute predecessor finishes for each comparison.
+        offsets = {k: max(0, ready.get(k, first) - first) for k in graph}
+
+        def day(length):
+            return calendar.iso(first + length - 1) if length else None
+
+        inputs = graph, offsets, durations, floors, deadline - first + 1, day
+        result['compression'] = compression(*inputs)
+        if slots is not None:
+            capacity = result['capacity']
+            capacity['compression'] = compression(*inputs, slots=capacity['tasks'])
     return result

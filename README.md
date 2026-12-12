@@ -53,6 +53,8 @@ To see what could start next, open **Preview dependency changes**. Select the de
 
 To compare dates, start with `impact --schedule-template`, fill in the open tasks’ remaining workdays and run `impact --schedule PATH`. The [forecast example](docs/SCHEDULE.md) shows how two plans with the same number of rounds can finish on different days. Add `--deadline-options` to see which open tasks would have to be accepted to meet a deadline. Add `--timeline` for an [offline report](docs/SCHEDULE.md#open-an-offline-timeline) of the current plan. Include `--if-accepted TASK` to compare it with a hypothetical preview.
 
+To [keep every remaining task](docs/COMPRESSION.md), include a deadline and `minimum_workdays` for the tasks you could shorten. See how much time you would need to save and one way to reach that target.
+
 If only two tasks can run at a time, add `--slots 2`. Combine it with `--deadline-options` to see which [sets of decisions](docs/CAPACITY.md#compare-deadline-options) could change a late finish. See [how the two-slot calculation works](docs/CAPACITY.md#two-slots-with-independent-tasks) and check whether the proposed finish is proved earliest.
 
 For a budget or schedule, [explain a decision record](docs/PLANNING-MATH.md) to see the remaining time, maximum quantity at a given price, or whether reversing an uncertain price and limit changes the answer. Use [quantity review](docs/PLANNING-MATH.md#check-which-quantity-goes-with-each-price) when each price has its own headcount.
@@ -69,9 +71,9 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 
 | Component | Version | What's new |
 | --- | --- | --- |
-| Python engine | **0.3.20** | Spend less time searching for free slots in [larger schedules](docs/CAPACITY.md). |
-| Local Codex plugin | **0.3.39** | Preview deadline options faster when tasks compete for the same slots. |
-| Claude Code plugin | **0.3.63** | Use the same faster planner for local forecasts. |
+| Python engine | **0.3.21** | Find the [least time to save](docs/COMPRESSION.md) to meet a deadline with all remaining tasks. |
+| Local Codex plugin | **0.3.40** | Compare shorter estimates in JSON and the offline timeline. |
+| Claude Code plugin | **0.3.64** | Compare shorter estimates for both parallel work and the displayed slot order. |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -102,8 +104,8 @@ The goal remains a free public plugin in the OpenAI ecosystem, using the existin
 ## OpenAI plugin packages
 
 ```sh
-python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.39-local-plugin.zip
-python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.20-source.zip
+python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.40-local-plugin.zip
+python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.21-source.zip
 ```
 
 The local archive includes portable root `plugin.json` and `mcp.json`, a compatibility manifest, workflow skills and a real stdio launcher. The installed server starts unbound. Its owner provisions approved aliases in `PLUGIN_DATA/projects.json`; the agent selects one alias once per process with a unique worker identity. Legacy `RUMBO_PROJECT_ROOT`, `RUMBO_ROLE` and `RUMBO_ACTOR` cannot configure this launcher. See [installed setup and lease limits](docs/INSTALLED-PLUGIN.md). No marketplace entry or installation is performed by packaging.
@@ -123,7 +125,7 @@ The legacy final-gated archive below is for the **Python remote profile**, not a
 ```sh
 python3 scripts/package_release.py --kind submission \
   --production-config /path/to/verified-production.json \
-  --output dist/rumbo-openai-0.3.20-public-review.zip
+  --output dist/rumbo-openai-0.3.21-public-review.zip
 ```
 
 The script never uploads. Local packaging does not establish public eligibility. The public archive excludes Claude lifecycle hooks, app references and local execution. [Current official requirements and links](docs/SUBMISSION-REQUIREMENTS.md).

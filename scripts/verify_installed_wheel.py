@@ -19,7 +19,7 @@ import venv
 ROOT = Path(__file__).resolve().parents[1]
 TEST_FILES = ('test_core.py', 'test_protocol.py', 'test_demo.py', 'test_impact.py',
               'test_capacity.py', 'test_capacity_cli.py',
-              'test_schedule.py', 'test_schedule_cli.py', 'test_deadline_options.py', 'test_timeline.py',
+              'test_schedule.py', 'test_schedule_cli.py', 'test_schedule_compression.py', 'test_deadline_options.py', 'test_timeline.py',
               'test_backup.py', 'test_installed.py', 'test_cli_workflows.py',
               'test_readonly_verify.py', 'test_artifact_json_policy.py',
               'test_decision_clock.py', 'test_json_check_cache.py', 'test_http_disconnect.py')
