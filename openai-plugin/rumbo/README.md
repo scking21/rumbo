@@ -1,10 +1,10 @@
-# Rumbo 0.3.36 local plugin review candidate
+# Rumbo 0.3.37 local plugin review candidate
 
-The package bundles Codex adapter 0.3.36 and Python engine 0.3.17. Run `python3 scripts/commitments.py explain --record PATH --review-roles` to see remaining budget, maximum quantities, sensitive price assignments and schedule margins. The helper reads only the specified record. An optional `check_key` recovers a lost check reply without writing duplicate evidence. Text checks share one UTF-8 decode per run. The bundled record validator identifies circular replacements before they can hide the current decision. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
+The package bundles Codex adapter 0.3.37 and Python engine 0.3.18. Run `python3 scripts/commitments.py explain --record PATH --review-roles` to see remaining budget, maximum quantities, sensitive price assignments and schedule margins. The helper reads only the specified record. An optional `check_key` recovers a lost check reply without writing duplicate evidence. Text checks share one UTF-8 decode per run. The bundled record validator identifies circular replacements before they can hide the current decision. This ZIP is for local review and testing, not public-directory submission. It contains the portable Agent Plugins 1.0 manifest, a stdio MCP server, workflow skills and an inline MCP Apps board. Current public review requires an authenticated public HTTPS MCP endpoint; none is configured or claimed here.
 
 The board lets you preview combinations of open tasks. For the local command line, run `python3 -m rumbo --root PROJECT impact --schedule-template`. Fill in the start date and open tasks’ remaining workdays, then use `impact --schedule PATH`. Independent tasks run in parallel Monday through Friday. Add `--if-accepted TASK` to compare the finish with an open task already accepted.
 
-To limit simultaneous tasks, use `impact --schedule PATH --slots 2`. Read `schedule.capacity` for the proposed assignment and the lower bound. If `deadline_status` is `unresolved`, another assignment might still meet the deadline. Add `--timeline` to see the slot for each task. All tasks use one slot at a time and share the workday calendar.
+To limit simultaneous tasks, use `impact --schedule PATH --slots 2`. Read `schedule.capacity` for the proposed assignment and the lower bound. With two slots and independent tasks the planner also tests possible splits of the work within a fixed memory limit. Check `optimal` to see whether the finish is proved earliest. If `deadline_status` is `unresolved`, another assignment might still meet the deadline. Add `--timeline` to see the slot for each task. All tasks use one slot at a time and share the workday calendar.
 
 Combine `--slots 2 --deadline-options` to find hypothetical ways to meet a deadline with two slots. Read `schedule.capacity.deadline_options` for the limited plan. Its `choices` list shows up to five examples. A null `minimum_count` means the smallest count is unknown or the deadline is out of reach. `unresolved` leaves feasibility open. An example never accepts a task.
 
@@ -28,9 +28,9 @@ A root mcp.json client must support the portable ${PLUGIN_ROOT} variable. Actual
 
 The source release includes test commands, a deterministic synthetic demo, deployment configuration, security/privacy documentation, and a guarded public-package generator. No accounts, tokens or reviewer passwords are included.
 
-## Midnight Blue icon in 0.3.20
+## Midnight Blue icon
 
-The local package uses the same folded glass R as the GitHub README. The Codex composer icon and logo both point to the bundled PNG. This release changes the icon, not the engine, MCP behavior, or registry. The hosted listing and Claude adapter are unchanged.
+The local package uses the same folded glass R as the GitHub README. The Codex composer icon and logo both point to the bundled PNG.
 
 ## Local commitments
 
@@ -51,11 +51,11 @@ remain unchanged. Local package tests do not verify installation, discovery or
 a live session in Codex. Retain the previous reviewed package for rollback; do
 not overwrite active installed files or user records during activation.
 
-## Reviewed handoffs in 0.3.17
+## Reviewed handoffs
 
 Use the commitments skill to verify a corrected CSV and its saved result. A stream can receive a fresh reviewed record digest and edition receipt for one outcome on each request. The explicit helper verifies a caller-reviewed edition and source cell for cited quantities, reports stale files and preserves bounded work per outcome. An optional physical check compares the saved file with the latest full receipt even when an instruction needs review. A caller can also pin each protected file to its independently observed pre-edit digest. For a large handoff, request a single outcome receipt to return its evidence and the overall decision after every row has been checked. See the commitments skill for the citation fields.
 
-## Guarded questions on local stdio (0.3.8 candidate)
+## Guarded questions on local stdio
 
 On an already bound project, call `rumbo_state` with `{"question_task_id":"outline"}` before composing a decision question. Keep the returned `question_observation` from that actual read and pass it as `observation` with `task_id` and `question` to `rumbo_request_decision`. The default guards the whole observed ledger and projected state. Only if all context is known to lie in named tasks, shared terms and their prerequisites, also supply `related_task_ids` with the additional IDs (an explicit empty array declares target only). Unknown context requires the conservative default. A falsely narrow declaration can miss a stale reference. The guard cannot attest to unregistered files or prove anyone read the snapshot.
 

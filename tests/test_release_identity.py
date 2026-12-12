@@ -18,13 +18,13 @@ class ReleaseIdentityTests(unittest.TestCase):
     def test_changed_distributions_have_new_consistent_identities(self):
         project = (ROOT/'pyproject.toml').read_text()
         self.assertEqual(re.search(r'^version = "([^"]+)"$', project, re.M).group(1), __version__)
-        self.assertEqual(__version__, '0.3.17')
+        self.assertEqual(__version__, '0.3.18')
         portable = json.loads((ROOT/'openai-plugin/rumbo/plugin.json').read_text())
         codex = json.loads((ROOT/'openai-plugin/rumbo/.codex-plugin/plugin.json').read_text())
         claude = json.loads((ROOT/'rumbo/.claude-plugin/plugin.json').read_text())
         self.assertEqual(portable['version'], '0.3.18')
-        self.assertEqual(codex['version'], '0.3.36')
-        self.assertEqual(claude['version'], '0.3.60')
+        self.assertEqual(codex['version'], '0.3.37')
+        self.assertEqual(claude['version'], '0.3.61')
         self.assertTrue(portable['extensions']['com.openai']['publication']['release_notes'].startswith('0.3.18 '))
 
     def test_release_notes_disclose_optional_receipts_and_catalog_change(self):
@@ -52,6 +52,10 @@ class ReleaseIdentityTests(unittest.TestCase):
                     with zipfile.ZipFile(target) as archive:
                         manifest = json.loads(archive.read('rumbo/plugin.json'))
                     notes = manifest['extensions']['com.openai']['publication']['release_notes']
+                    if kind == 'local':
+                        # Keep each note tied to the release that introduced it.
+                        self.assertTrue(notes.startswith(manifest['version'] + ' '))
+                        self.assertIn('0.3.36 compares deadline options', notes)
                     self.assertIn('response_mode=receipt', notes)
                     self.assertIn('full snapshots by default', notes)
                     self.assertIn('tools/list schemas are larger even without opt-in', notes)

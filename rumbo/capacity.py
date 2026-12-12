@@ -67,6 +67,61 @@ def _list_plan(graph, heads, tails, durations, slots, rule):
     return rows
 
 
+def _two_slots(heads, durations, lower, upper):
+    """Prove the earliest finish for independent jobs on two slots, when bounded."""
+    # Bit positions are amounts of work, never calendar dates. Limit the
+    # total bits saved for backtracking, including the largest intermediate.
+    if len(heads) * (1 + sum(durations[k] for k in heads)) > 8_000_000:
+        return None
+    order = sorted(heads, key=lambda k: (-heads[k], k))
+
+    def layers(limit):
+        # On one slot the jobs released at or after r must fit between
+        # r and limit. This is also sufficient: pack in descending release
+        # order from the end. Each bit x represents x days on slot one,
+        # leaving exactly total - x on slot two.
+        history = [1]
+        total = 0
+        for k in order:
+            size = durations[k]
+            total += size
+            room = min(total, limit - heads[k])
+            if total > 2 * room:
+                return None
+            bits = history[-1] | (history[-1] << size)
+            # Keep just the inclusive range [total - room, room].
+            bits &= (1 << (room + 1)) - (1 << (total - room))
+            if not bits:
+                return None
+            history.append(bits)
+        return history
+
+    chosen = None
+    while lower < upper:
+        limit = (lower + upper) // 2
+        history = layers(limit)
+        if history is None:
+            lower = limit + 1
+        else:
+            upper, chosen = limit, history
+    if chosen is None:
+        # The caller already has a plan at the initial upper bound.
+        return lower, None
+
+    # Reconstruct from earliest release forward. Compact each slot to
+    # start as soon as allowed instead of retaining any deliberate waits.
+    load = chosen[-1].bit_length() - 1
+    free, rows = [0, 0], {}
+    for k, prior in zip(reversed(order), reversed(chosen[:-1])):
+        lane = 1 if (prior >> load) & 1 else 0
+        start = max(free[lane], heads[k])
+        free[lane] = start + durations[k]
+        rows[k] = start, free[lane], lane + 1
+        if lane == 0:
+            load -= durations[k]
+    return lower, rows
+
+
 def _exact(graph, heads, tails, durations, slots, lower, best):
     # Enumerate chronological start orders (dependencies first). For each
     # order start the next task as early as free capacity, predecessors and
@@ -176,6 +231,11 @@ def plan_options(graph, heads, tails, durations, slots):
             best, finish = rows, end
         if finish == lower:
             return lower, (best,)
+    if len(graph) > 8 and slots == 2 and not any(graph.values()):
+        exact = _two_slots(heads, durations, lower, finish)
+        if exact is not None:
+            bound, rows = exact
+            return bound, (rows or best,)
     if len(graph) <= 8:
         best = _exact(graph, heads, tails, durations, slots, lower, best)
         lower = max(row[1] for row in best.values())
