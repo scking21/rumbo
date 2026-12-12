@@ -18,13 +18,13 @@ class ReleaseIdentityTests(unittest.TestCase):
     def test_changed_distributions_have_new_consistent_identities(self):
         project = (ROOT/'pyproject.toml').read_text()
         self.assertEqual(re.search(r'^version = "([^"]+)"$', project, re.M).group(1), __version__)
-        self.assertEqual(__version__, '0.3.20')
+        self.assertEqual(__version__, '0.3.21')
         portable = json.loads((ROOT/'openai-plugin/rumbo/plugin.json').read_text())
         codex = json.loads((ROOT/'openai-plugin/rumbo/.codex-plugin/plugin.json').read_text())
         claude = json.loads((ROOT/'rumbo/.claude-plugin/plugin.json').read_text())
         self.assertEqual(portable['version'], '0.3.18')
-        self.assertEqual(codex['version'], '0.3.39')
-        self.assertEqual(claude['version'], '0.3.63')
+        self.assertEqual(codex['version'], '0.3.40')
+        self.assertEqual(claude['version'], '0.3.64')
         self.assertTrue(portable['extensions']['com.openai']['publication']['release_notes'].startswith('0.3.18 '))
 
     def test_release_notes_disclose_optional_receipts_and_catalog_change(self):
@@ -55,6 +55,7 @@ class ReleaseIdentityTests(unittest.TestCase):
                     if kind == 'local':
                         # Keep each note tied to the release that introduced it.
                         self.assertTrue(notes.startswith(manifest['version'] + ' '))
+                        self.assertIn('0.3.39 speeds up forecasts', notes)
                         self.assertIn('0.3.38 locates possible changes', notes)
                         self.assertIn('0.3.37 proves more two-slot finishes', notes)
                         self.assertIn('0.3.36 compares deadline options', notes)

@@ -64,8 +64,12 @@ def _limits(plan):
     if plan.get('deadline_status') == 'unresolved':
         message += ' This plan is late. A different assignment might meet the deadline.'
     elif plan.get('deadline_status') == 'impossible':
-        message += (' The current assignment cannot meet the deadline.' if 'deadline_options' in plan
-                    else ' The deadline is out of reach.')
+        if 'compression' in plan:
+            message += ' The current estimates miss the deadline.'
+        elif 'deadline_options' in plan:
+            message += ' The current assignment cannot meet the deadline.'
+        else:
+            message += ' The deadline is out of reach.'
     return (f'<p class="limits"><strong>{slots}</strong> · {message} '
             f'With no slot limit, the forecast ends {_day(plan["unlimited"])}.</p>')
 
@@ -82,8 +86,8 @@ def _comparison(plan, scenario, titles):
         change = (f"the plan would finish {_day(future['finish'])}, "
                   f"{_days(abs(days), 'workday')} {direction}")
     keys = scenario["assumed_ids"]
-    names = (', '.join(titles[k] for k in keys)
-             if 'deadline_options' in plan and 'slots' in plan else _ids(keys))
+    show_titles = 'compression' in plan or ('deadline_options' in plan and 'slots' in plan)
+    names = ', '.join(titles[k] for k in keys) if show_titles else _ids(keys)
     return f'<p class="note">If {names} were already accepted, {change}.</p>'
 
 
@@ -160,6 +164,32 @@ def _options(plan, titles):
     return ('<details class="options"><summary>Deadline options</summary><p>' + message +
             ' This comparison considers only tasks open in the original snapshot. '
             'It records no decision.</p></details>')
+
+
+def _compression(plan, titles):
+    comparison = plan.get('compression')
+    if not comparison:
+        return ''
+    scope = ('Slot assignments and task order stay fixed. A different order may change the answer.'
+             if comparison['basis'] == 'fixed_slot_order' else 'Independent tasks may run in parallel.')
+    if comparison['status'] == 'out_of_reach':
+        shortfall = _days(comparison['shortfall_workdays'], 'workday')
+        message = (f'Even at the shortest durations you supplied, the work would finish '
+                   f'on {_day(comparison["earliest_finish"])}, {shortfall} late.')
+    elif comparison['status'] == 'on_time':
+        message = 'No shorter estimates are needed to meet the deadline.'
+    else:
+        amount = _days(comparison['minimum_reduction_workdays'], 'task-day')
+        message = (f'Finishing by {_day(comparison["finish"])} requires saving at least '
+                   f'{amount} in total. One possible revision is shown below.')
+    rows = []
+    for change in comparison['changes']:
+        before, after = change['from_workdays'], change['to_workdays']
+        rows.append(f'<li><span>{titles[change["id"]]}</span>'
+                    f'<strong>{before:,} → {_days(after, "workday")}</strong></li>')
+    changes = '<ol>' + ''.join(rows) + '</ol>' if rows else ''
+    return ('<details class="options limited compression" open><summary>Keep every remaining task</summary>'
+            f'<p>{message}</p>{changes}<p>{scope} The chart uses the original estimates.</p></details>')
 
 
 def _position(n, total):
@@ -270,7 +300,8 @@ def render(state, spec, impact):
     calendar = _Calendar(spec.get('days_off', []))
     first = calendar.through(date.fromisoformat(spec['start']).toordinal() - 1) + 1
     plan = _view(impact['schedule'])
-    style = _STYLE + (_LIMITED_STYLE if 'slots' in plan and 'deadline_options' in plan else '')
+    show_list = 'compression' in plan or ('slots' in plan and 'deadline_options' in plan)
+    style = _STYLE + (_LIMITED_STYLE if show_list else '')
     length = plan['workdays']
     scenario = impact.get('scenario')
     controls = labels = note = ''
@@ -287,7 +318,8 @@ def render(state, spec, impact):
     for name, forecast in views:
         chart = _chart(forecast, titles, calendar, first, length)
         sections.append(f'<section class="{name}" aria-label="{name.capitalize()} forecast">'
-                        + _metrics(forecast) + _limits(forecast) + note + chart + _options(forecast, titles) + '</section>')
+                        + _metrics(forecast) + _limits(forecast) + note + chart + _options(forecast, titles)
+                        + _compression(forecast, titles) + '</section>')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

@@ -193,6 +193,7 @@ def build_local(root,target):
     extension['interface']['brandColor'] = '#1466F5'
     publication = extension['publication']
     publication['release_notes'] = (
+        '0.3.40 finds the least time to save while keeping every remaining task. '
         '0.3.39 speeds up forecasts for larger plans with limited slots. '
         '0.3.38 locates possible changes in user-supplied turns with optional review links. '
         '0.3.37 proves more two-slot finishes and tries smaller groups of deadline options. '
