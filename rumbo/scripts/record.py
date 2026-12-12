@@ -2765,10 +2765,16 @@ _CANCEL_LIST = _lazy_pattern(r"(?:please )?(?:cancel|withdraw|drop|scratch)(?: [
 
 def _advisory_context(message):
     """Skip quotations and conditions before breaking a turn into statements."""
-    if (any(c in message for c in '"“”`?') or
+    if (any(c in message for c in '"“”`') or
             re.search(r"\b(?:example|translate this|imagine|fictional|hypothetical|script reads|"
                       r"old (?:wording|instruction)|for reference|only if|only when|"
                       r"assuming|provided|depending|unless|if)\b", message, re.I)):
+        return False
+    # A later, separate question need not qualify a clear withdrawal.
+    # A question leading into an example must not supply an instruction.
+    if "?" in message and not re.search(
+            r"(?<!\.)[.!;]\s+(?:can|could|do|did|will|is|would|are|where|when|which|who|what|why|how)\b",
+            message.split("?", 1)[0], re.I):
         return False
     for raw in message.splitlines():
         line = raw.strip()
@@ -2793,7 +2799,7 @@ def _withdrawals(message):
             bullets = False
         for phrase in re.split(r"(?<!\.)[.!;](?=\s|$)", line):
             clause = re.sub(r"^(?:correction|update|final decision):\s*", "", phrase.strip(), flags=re.I)
-            if not clause or len(clause) > 300 or "…" in clause or _UNCERTAIN_DIRECTIVE.search(clause):
+            if not clause or len(clause) > 300 or "?" in clause or "…" in clause or _UNCERTAIN_DIRECTIVE.search(clause):
                 continue
             request = _WITHDRAWAL.fullmatch(clause)
             passive = _WITHDRAWN.fullmatch(clause) if not request else None
@@ -2949,10 +2955,16 @@ def _review_turns(item, folded, legacy, directives, contexts):
                     continue
                 if _advisory_match(tokens, title):
                     excerpt = fragment
-        if excerpt:
+        # The decision itself can be negative. Its repetition is not a
+        # withdrawal, even when its wording matches a cancellation verb.
+        repeated = index > source and folded[index].rstrip(".!") == claim.rstrip(".!")
+        if excerpt and not repeated:
             warning = excerpt
             trace.update(status="review", change_turn=index + 1)
         elif warning and standalone and _same_instruction(claim, folded[index], item):
+            if index + 1 < len(folded) and re.match(
+                    r"^(?:but )?(?:only )?(?:if|when|after|once|unless|provided|except)\b", folded[index + 1], re.I):
+                continue
             warning = None
             trace.update(status="reaffirmed", change_turn=index + 1)
     return warning, trace

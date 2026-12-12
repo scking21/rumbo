@@ -110,6 +110,24 @@ class Corrections(unittest.TestCase):
         result = self.request([i['quote'] for i in items]+['Cancel Lake 2.10 notes.'], items)
         self.assertEqual([r['item_id'] for r in result['pending']], ['b'])
 
+    def test_repeating_a_negative_decision_is_not_a_withdrawal(self):
+        for quote in ("I won't publish the Lake bulletin.", "Do not publish the Lake bulletin.",
+                      "Do not use the Lake bulletin.", CANCEL, "Drop the Lake bulletin."):
+            with self.subTest(quote=quote):
+                report = self.request([quote, quote], [decision(quote=quote, status='commitment')])
+                self.assertEqual(report['trace'], [dict(item_id='bulletin', status='no_named_change', source_turn=1)])
+                self.assertFalse(report['pending'])
+
+    def test_a_separate_question_does_not_hide_a_withdrawal(self):
+        for message in (CANCEL + ' Can you send a receipt?', 'Do not publish the Lake bulletin. Is that clear?'):
+            self.assertTrue(self.request([PUBLISH, message])['pending'])
+        for msg in ('Cancel the Lake bulletin?', 'Do not publish the Lake bulletin?',
+                    'Should I write this? Cancel the Lake bulletin.', 'Can you explain?\\n- Cancel the Lake bulletin.'):
+            self.assertFalse(self.request([PUBLISH, msg])['pending'])
+        self.assertTrue(self.request([PUBLISH, CANCEL, GO, 'Only if Finance agrees.'])['pending'])
+        title = 'Book Dr. Vale.'
+        self.assertFalse(self.request([title, 'Cancel Dr. Vale?'], [decision(quote=title)])['pending'])
+
     def test_mentions_are_selective_and_do_not_decide_anything(self):
         items = [decision('a', 'Publish Lake 2.1 notes.'), decision('b', 'Publish Lake 2.10 notes.')]
         turns = [i['quote'] for i in items] + ['Publish Lake content?', 'Would you cancel Lake 2.1 notes?',
