@@ -53,6 +53,8 @@ To see what could start next, open **Preview dependency changes**. Select the de
 
 To compare dates, start with `impact --schedule-template`, fill in the open tasks’ remaining workdays and run `impact --schedule PATH`. The [forecast example](docs/SCHEDULE.md) shows how two plans with the same number of rounds can finish on different days. Add `--deadline-options` to see which open tasks would have to be accepted to meet a deadline. Add `--timeline` to [compare both plans offline](docs/SCHEDULE.md#open-an-offline-timeline).
 
+If only two tasks can run at a time, add `--slots 2`. The [limited capacity example](docs/CAPACITY.md) shows the proposed finish and whether a different assignment could meet the deadline.
+
 For a budget or schedule, [explain a decision record](docs/PLANNING-MATH.md) to see the remaining time, maximum quantity at a given price, or whether reversing an uncertain price and limit changes the answer. Use [quantity review](docs/PLANNING-MATH.md#check-which-quantity-goes-with-each-price) when each price has its own headcount.
 
 ## Use a real project
@@ -67,8 +69,8 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 
 | Component | Version | What's new |
 | --- | --- | --- |
-| Python engine | **0.3.14** | Find what it would take to meet a deadline and compare timelines offline. |
-| Local Codex plugin | **0.3.33** | Look up decisions by exact title and follow splits and replacements. |
+| Python engine | **0.3.15** | Compare feasible schedules and earliest finish bounds with a limit on simultaneous tasks. |
+| Local Codex plugin | **0.3.34** | See slot assignments and delays in the offline report. |
 | Claude Code plugin | **0.3.58** | Find exact titles and recognize time ranges with attached labels. |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
@@ -100,8 +102,8 @@ The goal remains a free public plugin in the OpenAI ecosystem, using the existin
 ## OpenAI plugin packages
 
 ```sh
-python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.33-local-plugin.zip
-python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.14-source.zip
+python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.34-local-plugin.zip
+python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.15-source.zip
 ```
 
 The local archive includes portable root `plugin.json` and `mcp.json`, a compatibility manifest, workflow skills and a real stdio launcher. The installed server starts unbound. Its owner provisions approved aliases in `PLUGIN_DATA/projects.json`; the agent selects one alias once per process with a unique worker identity. Legacy `RUMBO_PROJECT_ROOT`, `RUMBO_ROLE` and `RUMBO_ACTOR` cannot configure this launcher. See [installed setup and lease limits](docs/INSTALLED-PLUGIN.md). No marketplace entry or installation is performed by packaging.

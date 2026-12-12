@@ -62,6 +62,26 @@ class TimelineBrowserTests(unittest.TestCase):
                 page.locator('.preview .options summary').press('Enter')
                 page.locator('#preview').press('ArrowLeft')
                 self.assertTrue(page.locator('.current').is_visible())
-            self.assertEqual(requests, ['document'])
+            limited = root / 'slots.html'
+            limited.write_bytes(subprocess.check_output([
+                sys.executable, '-m', 'rumbo', '--root', tmp, 'impact', '--schedule', str(spec),
+                '--slots', '2', '--timeline', '--if-accepted', 'review'], timeout=10))
+            page.goto(limited.as_uri())
+            for width in (1440, 320):
+                page.set_viewport_size(dict(width=width, height=960))
+                self.assertEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+                self.assertIn('2 slots', page.locator('.current .limits').inner_text())
+                self.assertIn('out of reach', page.locator('.current .limits').inner_text())
+                self.assertEqual(page.locator('.current .bar.delayed').count(), 1)
+                page.locator('.current summary:has(.delayed)').tap()
+                detail = page.locator('.current details[open] .detail').inner_text()
+                self.assertIn('3 workdays after', detail)
+                self.assertNotIn('of slack', detail)
+                page.locator('.current details[open] summary').press('Enter')
+                page.locator('[for=preview]').tap()
+                self.assertIn('1 day early', page.locator('.preview .metrics').inner_text())
+                self.assertNotIn('out of reach', page.locator('.preview .limits').inner_text())
+                page.locator('#preview').press('ArrowLeft')
+            self.assertEqual(requests, ['document', 'document'])
             self.assertEqual(errors, [])
             browser.close()

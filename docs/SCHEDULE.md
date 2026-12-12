@@ -57,7 +57,7 @@ Use a UTF-8 JSON object up to 128 KiB. All dates use `YYYY-MM-DD` in years 0001 
 
 ## Read the dates and slack
 
-Each task occupies its entire final workday. Its dependents can start on the next workday. Independent tasks run in parallel with no staffing limit. The result is an optimistic forecast under those assumptions. Actual acceptance still requires the owner's decision.
+Each task occupies its entire final workday. Its dependents can start on the next workday. By default independent tasks run in parallel with no staffing limit. Use [`--slots N`](CAPACITY.md) to compare that forecast with a feasible assignment for a smaller team. The result is an optimistic forecast under those assumptions. Actual acceptance still requires the owner's decision.
 
 - `start` echoes the requested project date. Each row in `tasks` has the task's earliest working `start`, inclusive `finish`, and estimated `workdays`. Project `workdays` counts working dates from the requested start through the last finish, including waits for release dates.
 - `slack_workdays` measures how long that task alone could slip without moving the earliest project finish. The calculation works backward from that finish, taking the tightest limit from each task's successors. Tasks may share slack, so adding their values can overstate the time available.
@@ -75,7 +75,7 @@ python3 -m rumbo --root "$demo_root" impact --schedule "$demo_root/schedule.json
 
 The review is the only task in `required_ids`. If it were already accepted, the plan would finish January 15. The earliest finish after assuming **all** open tasks were accepted is January 12. The release still needs two days. A January 11 deadline would be out of reach.
 
-The calculation needs a deadline on or after the requested start. Read `schedule.deadline_options` in the current plan and `scenario.schedule.deadline_options` for any `--if-accepted` preview. In the preview, the required IDs are **additional** assumptions beyond the selected tasks.
+The calculation needs a deadline on or after the requested start and assumes unlimited slots. Run it separately from `--slots`. Read `schedule.deadline_options` in the current plan and `scenario.schedule.deadline_options` for any `--if-accepted` preview. In the preview, the required IDs are **additional** assumptions beyond the selected tasks.
 
 | Status | Meaning |
 | --- | --- |

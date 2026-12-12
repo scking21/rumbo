@@ -83,6 +83,8 @@ def main(argv=None):
                           help='Print a blank JSON estimate sheet for the current project and contract.')
     schedule.add_argument('--schedule', metavar='PATH',
                         help='Read workday estimates from JSON and forecast dates, slack and deadline margin.')
+    impact.add_argument('--slots', type=int, metavar='N',
+                        help='With --schedule, also plan for a maximum of N simultaneous tasks (1–100).')
     impact.add_argument('--deadline-options', action='store_true',
                         help='With --schedule, find the smallest set of open tasks whose hypothetical '
                              'acceptance would meet the deadline, or show a limiting path.')
@@ -155,8 +157,8 @@ def main(argv=None):
                 snapshot=engine.snapshot()
                 if not snapshot['contract_revision']:
                     raise RumboError('NO_CONTRACT', 'The existing ledger has no owner-approved contract')
-                if (args.deadline_options or args.timeline) and args.schedule is None:
-                    raise RumboError('BAD_INPUT', '--deadline-options and --timeline require --schedule PATH')
+                if (args.deadline_options or args.timeline or args.slots is not None) and args.schedule is None:
+                    raise RumboError('BAD_INPUT', '--slots, --deadline-options and --timeline require --schedule PATH')
                 if args.schedule_template:
                     if args.if_accepted:
                         raise RumboError('BAD_INPUT', 'Use --if-accepted with --schedule, not --schedule-template')
@@ -167,11 +169,11 @@ def main(argv=None):
                 if args.schedule is not None:
                     from .schedule import forecast
                     spec = _schedule_input(args.schedule)
-                    result['schedule'] = forecast(snapshot, spec, deadline_options=args.deadline_options)
+                    options = dict(deadline_options=args.deadline_options, slots=args.slots)
+                    result['schedule'] = forecast(snapshot, spec, **options)
                     if 'scenario' in result:
                         scenario = result['scenario']
-                        scenario['schedule'] = forecast(snapshot, spec, assumed_ids=scenario['assumed_ids'],
-                                                        deadline_options=args.deadline_options)
+                        scenario['schedule'] = forecast(snapshot, spec, assumed_ids=scenario['assumed_ids'], **options)
                     if args.timeline:
                         from .timeline import render
                         sys.stdout.buffer.write(render(snapshot, spec, result).encode('utf-8'))
