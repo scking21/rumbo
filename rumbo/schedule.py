@@ -100,15 +100,91 @@ def _deadline_options(tasks, graph, first, releases, durations,
     return result
 
 
-def forecast(state, spec, *, assumed_ids=(), deadline_options=False):
+def _timing(tasks, assumed, first, ready, durations):
+    pending = tasks.keys() - assumed
+    graph = {key: [dep for dep in tasks[key]['dependencies'] if dep in pending]
+             for key in sorted(pending)}
+    order = list(TopologicalSorter(graph).static_order())
+
+    # All indices are inclusive. A predecessor occupies its entire final day.
+    starts, finishes = {}, {}
+    for key in order:
+        after = max((finishes[dep] + 1 for dep in graph[key]), default=first)
+        starts[key] = max(after, ready.get(key, first))
+        finishes[key] = starts[key] + durations[key] - 1
+
+    # Work backward from the earliest feasible finish, taking the tightest
+    # successor constraint at each fork. Tied paths can all be critical.
+    finish = max(finishes.values(), default=None)
+    latest = dict.fromkeys(order, finish)
+    for key in reversed(order):
+        for dep in graph[key]:
+            latest[dep] = min(latest[dep], latest[key] - durations[key])
+    return graph, starts, finishes, latest, finish
+
+
+def _slot_plan(timing, durations, slots, first, original=None):
+    from .capacity import plan, reuse_slots
+
+    graph, starts, _, latest, finish = timing
+    heads = {key: starts[key] - first for key in graph}
+    tails = {key: finish - latest[key] for key in graph}
+    lower, rows = plan(graph, heads, tails, durations, slots)
+    # A fresh heuristic can produce a worse schedule even after removing
+    # work. Also try the original slot assignments if optimality is open.
+    if original and rows and lower < max(end for _, end, _ in rows.values()):
+        _, prior = _slot_plan(original(), durations, slots, first)
+        compact = reuse_slots(graph, heads, durations, prior)
+        if max(v[1] for v in compact.values()) < max(v[1] for v in rows.values()):
+            rows = compact
+    return lower, rows
+
+
+def _capacity(timing, durations, slots, first, deadline, calendar, original):
+    graph, starts, _, _, _ = timing
+    lower, rows = _slot_plan(timing, durations, slots, first, original)
+    length = max((row[1] for row in rows.values()), default=0)
+    if length and first + length - 1 > calendar.last:
+        fail('BAD_INPUT', 'The proposed slot schedule extends beyond 9999-12-31. '
+             'Use earlier dates, shorter estimates or more slots.')
+
+    def last_day(days):
+        return calendar.iso(first + days - 1) if days else None
+
+    result = dict(slots=slots, lower_bound_workdays=lower, lower_bound_finish=last_day(lower),
+                  workdays=length, finish=last_day(length), optimal=lower == length, tasks=[])
+    for key in graph:
+        start, end, lane = rows[key]
+        result['tasks'].append(dict(id=key, slot=lane, start=calendar.iso(first + start),
+                                    finish=last_day(end), workdays=durations[key],
+                                    delay_workdays=first + start - starts[key]))
+    if deadline is not None:
+        available = deadline - first + 1
+        result['deadline_margin_workdays'] = available - length if length else None
+        if not length or length <= available:
+            result['deadline_status'] = 'met'
+        elif lower > available:
+            result['deadline_status'] = 'impossible'
+        else:
+            result['deadline_status'] = 'unresolved'
+    return result
+
+
+def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None):
     """Apply calendar constraints, assuming independent work runs in parallel.
 
     Validate estimates against the original snapshot even when previewing a
-    set of ready tasks as already accepted. A deadline measures margin only.
+    set of ready tasks as already accepted. Calculate a separate feasible
+    assignment when a simultaneous task limit is given.
     """
     if isinstance(spec, dict) and any(not isinstance(key, str) for key in spec):
         fail('BAD_INPUT', 'Schedule fields must be strings')
     fields(spec, {'start', 'workdays'}, {'days_off', 'not_before', 'deadline', 'contract'})
+    if slots is not None:
+        if type(slots) is not int or not 1 <= slots <= 100:
+            fail('BAD_INPUT', 'Use a whole number of simultaneous tasks from 1 through 100 for --slots.')
+        if deadline_options:
+            fail('BAD_INPUT', 'Run --deadline-options separately. It assumes unlimited parallel work.')
     if 'contract' in spec:
         contract = spec['contract']
         fields(contract, {'project_id', 'revision'})
@@ -120,6 +196,7 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False):
                  'and check the estimates against this contract.')
     calendar = _Calendar(spec.get('days_off', []))
     first = calendar.through(_ordinal(spec['start'], 'start') - 1) + 1
+    deadline = None
     if 'deadline' in spec:
         deadline = calendar.through(_ordinal(spec['deadline'], 'deadline'))
     if deadline_options and ('deadline' not in spec or spec['deadline'] < spec['start']):
@@ -142,33 +219,17 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False):
     for key in sorted(assumed):
         if key not in tasks or tasks[key]['status'] == 'blocked':
             fail('BAD_INPUT', f'Choose a ready task instead of {key}')
-    pending = tasks.keys() - assumed
-    graph = {key: [dep for dep in tasks[key]['dependencies'] if dep in pending]
-             for key in sorted(pending)}
-    order = list(TopologicalSorter(graph).static_order())
-
-    # All indices are inclusive. A predecessor occupies its entire final day.
-    starts, finishes = {}, {}
-    for key in order:
-        after = max((finishes[dep] + 1 for dep in graph[key]), default=first)
-        starts[key] = max(after, ready.get(key, first))
-        finishes[key] = starts[key] + durations[key] - 1
-        if finishes[key] > calendar.last:
+    timing = _timing(tasks, assumed, first, ready, durations)
+    graph, starts, finishes, latest, finish = timing
+    for key, end in finishes.items():
+        if end > calendar.last:
             fail('BAD_INPUT', f'{key} would finish after 9999-12-31. '
                  'Use earlier dates or shorten the estimates.')
 
-    # Work backward from the earliest feasible finish, taking the tightest
-    # successor constraint at each fork. Tied paths can all be critical.
-    finish = max(finishes.values(), default=None)
-    latest = dict.fromkeys(order, finish)
-    for key in reversed(order):
-        for dep in graph[key]:
-            latest[dep] = min(latest[dep], latest[key] - durations[key])
-
     result = {
         'start': spec['start'],
-        'finish': calendar.iso(finish) if order else None,
-        'workdays': finish - first + 1 if order else 0,
+        'finish': calendar.iso(finish) if graph else None,
+        'workdays': finish - first + 1 if graph else 0,
         'critical_ids': [key for key in graph if latest[key] == finishes[key]],
         'tasks': [{'id': key, 'start': calendar.iso(starts[key]),
                    'finish': calendar.iso(finishes[key]), 'workdays': durations[key],
@@ -176,8 +237,13 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False):
     }
     if 'deadline' in spec:
         result['deadline'] = spec['deadline']
-        result['deadline_margin_workdays'] = deadline - finish if order else None
+        result['deadline_margin_workdays'] = deadline - finish if graph else None
         if deadline_options:
             result['deadline_options'] = _deadline_options(
                 tasks, graph, first, ready, durations, latest, finish, deadline, calendar)
+    if slots is not None:
+        def original():
+            return _timing(tasks, set(), first, ready, durations)
+        result['capacity'] = _capacity(timing, durations, slots, first, deadline, calendar,
+                                       original if assumed else None)
     return result

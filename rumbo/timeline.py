@@ -20,7 +20,8 @@ def _days(n, unit='day'):
 
 def _metrics(plan):
     finish = plan['finish']
-    pairs = [(_day(finish) if finish else 'No work left', 'Earliest finish', ''),
+    label = 'Planned finish' if 'slots' in plan else 'Earliest finish'
+    pairs = [(_day(finish) if finish else 'No work left', label, ''),
              (_days(plan['workdays'], 'workday'), 'Duration', '')]
     if 'deadline' in plan:
         delta = plan['deadline_margin_workdays']
@@ -28,9 +29,9 @@ def _metrics(plan):
         if delta is None:
             pairs.append(('—', 'Margin', ''))
         elif delta < 0:
-            pairs.append((_days(-delta) + ' late', 'Margin', 'late'))
+            pairs.append((_days(-delta, 'workday') + ' late', 'Margin', 'late'))
         elif delta > 0:
-            pairs.append((_days(delta) + ' early', 'Margin', 'early'))
+            pairs.append((_days(delta, 'workday') + ' early', 'Margin', 'early'))
         else:
             pairs.append(('On time', 'Margin', ''))
     metrics = ''.join(f'<div><dt>{label}</dt><dd class="{kind}">{value}</dd></div>'
@@ -42,15 +43,43 @@ def _ids(keys):
     return ', '.join(f'<code>{escape(key)}</code>' for key in keys)
 
 
+def _view(schedule):
+    if 'capacity' not in schedule:
+        return schedule
+    result = dict(schedule['capacity'], unlimited=schedule['finish'])
+    if 'deadline' in schedule:
+        result['deadline'] = schedule['deadline']
+    return result
+
+
+def _limits(plan):
+    if 'slots' not in plan or not plan['finish']:
+        return ''
+    slots = _days(plan['slots'], 'slot')
+    if plan['optimal']:
+        message = 'This is the earliest finish under these estimates.'
+    else:
+        message = ('The earliest finish lies between ' + _day(plan['lower_bound_finish'])
+                   + ' and ' + _day(plan['finish']) + '.')
+    if plan.get('deadline_status') == 'unresolved':
+        message += ' This plan is late. A different assignment might meet the deadline.'
+    elif plan.get('deadline_status') == 'impossible':
+        message += ' The deadline is out of reach.'
+    return (f'<p class="limits"><strong>{slots}</strong> · {message} '
+            f'With no slot limit, the forecast ends {_day(plan["unlimited"])}.</p>')
+
+
 def _comparison(plan, scenario):
-    future = scenario['schedule']
+    future = _view(scenario['schedule'])
     days = plan['workdays'] - future['workdays']
     if not future['finish']:
         change = 'no work would remain'
     elif not days:
         change = 'the finish would stay ' + _day(future['finish'])
     else:
-        change = f"the plan would finish {_day(future['finish'])}, {_days(days, 'workday')} earlier"
+        direction = 'earlier' if days > 0 else 'later'
+        change = (f"the plan would finish {_day(future['finish'])}, "
+                  f"{_days(abs(days), 'workday')} {direction}")
     return f'<p class="note">If {_ids(scenario["assumed_ids"])} were already accepted, {change}.</p>'
 
 
@@ -105,18 +134,29 @@ def _axis(calendar, first, length):
 
 def _task(row, title, first, length, calendar):
     start = calendar.through(date.fromisoformat(row['start']).toordinal()) - first
-    width, slack = row['workdays'], row['slack_workdays']
-    kind = 'Flexible' if slack else 'Critical'
+    width = row['workdays']
+    dates = f'{_day(row["start"])} – {_day(row["finish"])} · {_days(width, "workday")}'
+    if 'slot' in row:
+        delay = row['delay_workdays']
+        kind = 'Delayed' if delay else 'Scheduled'
+        shift = (_days(delay, 'workday') + ' after the earliest unrestricted start'
+                 if delay else 'Starts as early as in the unrestricted forecast')
+        detail = f'Slot {row["slot"]} · {dates} · {shift}'
+        value = f'<span class="a11y">Slot </span>{row["slot"]}<span class="a11y"> · {shift}</span>'
+    else:
+        slack = row['slack_workdays']
+        kind = 'Flexible' if slack else 'Critical'
+        detail = f"{kind} · {dates} · {_days(slack, 'workday')} of slack"
+        value = f'{slack:,} d<span class="a11y"> of slack, {kind}</span>'
+    space = row.get('slack_workdays', 0)
     style = (f'--start:{_position(start, length)};--width:{_position(width, length)};'
-             f'--space:{_position(slack, length)}')
-    detail = (f'{kind} · {_day(row["start"])} – {_day(row["finish"])} · '
-              f'{_days(width, "workday")} · {_days(slack)} of slack')
-    hatch = '<span class="hatch"></span>' if slack else ''
+             f'--space:{_position(space, length)}')
+    hatch = '<span class="hatch"></span>' if space else ''
     return f'''<details class="row">
 <summary class="grid" title="{detail}">
 <span class="task">{title}</span>
 <span class="track" aria-hidden="true" style="{style}"><span class="bar {kind.lower()}"></span>{hatch}</span>
-<span class="slack">{slack:,} d<span class="a11y"> of slack, {kind}</span></span>
+<span class="slack">{value}</span>
 </summary>
 <p class="detail"><code>{escape(row["id"])}</code> · {detail}</p></details>'''
 
@@ -132,23 +172,34 @@ def _chart(plan, titles, calendar, first, length):
             marker = ' marker'
             style += ';--deadline:' + _position(index, length)
     key = '<span class="deadline">Deadline</span>' if marker else ''
-    rows = sorted(plan['tasks'], key=lambda row: (row['start'], row['slack_workdays'], row['id']))
+    if 'slots' in plan:
+        column = 'Slot'
+        legend = '<span class="scheduled">Earliest start</span><span class="delayed">Delayed start</span>'
+        rows = sorted(plan['tasks'], key=lambda row: (row['slot'], row['start'], row['id']))
+    else:
+        column = 'Slack'
+        legend = ('<span class="critical">Critical</span><span class="flexible">Flexible</span>'
+                  '<span class="hatched">Slack</span>')
+        rows = sorted(plan['tasks'], key=lambda row: (row['start'], row['slack_workdays'], row['id']))
     body = ''.join(_task(row, titles[row['id']], first, length, calendar) for row in rows)
     return f'''<div class="legend-head"><h2>Task timeline</h2>
-<div class="legend"><span class="critical">Critical</span><span class="flexible">Flexible</span><span class="hatched">Slack</span>{key}</div></div>
+<div class="legend">{legend}{key}</div></div>
 <div class="chart{marker}" style="{style}">
-<div class="grid axis" aria-hidden="true"><span>Task</span><div class="ticks">{ticks}</div><span>Slack</span></div>
+<div class="grid axis" aria-hidden="true"><span>Task</span><div class="ticks">{ticks}</div><span>{column}</span></div>
 {body}</div>
 <p class="hint">Open a task for exact dates and duration.</p>'''
 
 
-def _calendar_note(calendar, first, length):
+def _calendar_note(calendar, first, length, slots):
     days = [_day(date.fromordinal(d).isoformat()) for d in calendar.excluded
             if first <= calendar.through(d) < first + length - 1]
     parts = ['Weekdays only']
     if days:
         parts.append((days[0] if len(days) == 1 else _days(len(days))) + ' excluded')
-    parts.append('Independent tasks run in parallel')
+    if slots:
+        parts.append('Each task occupies one slot until it finishes')
+    else:
+        parts.append('Independent tasks run in parallel')
     return '<footer>' + ' · '.join(parts) + '</footer>'
 
 
@@ -160,13 +211,15 @@ def render(state, spec, impact):
               (' · ' + _ids([t['id']]) if counts[t['title']] > 1 else '') for t in state['tasks']}
     calendar = _Calendar(spec.get('days_off', []))
     first = calendar.through(date.fromisoformat(spec['start']).toordinal() - 1) + 1
-    plan = impact['schedule']
+    plan = _view(impact['schedule'])
     length = plan['workdays']
     scenario = impact.get('scenario')
     controls = labels = note = ''
     views = [('current', plan)]
     if scenario:
-        views.append(('preview', scenario['schedule']))
+        preview = _view(scenario['schedule'])
+        length = max(length, preview['workdays'])
+        views.append(('preview', preview))
         controls = '''<input class="a11y" type="radio" name="view" id="current" checked>
 <input class="a11y" type="radio" name="view" id="preview">'''
         labels = '''<div class="choices"><label for="current">Current plan</label><label for="preview">Preview</label></div>'''
@@ -175,7 +228,7 @@ def render(state, spec, impact):
     for name, forecast in views:
         chart = _chart(forecast, titles, calendar, first, length)
         sections.append(f'<section class="{name}" aria-label="{name.capitalize()} forecast">'
-                        + _metrics(forecast) + note + chart + _options(forecast) + '</section>')
+                        + _metrics(forecast) + _limits(forecast) + note + chart + _options(forecast) + '</section>')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -184,7 +237,7 @@ def render(state, spec, impact):
 <body><header><div><strong>Rumbo</strong><span>/</span><code>{project}</code></div>
 <span>Revision {int(state["contract_revision"])} · Read-only</span></header>
 <main>{controls}<div class="heading"><h1>Workday forecast</h1>{labels}</div>
-{''.join(sections)}</main>{_calendar_note(calendar, first, length)}</body></html>
+{''.join(sections)}</main>{_calendar_note(calendar, first, length, plan.get("slots"))}</body></html>
 '''
 
 
@@ -231,7 +284,9 @@ dd{margin:0;font-size:1.52em;font-weight:775;line-height:1.2;letter-spacing:-.03
 .legend span::before{content:"";height:1em;width:2.18em;border-radius:.21em}
 .legend span.deadline::before{width:0;border-left:.14em dashed #c97505;border-radius:0}
 .hint{font-size:.83em;color:var(--muted);margin:.7em 0 0}
-.legend .critical::before,.bar.critical{background:var(--blue)}
+.legend .scheduled::before,.bar.scheduled,.legend .critical::before,.bar.critical{background:var(--blue)}
+.legend .delayed::before,.bar.delayed{background:#237971}
+.limits{font-size:.94em;margin:1em 0 0}
 .legend .flexible::before,.bar.flexible{background:var(--teal)}
 .legend .hatched::before,.hatch{background:var(--hatch);box-shadow:inset 0 0 0 1px #ccdce5}
 .chart{border-top:1px solid var(--rule);font-size:.96em}

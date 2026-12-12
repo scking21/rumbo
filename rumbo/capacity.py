@@ -1,0 +1,149 @@
+"""Workday schedules with a finite number of interchangeable slots.
+
+Use integer workdays from zero and half-open intervals internally. No wall clock,
+external solver, random seed or iteration over the calendar is needed.
+"""
+
+
+def _lower_bound(heads, tails, durations, slots):
+    # A job cannot start before its head, or end less than its tail before
+    # the project finish. For a group sharing those limits, its entire load
+    # must fit in the window between them, across at most 'slots' workers.
+    bound = max((heads[k] + durations[k] + tails[k] for k in heads), default=0)
+    by_tail = sorted(heads, key=tails.get, reverse=True)
+    for start in set(heads.values()):
+        load = 0
+        for k in by_tail:
+            if heads[k] >= start:
+                load += durations[k]
+                bound = max(bound, start + (load + slots - 1) // slots + tails[k])
+
+    # Among the longest m jobs some slot gets at least ceil(m / slots).
+    # Even the lightest such subset has to fit on that one slot.
+    sums = [0]
+    for n, length in enumerate(sorted((durations[k] for k in heads), reverse=True), 1):
+        sums.append(sums[-1] + length)
+        count = (n + slots - 1) // slots
+        bound = max(bound, sums[n] - sums[n - count])
+    return bound
+
+
+def _gap(lanes, earliest, length):
+    """Find the first free interval on any slot, breaking ties by slot."""
+    best = None
+    for lane, intervals in enumerate(lanes):
+        start = earliest
+        for left, right in intervals:
+            if start + length <= left:
+                break
+            start = max(start, right)
+        if start == earliest:
+            return start, lane
+        if best is None or start < best[0]:
+            best = start, lane
+    return best
+
+
+def _list_plan(graph, heads, tails, durations, slots, rule):
+    # Each row is (start, end, one-based slot). Reserving time for a
+    # later task can leave an earlier gap open for independent work.
+    rows = {}
+    lanes = [[] for _ in range(slots)]
+
+    def candidates():
+        for key, deps in graph.items():
+            if key in rows or not all(p in rows for p in deps):
+                continue
+            earliest = max([heads[key]] + [rows[p][1] for p in deps])
+            start, lane = _gap(lanes, earliest, durations[key])
+            yield rule(start, durations[key], tails[key]), key, start, lane
+
+    while len(rows) < len(graph):
+        _, key, start, lane = min(candidates())
+        end = start + durations[key]
+        lanes[lane].append((start, end))
+        lanes[lane].sort()
+        rows[key] = (start, end, lane + 1)
+    return rows
+
+
+def _exact(graph, heads, tails, durations, slots, lower, best):
+    # Enumerate chronological start orders (dependencies first). For each
+    # order start the next task as early as free capacity, predecessors and
+    # that order allow. Slot availability is the slots-th largest
+    # earlier finish (padded with zeroes). Moving earlier jobs forward
+    # cannot increase it. This includes deliberately idle slots.
+    finish = max(row[1] for row in best.values())
+    rows = {}
+    free = [(0, i + 1) for i in range(slots)]
+
+    def visit(previous, last):
+        nonlocal best, finish
+        if len(rows) == len(graph):
+            best, finish = dict(rows), last
+            return
+        available, slot = min(free)
+        for key in graph:
+            if finish == lower:
+                return
+            if key in rows or not all(p in rows for p in graph[key]):
+                continue
+            start = max([available, previous, heads[key]] + [rows[p][1] for p in graph[key]])
+            end = start + durations[key]
+            if end + tails[key] >= finish:
+                continue
+            rows[key] = start, end, slot
+            free[slot - 1] = end, slot
+            visit(start, max(last, end))
+            del rows[key]
+            free[slot - 1] = available, slot
+
+    visit(0, 0)
+    return best
+
+
+def plan(graph, heads, tails, durations, slots):
+    """Return a proved lower bound and one concrete feasible schedule.
+
+    The graph contains unfinished tasks only. Heads are earliest starts
+    without resource limits. Tails count work on the longest remaining
+    dependency path after each task. Durations may include previewed tasks.
+    """
+    if not graph:
+        return 0, {}
+    lower = _lower_bound(heads, tails, durations, slots)
+    best, finish = None, None
+    for rule in (
+        lambda start, size, tail: (start, -size - tail, -tail),
+        lambda start, size, tail: (-size - tail, start, -tail),
+        lambda start, size, tail: (start, -tail, -size),
+        lambda start, size, tail: (start, -size, -tail),
+        lambda start, size, tail: (start, size, -tail),
+    ):
+        rows = _list_plan(graph, heads, tails, durations, slots, rule)
+        end = max(row[1] for row in rows.values())
+        if finish is None or end < finish:
+            best, finish = rows, end
+        if finish == lower:
+            return lower, best
+    if len(graph) <= 8:
+        best = _exact(graph, heads, tails, durations, slots, lower, best)
+        lower = max(row[1] for row in best.values())
+    return lower, best
+
+
+def reuse_slots(graph, heads, durations, original):
+    """Keep each worker's order while pulling surviving tasks forward.
+
+    The original start order respects every remaining dependency. For each
+    remaining task, both its predecessors and the preceding task in its
+    slot finish no later than before. The original start is always feasible.
+    """
+    rows, free = {}, {}
+    for key in sorted(graph, key=lambda k: original[k][0]):
+        lane = original[key][2]
+        after = max((rows[p][1] for p in graph[key]), default=0)
+        start = max(heads[key], after, free.get(lane, 0))
+        free[lane] = start + durations[key]
+        rows[key] = start, free[lane], lane
+    return rows

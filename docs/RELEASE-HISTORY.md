@@ -6,7 +6,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 - [Find a decision by current or former title](TITLE-LOOKUP.md)
 - [Pin the approved delivery surface](DELIVERY-SURFACE.md)
-- [Preview dependencies](IMPACT.md) and [forecast workdays](SCHEDULE.md)
+- [Preview dependencies](IMPACT.md), [forecast workdays](SCHEDULE.md) and [limit concurrent tasks](CAPACITY.md)
 - [Check prices and quantities](PLANNING-MATH.md)
 - [Reviewed handoffs](REVIEWED-HANDOFFS.md)
 - [Local question observation (v2 candidate)](QUESTION-OBSERVATIONS.md)
