@@ -51,9 +51,9 @@ class DriftHookTests(unittest.TestCase):
         with open(FIXTURE, encoding="utf-8") as handle:
             self.write(json.load(handle))
 
-    def pre_write(self, target="plan.md", session="s1"):
+    def pre_write(self, target="plan.md", session="s1", content="x"):
         payload = {"session_id": session, "hook_event_name": "PreToolUse", "tool_name": "Write", "cwd": self.project,
-                   "tool_input": {"file_path": os.path.join(self.project, target), "content": "x"}}
+                   "tool_input": {"file_path": os.path.join(self.project, target), "content": content}}
         return run(["pre-write", "--record", self.record], payload, self.env)
 
     def shown(self, out):
@@ -185,7 +185,8 @@ class DriftHookTests(unittest.TestCase):
             {"id": "I4", "text": "Old draft agenda", "quote": said, "status": "draft"},
             {"id": "I5", "text": "Draft agenda", "quote": said, "status": "draft", "replaces": ["I4"]}]}
         self.write(document)
-        code, out, err = self.pre_write()
+        plan = "Venue: the community center ($900). Draft agenda below."
+        code, out, err = self.pre_write(content=plan)
         self.assertEqual((code, err), (0, ""))
         context = self.shown(out)
         self.assertTrue(context.startswith("rumbo: the user has not decided the items marked NOT DECIDED."), context)
@@ -195,11 +196,11 @@ class DriftHookTests(unittest.TestCase):
         for absent in ("I1", "I3", "I4"):
             self.assertNotIn("NOT DECIDED %s " % absent, context)
         # Shown once while unchanged; nothing left undecided is silent.
-        self.assertEqual(self.pre_write(target="other.md")[1], "")
+        self.assertEqual(self.pre_write(target="other.md", content=plan)[1], "")
         for item in document["items"][1:]:
             item["status"] = "commitment"
         self.write(document)
-        self.assertEqual(self.pre_write(), (0, "", ""))
+        self.assertEqual(self.pre_write(content=plan), (0, "", ""))
 
     def test_pre_write_shows_problems_first_and_caps_the_undecided_items(self):
         self.workshop()
@@ -209,7 +210,9 @@ class DriftHookTests(unittest.TestCase):
         document["items"] += [{"id": "I%d" % n, "text": "Idea %d" % n, "quote": quote, "status": "exploring"}
                               for n in range(10, 20)]
         self.write(document)
-        context = self.shown(self.pre_write()[1])
+        # A write that names every item is shown all of them, up to the cap.
+        named = " ".join(item["id"] for item in document["items"])
+        context = self.shown(self.pre_write(content=named)[1])
         self.assertTrue(context.startswith("rumbo: before this write, the decision record still has open problems."))
         self.assertLess(context.index("CONFLICT C1"), context.index("NOT DECIDED I1 [draft]"))
         self.assertEqual(context.count("NOT DECIDED "), 8)

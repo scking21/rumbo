@@ -73,7 +73,7 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | --- | --- | --- |
 | Python engine | **0.3.21** | Find the [least time to save](docs/COMPRESSION.md) to meet a deadline with all remaining tasks. |
 | Local Codex plugin | **0.3.41** | Keep conflict summaries scoped to the current work record. |
-| Claude Code plugin | **0.3.65** | Keep named conflicts separate when switching between projects with open conflicts. |
+| Claude Code plugin | **0.3.66** | [Hold a write only for the undecided items it names](docs/UPDATE-2026-12-15-typed-words.md); text nobody typed no longer counts as the user's planning or words. |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -152,7 +152,7 @@ Those commands access the revision actually on the remote; verify its branch/ver
 
 In 0.3, missing or unreadable transcripts now trigger the existing bounded Stop provenance warning/block behavior rather than silently skipping verification. Source checks respect `refs` and exclude done/rejected/replaced items. Missing/null refs use active items plus the objective; explicit `[]` uses only the objective. Historical records may need corrected refs. Read [migration details](docs/MIGRATION.md) and the [legacy specification](rumbo/SPEC.md).
 
-Since 0.3.21 the hook that runs before a file write can hold that write once. Claude Code shows it as a `PreToolUse` hook error whose text starts with `rumbo:`. It lists the record's open problems and the items the user has not decided, or, in a planning session with no record, asks the agent to start one; the agent then writes again. A session's writes are held at most three times for the record's lines, and once for a missing record ([details](docs/UPDATE-2026-11-26-write-hold.md)).
+Since 0.3.21 the hook that runs before a file write can hold that write once. Claude Code shows it as a `PreToolUse` hook error whose text starts with `rumbo:`. It lists the record's open problems and the undecided items that the write names, or, in a planning session with no record, asks the agent to start one; the agent then writes again. A session's writes are held at most three times for the record's lines, and once for a missing record ([details](docs/UPDATE-2026-11-26-write-hold.md)).
 
 ## Verify
 
