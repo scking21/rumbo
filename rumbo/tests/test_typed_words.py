@@ -199,6 +199,16 @@ class RelevantHoldTests(unittest.TestCase):
         edits = [{"old_string": "x", "new_string": "freeze 2027-03-12"}]
         self.assertEqual(self.held_ids(self.pre_write({"edits": edits}, tool="MultiEdit")), ["I1"])
 
+    def test_a_large_write_against_many_items_is_read_once(self):
+        # Searching the text again for each item took 14 seconds here, past the hook's 10 second timeout.
+        items = [{"id": "I%d" % n, "text": "Option %d for the venue at $%d on 2027-04-%02d" % (n, n * 7, n % 28 + 1),
+                  "quote": "maybe venue %d" % n, "status": "uncertain"} for n in range(300)]
+        written = ("venue notes $12,345 on 2027-05-01 at 9:30 and June 4 " * 20000)[:1000000] + " I7"
+        start = time.perf_counter()
+        lines = record.undecided_item_lines({"items": items}, written)
+        self.assertLess(time.perf_counter() - start, 3.0)
+        self.assertEqual(lines[0], "NOT DECIDED I7 [uncertain]: Option 7 for the venue at $49 on 2027-04-08")
+
     def test_without_written_text_every_undecided_item_is_listed(self):
         self.assertEqual(self.held_ids(self.pre_write({})), ["I1", "I2", "I3"])
 

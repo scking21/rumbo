@@ -4218,7 +4218,12 @@ PRE_WRITE_NO_RECORD = ("rumbo: this session looks like planning work (times, dat
 # a changelog and a CSV that named nothing of the undecided item, and in real
 # use on worklogs; it stays for the checklists that stated the uncertain
 # release dates as decided.
-ITEM_VALUE = _lazy_pattern(r"\$\s?\d[\d,]*(?:\.\d+)?|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\b")
+ITEM_VALUE = _lazy_pattern(r"\$\s?\d+(?:,\d{3})*(?:\.\d+)?|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\b")
+# A value stands whole: not after a word character, $, colon or hyphen, and not before a
+# word character or a decimal, thousands or minutes part, so $900 is not in $9000 or $900.50.
+VALUE_BEFORE = _lazy_pattern(r"[\w$:-]")
+VALUE_AFTER = _lazy_pattern(r"\w|[.,:]\d")
+ITEM_NAME = _lazy_pattern(r"[\w.-]+")
 ITEM_WORD = _lazy_pattern(r"[a-z0-9]+(?:['-][a-z0-9]+)*")
 ITEM_STOPWORDS = frozenset(
     "the and for are was were with from that this these those into onto than then also only just very not nor "
@@ -4234,20 +4239,27 @@ def _item_bigrams(text):
 
 
 def _item_values(text):
-    values = [match.group(0) for match in ITEM_VALUE.finditer(text)]
-    values += [match.group(0) for match in MONTH_DAY.finditer(text)]
-    return {re.sub(r"\s+", " ", re.sub(r"\$\s+", "$", value)).lower() for value in values}
+    """The amounts, ISO dates, clock times and month-days that stand whole in text, folded for comparison."""
+    text = re.sub(r"\s+", " ", re.sub(r"\$\s+", "$", text))
+    values = set()
+    for pattern in (ITEM_VALUE, MONTH_DAY):
+        for match in pattern.finditer(text):
+            start, end = match.span()
+            if not (start and VALUE_BEFORE.match(text, start - 1)) and not VALUE_AFTER.match(text, end):
+                values.add(match.group(0).lower())
+    return values
 
 
-def _about_item(item, written, written_bigrams):
-    """True when the written text names the item's id, carries one of its values or two of its words in a row."""
-    if re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(item["id"]), written):
-        return True
-    folded = re.sub(r"\s+", " ", re.sub(r"\$\s+", "$", written)).lower()
-    for value in _item_values(item["text"] + "\n" + (item.get("quote") or "")):
-        if re.search(r"(?<![\w$:-])%s(?![\w]|[.,:]\d)" % re.escape(value), folded):
-            return True
-    return bool(_item_bigrams(item["text"]) & written_bigrams)
+def _about_item(item, written):
+    """True when the written text names the item's id, carries one of its values or two of its words in a row.
+
+    written is (names, values, word pairs) of the text, read once for all items: a 1 MB write
+    against 300 items took 14 seconds when each item searched the text again.
+    """
+    names, values, bigrams = written
+    return (item["id"] in names
+            or bool(_item_values(item["text"] + "\n" + (item.get("quote") or "")) & values)
+            or bool(_item_bigrams(item["text"]) & bigrams))
 
 
 def _written_text(tool_input):
@@ -4271,8 +4283,9 @@ def undecided_item_lines(record, written=None):
     replaced = {ref for item in items for ref in item.get("replaces") or []}
     items = [item for item in items if item.get("status") in UNDECIDED_STATUSES and item.get("id") not in replaced]
     if written is not None:
-        written_bigrams = _item_bigrams(written)
-        items = [item for item in items if _about_item(item, written, written_bigrams)]
+        written = ({name.strip(".") for name in ITEM_NAME.findall(written)}, _item_values(written),
+                   _item_bigrams(written))
+        items = [item for item in items if _about_item(item, written)]
     lines = ["NOT DECIDED %s [%s]: %s" % (item["id"], item["status"], item["text"][:200]) for item in items]
     if len(lines) > UNDECIDED_SHOWN:
         lines = lines[:UNDECIDED_SHOWN] + ["... and %d more items not decided" % (len(lines) - UNDECIDED_SHOWN)]
