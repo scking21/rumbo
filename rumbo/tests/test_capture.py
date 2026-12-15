@@ -373,6 +373,8 @@ class CaptureTests(unittest.TestCase):
                 handle.write(json.dumps(entry) + "\n")
         out = self.show("Great.", session="d5", transcript_path=self.transcript)
         self.assertIn('"Yes" (answers: "Should we hire the caterer?', out)
+        listed = self.run_record(["pending"]).stdout
+        self.assertIn('pending [commitment] "Yes" (answers: "Should we hire the caterer?")', listed)
 
     def test_add_starts_the_items_of_a_record_whose_items_are_null(self):
         self.write({"version": self.fixture["version"], "objective": self.fixture["objective"], "items": None})

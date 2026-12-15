@@ -473,13 +473,14 @@ def settle(store, record, R):
     return changed
 
 
-def _line(row, R):
+def _line(row, R, state=False):
     extra = (" (scope: %s)" % row["scope"]) if row.get("scope") else ""
     extra += (" (may change %s)" % ", ".join(row["changes"])) if row.get("changes") else ""
     if row.get("answers"):
         question = row["answers"] if len(row["answers"]) <= 80 else row["answers"][:79] + "\u2026"
         extra += " (answers: %s)" % R._display_json(question)
-    return "%s [%s] %s%s" % (row["id"], row["status"], R._display_json(row["quote"]), extra)
+    head = "%s %s" % (row["id"], row.get("state")) if state else row["id"]
+    return "%s [%s] %s%s" % (head, row.get("status"), R._display_json(row.get("quote")), extra)
 
 
 def show_lines(args, payload, record, R, script):
@@ -692,9 +693,7 @@ def cmd_pending(args, R):
         return 0
     rows = [r for r in store["proposals"] if args.all or r.get("state") == "pending"]
     for r in rows:
-        print("%s %s [%s] %s%s%s" % (r["id"], r.get("state"), r.get("status"), R._display_json(r.get("quote")),
-                                     (" (scope: %s)" % r["scope"]) if r.get("scope") else "",
-                                     (" (may change %s)" % ", ".join(r["changes"])) if r.get("changes") else ""))
+        print(_line(r, R, state=True))
     if not rows:
         print("No pending proposals.")
     return 0
