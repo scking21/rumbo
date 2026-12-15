@@ -47,5 +47,10 @@ The prompt hook takes about 7 ms more with capture: a median of 85 ms against 78
 ## Limits
 
 - The cues are lexical. A decision phrased without one is missed. The held-out misses include "slip 2.4.0 to the 22nd" and "set VERSION to 2.3.2 and run the build".
+- Some idioms and some text the user did not write still get through. "Never mind." or "Stop it!" can be proposed as a rejection, and "ok" or "Hmm" after an either/or question as its answer. Text in an unclosed block such as an IDE selection, a line pasted inside quotation marks, and a skill's own text pasted into a prompt can be proposed too. Dismiss them; nothing blocks.
 - A proposal is a suggestion: the agent checks the suggested status and writes the item's text in its own words.
 - The Codex adapter bundles only `record.py`. There, `add`, `pending` and `dismiss` exit with `CAPTURE_UNAVAILABLE`, and `show` proposes nothing until `capture.py` is bundled beside it.
+
+## Also in this version
+
+A write now names an undecided item by an id joined to other text, as in `I9-I10` or `item_I9`. In 0.3.66 only an id standing alone did, so such a write was not held.

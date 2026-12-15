@@ -281,6 +281,54 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(self.store()["proposals"][0]["state"], "recorded:I1")
         self.assertEqual(self.run_record(["pending"]).stdout.strip(), "No pending proposals.")
 
+    def test_a_transcript_that_is_not_a_file_is_not_read(self):
+        if not os.path.exists("/dev/zero"):
+            self.skipTest("no /dev/zero here")
+        self.write(self.fixture)
+        out = self.run_record(["show"], {"session_id": "s1", "prompt": MESSAGE, "transcript_path": "/dev/zero"})
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn(PROPOSED, out.stdout)
+
+    def test_a_proposal_settled_without_a_record_keeps_no_words(self):
+        self.write(self.fixture)
+        self.show(MESSAGE)
+        store = self.store()
+        old = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=15)).isoformat()
+        store["proposals"].append({"id": "P98", "quote": "Keep the budget under $5,000 from now on.", "kind": "rule",
+                                   "status": "commitment", "scope": "from now on", "values": ["$5,000"],
+                                   "answers": "Which budget cap?", "session": "x", "at": old.replace("+00:00", "Z"),
+                                   "state": "pending"})
+        with open(os.path.join(self.dir, "pending.json"), "w", encoding="utf-8") as handle:
+            json.dump(store, handle)
+        self.assertNotIn("P98", self.run_record(["pending"]).stdout)
+        first = next(row["id"] for row in self.store()["proposals"] if row["state"] == "pending")
+        self.assertEqual(self.run_record(["dismiss", first]).returncode, 0)
+        settled = {row["id"]: row for row in self.store()["proposals"]}
+        self.assertEqual((settled["P98"]["state"], settled[first]["state"]), ("lapsed", "dismissed"))
+        for row in (settled["P98"], settled[first]):
+            self.assertIsNone(row["quote"])
+            self.assertFalse({"scope", "values", "answers"} & set(row), row)
+        with open(os.path.join(self.dir, "pending.json"), encoding="utf-8") as handle:
+            self.assertNotIn("budget", handle.read())
+
+    def test_add_writes_through_a_linked_record_and_keeps_its_mode(self):
+        real = os.path.join(self.tmp.name, "kept-record.json")
+        self.write(self.fixture, real)
+        os.chmod(real, 0o644)
+        os.symlink(real, self.record)
+        said = "We'll take the community center for this workshop only."
+        out = self.run_record(["add", "--quote", "-", "--text", "Community center", "--status", "commitment"],
+                              stdin=said + "\n")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertTrue(os.path.islink(self.record))
+        self.assertEqual(os.stat(real).st_mode & 0o777, 0o644)
+        with open(real, encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle)["items"][-1]["quote"], said)
+        out = self.run_record(["add", "--quote", "-", "--text", "x", "--status", "commitment", "--id", "a b/../c"],
+                              stdin="yes\n")
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("RECORD_BAD_ID", out.stdout)
+
     def test_without_capture_beside_it_the_runtime_says_so(self):
         alone = os.path.join(self.tmp.name, "alone")
         os.makedirs(alone)

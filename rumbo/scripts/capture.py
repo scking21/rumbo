@@ -18,10 +18,12 @@ import hashlib
 import json
 import os
 import re
+import stat
 import sys
 
 PENDING_NAME = "pending.json"
 MAX_PER_PROMPT = 2
+ITEM_ID = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,31}")
 MAX_DIALOG = 12
 SHOWN = 3
 MAX_STORE = 40
@@ -268,6 +270,8 @@ def asked_from(text):
 def tail_entries(transcript_path):
     """Parsed transcript entries from the last TAIL_BYTES (the first, possibly cut, line is skipped)."""
     try:
+        if not stat.S_ISREG(os.stat(transcript_path).st_mode):
+            return []
         with open(transcript_path, "rb") as handle:
             handle.seek(0, os.SEEK_END)
             size = handle.tell()
@@ -395,6 +399,13 @@ def _now():
     return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
 
 
+def forget(row, state):
+    """A proposal settled without being recorded keeps no words, the user's or the agent's question."""
+    row.update(state=state, quote=None)
+    for field in ("scope", "values", "answers"):
+        row.pop(field, None)
+
+
 def lapse(store, R, now=None):
     """Pending proposals older than LAPSE_DAYS lapse and lose their words; the store stays bounded.
 
@@ -409,7 +420,7 @@ def lapse(store, R, now=None):
         except (KeyError, ValueError, AttributeError):
             continue
         if (now - at).days >= LAPSE_DAYS:
-            row.update(state="lapsed", quote=None)
+            forget(row, "lapsed")
             changed = True
     extra = len(store["proposals"]) - MAX_STORE
     if extra > 0:
@@ -570,14 +581,16 @@ def append_item(record_path, build, R):
     faults = R.validate_record(R._decode_record(text.encode("utf-8")))
     if faults:
         return None, (1, "\n".join(faults[:5]))
-    fd, temp = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(record_path)), prefix=".record-")
+    target = os.path.realpath(record_path)
+    fd, temp = tempfile.mkstemp(dir=os.path.dirname(target), prefix=".record-")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             handle.write(text)
+        os.chmod(temp, stat.S_IMODE(os.stat(target).st_mode))
         if hashlib.sha256(R._read_record_bytes(record_path)).hexdigest() != digest:
             os.unlink(temp)
             return None, (2, "RECORD_CHANGED: the record changed while adding; run the command again")
-        os.replace(temp, record_path)
+        os.replace(temp, target)
     except OSError as error:
         try:
             os.unlink(temp)
@@ -612,6 +625,9 @@ def cmd_add(args, R):
     if status not in R.STATUSES:
         print("RECORD_BAD_STATUS: pass --status, one of %s" % ", ".join(R.STATUSES))
         return 1
+    if args.id and not ITEM_ID.fullmatch(args.id):
+        print("RECORD_BAD_ID: --id is a letter, then up to 31 letters, digits, '.', '_' or '-'")
+        return 1
 
     def build(record):
         items = record.get("items") or []
@@ -620,7 +636,7 @@ def cmd_add(args, R):
         if args.scope or scope:
             item["scope"] = args.scope or scope
         if args.replaces:
-            item["replaces"] = [part.strip() for part in args.replaces.split(",") if part.strip()]
+            item["replaces"] = list(dict.fromkeys(part.strip() for part in args.replaces.split(",") if part.strip()))
         return item
 
     item, problem = append_item(args.record, build, R)
@@ -649,7 +665,11 @@ def cmd_pending(args, R):
     except (OSError, ValueError):
         print("PENDING_UNREADABLE", file=sys.stderr)
         return 2
-    lapse(store, R)
+    if lapse(store, R):
+        try:
+            save_store(args.record, store)
+        except OSError:
+            pass  # a read-only store still lists; the next show saves the lapse
     if args.stats:
         from collections import Counter
         states = Counter((r.get("state") or "").split(":")[0] for r in store["proposals"])
@@ -680,7 +700,7 @@ def cmd_dismiss(args, R):
             missing.append(pid)
             continue
         store["dismissed"].append(fingerprint(row["quote"], R))
-        row.update(state="dismissed", quote=None)
+        forget(row, "dismissed")
     save_store(args.record, store)
     if missing:
         print("PROPOSAL_NOT_PENDING: %s" % ", ".join(missing))

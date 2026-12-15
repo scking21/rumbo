@@ -4242,6 +4242,16 @@ def _item_bigrams(text):
     return {first + " " + second for first, second in zip(words, words[1:])}
 
 
+def _item_names(text):
+    """The words of a write that may be item ids, whole and split at - and _, so I9-I10 and item_I9 name I9."""
+    names = set()
+    for name in ITEM_NAME.findall(text):
+        name = name.strip(".")
+        names.add(name)
+        names.update(re.split(r"[-_]", name))
+    return names
+
+
 def _item_values(text):
     """The amounts, ISO dates, clock times and month-days that stand whole in text, folded for comparison."""
     text = re.sub(r"\s+", " ", re.sub(r"\$\s+", "$", text))
@@ -4302,7 +4312,7 @@ def undecided_item_lines(record, written=None, limit=UNDECIDED_SHOWN):
     replaced = {ref for item in items for ref in item.get("replaces") or []}
     items = [item for item in items if item.get("status") in UNDECIDED_STATUSES and item.get("id") not in replaced]
     if written is not None:
-        written = ({name.strip(".") for name in ITEM_NAME.findall(written)}, _item_values(written),
+        written = (_item_names(written), _item_values(written),
                    _item_bigrams(written))
         items = [item for item in items if _about_item(item, written)]
     lines = ["NOT DECIDED %s [%s]: %s" % (item["id"], item["status"], item["text"][:200]) for item in items]
