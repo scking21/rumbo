@@ -1,0 +1,720 @@
+"""Capture: lift decision-bearing sentences out of the user's typed prompt as proposals.
+
+A proposal holds one exact sentence of the user's message, checked with the Stop gate's own
+matcher (record._fold and record._quote_in over record._message_text of the prompt), so an
+item recorded from it passes quote verification. The hook only suggests a status, scope and
+the item a correction may change; the agent supplies the meaning when it records one with
+`record.py add --from P<n> --text ...`. Unrecorded proposals lapse. Nothing here blocks.
+
+Store: pending.json beside record.json (the record's directory already holds the user's
+words and verified-quotes.json).
+{"version": 1, "next": 13, "proposals": [Proposal], "dismissed": [fingerprint]}
+Proposal: {"id", "quote", "kind", "status", "scope"?, "changes"?: [item id], "values"?: [str],
+           "session": sha256(session_id)[:12], "at": ISO-8601 UTC, "state": "pending" |
+           "recorded:<item id>" | "dismissed" | "lapsed"}
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import stat
+import sys
+
+PENDING_NAME = "pending.json"
+MAX_PER_PROMPT = 2
+ITEM_ID = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,31}")
+MAX_DIALOG = 12
+SHOWN = 3
+MAX_STORE = 40
+MAX_DISMISSED = 200
+LAPSE_DAYS = 14
+READ_LIMIT = 8000
+
+# Text the app writes into a prompt, not the user.
+HOST_TEXT = ("[Request interrupted by user", "I hit my usage limit while you were working",
+             "Something went wrong while you were working", "The dev server failed to start",
+             "Please continue from where you left off")
+# Pasted text is usually another agent's or a vendor's words; a channel wake is machine text.
+DROPPED_BLOCK = re.compile(r"<(pasted_content|wake)\b[^<>]*>.*?</\1>", re.S)
+ARGS_TAG = re.compile(r"</?command-args>")
+REPLY_QUOTE = re.compile(r"^\s*(?:>|<!--\s*reply\b)")
+FENCE = re.compile(r"^\s*```")
+SENTENCE_BREAK = re.compile(r"(?<=[.!?;])\s+(?=\S)")
+
+MONEY = re.compile(r"[$€£]\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m|million|thousand)?\b", re.I)
+CLOCK = re.compile(r"\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b|\b\d{1,2}:\d{2}\b|\b(?:noon|midnight)\b", re.I)
+DATE = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\b"
+                  r"|\b\d{4}-\d{2}-\d{2}\b|\b(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|"
+                  r"sunday)\b|\btomorrow\b|\btonight\b|\bnext week\b|\bend of (?:today|the day|the week)\b", re.I)
+
+# (kind, suggested status, pattern), in priority order: the first that matches names the sentence.
+_CUES = [
+    ("defer", "deferred", r"\b(?:not (?:yet|now)|(?:not|don'?t|do not)\b[^.?!]{0,40}\byet\b|hold off|wait (?:for|until|on)|postpone|park (?:it|that|this)|"
+                          r"later,? not now|note it for later|not for (?:now|this release))\b"),
+    ("reject", "rejected", r"^(?:no[,.!]?\s+)?(?:please\s+)?(?:don'?t|dont|do not|never|stop|kill|drop|scratch|scrap|"
+                           r"skip|cancel|rule out|forget)\b(?! (?:being|asking))"
+                           r"|\b(?:ruled? out|won'?t do|no longer want|off the table|leave it as|just leave it|we'?re skipping|"
+                           r"reverse (?:it|that|everything))\b|^no [\w-]+(?: [\w-]+)? (?:this|for|at|on)\b"),
+    ("rule", "commitment", r"\b(?:from now on|going forward|always|every time|each time|whenever|by default|"
+                           r"(?:is|are) forbidden|(?:is|are) not allowed|not allowed to|"
+                           r"this goes for|any work i do|remember (?:this|that|to)|keep (?:\w+ ){0,2}(?:updated|current)|"
+                           r"make sure|ensure|i mainly care|you need to|needs? to be|is fine to|are fine to|"
+                           r"(?:is|are) separate|only bring me|not (?:my|our) \w+|(?:is|are) supposed to|should (?:be|always|never|use|stay)|"
+                           r"(?:a |the )?(?:global |standing )?rule (?:to|that)|as a rule|"
+                           # exact-copy and keep-working constraints, requirements and thresholds
+                           r"exactly as|save (?:it |this |these |them )?exactly|verbatim|word for word|"
+                           r"keep [\w`'-]+(?: [\w`'-]+){0,3} (?:working|unchanged|as an alias)|should also|"
+                           r"if (?:we|it|they|you) (?:hit|reach|go over|exceed|pass))\b"),
+    ("correct", "commitment", r"\b(?:actually|instead|rather than|after all|change (?:it|that|this|the \w+) to|"
+                              r"make it|switch (?:\w+ ){0,3}(?:to|back)|move (?:it|that|the [\w-]+(?: [\w-]+)?) to|i meant|i want \w+ (?:hours|days|minutes)|not \w+ but|, not\b|"
+                              r"round to|(?:is|are) back on|back on the table|change of plan)\b"),
+    ("try", "authorized", r"^(?:let'?s|we'?ll|please)?\s*(?:try|compare|test out|explore|experiment)\b|\blet'?s try\b"
+                          r"|\b(?:you can|you may|feel free to|go ahead and)\b"),
+    ("prefer", "preference", r"\b(?:i(?:'d| would)? (?:like|love|prefer)|i'?m leaning|i'?d rather|we'?d rather|"
+                             r"i want to|i don'?t want|i was thinking|(?:my partner|my wife|my husband|the board|our board|they) wants?)\b"),
+    ("uncertain", "uncertain", r"\b(?:not sure|undecided|haven'?t decided|i'?ll think about it|tentative(?:ly)?|pencil (?:it |that |this )?in)\b"),
+    # A bare request to the agent ("add a README", "fix it") is work, not a choice. A decision is
+    # an assent, a first-person "let's / we'll", a choice or keep/leave verb, or an outward step.
+    ("adopt", "commitment", r"^(?:(?:yes|yep|yeah|ok(?:ay)?|sure|fine|agreed|approved|confirmed?|done|correct)\b"
+                            r"[,.!]*\s*)(?:let'?s |we'?ll |we will |i'?ll |please |just )?"
+                            r"(?:go with|go ahead|do it|take it|use|pick|choose|book|keep|leave|add|include|start with|stack on|stick with|"
+                            r"publish|post|send|land|merge|ship|tag|apply|approve|confirm|set it to|"
+                            r"(?:fix|correct|land|merge|publish|post|send|start|apply) (?:it|them|both|all))\b"
+                            r"|^(?:let'?s|we'?ll|we will|i'?ll|i will|we'?re going to)\s+(?:just\s+)?"
+                            r"(?:go with|go ahead|do it|take it|use|pick|choose|book|keep|leave|add|include|start with|stack on|"
+                            r"stick with|publish|post|send|land|merge|ship|tag|apply|approve|confirm|drop|skip|move|hold)\b"
+                            r"|^(?:please\s+|just\s+)?(?:go with|go ahead|do it|take it|use|pick|choose|book|keep|leave|start with|"
+                            r"stack on|stick with|settle on|opt for|approve|confirm|"
+                            r"(?:publish|post|send|land|merge|ship|tag) (?:it|them|both|all))\b"
+                            r"|^(?:yes|yep|yeah|approved|agreed|confirmed)\b"
+                            r"|\b(?:we'?ve decided|decided to|we'?re going with|we'?re keeping|(?:we should|let'?s|we'?ll|i'?ll) go with)\b"),
+]
+CUES = [(kind, status, re.compile(pattern, re.I)) for kind, status, pattern in _CUES]
+CONSTRAINT = re.compile(r"\b(?:budget|must|has to|have to|cap|no more than|at most|deadline|by end|by \w+day|only|"
+                        r"exactly|defaults? to|round|no exceptions|limit|firm|can'?t|cannot|go over|stays?)\b", re.I)
+# A dated instruction ("check next wednesday at 9am") commits to a time even without a constraint word.
+DATED_ORDER = re.compile(r"^(?:please\s+)?(?:check|call|email|send|ship|publish|release|start|finish|meet|book|remind me|"
+                         r"follow up|review|tag|launch)\b", re.I)
+GOAL = re.compile(r"^(?:(?:the |my |our )?(?:goal|objective)(?: for (?:today|this session|this week))?\s*(?::|is)|"
+                  r"success is)\b", re.I)
+QUESTION = re.compile(r"\?\s*$|^(?:what|how|why|who|whose)\b|^(?:where|when|which)\s+(?:is|are|do|does|did|can|"
+                      r"should|will|would)\b|^(?:is|are|do|does|did|can|could|would|should|will|has|have)\s+"
+                      r"(?:i|you|we|they|it|he|she|this|that|there|the|my|our)\b", re.I)
+# The agent's question offers the user a choice (not a request to act, like "can you click Sign in?").
+CHOICE_QUESTION = re.compile(r"\b(?:which|or|prefer|should (?:we|i|it|the|this)|do you want|would you like|"
+                             r"what (?:should|would)|go with|keep)\b", re.I)
+ACTION_REQUEST = re.compile(r"^(?:can|could|would|will) you\b|\b(?:can|could) you (?:click|sign|log|open|check|run|"
+                            r"send|approve|re-?verify|finish)\b", re.I)
+CONTINUE = re.compile(r"^(?:(?:no|ok(?:ay)?|yes)[,.!]?\s+)?(?:please\s+)?(?:continue|keep going|go on|try again|"
+                      r"finish it|resume|carry on|thanks?|thank you|that'?s it)\b", re.I)
+COMPLAINT = re.compile(r"^(?:you (?:assumed|are|were|did|didn'?t|have|hallucinat|ignored|failed|drifted|need to do a "
+                       r"better)|stop being|why)\b", re.I)
+SCOPE = re.compile(r"\b(?:for (?:this|the) [\w -]{2,30}? only|for (?:this|the) (?:workshop|project|release|session|"
+                   r"week|trip|event)|from now on|going forward|for now|this goes for any work i do|for any work i do|"
+                   r"in this project|this time|today)\b", re.I)
+
+
+def _values(sentence):
+    found = []
+    for pattern in (MONEY, DATE, CLOCK):
+        found.extend(m.group(0) for m in pattern.finditer(sentence))
+    return found[:4]
+
+
+def classify(sentence):
+    """(kind, status) for one sentence of the user's own text, or None."""
+    s = sentence.strip()
+    if len(s) < 3 or QUESTION.search(s) or CONTINUE.match(s) or COMPLAINT.match(s):
+        return None
+    if GOAL.search(s):
+        return "goal", "commitment"
+    for kind, status, pattern in CUES:
+        if pattern.search(s):
+            return kind, status
+    if _values(s) and (CONSTRAINT.search(s) or DATED_ORDER.match(s)
+                       or re.match(r"^(?:fine|ok(?:ay)?|right|yes|sure)\b", s, re.I)):
+        return "constraint", "commitment"
+    if len(s.split()) <= 4 and re.search(r"\bonly\b", s, re.I):
+        return "constraint", "commitment"
+    return None
+
+
+def typed_sentences(prompt, R):
+    """Sentences of the user's typed words in a prompt hook's text, in order."""
+    if not isinstance(prompt, str) or prompt.lstrip().startswith(HOST_TEXT):
+        return []
+    text = R._typed_text(prompt[:READ_LIMIT * 2])[:READ_LIMIT]
+    text = ARGS_TAG.sub(" ", DROPPED_BLOCK.sub("\n", text))
+    out, fenced = [], False
+    for line in text.splitlines():
+        if FENCE.match(line):
+            fenced = not fenced
+            continue
+        if fenced or REPLY_QUOTE.match(line) or not line.strip():
+            continue
+        out.extend(part.strip() for part in SENTENCE_BREAK.split(line.strip()) if part.strip())
+    return out
+
+
+def answer_fingerprint(quote, question, R):
+    """An answer counts with its question: the same word to two questions is two decisions."""
+    return fingerprint("%s\n%s" % (question[:160], quote), R) if question else fingerprint(quote, R)
+
+
+def fingerprint(quote, R):
+    return hashlib.sha256(R._fold(quote).casefold().encode("utf-8")).hexdigest()[:16]
+
+
+def _in_force(record):
+    items = record.get("items") or []
+    replaced = {ref for item in items for ref in item.get("replaces") or []}
+    return [item for item in items if item["id"] not in replaced and item["status"] not in ("done", "rejected")]
+
+
+def _changes(sentence, record, R):
+    """Ids of in-force items this sentence may withdraw or correct, read the way `corrections` reads a turn."""
+    items = _in_force(record)
+    hits = []
+    for tokens, _actor, _fragment in R._withdrawals(sentence):
+        for item in items:
+            if R._advisory_match(tokens, R._subject(R._advisory_words(item["text"]))):
+                hits.append(item["id"])
+    if not hits:
+        for _index, target, _restores, _excerpt in R._named_corrections([sentence], tokenize=R._advisory_names):
+            for item in items:
+                words = (R._advisory_names(item["text"]) | R._advisory_names(item["quote"])
+                         | R._advisory_names(item.get("scope") or ""))
+                if target and target <= words:
+                    hits.append(item["id"])
+    if not hits:
+        ranked, _origins = R._lookup_rank(items, {}, sentence)
+        terms = R._lookup_terms(sentence)
+        for item in ranked[:1]:
+            shared = terms & R._lookup_terms(item["text"] + " " + item["quote"])
+            if len(shared) >= 2:
+                hits.append(item["id"])
+    return list(dict.fromkeys(hits))[:3]
+
+
+ANSWER_WORDS = 12
+
+
+def candidates(prompt, record, R, dismissed=(), asked=None):
+    """Proposal dicts (without id, session, at, state) for one prompt, at most MAX_PER_PROMPT.
+
+    asked: the question the agent's last message ended on, if any; a short reply that is not
+    itself a question then answers it, and an answer to the agent's question is the user's choice.
+    """
+    message = R._fold(R._message_text(prompt))
+    held = [R._fold(item.get("quote") or "") for item in record.get("items") or []]
+    held.append(R._fold((record.get("objective") or {}).get("quote") or ""))
+    held = [quote for quote in held if quote]
+    rank = {kind: n for n, (kind, _status, _pattern) in enumerate(CUES)}
+    rank["goal"] = -1
+    found = []
+    sentences = typed_sentences(prompt, R)
+    reply = " ".join(sentences)
+    if asked and CHOICE_QUESTION.search(asked) and not ACTION_REQUEST.search(asked) \
+            and sentences and len(reply.split()) <= ANSWER_WORDS and not any(
+            QUESTION.search(x) or CONTINUE.match(x) or COMPLAINT.match(x) for x in sentences) \
+            and not any(classify(x) for x in sentences):
+        quote = R._fold(reply) if len(sentences) > 1 else R._fold(sentences[0])
+        if R._quote_in(quote, message) and answer_fingerprint(quote, asked, R) not in dismissed and not any(
+                R._quote_in(old, quote, ignore_negation=True) for old in held):
+            return [dict(quote=reply if len(sentences) > 1 else sentences[0], kind="answer", status="commitment",
+                         answers=asked[:160])]
+    for sentence in sentences:
+        if len(sentence) > 400:
+            continue
+        kind_status = classify(sentence)
+        if not kind_status:
+            continue
+        quote = R._fold(sentence)
+        # The quote must be found exactly as the Stop gate will look for it.
+        if not R._quote_in(quote, message):
+            continue
+        # A sentence the record already quotes is held, unless one negates the other: that reverses
+        # the decision. A short quote ("Yes") inside a longer sentence says too little to hold it.
+        if any(R._quote_in(quote, old) or (len(old.split()) >= 3 and R._quote_in(old, quote)) for old in held):
+            continue
+        if fingerprint(sentence, R) in dismissed:
+            continue
+        kind, status = kind_status
+        row = dict(quote=sentence, kind=kind, status=status)
+        scope = SCOPE.search(sentence)
+        if scope:
+            row["scope"] = scope.group(0)
+        if kind in ("reject", "correct", "defer", "rule"):
+            changes = _changes(sentence, record, R)
+            if changes:
+                row["changes"] = changes
+        values = _values(sentence)
+        if values:
+            row["values"] = values
+        found.append(row)
+    found.sort(key=lambda row: rank.get(row["kind"], len(rank)))
+    return found[:MAX_PER_PROMPT]
+
+
+TAIL_BYTES = 256 * 1024
+
+
+def asked_from(text):
+    """The last question line of an assistant message, or None."""
+    if not isinstance(text, str):
+        return None
+    for line in reversed(text.strip().splitlines()):
+        line = line.strip().strip("*_ ")
+        if line.endswith("?") and len(line.split()) >= 3:
+            return line[-200:]
+    return None
+
+
+def tail_entries(transcript_path):
+    """Parsed transcript entries from the last TAIL_BYTES (the first, possibly cut, line is skipped)."""
+    try:
+        if not stat.S_ISREG(os.stat(transcript_path).st_mode):
+            return []
+        with open(transcript_path, "rb") as handle:
+            handle.seek(0, os.SEEK_END)
+            size = handle.tell()
+            handle.seek(max(0, size - TAIL_BYTES))
+            tail = handle.read().decode("utf-8", "replace")
+    except (OSError, TypeError, ValueError):
+        return []
+    lines = tail.splitlines()[1 if size > TAIL_BYTES else 0:]
+    entries = []
+    for line in lines:
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(entry, dict):
+            entries.append(entry)
+    return entries
+
+
+def _texts(entry):
+    message = entry.get("message")
+    content = message.get("content") if isinstance(message, dict) else None
+    return [b.get("text") for b in content if isinstance(b, dict) and b.get("type") == "text"
+            and isinstance(b.get("text"), str)] if isinstance(content, list) else []
+
+
+def last_assistant_text(entries):
+    for entry in reversed(entries):
+        if entry.get("type") == "assistant":
+            texts = _texts(entry)
+            if texts:
+                return texts[-1]
+    return None
+
+
+def dialog_answers(entries, R, prompt=None):
+    """(question, answer) for each question-dialog answer since the user's last typed prompt.
+
+    The prompt being submitted may already be the transcript's last typed entry; answers before it count."""
+    asked, questions, found, before, last_typed = set(), {}, [], [], None
+    for entry in entries:
+        message = entry.get("message") if isinstance(entry.get("message"), dict) else {}
+        content = message.get("content")
+        if entry.get("type") == "assistant" and isinstance(content, list):
+            for block in content:
+                if isinstance(block, dict) and block.get("type") == "tool_use" and block.get("name") == "AskUserQuestion":
+                    asked.add(block.get("id"))
+                    items = (block.get("input") or {}).get("questions") or []
+                    questions[block.get("id")] = [q.get("question") for q in items if isinstance(q, dict)]
+            continue
+        if entry.get("type") != "user" or R._not_the_users(entry):
+            continue
+        if "toolUseResult" not in entry:
+            text = R._message_text(content)
+            if text:
+                before, found, last_typed = found, [], text
+            continue
+        words = R._dialog_words(entry, content, asked)
+        result = entry.get("toolUseResult")
+        mapping = result.get("answers") if isinstance(result, dict) and isinstance(result.get("answers"), dict) else {}
+        ids = [b.get("tool_use_id") for b in content if isinstance(b, dict) and b.get("type") == "tool_result"] \
+            if isinstance(content, list) else []
+        default = next((q for i in ids for q in questions.get(i, []) if q), None)
+        for word in words:
+            question = next((q for q, a in mapping.items() if a == word or (isinstance(a, list) and word in a)), default)
+            found.append((question, word))
+    if not found and isinstance(prompt, str) and last_typed is not None and R._fold(last_typed) == R._fold(prompt):
+        return before
+    return found
+
+
+def dialog_candidates(answers, record, R, known=()):
+    """Proposals for question-dialog answers: an option the user picked is their choice, quoted exactly."""
+    held = [R._fold(item.get("quote") or "") for item in record.get("items") or []]
+    out = []
+    for question, word in answers:
+        word = word.strip()
+        if not word or QUESTION.search(word) or CONTINUE.match(word) or answer_fingerprint(word, question, R) in known:
+            continue
+        if len(word.split()) > ANSWER_WORDS and not classify(word):
+            continue
+        # A short pick ("Yes") says too little to match a recorded item; its question tells them apart.
+        if len(word.split()) >= 3 and any(R._fold(word) == old for old in held):
+            continue
+        row = dict(quote=word, kind="dialog", status="commitment")
+        if question:
+            row["answers"] = question[:160]
+        out.append(row)
+    return out[:MAX_DIALOG]
+
+
+# ---------------------------------------------------------------- store
+
+
+def pending_path(record_path):
+    return os.path.join(os.path.dirname(os.path.abspath(record_path)), PENDING_NAME)
+
+
+def load_store(record_path, R):
+    path = pending_path(record_path)
+    if not os.path.lexists(path):
+        return {"version": 1, "next": 1, "proposals": [], "dismissed": []}
+    with open(path, encoding="utf-8") as handle:
+        store = R._loads(handle.read())
+    if not isinstance(store, dict) or not isinstance(store.get("proposals"), list):
+        raise ValueError("PENDING_UNREADABLE")
+    store.setdefault("dismissed", [])
+    store.setdefault("next", 1 + len(store["proposals"]))
+    return store
+
+
+def save_store(record_path, store):
+    import tempfile
+    path = pending_path(record_path)
+    fd, temp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".pending-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(store, handle, indent=1, ensure_ascii=False)
+        os.replace(temp, path)
+    except OSError:
+        os.unlink(temp)
+        raise
+
+
+def _now():
+    return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+
+
+def forget(row, state):
+    """A proposal settled without being recorded keeps no words, the user's or the agent's question."""
+    row.update(state=state, quote=None)
+    for field in ("scope", "values", "answers"):
+        row.pop(field, None)
+
+
+def lapse(store, R, now=None):
+    """Pending proposals older than LAPSE_DAYS lapse and lose their words; the store stays bounded.
+
+    Returns True when the store changed and needs saving."""
+    now = now or _now()
+    changed = False
+    for row in store["proposals"]:
+        if row.get("state") != "pending":
+            continue
+        try:
+            at = datetime.datetime.fromisoformat(row["at"].replace("Z", "+00:00"))
+        except (KeyError, ValueError, AttributeError):
+            continue
+        if (now - at).days >= LAPSE_DAYS:
+            forget(row, "lapsed")
+            changed = True
+    extra = len(store["proposals"]) - MAX_STORE
+    if extra > 0:
+        # Settled rows go first, oldest first; pending ones only when nothing settled is left.
+        settled = [r for r in store["proposals"] if r.get("state") != "pending"]
+        drop = {id(r) for r in settled[:extra]}
+        kept = [r for r in store["proposals"] if id(r) not in drop]
+        store["proposals"] = kept[-MAX_STORE:]
+        changed = True
+    if len(store["dismissed"]) > MAX_DISMISSED:
+        store["dismissed"] = store["dismissed"][-MAX_DISMISSED:]
+        changed = True
+    return changed
+
+
+def session_digest(session_id):
+    if not (isinstance(session_id, str) and session_id):
+        return ""
+    return hashlib.sha256(session_id.encode("utf-8", "replace")).hexdigest()[:12]
+
+
+# ---------------------------------------------------------------- show
+
+
+ADD_HINT = ('Record the ones that affect later work: python3 "%s" add --record "%s" --from P<n> --text "<what it decides, '
+            'in your words>" (--status, --scope or --replaces ID change the suggestion). Skip the rest; they lapse.')
+
+
+def settle(store, record, R):
+    """Mark pending proposals the record already holds (an item quoting the sentence, or quoted by
+    it) as recorded, so an item written by hand settles its proposal too. True when changed."""
+    held = [(item["id"], R._fold(item.get("quote") or "")) for item in record.get("items") or []
+            if isinstance(item, dict)]
+    changed = False
+    for row in store["proposals"]:
+        if row.get("state") != "pending" or not row.get("quote"):
+            continue
+        quote = R._fold(row["quote"])
+        for item_id, old in held:
+            if old and (R._quote_in(quote, old, ignore_negation=True) or (
+                    len(old.split()) >= 3 and R._quote_in(old, quote, ignore_negation=True))):
+                row["state"] = "recorded:%s" % item_id
+                changed = True
+                break
+    return changed
+
+
+def _line(row, R, state=False):
+    extra = (" (scope: %s)" % row["scope"]) if row.get("scope") else ""
+    extra += (" (may change %s)" % ", ".join(row["changes"])) if row.get("changes") else ""
+    if row.get("answers"):
+        question = row["answers"] if len(row["answers"]) <= 80 else row["answers"][:79] + "\u2026"
+        extra += " (answers: %s)" % R._display_json(question)
+    head = "%s %s" % (row["id"], row.get("state")) if state else row["id"]
+    return "%s [%s] %s%s" % (head, row.get("status"), R._display_json(row.get("quote")), extra)
+
+
+def show_lines(args, payload, record, R, script):
+    """Lines for the prompt hook: this prompt's new proposals, shown once. After a compaction
+    (no prompt), this session's still-pending proposals, since the context that showed them is gone."""
+    if not isinstance(payload, dict):
+        return []
+    prompt = payload.get("prompt")
+    compact = payload.get("source") == "compact"
+    if not isinstance(prompt, str) and not compact:
+        return []
+    store = load_store(args.record, R)
+    dirty = lapse(store, R)
+    dirty = settle(store, record, R) or dirty
+    digest = session_digest(payload.get("session_id"))
+    rows = []
+    if isinstance(prompt, str):
+        transcript = payload.get("transcript_path")
+        entries = tail_entries(transcript) if isinstance(transcript, str) else []
+        asked = asked_from(last_assistant_text(entries))
+        known = set(store["dismissed"]) | {answer_fingerprint(r["quote"], r.get("answers"), R) for r in store["proposals"] if r.get("quote")}
+        new = dialog_candidates(dialog_answers(entries, R, prompt), record, R, known) + \
+            candidates(prompt, record, R, known, asked)
+        stamp = _now().isoformat().replace("+00:00", "Z")
+        for row in new:
+            row = dict(row, id="P%d" % store["next"], session=digest, at=stamp, state="pending")
+            store["next"] += 1
+            store["proposals"].append(row)
+            rows.append(row)
+        head = "rumbo: this message may hold decisions the record does not have yet (the user's exact words):"
+    else:
+        rows = [r for r in store["proposals"] if r.get("state") == "pending" and digest and r.get("session") == digest]
+        head = "rumbo: shown before the compaction and not yet recorded (the user's exact words):"
+    if dirty or (rows and isinstance(prompt, str)):
+        save_store(args.record, store)
+    if not rows:
+        return []
+    lines = [head] + [_line(row, R) for row in rows[:SHOWN]]
+    if len(rows) > SHOWN:
+        lines.append("... and %d more: %s (record.py pending shows them)" % (
+            len(rows) - SHOWN, ", ".join(r["id"] for r in rows[SHOWN:])))
+    lines.append(ADD_HINT % (script, args.record))
+    return lines
+
+
+# ---------------------------------------------------------------- commands
+
+
+class _RawNumber(str):
+    """A JSON float token kept as written, so rewriting the record never changes a number."""
+
+
+def _dump_preserving(record):
+    tokens = []
+
+    def swap(value):
+        if isinstance(value, _RawNumber):
+            tokens.append(str(value))
+            return "@@rumbo-number-%d@@" % (len(tokens) - 1)
+        if isinstance(value, dict):
+            return {key: swap(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [swap(item) for item in value]
+        return value
+
+    text = json.dumps(swap(record), indent=2, ensure_ascii=False)
+    for index, token in enumerate(tokens):
+        text = text.replace('"@@rumbo-number-%d@@"' % index, token, 1)
+    return text + "\n"
+
+
+def _next_item_id(items):
+    numbers = [int(m.group(1)) for item in items for m in [re.fullmatch(r"I(\d+)", str(item.get("id")))] if m]
+    used = {item.get("id") for item in items}
+    n = max(numbers, default=0) + 1
+    while "I%d" % n in used:
+        n += 1
+    return "I%d" % n
+
+
+def append_item(record_path, build, R):
+    """Append build(record) to items, validated, without changing any other byte's meaning.
+
+    Returns (item, None) or (None, (exit_code, message)). Refuses when the record changed
+    while it was being read (exit 2), or when the result does not validate (exit 1).
+    """
+    import tempfile
+    try:
+        raw = R._read_record_bytes(record_path)
+    except R.LoadError as error:
+        return None, (2, error.code)
+    digest = hashlib.sha256(raw).hexdigest()
+    try:
+        record = R._loads(raw.decode("utf-8"), parse_float=_RawNumber)
+    except (UnicodeDecodeError, ValueError):
+        return None, (2, "RECORD_UNREADABLE")
+    if R.validate_record(R._decode_record(raw)):
+        return None, (1, "RECORD_INVALID: run record.py validate and fix the record first")
+    item = build(record)
+    if isinstance(item, tuple):
+        return None, item
+    if record.get("items") is None:
+        record["items"] = []
+    record["items"].append(item)
+    text = _dump_preserving(record)
+    faults = R.validate_record(R._decode_record(text.encode("utf-8")))
+    if faults:
+        return None, (1, "\n".join(faults[:5]))
+    target = os.path.realpath(record_path)
+    fd, temp = tempfile.mkstemp(dir=os.path.dirname(target), prefix=".record-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        os.chmod(temp, stat.S_IMODE(os.stat(target).st_mode))
+        if hashlib.sha256(R._read_record_bytes(record_path)).hexdigest() != digest:
+            os.unlink(temp)
+            return None, (2, "RECORD_CHANGED: the record changed while adding; run the command again")
+        os.replace(temp, target)
+    except OSError as error:
+        try:
+            os.unlink(temp)
+        except OSError:
+            pass
+        return None, (2, str(error))
+    return item, None
+
+
+def settle_lapses(record_path, store, R):
+    """Lapse what is due and save it; a read-only store still answers, and the next show saves it."""
+    if lapse(store, R):
+        try:
+            save_store(record_path, store)
+        except OSError:
+            pass
+
+
+def cmd_add(args, R):
+    store = None
+    if args.from_id:
+        try:
+            store = load_store(args.record, R)
+        except (OSError, ValueError):
+            print("PENDING_UNREADABLE", file=sys.stderr)
+            return 2
+        settle_lapses(args.record, store, R)
+        row = next((r for r in store["proposals"] if r.get("id") == args.from_id), None)
+        if row is None or row.get("state") != "pending" or not row.get("quote"):
+            print("PROPOSAL_NOT_PENDING: %s is not a pending proposal (record.py pending lists them)" % args.from_id)
+            return 1
+        quote, status, scope = row["quote"], row["status"], row.get("scope")
+    else:
+        quote = sys.stdin.read()
+        if quote.endswith("\n"):
+            quote = quote[:-1]
+        if not quote.strip():
+            print("RECORD_EMPTY_FIELD: quote from stdin was empty")
+            return 1
+        row, status, scope = None, None, None
+    status = args.status or status
+    if status not in R.STATUSES:
+        print("RECORD_BAD_STATUS: pass --status, one of %s" % ", ".join(R.STATUSES))
+        return 1
+    if args.id and not ITEM_ID.fullmatch(args.id):
+        print("RECORD_BAD_ID: --id is a letter, then up to 31 letters, digits, '.', '_' or '-'")
+        return 1
+
+    def build(record):
+        items = record.get("items") or []
+        item_id = args.id or _next_item_id(items)
+        item = {"id": item_id, "text": args.text, "quote": quote, "status": status}
+        if args.scope or scope:
+            item["scope"] = args.scope or scope
+        if args.replaces:
+            item["replaces"] = list(dict.fromkeys(part.strip() for part in args.replaces.split(",") if part.strip()))
+        return item
+
+    item, problem = append_item(args.record, build, R)
+    if problem:
+        code, message = problem
+        print(message, file=sys.stderr if code == 2 else sys.stdout)
+        return code
+    if row is not None:
+        row["state"] = "recorded:%s" % item["id"]
+        try:
+            save_store(args.record, store)
+        except OSError:
+            pass
+    line = "RECORDED %s [%s] %s" % (item["id"], item["status"], item["text"])
+    if item.get("scope"):
+        line += " (scope: %s)" % item["scope"]
+    if item.get("replaces"):
+        line += " replaces %s" % ", ".join(item["replaces"])
+    print(line)
+    return 0
+
+
+def cmd_pending(args, R):
+    try:
+        store = load_store(args.record, R)
+    except (OSError, ValueError):
+        print("PENDING_UNREADABLE", file=sys.stderr)
+        return 2
+    settle_lapses(args.record, store, R)
+    if args.stats:
+        from collections import Counter
+        states = Counter((r.get("state") or "").split(":")[0] for r in store["proposals"])
+        kinds = Counter(r.get("kind") for r in store["proposals"])
+        print(json.dumps({"states": states, "kinds": kinds, "dismissed_fingerprints": len(store["dismissed"])},
+                         sort_keys=True))
+        return 0
+    rows = [r for r in store["proposals"] if args.all or r.get("state") == "pending"]
+    for r in rows:
+        print(_line(r, R, state=True))
+    if not rows:
+        print("No pending proposals.")
+    return 0
+
+
+def cmd_dismiss(args, R):
+    try:
+        store = load_store(args.record, R)
+    except (OSError, ValueError):
+        print("PENDING_UNREADABLE", file=sys.stderr)
+        return 2
+    missing = []
+    for pid in args.ids:
+        row = next((r for r in store["proposals"] if r.get("id") == pid and r.get("state") == "pending"), None)
+        if row is None:
+            missing.append(pid)
+            continue
+        store["dismissed"].append(answer_fingerprint(row["quote"], row.get("answers"), R))
+        forget(row, "dismissed")
+    save_store(args.record, store)
+    if missing:
+        print("PROPOSAL_NOT_PENDING: %s" % ", ".join(missing))
+        return 1
+    return 0

@@ -20,6 +20,7 @@ miss a scheduling conflict. The record is a memory aid, nothing more.
 - `handoff --review-roles --root "<absolute project root>"` — for uncertain prices, check budgets named in `required_checks`. On state `review`, compare the named fields with the source quote.
 - `handoff --root "<absolute project root>"` — emit the exact record SHA-256, target, every requested outcome and current bound-artifact observations; `CONTINUE` or `BOUNDED` exits 1, `COMPLETE` exits 0. For the standard project record, `HANDOFF_PROJECT_MISMATCH` exits 2. Recover both paths from the intended project and retry. Add `--reviewed-record-sha256 DIGEST` to hand off only the record you reviewed: if its bytes changed since, `HANDOFF_RECORD_CHANGED` exits 2.
 - `show [--max-chars N]` — compact summary; silent when no record exists.
+- `add --from P<n> --text "<what it decides, in your words>"` — record a proposal the prompt hook showed (`P<n> [status] "<the user's sentence>"`), with the user's exact sentence as the quote; `--status`, `--scope` or `--replaces ID` change the suggestion. For words that were not proposed, `add --quote - --text "..." --status STATUS <<'QUOTE'`, then the user's exact words, then `QUOTE`. `pending` lists the proposals not yet recorded; `dismiss P<n>` marks one that is not a decision.
 - Use `corrections --record PATH --trace` to review a possible reversal. Supply only authorized relevant user turns, including the original quote, in a chronological JSON array on stdin. Compare `pending` with the exact wording at the one-based `source_turn` and `change_turn`. Check `mentions` for other references, including questions. On `quote_missing`, recover the original wording. Never infer permission from this report or search session files. An empty result can miss a change.
 - Use `lookup --record PATH --title TEXT` for a complete current or former item title. Check the status, scope and wording of **each** current result. Follow `--item` pointers and raise `--max-chars` if the report counts omitted matches. A missing result leaves the question open.
 - `lookup --question TEXT` finds candidate items for a question. Ask “What did we decide about Osprey?” with the full old title, ask “What replaced Osprey?” or include an old item ID to follow recorded replacements to current items. `lookup --item ID` opens that item's own stored wording, status and scope.
@@ -41,6 +42,10 @@ one, record the decisions the user has already made, and keep adding them.
 
 Update only when a message adds, narrows, replaces, defers or rejects something
 that affects later work. Do not atomize every sentence into an item.
+When the prompt hook shows proposals (`rumbo: this message may hold decisions`),
+record each one that affects later work with `add --from P<n>`, checking its
+suggested status against the status rules below and passing `--replaces` when it
+changes an item (`may change` names the likely ones). Skip the rest: they lapse.
 A later session in the same project keeps the same record: go on updating it
 there. When the Stop gate reports `record: BEHIND`, two or more of the
 session's messages give amounts that no item holds; record what the user

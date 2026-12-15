@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """rumbo record tool. Python 3.9+, standard library only.
 
-Subcommands: validate, check, explain, show, lookup, corrections, handoff, delivery-gate, init, stop-gate, pre-write.
+Subcommands: validate, check, explain, show, lookup, corrections, handoff, delivery-gate, init, add, pending,
+dismiss, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
@@ -4241,6 +4242,16 @@ def _item_bigrams(text):
     return {first + " " + second for first, second in zip(words, words[1:])}
 
 
+def _item_names(text):
+    """The words of a write that may be item ids, whole and split at - and _, so I9-I10 and item_I9 name I9."""
+    names = set()
+    for name in ITEM_NAME.findall(text):
+        name = name.strip(".")
+        names.add(name)
+        names.update(re.split(r"[-_]", name))
+    return names
+
+
 def _item_values(text):
     """The amounts, ISO dates, clock times and month-days that stand whole in text, folded for comparison."""
     text = re.sub(r"\s+", " ", re.sub(r"\$\s+", "$", text))
@@ -4301,7 +4312,7 @@ def undecided_item_lines(record, written=None, limit=UNDECIDED_SHOWN):
     replaced = {ref for item in items for ref in item.get("replaces") or []}
     items = [item for item in items if item.get("status") in UNDECIDED_STATUSES and item.get("id") not in replaced]
     if written is not None:
-        written = ({name.strip(".") for name in ITEM_NAME.findall(written)}, _item_values(written),
+        written = (_item_names(written), _item_values(written),
                    _item_bigrams(written))
         items = [item for item in items if _about_item(item, written)]
     lines = ["NOT DECIDED %s [%s]: %s" % (item["id"], item["status"], item["text"][:200]) for item in items]
@@ -6407,7 +6418,42 @@ def cmd_show(args):
     print(text)
     print(RECORD_END)
     print(ASK_NOTE)
+    _capture_show(args, payload, record)
     return 0
+
+
+def _capture():
+    """capture.py beside this script, imported only when a hook has user words to read."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import capture
+    finally:
+        sys.path.pop(0)
+    return capture
+
+
+def _capture_show(args, payload, record):
+    """Print proposals for decision-bearing sentences of this prompt; never fails the hook."""
+    if not isinstance(payload, dict) or not (isinstance(payload.get("prompt"), str) or payload.get("source") == "compact"):
+        return
+    try:
+        lines = _capture().show_lines(args, payload, record, sys.modules[__name__], os.path.abspath(__file__))
+    except Exception:
+        return
+    for line in lines:
+        print(line)
+
+
+def _capture_command(name):
+    """The add, pending or dismiss command, run by capture.py."""
+    def run(args):
+        try:
+            capture = _capture()
+        except ImportError:
+            print("CAPTURE_UNAVAILABLE: capture.py is not beside %s" % os.path.abspath(__file__), file=sys.stderr)
+            return 2
+        return getattr(capture, name)(args, sys.modules[__name__])
+    return run
 
 
 LOOKUP_TITLE_LIMIT = 4096
@@ -8119,6 +8165,26 @@ def build_parser():
     corrections.add_argument("--trace", action="store_true", help="include source turns, changes and later phrase matches")
     corrections.add_argument("--review-links", action="store_true", help="locate wording to review without changing warnings")
 
+    add = subparsers.add_parser("add", help="append one item with the user's exact words, validated")
+    add_record_option(add)
+    source = add.add_argument_group().add_mutually_exclusive_group(required=True)
+    source.add_argument("--from", dest="from_id", metavar="P<n>", help="a pending proposal's id; its quote is used")
+    source.add_argument("--quote", choices=["-"], help="read the user's exact words from stdin")
+    add.add_argument("--text", required=True, help="what it decides, in your words")
+    add.add_argument("--status", help="override the suggested status")
+    add.add_argument("--scope", help="the user's scope words")
+    add.add_argument("--replaces", help="comma-separated ids of items this one replaces")
+    add.add_argument("--id", help="item id (default: the next I<n>)")
+
+    pending = subparsers.add_parser("pending", help="list proposals captured from the user's messages")
+    add_record_option(pending)
+    pending.add_argument("--all", action="store_true", help="include recorded, dismissed and lapsed ones")
+    pending.add_argument("--stats", action="store_true", help="counts by state and kind, no words")
+
+    dismiss = subparsers.add_parser("dismiss", help="mark proposals as not decisions; they are not proposed again")
+    add_record_option(dismiss)
+    dismiss.add_argument("ids", nargs="+", metavar="P<n>")
+
     # init subcommand
     init = subparsers.add_parser("init", help="create a new record")
     add_record_option(init)
@@ -8176,6 +8242,9 @@ def main(argv=None):
         "lookup": cmd_lookup,
         "corrections": cmd_corrections,
         "init": cmd_init,
+        "add": _capture_command("cmd_add"),
+        "pending": _capture_command("cmd_pending"),
+        "dismiss": _capture_command("cmd_dismiss"),
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
     }

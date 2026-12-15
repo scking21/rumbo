@@ -208,6 +208,10 @@ class RelevantHoldTests(unittest.TestCase):
         self.assertEqual(self.held_ids(self.pre_write({"content": "Venue: $900.00, paid."}, session="a")), ["I3"])
         self.assertIsNone(self.pre_write({"content": "Venue: $900.50, paid."}, session="b"))
 
+    def test_an_id_joined_to_other_text_names_its_item(self):
+        self.assertTrue({"I9", "I10", "budget-cap"} <= record._item_names("Closed I9-I10; see item_I9, the budget-cap."))
+        self.assertEqual(self.held_ids(self.pre_write({"content": "Notes on I3-next."}, session="c")), ["I3"])
+
     def test_an_edit_is_judged_by_its_new_text(self):
         self.assertIsNone(self.pre_write({"old_string": "freeze 2027-03-12", "new_string": "freeze later"}, tool="Edit"))
         edits = [{"old_string": "x", "new_string": "freeze 2027-03-12"}]
