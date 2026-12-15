@@ -171,7 +171,7 @@ the user never sees it.
 
 Before you write or edit a file, a hook may hold the write once to show you the
 record's open problems (`CONFLICT`, `ASSUMPTION` and `SOURCE` lines, each with
-the action to take) and the items the user has not decided (`NOT DECIDED` lines). Write
+the action to take) and the undecided items your write names (`NOT DECIDED` lines). Write
 again with them in view: fix the plan only as the user agrees, or say the
 problem plainly in what you write, and present each undecided item as open. The
 same lines do not hold a write again. In a planning session with no record, the

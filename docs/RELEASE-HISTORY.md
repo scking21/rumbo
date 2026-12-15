@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-15 · [0.3.66 · a write is held only for the undecided items it names](UPDATE-2026-12-15-typed-words.md)
 - 2026-12-05 · [December 5 · testing when the agent asks, in both directions, over a long horizon](UPDATE-2026-12-05-ask-audit.md)
 - 2026-12-04 · [0.3.49 · ask only what only the user can settle](UPDATE-2026-12-04-ask-less.md)
 - 2026-12-03 · [0.3.48 · values said in words are the user's](UPDATE-2026-12-03-spoken-values.md)

@@ -2247,6 +2247,44 @@ def _without_injected(text):
         start = closing + len(opening.group(1)) + 3
 
 
+# The first prompt of a session that another session started: that session's
+# agent wrote it. Newer transcripts also mark it turnOrigin "host_synthetic".
+SESSION_BRIEF = "Background (from the session that started this one):"
+# Blocks in a prompt hook's text that nobody typed as a request: harness notices,
+# task and subagent reports, other sessions' messages, a shell command and its
+# output, a slash command's name. Their paths and logs carry dates, which made
+# sessions with no planning in them count as planning work.
+NOT_TYPED_TAG = _lazy_pattern(
+    r"<(/)?(system-reminder|ci-monitor-event|create-pr-command|local-command-stdout|local-command-stderr|"
+    r"local-command-caveat|task-notification|agent-message|cross-session-message|side-sessions-event|"
+    r"bash-input|bash-stdout|bash-stderr|command-message|command-name)(?(1)>|(?=[\s>])[^<>]*>)")
+
+
+def _typed_text(prompt):
+    """The words of a prompt hook's text that someone typed as a request, for the planning count.
+
+    The hook gets no origin, so this reads the text alone: a session brief is
+    dropped whole, and so is every closed block above, wherever it sits. A
+    closing tag closes the nearest opening of its tag before it, so a tag typed
+    in passing and never closed keeps the words after it.
+    """
+    if prompt.lstrip().startswith(SESSION_BRIEF):
+        return ""
+    openings, blocks = {}, []
+    for tag in NOT_TYPED_TAG.finditer(prompt):
+        if not tag.group(1):
+            openings.setdefault(tag.group(2), []).append(tag.start())
+        elif openings.get(tag.group(2)):
+            blocks.append((openings[tag.group(2)].pop(), tag.end()))
+    kept, start = [], 0
+    for begin, end in sorted(blocks):
+        if begin > start:
+            kept.append(prompt[start:begin])
+        start = max(start, end)
+    kept.append(prompt[start:])
+    return " ".join(kept).strip()
+
+
 def _dialog_words(entry, content, asked):
     result = entry["toolUseResult"]
     if not isinstance(result, dict) or "afkTimeoutMs" in result or not isinstance(content, list):
@@ -2274,7 +2312,9 @@ def _is_human(origin):
 
 
 def _not_the_users(entry):
-    return entry.get("isMeta") or entry.get("isCompactSummary") or entry.get("promptRewritten")
+    # host_synthetic: a turn the app wrote, such as a session brief or "please continue" after a usage limit.
+    return (entry.get("isMeta") or entry.get("isCompactSummary") or entry.get("promptRewritten")
+            or entry.get("turnOrigin") == "host_synthetic")
 
 
 def _message_text(content):
@@ -2293,7 +2333,8 @@ def user_messages(transcript_path):
     Skips lines that are not valid JSON. Keeps an entry only if:
     - entry["type"] == "user"
     - not _not_the_users(entry)
-    - if entry has "origin", origin.get("kind") == "human"
+    - if entry has "origin", origin.get("kind") == "human"; without one, its text
+      is not a session brief (SESSION_BRIEF), which another session's agent wrote
     - "toolUseResult" not in entry; one that answers an earlier AskUserQuestion
       call instead adds each thing the user picked or typed (see _dialog_words)
     Text: message.content if it is a str, else concatenation (joined with "\n")
@@ -2348,8 +2389,11 @@ def user_messages(transcript_path):
         if "toolUseResult" in entry:
             messages.extend(_dialog_words(entry, content, asked))
             continue
-
-        messages.append(_message_text(content))
+        text = _message_text(content)
+        # Older transcripts give a session brief no origin and no host_synthetic mark.
+        if origin is None and text.startswith(SESSION_BRIEF):
+            continue
+        messages.append(text)
 
     return [text for text in messages if text]
 
@@ -4169,14 +4213,100 @@ PRE_WRITE_NO_RECORD = ("rumbo: this session looks like planning work (times, dat
                        "choose the others.")
 
 
-def undecided_item_lines(record):
-    """One line per live item the user has not decided, at most UNDECIDED_SHOWN of them."""
+# What ties a write to an undecided item: the item's id, one of its values (an
+# amount, a date or a clock time, from its text or quote), or two of its words
+# in a row. In the replayed eval sessions the hold also fired on edits to code,
+# a changelog and a CSV that named nothing of the undecided item, and in real
+# use on worklogs; it stays for the checklists that stated the uncertain
+# release dates as decided.
+ITEM_VALUE = _lazy_pattern(r"\$\s?\d+(?:,\d{3})*(?:\.\d+)?|\b\d{4}-\d{2}-\d{2}\b"
+                           r"|\b\d{1,2}(?::\d{2})?\s?(?i:[ap]\.m\.|[ap]m\b)|\b\d{1,2}:\d{2}\b")
+ITEM_CLOCK = _lazy_pattern(r"(\d{1,2})(?::(\d{2}))?\s?(?:([ap])\.?m\.?)?")
+# A value stands whole: not after a word character, $, colon or hyphen, and not before a
+# word character or a decimal, thousands or minutes part, so $900 is not in $9000 or $900.50.
+VALUE_BEFORE = _lazy_pattern(r"[\w$:-]")
+VALUE_AFTER = _lazy_pattern(r"\w|[.,:]\d")
+ITEM_NAME = _lazy_pattern(r"[\w.-]+")
+ITEM_WORD = _lazy_pattern(r"[a-z0-9]+(?:['-][a-z0-9]+)*")
+ITEM_STOPWORDS = frozenset(
+    "the and for are was were with from that this these those into onto than then also only just very not nor "
+    "but its our out you your they them their there here what when where which while who whom why how all any "
+    "each both few more most other some such own same too can will would could should may might must does did "
+    "has had have been being about above after again below between during before until over under via per one "
+    "two three yes let lets".split())
+
+
+def _item_bigrams(text):
+    words = [word for word in ITEM_WORD.findall(text.lower()) if len(word) > 2 and word not in ITEM_STOPWORDS]
+    return {first + " " + second for first, second in zip(words, words[1:])}
+
+
+def _item_values(text):
+    """The amounts, ISO dates, clock times and month-days that stand whole in text, folded for comparison."""
+    text = re.sub(r"\s+", " ", re.sub(r"\$\s+", "$", text))
+    values = set()
+    for pattern in (ITEM_VALUE, MONTH_DAY):
+        for match in pattern.finditer(text):
+            start, end = match.span()
+            if not (start and VALUE_BEFORE.match(text, start - 1)) and not VALUE_AFTER.match(text, end):
+                values.add(_item_value(match.group(0).lower()))
+    return values
+
+
+def _item_value(value):
+    """One value in a form that compares: $900.00 and $900 are $900, $3,000 is $3000, 6pm and 18:00 are 18:00."""
+    if value.startswith("$"):
+        whole, _, cents = value[1:].replace(",", "").partition(".")
+        cents = cents.rstrip("0")
+        return "$%d%s" % (int(whole), "." + cents if cents else "")
+    clock = ITEM_CLOCK.fullmatch(value)
+    if clock:
+        hour = int(clock.group(1))
+        if clock.group(3):
+            hour = hour % 12 + (12 if clock.group(3) == "p" else 0)
+        return "%d:%s" % (hour, clock.group(2) or "00")
+    return value
+
+
+def _about_item(item, written):
+    """True when the written text names the item's id, carries one of its values or two of its words in a row.
+
+    written is (names, values, word pairs) of the text, read once for all items: a 1 MB write
+    against 300 items took 14 seconds when each item searched the text again.
+    """
+    names, values, bigrams = written
+    return (item["id"] in names
+            or bool(_item_values(item["text"] + "\n" + (item.get("quote") or "")) & values)
+            or bool(_item_bigrams(item["text"]) & bigrams))
+
+
+def _written_text(tool_input):
+    """The text a Write, Edit, MultiEdit or NotebookEdit call puts in the file, or None for any other shape."""
+    if not isinstance(tool_input, dict):
+        return None
+    parts = [tool_input.get(key) for key in ("content", "new_string", "new_source")]
+    edits = tool_input.get("edits")
+    if isinstance(edits, list):
+        parts += [edit.get("new_string") for edit in edits if isinstance(edit, dict)]
+    parts = [part for part in parts if isinstance(part, str)]
+    return "\n".join(parts) if parts else None
+
+
+def undecided_item_lines(record, written=None, limit=UNDECIDED_SHOWN):
+    """One line per live item the user has not decided, at most limit of them (None: all).
+
+    With written text, only the items it is about (see _about_item).
+    """
     items = record.get("items") or []
     replaced = {ref for item in items for ref in item.get("replaces") or []}
-    lines = ["NOT DECIDED %s [%s]: %s" % (item["id"], item["status"], item["text"][:200]) for item in items
-             if item.get("status") in UNDECIDED_STATUSES and item.get("id") not in replaced]
-    if len(lines) > UNDECIDED_SHOWN:
-        lines = lines[:UNDECIDED_SHOWN] + ["... and %d more items not decided" % (len(lines) - UNDECIDED_SHOWN)]
+    items = [item for item in items if item.get("status") in UNDECIDED_STATUSES and item.get("id") not in replaced]
+    if written is not None:
+        written = ({name.strip(".") for name in ITEM_NAME.findall(written)}, _item_values(written),
+                   _item_bigrams(written))
+        items = [item for item in items if _about_item(item, written)]
+    lines = ["NOT DECIDED %s [%s]: %s" % (item["id"], item["status"], item["text"][:200]) for item in items]
+    if limit is not None and len(lines) > limit:
+        lines = lines[:limit] + ["... and %d more items not decided" % (len(lines) - limit)]
     return lines
 
 
@@ -6081,7 +6211,8 @@ def _hook_payload():
 def maybe_nudge(args, payload):
     """Print the no-record nudge when the hook payload carries planning-looking work.
 
-    Silent unless the payload has a string "prompt" that matches PLANNING_PATTERN.
+    Silent unless the payload has a string "prompt" whose typed words (see
+    _typed_text) match PLANNING_PATTERN.
     If the nudge is printed and there is a session_id, write a marker file.
     """
     if payload is None:
@@ -6089,6 +6220,7 @@ def maybe_nudge(args, payload):
     prompt = payload.get("prompt")
     if not isinstance(prompt, str):
         return
+    prompt = _typed_text(prompt)
     if not PLANNING_PATTERN.search(prompt):
         return
     session_id = payload.get("session_id")
@@ -6174,7 +6306,7 @@ def cmd_show(args):
 
     empty = not record.get("items") and not record.get("checks") and not record.get("outcomes")
     if empty and payload is not None and isinstance(payload.get("prompt"), str) and \
-            PLANNING_PATTERN.search(payload["prompt"]):
+            PLANNING_PATTERN.search(_typed_text(payload["prompt"])):
         # Counted for the Stop gate's nudge, as without a record.
         _count_planning_prompt(payload.get("session_id"))
     lines = []
@@ -6542,6 +6674,13 @@ def _pre_write(args):
             except OSError:
                 pass
         return
+    # Every live undecided item, not only the lines a hold would show: a write about the ninth
+    # item shows it, and the next write must not forget it was shown.
+    open_keys = {key for key in map(_pre_write_key, problems + undecided_item_lines(record, limit=None)) if key}
+    written = _written_text(tool_input)
+    if written is not None:
+        # Only the undecided items this write is about; the others stay unshown for a later write.
+        undecided = undecided_item_lines(record, written)
     lines = problems + undecided
     keys = [key for key in map(_pre_write_key, lines) if key]
     shown = set()
@@ -6551,13 +6690,14 @@ def _pre_write(args):
                 shown = set(handle.read().split())
         except OSError:
             pass
+    # Keep the set current, so a line that leaves the record and comes back is news again.
+    current = shown & open_keys
     # Lines in the last set are not news; one that is new, changed or back is.
     if all(key in shown for key in keys):
-        if marker and set(keys) != shown:
-            # Keep the set current, so a line that leaves and comes back is news again.
+        if marker and current != shown:
             try:
                 with _open_marker(marker, "w") as handle:
-                    handle.write("\n".join(keys))
+                    handle.write("\n".join(sorted(current)))
             except OSError:
                 pass
         return
@@ -6565,7 +6705,7 @@ def _pre_write(args):
     if marker:
         try:
             with _open_marker(marker, "w") as handle:
-                handle.write("\n".join(keys))
+                handle.write("\n".join(sorted(current | set(keys))))
             saved = True
         except OSError:
             pass
