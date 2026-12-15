@@ -329,6 +329,60 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(out.returncode, 1)
         self.assertIn("RECORD_BAD_ID", out.stdout)
 
+    def test_a_reversal_of_a_recorded_decision_is_proposed(self):
+        fixture = json.loads(json.dumps(self.fixture))
+        fixture["items"].append({"id": "I90", "text": "Library for the workshop", "status": "commitment",
+                                 "quote": "book the library for the workshop."})
+        self.write(fixture)
+        self.assertIn("Don't book the library for the workshop.", self.show("Don't book the library for the workshop."))
+        fixture["items"][-1].update(status="rejected", quote="Don't book the library.")
+        self.write(fixture)
+        self.assertIn('"book the library."', self.show("book the library.", session="s9"))
+
+    def test_an_expired_proposal_cannot_be_added(self):
+        self.write(self.fixture)
+        self.show(MESSAGE)
+        store = self.store()
+        old = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=15)).isoformat()
+        for row in store["proposals"]:
+            row["at"] = old.replace("+00:00", "Z")
+        with open(os.path.join(self.dir, "pending.json"), "w", encoding="utf-8") as handle:
+            json.dump(store, handle)
+        out = self.run_record(["add", "--from", "P1", "--text", "x"])
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn("PROPOSAL_NOT_PENDING", out.stdout)
+        row = next(r for r in self.store()["proposals"] if r["id"] == "P1")
+        self.assertEqual((row["state"], row["quote"]), ("lapsed", None))
+
+    def test_the_same_pick_for_two_questions_is_two_decisions(self):
+        self.write(self.fixture)
+
+        def ask(n, question):
+            return [assistant([{"type": "tool_use", "id": "toolu_%d" % n, "name": "AskUserQuestion", "input": {
+                        "questions": [{"question": question, "options": [{"label": "Yes"}, {"label": "No"}]}]}}], n),
+                    {"type": "user", "uuid": "a%d" % n, "toolUseResult": {"answers": {question: "Yes"}},
+                     "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_%d" % n,
+                                                              "content": "User answered: Yes"}]}}]
+        self.lines([user(self.fixture["objective"]["quote"])] + ask(1, "Should we book the library?"))
+        out = self.show("Thanks.", session="d5", transcript_path=self.transcript)
+        self.assertIn('"Yes" (answers: "Should we book the library?', out)
+        added = self.run_record(["add", "--from", "P1", "--text", "Book the library"])
+        self.assertEqual(added.returncode, 0, added.stdout + added.stderr)
+        with open(self.transcript, "a", encoding="utf-8") as handle:
+            for entry in ask(2, "Should we hire the caterer?"):
+                handle.write(json.dumps(entry) + "\n")
+        out = self.show("Great.", session="d5", transcript_path=self.transcript)
+        self.assertIn('"Yes" (answers: "Should we hire the caterer?', out)
+
+    def test_add_starts_the_items_of_a_record_whose_items_are_null(self):
+        self.write({"version": self.fixture["version"], "objective": self.fixture["objective"], "items": None})
+        said = "We'll take the community center for this workshop only."
+        out = self.run_record(["add", "--quote", "-", "--text", "Community center", "--status", "commitment"],
+                              stdin=said + "\n")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        with open(self.record, encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle)["items"][-1]["quote"], said)
+
     def test_without_capture_beside_it_the_runtime_says_so(self):
         alone = os.path.join(self.tmp.name, "alone")
         os.makedirs(alone)

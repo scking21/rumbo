@@ -157,6 +157,11 @@ def typed_sentences(prompt, R):
     return out
 
 
+def answer_fingerprint(quote, question, R):
+    """An answer counts with its question: the same word to two questions is two decisions."""
+    return fingerprint("%s\n%s" % (question[:160], quote), R) if question else fingerprint(quote, R)
+
+
 def fingerprint(quote, R):
     return hashlib.sha256(R._fold(quote).casefold().encode("utf-8")).hexdigest()[:16]
 
@@ -215,7 +220,7 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
             QUESTION.search(x) or CONTINUE.match(x) or COMPLAINT.match(x) for x in sentences) \
             and not any(classify(x) for x in sentences):
         quote = R._fold(reply) if len(sentences) > 1 else R._fold(sentences[0])
-        if R._quote_in(quote, message) and fingerprint(quote, R) not in dismissed and not any(
+        if R._quote_in(quote, message) and answer_fingerprint(quote, asked, R) not in dismissed and not any(
                 R._quote_in(old, quote, ignore_negation=True) for old in held):
             return [dict(quote=reply if len(sentences) > 1 else sentences[0], kind="answer", status="commitment",
                          answers=asked[:160])]
@@ -229,10 +234,9 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
         # The quote must be found exactly as the Stop gate will look for it.
         if not R._quote_in(quote, message):
             continue
-        # A sentence the record already quotes is held; a short quote ("Yes") inside a longer
-        # sentence says too little to hold it.
-        if any(R._quote_in(quote, old, ignore_negation=True) or (
-                len(old.split()) >= 3 and R._quote_in(old, quote, ignore_negation=True)) for old in held):
+        # A sentence the record already quotes is held, unless one negates the other: that reverses
+        # the decision. A short quote ("Yes") inside a longer sentence says too little to hold it.
+        if any(R._quote_in(quote, old) or (len(old.split()) >= 3 and R._quote_in(old, quote)) for old in held):
             continue
         if fingerprint(sentence, R) in dismissed:
             continue
@@ -349,11 +353,12 @@ def dialog_candidates(answers, record, R, known=()):
     out = []
     for question, word in answers:
         word = word.strip()
-        if not word or QUESTION.search(word) or CONTINUE.match(word) or fingerprint(word, R) in known:
+        if not word or QUESTION.search(word) or CONTINUE.match(word) or answer_fingerprint(word, question, R) in known:
             continue
         if len(word.split()) > ANSWER_WORDS and not classify(word):
             continue
-        if any(R._fold(word) == old for old in held):
+        # A short pick ("Yes") says too little to match a recorded item; its question tells them apart.
+        if len(word.split()) >= 3 and any(R._fold(word) == old for old in held):
             continue
         row = dict(quote=word, kind="dialog", status="commitment")
         if question:
@@ -495,7 +500,7 @@ def show_lines(args, payload, record, R, script):
         transcript = payload.get("transcript_path")
         entries = tail_entries(transcript) if isinstance(transcript, str) else []
         asked = asked_from(last_assistant_text(entries))
-        known = set(store["dismissed"]) | {fingerprint(r["quote"], R) for r in store["proposals"] if r.get("quote")}
+        known = set(store["dismissed"]) | {answer_fingerprint(r["quote"], r.get("answers"), R) for r in store["proposals"] if r.get("quote")}
         new = dialog_candidates(dialog_answers(entries, R, prompt), record, R, known) + \
             candidates(prompt, record, R, known, asked)
         stamp = _now().isoformat().replace("+00:00", "Z")
@@ -576,7 +581,9 @@ def append_item(record_path, build, R):
     item = build(record)
     if isinstance(item, tuple):
         return None, item
-    record.setdefault("items", []).append(item)
+    if record.get("items") is None:
+        record["items"] = []
+    record["items"].append(item)
     text = _dump_preserving(record)
     faults = R.validate_record(R._decode_record(text.encode("utf-8")))
     if faults:
@@ -600,6 +607,15 @@ def append_item(record_path, build, R):
     return item, None
 
 
+def settle_lapses(record_path, store, R):
+    """Lapse what is due and save it; a read-only store still answers, and the next show saves it."""
+    if lapse(store, R):
+        try:
+            save_store(record_path, store)
+        except OSError:
+            pass
+
+
 def cmd_add(args, R):
     store = None
     if args.from_id:
@@ -608,6 +624,7 @@ def cmd_add(args, R):
         except (OSError, ValueError):
             print("PENDING_UNREADABLE", file=sys.stderr)
             return 2
+        settle_lapses(args.record, store, R)
         row = next((r for r in store["proposals"] if r.get("id") == args.from_id), None)
         if row is None or row.get("state") != "pending" or not row.get("quote"):
             print("PROPOSAL_NOT_PENDING: %s is not a pending proposal (record.py pending lists them)" % args.from_id)
@@ -665,11 +682,7 @@ def cmd_pending(args, R):
     except (OSError, ValueError):
         print("PENDING_UNREADABLE", file=sys.stderr)
         return 2
-    if lapse(store, R):
-        try:
-            save_store(args.record, store)
-        except OSError:
-            pass  # a read-only store still lists; the next show saves the lapse
+    settle_lapses(args.record, store, R)
     if args.stats:
         from collections import Counter
         states = Counter((r.get("state") or "").split(":")[0] for r in store["proposals"])
@@ -699,7 +712,7 @@ def cmd_dismiss(args, R):
         if row is None:
             missing.append(pid)
             continue
-        store["dismissed"].append(fingerprint(row["quote"], R))
+        store["dismissed"].append(answer_fingerprint(row["quote"], row.get("answers"), R))
         forget(row, "dismissed")
     save_store(args.record, store)
     if missing:

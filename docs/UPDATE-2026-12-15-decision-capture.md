@@ -26,7 +26,7 @@ Record the ones that affect later work: python3 ".../record.py" add --record "..
 - A short reply to the agent's either/or question is proposed as the answer to it. So is an option the user picked in a question dialog, together with its question.
 - A correction, rejection, deferral or rule names the in-force items it may change, found the way `corrections` and `lookup` find them.
 - At most 2 sentences come from one prompt. Each proposal is shown once; after a compaction, the session's unrecorded proposals are shown again.
-- Sentences the record already quotes, and ones the agent dismissed (`record.py dismiss P<n>`), are not proposed. An item written by hand that quotes a proposal settles it.
+- Sentences the record already quotes, and ones the agent dismissed (`record.py dismiss P<n>`), are not proposed. An item written by hand that quotes a proposal settles it. A sentence that negates a quoted one is proposed, since it reverses it. The same pick for two questions is two proposals.
 
 Nothing blocks. Unrecorded proposals lapse after 14 days and lose their words. They are kept in `.rumbo/pending.json` beside the record, which already holds the user's words.
 
