@@ -55,6 +55,14 @@ class TypedTextTests(unittest.TestCase):
         text = "<task-notification> the budget is $900"
         self.assertEqual(record._typed_text(text), text)
 
+    def test_a_closing_tag_closes_the_nearest_opening_of_its_tag(self):
+        typed = "why do you print <system-reminder> text? Plan the offsite June 4 for $3,000."
+        self.assertEqual(record._typed_text(typed + " <system-reminder>hook</system-reminder>"), typed)
+        nested = "<task-notification>a <task-notification>b</task-notification> 2026-10-12</task-notification> ok"
+        self.assertEqual(record._typed_text(nested), "ok")
+        self.assertEqual(record._typed_text("<bash-input>ls</bash-input> keep </bash-input> June 4"),
+                         "keep </bash-input> June 4")
+
     def test_a_session_brief_counts_for_nothing(self):
         self.assertEqual(record._typed_text(BRIEF), "")
         self.assertEqual(record._typed_text("  \n" + BRIEF), "")
@@ -194,10 +202,24 @@ class RelevantHoldTests(unittest.TestCase):
         self.assertIsNone(self.pre_write({"content": "Budget $9000 total, frozen 2027-03-125."}, session="a"))
         self.assertEqual(self.held_ids(self.pre_write({"content": "Hall at $ 900."}, session="b")), ["I3"])
 
+    def test_values_compare_in_one_form(self):
+        self.assertEqual(record._item_values("$3,000 and $900.00 at 6pm, 6:30 a.m., 12am or 18:00 and 06:05"),
+                         {"$3000", "$900", "18:00", "6:30", "0:00", "6:05"})
+        self.assertEqual(self.held_ids(self.pre_write({"content": "Venue: $900.00, paid."}, session="a")), ["I3"])
+        self.assertIsNone(self.pre_write({"content": "Venue: $900.50, paid."}, session="b"))
+
     def test_an_edit_is_judged_by_its_new_text(self):
         self.assertIsNone(self.pre_write({"old_string": "freeze 2027-03-12", "new_string": "freeze later"}, tool="Edit"))
         edits = [{"old_string": "x", "new_string": "freeze 2027-03-12"}]
         self.assertEqual(self.held_ids(self.pre_write({"edits": edits}, tool="MultiEdit")), ["I1"])
+
+    def test_an_item_past_the_display_cap_is_shown_once_too(self):
+        # Review finding on PR 110: the ninth item's key was dropped at the next unrelated write.
+        self.write_record([{"id": "I%d" % n, "text": "Idea number %d" % n, "quote": "maybe idea %d" % n,
+                            "status": "exploring"} for n in range(1, 10)])
+        self.assertEqual(self.held_ids(self.pre_write({"content": "I9 is open"})), ["I9"])
+        self.assertIsNone(self.pre_write({"content": "def parse(): pass"}))
+        self.assertIsNone(self.pre_write({"content": "I9 is open"}))
 
     def test_a_large_write_against_many_items_is_read_once(self):
         # Searching the text again for each item took 14 seconds here, past the hook's 10 second timeout.

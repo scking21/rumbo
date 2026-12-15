@@ -10,8 +10,8 @@ In real use on the owner's machine, 13 of the 15 holds and blocks Rumbo raised b
 
 ## Replay of the saved interventions (0.3.65 → 0.3.66)
 
-- Removed: 3 no-record Stop blocks and 4 more on sessions with no planning in them (scratch sessions, coding, reading a handoff); 3 `EARLIER_APPROVAL` blocks on session briefs; 10 `NOT DECIDED` holds on writes that named nothing of the item, including both real ones.
-- Kept: every check, provenance and objective-only block in the eval sessions, and the two holds on release checklists that stated the uncertain release dates as decided.
+- Removed: 10 of the 16 Stop blocks, in 9 sessions: 2 no-record blocks drawn by dates in notifications, shell output and scratch paths; 4 no-record blocks on sessions with no planning in them (scratch sessions, coding, reading a handoff); 3 `EARLIER_APPROVAL` blocks on session briefs, in 2 sessions; and the useful block below. Also 8 of the 10 `NOT DECIDED` holds, on writes that named nothing of the item, including both real ones.
+- Kept: every check, provenance and objective-only block in the eval sessions, one real no-record block where the user had typed a date twice, and the two holds on release checklists that stated the uncertain release dates as decided.
 - Lost: one real no-record block that had led to a record the owner still uses. Its second planning count came from a date inside a task notification, not from anything the user typed; with 0.3.66 that session gets the prompt-time nudge but no Stop block.
 - Four of the removed holds were in eval sessions labeled useful as a whole; each held an edit to code or a changelog that named nothing of the undecided item ("colored output deferred").
 

@@ -2254,10 +2254,10 @@ SESSION_BRIEF = "Background (from the session that started this one):"
 # task and subagent reports, other sessions' messages, a shell command and its
 # output, a slash command's name. Their paths and logs carry dates, which made
 # sessions with no planning in them count as planning work.
-NOT_TYPED_OPENING = _lazy_pattern(
-    r"<(system-reminder|ci-monitor-event|create-pr-command|local-command-stdout|local-command-stderr|"
+NOT_TYPED_TAG = _lazy_pattern(
+    r"<(/)?(system-reminder|ci-monitor-event|create-pr-command|local-command-stdout|local-command-stderr|"
     r"local-command-caveat|task-notification|agent-message|cross-session-message|side-sessions-event|"
-    r"bash-input|bash-stdout|bash-stderr|command-message|command-name)(?=[\s>])[^<>]*>")
+    r"bash-input|bash-stdout|bash-stderr|command-message|command-name)(?(1)>|(?=[\s>])[^<>]*>)")
 
 
 def _typed_text(prompt):
@@ -2265,21 +2265,22 @@ def _typed_text(prompt):
 
     The hook gets no origin, so this reads the text alone: a session brief is
     dropped whole, and so is every closed block above, wherever it sits. A
-    tag never closed stays, and is not looked for again.
+    closing tag closes the nearest opening of its tag before it, so a tag typed
+    in passing and never closed keeps the words after it.
     """
     if prompt.lstrip().startswith(SESSION_BRIEF):
         return ""
-    kept, start, unclosed = [], 0, set()
-    for opening in NOT_TYPED_OPENING.finditer(prompt):
-        tag = opening.group(1)
-        if opening.start() < start or tag in unclosed:
-            continue
-        closing = prompt.find("</%s>" % tag, opening.end())
-        if closing < 0:
-            unclosed.add(tag)
-            continue
-        kept.append(prompt[start:opening.start()])
-        start = closing + len(tag) + 3
+    openings, blocks = {}, []
+    for tag in NOT_TYPED_TAG.finditer(prompt):
+        if not tag.group(1):
+            openings.setdefault(tag.group(2), []).append(tag.start())
+        elif openings.get(tag.group(2)):
+            blocks.append((openings[tag.group(2)].pop(), tag.end()))
+    kept, start = [], 0
+    for begin, end in sorted(blocks):
+        if begin > start:
+            kept.append(prompt[start:begin])
+        start = max(start, end)
     kept.append(prompt[start:])
     return " ".join(kept).strip()
 
@@ -4218,7 +4219,9 @@ PRE_WRITE_NO_RECORD = ("rumbo: this session looks like planning work (times, dat
 # a changelog and a CSV that named nothing of the undecided item, and in real
 # use on worklogs; it stays for the checklists that stated the uncertain
 # release dates as decided.
-ITEM_VALUE = _lazy_pattern(r"\$\s?\d+(?:,\d{3})*(?:\.\d+)?|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\b")
+ITEM_VALUE = _lazy_pattern(r"\$\s?\d+(?:,\d{3})*(?:\.\d+)?|\b\d{4}-\d{2}-\d{2}\b"
+                           r"|\b\d{1,2}(?::\d{2})?\s?(?i:[ap]\.m\.|[ap]m\b)|\b\d{1,2}:\d{2}\b")
+ITEM_CLOCK = _lazy_pattern(r"(\d{1,2})(?::(\d{2}))?\s?(?:([ap])\.?m\.?)?")
 # A value stands whole: not after a word character, $, colon or hyphen, and not before a
 # word character or a decimal, thousands or minutes part, so $900 is not in $9000 or $900.50.
 VALUE_BEFORE = _lazy_pattern(r"[\w$:-]")
@@ -4246,8 +4249,23 @@ def _item_values(text):
         for match in pattern.finditer(text):
             start, end = match.span()
             if not (start and VALUE_BEFORE.match(text, start - 1)) and not VALUE_AFTER.match(text, end):
-                values.add(match.group(0).lower())
+                values.add(_item_value(match.group(0).lower()))
     return values
+
+
+def _item_value(value):
+    """One value in a form that compares: $900.00 and $900 are $900, $3,000 is $3000, 6pm and 18:00 are 18:00."""
+    if value.startswith("$"):
+        whole, _, cents = value[1:].replace(",", "").partition(".")
+        cents = cents.rstrip("0")
+        return "$%d%s" % (int(whole), "." + cents if cents else "")
+    clock = ITEM_CLOCK.fullmatch(value)
+    if clock:
+        hour = int(clock.group(1))
+        if clock.group(3):
+            hour = hour % 12 + (12 if clock.group(3) == "p" else 0)
+        return "%d:%s" % (hour, clock.group(2) or "00")
+    return value
 
 
 def _about_item(item, written):
@@ -4274,8 +4292,8 @@ def _written_text(tool_input):
     return "\n".join(parts) if parts else None
 
 
-def undecided_item_lines(record, written=None):
-    """One line per live item the user has not decided, at most UNDECIDED_SHOWN of them.
+def undecided_item_lines(record, written=None, limit=UNDECIDED_SHOWN):
+    """One line per live item the user has not decided, at most limit of them (None: all).
 
     With written text, only the items it is about (see _about_item).
     """
@@ -4287,8 +4305,8 @@ def undecided_item_lines(record, written=None):
                    _item_bigrams(written))
         items = [item for item in items if _about_item(item, written)]
     lines = ["NOT DECIDED %s [%s]: %s" % (item["id"], item["status"], item["text"][:200]) for item in items]
-    if len(lines) > UNDECIDED_SHOWN:
-        lines = lines[:UNDECIDED_SHOWN] + ["... and %d more items not decided" % (len(lines) - UNDECIDED_SHOWN)]
+    if limit is not None and len(lines) > limit:
+        lines = lines[:limit] + ["... and %d more items not decided" % (len(lines) - limit)]
     return lines
 
 
@@ -6656,7 +6674,9 @@ def _pre_write(args):
             except OSError:
                 pass
         return
-    open_keys = {key for key in map(_pre_write_key, problems + undecided) if key}
+    # Every live undecided item, not only the lines a hold would show: a write about the ninth
+    # item shows it, and the next write must not forget it was shown.
+    open_keys = {key for key in map(_pre_write_key, problems + undecided_item_lines(record, limit=None)) if key}
     written = _written_text(tool_input)
     if written is not None:
         # Only the undecided items this write is about; the others stay unshown for a later write.
