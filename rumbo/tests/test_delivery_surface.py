@@ -1,5 +1,7 @@
 """Run the real local and packaged handoff paths against owner/worker synthetic inputs."""
 import hashlib
+import importlib.util
+from unittest.mock import patch
 import json
 from pathlib import Path
 import subprocess
@@ -103,6 +105,118 @@ class DeliverySurfaceTest(unittest.TestCase):
         self.assertNotEqual(report["status"], "COMPLETE")
         self.assertIn(text, gate["detail"])
         return report
+
+    def direct_scope(self, checks):
+        self.approve()
+        scope = dict(json.loads(self.scope.read_text()), direct_checks=checks)
+        digest = self.write(self.scope, scope)
+        self.write(self.pin, {"approval_id": scope["approval_id"], "sha256": digest})
+        self.binding["approval_sha256"] = digest
+        self.propose(self.row())
+
+    def test_direct_check_matches_the_current_record_attempt_and_real_surface(self):
+        self.direct_scope({"SHIP": "launch.2"})
+        direct = self.observed(check_id="launch.2", source="direct", record_sha256=self.sha(self.record))
+        for script in (SCRIPT, self.wrapper):
+            with self.subTest(script=script):
+                good = self.observe(direct)
+                check = self.cli("delivery-gate", "--stage", "external-delivery", *self.combined(good), script=script)
+                self.assertEqual(check.returncode, 0, check.stderr or check.stdout)
+                gate = json.loads(check.stdout)["delivery_gate"]
+                self.assertEqual(gate["observation_sha256"], good)
+                self.assertEqual(gate["direct_checks"], {"SHIP": "launch.2"})
+                for changes in ({"check_id": "launch.1"}, {"source": "owner-report"}, {"source": "proxy"},
+                                {"record_sha256": "0" * 64}, {"passed": False}, {"observed": False},
+                                {"surface": PROXY_SURFACE}):
+                    with self.subTest(changes=changes):
+                        digest = self.observe(dict(direct, **changes))
+                        self.held(self.cli("handoff", *self.combined(digest), script=script), "SHIP")
+                for rows, reason in (([], "SHIP"), ([self.observed(purpose="internal")], "SHIP"),
+                                     ([self.observed()], "SHIP"), ([direct, direct], "competing")):
+                    digest = self.observe(*rows)
+                    self.held(self.cli("handoff", *self.combined(digest), script=script), reason)
+
+    def test_receipt_cannot_survive_changed_acceptance_on_the_same_bytes(self):
+        self.direct_scope({"SHIP": "launch.2"})
+        digest = self.observe(self.observed(check_id="launch.2", source="direct",
+                                            record_sha256=self.sha(self.record)))
+        flags = (*self.combined(digest), "--receipt-for", "SHIP")
+        self.assertEqual(self.cli("handoff", *flags).returncode, 0)
+        document = json.loads(self.record.read_text())
+        document["outcomes"][0].update(owner="test-worker", acceptance="Open the installed tool offline",
+                                       resume={"mode": "background", "limits": "Offline only",
+                                               "recheck": "Run the installed command"})
+        self.write(self.record, document)
+        held = self.held(self.cli("handoff", *flags), "SHIP")
+        self.assertEqual(held["status"], "BOUNDED")
+        self.assertEqual(held["outcome"]["owner"], "test-worker")
+        self.assertEqual(held["outcome"]["resume"], document["outcomes"][0]["resume"])
+        self.assertEqual(held["target"], document["target"])
+        self.assertEqual(held["delivery_gate"]["recheck_outcome"], "SHIP")
+        streamed = self.cli("handoff", "--stream", *flags, stdin=self.sha(self.record) + "\n")
+        self.assertEqual(json.loads(streamed.stdout)["report"], held)
+
+    def test_guarded_record_reread_holds_on_a_mid_observation_change_or_removal(self):
+        spec = importlib.util.spec_from_file_location("guard_snapshot", SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.direct_scope({"SHIP": "launch.2"})
+        before = self.record.read_bytes()
+        pin = self.sha(self.record)
+        digest = self.observe(self.observed(check_id="launch.2", source="direct", record_sha256=pin))
+        inputs = (self.plan, self.proof, digest, self.binding["approval_sha256"])
+        original = module._observe_outcome_artifacts
+        for stage in ("handoff", "external-delivery"):
+            for change in ("replace", "remove", "unchanged"):
+                with self.subTest(stage=stage, change=change):
+                    self.record.write_bytes(before)
+
+                    def observe(*args, **kwargs):
+                        observed = original(*args, **kwargs)
+                        if change == "remove":
+                            self.record.unlink()
+                        if change == "replace":
+                            replacement = self.record.with_suffix(".replacement")
+                            revised = json.loads(before)
+                            revised["outcomes"][0]["acceptance"] = "Recheck the revised edition"
+                            self.write(replacement, revised)
+                            replacement.replace(self.record)
+                        return observed
+
+                    with patch.object(module, "_observe_outcome_artifacts", observe):
+                        result = module._handoff_result(str(self.record), str(self.root), pin,
+                                                        delivery_inputs=inputs, delivery_stage=stage)
+                    report = result["report"]
+                    observed = (result["exit_code"], report["status"], report["delivery_gate"]["status"])
+                    if change == "unchanged":
+                        self.assertEqual(observed, (0, "COMPLETE", "PASS"))
+                    else:
+                        self.assertEqual(observed, (1, "BOUNDED", "HOLD"))
+                        self.assertIn("record", report["delivery_gate"]["detail"])
+
+    def test_direct_check_rejects_extra_delivery_but_allows_internal_observations(self):
+        self.direct_scope({"SHIP": "open.1"})
+        direct = self.observed(check_id="open.1", source="direct", record_sha256=self.sha(self.record))
+        extra = self.observed(outcome="UNPLANNED")
+        for row in (extra, dict(direct, outcome="UNPLANNED")):
+            digest = self.observe(direct, row)
+            self.held(self.cli("handoff", *self.combined(digest)), "unplanned")
+        digest = self.observe(direct, dict(extra, purpose="internal"))
+        self.assertEqual(self.cli("handoff", *self.combined(digest)).returncode, 0)
+        self.approve()
+        self.propose(self.row())
+        legacy = self.observe(self.observed(), extra)
+        self.assertEqual(self.cli("handoff", *self.combined(legacy)).returncode, 0)
+
+    def test_direct_check_scope_must_cover_the_whole_plan(self):
+        for checks in (None, [], {}, {"SHIP": ""}, {"SHIP": False}, {"OTHER": "open.2"},
+                       {"SHIP": "open.2", "OTHER": "extra"}):
+            self.direct_scope(checks)
+            self.held(self.cli("delivery-gate", "--stage", "dispatch", *self.anchor(),
+                                "--delivery-plan", self.plan), "direct_checks")
+        self.direct_scope({"SHIP": "open.2"})
+        dispatch = self.cli("delivery-gate", "--stage", "dispatch", *self.anchor(), "--delivery-plan", self.plan)
+        self.assertEqual(dispatch.returncode, 0, dispatch.stdout)
 
     def test_unconfigured_legacy_handoff_unchanged_on_both_entrypoints(self):
         for script in (SCRIPT, self.wrapper):

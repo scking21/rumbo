@@ -37,4 +37,40 @@ python3 record.py delivery-gate --stage external-delivery --root PROJECT --recor
   --delivery-proof OBSERVATIONS.json --delivery-proof-sha256 HOST_OBSERVATION_DIGEST
 ```
 
+## Current direct checks
+
+For checks that must be repeated after a correction or restart, the trusted caller can add an optional `direct_checks` object to the scope before approving its bytes.
+
+```json
+{"version":1,"approval_id":"review-2","required":{"PACKAGE":"installed-tool"},"forbidden":["preview"],"direct_checks":{"PACKAGE":"launch-2"}}
+```
+
+Use one check ID for every required outcome, following the approval ID syntax. Choose a new ID for each attempt. Retain the new scope digest outside the worker's control and rebind the plan. Dispatch still checks only the proposed surfaces. For each delivery observation add three fields to the existing exact artifact row.
+
+| Field | Value |
+| --- | --- |
+| `check_id` | The assigned attempt ID, here `launch-2` |
+| `source` | `direct` for a check performed on the requested surface |
+| `record_sha256` | SHA-256 of the exact reviewed record bytes at observation time |
+
+Pin the observation file independently. A report from someone else, an internal preview, a previous check ID, or a changed record with identical artifact bytes cannot satisfy this check. Internal rows keep their original fields. On a mismatch, use `delivery_gate.recheck_outcome` when present to locate the responsible row. Resolve missing or malformed inputs before retrying. A successful gate reports the reviewed check IDs and observation digest.
+
+The caller must actually perform or review the check, protect the pins, and rotate the IDs. Rumbo checks consistency. It cannot authenticate a self-asserted source, detect replay of an entire unchanged snapshot with reused pins, or infer real-world freshness from a clock. Existing scopes without `direct_checks` keep their original meaning.
+
+A guarded success includes a final reread of the reviewed record. A removed or changed record holds delivery. With `direct_checks`, every delivery observation must belong to the approved plan. An extra internal row stays internal. Multiple filesystem reads do not form an atomic snapshot. Recheck the exact authorized artifact at the point of external delivery.
+
+## Constrained restarts
+
+Use local Codex adapter **0.3.43** or Claude Code adapter **0.3.69** or later for `resume` and `direct_checks`. Earlier adapters may ignore restart limits or reject the scope. The prompt and Stop hooks are Claude-specific. A background row keeps its constraints and check owner visible when Stop repeats. Any stricter follow-up still needs review.
+
+An outcome may include a `resume` object with `mode` (`background` or `interactive`), `limits` and `recheck` (each a printable line of 1–240 characters). For example, a worker verifying a local package could use the following.
+
+```json
+{"mode":"background","limits":"Local checks only. No uploads.","recheck":"Open the installed tool offline"}
+```
+
+The responsible owner and acceptance stay on the outcome. A stale artifact reopens verified work with the recorded recheck. A blocked outcome still waits for its trigger. Use the full handoff before acting on clipped context or a compact receipt. These fields describe work and confer no authority. The prompt hook can also propose a typed continuation with an explicit restriction as a decision for review. It never writes that decision automatically.
+
+## Interpreting the result
+
 The bundled Codex `scripts/commitments.py` takes the same explicit flags. Add the same four guard options to normal `handoff` (including streaming or compact receipt runs) to apply the same checks without an external action. Unconfigured legacy handoffs retain their behavior. A stage can hold while independent work proceeds. Dispatch `PASS` says the plan matches scope, not that the artifact exists. At delivery the exact observed passing receipt, current owner approval and freshly read verified artifact must agree, and the overall handoff must be complete. In compact output an outcome may still say it verified saved bytes even while `delivery_gate.status: HOLD` and the whole report is non-complete. Use the overall result, not one green row. No command dispatches work, transmits a file, authorizes publication, or guarantees bytes don't change after verification. Bind any external send to the separately authorized exact artifact at the point of action.

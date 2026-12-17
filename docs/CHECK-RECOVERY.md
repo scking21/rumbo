@@ -46,8 +46,17 @@ the current ledger head. Follow its `recovery` call for current state.
   can repeat the same ordinary keyed request. Concurrent copies append once.
   Reusing the key for another task or revision returns `CHECK_KEY_CONFLICT`.
 - A new installed connection receives a new actor. It can look up the old
-  worker's event but cannot deduplicate a write under that identity. Establish
-  the old call's outcome before deciding whether to record fresh evidence.
+  worker's event but cannot acknowledge a write under that identity. Starting
+  with local plugin 0.3.43, replaying another worker's key for the same task
+  and revisions while accepted returns `CHECK_KEY_CONFLICT` without recording.
+  If temporary file changes hide approval during the read and the original
+  bytes return before recording, the same conflict holds. An actual content
+  mismatch still fails the artifact check.
+  Read `rumbo_state` and match the original run before relying on it. A missing
+  or ambiguous match is not permission to try a different key. If new evidence
+  is explicitly requested, use a fresh key (or the protected verification's
+  one-use override for an intentional independent recording). This guard does
+  not deduplicate across actors or change stable CLI actors' key scopes.
 - A one-use approval override stays one-use. Reconcile through state after an
   uncertain result. A key cannot release an approval hold.
 - Calls without a key keep their previous behavior. Two successful unkeyed

@@ -71,9 +71,9 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 
 | Component | Version | What's new |
 | --- | --- | --- |
-| Python engine | **0.3.21** | Find the [least time to save](docs/COMPRESSION.md) to meet a deadline with all remaining tasks. |
-| Local Codex plugin | **0.3.41** | Keep conflict summaries scoped to the current work record. |
-| Claude Code plugin | **0.3.68** | [Split an overrun fairly among the lines that cause it](docs/UPDATE-2026-12-17-overrun-split.md), so the user sees which lines carry it and which one alone would clear it. |
+| Python engine | **0.3.22** | [Preserve approval after a lost check reply](docs/CHECK-RECOVERY.md) when a worker reconnects. |
+| Local Codex plugin | **0.3.43** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
+| Claude Code plugin | **0.3.69** | Preserve [current checks and restart limits](docs/DELIVERY-SURFACE.md#current-direct-checks). Propose constraints in continuation requests. |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -104,8 +104,8 @@ The goal remains a free public plugin in the OpenAI ecosystem, using the existin
 ## OpenAI plugin packages
 
 ```sh
-python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.41-local-plugin.zip
-python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.21-source.zip
+python3 scripts/package_release.py --kind local --output dist/rumbo-openai-0.3.43-local-plugin.zip
+python3 scripts/package_release.py --kind source --output dist/rumbo-0.3.22-source.zip
 ```
 
 The local archive includes portable root `plugin.json` and `mcp.json`, a compatibility manifest, workflow skills and a real stdio launcher. The installed server starts unbound. Its owner provisions approved aliases in `PLUGIN_DATA/projects.json`; the agent selects one alias once per process with a unique worker identity. Legacy `RUMBO_PROJECT_ROOT`, `RUMBO_ROLE` and `RUMBO_ACTOR` cannot configure this launcher. See [installed setup and lease limits](docs/INSTALLED-PLUGIN.md). No marketplace entry or installation is performed by packaging.

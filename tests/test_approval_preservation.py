@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from rumbo.core import Engine
 from rumbo.registry import register_project
@@ -95,6 +96,83 @@ class ApprovalPreservationTests(unittest.TestCase):
         self.assertNotEqual(self.worker.actor, ack['actor'])
         self.assertEqual(self.call('rumbo_state')['structuredContent']['check_runs'], [ack])
         self.assertEqual(after, self.owner.checkpoint())
+
+    def reconnect(self):
+        self.worker = launcher_protocol()(self.data)
+        self.call('rumbo_connect_project', alias='book')
+        self.addCleanup(self.worker.engine.close)
+
+    def test_new_worker_cannot_blindly_replay_a_key_over_approval(self):
+        target = self.target('catalog')
+        args = dict(target, check_key='lost-reply', response_mode='receipt')
+        self.call('rumbo_run_checks', **args)  # Reply lost, but the event made it to disk.
+        accepted = self.owner.execute('decide', dict(target, outcome='accepted', reason='Reviewed again'))
+        original = accepted['check_runs'][0]
+        self.assertEqual(accepted['tasks'][0]['status'], 'accepted')
+        self.assertNotEqual(accepted['tasks'][1]['status'], 'blocked')
+        same = self.call('rumbo_run_checks', **args)['structuredContent']['check_ack']
+        self.assertEqual(same, dict(original, appended=False))
+
+        self.reconnect()
+        self.assertNotEqual(self.worker.actor, original['actor'])
+        for mode in ('receipt', 'snapshot'):
+            retry = self.call('rumbo_run_checks', **dict(args, response_mode=mode))
+            self.assertTrue(retry['isError'])
+            self.assertEqual(retry['structuredContent'], dict(code='CHECK_KEY_CONFLICT',
+                             recovery=dict(tool='rumbo_state', arguments={})))
+        self.assertEqual(self.call('rumbo_state')['structuredContent'], accepted)
+        verified = self.call('rumbo_verify_checks', **target, preserve_approval=True)['structuredContent']
+        self.assertFalse(verified['recorded'])
+        self.assertEqual(self.owner.snapshot(), accepted)
+
+        # An explicitly requested new recording is still a separate actor's event.
+        token = verified['approval_preservation']['record_after_verification']
+        fresh = self.call('rumbo_run_checks', **args, record_after_verification=token)
+        ack = fresh['structuredContent']['check_ack']
+        self.assertTrue(ack['appended'])
+        self.assertEqual(ack['actor'], self.worker.actor)
+        self.assertNotEqual(ack['event_id'], original['event_id'])
+        self.assertEqual(self.owner.snapshot()['events_count'], accepted['events_count'] + 1)
+
+    def test_autosave_between_projection_and_check_cannot_hide_approval(self):
+        target = self.target('catalog')
+        args = dict(target, check_key='lost-during-save')
+        self.assertFalse(self.call('rumbo_run_checks', **args)['isError'])
+        accepted = self.owner.execute('decide', dict(target, outcome='accepted', reason='Reviewed again'))
+        self.reconnect()
+        file = self.project / 'catalog.txt'
+        file.write_text('temporary')
+        mismatch = self.call('rumbo_run_checks', **args)
+        self.assertTrue(mismatch['content'][0]['text'].startswith('ARTIFACT_CHANGED:'))
+        digest = self.worker.engine._digest_artifact
+        observed = []
+
+        def finish_save(artifact):
+            result = digest(artifact)
+            if artifact['path'] == file.name:
+                observed.append(result[0] == artifact['sha256'])
+                if len(observed) == 1:
+                    file.write_text('pass')
+            return result
+
+        with patch.object(self.worker.engine, '_digest_artifact', finish_save):
+            retry = self.call('rumbo_run_checks', **args)
+        self.assertEqual(observed[:2], [False, True])
+        self.assertTrue(retry['isError'])
+        self.assertEqual(retry['structuredContent']['code'], 'CHECK_KEY_CONFLICT')
+        self.assertEqual(self.owner.snapshot(), accepted)
+
+    def test_independent_worker_keys_do_not_collide_outside_the_accepted_target(self):
+        target = self.target('insert')
+        args = dict(target, check_key='batch')
+        self.assertFalse(self.call('rumbo_run_checks', **args)['isError'])
+        self.reconnect()
+        self.assertTrue(self.call('rumbo_run_checks', **args)['structuredContent']['check_ack']['appended'])
+        self.reconnect()
+        catalog = self.target('catalog')
+        self.assertFalse(self.call('rumbo_run_checks', **catalog, check_key='batch')['isError'])
+        self.owner.execute('decide', dict(catalog, outcome='accepted', reason='Rechecked'))
+        self.assertFalse(self.call('rumbo_run_checks', **catalog, check_key='new-run')['isError'])
 
     def test_correcting_rejected_options_preserves_one_use(self):
         catalog = self.target('catalog')

@@ -157,6 +157,10 @@ most of the overrun and the ones that clear it alone, with their numbers, so
 the user can choose what to change. It is arithmetic, not a recommendation:
 never cut or shorten a line on it without the user.
 
+When a check must be current, use a trusted caller’s `direct_checks` map in the approved scope. The caller chooses a fresh check ID per outcome and attempt. Only an independently pinned observation with `source: "direct"`, that `check_id` and the current `record_sha256` can satisfy it. Never promote a report or proxy into direct evidence. On a hold, follow `recheck_outcome` when present. Keep the recorded owner responsible for any check they can perform within existing permission.
+
+For a constrained restart, include `"resume": {"mode":"background","limits":"Local work only","recheck":"Open the installed tool offline"}` on the outcome using the actual agreed limits and check. Read the full handoff before acting. Keep a blocker in force until its restart trigger occurs. A resume note grants no permissions and starts no background work.
+
 When the owner names a required delivery surface or rejects an alternative, use the separately approved scope, not the worker's outcome list, to check the plan. For an opted-in project, run `delivery-gate --stage dispatch` before handing work to another actor, and `delivery-gate --stage external-delivery` before sharing or publishing. Include `--root`, `--record`, `--approved-scope-sha256` from the trusted host, and `--delivery-plan`; external delivery and guarded `handoff` also require the separately captured `--delivery-proof` and `--delivery-proof-sha256`. Treat `HOLD` or a nonzero result as a boundary even if a compact receipt's saved artifact is verified. A proxy experiment can remain internal; it is not the deliverable or system proof. These explicit local checks don't intercept other tools or grant delivery permission. See `docs/DELIVERY-SURFACE.md` in the Rumbo repository.
 
 A value is sourced however the user wrote it: "March 20th", "20 March", "3/20",
