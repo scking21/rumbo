@@ -3894,6 +3894,104 @@ def _day_margin(check):
     return (parse_date(check["second"], leap) - parse_date(check["first"], leap)).days
 
 
+# A slash or dotted date with both numbers 12 or under has two readings: "4/3" is
+# April 3 to one reader and March 4 to another. Sourcing accepts either, since the
+# numbers are the user's and the reading is the agent's. A live run on 0.3.68 quoted
+# "The parts arrive 4/3 and the deadline is 3/12", recorded 03-04 before 12-03, and
+# handed off COMPLETE, though the other reading (April 3 after March 12) fails.
+TWO_READING_DATE = _lazy_pattern(r"(?<![\d/])(?<!\d\.)\d{1,2}[/.]\d{1,2}(?:[/.]\d{2,4})?(?![\d/]|\.\d)")
+
+
+def _swapped_date(text):
+    """The other reading of a date whose month and day could trade places, or None."""
+    date = parse_date(text, "02-29" in text)
+    if date is None or date.day > 12 or date.day == date.month:
+        return None
+    swapped = "%02d-%02d" % (date.day, date.month)
+    return text[:5] + swapped if _has_year(text) else swapped
+
+
+def date_readings(record, check):
+    """Every reading of a before check's dates that the quote supports, when the result depends on it.
+
+    Returns None when each date has one reading or every reading gives the same
+    result. Otherwise a list of {first, second, passed, day_margin}, the recorded
+    reading first.
+    """
+    if check.get("kind") != "before":
+        return None
+    source = _source_text(record, check)
+    blanked = TWO_READING_DATE.sub(" ", source)
+    options = []
+    for field in ("first", "second"):
+        value = check[field]
+        swapped = _swapped_date(value)
+        if (swapped is not None and _is_date_sourced(value, source)[0]
+                and not _is_date_sourced(value, blanked)[0] and _is_date_sourced(swapped, source)[0]):
+            options.append((value, swapped))
+        else:
+            options.append((value,))
+    if all(len(choices) == 1 for choices in options):
+        return None
+    readings = []
+    for first, second in itertools.product(*options):
+        reading = dict(check, first=first, second=second)
+        margin = _day_margin(reading)
+        readings.append({"first": first, "second": second, "passed": margin >= 0, "day_margin": margin})
+    if len({row["passed"] for row in readings}) == 1:
+        return None
+    return readings
+
+
+def _reading_detail(check, readings):
+    failing = [row for row in readings if not row["passed"]]
+    shown = failing[0] if readings[0]["passed"] else next(row for row in readings if row["passed"])
+    return ("The quoted dates can be read month first or day first. Read as %s and %s, this check %s. "
+            "Ask the user which dates they mean and record them as unambiguous dates."
+            % (shown["first"], shown["second"], "fails" if not shown["passed"] else "passes"))
+
+
+# Thin margins. A check that passes by a hair passes on numbers the agent may have
+# read or rounded: a live run on 0.3.68 put $60 and $39.50 under a $100 cap and
+# handed off COMPLETE with 50 cents to spare and no word of it. These limits only
+# flag the margin; they never fail a check.
+THIN_BUDGET_SHARE = 0.01   # within 1% of total_cap
+THIN_WINDOW_MIN = 5        # 5 minutes or less before the window closes
+THIN_DAYS = 1              # the same day or the day before
+
+
+def check_margin(check):
+    """(margin, unit, thin) for a passing check, or None when it fails."""
+    kind = check["kind"]
+    if kind == "within_budget":
+        _, _, _, cap, _, excess = _budget(check)
+        margin = -excess
+        if margin < 0:
+            return None
+        return margin, "money", margin <= cap * decimal.Decimal(str(THIN_BUDGET_SHARE))
+    if kind == "fits_window":
+        end, _, finish = _window(check)
+        margin = end - finish
+        if margin < 0:
+            return None
+        return margin, "minutes", margin <= THIN_WINDOW_MIN
+    margin = _day_margin(check)
+    if margin < 0:
+        return None
+    return margin, "days", margin <= THIN_DAYS
+
+
+def _margin_detail(check, margin, unit):
+    if unit == "money":
+        text = "%s under total_cap" % fmt_num(margin)
+    elif unit == "minutes":
+        text = "%d min before the window closes" % margin
+    else:
+        text = "same day" if margin == 0 else "%d %s apart" % (margin, "day" if margin == 1 else "days")
+    return ("%s passes with a thin margin (%s). A small misreading of the quoted values would change "
+            "the result, so tell the user how close it is." % (check["id"], text))
+
+
 def evaluate_check(check, *, defer_years=False):
     """Return (passed, detail-or-None) for one validated check."""
     kind = check["kind"]
@@ -4216,6 +4314,15 @@ def explain_checks(record, *, review_roles=False, review_pairings=False):
                 row["overrun_split"] = _overrun_split(check["segments_min"], end - parse_time(check["start"]))
         else:
             row.update(day_margin=_day_margin(check), assumes_same_year=not _has_year(check["first"]))
+            readings = date_readings(record, check)
+            if readings:
+                row["date_readings"] = readings
+                if row["status"] == "PASS":
+                    row["status"] = "REVIEW"
+        if passed:
+            margin = check_margin(check)
+            if margin and margin[2]:
+                row["thin_margin"] = True
     return rows
 
 
@@ -4582,6 +4689,18 @@ def _bound_results(record, required, review_roles, review_pairings):
                 state = "unsourced" if unsourced else "passed"
             result = {"id": check_id, "state": state,
                       "detail": problem_line(record, check, passed, unsourced) or detail}
+            if state == "passed":
+                margin = check_margin(check)
+                if margin:
+                    result["margin"] = fmt_num(margin[0]) if margin[1] == "money" else margin[0]
+                    result["margin_unit"] = margin[1]
+                    if margin[2]:
+                        result["thin_margin"] = True
+                        result["margin_detail"] = _margin_detail(check, *margin[:2])
+                readings = date_readings(record, check)
+                if readings:
+                    result.update(state="review", detail=_reading_detail(check, readings),
+                                  date_review=True, date_readings=readings)
             if (review_roles or review_pairings) and state == "passed" and check["kind"] == "within_budget":
                 details = []
                 if review_roles:
@@ -5343,7 +5462,10 @@ def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectat
                 actions.append("Reconcile the acceptance criteria with required checks: %s" %
                                ", ".join("%s (%s)" % (check["id"], check["state"]) for check in open_checks))
                 reviews = [check for check in open_checks if check["state"] == "review"]
-                if any(not check.get("pairing_review") or check.get("role_review") for check in reviews):
+                if any(check.get("date_review") for check in reviews):
+                    actions.append("Ask the user which reading of the quoted dates they mean")
+                if any(check.get("role_review") or not (check.get("pairing_review") or check.get("date_review"))
+                       for check in reviews):
                     actions.append("Use explain --review-roles to compare prices and limits with the quoted terms")
                 if any(check.get("pairing_review") for check in reviews):
                     actions.append("Use explain --review-pairings to check which quantity belongs to each rate")
@@ -5352,11 +5474,21 @@ def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectat
             if "resume" in outcome:
                 actions.append(outcome["resume"]["recheck"])
             next_action = ". ".join(actions)
+        # Nothing measured a verified outcome when it binds no check, artifact or
+        # source check: its status rests on the agent's word. A live run on 0.3.68
+        # recorded "verified" with evidence "I wrote it" and handed off COMPLETE.
+        # It still counts as verified, since some acceptance has nothing to
+        # measure, but the handoff says so beside the measured passes.
+        unmeasured = (effective == "verified" and not required and not observations
+                      and "source_check" not in outcome)
+        thin = [check for check in required if check.get("thin_margin")]
         rows.append({
             "id": outcome["id"],
             "text": outcome["text"],
             "owner": outcome["owner"],
             "acceptance": outcome["acceptance"],
+            **({"unmeasured": True} if unmeasured else {}),
+            **({"thin_margins": [check["margin_detail"] for check in thin]} if thin else {}),
             **({"resume": outcome["resume"]} if "resume" in outcome else {}),
             "recorded_status": outcome["status"],
             "effective_status": effective,
@@ -5375,6 +5507,13 @@ def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectat
     else:
         status = "COMPLETE"
     report = {"status": status, "target": record.get("target"), "outcomes": rows}
+    unmeasured = [row["id"] for row in rows if row.get("unmeasured")]
+    if unmeasured:
+        report["unmeasured_outcomes"] = unmeasured
+        report["unmeasured_note"] = UNMEASURED_NOTE
+    thin = [detail for row in rows for detail in row.get("thin_margins", [])]
+    if thin:
+        report["thin_margins"] = list(dict.fromkeys(thin))
     if unchanged_expectations:
         _apply_unchanged_expectations(report, unchanged_expectations, observed_paths)
     return report
@@ -5400,6 +5539,10 @@ def _background_tail(rows):
     return "\n".join(["OUTCOME %s owner %s%s (if rechecking: %s)" % (
         _summary_field(row["id"]), _summary_field(row["owner"]), _resume_context(row),
         _summary_field(row["resume"]["recheck"])) for row in rows] + [BACKGROUND_NOTE])
+
+
+UNMEASURED_NOTE = ("These outcomes are verified on the agent's word alone: no required check, artifact "
+                   "or source check measured them. Tell the user which results were not checked.")
 
 
 def outcome_stop_lines(record, root):

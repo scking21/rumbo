@@ -73,7 +73,7 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | --- | --- | --- |
 | Python engine | **0.3.22** | [Preserve approval after a lost check reply](docs/CHECK-RECOVERY.md) when a worker reconnects. |
 | Local Codex plugin | **0.3.43** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
-| Claude Code plugin | **0.3.69** | Preserve [current checks and restart limits](docs/DELIVERY-SURFACE.md#current-direct-checks). Propose constraints in continuation requests. |
+| Claude Code plugin | **0.3.70** | [Say what a handoff did not measure](docs/UPDATE-2026-12-17-handoff-gaps.md): outcomes verified on the agent's word, passes with a thin margin, and dates with two readings. Keeps 0.3.69's [current checks and restart limits](docs/DELIVERY-SURFACE.md#current-direct-checks). |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -157,6 +157,8 @@ Since 0.3.21 the hook that runs before a file write can hold that write once. Cl
 Since 0.3.67 the prompt hook proposes the sentences of the user's message that look like decisions, each with its exact words and a suggested status (`P1 [deferred] "Let's not book the ropes course yet."`), and `record.py add --from P1 --text "..."` records one as an item whose quote the Stop gate verifies. Proposals never block; unrecorded ones lapse ([details](docs/UPDATE-2026-12-15-decision-capture.md)).
 
 Since 0.3.68 `explain` splits a failing budget's or schedule's overrun among its lines by the Shapley value, and names the lines whose removal alone would clear it, so the agent can tell the user where the overrun comes from without choosing a cut for them ([details](docs/UPDATE-2026-12-17-overrun-split.md)).
+
+Since 0.3.70 `handoff` names outcomes that no check, artifact or source check measured, flags a required check that passes with a thin margin, and holds a pass on a quoted date like 4/3 that fails when read the other way round, so a COMPLETE handoff no longer hides how it was reached ([details](docs/UPDATE-2026-12-17-handoff-gaps.md)).
 
 ## Verify
 
