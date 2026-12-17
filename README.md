@@ -73,7 +73,7 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | --- | --- | --- |
 | Python engine | **0.3.21** | Find the [least time to save](docs/COMPRESSION.md) to meet a deadline with all remaining tasks. |
 | Local Codex plugin | **0.3.41** | Keep conflict summaries scoped to the current work record. |
-| Claude Code plugin | **0.3.67** | [Propose the user's decisions as they say them](docs/UPDATE-2026-12-15-decision-capture.md), recorded with their exact words in one command. |
+| Claude Code plugin | **0.3.68** | [Split an overrun fairly among the lines that cause it](docs/UPDATE-2026-12-17-overrun-split.md), so the user sees which lines carry it and which one alone would clear it. |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -155,6 +155,8 @@ In 0.3, missing or unreadable transcripts now trigger the existing bounded Stop 
 Since 0.3.21 the hook that runs before a file write can hold that write once. Claude Code shows it as a `PreToolUse` hook error whose text starts with `rumbo:`. It lists the record's open problems and the undecided items that the write names, or, in a planning session with no record, asks the agent to start one; the agent then writes again. A session's writes are held at most three times for the record's lines, and once for a missing record ([details](docs/UPDATE-2026-11-26-write-hold.md)).
 
 Since 0.3.67 the prompt hook proposes the sentences of the user's message that look like decisions, each with its exact words and a suggested status (`P1 [deferred] "Let's not book the ropes course yet."`), and `record.py add --from P1 --text "..."` records one as an item whose quote the Stop gate verifies. Proposals never block; unrecorded ones lapse ([details](docs/UPDATE-2026-12-15-decision-capture.md)).
+
+Since 0.3.68 `explain` splits a failing budget's or schedule's overrun among its lines by the Shapley value, and names the lines whose removal alone would clear it, so the agent can tell the user where the overrun comes from without choosing a cut for them ([details](docs/UPDATE-2026-12-17-overrun-split.md)).
 
 ## Verify
 

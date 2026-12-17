@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-17 · [0.3.68 · split an overrun fairly among the lines that cause it](UPDATE-2026-12-17-overrun-split.md)
 - 2026-12-15 · [0.3.67 · propose the user's decisions as they say them](UPDATE-2026-12-15-decision-capture.md)
 - 2026-12-15 · [0.3.66 · a write is held only for the undecided items it names](UPDATE-2026-12-15-typed-words.md)
 - 2026-12-05 · [December 5 · testing when the agent asks, in both directions, over a long horizon](UPDATE-2026-12-05-ask-audit.md)

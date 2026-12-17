@@ -13,6 +13,7 @@ import io
 import itertools
 import decimal
 import datetime
+from fractions import Fraction
 import functools
 import hashlib
 import json
@@ -4086,6 +4087,90 @@ def _quantity_pairings(check):
             "sensitive": low["arithmetic_ok"] != high["arithmetic_ok"]}
 
 
+OVERRUN_SPLIT_MAX_LINES = 16
+OVERRUN_SPLIT_MAX_PLACES = 40
+
+
+def _overrun_split(values, limit):
+    """Split an overrun among the lines that cause it, by the Shapley value.
+
+    Each line is a player in the cooperative game v(S) = max(0, sum(S) - limit):
+    how far that set of lines alone would go past the limit. A line's share is
+    its added overrun averaged over every order in which the lines could be
+    added, so the shares add up to the whole overrun (efficiency), equal lines
+    get equal shares (symmetry) and a line of 0 gets 0 (null player). The
+    Shapley value is the only split with those properties and additivity.
+    A line clears the overrun alone when the other lines fit the limit without
+    it (a swing line, as in the Banzhaf index). This describes the arithmetic
+    and never chooses a cut, which is the user's call.
+    """
+    values = [decimal.Decimal(str(value)) for value in values]
+    limit = decimal.Decimal(str(limit))
+    exact = [Fraction(value) for value in values]
+    total, cap = sum(exact, Fraction(0)), Fraction(limit)
+    if total <= cap:
+        return None
+    over = total - cap
+    result = {"rule": "shapley", "over_by": _fraction_text(over, None),
+              "lines_that_clear_it_alone": [index for index, value in enumerate(exact)
+                                            if total - value <= cap]}
+    places = max([0] + [-value.as_tuple().exponent for value in values + [limit]])
+    reason = ("the limit is below zero" if cap < 0
+              else "more than %d lines" % OVERRUN_SPLIT_MAX_LINES if len(values) > OVERRUN_SPLIT_MAX_LINES
+              else "more than %d decimal places" % OVERRUN_SPLIT_MAX_PLACES
+              if places > OVERRUN_SPLIT_MAX_PLACES else None)
+    if reason:
+        result.update(shares=None, not_computed=reason)
+        return result
+    scale = 10 ** places
+    ints = [int(value * scale) for value in exact]
+    cap_int, count = int(cap * scale), len(ints)
+    factorial = [math.factorial(k) for k in range(count + 1)]
+    shares = []
+    for index, amount in enumerate(ints):
+        # Subsets of the other lines, counted by (size, sum), so the work grows
+        # with the number of distinct sums rather than with every ordering.
+        subsets = {(0, 0): 1}
+        for other, value in enumerate(ints):
+            if other != index:
+                grown = dict(subsets)
+                for (size, subtotal), ways in subsets.items():
+                    key = (size + 1, subtotal + value)
+                    grown[key] = grown.get(key, 0) + ways
+                subsets = grown
+        weighted = 0
+        for (size, subtotal), ways in subsets.items():
+            gain = max(0, subtotal + amount - cap_int) - max(0, subtotal - cap_int)
+            if gain:
+                weighted += ways * factorial[size] * factorial[count - size - 1] * gain
+        shares.append(Fraction(weighted, factorial[count] * scale))
+    digits = places + 2
+    shown = _rounded_shares(shares, over, digits)
+    result["shares"] = shown
+    result["rounded"] = any(Fraction(decimal.Decimal(text)) != share for text, share in zip(shown, shares))
+    return result
+
+
+def _fraction_text(value, digits):
+    """Exact decimal text of a Fraction whose denominator divides a power of ten."""
+    if digits is None:
+        digits = 0
+        while (value * 10 ** digits).denominator != 1:
+            digits += 1
+    return fmt_num(decimal.Decimal("%dE-%d" % (int(value * 10 ** digits), digits)))
+
+
+def _rounded_shares(shares, over, digits):
+    """Round to `digits` places by largest remainder, so the shown shares add up exactly."""
+    unit = 10 ** digits
+    floors = [math.floor(share * unit) for share in shares]
+    short = int(over * unit) - sum(floors)
+    order = sorted(range(len(shares)), key=lambda i: (-(shares[i] * unit - floors[i]), i))
+    for i in order[:max(0, short)]:
+        floors[i] += 1
+    return [fmt_num(decimal.Decimal("%dE-%d" % (floor, digits))) for floor in floors]
+
+
 def explain_checks(record, *, review_roles=False, review_pairings=False):
     """Explain current arithmetic without turning source matches into authorization."""
     rows = []
@@ -4102,6 +4187,9 @@ def explain_checks(record, *, review_roles=False, review_pairings=False):
                    status="FAIL" if not passed else "UNSOURCED" if missing else "PASS")
         if check["kind"] == "within_budget":
             row.update(_explain_budget(check, _source_text(record, check)))
+            amounts, _, _, cap, _, excess = _budget(check)
+            if excess > 0:
+                row["overrun_split"] = _overrun_split(amounts, cap)
             pairings = _quantity_pairings(check) if review_pairings else None
             if pairings:
                 row["quantity_pairings"] = pairings
@@ -4112,6 +4200,8 @@ def explain_checks(record, *, review_roles=False, review_pairings=False):
             end, total, finish = _window(check)
             row.update(duration_min=total, finish=fmt_minutes(finish),
                        deadline=fmt_minutes(end), margin_min=end - finish)
+            if finish > end:
+                row["overrun_split"] = _overrun_split(check["segments_min"], end - parse_time(check["start"]))
         else:
             row.update(day_margin=_day_margin(check), assumes_same_year=not _has_year(check["first"]))
     return rows
