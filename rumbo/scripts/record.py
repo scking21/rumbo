@@ -3933,8 +3933,14 @@ def date_readings(record, check):
             options.append((value,))
     if all(len(choices) == 1 for choices in options):
         return None
+    if check["first"] == check["second"]:
+        # One quoted date used for both ends is read the same way at both ends;
+        # swapping only one end would invent a reading the quote never allows.
+        pairs = [(value, value) for value in options[0]]
+    else:
+        pairs = itertools.product(*options)
     readings = []
-    for first, second in itertools.product(*options):
+    for first, second in pairs:
         reading = dict(check, first=first, second=second)
         margin = _day_margin(reading)
         readings.append({"first": first, "second": second, "passed": margin >= 0, "day_margin": margin})

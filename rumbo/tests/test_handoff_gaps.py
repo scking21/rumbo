@@ -145,6 +145,14 @@ class HandoffGapTests(unittest.TestCase):
         code, report = self.run_record("handoff")
         self.assertEqual((code, report["status"]), (0, "COMPLETE"))
 
+    def test_one_quoted_date_at_both_ends_is_read_one_way(self):
+        self.write("The parts arrive 4/3 and are due on the same date, 4/3.",
+                   [self.outcome(required_checks=["due"])],
+                   [dict(id="due", kind="before", first="04-03", second="04-03")])
+        code, report = self.run_record("handoff")
+        self.assertEqual((code, report["status"]), (0, "COMPLETE"))
+        self.assertNotIn("date_readings", report["outcomes"][0]["required_checks"][0])
+
 
 if __name__ == "__main__":
     unittest.main()
