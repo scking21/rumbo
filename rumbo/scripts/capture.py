@@ -106,8 +106,52 @@ CHOICE_QUESTION = re.compile(r"\b(?:which|or|prefer|should (?:we|i|it|the|this)|
                              r"what (?:should|would)|go with|keep)\b", re.I)
 ACTION_REQUEST = re.compile(r"^(?:can|could|would|will) you\b|\b(?:can|could) you (?:click|sign|log|open|check|run|"
                             r"send|approve|re-?verify|finish)\b", re.I)
-CONTINUE = re.compile(r"^(?:(?:no|ok(?:ay)?|yes)[,.!]?\s+)?(?:please\s+)?(?:continue|keep going|go on|try again|"
-                      r"finish it|resume|carry on|thanks?|thank you|that'?s it)\b", re.I)
+CONTINUE = re.compile(r"^(?:(?:no|ok(?:ay)?|yes)[,.!]?\s+)?(?:please\s+)?"
+                      r"(?:(?P<resume>continue|keep going|go on|try again|finish it|resume|carry on)"
+                      r"|thanks?|thank you|that'?s it)\b", re.I)
+# A bare continuation carries no decision. Preserve an explicit boundary in
+# the same sentence, never as permission to carry out the requested work.
+RESUME_LIMIT = re.compile(r"\b(?:only|without|do not|don['’]?t|never|in the background|offline|until)\b", re.I)
+# Match a complete instruction about running work. "Keep" also expresses
+# ordinary adoption, and a visual element can belong in the background.
+WORK_MODE = re.compile(
+    r"\b(?:please\s+)?(?:(?:keep\s+(?:this|that|the)\s+(?:task|work|job|check|checks|review)(?:\s+running)?"
+    r"|let\s+(?:this|that|the)\s+(?:task|work|job|check|checks|review)\s+run)\s+in\s+the\s+background"
+    r"|no\s+foreground\s+(?:checks?|ui|actions?))\b", re.I)
+# The mode must be explicit. Within it, recognize the shape of a restriction,
+# not a list of permitted actions. Each coordinated part must stay negative.
+PROHIBITION = r"(?:do\s+not|don['’]t|never)\s+"
+LIMIT_PREFIX = re.compile(r"(?:[,;:–—]\s*|-\s+)?(?:(?P<without>without)\s+|(?:(?:and|but)\s+)?"
+                          + PROHIBITION + r")", re.I)
+# A second imperative needs its own negative marker. Never infer one after "and".
+LIMIT_JOIN = re.compile(r"(?<=\w)(?:,\s*|\s+)(?=(?:and|but)\s+" + PROHIBITION + r")", re.I)
+LIMIT_NOUN = re.compile(r"(?:(?:a|an|any|the)\s+)?(?:windows?|tabs?|ui|messages?|notifications?|calls?|foreground checks?)", re.I)
+LIMIT_BREAK = re.compile(r"\b(?:if|unless|except|until|when|then|but|instead|otherwise|not|never|no|without|"
+                         r"may|might|can|cannot|could|should|would|will|must|please|you|we|they|i|and|or)\b", re.I)
+
+
+def _work_clause(text):
+    prefix = LIMIT_PREFIX.match(text)
+    if not prefix:
+        return False
+    # "Without" governs a list of gerunds. After "do not", a comma
+    # or "and" could introduce an independent positive instruction.
+    separator = r",?\s+(?:and|or)\s+|,\s*" if prefix["without"] else r"\s+or\s+"
+    for index, part in enumerate(re.split(separator, text[prefix.end():], flags=re.I)):
+        if prefix["without"]:
+            if index:
+                part = re.sub(r"^without\s+", "", part, flags=re.I)
+            if LIMIT_NOUN.fullmatch(part):
+                continue
+            if not re.match(r"[a-z][a-z-]+ing\b", part, re.I):
+                return False
+        elif not re.match(r"[a-z][a-z-]*\b", part, re.I):
+            return False
+        if LIMIT_BREAK.search(part) or not re.fullmatch(r"[\w-]+(?:[ ./][\w-]+)*", part):
+            return False
+    return True
+
+
 COMPLAINT = re.compile(r"^(?:you (?:assumed|are|were|did|didn'?t|have|hallucinat|ignored|failed|drifted|need to do a "
                        r"better)|stop being|why)\b", re.I)
 SCOPE = re.compile(r"\b(?:for (?:this|the) [\w -]{2,30}? only|for (?:this|the) (?:workshop|project|release|session|"
@@ -125,7 +169,22 @@ def _values(sentence):
 def classify(sentence):
     """(kind, status) for one sentence of the user's own text, or None."""
     s = sentence.strip()
-    if len(s) < 3 or QUESTION.search(s) or CONTINUE.match(s) or COMPLAINT.match(s):
+    if len(s) < 3 or QUESTION.search(s) or COMPLAINT.match(s):
+        return None
+    continuation = CONTINUE.match(s)
+    if continuation:
+        return ("constraint", "commitment") if continuation["resume"] and RESUME_LIMIT.search(s) else None
+    mode = WORK_MODE.match(s)
+    if mode:
+        limit = s[mode.end():].strip().rstrip(".!")
+        if not limit or all(_work_clause(part) for part in LIMIT_JOIN.split(limit)):
+            return "constraint", "commitment"
+        return None
+    # Mentioning a mode in quoted or reported text does not convey permission.
+    if WORK_MODE.search(s):
+        for kind, status, pattern in CUES:
+            if kind == "reject" and pattern.match(s):
+                return kind, status
         return None
     if GOAL.search(s):
         return "goal", "commitment"
@@ -153,7 +212,19 @@ def typed_sentences(prompt, R):
             continue
         if fenced or REPLY_QUOTE.match(line) or not line.strip():
             continue
-        out.extend(part.strip() for part in SENTENCE_BREAK.split(line.strip()) if part.strip())
+        line = line.strip()
+        start = 0
+        for boundary in SENTENCE_BREAK.finditer(line):
+            part = line[start:boundary.start()]
+            # Keep a coordinated clause with the mode, including in examples.
+            # Splitting off "and you may ..." could falsely propose permission.
+            if part.endswith(";") and WORK_MODE.search(part) and (
+                    LIMIT_PREFIX.match(line, boundary.start() - 1)
+                    or re.match(r"(?:and|but)\b", line[boundary.end():], re.I)):
+                continue
+            out.append(part)
+            start = boundary.end()
+        out.append(line[start:])
     return out
 
 
@@ -197,6 +268,29 @@ def _changes(sentence, record, R):
     return list(dict.fromkeys(hits))[:3]
 
 
+def _work_scope(quote):
+    # Identify the family even on old "adopt" rows with unrecognized wording.
+    # Losing recognition of a suffix must never enable substring settlement.
+    continuation = CONTINUE.match(quote)
+    return bool(WORK_MODE.match(quote) or
+                (continuation and continuation["resume"] and RESUME_LIMIT.search(quote)))
+
+
+def _work_commitments(record, R):
+    """Index current items by ID. The same words can govern different scopes."""
+    items = record.get("items") or []
+    replaced = {ref for item in items for ref in item.get("replaces") or []}
+    return {item["id"]: (R._fold(item.get("quote") or ""), R._fold(item.get("scope") or ""))
+            for item in items if item.get("id") and item["id"] not in replaced
+            and item.get("status", "commitment") == "commitment"}
+
+
+def _work_match(commitments, quote, scope, R):
+    # Use a stable ID only among equivalent current commitments.
+    target = (quote, R._fold(scope or ""))
+    return min((key for key, value in commitments.items() if value == target), default=None)
+
+
 ANSWER_WORDS = 12
 
 
@@ -210,6 +304,7 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
     held = [R._fold(item.get("quote") or "") for item in record.get("items") or []]
     held.append(R._fold((record.get("objective") or {}).get("quote") or ""))
     held = [quote for quote in held if quote]
+    commitments = _work_commitments(record, R)
     rank = {kind: n for n, (kind, _status, _pattern) in enumerate(CUES)}
     rank["goal"] = -1
     found = []
@@ -217,7 +312,7 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
     reply = " ".join(sentences)
     if asked and CHOICE_QUESTION.search(asked) and not ACTION_REQUEST.search(asked) \
             and sentences and len(reply.split()) <= ANSWER_WORDS and not any(
-            QUESTION.search(x) or CONTINUE.match(x) or COMPLAINT.match(x) for x in sentences) \
+            QUESTION.search(x) or CONTINUE.match(x) or COMPLAINT.match(x) or WORK_MODE.search(x) for x in sentences) \
             and not any(classify(x) for x in sentences):
         quote = R._fold(reply) if len(sentences) > 1 else R._fold(sentences[0])
         if R._quote_in(quote, message) and answer_fingerprint(quote, asked, R) not in dismissed and not any(
@@ -236,13 +331,17 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
             continue
         # A sentence the record already quotes is held, unless one negates the other: that reverses
         # the decision. A short quote ("Yes") inside a longer sentence says too little to hold it.
-        if any(R._quote_in(quote, old) or (len(old.split()) >= 3 and R._quote_in(old, quote)) for old in held):
+        scope = SCOPE.search(sentence)
+        if _work_scope(quote):
+            if _work_match(commitments, quote, scope.group(0) if scope else None, R):
+                continue
+        elif any(R._quote_in(quote, old) or (kind_status[0] != "constraint" and len(old.split()) >= 3
+                                            and R._quote_in(old, quote)) for old in held):
             continue
         if fingerprint(sentence, R) in dismissed:
             continue
         kind, status = kind_status
         row = dict(quote=sentence, kind=kind, status=status)
-        scope = SCOPE.search(sentence)
         if scope:
             row["scope"] = scope.group(0)
         if kind in ("reject", "correct", "defer", "rule"):
@@ -454,9 +553,25 @@ ADD_HINT = ('Record the ones that affect later work: python3 "%s" add --record "
             'in your words>" (--status, --scope or --replaces ID change the suggestion). Skip the rest; they lapse.')
 
 
+def _restore_partial_bindings(store, record, R):
+    """Recover old adoptions bound to a still-current prefix, before applying normal expiry."""
+    by_id = _work_commitments(record, R)
+    changed = False
+    for row in store["proposals"]:
+        if row.get("kind") != "adopt" or not row.get("state", "").startswith("recorded:"):
+            continue
+        old, _ = by_id.get(row["state"].split(":", 1)[1], ("", ""))
+        quote = R._fold(row.get("quote") or "")
+        if (old and WORK_MODE.match(old) and quote != old and quote.startswith(old)
+                and R._quote_in(old, quote) and classify(quote) == ("constraint", "commitment")):
+            row["state"] = "pending"
+            changed = True
+    return changed
+
+
 def settle(store, record, R):
-    """Mark pending proposals the record already holds (an item quoting the sentence, or quoted by
-    it) as recorded, so an item written by hand settles its proposal too. True when changed."""
+    """Settle hand-recorded proposals. Work limits require the full directive in both directions."""
+    commitments = _work_commitments(record, R)
     held = [(item["id"], R._fold(item.get("quote") or "")) for item in record.get("items") or []
             if isinstance(item, dict)]
     changed = False
@@ -464,9 +579,16 @@ def settle(store, record, R):
         if row.get("state") != "pending" or not row.get("quote"):
             continue
         quote = R._fold(row["quote"])
+        if _work_scope(quote):
+            matched = _work_match(commitments, quote, row.get("scope"), R)
+            if matched:
+                row["state"] = "recorded:%s" % matched
+                changed = True
+            continue
+        constraint = row.get("kind") == "constraint"
         for item_id, old in held:
-            if old and (R._quote_in(quote, old, ignore_negation=True) or (
-                    len(old.split()) >= 3 and R._quote_in(old, quote, ignore_negation=True))):
+            if old and (R._quote_in(quote, old, ignore_negation=not constraint) or (
+                    not constraint and len(old.split()) >= 3 and R._quote_in(old, quote, ignore_negation=True))):
                 row["state"] = "recorded:%s" % item_id
                 changed = True
                 break
@@ -493,7 +615,8 @@ def show_lines(args, payload, record, R, script):
     if not isinstance(prompt, str) and not compact:
         return []
     store = load_store(args.record, R)
-    dirty = lapse(store, R)
+    dirty = _restore_partial_bindings(store, record, R)
+    dirty = lapse(store, R) or dirty
     dirty = settle(store, record, R) or dirty
     digest = session_digest(payload.get("session_id"))
     rows = []
@@ -501,7 +624,13 @@ def show_lines(args, payload, record, R, script):
         transcript = payload.get("transcript_path")
         entries = tail_entries(transcript) if isinstance(transcript, str) else []
         asked = asked_from(last_assistant_text(entries))
-        known = set(store["dismissed"]) | {answer_fingerprint(r["quote"], r.get("answers"), R) for r in store["proposals"] if r.get("quote")}
+        # A different session cannot see this session's pending work after compaction.
+        # Current commitments are checked against the record itself, not an old proposal.
+        known = set(store["dismissed"])
+        for row in store["proposals"]:
+            quote = row.get("quote")
+            if quote and (not _work_scope(quote) or (row.get("state") == "pending" and row.get("session") == digest)):
+                known.add(answer_fingerprint(quote, row.get("answers"), R))
         new = dialog_candidates(dialog_answers(entries, R, prompt), record, R, known) + \
             candidates(prompt, record, R, known, asked)
         stamp = _now().isoformat().replace("+00:00", "Z")

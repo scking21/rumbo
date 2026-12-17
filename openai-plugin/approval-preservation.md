@@ -1,7 +1,7 @@
 
 ### Recovering a lost check reply
 
-If the local tool advertises `check_key`, retain a fresh nonsecret key per intended recording along with the project, actor, role, task and both revisions. After a lost reply, read `rumbo_state` and look for that run in `check_runs`. If it is present, use the recorded event. Only the same worker can safely retry an ordinary keyed call with identical inputs. A reconnect changes the worker. Never replay a spent protection token. A key conflict requires reconciling the original target. A receipt identifies the event, while the current task shows the outcomes and any later owner decision.
+If the local tool advertises `check_key`, retain a fresh nonsecret key per intended recording along with the project, actor, role, task and both revisions. After a lost reply, read `rumbo_state` and look for that run in `check_runs`. If it is present, use the recorded event. Only the same worker can safely retry an ordinary keyed call with identical inputs. A reconnect changes the worker. On an accepted target, another worker’s matching key triggers CHECK_KEY_CONFLICT. Read the original run and latest decision; never drop or rotate the key just to retry. Never replay a spent protection token. A key conflict requires reconciling the original target. A receipt identifies the event, while the current task shows the outcomes and any later owner decision.
 
 ### Rechecking an accepted task
 

@@ -202,6 +202,51 @@ class OutcomeHandoffTests(unittest.TestCase):
                 process.kill()
                 timer.join()
 
+    def test_year_boundary_defers_contact_only_for_background_work(self):
+        for mode in ("background", "interactive"):
+            resume = {"mode": mode, "limits": "No contact" if mode == "background" else "Local review",
+                      "recheck": "Inspect the printed dates"}
+            doc = self.base([dict(self.runnable(), resume=resume)])
+            doc["checks"] = [dict(id="D1", kind="before", first="12-30", second="01-02")]
+            self.write(doc)
+            for phase in ("prompt", "compact", "stop", "repeat"):
+                with self.subTest(mode=mode, phase=phase):
+                    if phase in ("stop", "repeat"):
+                        text = json.loads(self.stop("year-" + mode).stdout)["reason"]
+                    else:
+                        payload = {"prompt": "Status?"} if phase == "prompt" else {"source": "compact"}
+                        text = self.run_cli("show", "--record", self.record_path,
+                                            payload=json.dumps(payload)).stdout
+                    self.assertIn("D1", text)
+                    if mode == "interactive" and phase == "repeat":
+                        self.assertIn("still open", text)
+                        continue
+                    for value in ("12-30", "01-02", "in the same year", "following year", "both years"):
+                        self.assertIn(value, text)
+                    if mode == "background":
+                        for value in ("worker", resume["limits"], resume["recheck"], "authorized handoff"):
+                            self.assertIn(value, text)
+                        for advice in ("ask the user", "tell the user", "ask which date", "add one line"):
+                            self.assertNotIn(advice, text.lower())
+                    else:
+                        self.assertIn("ask the user for both years", text)
+            self.assertEqual(json.loads(self.handoff().stdout)["status"], "CONTINUE")
+
+    def test_background_stop_repeat_and_compaction_keep_the_limit_without_requesting_contact(self):
+        resume = {"mode": "background", "limits": "No messages or UI", "recheck": "Read the index on disk"}
+        self.write(self.base([dict(self.runnable(), resume=resume)]))
+        for phase in ("stop", "repeat", "compact"):
+            with self.subTest(phase=phase):
+                if phase == "compact":
+                    text = self.run_cli("show", "--record", self.record_path,
+                                        payload=json.dumps({"source": "compact", "hook_event_name": "SessionStart"})).stdout
+                else:
+                    text = json.loads(self.stop("quiet").stdout)["reason"]
+                for value in ("worker", "background", resume["limits"], resume["recheck"], "write and read back"):
+                    self.assertIn(value, text)
+                for advice in ("add one line", "plainly to the user", "ask the user", "tell the user"):
+                    self.assertNotIn(advice, text.lower())
+
     def test_a_repeat_names_a_runnable_outcome_by_its_text(self):
         self.write(self.base([self.runnable()]))
         self.assertIn("OUTCOME O2: RUNNABLE", json.loads(self.stop("repeat").stdout)["reason"])
@@ -335,6 +380,49 @@ class OutcomeHandoffTests(unittest.TestCase):
                 result = self.handoff()
                 self.assertEqual(result.returncode, 1)
                 self.assertIn("RECORD_BAD_REF", result.stdout)
+
+    def test_resume_context_survives_compaction_stale_files_and_a_real_blocker(self):
+        resume = {"mode": "background", "limits": "No messages or uploads", "recheck": "Inspect the local index"}
+        for row in (self.runnable(), self.blocked(), self.verified()):
+            with self.subTest(status=row["status"]):
+                doc = self.base([dict(row, resume=resume)])
+                self.write(doc)
+                if row["status"] == "verified":
+                    with open(os.path.join(self.project, row["artifacts"][0]["path"]), "ab") as handle:
+                        handle.write(b"changed")
+                result = self.handoff()
+                report = json.loads(result.stdout)
+                outcome = report["outcomes"][0]
+                self.assertEqual(outcome["resume"], resume)
+                self.assertEqual(outcome["owner"], row["owner"])
+                if row["status"] == "blocked":
+                    self.assertEqual(report["status"], "BOUNDED")
+                    self.assertIsNone(outcome["next_action"])
+                else:
+                    self.assertEqual(report["status"], "CONTINUE")
+                    self.assertIn(row.get("next_action", resume["recheck"]), outcome["next_action"])
+                    self.assertIn(resume["limits"], self.stop("limited-" + row["id"]).stdout)
+                for long in (False, True):
+                    if long:
+                        doc["target"] = "long target " * 500
+                        self.write(doc)
+                    shown = self.run_cli("show", "--record", self.record_path,
+                                         payload=json.dumps({"source": "compact", "hook_event_name": "SessionStart"}))
+                    for expected in (row["owner"], row["acceptance"], *resume.values()):
+                        self.assertIn(expected, shown.stdout)
+                    if row["status"] == "verified":
+                        self.assertNotIn("): COMPLETE", shown.stdout)
+                    if row["status"] == "blocked":
+                        self.assertIn(row["restart_trigger"], shown.stdout)
+
+    def test_malformed_resume_context_does_not_silently_discard_a_limit(self):
+        valid = {"mode": "background", "limits": "Offline only", "recheck": "Read the index"}
+        for value in (False, {}, dict(valid, mode="automatic"), dict(valid, limits=""),
+                      dict(valid, limits="x" * 241), dict(valid, recheck="a\nb"), dict(valid, extra="yes")):
+            self.write(self.base([dict(self.runnable(), resume=value)]))
+            result = self.run_cli("validate", "--record", self.record_path)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("resume", result.stderr + result.stdout)
 
     def test_show_orients_without_claiming_hash_freshness(self):
         self.write(self.base([self.runnable()]))

@@ -12,6 +12,23 @@ from .protocol import ARTIFACT, CONTRACT, TASK, Protocol, prop, rpc_error, serve
 from .registry import ExistingProjectEngine, ProjectRegistry
 
 
+class _InstalledEngine(ExistingProjectEngine):
+    def _guard_new_keyed_check(self, args, state):
+        # A reconnect has no reliable link to the previous worker. Do not
+        # impersonate it, or replace approval on a possible lost-reply retry.
+        # The ledger lock does not freeze files. An editor could restore
+        # approved bytes between projection and successful preparation.
+        task = self._task(args['task_id'], state)
+        if task['status'] not in ('accepted', 'stale'):
+            return
+        match_fields = ('task_id', 'contract_revision', 'artifact_revision', 'check_key')
+        for run in state.get('check_runs', ()):
+            if (run['role'] == self.role and run['actor'] != self.actor
+                    and all(run[k] == args[k] for k in match_fields)):
+                fail('CHECK_KEY_CONFLICT', 'Another worker recorded this key on the same revisions. Approval may be affected. '
+                     'Read check_runs and the latest decision in rumbo_state. Do not retry a lost reply as new evidence.')
+
+
 class _UnboundEngine:
     role = 'worker'
 
@@ -48,7 +65,7 @@ def installed_tool_definitions():
     for tool in local:
         tool['inputSchema']['properties'].update(SUBMISSION_INPUTS.get(tool['name'], {}))
         if tool['name'] == 'rumbo_run_checks':
-            tool['description'] += ' This records new evidence and can suspend acceptance and dependent work. For a read-only recheck use rumbo_verify_checks.'
+            tool['description'] += ' This records new evidence and can suspend acceptance and dependent work. For a read-only recheck use rumbo_verify_checks. After a reconnect, read check_runs in rumbo_state first; a key matching another worker on accepted revisions is held for reconciliation.'
         if tool['name'] == 'rumbo_submit_artifact':
             tool['description'] += ' For a reviewed file, pass its independently observed digest and prior artifact revision. On a mismatch reread the file and current task before retrying.'
     return [
@@ -162,7 +179,7 @@ class InstalledProtocol(Protocol):
                         if self.alias is not None:
                             fail('PROJECT_ALREADY_BOUND', 'This process is already bound; start a new connection to select another project')
                         entry = self.registry.resolve(args['alias'])
-                        engine = ExistingProjectEngine(entry['root'], self.actor, expected=entry, guard=self.registry.verify, clock=self.clock)
+                        engine = _InstalledEngine(entry['root'], self.actor, expected=entry, guard=self.registry.verify, clock=self.clock)
                         self.engine = engine
                         self.alias = args['alias']
                         result = _success(dict(alias=self.alias, project_id=engine.project_id, contract_revision=engine.contract_revision, actor=self.actor, role='worker'),

@@ -869,6 +869,9 @@ class Engine:
             return run
         return None
 
+    def _guard_new_keyed_check(self, args, state):
+        """Installed workers can veto ambiguous retries. Stable CLI actors keep separate keys."""
+
     @classmethod
     def _read_retired_check_observations(cls, db, invalid_code, limit_code):
         schema = db.execute("SELECT type,sql FROM sqlite_master WHERE name='retired_check_observations'").fetchone()
@@ -971,6 +974,10 @@ class Engine:
                 if self._check_observation_is_retired(db, target, check_observation_id):
                     fail('STALE_CHECK_OBSERVATION', 'This protected check was explicitly superseded. Read current state; do not retry the old recording.')
             data = self._prepare(action, arguments, state, now)
+            if keyed_check and check_observation_id is None:
+                # Check after validating the actual bytes, still under the write
+                # lock. A one-use observation identifies an explicit recording.
+                self._guard_new_keyed_check(arguments, state)
             event = dict(action=action, data=data, actor=self.actor, role=self.role, at=now)
             # Explicitly record carryover on new events. Replaying older revisions
             # still clears their leases, rather than reviving a previously revoked claim.

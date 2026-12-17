@@ -2012,7 +2012,7 @@ def problem_line(record, check, passed, unsourced):
         return "%s: %s. Check the price and total limit against the quote (unsourced: %s)." % (
             prefix, swapped, ", ".join(unsourced))
     if not passed:
-        line = status_line(check)
+        line = status_line(check, defer_years=check["kind"] == "before" and bool(_background_rows(record)))
         if unsourced:
             line += " (also unsourced: %s%s)" % (", ".join(unsourced), "; " + note if note else "")
         # In a long live run the agents' own estimates made budgets fail that the
@@ -3294,6 +3294,14 @@ def _validate_outcomes(record):
             value = outcome.get(field)
             if not isinstance(value, str) or not value.strip():
                 faults.append("%s.%s: RECORD_MISSING_FIELD: add nonempty %s" % (base, field, field))
+        if "resume" in outcome:
+            resume = outcome["resume"]
+            if (not isinstance(resume, dict) or resume.keys() != {"mode", "limits", "recheck"}
+                    or resume["mode"] not in ("background", "interactive")
+                    or not all(isinstance(value, str) and value.strip() and len(value) <= 240
+                               and value.isprintable() for value in (resume["limits"], resume["recheck"]))):
+                faults.append("%s.resume: RECORD_BAD_FIELD: use background or interactive mode and "
+                              "single-line limits and recheck of 1-240 characters" % base)
         status = outcome.get("status")
         if status not in OUTCOME_STATUSES:
             faults.append("%s.status: RECORD_BAD_STATUS: use one of %s" %
@@ -3886,7 +3894,7 @@ def _day_margin(check):
     return (parse_date(check["second"], leap) - parse_date(check["first"], leap)).days
 
 
-def evaluate_check(check):
+def evaluate_check(check, *, defer_years=False):
     """Return (passed, detail-or-None) for one validated check."""
     kind = check["kind"]
 
@@ -3911,8 +3919,12 @@ def evaluate_check(check):
         detail = "%s is %d %s after %s" % (check["first"], days, unit, check["second"])
         if not _has_year(check["first"]) and days > 182:
             # More than half a year "after" usually means the dates cross a new year.
-            detail += (" in the same year; if %s is in the following year, ask the user "
-                       "for both years" % check["second"])
+            if defer_years:
+                detail += (" in the same year. If %s is in the following year, defer clarification "
+                           "of both years to an authorized handoff." % check["second"])
+            else:
+                detail += (" in the same year; if %s is in the following year, ask the user "
+                           "for both years" % check["second"])
         return False, detail
 
     amounts, labels, total, cap, item_cap, excess = _budget(check)
@@ -4207,9 +4219,9 @@ def explain_checks(record, *, review_roles=False, review_pairings=False):
     return rows
 
 
-def status_line(check):
+def status_line(check, *, defer_years=False):
     """'<id>: PASS|FAIL <kind>[ <label>][: <detail>]'."""
-    passed, detail = evaluate_check(check)
+    passed, detail = evaluate_check(check, defer_years=defer_years)
     line = "%s: %s %s" % (check["id"], "PASS" if passed else "FAIL", check["kind"])
     label = check.get("label") or ""
     if label:
@@ -4219,7 +4231,7 @@ def status_line(check):
     return line
 
 
-def failing_checks(record):
+def failing_checks(record, *, defer_years=False):
     """List of (check, detail) for every failing check, in record order."""
     results = []
     replaced = retired_checks(record)
@@ -4227,7 +4239,7 @@ def failing_checks(record):
         if check.get("id") in replaced:
             continue
         try:
-            passed, detail = evaluate_check(check)
+            passed, detail = evaluate_check(check, defer_years=defer_years)
         except (KeyError, TypeError):
             continue
         if not passed:
@@ -4419,7 +4431,7 @@ def open_problem_lines(record):
     the sources (see replaced_sources).
     """
     lines = []
-    for check, detail in failing_checks(record):
+    for check, detail in failing_checks(record, defer_years=bool(_background_rows(record))):
         own = own_amounts_only(record, check) if check["kind"] == "within_budget" else None
         if own:
             lines.append("CONFLICT %s: %s (%s) -> %s" % (check["id"], detail, own, OWN_AMOUNTS_ACTION))
@@ -5337,12 +5349,15 @@ def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectat
                     actions.append("Use explain --review-pairings to check which quantity belongs to each rate")
             if source_problem:
                 actions.append("Reconcile the reviewed source check: " + source_check["detail"])
+            if "resume" in outcome:
+                actions.append(outcome["resume"]["recheck"])
             next_action = ". ".join(actions)
         rows.append({
             "id": outcome["id"],
             "text": outcome["text"],
             "owner": outcome["owner"],
             "acceptance": outcome["acceptance"],
+            **({"resume": outcome["resume"]} if "resume" in outcome else {}),
             "recorded_status": outcome["status"],
             "effective_status": effective,
             "evidence": outcome.get("evidence"),
@@ -5365,6 +5380,28 @@ def outcome_report(record, root, max_bytes=None, checks=None, unchanged_expectat
     return report
 
 
+def _resume_context(row):
+    resume = row.get("resume")
+    if not resume:
+        return ""
+    return " [%s, limits: %s]" % (resume["mode"], _summary_field(resume["limits"]))
+
+
+BACKGROUND_NOTE = ("Keep working within the recorded background limits. This check grants no permission "
+                   "to contact anyone or change modes. Retain any unresolved issues for the next authorized handoff.")
+
+
+def _background_rows(record):
+    return [row for row in record.get("outcomes") or [] if row.get("resume", {}).get("mode") == "background"]
+
+
+def _background_tail(rows):
+    # Never abbreviate away the owner or restrictions on a repeated Stop.
+    return "\n".join(["OUTCOME %s owner %s%s (if rechecking: %s)" % (
+        _summary_field(row["id"]), _summary_field(row["owner"]), _resume_context(row),
+        _summary_field(row["resume"]["recheck"])) for row in rows] + [BACKGROUND_NOTE])
+
+
 def outcome_stop_lines(record, root):
     """Only actionable or stale rows block Stop; blocked rows remain a BOUNDED handoff."""
     report = outcome_report(record, root, max_bytes=HOOK_ARTIFACT_LIMIT)
@@ -5376,10 +5413,10 @@ def outcome_stop_lines(record, root):
         if stale:
             details = ", ".join("%s %s" % (artifact["path"], artifact["state"]) for artifact in stale)
             lines.append("OUTCOME %s: STALE_EVIDENCE: %s -> owner %s; %s" %
-                         (row["id"], details, row["owner"], row["next_action"]))
+                         (row["id"], details, row["owner"] + _resume_context(row), row["next_action"]))
         else:
             lines.append("OUTCOME %s: RUNNABLE: %s -> owner %s; next %s" %
-                         (row["id"], row["text"], row["owner"], row["next_action"]))
+                         (row["id"], row["text"], row["owner"] + _resume_context(row), row["next_action"]))
     return lines
 
 
@@ -5393,7 +5430,7 @@ def _recorded_outcome_lines(record):
     elif any(row["status"] == "blocked" for row in outcomes):
         status = "BOUNDED"
     else:
-        status = "COMPLETE"
+        status = "RECHECK" if any("resume" in row for row in outcomes) else "COMPLETE"
     lines = ["Target: %s" % record["target"],
              "Handoff (recorded status; run handoff to verify artifact hashes): %s" % status]
     priority = {"runnable": 0, "blocked": 1, "verified": 2}
@@ -5403,6 +5440,9 @@ def _recorded_outcome_lines(record):
         if row["status"] == "blocked" and row.get("restart_trigger"):
             detail = (detail + "; " if detail else "") + "resume when " + row["restart_trigger"]
         line = "OUTCOME %s [%s] owner %s: %s" % (row["id"], row["status"], row["owner"], row["text"])
+        if "resume" in row:
+            line += _resume_context(row) + " acceptance: %s (if rechecking: %s)" % (
+                _summary_field(row["acceptance"]), _summary_field(row["resume"]["recheck"]))
         if detail:
             line += " -> %s" % detail
         lines.append(line)
@@ -5776,6 +5816,8 @@ def _receipt_report(report, outcome_id):
     for key in ("source_expectations", "cited_value_expectations", "unchanged_expectations"):
         if key in report:
             receipt[key] = [item for item in report[key] if item["outcome"] == outcome_id]
+    if selected and "resume" in selected:
+        receipt["target"] = report["target"]
     if "delivery_gate" in report:
         receipt["delivery_gate"] = report["delivery_gate"]
     observation = report.get("cited_artifact_observation")
@@ -5819,12 +5861,12 @@ def _delivery_read(path, label, optional=False):
         raise ValueError(label + " changed or is unreadable") from None
 
 
-def _delivery_object(raw, fields, label):
+def _delivery_object(raw, fields, label, optional=()):
     try:
         value = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_json_fields)
     except (ValueError, RecursionError):
         raise ValueError(label + " is not a valid JSON object") from None
-    if not isinstance(value, dict) or value.keys() != set(fields):
+    if not isinstance(value, dict) or not set(fields) <= value.keys() <= set(fields).union(optional):
         raise ValueError(label + " fields do not match the delivery protocol")
     if "version" in value and (type(value["version"]) is not int or value["version"] != 1):
         raise ValueError(label + " version must be 1")
@@ -5872,7 +5914,8 @@ def _delivery_approval(root, *, guarded=False):
     if (not _delivery_id(binding["approval_id"]) or not _delivery_id(binding["sha256"], SHA256_TEXT)
             or hashlib.sha256(raw).hexdigest() != binding["sha256"]):
         raise ValueError("scope bytes do not match the current owner approval")
-    scope = _delivery_object(raw, ("version", "approval_id", "required", "forbidden"), "owner scope")
+    scope = _delivery_object(raw, ("version", "approval_id", "required", "forbidden"),
+                             "owner scope", optional=("direct_checks",))
     if scope["approval_id"] != binding["approval_id"]:
         raise ValueError("scope approval ID does not match the owner approval pin")
     required, forbidden = scope["required"], scope["forbidden"]
@@ -5883,6 +5926,11 @@ def _delivery_approval(root, *, guarded=False):
             or not all(_delivery_id(surface, DELIVERY_SURFACE) for surface in forbidden)
             or len(set(forbidden)) != len(forbidden) or set(required.values()).intersection(forbidden)):
         raise ValueError("owner scope must have named required outcomes and disjoint forbidden surfaces")
+    if "direct_checks" in scope:
+        checks = scope["direct_checks"]
+        if (not isinstance(checks, dict) or checks.keys() != required.keys()
+                or not all(_delivery_id(value) for value in checks.values())):
+            raise ValueError("direct_checks must name a check ID for each required outcome")
     return binding, scope
 
 
@@ -5940,15 +5988,26 @@ def _delivery_gate(root, stage, inputs, report=None, required=False):
             if not proof_digest:
                 raise ValueError("caller-pinned delivery observation SHA-256 is required")
             proof = _delivery_input(proof_path, "delivery observations", "observations", binding, proof_digest)
+            direct = scope.get("direct_checks")
+            expected = fields | artifact | {"purpose", "passed", "observed"}
+            if direct:
+                result.update(direct_checks=direct, observation_sha256=proof_digest)
             observations = {}
             for row in proof:
-                if (not isinstance(row, dict) or row.keys() != fields | artifact | {"purpose", "passed", "observed"}
+                # A well-formed legacy observation falls through to the
+                # per-outcome hold below so the caller knows who must recheck.
+                shapes = (expected,)
+                if direct and isinstance(row, dict) and row.get("purpose") == "delivery":
+                    shapes += (expected | {"check_id", "source", "record_sha256"},)
+                if (not isinstance(row, dict) or row.keys() not in shapes
                         or not _delivery_id(row["outcome"]) or not _delivery_id(row["surface"], DELIVERY_SURFACE)
                         or not _delivery_artifact(row) or row["purpose"] not in ("internal", "delivery")
                         or type(row["passed"]) is not bool or type(row["observed"]) is not bool):
                     raise ValueError("delivery observations have invalid rows")
                 if row["purpose"] == "internal":
                     continue
+                if direct and row["outcome"] not in proposed:
+                    raise ValueError("unplanned delivery observation for " + row["outcome"])
                 if row["outcome"] in observations:
                     raise ValueError("delivery observations have competing receipts for one outcome")
                 observations[row["outcome"]] = row
@@ -5956,6 +6015,13 @@ def _delivery_gate(root, stage, inputs, report=None, required=False):
             result["verified_deliverables"] = []
             for outcome, deliverable in proposed.items():
                 receipt = observations.get(outcome, {})
+                if direct:
+                    # Only the caller can attest the observation or rotate the
+                    # attempt ID. Bind those reviewed bytes to this exact record.
+                    result["recheck_outcome"] = outcome
+                    if (receipt.get("source") != "direct" or receipt.get("check_id") != direct[outcome]
+                            or receipt.get("record_sha256") != report["record_sha256"]):
+                        raise ValueError("no current direct observation for " + outcome)
                 if (not receipt.get("passed") or not receipt.get("observed")
                         or any(receipt.get(key) != value for key, value in deliverable.items())):
                     raise ValueError("no matching observed passing delivery proof for " + outcome)
@@ -5966,6 +6032,7 @@ def _delivery_gate(root, stage, inputs, report=None, required=False):
                     for item in record_row.get("artifacts", [])
                 ):
                     raise ValueError("no current exact verified outcome artifact for " + outcome)
+                result.pop("recheck_outcome", None)
                 result["verified_deliverables"].append(deliverable)
             if report["status"] != "COMPLETE":
                 raise ValueError("current handoff still has unresolved outcomes")
@@ -6067,15 +6134,24 @@ def _handoff_result(record_path, root, expected, project_identity=None, cache=No
     if observe_outcome:
         report["cited_artifact_observation"] = _observed_cited_artifact(
             record, report, observe_outcome, cited_expectations[observe_outcome], root)
+    report["record_sha256"] = record_sha256
     gate = _delivery_gate(root, delivery_stage, delivery_inputs, report,
                           required=delivery_stage == "external-delivery")
     if gate is not None:
+        if gate["status"] == "PASS":
+            # File observation can outlast a correction. Re-read the exact
+            # reviewed bytes before returning a guarded success, even on a stream.
+            try:
+                unchanged = _read_record_bytes(record_path, len(raw)) == raw
+            except LoadError:
+                unchanged = False
+            if not unchanged:
+                gate = dict(gate, status="HOLD", detail="reviewed record changed or became unreadable during handoff")
         report["delivery_gate"] = gate
         if gate["status"] == "HOLD" and report["status"] != "CONTINUE":
             report["status"] = "BOUNDED"
     report["objective"] = record["objective"]["text"]
     report["project_root"] = root
-    report["record_sha256"] = record_sha256
     exit_code = 0 if report["status"] == "COMPLETE" else 1
     if receipt_for is not None:
         receipt = _receipt_report(report, receipt_for)
@@ -6415,12 +6491,16 @@ def cmd_show(args):
         lines.append(COMPACT_NOTE)
     # Open problems come first, so they lead the context and survive truncation.
     problems = open_problem_lines(record)
+    background = _background_rows(record)
+    if background:
+        # Retain the actual conflicts without interactive response prompts.
+        problems = [line.partition(" -> ")[0] for line in problems]
     session_id = payload.get("session_id") if isinstance(payload, dict) else None
     told, _, _ = _current_told(session_id, record, snapshot)
     told_lines = [line for line in problems if _problem_told(record, told, line)]
     problems = [line for line in problems if line not in told_lines]
     if problems:
-        lines.append(OPEN_HEADER)
+        lines.append("Open problems:" if background else OPEN_HEADER)
         lines.extend(problems)
     if told_lines:
         lines.append(TOLD_HEADER)
@@ -6469,16 +6549,28 @@ def cmd_show(args):
         lead = next((row for row in outcomes if row["status"] == "runnable"), None)
         if lead is None:
             lead = next((row for row in outcomes if row["status"] == "blocked"), None)
+        if lead is None:
+            lead = next((row for row in outcomes if "resume" in row), None)
         if lead is not None:
             def bounded(value, maximum):
                 safe = _summary_field(value)
                 return safe if len(safe) <= maximum else safe[:maximum - 1] + "…"
-            direction = ("next " + bounded(lead["next_action"], 240) if lead["status"] == "runnable"
-                         else bounded(lead["blocker"], 130) + "; resume when " + bounded(lead["restart_trigger"], 110))
+            if lead["status"] == "runnable":
+                direction = "next " + bounded(lead["next_action"], 240)
+                status = "CONTINUE"
+            elif lead["status"] == "blocked":
+                direction = bounded(lead["blocker"], 130) + "; resume when " + bounded(lead["restart_trigger"], 110)
+                status = "BOUNDED"
+            else:
+                direction = "run handoff before relying on recorded evidence"
+                status = "RECHECK"
             priority_line = "OUTCOME %s [%s] owner %s: %s -> %s" % (
                 bounded(lead["id"], 40), lead["status"], bounded(lead["owner"], 72),
                 bounded(lead["text"], 120), direction)
-            status = "CONTINUE" if lead["status"] == "runnable" else "BOUNDED"
+            if "resume" in lead:
+                priority_line = (_resume_context(lead) + " acceptance: " + bounded(lead["acceptance"], 150)
+                                 + " (if rechecking: " + _summary_field(lead["resume"]["recheck"])
+                                 + ") " + priority_line)
             prefix = "Handoff (recorded status; run handoff to verify artifact hashes): " + status
             remaining_header = [line for line in header.split("\n") if line != prefix
                                 and not line.startswith("OUTCOME " + lead["id"] + " [" + lead["status"] + "] ")]
@@ -6507,7 +6599,7 @@ def cmd_show(args):
     print(RECORD_BEGIN)
     print(text)
     print(RECORD_END)
-    print(ASK_NOTE)
+    print(BACKGROUND_NOTE if background else ASK_NOTE)
     _capture_show(args, payload, record)
     return 0
 
@@ -7069,6 +7161,8 @@ def _stop_gate(args, hook_input):
     if faults:
         return _block_bounded(session_id, [BROKEN_RECORD] + faults[:5], BROKEN_TAIL, chained=chained)
 
+    background = _background_rows(record)
+    tail = _background_tail(background) if background else CONFLICT_TAIL
     parts, problem_ids = record_problems(record)
     outcome_parts = outcome_stop_lines(record, _record_project_root(args.record))
     parts.extend(outcome_parts)
@@ -7118,7 +7212,8 @@ def _stop_gate(args, hook_input):
         folded = _Messages(folded_turns)
         saved = _read_ledger(args.record)
         if saved is None:
-            ledger_parts.append(LEDGER_UNREADABLE)
+            ledger_parts.append("LEDGER_UNREADABLE: keep the unreadable ledger intact for review"
+                                if background else LEDGER_UNREADABLE)
         ledger = saved or {}
         changed = False
         items = record.get("items") or []
@@ -7165,7 +7260,8 @@ def _stop_gate(args, hook_input):
             try:
                 _write_ledger(args.record, ledger)
             except OSError:
-                ledger_parts.append(LEDGER_UNWRITABLE)
+                ledger_parts.append("LEDGER_UNWRITABLE: quotes could not be saved for later verification"
+                                    if background else LEDGER_UNWRITABLE)
         behind = record_behind_line(record, messages)
         if behind:
             parts.append(behind)
@@ -7186,7 +7282,8 @@ def _stop_gate(args, hook_input):
                 except OSError:
                     pass
         if ledger_parts:
-            return _block_bounded(session_id, ledger_parts, CONFLICT_TAIL, chained=chained, marker=".ledger-")
+            return _block_bounded(session_id, ledger_parts, tail, chained=chained, marker=".ledger-",
+                                  short_repeat=not background)
         if not record.get("items") and not record.get("checks") and not record.get("outcomes") \
                 and _nudge_empty_record(session_id, chained):
             print(json.dumps({"decision": "block", "reason": EMPTY_REASON}))
@@ -7205,13 +7302,14 @@ def _stop_gate(args, hook_input):
         _prune_named(session_id, ".", ledger_parts + parts)
         _prune_named(session_id, suffix + ".", [])
         if ledger_parts:
-            return _block_bounded(session_id, ledger_parts, CONFLICT_TAIL, chained=chained, marker=".ledger-")
+            return _block_bounded(session_id, ledger_parts, tail, chained=chained, marker=".ledger-",
+                                  short_repeat=not background)
         return 0
     labels = {check["id"]: check.get("label") or check["kind"] for check in record.get("checks") or []}
     # The short repeat names an outcome by its text, as it names a check by its label.
     labels.update({"OUTCOME %s" % row["id"]: row["text"] for row in record.get("outcomes") or []})
     conflict_scopes = {part: scopes[key] for part, key in zip(parts, problem_ids) if key in scopes}
-    return _block_bounded(session_id, ledger_parts + parts, CONFLICT_TAIL, remembered, chained,
+    return _block_bounded(session_id, ledger_parts + parts, tail, remembered, chained, short_repeat=not background,
                           shown=ledger_parts + shown, labels=labels, scopes=conflict_scopes, record_suffix=suffix)
 
 
@@ -8063,7 +8161,7 @@ def _prune_named(session_id, marker, parts):
 
 
 def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, marker=".", shown=None,
-                   labels=None, scopes=None, record_suffix=None):
+                   labels=None, scopes=None, record_suffix=None, short_repeat=True):
     """Print a Stop-hook block, at most MAX_BLOCKS times per session, then once for each problem
     no block has named, at a stop that is not right after a block; always exit 0.
 
@@ -8156,7 +8254,7 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
         remember(named | {keys[part] for part in visible})
         if late:
             display = "\n".join(fresh) + "\n" + tail
-        elif repeat:
+        elif repeat and short_repeat:
             ids = [part.split(":")[0] for part in (parts if shown is None else shown) if not part.startswith("rumbo")]
             names = ", ".join("%s (%s)" % (name, labels[name]) if labels and name in labels else name
                               for name in ids) or "the decision record"

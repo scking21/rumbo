@@ -130,6 +130,293 @@ class CaptureTests(unittest.TestCase):
         self.assertNotIn("P1", out)
         self.assertNotIn("shown before", out)
 
+    def test_bound_mode_recovers_the_actual_id_in_both_orders(self):
+        head = "Keep this task in the background"
+        full = head + " without opening windows or sending messages."
+        for order in (("A", "B"), ("B", "A")):
+            for replaced in (None, "A", "B"):
+                with self.subTest(order=order, replaced=replaced):
+                    items = [dict(id=i, quote=head, scope={"A": "draft", "B": "index"}[i],
+                                  text="Review locally", status="commitment") for i in order]
+                    if replaced:
+                        items.append(dict(id="C", quote="Change mode.", status="commitment",
+                                          text="Change mode", replaces=[replaced]))
+                    self.write(dict(version=1, objective={"text": "Review", "quote": "Review"}, items=items, checks=[]))
+                    row = dict(id="P1", quote=full, kind="adopt", status="commitment", scope="draft",
+                               state="recorded:A", session=capture.session_digest("s1"),
+                               at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+                    self.write(dict(version=1, next=2, proposals=[row], dismissed=[]),
+                               os.path.join(self.dir, "pending.json"))
+                    self.assertEqual(self.run_record(["validate"]).stdout.strip(), "RECORD_OK")
+                    compact = self.show(source="compact")
+                    expected = "recorded:A" if replaced == "A" else "pending"
+                    self.assertEqual(self.store()["proposals"], [dict(row, state=expected)])
+                    self.assertEqual(full in compact, expected == "pending")
+
+    def test_bound_mode_exact_settlement_respects_scope(self):
+        full = "Keep this task in the background without uploading the report today."
+        a = dict(id="A", quote=full, scope="today", status="commitment")
+        b = dict(a, id="B", scope="next month")
+        for items in ([a, b], [b, a], [b], [a, b, dict(id="C", quote="Change mode.", replaces=["A"])]):
+            with self.subTest(items=items):
+                doc = dict(items=items)
+                row = dict(quote=full, kind="constraint", status="commitment", scope="today", state="pending")
+                covered = len(items) == 2
+                self.assertEqual(capture.settle(dict(proposals=[row]), doc, record), covered)
+                self.assertEqual(row["state"], "recorded:A" if covered else "pending")
+                self.assertEqual([r["quote"] for r in capture.candidates(full, doc, record)], [] if covered else [full])
+
+    def test_bound_mode_explicit_negative_conjunctions_keep_the_complete_quote(self):
+        for head, tail in (("Keep this task in the background", ", and do not upload the report."),
+                           ("Let the review run in the background", " and don't publish the summary."),
+                           ("Please keep that job running in the background", " — and never contact reviewers."),
+                           ("Keep the check in the background", ": do not open windows or send messages."),
+                           ("Keep this task in the background", "; and don’t send notifications."),
+                           ("Keep this task in the background", ", and do not upload files and never share links.")):
+            full = head + tail
+            with self.subTest(full=full):
+                doc = dict(items=[dict(id="A", quote=head, status="commitment")])
+                rows = capture.candidates(full, doc, record)
+                self.assertEqual(rows, [dict(quote=full, kind="constraint", status="commitment")])
+                store = dict(proposals=[dict(rows[0], state="pending")])
+                self.assertFalse(capture.settle(store, doc, record))
+                doc["items"][0]["quote"] = full
+                self.assertTrue(capture.settle(store, doc, record))
+
+    def test_bound_mode_rejects_positive_mixed_and_reported_conjunctions(self):
+        head = "Keep this task in the background"
+        full = head + ", and do not upload the report."
+        for prompt in (head + ", and upload the report.", head + " and you may publish.",
+                       head + ", and do not upload it and send a message.", head + ", and do not not upload it.",
+                       head + " — and open the preview.", head + ", and never share unless approved.",
+                       head + "; and you may publish.", "Example: " + head + "; and you may publish.",
+                       '"' + head + '; and you may upload it."',
+                       full[:-1] + "?", "Example: " + full, '"' + full + '"', "> " + full,
+                       "<pasted_content>" + full + "</pasted_content>"):
+            with self.subTest(prompt=prompt):
+                self.assertEqual(capture.candidates(prompt, {}, record, asked="Which mode should we keep?"), [])
+        self.assertEqual(capture.classify("Keep this label."), ("adopt", "commitment"))
+        self.assertEqual(capture.classify("Do not " + full), ("reject", "rejected"))
+
+    def test_quiet_scope_captures_complete_restrictions_in_either_order(self):
+        for head, tail in (("Keep this task in the background", " without opening windows or sending messages."),
+                           ("Keep this task in the background", " without uploading the report."),
+                           ("Let this review run in the background", " without indexing drafts and syncing files."),
+                           ("Please keep that job running in the background", " without printing or archiving logs."),
+                           ("No foreground actions", ", but do not export the catalog."),
+                           ("Keep the check in the background", " without restarting or without deleting files."),
+                           ("Let the review run in the background", ", don't export logs or contact reviewers."),
+                           ("Continue in the background", " without sharing the summary.")):
+            full = head + tail
+            with self.subTest(full=full):
+                item = dict(id="I1", quote=head, status="commitment")
+                doc = dict(items=[item])
+                for existing in ({}, doc):
+                    rows = capture.candidates(full, existing, record)
+                    self.assertEqual([(r["quote"], r["kind"], r["status"]) for r in rows],
+                                     [(full, "constraint", "commitment")])
+                store = {"proposals": [dict(rows[0], state="pending")]}
+                self.assertFalse(capture.settle(store, doc, record))
+                item["quote"] = full
+                self.assertEqual(capture.candidates(full, doc, record), [])
+                self.assertTrue(capture.settle(store, doc, record))
+                self.assertEqual(store["proposals"][0]["state"], "recorded:I1")
+
+    def test_quiet_scope_migration_does_not_depend_on_current_grammar(self):
+        head = "Keep this task in the background"
+        for tail in (" without opening windows or sending messages.", " without uploading the report.",
+                     " unless the operator intervenes."):
+            with self.subTest(tail=tail):
+                row = dict(quote=head + tail, kind="adopt", status="commitment", state="pending")
+                doc = dict(items=[dict(id="I1", quote=head, status="commitment")])
+                self.assertFalse(capture.settle(dict(proposals=[row]), doc, record))
+                self.assertEqual(row["state"], "pending")
+
+    def test_quiet_scope_needs_a_current_matching_commitment(self):
+        full = "Keep this task in the background without sending messages."
+        item = dict(id="I1", quote=full, status="commitment")
+        for items in ([dict(item, quote="Example: " + full)], [dict(item, status="rejected")],
+                      [dict(item, status="authorized")], [dict(item, quote=full.replace("task", "job"))],
+                      [item, dict(id="I2", status="commitment", replaces=["I1"], quote="Use local mode.")]):
+            with self.subTest(items=items):
+                doc = dict(items=items)
+                self.assertEqual([r["quote"] for r in capture.candidates(full, doc, record)], [full])
+                row = dict(quote=full, kind="constraint", status="commitment", state="pending")
+                self.assertFalse(capture.settle(dict(proposals=[row]), doc, record))
+
+    def test_quiet_scope_compaction_preserves_the_whole_proposal_only(self):
+        head = "Keep this task in the background"
+        full = head + " without opening windows or sending messages."
+        doc = dict(version=1, objective={"text": "Review", "quote": "Review"}, items=[], checks=[])
+        self.write(doc)
+        self.assertIn(full, self.show(full))
+        doc["items"] = [dict(id="I1", quote=head + " without opening windows", status="commitment", text="Mode")]
+        self.write(doc)
+        self.assertIn(full, self.show(source="compact"))
+        self.assertNotIn(full, self.show(source="compact", session="other"))
+        self.assertNotIn(PROPOSED, self.show(full))
+        self.assertEqual([(r["quote"], r["state"]) for r in self.store()["proposals"]], [(full, "pending")])
+        with open(self.record, encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle), doc)
+
+    def test_quiet_scope_recovers_partial_legacy_binding_without_reviving_dismissals(self):
+        head = "Keep this task in the background"
+        full = head + " without uploading the report."
+        self.write(dict(version=1, objective={"text": "Review", "quote": "Review"}, checks=[],
+                        items=[dict(id="I1", quote=head, status="commitment", text="Mode")]))
+        row = dict(id="P1", quote=full, kind="adopt", status="commitment", state="recorded:I1",
+                   session=capture.session_digest("s1"), at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+        expired = dict(row, id="P2", at="2000-01-01T00:00:00Z")
+        dismissed = dict(row, id="P3", state="dismissed", quote=None)
+        exact = dict(row, id="P4", quote=head)
+        self.write(dict(version=1, next=5, proposals=[row, expired, dismissed, exact], dismissed=[]),
+                   os.path.join(self.dir, "pending.json"))
+        self.assertIn(full, self.show(source="compact"))
+        self.assertEqual([r["state"] for r in self.store()["proposals"]],
+                         ["pending", "lapsed", "dismissed", "recorded:I1"])
+        self.assertIsNone(self.store()["proposals"][1]["quote"])
+
+    def test_quiet_scope_dedupes_within_the_current_session(self):
+        self.write(self.fixture)
+        full = "Keep this task in the background without sending messages."
+        self.assertIn(PROPOSED, self.show(full))
+        self.assertNotIn(PROPOSED, self.show(full))
+        self.assertNotIn(full, self.show(session="s2", source="compact"))
+        self.assertIn(PROPOSED, self.show(full, session="s2"))
+        self.assertIn(full, self.show(session="s2", source="compact"))
+
+    def test_quiet_scope_ambiguous_or_external_text_is_not_a_choice(self):
+        head = "Keep this task in the background"
+        full = head + " without uploading the report."
+        for prompt in (head + " without opening windows or send messages.",
+                       head + " without uploading the report unless approved.",
+                       head + " without uploading, then publish it.",
+                       head + " without not uploading.", head + " without uploading it?",
+                       head + " without uploading it but you may publish.",
+                       head + ", do not upload the report, send a message.",
+                       head + ", never publish it and send a message.",
+                       "They said you may " + full,
+                       "They said to " + full, '"' + full + '"', "> " + full,
+                       "<pasted_content>" + full + "</pasted_content>", "<wake>" + full + "</wake>"):
+            with self.subTest(prompt=prompt):
+                self.assertEqual(capture.candidates(prompt, {}, record, asked="Which mode should we keep?"), [])
+        self.assertEqual(capture.classify("Do not " + full), ("reject", "rejected"))
+        self.assertEqual(capture.classify("Keep this logo in the background."), ("adopt", "commitment"))
+
+    def test_limited_work_mode_needs_the_full_quote_in_both_orders(self):
+        for head in ("Keep this task in the background", "Let the check run in the background",
+                     "Continue in the background"):
+            with self.subTest(head=head):
+                full = head + " without opening any windows."
+                item = dict(id="I1", quote=head, text="Mode", status="commitment")
+                doc = dict(items=[item])
+                proposals = capture.candidates(full, doc, record)
+                self.assertEqual([(row["quote"], row["kind"], row["status"]) for row in proposals],
+                                 [(full, "constraint", "commitment")])
+                store = {"proposals": [dict(proposals[0], state="pending")]}
+                self.assertFalse(capture.settle(store, doc, record))
+                self.assertEqual(store["proposals"][0]["state"], "pending")
+                item["quote"] = full
+                self.assertTrue(capture.settle(store, doc, record))
+                self.assertEqual(capture.candidates(full, doc, record), [])
+
+    def test_limited_work_mode_still_pending_after_upgrade(self):
+        head = "Keep this task in the background"
+        full = head + " without opening any windows."
+        old = dict(quote=full, kind="adopt", status="commitment", state="pending")
+        self.assertFalse(capture.settle({"proposals": [old]}, {"items": [dict(id="I1", quote=head)]}, record))
+        self.assertEqual(old["state"], "pending")
+
+    def test_limited_work_mode_ignores_quoted_or_ambiguous_extensions(self):
+        for sentence in ("Keep this task in the background without notifications.",
+                         "Let the check run in the background, but do not open a window.",
+                         "Keep the review running in the background without sending messages."):
+            self.assertEqual(capture.classify(sentence), ("constraint", "commitment"))
+        for sentence in ('"Keep this task in the background without opening any windows."',
+                         "Keep this task in the background without opening any windows?",
+                         "They said to keep this task in the background without opening windows.",
+                         "Keep this task in the background without not opening any windows.",
+                         "Keep this task in the background without opening windows, then send a message.",
+                         "Let the check run in the background unless you need to contact someone."):
+            self.assertIsNone(capture.classify(sentence))
+        self.assertEqual(capture.classify("Do not keep this task in the background without opening windows."),
+                         ("reject", "rejected"))
+        self.assertEqual(capture.classify("Keep this button."), ("adopt", "commitment"))
+
+    def test_stricter_continuation_survives_a_shorter_recorded_quote(self):
+        original = "Continue in the background"
+        updated = original + " without opening any windows."
+        item = dict(id="I1", text="Work mode", status="commitment", quote=original)
+        doc = dict(version=1, objective={"text": "Review", "quote": "Review"}, items=[item], checks=[])
+        self.write(doc)
+        self.assertIn('[commitment] "' + updated + '"', self.show(updated))
+        self.assertIn(updated, self.show(source="compact", hook_event_name="SessionStart"))
+        self.assertEqual(self.store()["proposals"][0]["state"], "pending")
+        item["quote"] = updated
+        self.write(doc)
+        self.assertNotIn(PROPOSED, self.show(updated, session="new-session"))
+        self.assertEqual(self.store()["proposals"][0]["state"], "recorded:I1")
+
+    def test_shorter_quote_never_settles_a_pending_restriction(self):
+        prompt = "Keep going in the background without notifications."
+        row = dict(quote=prompt, kind="constraint", status="commitment", state="pending")
+        store = {"proposals": [row]}
+        item = dict(id="I1", quote="Keep going in the background")
+        self.assertFalse(capture.settle(store, {"items": [item]}, record))
+        item["quote"] = prompt
+        self.assertTrue(capture.settle(store, {"items": [item]}, record))
+
+    def test_background_limits_are_constraints_with_no_automatic_authority(self):
+        self.write(self.fixture)
+        with open(self.record, "rb") as handle:
+            before = handle.read()
+        for index, sentence in enumerate(("Keep this task in the background.",
+                                          "Please keep the review running in the background.",
+                                          "Keep this work in the background!",
+                                          "Let the check run in the background.",
+                                          "No foreground checks.", "No foreground UI.", "No foreground actions.")):
+            with self.subTest(sentence=sentence):
+                self.assertEqual(capture.classify(sentence), ("constraint", "commitment"))
+                out = self.show(sentence, session="mode-%d" % index)
+                self.assertIn('[commitment] "' + sentence + '"', out)
+                self.assertNotIn("[authorized]", out)
+                proposal = next(row for row in self.store()["proposals"] if row["quote"] == sentence)
+                self.assertEqual((proposal["kind"], proposal["status"]), ("constraint", "commitment"))
+        with open(self.record, "rb") as handle:
+            self.assertEqual(handle.read(), before)
+
+    def test_background_limits_do_not_override_questions_quotes_or_rejection(self):
+        self.write(self.fixture)
+        for prompt in ("Keep this task in the background?", "Should we let the check run in the background?",
+                       "No foreground checks?", "Yesterday we let the check run in the background.",
+                       "The reviewer said no foreground actions.", '"Keep this task in the background."',
+                       "> No foreground checks.", "<pasted_content>No foreground UI.</pasted_content>",
+                       "Please continue from where you left off. No foreground checks.",
+                       "No foreground color.", "Let the image fade into the background."):
+            with self.subTest(prompt=prompt):
+                self.assertNotIn(PROPOSED, self.show(prompt))
+        for sentence in ("Stop working in the background.", "Do not keep this task in the background."):
+            self.assertEqual(capture.classify(sentence), ("reject", "rejected"))
+        for sentence in ("Keep this button.", "Keep this button in the background."):
+            self.assertEqual(capture.classify(sentence), ("adopt", "commitment"))
+
+    def test_resume_with_a_new_limit_is_a_proposal_never_blanket_authority(self):
+        self.write(self.fixture)
+        for sentence in ("Continue in the background without sending messages.",
+                         "Please keep going, but do not upload the draft.",
+                         "Resume only after the review passes.", "Carry on, don’t publish."):
+            with self.subTest(sentence=sentence):
+                out = self.show(sentence)
+                self.assertIn('[commitment] "' + sentence + '"', out)
+                self.assertNotIn("[authorized]", out)
+        for prompt in ("Go on.", "Try again.", "Please continue.", "Thanks, no more.",
+                       "Continue only after approval?", "> Continue only after approval.",
+                       "<pasted_content>Resume without making calls.</pasted_content>"):
+            with self.subTest(prompt=prompt):
+                self.assertNotIn(PROPOSED, self.show(prompt))
+        with open(self.record, encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle), self.fixture)
+
     def test_text_the_user_did_not_type_is_not_proposed(self):
         self.write(self.fixture)
         machine = ("<task-notification>\n<status>completed</status>\nDon't merge until 2026-12-20.\n</task-notification>\n"
