@@ -157,6 +157,12 @@ most of the overrun and the ones that clear it alone, with their numbers, so
 the user can choose what to change. It is arithmetic, not a recommendation:
 never cut or shorten a line on it without the user.
 
+Before you tell the user the work is done, read the handoff's
+`unmeasured_outcomes`, `thin_margins` and any check in state `review`.
+Name the results nothing measured, say how close a thin pass was with its
+margin, and when `date_readings` shows a date read two ways, ask the user
+which date they mean before you call it done.
+
 When a check must be current, use a trusted caller’s `direct_checks` map in the approved scope. The caller chooses a fresh check ID per outcome and attempt. Only an independently pinned observation with `source: "direct"`, that `check_id` and the current `record_sha256` can satisfy it. Never promote a report or proxy into direct evidence. On a hold, follow `recheck_outcome` when present. Keep the recorded owner responsible for any check they can perform within existing permission.
 
 For a constrained restart, include `"resume": {"mode":"background","limits":"Local work only","recheck":"Open the installed tool offline"}` on the outcome using the actual agreed limits and check. Read the full handoff before acting. Keep a blocker in force until its restart trigger occurs. A resume note grants no permissions and starts no background work.

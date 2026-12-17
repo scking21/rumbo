@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-17 · [0.3.70 · say what a handoff did not measure](UPDATE-2026-12-17-handoff-gaps.md)
 - 2026-12-17 · [0.3.68 · split an overrun fairly among the lines that cause it](UPDATE-2026-12-17-overrun-split.md)
 - 2026-12-15 · [0.3.67 · propose the user's decisions as they say them](UPDATE-2026-12-15-decision-capture.md)
 - 2026-12-15 · [0.3.66 · a write is held only for the undecided items it names](UPDATE-2026-12-15-typed-words.md)
