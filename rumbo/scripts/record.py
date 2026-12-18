@@ -3586,7 +3586,8 @@ def _validate_check_replaces(checks, check_ids):
             path = "%s[%d]" % (base, ref_index)
             if not isinstance(ref_id, str) or ref_id not in check_ids or ref_id == check.get("id"):
                 faults.append("%s: RECORD_BAD_REF: replace the id of another check in checks" % path)
-            elif kinds.get(ref_id) != check.get("kind"):
+            elif kinds.get(ref_id) != check.get("kind") and not (
+                    check.get("kind") == "finishes_by" and kinds.get(ref_id) == "before"):
                 faults.append("%s: RECORD_BAD_REF: replace only a check of the same kind (%s)"
                               % (path, check.get("kind")))
             elif isinstance(check.get("id"), str):
@@ -4010,12 +4011,14 @@ def date_readings(record, check):
     result. Otherwise a list of {first, second, passed, day_margin}, the recorded
     reading first.
     """
-    if check.get("kind") != "before":
+    kind = check.get("kind")
+    if kind not in ("before", "finishes_by"):
         return None
+    ends = ("first", "second") if kind == "before" else ("start", "due")
     source = _source_text(record, check)
     blanked = TWO_READING_DATE.sub(" ", source)
     options = []
-    for field in ("first", "second"):
+    for field in ends:
         value = check[field]
         swapped = _swapped_date(value)
         if (swapped is not None and _is_date_sourced(value, source)[0]
@@ -4025,7 +4028,7 @@ def date_readings(record, check):
             options.append((value,))
     if all(len(choices) == 1 for choices in options):
         return None
-    if check["first"] == check["second"]:
+    if check[ends[0]] == check[ends[1]]:
         # One quoted date used for both ends is read the same way at both ends;
         # swapping only one end would invent a reading the quote never allows.
         pairs = [(value, value) for value in options[0]]
@@ -4033,8 +4036,14 @@ def date_readings(record, check):
         pairs = itertools.product(*options)
     readings = []
     for first, second in pairs:
-        reading = dict(check, first=first, second=second)
-        margin = _day_margin(reading)
+        reading = dict(check, **{ends[0]: first, ends[1]: second})
+        if kind == "before":
+            margin = _day_margin(reading)
+        else:
+            try:
+                margin = schedule_forecast(reading)["margin_workdays"]
+            except ScheduleFault:
+                margin = -1
         readings.append({"first": first, "second": second, "passed": margin >= 0, "day_margin": margin})
     if len({row["passed"] for row in readings}) == 1:
         return None
@@ -4178,8 +4187,8 @@ def _schedule_detail(check, plan):
     margin = plan["margin_workdays"]
     path = " -> ".join(plan["critical"])
     if margin >= 0:
-        return "finishes %s, %d workday%s to spare before %s; critical path %s" % (
-            plan["finish"], margin, "" if margin == 1 else "s", check["due"], path)
+        return "finishes %s, %d workday%s to spare %s %s; critical path %s" % (
+            plan["finish"], margin, "" if margin == 1 else "s", check["rule"], check["due"], path)
     return "finishes %s, %d workday%s late for %s (must finish %s it); critical path %s" % (
         plan["finish"], -margin, "" if margin == -1 else "s", check["due"],
         "before" if check["rule"] == "before" else "by", path)
@@ -5851,7 +5860,7 @@ def _slip_overrides(check, settings):
         if task_id not in tasks or field not in ("workdays", "not_before") or not value:
             return None, ("SLIP_BAD_SET: %r: use task.workdays=N or task.not_before=YYYY-MM-DD for a task of %s: %s"
                           % (setting, check["id"], ", ".join(tasks)))
-        tasks[task_id][field] = int(value) if field == "workdays" and value.isdigit() else value
+        tasks[task_id][field] = int(value) if field == "workdays" and re.fullmatch(r"[0-9]+", value) else value
     faults = _validate_finishes_by("check", what_if)
     if faults:
         return None, "SLIP_BAD_SET: " + "; ".join(faults)
@@ -5884,8 +5893,8 @@ def cmd_slip(args):
             check["id"], check["kind"], " " + check["label"] if check.get("label") else "")]
         for name, version in rows:
             plan = schedule_forecast(version)
-            lines.append("%-8s finish %s, margin %+d workdays, %s; critical path %s" % (
-                name, plan["finish"], plan["margin_workdays"],
+            lines.append("%-8s finish %s, margin %+d workday%s, %s; critical path %s" % (
+                name, plan["finish"], plan["margin_workdays"], "" if abs(plan["margin_workdays"]) == 1 else "s",
                 "on time" if plan["margin_workdays"] >= 0 else "late", " -> ".join(plan["critical"])))
     except ScheduleFault as fault:
         print(fault, file=sys.stderr)
@@ -7982,7 +7991,7 @@ def _conflict_ways(check):
             finish = schedule_forecast(check)["finish"]
         except ScheduleFault:
             return [[[("date", check["due"])]]]
-        return [[[("date", finish), ("date", check["due"])]]]
+        return [[[("date", finish), ("date", check["due"]), ("order", None)]]]
     amounts, _labels, total, cap, item_cap, excess = _budget(check)
     ways = []
     if total > cap:

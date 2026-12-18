@@ -91,7 +91,7 @@ When the user later gives a value you assumed, or their own plan replaces the
 one a check was about, add an item with their words and a check with their
 values that lists the old check's id in `replaces`. That records the user's
 correction; it is not changing a value to pass. When a decision drops the
-option a check was about, replace that check with the same kind of check for
+option a check was about, replace that check with the same kind of check (a `before` check may become a `finishes_by` check) for
 what the user chose. If their choice leaves nothing of that kind to check (a
 speaker's payment deadline once they go without that speaker), record the
 decision as an item that replaces the option's items, quoting just the words

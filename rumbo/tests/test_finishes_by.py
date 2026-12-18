@@ -1,6 +1,6 @@
 """finishes_by: a multi-task schedule check computed by the engine's own forecast (0.3.71).
 
-The ladder is eval case 17: a kitchen chain started on 2027-10-11 that must finish
+The ladder is modelled on eval case 17 (the chain adds a 1-day permit, templating and counters tasks): a kitchen chain started on 2027-10-11 that must finish
 before 2027-11-20. Every finish below is what schedule.forecast returns for the
 recorded tasks; record.py does no date arithmetic of its own for this kind.
 """
@@ -122,6 +122,10 @@ class LadderTests(unittest.TestCase):
         wednesday = dict(kitchen(), due="2027-11-17")
         self.assertEqual(record.schedule_forecast(dict(wednesday, rule="by"))["margin_workdays"], 0)
         self.assertEqual(record.schedule_forecast(dict(wednesday, rule="before"))["margin_workdays"], -1)
+
+    def test_a_by_finish_on_the_due_day_is_not_called_before_it(self):
+        detail = record.evaluate_check(dict(kitchen(), due="2027-11-17", rule="by"))[1]
+        self.assertIn("0 workdays to spare by 2027-11-17", detail)
 
     def test_the_critical_path_is_listed_in_the_order_the_tasks_start(self):
         plan = self.forecast()
@@ -288,6 +292,23 @@ class HookTests(Project):
         reply = "Fabrication at 15 days finishes the job on November 24, 2027, past your November 20, 2027 date."
         self.assertIsNone(self.stop(reply))
 
+    def test_a_reply_that_names_both_dates_but_says_on_time_does_not_state_the_conflict(self):
+        self.write(document(kitchen(fab=15), quote(fab=15)))
+        reply = "Good news: we finish November 24, 2027, so we are on track for November 20, 2027."
+        self.assertEqual(self.stop(reply)["decision"], "block")
+
+    def test_a_before_check_can_become_a_finishes_by_check(self):
+        old = {"id": "C1", "kind": "before", "label": "dates", "first": "2027-10-11", "second": "2027-11-20",
+               "refs": ["I1"]}
+        new = dict(kitchen(fab=15), id="C2", replaces=["C1"])
+        doc = document(old, quote(fab=15))
+        doc["checks"].append(new)
+        self.write(doc)
+        self.assertEqual(record.validate_record(doc), [])
+        self.assertEqual(record.replaced_checks(doc), {"C1"})
+        doc["checks"][1]["kind"] = "within_budget"
+        self.assertTrue(any("same kind" in fault for fault in record.validate_record(doc)))
+
     def test_show_lists_the_conflict_with_its_action(self):
         self.write(document(kitchen(fab=15), quote(fab=15)))
         shown = self.run_record("show", "--record", self.path).stdout
@@ -314,6 +335,32 @@ class HookTests(Project):
         report = json.loads(result.stdout)
         check, = report["outcomes"][0]["required_checks"]
         self.assertEqual((check["state"], check["margin"], check["margin_unit"]), ("passed", 2, "workdays"))
+
+
+class DateReviewTests(Project):
+    def doc(self, due="2027-03-04"):
+        check = {"id": "C1", "kind": "finishes_by", "label": "job", "start": "2027-03-01", "due": due,
+                 "rule": "before", "tasks": [{"id": "work", "workdays": 5}], "refs": ["I1"]}
+        text = "We start March 1, 2027 and it must be done before 04/03/2027. The work is 5 days."
+        return document(check, text)
+
+    def test_an_ambiguous_quoted_due_date_holds_a_pass_for_review(self):
+        doc = self.doc(due="2027-04-03")
+        doc.update(target="Job", outcomes=[{"id": "plan", "text": "Plan", "owner": "agent", "status": "verified",
+                                            "acceptance": "Done in time", "evidence": "Checked",
+                                            "required_checks": ["C1"]}])
+        self.write(doc)
+        self.assertTrue(record.evaluate_check(doc["checks"][0])[0])
+        readings = record.date_readings(doc, doc["checks"][0])
+        self.assertEqual([row["passed"] for row in readings], [True, False])
+        result = self.run_record("handoff", "--record", self.path, "--root", self.project)
+        check, = json.loads(result.stdout)["outcomes"][0]["required_checks"]
+        self.assertEqual((check["state"], check["date_review"]), ("review", True))
+
+    def test_an_unambiguous_date_is_not_reviewed(self):
+        doc = self.doc(due="2027-04-03")
+        doc["items"][0]["quote"] = "We start March 1, 2027 and it must be done before April 3, 2027. The work is 5 days."
+        self.assertIsNone(record.date_readings(doc, doc["checks"][0]))
 
 
 class EngineTests(Project):
@@ -384,6 +431,19 @@ class SlipTests(Project):
             self.assertIn("SLIP_BAD_SET", result.stderr, bad)
             self.assertEqual(result.stdout, "", bad)
         self.assertEqual(self.digest(), before)
+
+    def test_a_unicode_digit_is_a_bad_set_not_a_traceback(self):
+        self.write(document(kitchen()))
+        for digit in ("\u00b2", "\u0661\u0665"):
+            result = self.run_record("slip", "--record", self.path, "C1", "--set", "fab.workdays=" + digit)
+            self.assertEqual(result.returncode, 2, digit)
+            self.assertIn("SLIP_BAD_SET", result.stderr, digit)
+            self.assertNotIn("Traceback", result.stderr, digit)
+
+    def test_slip_says_one_workday_in_the_singular(self):
+        self.write(document(dict(kitchen(), due="2027-11-18", rule="by")))
+        lines = self.run_record("slip", "--record", self.path, "C1").stdout.splitlines()
+        self.assertIn("margin +1 workday,", lines[1])
 
     def test_only_a_finishes_by_check_can_slip(self):
         self.write(budget_document(650))

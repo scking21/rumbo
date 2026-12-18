@@ -11,9 +11,10 @@ After:
 - Dates are full `YYYY-MM-DD`. An `MM-DD` date would borrow the `before` check's reference year, and the weekdays of a schedule depend on the year.
 - A bad record is a `CHECK_BAD_VALUE` fault, not a traceback: a duplicate task id, an `after` that names no task, a cycle, a duration that is not a positive whole number. A missing engine file fails the check with `ENGINE_MISSING`.
 - A finish past the user's date is a conflict like an over-budget total. It holds a write, blocks a stop, and shows in `show`, `check`, `explain` and `handoff` through the same failing-check path. A reply that names the slipped finish and the due date states it.
+- The two-way date review of 0.3.70 covers `start` and `due`: a passing check whose quoted date reads month first or day first, and fails under the other reading, is held for review. A `finishes_by` check may replace a `before` check, and a reply that names the finish and the due date states the conflict only with a word that puts them in order, as for `before`.
 - `slip --record PATH CHECK_ID --set task.workdays=N --set task.not_before=DATE` prints the base and the what-if finish, margin and critical path. It never writes the record, and labels the values as hypothetical.
 
-Example, eval case 17 (start 2027-10-11, finish before 2027-11-20), computed by the engine:
+Example, modelled on eval case 17 (start 2027-10-11, finish before 2027-11-20), computed by the engine. It is not case 17 itself: the chain adds a 1-day permit and 1-day templating and counters tasks that the case does not give, and the real case-17 quotes record a derived cabinet date that shows as UNSOURCED:
 
 | Change | Finish | Margin (workdays) |
 | --- | --- | --- |
