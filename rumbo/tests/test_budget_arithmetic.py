@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import quiet_activity_log  # noqa: F401
 import unittest
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'scripts' / 'record.py'
