@@ -123,6 +123,9 @@ Add items and checks by editing the JSON directly, then run `validate`:
  "refs": ["I3", "I5"], "replaces": ["C2"]}
 {"id": "C5", "kind": "before", "label": "Dr. Okafor's payment deadline", "first": "03-12", "second": "04-01",
  "refs": ["I1", "I6"], "dropped_by": "I3"}
+{"id": "C6", "kind": "finishes_by", "label": "kitchen finish", "start": "2027-10-11", "due": "2027-11-20", "rule": "before",
+ "tasks": [{"id": "demo", "workdays": 3}, {"id": "rough", "workdays": 5, "after": ["demo"]},
+           {"id": "cab", "workdays": 2, "after": ["rough"], "not_before": "2027-10-22"}], "refs": ["I1"]}
 ```
 
 Every item carries the user's verbatim words in `quote`. A newer item or
@@ -144,6 +147,24 @@ budget cap, add a check:
   every line of the plan, the user's and any you priced yourself, against their
   total cap. A line checked alone against the total cap says nothing about the
   total, and a line you leave out of every check is one the gate cannot see.
+
+- `finishes_by` — a chain of dependent tasks with durations, computed by the
+  engine's own forecast (Monday to Friday workdays). Use it only when the user
+  gave 3 or more dependent durations or a start constraint ("after the permit",
+  "not before October 22"); otherwise use `before`. `start` and `due` are full
+  `YYYY-MM-DD` dates (ask for the year if the user did not say it). `rule` is
+  `"before"` when the finish must fall before `due`, `"by"` when on `due` is fine:
+  use the user's word, since the wrong one moves the verdict by a day. Each task
+  has `id` and `workdays` (the user's number) and optionally `after` (ids of
+  tasks it waits for), `not_before` (a date the user gave); `days_off` lists
+  dates the user said nobody works. Never write a finish date, a margin or a
+  duration you added up: the script computes them, and a number or date the user
+  did not say shows as UNSOURCED with its task. A revised estimate is a new check
+  that lists the old one in `replaces`. Before you answer what a change does to
+  the schedule, run `slip --record PATH C6 --set task.workdays=N --set
+  task.not_before=YYYY-MM-DD`: it prints the finish, margin and critical path with
+  and without your hypothetical values and writes nothing; the values it tries are
+  yours, not the user's, so record a change only once they decide it.
 
 Run `check` before delivering any plan, schedule or summary. A FAIL line is a
 conflict: resolve it, or state it plainly to the user with its values.
