@@ -280,6 +280,13 @@ A quote is also unverified when it starts just after a negation in the same
 clause ("We don't have a venue yet, so let's book the library" does not verify
 "let's book the library"). If the user did say it, quote the whole sentence.
 
+## Measuring Rumbo
+
+When the user asks whether Rumbo is worth its tokens, time or interruptions,
+run `record.py report` and give them its numbers, saying which are proxies.
+Offer `record.py label EVENT_ID useful|noise` for the sampled events it lists
+and run it for the verdicts they give. The log adds nothing to per-turn context.
+
 ## Authority boundary
 
 Authority comes from what the user said in context. Lookup reads only the saved record.

@@ -7028,6 +7028,32 @@ def _capture():
     return capture
 
 
+_TRACE = {}  # what this run's handlers tell the activity log: "act" of a Stop block, "stated"
+
+
+def _activity_log():
+    """activity_log.py beside this script, imported only for a hook run, report or label."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import activity_log
+    finally:
+        sys.path.pop(0)
+    return activity_log
+
+
+def _activity_command(name):
+    """The report or label command, run by activity_log.py."""
+    def run(args):
+        try:
+            log = _activity_log()
+        except ImportError:
+            print("ACTIVITY_LOG_UNAVAILABLE: activity_log.py is not beside %s" % os.path.abspath(__file__),
+                  file=sys.stderr)
+            return 2
+        return getattr(log, name)(args, sys.modules[__name__])
+    return run
+
+
 def _capture_show(args, payload, record):
     """Print proposals for decision-bearing sentences of this prompt; never fails the hook."""
     if not isinstance(payload, dict) or not (isinstance(payload.get("prompt"), str) or payload.get("source") == "compact"):
@@ -7588,6 +7614,7 @@ def _stop_gate(args, hook_input):
     # are the same, a later reply's status line that names one of them states them.
     told, suffix, scopes = _current_told(session_id, record, snapshot)
     in_full, stated = _stated(record, reply, told)
+    _TRACE["stated"] = bool(stated)
     for key, labels in in_full.items():
         if key in scopes and labels[0].startswith("conflict "):
             # Keep assumption multiplicity and a single trailing pair on disk.
@@ -8680,6 +8707,7 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
             names = ", ".join("%s (%s)" % (name, labels[name]) if labels and name in labels else name
                               for name in ids) or "the decision record"
             display = REPEAT_REASON % names
+        _TRACE["act"] = "late" if late else "repeat" if repeat and short_repeat else "block"
     print(json.dumps({"decision": "block", "reason": display}))
     return 0
 
@@ -8720,6 +8748,13 @@ def build_parser():
     add_record_option(explain)
     explain.add_argument("--review-roles", action="store_true",
                          help="flag a pass when an uncertain price/limit swap changes the result")
+
+    report = subparsers.add_parser("report", help="what Rumbo's hooks did, from the local activity log")
+    report.add_argument("--days", type=int, default=30, help="how far back to count (default 30)")
+    report.add_argument("--json", action="store_true")
+    label = subparsers.add_parser("label", help="record whether one logged hook event was useful or noise")
+    label.add_argument("event_id")
+    label.add_argument("verdict", choices=("useful", "noise"))
 
     # explicit closeout projection; reads only the authorized root and record
     handoff = subparsers.add_parser("handoff", help="emit outcome status and verify bound artifact hashes")
@@ -8843,6 +8878,9 @@ def _hook_args(argv):
     return None
 
 
+OBSERVED_COMMANDS = ("show", "pre-write", "stop-gate", "check")
+
+
 def main(argv=None):
     args = _hook_args(list(sys.argv[1:] if argv is None else argv))
     if args is None:
@@ -8863,9 +8901,18 @@ def main(argv=None):
         "dismiss": _capture_command("cmd_dismiss"),
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
+        "report": _activity_command("cmd_report"),
+        "label": _activity_command("cmd_label"),
     }
     global _READING
     try:
+        if args.command in OBSERVED_COMMANDS and os.environ.get("RUMBO_LOG") != "0":
+            try:
+                log = _activity_log()
+            except Exception:
+                log = None
+            if log:
+                return log.observed(sys.modules[__name__], args, lambda: handlers[args.command](args))
         return handlers[args.command](args)
     finally:
         _READING = None

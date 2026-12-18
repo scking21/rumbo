@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-17 · [0.3.72 · a local log of what the hooks did, and a report on it](UPDATE-2026-12-17-activity-log.md)
 - 2026-12-17 · [0.3.71 · check a whole schedule, and ask what a slip does to it](UPDATE-2026-12-17-finishes-by.md)
 - 2026-12-17 · [0.3.70 · say what a handoff did not measure](UPDATE-2026-12-17-handoff-gaps.md)
 - 2026-12-17 · [0.3.68 · split an overrun fairly among the lines that cause it](UPDATE-2026-12-17-overrun-split.md)

@@ -73,7 +73,7 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | --- | --- | --- |
 | Python engine | **0.3.22** | [Preserve approval after a lost check reply](docs/CHECK-RECOVERY.md) when a worker reconnects. |
 | Local Codex plugin | **0.3.43** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
-| Claude Code plugin | **0.3.71** | [Check a whole schedule](docs/UPDATE-2026-12-17-finishes-by.md): a `finishes_by` check computes the finish, margin and critical path of dependent tasks with the engine's forecast, and `slip` answers what-ifs without writing. Keeps 0.3.70's [handoff gaps](docs/UPDATE-2026-12-17-handoff-gaps.md). |
+| Claude Code plugin | **0.3.72** | [A local log of what the hooks did, and a report on it](docs/UPDATE-2026-12-17-activity-log.md): `report` and `label` say which holds and blocks were followed by a change and which were noise. Keeps 0.3.71's [schedule check](docs/UPDATE-2026-12-17-finishes-by.md) and 0.3.70's [handoff gaps](docs/UPDATE-2026-12-17-handoff-gaps.md). |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -158,6 +158,8 @@ Since 0.3.67 the prompt hook proposes the sentences of the user's message that l
 
 Since 0.3.68 `explain` splits a failing budget's or schedule's overrun among its lines by the Shapley value, and names the lines whose removal alone would clear it, so the agent can tell the user where the overrun comes from without choosing a cut for them ([details](docs/UPDATE-2026-12-17-overrun-split.md)).
 
+Since 0.3.72 the Claude hooks keep a local activity log (hashes, counts and times only, off with `RUMBO_LOG=0`) that `record.py report` summarizes ([details](docs/UPDATE-2026-12-17-activity-log.md)).
+
 Since 0.3.70 `handoff` names outcomes that no check, artifact or source check measured, flags a required check that passes with a thin margin, and holds a pass on a quoted date like 4/3 that fails when read the other way round, so a COMPLETE handoff no longer hides how it was reached ([details](docs/UPDATE-2026-12-17-handoff-gaps.md)).
 
 Since 0.3.71 a `finishes_by` check holds a chain of dependent tasks, each duration and date sourced from the user's words, and the engine's own forecast gives the finish, the margin in workdays and the critical path; a finish past the user's date holds a write and blocks a stop like an over-budget total. `slip` recomputes it with hypothetical values and writes nothing ([details](docs/UPDATE-2026-12-17-finishes-by.md)).
@@ -190,7 +192,7 @@ The original 20-run synthetic planning comparison measured version **0.1.0**, no
 
 ## Privacy and license
 
-Local deterministic operation has no telemetry or network requests. The optional OAuth resource server sends presented access tokens to its explicitly configured authorization-server introspection endpoint. Connected AI hosts process tool output under their own terms. See [PRIVACY.md](PRIVACY.md).
+Local deterministic operation has no network requests. The Claude hooks keep a local activity log of hashes, counts and times that never leaves the machine and is off with `RUMBO_LOG=0`. The optional OAuth resource server sends presented access tokens to its explicitly configured authorization-server introspection endpoint. Connected AI hosts process tool output under their own terms. See [PRIVACY.md](PRIVACY.md).
 
 The separate owner-private hosted candidate is deployed at v4 (Sites source `c477594`), with the tested owner-browser deletion and expired-session cleanup controls from GitHub source `efb8fa6`. Deletion removes project content but retains pseudonymous/linkable hash-derived guard keys indefinitely to prevent delayed uploads from restoring it. It does not erase exported/client copies or establish provider backup/log deletion timing. See [hosted data handling and retention](openai-sites/PRIVACY.md).
 
