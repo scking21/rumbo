@@ -24,7 +24,7 @@ Example, modelled on eval case 17 (start 2027-10-11, finish before 2027-11-20), 
 | 15 days, 2027-11-11 off | 2027-11-25 | -4 |
 | 15 days, 2027-11-11 and 2027-11-25 off | 2027-11-26 | -4 |
 
-Measured on one machine, 41 runs each, median wall time of `record.py show`: 80 and 83 ms on 0.3.70 and 81 and 87 ms on this version for the workshop fixture (two rounds each, so the spread is the difference); 93 ms for a record with a 10-task `finishes_by` check, passing or failing. Loading the engine takes 14 ms in-process, and the forecast itself under 1 ms. The engine is loaded by file path on first use, so a record with no `finishes_by` check imports nothing new, and its output on the workshop fixture is byte-identical to 0.3.70 for `show`, `check`, `explain`, `validate`, `pre-write` and `stop-gate`. Plugin tests: 947 before, 985 after.
+Measured on one machine, 41 runs each, median wall time of `record.py show`: 80 and 83 ms on 0.3.70 and 81 and 87 ms on this version for the workshop fixture (two rounds each, so the spread is the difference); 93 ms for a record with a 10-task `finishes_by` check, passing or failing. Loading the engine takes 14 ms in-process, and the forecast itself under 1 ms. The engine is loaded by file path on first use, so a record with no `finishes_by` check imports nothing new, and its output on the workshop fixture is byte-identical to 0.3.70 for `show`, `check`, `explain`, `validate`, `pre-write` and `stop-gate`. Plugin tests: 947 before, 992 after.
 
 Limits:
 
