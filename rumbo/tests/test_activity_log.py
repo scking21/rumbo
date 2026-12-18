@@ -15,14 +15,15 @@ import tempfile
 import time
 import unittest
 
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(ROOT, "scripts", "record.py")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import activity_log  # noqa: E402
-
-# Discovery imports every test module before any test runs, so this keeps the whole suite's hook runs out of the
-# user's own log in ~/.rumbo/log. The tests here that need the log set RUMBO_LOG_DIR and clear RUMBO_LOG.
-os.environ.setdefault("RUMBO_LOG", "0")
 
 OBJECTIVE = "Please help me plan the conference on March 12."
 PRINTER = "The printer needs the names by March 20."
@@ -131,6 +132,27 @@ class HoldOutcomeTests(LogCase):
         self.assertEqual(acts, ["hold", "silent", "silent", "silent"])
         resolved = [row["of"] for row in self.rows() if row["hook"] == "outcome"]
         self.assertEqual(resolved, [self.events("pre_write")[0]["id"]], "only the hold has an outcome")
+
+    @unittest.skipUnless(fcntl, "advisory locks need fcntl")
+    def test_a_parallel_run_waits_for_the_pending_file_so_one_hold_gets_one_outcome(self):
+        hold = self.held()
+        state = os.path.join(self.dir, "state")
+        pending = os.path.join(state, [name for name in os.listdir(state) if name.endswith(".pending")][0])
+        payload = {"session_id": "s1", "cwd": self.project, "tool_name": "Write",
+                   "tool_input": {"file_path": "plan.md", "content": "second draft"}}
+        with open(pending, "r+") as locked:
+            fcntl.flock(locked, fcntl.LOCK_EX)
+            runner = subprocess.Popen([sys.executable, SCRIPT, "pre-write", "--record", self.record],
+                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=self.env)
+            runner.stdin.write(json.dumps(payload))
+            runner.stdin.close()
+            time.sleep(0.6)
+            self.assertIsNone(runner.poll(), "the run must wait while another holds the pending file")
+        self.assertEqual(runner.wait(timeout=20), 0)
+        runner.stdout.close()
+        self.write("third draft")
+        outcomes = [row for row in self.rows() if row["hook"] == "outcome" and row["of"] == hold["id"]]
+        self.assertEqual([row["out"] for row in outcomes], ["rewrote_changed"])
 
     def test_the_target_and_content_are_told_apart_by_hash_alone(self):
         self.held()
@@ -260,19 +282,33 @@ class PrivacyTests(LogCase):
         self.assertEqual(os.stat(self.log).st_mode & 0o777, 0o700)
         self.assertEqual(os.stat(os.path.join(self.log, activity_log.LOG_NAME)).st_mode & 0o777, 0o600)
 
-    def test_the_default_location_is_under_home_and_never_the_project(self):
-        env = dict(self.env, HOME=os.path.join(self.dir, "home"))
+    def default_env(self):
+        """Hook env with neither RUMBO_LOG_DIR nor RUMBO_STATE_DIR set, as in a real install."""
+        os.makedirs(os.path.join(self.dir, "tmp"), exist_ok=True)
+        env = dict(self.env, HOME=os.path.join(self.dir, "home"), TMPDIR=os.path.join(self.dir, "tmp"))
         del env["RUMBO_LOG_DIR"]
-        env.pop("CLAUDE_PLUGIN_DATA", None)
-        self.show(env=env)
+        del env["RUMBO_STATE_DIR"]
+        return env
+
+    def test_the_default_location_is_under_home_and_never_the_project(self):
+        self.show(env=self.default_env())
         self.assertTrue(os.path.isfile(os.path.join(self.dir, "home", ".rumbo", "log", "events.jsonl")))
         self.assertEqual(os.listdir(os.path.join(self.project, ".rumbo")), ["record.json"])
 
-    def test_the_plugin_data_directory_is_used_when_no_log_directory_is_set(self):
-        env = dict(self.env, CLAUDE_PLUGIN_DATA=os.path.join(self.dir, "data"))
-        del env["RUMBO_LOG_DIR"]
+    def test_report_reads_the_log_the_hooks_wrote_even_though_only_hooks_get_the_plugin_data_variable(self):
+        hooks = dict(self.default_env(), CLAUDE_PLUGIN_DATA=os.path.join(self.dir, "data"))
+        agent = {key: value for key, value in hooks.items() if key != "CLAUDE_PLUGIN_DATA"}
+        self.show(env=hooks)
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "data")))
+        proc = subprocess.run([sys.executable, SCRIPT, "report", "--json"], capture_output=True, text=True, env=agent,
+                              timeout=20)
+        self.assertEqual(json.loads(proc.stdout)["hooks"]["show"]["runs"], 1)
+
+    def test_a_run_with_its_own_state_directory_and_no_log_directory_stays_out_of_the_home_log(self):
+        env = self.default_env()
+        env["RUMBO_STATE_DIR"] = os.path.join(self.dir, "state")
         self.show(env=env)
-        self.assertTrue(os.path.isfile(os.path.join(self.dir, "data", "events.jsonl")))
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "home", ".rumbo")))
 
 
 class FailureTests(LogCase):
@@ -368,7 +404,7 @@ class RotationTests(LogCase):
     def test_a_full_log_is_rotated_and_old_rotations_are_dropped(self):
         os.makedirs(self.log, mode=0o700)
         path = os.path.join(self.log, activity_log.LOG_NAME)
-        line = json_line({"v": 1, "id": "x", "t": time.time(), "hook": "show", "act": "inject", "ms": 1, "b": 1})
+        line = json_line({"v": 1, "id": "x", "t": time.time(), "sid": "A", "hook": "show", "act": "inject", "ms": 1, "b": 1})
         with open(path, "w") as handle:
             handle.write(line * (activity_log.MAX_BYTES // len(line) + 1))
         ancient = os.path.join(self.log, activity_log.LOG_NAME + ".1")
@@ -507,15 +543,58 @@ class ReportTests(LogCase):
     def test_report_prints_text_and_json_from_the_file(self):
         self.events_file(self.fixed())
         env = dict(self.env)
-        text = subprocess.run([sys.executable, SCRIPT, "report", "--days", "100000"], capture_output=True, text=True,
+        text = subprocess.run([sys.executable, SCRIPT, "report", "--days", "36500"], capture_output=True, text=True,
                               env=env, timeout=20)
         self.assertEqual((text.returncode, text.stderr), (0, ""))
         self.assertIn("pre_write holds: 4, resolved 3 (rewrote_changed 33%, rewrote_same 33%, wrote_elsewhere 33%)", text.stdout)
         self.assertIn("about 500 tokens, inferred", text.stdout)
         self.assertIn("Labels: 3, of which 2 have a proxy verdict and the proxy agrees with 1.", text.stdout)
-        data = subprocess.run([sys.executable, SCRIPT, "report", "--json", "--days", "100000"], capture_output=True,
+        data = subprocess.run([sys.executable, SCRIPT, "report", "--json", "--days", "36500"], capture_output=True,
                               text=True, env=env, timeout=20)
         self.assertEqual(json.loads(data.stdout)["sections"]["stop"]["blocks"], 4)
+
+    def test_a_well_formed_line_of_another_shape_is_skipped_and_report_still_succeeds(self):
+        odd = [{"t": NOW, "hook": "pre_write", "act": "hold"}, {"v": 1, "t": NOW, "hook": "outcome"},
+               {"v": 1, "t": NOW, "hook": "label", "of": ["x"], "lab": "noise"},
+               {"v": 1, "t": NOW, "hook": "stop", "act": "block", "id": "a", "sid": "A", "b": "12"},
+               {"v": 2, "t": NOW, "hook": "show", "act": "inject", "id": "f", "sid": "A"},
+               {"v": 1, "t": NOW, "hook": "future", "act": "x", "id": "g", "sid": "A"},
+               {"v": 1, "t": True, "hook": "check", "act": "run", "id": "h", "sid": "A"}, [1], 3, None]
+        self.events_file(odd + [event(1, "show", "inject", 0)])
+        proc = subprocess.run([sys.executable, SCRIPT, "report", "--days", "36500", "--json"], capture_output=True,
+                              text=True, env=self.env, timeout=20)
+        self.assertEqual((proc.returncode, proc.stderr), (0, ""))
+        data = json.loads(proc.stdout)
+        self.assertEqual((data["hooks"]["show"]["runs"], data["hooks"]["stop"]["runs"]), (1, 0))
+        self.assertEqual(data["hooks"]["pre_write"]["runs"], 0)
+
+    def test_runs_without_a_session_id_are_left_out_of_the_per_session_numbers(self):
+        rows = [event(1, "stop", "block", 0, sid="-"), event(2, "stop", "block", 10, sid="-"),
+                event(3, "show", "inject", 20, sid="-", rec="r1"), event(4, "show", "inject", 30, sid="-", rec="r1"),
+                event(5, "show", "inject", 40, sid="A", rec="r1")]
+        report = activity_log.build_report(rows, 30, NOW)
+        self.assertEqual(report["sections"]["stop"]["repeats_within_60s"], 0)
+        show = report["sections"]["show"]
+        self.assertEqual((show["injections"], show["in_sessions"], show["sessions"], show["per_session"]), (3, 1, 1, 1.0))
+        self.assertEqual((show["compared_with_previous"], show["record_unchanged"]), (0, 0))
+
+    def test_days_is_a_sane_whole_number_of_days(self):
+        for days in ("0", "-5", "1" + "0" * 300, "x"):
+            proc = subprocess.run([sys.executable, SCRIPT, "report", "--days", days], capture_output=True, text=True,
+                                  env=self.env, timeout=20)
+            self.assertEqual(proc.returncode, 2, days)
+            self.assertNotIn("Traceback", proc.stderr)
+
+    def test_the_text_report_has_no_python_none_and_counts_one_run_in_the_singular(self):
+        self.events_file([event(1, "check", "run", 0)])
+        proc = subprocess.run([sys.executable, SCRIPT, "report", "--days", "36500"], capture_output=True, text=True,
+                              env=self.env, timeout=20)
+        self.assertNotIn("None", proc.stdout)
+        self.assertIn("check: 1 run,", proc.stdout)
+        relative = subprocess.run([sys.executable, SCRIPT, "report"], capture_output=True, text=True,
+                                  env=dict(self.env, RUMBO_LOG_DIR="rel"), timeout=20)
+        self.assertEqual(relative.returncode, 0)
+        self.assertNotIn("None", relative.stdout)
 
     def test_report_with_no_log_says_so_in_numbers(self):
         proc = subprocess.run([sys.executable, SCRIPT, "report"], capture_output=True, text=True, env=self.env, timeout=20)
@@ -525,7 +604,7 @@ class ReportTests(LogCase):
 
     def test_report_works_while_logging_is_off(self):
         self.events_file(self.fixed())
-        proc = subprocess.run([sys.executable, SCRIPT, "report", "--days", "100000", "--json"], capture_output=True,
+        proc = subprocess.run([sys.executable, SCRIPT, "report", "--days", "36500", "--json"], capture_output=True,
                               text=True, env=dict(self.env, RUMBO_LOG="0"), timeout=20)
         self.assertEqual(json.loads(proc.stdout)["sections"]["show"]["injections"], 6)
 

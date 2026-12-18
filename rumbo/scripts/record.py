@@ -8714,6 +8714,13 @@ def _block_bounded(session_id, parts, tail, problem_ids=None, chained=False, mar
 # ------------------------------------------------------------------ main
 
 
+def days_from_1_to_36500(text):
+    days = int(text)
+    if not 1 <= days <= 36500:
+        raise ValueError(text)
+    return days
+
+
 def build_parser():
     import argparse
 
@@ -8750,7 +8757,7 @@ def build_parser():
                          help="flag a pass when an uncertain price/limit swap changes the result")
 
     report = subparsers.add_parser("report", help="what Rumbo's hooks did, from the local activity log")
-    report.add_argument("--days", type=int, default=30, help="how far back to count (default 30)")
+    report.add_argument("--days", type=days_from_1_to_36500, default=30, help="how far back to count, 1 to 36500 (default 30)")
     report.add_argument("--json", action="store_true")
     label = subparsers.add_parser("label", help="record whether one logged hook event was useful or noise")
     label.add_argument("event_id")

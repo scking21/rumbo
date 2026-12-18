@@ -31,6 +31,11 @@ import os
 import sys
 import time
 
+try:
+    import fcntl
+except ImportError:  # Windows: pending files are then updated without a lock
+    fcntl = None
+
 LOG_NAME = "events.jsonl"
 MAX_BYTES = 1000000
 KEEP_DAYS = 90
@@ -38,6 +43,8 @@ PENDING_LIMIT = 4
 REPEAT_SECONDS = 60
 SAMPLE = 5
 HEAD = 240
+NO_SESSION = "-"
+MAX_DAYS = 36500
 
 HOOK_NAMES = {"show": "show", "pre-write": "pre_write", "stop-gate": "stop", "check": "check"}
 HOLD_OUTCOMES = ("rewrote_changed", "rewrote_same", "wrote_elsewhere")
@@ -48,12 +55,22 @@ NOISE_OUTCOMES = ("rewrote_same", "no_change")
 
 
 def enabled():
-    return os.environ.get("RUMBO_LOG") != "0"
+    """Off with RUMBO_LOG=0, and off for a run with its own RUMBO_STATE_DIR unless it also names RUMBO_LOG_DIR.
+
+    A relocated state directory marks a sandbox or a test; it must not write into the user's own log.
+    """
+    if os.environ.get("RUMBO_LOG") == "0":
+        return False
+    return bool(os.environ.get("RUMBO_LOG_DIR") or not os.environ.get("RUMBO_STATE_DIR"))
 
 
 def log_dir():
-    """RUMBO_LOG_DIR, else CLAUDE_PLUGIN_DATA, else ~/.rumbo/log; None unless absolute."""
-    directory = os.environ.get("RUMBO_LOG_DIR") or os.environ.get("CLAUDE_PLUGIN_DATA")
+    """RUMBO_LOG_DIR, else ~/.rumbo/log; None unless absolute.
+
+    Hooks and the agent's own `report` must resolve the same directory, so nothing here may come from a variable
+    only hook processes receive (CLAUDE_PLUGIN_DATA).
+    """
+    directory = os.environ.get("RUMBO_LOG_DIR")
     if not directory:
         directory = os.path.join(os.path.expanduser("~"), ".rumbo", "log")
     return directory if os.path.isabs(directory) else None
@@ -85,6 +102,8 @@ class _Tee:
 
 def observed(host, args, run):
     """run() with its output counted and its timing logged; run's result, output and exceptions pass through."""
+    if not enabled():
+        return run()
     try:
         state = _begin(host, args)
     except Exception:
@@ -160,7 +179,7 @@ def _finish(host, args, state):
     payload, tee = state["payload"], state["tee"]
     session = payload.get("session_id")
     session = session if isinstance(session, str) and session else None
-    sid = _hash(session, 12) if session else "-"
+    sid = _hash(session, 12) if session else NO_SESSION
     event = {"v": 1, "id": _hash("%s%r%s" % (sid, now, hook)), "t": now, "sid": sid, "hook": hook,
              "act": _act(args.command, tee, host._TRACE), "ms": millis, "b": tee.size, "rec": state["rec"]}
     if hook == "pre_write":
@@ -176,11 +195,39 @@ def _finish(host, args, state):
 def _resolve(host, pending_path, event, stated):
     """Outcome lines for the earlier holds or blocks this run answers; saves what is still open."""
     try:
-        with host._open_marker(pending_path) as handle:
-            pending = json.load(handle)
-    except (OSError, ValueError):
-        pending = []
-    pending = pending if isinstance(pending, list) else []
+        with host._open_marker(pending_path, "a+") as handle:
+            if not _lock(handle):
+                return []
+            handle.seek(0)
+            try:
+                pending = json.loads(handle.read() or "[]")
+            except ValueError:
+                pending = []
+            pending = pending if isinstance(pending, list) else []
+            outcomes, keep = _answer(pending, event, stated)
+            if keep != pending:
+                handle.seek(0)
+                handle.truncate()
+                handle.write(json.dumps(keep))
+            return outcomes
+    except OSError:
+        return []
+
+
+def _lock(handle):
+    """Hold the pending file against a parallel hook run, so one hold gets one outcome; False if it stays busy."""
+    if fcntl is None:
+        return True
+    for _ in range(200):
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return True
+        except OSError:
+            time.sleep(0.01)
+    return False
+
+
+def _answer(pending, event, stated):
     outcomes, keep = [], []
     for entry in pending:
         if not isinstance(entry, dict) or entry.get("hook") != event["hook"]:
@@ -202,14 +249,7 @@ def _resolve(host, pending_path, event, stated):
                      "chash": event.get("chash")})
     elif event["act"] in BLOCK_ACTS:
         keep.append({"id": event["id"], "hook": "stop", "t": event["t"], "rec": event["rec"]})
-    keep = keep[-PENDING_LIMIT:]
-    if keep != pending:
-        try:
-            with host._open_marker(pending_path, "w") as handle:
-                json.dump(keep, handle)
-        except OSError:
-            pass
-    return outcomes
+    return outcomes, keep[-PENDING_LIMIT:]
 
 
 def _append(host, lines, now):
@@ -241,6 +281,30 @@ def _rotate(directory, path, now):
 # ------------------------------------------------------------------ report
 
 
+def _text(row, *keys):
+    return all(isinstance(row.get(key), str) for key in keys)
+
+
+def _number(row, key):
+    value = row.get(key)
+    return value is None or (isinstance(value, (int, float)) and not isinstance(value, bool))
+
+
+def _well_formed(row):
+    """A line this version wrote: version 1, a known hook and the fields the report reads, each of its type."""
+    if not isinstance(row, dict) or row.get("v") != 1:
+        return False
+    if not isinstance(row.get("t"), (int, float)) or isinstance(row.get("t"), bool):
+        return False
+    hook = row.get("hook")
+    if hook == "outcome":
+        return _text(row, "of", "out")
+    if hook == "label":
+        return _text(row, "of", "lab")
+    return (hook in ("show", "pre_write", "stop", "check") and _text(row, "id", "act", "sid")
+            and _number(row, "ms") and _number(row, "b"))
+
+
 def read_events(directory):
     """Every parsable line of the log and its rotated files, oldest first."""
     events = []
@@ -256,7 +320,7 @@ def read_events(directory):
                         row = json.loads(line)
                     except ValueError:
                         continue
-                    if isinstance(row, dict) and isinstance(row.get("t"), (int, float)):
+                    if _well_formed(row):
                         events.append(row)
         except OSError:
             continue
@@ -282,10 +346,12 @@ def _within_repeat(blocks):
     """Block events that came within REPEAT_SECONDS of the session's previous block."""
     last, repeated = {}, []
     for row in blocks:
-        previous = last.get(row.get("sid"))
+        if row["sid"] == NO_SESSION:
+            continue
+        previous = last.get(row["sid"])
         if previous is not None and row["t"] - previous <= REPEAT_SECONDS:
             repeated.append(row)
-        last[row.get("sid")] = row["t"]
+        last[row["sid"]] = row["t"]
     return repeated
 
 
@@ -293,7 +359,9 @@ def _unchanged_injections(injections):
     """Injections whose record bytes match the session's previous injection, and how many had a previous one."""
     last, unchanged, compared = {}, [], 0
     for row in injections:
-        sid = row.get("sid")
+        sid = row["sid"]
+        if sid == NO_SESSION:
+            continue
         if sid in last:
             compared += 1
             if row.get("rec") is not None and row.get("rec") == last[sid]:
@@ -323,7 +391,8 @@ def build_report(events, days, now):
     repeated = _within_repeat(blocks)
     injections = [row for row in by_hook["show"] if row.get("act") == "inject"]
     unchanged, compared = _unchanged_injections(injections)
-    sessions = len({row.get("sid") for row in injections})
+    in_session = [row for row in injections if row["sid"] != NO_SESSION]
+    sessions = len({row["sid"] for row in in_session})
 
     sections = {
         "pre_write": {"silent": sum(1 for row in by_hook["pre_write"] if row.get("act") == "silent"),
@@ -336,7 +405,8 @@ def build_report(events, days, now):
                  "outcome_shares": _shares(blocked, BLOCK_OUTCOMES),
                  "repeats_within_60s": len(repeated)},
         "show": {"injections": len(injections), "sessions": sessions,
-                 "per_session": round(len(injections) / sessions, 1) if sessions else None,
+                 "in_sessions": len(in_session),
+                 "per_session": round(len(in_session) / sessions, 1) if sessions else None,
                  "compared_with_previous": compared, "record_unchanged": len(unchanged),
                  "unchanged_share": len(unchanged) / compared if compared else None},
         "check": {"runs": len(by_hook["check"])},
@@ -381,13 +451,14 @@ def _shares_text(shares):
 
 def render(report, directory):
     hooks, sections = report["hooks"], report["sections"]
-    out = ["Rumbo activity, last %d days (log: %s)" % (report["days"], directory)]
+    out = ["Rumbo activity, last %d days (log: %s)" %
+           (report["days"], directory or "none: RUMBO_LOG_DIR must be an absolute path")]
     for name in ("show", "pre_write", "stop", "check"):
         row = hooks[name]
         timing = ("median %s ms, p95 %s ms" % (row["median_ms"], row["p95_ms"])
                   if row["median_ms"] is not None else "no timing")
-        out.append("%s: %d runs, %s, %d bytes printed (about %d tokens, inferred)" %
-                   (name, row["runs"], timing, row["bytes"], row["tokens_inferred"]))
+        out.append("%s: %d %s, %s, %d bytes printed (about %d tokens, inferred)" %
+                   (name, row["runs"], "run" if row["runs"] == 1 else "runs", timing, row["bytes"], row["tokens_inferred"]))
     pre, stop, show = sections["pre_write"], sections["stop"], sections["show"]
     out.append("pre_write holds: %d, resolved %d (%s); %d added context, %d silent" %
                (pre["holds"], pre["holds_resolved"], _shares_text(pre["outcome_shares"]), pre["context"], pre["silent"]))
@@ -395,8 +466,10 @@ def render(report, directory):
                (stop["blocks"], ", ".join("%d %s" % (n, act) for act, n in stop["by_act"].items()),
                 stop["blocks_resolved"], _shares_text(stop["outcome_shares"]),
                 stop["repeats_within_60s"], REPEAT_SECONDS))
-    out.append("show: %d injections in %d sessions (%s per session); record unchanged since the last injection: %d of %d" %
-               (show["injections"], show["sessions"], show["per_session"], show["record_unchanged"],
+    out.append("show: %d injections, %d of them in %d sessions (%s per session); record unchanged since the last "
+               "injection: %d of %d" %
+               (show["injections"], show["in_sessions"], show["sessions"],
+                "n/a" if show["per_session"] is None else show["per_session"], show["record_unchanged"],
                 show["compared_with_previous"]))
     out.append("checks run: %d" % sections["check"]["runs"])
     out.append("Outcomes are proxies read from the next hook run, not verdicts. Unresolved events are left out of the shares.")

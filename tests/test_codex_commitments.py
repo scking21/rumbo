@@ -10,6 +10,7 @@ import zipfile
 from scripts.package_release import build_local, build_submission, build_review_draft, GATES
 
 ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault('RUMBO_LOG', '0')  # hook runs here stay out of the user's own activity log
 
 class CodexCommitmentsTests(unittest.TestCase):
     def setUp(self):

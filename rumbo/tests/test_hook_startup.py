@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import quiet_activity_log  # noqa: F401
 import time
 import unittest
 

@@ -12,6 +12,7 @@ from rumbo import __version__
 from scripts.package_release import GATES, build_local, build_source, build_submission, build_review_draft
 
 ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault('RUMBO_LOG', '0')  # hook runs here stay out of the user's own activity log
 
 
 class ReleaseIdentityTests(unittest.TestCase):
