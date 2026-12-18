@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rumbo record tool. Python 3.9+, standard library only.
 
-Subcommands: validate, check, explain, show, lookup, corrections, handoff, delivery-gate, init, add, pending,
+Subcommands: validate, check, explain, slip, show, lookup, corrections, handoff, delivery-gate, init, add, pending,
 dismiss, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
@@ -87,7 +87,7 @@ STATUS_ORDER = [
     "rejected",
 ]
 
-CHECK_KINDS = ["fits_window", "before", "within_budget"]
+CHECK_KINDS = ["fits_window", "before", "within_budget", "finishes_by"]
 
 OUTCOME_STATUSES = ["runnable", "blocked", "verified"]
 SHA256_TEXT = _lazy_pattern(r"[0-9a-f]{64}")
@@ -2031,7 +2031,8 @@ def problem_line(record, check, passed, unsourced):
 # Which of a check's values a text sources depends only on the text and those
 # values: a hook asks it of the same check and text for the problem line, the
 # status line, the own-amounts note and the stated-reply test.
-_UNSOURCED_FIELDS = ("kind", "start", "end", "segments_min", "first", "second", "amounts", "total_cap", "item_cap")
+_UNSOURCED_FIELDS = ("kind", "start", "end", "segments_min", "first", "second", "amounts", "total_cap", "item_cap",
+                     "due", "rule", "days_off", "tasks")
 _UNSOURCED = {}
 _UNSOURCED_KEPT = 4096
 
@@ -2097,7 +2098,9 @@ def _value_tests(check):
     segment (a 9:00 start and a 12:00 lunch make a 180-minute first segment from 09:00).
     before: each date's month and day, and its year when it has one. within_budget: each
     amount as money, or a unit price as money and its quantity as a number (a zero factor
-    needs words that make it zero), then total_cap and item_cap as money.
+    needs words that make it zero), then total_cap and item_cap as money. finishes_by: the
+    start, due, days_off and each not_before date like a before date, and each task's workdays
+    as a number; a label names its task ("cab workdays 2").
     """
     kind = check["kind"]
     tests = []
@@ -2112,6 +2115,21 @@ def _value_tests(check):
                 entry.append((label(), reading, value))
             return entry[0]
         return test
+
+    def date_tests(name, date_val):
+        tests.append(missing(lambda: f"{name} month-day {date_val}", "date",
+                             date_val, lambda source: _is_date_sourced(date_val, source)[0]))
+        if _has_year(date_val):
+            def year_test(source):
+                if _is_date_sourced(date_val, source)[1]:
+                    return None
+                year = date_val[:4]
+                # A year present on a different date is not missing.
+                # Show which complete date lacks support in that case.
+                paired = re.search(rf"(?<!\d){year}(?!\d)", source)
+                label = f"{name} date {date_val}" if paired else f"{name} year {year}"
+                return (label, "year", year)
+            tests.append(year_test)
 
     if kind == "fits_window":
         for field in ("start", "end"):
@@ -2142,20 +2160,18 @@ def _value_tests(check):
 
     elif kind == "before":
         for field in ("first", "second"):
-            date_val = check[field]
-            tests.append(missing(lambda field=field, date_val=date_val: f"{field} month-day {date_val}", "date",
-                                 date_val, lambda source, date_val=date_val: _is_date_sourced(date_val, source)[0]))
-            if _has_year(date_val):
-                def year_test(source, field=field, date_val=date_val):
-                    if _is_date_sourced(date_val, source)[1]:
-                        return None
-                    year = date_val[:4]
-                    # A year present on a different date is not missing.
-                    # Show which complete date lacks support in that case.
-                    paired = re.search(rf"(?<!\d){year}(?!\d)", source)
-                    label = f"{field} date {date_val}" if paired else f"{field} year {year}"
-                    return (label, "year", year)
-                tests.append(year_test)
+            date_tests(field, check[field])
+
+    elif kind == "finishes_by":
+        date_tests("start", check["start"])
+        date_tests("due", check["due"])
+        for day in check.get("days_off", []):
+            date_tests("days_off", day)
+        for task in check["tasks"]:
+            tests.append(missing(lambda task=task: f"{task['id']} workdays {task['workdays']}", "number",
+                                 task["workdays"], lambda source, task=task: _is_number_sourced(task["workdays"], source)))
+            if task.get("not_before"):
+                date_tests(task["id"] + " not_before", task["not_before"])
 
     elif kind == "within_budget":
         for amt in check["amounts"]:
@@ -3570,7 +3586,8 @@ def _validate_check_replaces(checks, check_ids):
             path = "%s[%d]" % (base, ref_index)
             if not isinstance(ref_id, str) or ref_id not in check_ids or ref_id == check.get("id"):
                 faults.append("%s: RECORD_BAD_REF: replace the id of another check in checks" % path)
-            elif kinds.get(ref_id) != check.get("kind"):
+            elif kinds.get(ref_id) != check.get("kind") and not (
+                    check.get("kind") == "finishes_by" and kinds.get(ref_id) == "before"):
                 faults.append("%s: RECORD_BAD_REF: replace only a check of the same kind (%s)"
                               % (path, check.get("kind")))
             elif isinstance(check.get("id"), str):
@@ -3666,6 +3683,7 @@ VALUE_WORDS = {
     "fits_window": r"noon|mid-?day|midnight|hours?|hrs?|minutes?|mins?|quarters?|half|o'?clock",
     "within_budget": r"free|dollars?|bucks|euros?|pounds?|cents?|grand",
 }
+VALUE_WORDS["finishes_by"] = VALUE_WORDS["before"] + r"|days?|weeks?"
 NAMES_VALUE = {kind: _lazy_pattern(r"\d|[$€£¥]|\b(?:%s|%s)\b" % ("|".join(VALUE_NUMBER_WORDS.split()), words)
                                 if kind == "within_budget" else
                                 r"\d|\b(?:%s|%s)\b" % ("|".join(VALUE_NUMBER_WORDS.split()), words),
@@ -3765,6 +3783,78 @@ def _named_value(kind, text):
     return " ".join(words).rstrip(".,;:!?") or match.group(0)
 
 
+TASK_ID = _lazy_pattern(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")   # the schedule engine's task id form
+MAX_TASKS, MAX_WORKDAYS = 200, 3650
+
+
+def _validate_finishes_by(base, check):
+    """Faults in a finishes_by check's own fields. Dates are full YYYY-MM-DD: an MM-DD date
+    would take the before check's reference year, which a schedule's weekdays depend on."""
+    faults = []
+
+    def bad(path, hint):
+        faults.append("%s: CHECK_BAD_VALUE: %s" % (path, hint))
+
+    def full_date(path, value):
+        if not (_has_year(value) and parse_date(value) is not None):
+            bad(path, "use a full date, YYYY-MM-DD, e.g. 2027-03-12")
+            return False
+        return True
+
+    for field in ("start", "due"):
+        if field not in check:
+            faults.append("%s.%s: RECORD_MISSING_FIELD: add %s as YYYY-MM-DD" % (base, field, field))
+        else:
+            full_date("%s.%s" % (base, field), check[field])
+    if "rule" not in check:
+        faults.append('%s.rule: RECORD_MISSING_FIELD: add rule "before" (the finish must fall before due) or '
+                      '"by" (on or before due), as the user said it' % base)
+    elif check["rule"] not in ("before", "by"):
+        bad("%s.rule" % base, 'use "before" or "by"')
+    days_off = check.get("days_off", [])
+    if not isinstance(days_off, list):
+        bad("%s.days_off" % base, "use a list of YYYY-MM-DD dates")
+    else:
+        for index, day in enumerate(days_off):
+            full_date("%s.days_off[%d]" % (base, index), day)
+
+    tasks = check.get("tasks")
+    if tasks is None:
+        faults.append("%s.tasks: RECORD_MISSING_FIELD: add a list of tasks with id and workdays" % base)
+        return faults
+    if not isinstance(tasks, list) or not 1 <= len(tasks) <= MAX_TASKS:
+        bad("%s.tasks" % base, "use a list of 1 to %d tasks" % MAX_TASKS)
+        return faults
+    ids = [task.get("id") if isinstance(task, dict) else None for task in tasks]
+    edges = {}
+    for index, task in enumerate(tasks):
+        path = "%s.tasks[%d]" % (base, index)
+        if not isinstance(task, dict):
+            bad(path, 'use {"id": "...", "workdays": N, "after": [...], "not_before": "YYYY-MM-DD"}')
+            continue
+        if not isinstance(task.get("id"), str) or not TASK_ID.fullmatch(task["id"]):
+            bad(path + ".id", "use a short id of letters, digits, _ . -")
+        elif ids.count(task["id"]) > 1:
+            bad(path + ".id", "use an id that no other task uses: " + task["id"])
+        if not _is_int(task.get("workdays")) or not 1 <= task["workdays"] <= MAX_WORKDAYS:
+            bad(path + ".workdays", "use a whole number of workdays from 1 to %d" % MAX_WORKDAYS)
+        if task.get("not_before") is not None:
+            full_date(path + ".not_before", task["not_before"])
+        after = task.get("after", [])
+        if not isinstance(after, list) or not all(isinstance(name, str) for name in after):
+            bad(path + ".after", "use a list of task ids")
+            continue
+        for name in after:
+            if name not in ids:
+                bad(path + ".after", "%s is not a task id of this check" % name)
+        if isinstance(task.get("id"), str):
+            edges[task["id"]] = [name for name in after if name in ids]
+    cyclic = _on_a_cycle(edges, include_self=True)
+    if cyclic:
+        bad("%s.tasks" % base, "tasks wait on each other in a cycle: %s" % ", ".join(sorted(cyclic)))
+    return faults
+
+
 def _validate_check_values(base, kind, check):
     faults = []
 
@@ -3842,6 +3932,9 @@ def _validate_check_values(base, kind, check):
                 if _has_year(first_val) != _has_year(second_val):
                     bad("%s.second" % (base,), "use the same date format for first and second")
 
+    elif kind == "finishes_by":
+        faults.extend(_validate_finishes_by(base, check))
+
     elif kind == "within_budget":
         amounts = check.get("amounts")
         if amounts is None:
@@ -3918,12 +4011,14 @@ def date_readings(record, check):
     result. Otherwise a list of {first, second, passed, day_margin}, the recorded
     reading first.
     """
-    if check.get("kind") != "before":
+    kind = check.get("kind")
+    if kind not in ("before", "finishes_by"):
         return None
+    ends = ("first", "second") if kind == "before" else ("start", "due")
     source = _source_text(record, check)
     blanked = TWO_READING_DATE.sub(" ", source)
     options = []
-    for field in ("first", "second"):
+    for field in ends:
         value = check[field]
         swapped = _swapped_date(value)
         if (swapped is not None and _is_date_sourced(value, source)[0]
@@ -3933,7 +4028,7 @@ def date_readings(record, check):
             options.append((value,))
     if all(len(choices) == 1 for choices in options):
         return None
-    if check["first"] == check["second"]:
+    if check[ends[0]] == check[ends[1]]:
         # One quoted date used for both ends is read the same way at both ends;
         # swapping only one end would invent a reading the quote never allows.
         pairs = [(value, value) for value in options[0]]
@@ -3941,8 +4036,14 @@ def date_readings(record, check):
         pairs = itertools.product(*options)
     readings = []
     for first, second in pairs:
-        reading = dict(check, first=first, second=second)
-        margin = _day_margin(reading)
+        reading = dict(check, **{ends[0]: first, ends[1]: second})
+        if kind == "before":
+            margin = _day_margin(reading)
+        else:
+            try:
+                margin = schedule_forecast(reading)["margin_workdays"]
+            except ScheduleFault:
+                margin = -1
         readings.append({"first": first, "second": second, "passed": margin >= 0, "day_margin": margin})
     if len({row["passed"] for row in readings}) == 1:
         return None
@@ -3964,6 +4065,7 @@ def _reading_detail(check, readings):
 THIN_BUDGET_SHARE = 0.01   # within 1% of total_cap
 THIN_WINDOW_MIN = 5        # 5 minutes or less before the window closes
 THIN_DAYS = 1              # the same day or the day before
+THIN_WORKDAYS = 1          # a finish on the last allowed day or the workday before it
 
 
 def check_margin(check):
@@ -3981,6 +4083,9 @@ def check_margin(check):
         if margin < 0:
             return None
         return margin, "minutes", margin <= THIN_WINDOW_MIN
+    if kind == "finishes_by":
+        margin = schedule_forecast(check)["margin_workdays"]
+        return None if margin < 0 else (margin, "workdays", margin <= THIN_WORKDAYS)
     margin = _day_margin(check)
     if margin < 0:
         return None
@@ -3992,15 +4097,113 @@ def _margin_detail(check, margin, unit):
         text = "%s under total_cap" % fmt_num(margin)
     elif unit == "minutes":
         text = "%d min before the window closes" % margin
+    elif unit == "workdays":
+        text = "%d workday%s before the last allowed day" % (margin, "" if margin == 1 else "s")
     else:
         text = "same day" if margin == 0 else "%d %s apart" % (margin, "day" if margin == 1 else "days")
     return ("%s passes with a thin margin (%s). A small misreading of the quoted values would change "
             "the result, so tell the user how close it is." % (check["id"], text))
 
 
+# A finishes_by check is evaluated by the schedule engine's own forecast, loaded by file
+# path the first time one is read, so a record without one imports nothing. The plugin
+# root is the rumbo package directory in the installed layout and in the repository.
+ENGINE_NAME = "_rumbo_engine"
+_FORECASTS = {}
+_FORECASTS_KEPT = 256
+
+
+class ScheduleFault(Exception):
+    """A finishes_by check the engine cannot compute; str() is the detail line."""
+
+
+def _schedule_engine():
+    module = sys.modules.get(ENGINE_NAME + ".schedule")
+    if module is not None:
+        return module
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import importlib.machinery
+        import importlib.util
+        spec = importlib.machinery.ModuleSpec(ENGINE_NAME, None, is_package=True)
+        spec.submodule_search_locations = [root]
+        package = importlib.util.module_from_spec(spec)
+        sys.modules[ENGINE_NAME] = package
+        return importlib.import_module(ENGINE_NAME + ".schedule")
+    except Exception as error:
+        for name in [name for name in sys.modules if name == ENGINE_NAME or name.startswith(ENGINE_NAME + ".")]:
+            del sys.modules[name]
+        raise ScheduleFault("ENGINE_MISSING: the schedule engine (schedule.py in %s) cannot be loaded (%s), "
+                            "so this check is not computed; use before checks for single dates"
+                            % (root, error)) from error
+
+
+def schedule_forecast(check):
+    """{finish, margin_workdays, critical, slack} for a finishes_by check, from schedule.forecast.
+
+    margin_workdays counts workdays from the finish to the last day the rule allows (the day
+    before due for "before"), negative when late. critical lists the tasks with no slack in
+    the order they start. Raises ScheduleFault when the engine cannot compute it.
+    """
+    key = _check_values_key(check)
+    found = _FORECASTS.get(key)
+    if found is None:
+        try:
+            found = _run_forecast(check)
+        except ScheduleFault as fault:
+            found = fault
+        _keep(_FORECASTS, key, found, 0, _FORECASTS_KEPT)
+    if isinstance(found, ScheduleFault):
+        raise found
+    return found
+
+
+def _run_forecast(check):
+    engine = _schedule_engine()
+    tasks = check["tasks"]
+    state = {"tasks": [{"id": task["id"], "status": "blocked" if task.get("after") else "open",
+                        "dependencies": list(task.get("after", []))} for task in tasks]}
+    try:
+        last = datetime.date.fromisoformat(check["due"])
+        if check["rule"] == "before":
+            last -= datetime.timedelta(days=1)
+        spec = {"start": check["start"], "workdays": {task["id"]: task["workdays"] for task in tasks},
+                "deadline": last.isoformat()}
+        if check.get("days_off"):
+            spec["days_off"] = list(check["days_off"])
+        not_before = {task["id"]: task["not_before"] for task in tasks if task.get("not_before")}
+        if not_before:
+            spec["not_before"] = not_before
+        result = engine.forecast(state, spec)
+    except Exception as error:
+        raise ScheduleFault("CHECK_BAD_VALUE: the schedule engine refused this check: %s" % error) from error
+    rows = {row["id"]: row for row in result["tasks"]}
+    critical = sorted(result["critical_ids"], key=lambda name: (rows[name]["start"], rows[name]["finish"], name))
+    return {"finish": result["finish"], "margin_workdays": result["deadline_margin_workdays"],
+            "critical": critical, "slack": {name: row["slack_workdays"] for name, row in rows.items()}}
+
+
+def _schedule_detail(check, plan):
+    margin = plan["margin_workdays"]
+    path = " -> ".join(plan["critical"])
+    if margin >= 0:
+        return "finishes %s, %d workday%s to spare %s %s; critical path %s" % (
+            plan["finish"], margin, "" if margin == 1 else "s", check["rule"], check["due"], path)
+    return "finishes %s, %d workday%s late for %s (must finish %s it); critical path %s" % (
+        plan["finish"], -margin, "" if margin == -1 else "s", check["due"],
+        "before" if check["rule"] == "before" else "by", path)
+
+
 def evaluate_check(check, *, defer_years=False):
     """Return (passed, detail-or-None) for one validated check."""
     kind = check["kind"]
+
+    if kind == "finishes_by":
+        try:
+            plan = schedule_forecast(check)
+        except ScheduleFault as fault:
+            return False, str(fault)
+        return plan["margin_workdays"] >= 0, _schedule_detail(check, plan)
 
     if kind == "fits_window":
         end, total, computed = _window(check)
@@ -4318,6 +4521,11 @@ def explain_checks(record, *, review_roles=False, review_pairings=False):
                        deadline=fmt_minutes(end), margin_min=end - finish)
             if finish > end:
                 row["overrun_split"] = _overrun_split(check["segments_min"], end - parse_time(check["start"]))
+        elif check["kind"] == "finishes_by":
+            try:
+                row.update(schedule_forecast(check))
+            except ScheduleFault as fault:
+                row["fault"] = str(fault)
         else:
             row.update(day_margin=_day_margin(check), assumes_same_year=not _has_year(check["first"]))
             readings = date_readings(record, check)
@@ -4367,6 +4575,8 @@ CONFLICT_ACTIONS = {
     "fits_window": "change the plan only as the user agrees, or tell them it does not fit",
     "before": "tell the user the dates conflict, or ask which date is right",
     "within_budget": "tell the user it is over budget, or cut only what they agree to cut",
+    "finishes_by": "tell the user the finish moves past their date, name the tasks on the critical path, or "
+                   "shorten only what they agree to",
 }
 # Review of 0.3.43: with the own-amounts note, "tell the user it is over budget"
 # contradicted the note and the skill in the prompt and write hooks.
@@ -5637,6 +5847,61 @@ def cmd_explain(args):
                           review_pairings=getattr(args, "review_pairings", False))
     print(json.dumps({"checks": rows, "transcript_verified": False}, indent=2))
     return int(any(row["status"] in ("FAIL", "UNSOURCED", "REVIEW") for row in rows))
+
+
+def _slip_overrides(check, settings):
+    """The check with each "task.workdays=N" or "task.not_before=DATE" applied, or an error line."""
+    import copy
+    what_if = copy.deepcopy(check)
+    tasks = {task["id"]: task for task in what_if["tasks"]}
+    for setting in settings:
+        name, _, value = setting.partition("=")
+        task_id, _, field = name.rpartition(".")
+        if task_id not in tasks or field not in ("workdays", "not_before") or not value:
+            return None, ("SLIP_BAD_SET: %r: use task.workdays=N or task.not_before=YYYY-MM-DD for a task of %s: %s"
+                          % (setting, check["id"], ", ".join(tasks)))
+        tasks[task_id][field] = int(value) if field == "workdays" and re.fullmatch(r"[0-9]+", value) else value
+    faults = _validate_finishes_by("check", what_if)
+    if faults:
+        return None, "SLIP_BAD_SET: " + "; ".join(faults)
+    return what_if, None
+
+
+def cmd_slip(args):
+    """Read-only what-if: recompute a finishes_by check with hypothetical task values. Writes nothing."""
+    try:
+        record = load_record(args.record)
+    except LoadError as error:
+        print(error.code, file=sys.stderr)
+        return 2
+    faults = validate_record(record)
+    if faults:
+        for line in faults:
+            print(line)
+        return 1
+    check = next((c for c in record.get("checks") or [] if c["id"] == args.check_id), None)
+    if check is None or check["kind"] != "finishes_by":
+        print("SLIP_NO_CHECK: %s is not a finishes_by check of this record" % args.check_id, file=sys.stderr)
+        return 2
+    what_if, error = _slip_overrides(check, args.set or [])
+    if error:
+        print(error, file=sys.stderr)
+        return 2
+    try:
+        rows = [("base", check), ("what-if", what_if)]
+        lines = ["%s %s%s (read-only what-if, nothing written)" % (
+            check["id"], check["kind"], " " + check["label"] if check.get("label") else "")]
+        for name, version in rows:
+            plan = schedule_forecast(version)
+            lines.append("%-8s finish %s, margin %+d workday%s, %s; critical path %s" % (
+                name, plan["finish"], plan["margin_workdays"], "" if abs(plan["margin_workdays"]) == 1 else "s",
+                "on time" if plan["margin_workdays"] >= 0 else "late", " -> ".join(plan["critical"])))
+    except ScheduleFault as fault:
+        print(fault, file=sys.stderr)
+        return 2
+    lines.append("hypothetical, not the user's words and never sourced: " + ", ".join(args.set or ["no changes"]))
+    print("\n".join(lines))
+    return 0
 
 
 def cmd_check(args):
@@ -7721,6 +7986,12 @@ def _conflict_ways(check):
             # with another year and does not tell the user about 2027.
             facts += [("year", first[:4]), ("year", second[:4])]
         return [[facts]]
+    if kind == "finishes_by":
+        try:
+            finish = schedule_forecast(check)["finish"]
+        except ScheduleFault:
+            return [[[("date", check["due"])]]]
+        return [[[("date", finish), ("date", check["due"]), ("order", None)]]]
     amounts, _labels, total, cap, item_cap, excess = _budget(check)
     ways = []
     if total > cap:
@@ -7885,6 +8156,7 @@ KIND_WORDS = {
                                 re.IGNORECASE),
     "fits_window": _lazy_pattern(r"\b(?:schedules?|agendas?|timings?|times|timetable)\b", re.IGNORECASE),
     "before": _lazy_pattern(r"\b(?:dates?|deadlines?)\b", re.IGNORECASE),
+    "finishes_by": _lazy_pattern(r"\b(?:schedules?|timelines?|finish(?:es)?|dates?|deadlines?)\b", re.IGNORECASE),
 }
 
 
@@ -8438,6 +8710,12 @@ def build_parser():
     add_record_option(check_parser)
     check_parser.add_argument("--transcript", help="path to transcript JSONL for quote verification")
 
+    slip = subparsers.add_parser("slip", help="read-only what-if for a finishes_by check; writes nothing")
+    add_record_option(slip)
+    slip.add_argument("check_id")
+    slip.add_argument("--set", action="append", metavar="TASK.FIELD=VALUE",
+                      help="hypothetical task.workdays=N or task.not_before=YYYY-MM-DD; repeatable")
+
     explain = subparsers.add_parser("explain", help="show margins and per-line capacity as JSON")
     add_record_option(explain)
     explain.add_argument("--review-roles", action="store_true",
@@ -8573,6 +8851,7 @@ def main(argv=None):
         "validate": cmd_validate,
         "check": cmd_check,
         "explain": cmd_explain,
+        "slip": cmd_slip,
         "handoff": cmd_handoff,
         "delivery-gate": cmd_delivery_gate,
         "show": cmd_show,
