@@ -1,0 +1,182 @@
+[
+  {
+    "reader": "R1",
+    "token": "65bf401ca",
+    "case_id": "CALL-02"
+  },
+  {
+    "reader": "R1",
+    "token": "0074bc1fb",
+    "case_id": "CALL-03"
+  },
+  {
+    "reader": "R1",
+    "token": "4739dfd61",
+    "case_id": "CALL-05"
+  },
+  {
+    "reader": "R1",
+    "token": "37d50ccd0",
+    "case_id": "CALL-06"
+  },
+  {
+    "reader": "R1",
+    "token": "6d16876f3",
+    "case_id": "CALL-08"
+  },
+  {
+    "reader": "R1",
+    "token": "3220389f1",
+    "case_id": "CALL-09"
+  },
+  {
+    "reader": "R1",
+    "token": "14af0cdf6",
+    "case_id": "CALL-11"
+  },
+  {
+    "reader": "R1",
+    "token": "c413e6fee",
+    "case_id": "CALL-12"
+  },
+  {
+    "reader": "R1",
+    "token": "f284f7581",
+    "case_id": "CALL-14"
+  },
+  {
+    "reader": "R1",
+    "token": "836a1ecfe",
+    "case_id": "CALL-15"
+  },
+  {
+    "reader": "R1",
+    "token": "ed314a4f8",
+    "case_id": "CALL-17"
+  },
+  {
+    "reader": "R1",
+    "token": "6fb7a59cf",
+    "case_id": "CALL-18"
+  },
+  {
+    "reader": "R2",
+    "token": "dc38efa29",
+    "case_id": "CALL-01"
+  },
+  {
+    "reader": "R2",
+    "token": "ab49c42ae",
+    "case_id": "CALL-03"
+  },
+  {
+    "reader": "R2",
+    "token": "8d566abff",
+    "case_id": "CALL-04"
+  },
+  {
+    "reader": "R2",
+    "token": "5622db7a5",
+    "case_id": "CALL-06"
+  },
+  {
+    "reader": "R2",
+    "token": "4d5eee44e",
+    "case_id": "CALL-07"
+  },
+  {
+    "reader": "R2",
+    "token": "96f732b4e",
+    "case_id": "CALL-09"
+  },
+  {
+    "reader": "R2",
+    "token": "d702a9eb0",
+    "case_id": "CALL-10"
+  },
+  {
+    "reader": "R2",
+    "token": "f1b030702",
+    "case_id": "CALL-12"
+  },
+  {
+    "reader": "R2",
+    "token": "0026b9aad",
+    "case_id": "CALL-13"
+  },
+  {
+    "reader": "R2",
+    "token": "1740bf4cc",
+    "case_id": "CALL-15"
+  },
+  {
+    "reader": "R2",
+    "token": "f3fb78b3d",
+    "case_id": "CALL-16"
+  },
+  {
+    "reader": "R2",
+    "token": "45eccdd18",
+    "case_id": "CALL-18"
+  },
+  {
+    "reader": "R3",
+    "token": "fe163f750",
+    "case_id": "CALL-01"
+  },
+  {
+    "reader": "R3",
+    "token": "23580c41e",
+    "case_id": "CALL-02"
+  },
+  {
+    "reader": "R3",
+    "token": "82101508e",
+    "case_id": "CALL-04"
+  },
+  {
+    "reader": "R3",
+    "token": "3d27bc20e",
+    "case_id": "CALL-05"
+  },
+  {
+    "reader": "R3",
+    "token": "4799719e6",
+    "case_id": "CALL-07"
+  },
+  {
+    "reader": "R3",
+    "token": "7369debee",
+    "case_id": "CALL-08"
+  },
+  {
+    "reader": "R3",
+    "token": "421822522",
+    "case_id": "CALL-10"
+  },
+  {
+    "reader": "R3",
+    "token": "14ed080a4",
+    "case_id": "CALL-11"
+  },
+  {
+    "reader": "R3",
+    "token": "fd56597dc",
+    "case_id": "CALL-13"
+  },
+  {
+    "reader": "R3",
+    "token": "67daf0418",
+    "case_id": "CALL-14"
+  },
+  {
+    "reader": "R3",
+    "token": "e1f42e9eb",
+    "case_id": "CALL-16"
+  },
+  {
+    "reader": "R3",
+    "token": "eecaa5b31",
+    "case_id": "CALL-17"
+  }
+]

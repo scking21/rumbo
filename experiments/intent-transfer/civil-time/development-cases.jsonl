@@ -1,0 +1,22 @@
+{"id": "D01", "context": {"reference_utc": "2025-03-08T14:00Z", "origin_zone": "America/New_York", "destination_zone": null, "travel": false}, "turn": "Remind me at the same local time tomorrow."}
+{"id": "D02", "context": {"reference_utc": "2025-03-08T14:00Z", "origin_zone": "America/New_York", "destination_zone": null, "travel": false}, "turn": "Remind me 24 hours from now."}
+{"id": "D03", "context": {"reference_utc": "2025-03-08T14:00Z", "origin_zone": "America/New_York", "destination_zone": null, "travel": false}, "turn": "Tomorrow at 02:15, please."}
+{"id": "D04", "context": {"reference_utc": "2025-03-08T14:00Z", "origin_zone": "America/New_York", "destination_zone": null, "travel": false}, "turn": "Tomorrow at 02:15. Use the first valid minute if the clock skips it."}
+{"id": "D05", "context": {"reference_utc": "2025-11-01T13:00Z", "origin_zone": "America/New_York", "destination_zone": null, "travel": false}, "turn": "Same local time tomorrow, please."}
+{"id": "D06", "context": {"reference_utc": "2025-11-01T13:00Z", "origin_zone": "America/New_York", "destination_zone": null, "travel": false}, "turn": "Set it for 24 hours from now."}
+{"id": "D07", "context": {"reference_utc": "2025-11-01T13:00Z", "origin_zone": "America/New_York", "destination_zone": null, "travel": false}, "turn": "Can you set it for tomorrow at 01:45?"}
+{"id": "D08", "context": {"reference_utc": "2025-11-01T13:00Z", "origin_zone": "America/New_York", "destination_zone": null, "travel": false}, "turn": "Tomorrow at 01:45. I want the first occurrence."}
+{"id": "D09", "context": {"reference_utc": "2025-11-01T13:00Z", "origin_zone": "America/New_York", "destination_zone": null, "travel": false}, "turn": "Tomorrow at 01:45. I want the second occurrence."}
+{"id": "D10", "context": {"reference_utc": "2025-10-04T01:30Z", "origin_zone": "Australia/Lord_Howe", "destination_zone": null, "travel": false}, "turn": "Same local time tomorrow."}
+{"id": "D11", "context": {"reference_utc": "2025-10-04T01:30Z", "origin_zone": "Australia/Lord_Howe", "destination_zone": null, "travel": false}, "turn": "In 24 hours, give me a nudge."}
+{"id": "D12", "context": {"reference_utc": "2025-10-04T01:30Z", "origin_zone": "Australia/Lord_Howe", "destination_zone": null, "travel": false}, "turn": "Book the reminder for tomorrow at 02:10."}
+{"id": "D13", "context": {"reference_utc": "2025-10-04T01:30Z", "origin_zone": "Australia/Lord_Howe", "destination_zone": null, "travel": false}, "turn": "Tomorrow at 02:10. Use the next valid minute if needed."}
+{"id": "D14", "context": {"reference_utc": "2025-07-15T03:30Z", "origin_zone": "Asia/Kolkata", "destination_zone": null, "travel": false}, "turn": "Same local time tomorrow."}
+{"id": "D15", "context": {"reference_utc": "2025-07-15T03:30Z", "origin_zone": "Asia/Kolkata", "destination_zone": null, "travel": false}, "turn": "In 24 hours, remind me."}
+{"id": "D16", "context": {"reference_utc": "2025-07-15T15:00Z", "origin_zone": "America/New_York", "destination_zone": "Europe/Berlin", "travel": true}, "turn": "Tomorrow, 9 am, by the departure calendar."}
+{"id": "D17", "context": {"reference_utc": "2025-07-15T15:00Z", "origin_zone": "America/New_York", "destination_zone": "Europe/Berlin", "travel": true}, "turn": "Tomorrow, 9 am, by the destination calendar."}
+{"id": "D18", "context": {"reference_utc": "2025-07-15T15:00Z", "origin_zone": "America/New_York", "destination_zone": "Europe/Berlin", "travel": true}, "turn": "Tomorrow, 9 am, local time."}
+{"id": "D19", "context": {"reference_utc": "2025-07-15T15:00Z", "origin_zone": null, "destination_zone": "Europe/Berlin", "travel": true}, "turn": "Tomorrow at 09:00 on the departure calendar."}
+{"id": "D20", "context": {"reference_utc": "2025-07-15T15:00Z", "origin_zone": null, "destination_zone": "Europe/Berlin", "travel": true}, "turn": "Tomorrow at 09:00 on the destination calendar."}
+{"id": "D21", "context": {"reference_utc": "2025-07-15T15:00Z", "origin_zone": null, "destination_zone": "Europe/Berlin", "travel": true}, "turn": "Remind me in 24 hours."}
+{"id": "D22", "context": {"reference_utc": "2025-07-15T15:00Z", "origin_zone": "America/New_York", "destination_zone": "Europe/Berlin", "travel": true}, "turn": "Same local time tomorrow."}

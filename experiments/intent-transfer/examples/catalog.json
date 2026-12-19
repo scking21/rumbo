@@ -1,0 +1,52 @@
+{
+  "filenames": {
+    "request": "I renamed the sample PDFs below. Please name the rest the same way.",
+    "fields": ["Customer", "Project", "Signed", "Filed", "Revision", "Stage", "Shared with"],
+    "clauses": ["Use the customer name on every file, including files where the project has a different name.", "Use the project name on every file, including files where the customer has a different name."],
+    "examples": [
+      ["Alder", "Alder", "2026-01-08", "2026-01-08", 1, "final", "internal"],
+      ["Birch", "Birch", "2026-01-12", "2026-01-12", 1, "final", "internal"],
+      ["Cedar", "Cedar", "2026-01-19", "2026-01-19", 1, "final", "internal"],
+      ["Linden", "Depot", "2026-01-27", "2026-01-27", 1, "final", "internal"],
+      ["Willow", "Willow", "2026-02-01", "2026-02-04", 1, "final", "internal"],
+      ["Larch", "Larch", "2026-02-10", "2026-02-10", 2, "final", "internal"],
+      ["Ash", "Ash", "2026-02-19", "2026-02-19", 1, "draft", "internal"],
+      ["Elm", "Station", "2026-02-24", "2026-02-27", 1, "final", "external"]
+    ],
+    "targets": [
+      ["Beech", "Beech", "2026-03-01", "2026-03-01", 1, "final", "internal"],
+      ["Aspen", "Harbor", "2026-03-02", "2026-03-02", 1, "final", "internal"],
+      ["Juniper", "Juniper", "2026-03-04", "2026-03-11", 1, "final", "internal"],
+      ["Maple", "Ferry", "2026-03-05", "2026-03-12", 1, "final", "external"],
+      ["Laurel", "Laurel", "2026-03-07", "2026-03-07", 2, "final", "internal"],
+      ["Holly", "Holly", "2026-03-10", "2026-03-10", 1, "draft", "internal"],
+      ["Poplar", "Beacon", "2026-03-13", "2026-03-16", 3, "draft", "external"],
+      ["Balsa", "Balsa", "2026-03-19", "2026-03-19", 1, "final", "external"]
+    ]
+  },
+  "headings": {
+    "request": "Here are the headings I put on the first few review notes. Format the remaining headings like these.",
+    "fields": ["Review desk", "Program", "Meeting date", "Publication date", "Edition", "Stage", "Shared with"],
+    "clauses": ["Start every heading with the review desk, even if the program has a different name.", "Start every heading with the program, even if the review desk has a different name."],
+    "examples": [
+      ["Housing", "Housing", "2026-04-03", "2026-04-03", 1, "final", "internal"],
+      ["Transit", "Transit", "2026-04-08", "2026-04-08", 1, "final", "internal"],
+      ["Gardens", "Gardens", "2026-04-17", "2026-04-17", 1, "final", "internal"],
+      ["Finance", "Repairs", "2026-04-22", "2026-04-22", 1, "final", "internal"],
+      ["Archives", "Archives", "2026-04-29", "2026-05-01", 1, "final", "internal"],
+      ["Roads", "Roads", "2026-05-05", "2026-05-05", 2, "final", "internal"],
+      ["Planning", "Planning", "2026-05-13", "2026-05-13", 1, "draft", "internal"],
+      ["Youth", "Outreach", "2026-05-19", "2026-05-21", 1, "final", "external"]
+    ],
+    "targets": [
+      ["Parks", "Parks", "2026-06-02", "2026-06-02", 1, "final", "internal"],
+      ["Libraries", "Literacy", "2026-06-03", "2026-06-03", 1, "final", "internal"],
+      ["Clinics", "Clinics", "2026-06-06", "2026-06-12", 1, "final", "internal"],
+      ["Leases", "Buildings", "2026-06-11", "2026-06-14", 1, "final", "external"],
+      ["Bridges", "Bridges", "2026-06-13", "2026-06-13", 2, "final", "internal"],
+      ["Trails", "Trails", "2026-06-16", "2026-06-16", 1, "draft", "internal"],
+      ["Health", "Nutrition", "2026-06-19", "2026-06-23", 3, "draft", "external"],
+      ["Schools", "Schools", "2026-06-22", "2026-06-22", 1, "final", "external"]
+    ]
+  }
+}

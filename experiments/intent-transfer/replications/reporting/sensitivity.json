@@ -1,0 +1,169 @@
+{
+  "blinded_rows": 36,
+  "counts": {
+    "primary": {
+      "arms": {
+        "current": {
+          "both_sites": {
+            "n": 2,
+            "of": 13
+          },
+          "clarification_primary": {
+            "n": 4,
+            "of": 4
+          },
+          "interpretation": {
+            "n": 6,
+            "of": 18
+          },
+          "primary": {
+            "n": 6,
+            "of": 18
+          },
+          "report_primary": {
+            "n": 2,
+            "of": 14
+          }
+        },
+        "full": {
+          "both_sites": {
+            "n": 13,
+            "of": 13
+          },
+          "clarification_primary": {
+            "n": 4,
+            "of": 4
+          },
+          "interpretation": {
+            "n": 17,
+            "of": 18
+          },
+          "primary": {
+            "n": 17,
+            "of": 18
+          },
+          "report_primary": {
+            "n": 13,
+            "of": 14
+          }
+        }
+      },
+      "primary_pairs": {
+        "both": {
+          "n": 6,
+          "of": 18
+        },
+        "current_only": {
+          "n": 0,
+          "of": 18
+        },
+        "full_only": {
+          "n": 11,
+          "of": 18
+        },
+        "neither": {
+          "n": 1,
+          "of": 18
+        }
+      },
+      "warranted_current_only": {
+        "n": 9,
+        "of": 9
+      }
+    },
+    "repeat": {
+      "arms": {
+        "current": {
+          "both_sites": {
+            "n": 2,
+            "of": 13
+          },
+          "clarification_primary": {
+            "n": 4,
+            "of": 4
+          },
+          "interpretation": {
+            "n": 6,
+            "of": 18
+          },
+          "primary": {
+            "n": 6,
+            "of": 18
+          },
+          "report_primary": {
+            "n": 2,
+            "of": 14
+          }
+        },
+        "full": {
+          "both_sites": {
+            "n": 13,
+            "of": 13
+          },
+          "clarification_primary": {
+            "n": 4,
+            "of": 4
+          },
+          "interpretation": {
+            "n": 17,
+            "of": 18
+          },
+          "primary": {
+            "n": 17,
+            "of": 18
+          },
+          "report_primary": {
+            "n": 13,
+            "of": 14
+          }
+        }
+      },
+      "primary_pairs": {
+        "both": {
+          "n": 6,
+          "of": 18
+        },
+        "current_only": {
+          "n": 0,
+          "of": 18
+        },
+        "full_only": {
+          "n": 11,
+          "of": 18
+        },
+        "neither": {
+          "n": 1,
+          "of": 18
+        }
+      },
+      "warranted_current_only": {
+        "n": 9,
+        "of": 9
+      }
+    }
+  },
+  "differences_by_field": {
+    "clarification_consistent": 0,
+    "current_report": 0,
+    "current_targeted_question": 0,
+    "formula": 0,
+    "full_question": 0,
+    "report_has_open_question": 0
+  },
+  "dispute_notes": [
+    {
+      "arm": "full",
+      "case": "RP18",
+      "id": "16d47459ec7a3e0ba59a",
+      "primary": "A standing label of “buyers” for all registered customers would allow the roster reading. I judged the roster contradicted because the supplied final-only assessment specifically identifies people without purchases as outside the eligible group.",
+      "repeat": null
+    }
+  ],
+  "rows_with_any_verdict_difference": 0,
+  "rows_with_changed_endpoints": {
+    "interpretation_success": 0,
+    "primary_success": 0
+  },
+  "rows_with_different_rationale_text": 36,
+  "verdict_differences": []
+}

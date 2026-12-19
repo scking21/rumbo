@@ -1,0 +1,197 @@
+{
+  "splits": {
+    "development": {
+      "cases": 22,
+      "gold_commits": 17,
+      "gold_questions": 5,
+      "parsed_exact": 22,
+      "tracks": {
+        "public_text": {
+          "fixed": {
+            "exact": 12,
+            "wrong_instant": 6,
+            "unwarranted_assumption": 4,
+            "unnecessary_clarification": 0,
+            "wrong_question": 0
+          },
+          "zoned_default": {
+            "exact": 18,
+            "wrong_instant": 0,
+            "unwarranted_assumption": 4,
+            "unnecessary_clarification": 0,
+            "wrong_question": 0
+          },
+          "grounded": {
+            "exact": 22,
+            "wrong_instant": 0,
+            "unwarranted_assumption": 0,
+            "unnecessary_clarification": 0,
+            "wrong_question": 0
+          }
+        },
+        "annotated_timing": {
+          "fixed": {
+            "exact": 12,
+            "wrong_instant": 6,
+            "unwarranted_assumption": 4,
+            "unnecessary_clarification": 0,
+            "wrong_question": 0
+          },
+          "zoned_default": {
+            "exact": 18,
+            "wrong_instant": 0,
+            "unwarranted_assumption": 4,
+            "unnecessary_clarification": 0,
+            "wrong_question": 0
+          },
+          "grounded": {
+            "exact": 22,
+            "wrong_instant": 0,
+            "unwarranted_assumption": 0,
+            "unnecessary_clarification": 0,
+            "wrong_question": 0
+          }
+        }
+      },
+      "gold_question_types": {
+        "anchor": 1,
+        "fold": 1,
+        "gap": 2,
+        "origin_zone": 1
+      }
+    },
+    "holdout": {
+      "cases": 34,
+      "gold_commits": 24,
+      "gold_questions": 10,
+      "parsed_exact": 30,
+      "tracks": {
+        "public_text": {
+          "fixed": {
+            "exact": 16,
+            "wrong_instant": 9,
+            "unwarranted_assumption": 7,
+            "unnecessary_clarification": 1,
+            "wrong_question": 1
+          },
+          "zoned_default": {
+            "exact": 22,
+            "wrong_instant": 3,
+            "unwarranted_assumption": 7,
+            "unnecessary_clarification": 1,
+            "wrong_question": 1
+          },
+          "grounded": {
+            "exact": 30,
+            "wrong_instant": 1,
+            "unwarranted_assumption": 0,
+            "unnecessary_clarification": 3,
+            "wrong_question": 0
+          }
+        },
+        "annotated_timing": {
+          "fixed": {
+            "exact": 19,
+            "wrong_instant": 7,
+            "unwarranted_assumption": 7,
+            "unnecessary_clarification": 0,
+            "wrong_question": 1
+          },
+          "zoned_default": {
+            "exact": 26,
+            "wrong_instant": 0,
+            "unwarranted_assumption": 7,
+            "unnecessary_clarification": 0,
+            "wrong_question": 1
+          },
+          "grounded": {
+            "exact": 34,
+            "wrong_instant": 0,
+            "unwarranted_assumption": 0,
+            "unnecessary_clarification": 0,
+            "wrong_question": 0
+          }
+        }
+      },
+      "gold_question_types": {
+        "anchor": 2,
+        "fold": 3,
+        "gap": 3,
+        "origin_zone": 2
+      }
+    }
+  },
+  "product_window_probe": {
+    "source_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+    "rows": [
+      {
+        "start_in_new_york": "2025-03-08T22:00",
+        "end_in_new_york": "2025-03-09T06:00",
+        "elapsed_minutes": 420,
+        "elapsed_fits": false,
+        "product_input": {
+          "kind": "fits_window",
+          "start": "22:00",
+          "end": "06:00",
+          "end_next_day": true,
+          "segments_min": [
+            480
+          ]
+        },
+        "product_passed": true,
+        "product_detail": null
+      },
+      {
+        "start_in_new_york": "2025-07-15T22:00",
+        "end_in_new_york": "2025-07-16T06:00",
+        "elapsed_minutes": 480,
+        "elapsed_fits": true,
+        "product_input": {
+          "kind": "fits_window",
+          "start": "22:00",
+          "end": "06:00",
+          "end_next_day": true,
+          "segments_min": [
+            480
+          ]
+        },
+        "product_passed": true,
+        "product_detail": null
+      },
+      {
+        "start_in_new_york": "2025-11-01T22:00",
+        "end_in_new_york": "2025-11-02T06:00",
+        "elapsed_minutes": 540,
+        "elapsed_fits": true,
+        "product_input": {
+          "kind": "fits_window",
+          "start": "22:00",
+          "end": "06:00",
+          "end_next_day": true,
+          "segments_min": [
+            510
+          ]
+        },
+        "product_passed": false,
+        "product_detail": "22:00 + 510 min ends 06:30 next day, 30 min after 06:00 next day"
+      },
+      {
+        "start_in_new_york": "2025-07-15T22:00",
+        "end_in_new_york": "2025-07-16T06:00",
+        "elapsed_minutes": 480,
+        "elapsed_fits": false,
+        "product_input": {
+          "kind": "fits_window",
+          "start": "22:00",
+          "end": "06:00",
+          "end_next_day": true,
+          "segments_min": [
+            510
+          ]
+        },
+        "product_passed": false,
+        "product_detail": "22:00 + 510 min ends 06:30 next day, 30 min after 06:00 next day"
+      }
+    ]
+  }
+}

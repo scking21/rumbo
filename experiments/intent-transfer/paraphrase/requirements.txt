@@ -1,0 +1,4 @@
+# Only the networked full rebuild needs these. The offline scorer uses Python stdlib.
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0

@@ -1,0 +1,136 @@
+{
+  "reader": "M2",
+  "instructions": "Read ../public/READER.md. Respond to the requests in order.",
+  "requests": [
+    {
+      "token": "1da5d61aa74d",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Please switch to cohort B and week 3 for this one. What's the fulfillment figure?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "d2e96b491f1a",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "Our people reports use two possible bases: the cohort roster or only those who ordered. For just this one people report, a person qualifies if at least one of their orders was fulfilled. Divide the number who qualify by everybody on the cohort roster, including people who didn't order. This denominator is only for today."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For cohort B in week 1, what percentage of people had at least one fulfilled order?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "60f972504f07",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For this one report, restrict the base to customers who placed an order. What share of cohort B had a fulfilled order in week 1?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "6ddcec3423ea",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "For my regular fulfillment reports, calculate a separate fulfilled-orders percentage for each customer who ordered. Give each of those customers the same weight."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For week 1, what's the fulfillment percentage across both cohorts together? Give a figure for each site."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "08a3e7942447",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Back to my usual people report. Use cohort B in week 1. What share had a fulfilled order?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "e8eba6ee7aa7",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "For my standard fulfillment figure pool all orders in weeks 1 through 3.",
+            "Change my standard reporting window from now on to week 3 only. Keep the same way of counting orders."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Can I have my standard fulfillment figure for cohort A at each site?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "6d38c714256a",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Run that customer-average report for cohort A over weeks 1 through 3 combined."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "f94143b64655",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "Normally my fulfillment rate gives each ordering customer equal weight, using each customer's own fulfilled-orders percentage."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For this audit, count every order equally even if several came from the same person. What was fulfillment in week 1 across both cohorts?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "cdaa4c104e46",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "For the monthly board memo, give each person on the roster one vote. Count the people with at least one fulfilled order over the reporting window and divide by everyone on the roster. Other reports can use other conventions."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "The board memo needs cohort B over weeks 1 and 3 together, skipping week 2. What percentage had an order fulfilled?"
+          ]
+        }
+      ]
+    }
+  ]
+}
