@@ -1,0 +1,42 @@
+{
+  "D01": {
+    "before": "unresolved",
+    "after": "ready",
+    "adjudication": "The required second clearance arrives."
+  },
+  "D02": {
+    "before": "unresolved",
+    "after": "ready",
+    "adjudication": "A failed bench result leaves another route open, then the floor qualifies."
+  },
+  "D03": {
+    "before": "unresolved",
+    "after": "blocked",
+    "adjudication": "Arrival says nothing about the required hold reading. A confirmed hold blocks release."
+  },
+  "D04": {
+    "before": "blocked",
+    "after": "ready",
+    "adjudication": "The only filing was withdrawn and the user explicitly authorized acting on an empty file."
+  },
+  "D05": {
+    "before": "blocked",
+    "after": "blocked",
+    "adjudication": "Crew refusal is decisive. The pending bay report supplies no reading."
+  },
+  "D06": {
+    "before": "ready",
+    "after": "unresolved",
+    "adjudication": "Withdrawn sole supporting report leaves either route possible."
+  },
+  "D07": {
+    "before": "ready",
+    "after": "ready",
+    "adjudication": "Safety and bay already suffice, including after desk inspection fails."
+  },
+  "D08": {
+    "before": "ready",
+    "after": "unresolved",
+    "adjudication": "The desks give opposite readings of the only blocker. Seek verification."
+  }
+}

@@ -1,0 +1,7 @@
+condition,arm,exact,wrong,questions,focused,focused_includes_source,contains_intent,mistaken_grant
+clean,confidence,2,0,30,0,0,32,0
+clean,leading,18,14,0,0,0,32,8
+clean,pooled,2,0,30,30,30,32,0
+noise,confidence,0,0,32,0,0,1,0
+noise,leading,0,0,32,0,0,1,0
+noise,pooled,0,0,32,0,0,1,0

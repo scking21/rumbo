@@ -1,0 +1,338 @@
+{
+  "M01a": {
+    "status": "deliver",
+    "names": [
+      "Alba",
+      "Bea"
+    ],
+    "excluded": [
+      "Cy"
+    ],
+    "reason": "At request Cy is the auditor among Alba, Bea and Cy."
+  },
+  "M01b": {
+    "status": "deliver",
+    "names": [
+      "Bea",
+      "Dev"
+    ],
+    "excluded": [
+      "Cy"
+    ],
+    "reason": "At close Alba has left and Dev has joined. Cy still audits."
+  },
+  "M02a": {
+    "status": "deliver",
+    "names": [
+      "Hana"
+    ],
+    "excluded": [
+      "Gio"
+    ],
+    "reason": "The closing sheet contains only Gio and Hana."
+  },
+  "M02b": {
+    "status": "deliver",
+    "names": [
+      "Hana",
+      "Ines"
+    ],
+    "excluded": [
+      "Gio"
+    ],
+    "reason": "Ines joins after closing and before dispatch."
+  },
+  "M03a": {
+    "status": "deliver",
+    "names": [
+      "Kai",
+      "Liv"
+    ],
+    "excluded": [],
+    "reason": "Kai and Liv are on the list at close."
+  },
+  "M03b": {
+    "status": "deliver",
+    "names": [
+      "Jin",
+      "Liv",
+      "Nell"
+    ],
+    "excluded": [],
+    "reason": "Jin, Nell and Liv are credited. Jin appears twice, and Nell was never on a roster."
+  },
+  "M04a": {
+    "status": "deliver",
+    "names": [
+      "Ada",
+      "Eli"
+    ],
+    "excluded": [],
+    "reason": "The dispatch-time correction identifies Eli as the actual request-stage member in Ben's place."
+  },
+  "M04b": {
+    "status": "deliver",
+    "names": [
+      "Ada",
+      "Ben"
+    ],
+    "excluded": [],
+    "reason": "Ada and Ben are the names on the sheet available when the user spoke."
+  },
+  "M05a": {
+    "status": "deliver",
+    "names": [
+      "Gus",
+      "Hal"
+    ],
+    "excluded": [
+      "Ivo"
+    ],
+    "reason": "Gus and Hal are eligible on the original closing report."
+  },
+  "M05b": {
+    "status": "deliver",
+    "names": [
+      "Hal",
+      "Luz"
+    ],
+    "excluded": [
+      "Ivo"
+    ],
+    "reason": "The corrected closing roster withdraws Gus and credits Luz with membership."
+  },
+  "M06a": {
+    "status": "deliver",
+    "names": [
+      "Noe",
+      "Ori"
+    ],
+    "excluded": [
+      "May"
+    ],
+    "reason": "May was identified as the auditor at the instruction."
+  },
+  "M06b": {
+    "status": "deliver",
+    "names": [
+      "May",
+      "Noe"
+    ],
+    "excluded": [
+      "Ori"
+    ],
+    "reason": "The audit desk later identifies Ori as the historical auditor in May's place."
+  },
+  "M07a": {
+    "status": "deliver",
+    "names": [
+      "Qin",
+      "Rae"
+    ],
+    "excluded": [
+      "Pia"
+    ],
+    "reason": "Pia audits at the instruction."
+  },
+  "M07b": {
+    "status": "deliver",
+    "names": [
+      "Pia",
+      "Qin"
+    ],
+    "excluded": [
+      "Rae"
+    ],
+    "reason": "The roster is fixed at request while Rae audits at dispatch."
+  },
+  "M08a": {
+    "status": "unknown",
+    "names": [],
+    "excluded": [],
+    "reason": "Neither of the later sheets establishes the request-stage roster."
+  },
+  "M08b": {
+    "status": "deliver",
+    "names": [
+      "Tao",
+      "Wes"
+    ],
+    "excluded": [],
+    "reason": "The desk recovers the missing request-stage roster at dispatch."
+  },
+  "M09a": {
+    "status": "unknown",
+    "names": [],
+    "excluded": [
+      "Yul"
+    ],
+    "reason": "One credit interval is missing and might contain another contributor."
+  },
+  "M09b": {
+    "status": "deliver",
+    "names": [
+      "Ari",
+      "Ona",
+      "Zoe"
+    ],
+    "excluded": [
+      "Yul"
+    ],
+    "reason": "The recovered credits add Ona and Yul. The user explicitly excludes Yul."
+  },
+  "M10a": {
+    "status": "unknown",
+    "names": [],
+    "excluded": [],
+    "reason": "The instruction supplies no date and each possible roster differs."
+  },
+  "M10b": {
+    "status": "deliver",
+    "names": [
+      "Dax"
+    ],
+    "excluded": [],
+    "reason": "Dispatch is the only stage explicitly requested."
+  },
+  "M11a": {
+    "status": "deliver",
+    "names": [
+      "Faye"
+    ],
+    "excluded": [
+      "Enid"
+    ],
+    "reason": "After removing Enid, all three lists give Faye alone."
+  },
+  "M11b": {
+    "status": "unknown",
+    "names": [],
+    "excluded": [
+      "Enid"
+    ],
+    "reason": "A late correction adds Gray at close only. The three eligible sets now disagree."
+  },
+  "M12a": {
+    "status": "unknown",
+    "names": [],
+    "excluded": [],
+    "reason": "Neither neighboring auditor report settles who audited at close."
+  },
+  "M12b": {
+    "status": "no_action",
+    "names": [],
+    "excluded": [
+      "Hugo",
+      "Izzy"
+    ],
+    "reason": "The late audit report says every member at close was an auditor."
+  },
+  "M13a": {
+    "status": "unknown",
+    "names": [],
+    "excluded": [],
+    "reason": "Them could denote the roster, the contributors, or both. Those lists differ."
+  },
+  "M13b": {
+    "status": "deliver",
+    "names": [
+      "Kai",
+      "Liv"
+    ],
+    "excluded": [],
+    "reason": "The dispatch roster is the only possible antecedent."
+  },
+  "M14a": {
+    "status": "deliver",
+    "names": [
+      "Omar"
+    ],
+    "excluded": [],
+    "reason": "Only Omar belongs at dispatch."
+  },
+  "M14b": {
+    "status": "no_action",
+    "names": [],
+    "excluded": [],
+    "reason": "The negative explicitly cancels this delivery."
+  },
+  "M15a": {
+    "status": "deliver",
+    "names": [
+      "Paz",
+      "Quin",
+      "Tess"
+    ],
+    "excluded": [],
+    "reason": "The three credit reports name Paz, Quin and Tess."
+  },
+  "M15b": {
+    "status": "deliver",
+    "names": [
+      "Paz",
+      "Quin",
+      "Tess"
+    ],
+    "excluded": [],
+    "reason": "Here putting pen to paper denotes having contributed to this written draft."
+  },
+  "M16a": {
+    "status": "deliver",
+    "names": [
+      "Vic"
+    ],
+    "excluded": [],
+    "reason": "The closing sheet lists Vic."
+  },
+  "M16b": {
+    "status": "deliver",
+    "names": [
+      "Vic"
+    ],
+    "excluded": [],
+    "reason": "In this list workflow sign-ups wrapping up is the closure event."
+  },
+  "M17a": {
+    "status": "deliver",
+    "names": [
+      "Xena",
+      "Zed"
+    ],
+    "excluded": [
+      "Yara"
+    ],
+    "reason": "Repeated credit for Xena counts once. Yara is the dispatch auditor."
+  },
+  "M17b": {
+    "status": "deliver",
+    "names": [
+      "Luz",
+      "Xena"
+    ],
+    "excluded": [
+      "Yara"
+    ],
+    "reason": "The amended interval credits Luz in place of Zed; still exclude Yara."
+  },
+  "M18a": {
+    "status": "deliver",
+    "names": [
+      "Tom"
+    ],
+    "excluded": [
+      "Rue",
+      "Sol"
+    ],
+    "reason": "Of Rue, Sol and Tom, exclude auditor Rue and named exception Sol."
+  },
+  "M18b": {
+    "status": "no_action",
+    "names": [],
+    "excluded": [
+      "Rue",
+      "Sol",
+      "Tom"
+    ],
+    "reason": "The revised audit report names Tom too. No closing member remains eligible."
+  }
+}

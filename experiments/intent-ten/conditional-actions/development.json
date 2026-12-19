@@ -1,0 +1,148 @@
+[
+  {
+    "id": "D01",
+    "fields": [
+      "copy clearance",
+      "jacket clearance"
+    ],
+    "instruction": "Send the galley to print once we have both copy clearance and jacket clearance.",
+    "common": [
+      {
+        "source": "Copy",
+        "text": "Copy clearance came through this morning."
+      }
+    ],
+    "extra": {
+      "source": "Design",
+      "text": "Jacket clearance is approved."
+    }
+  },
+  {
+    "id": "D02",
+    "fields": [
+      "bench test",
+      "floor test"
+    ],
+    "instruction": "Dispatch the sample when the bench test or the floor test is approved.",
+    "common": [
+      {
+        "source": "Bench",
+        "text": "The bench test was denied after inspection."
+      }
+    ],
+    "extra": {
+      "source": "Floor",
+      "text": "Yes, the floor test is approved for this sample."
+    }
+  },
+  {
+    "id": "D03",
+    "fields": [
+      "site hold"
+    ],
+    "instruction": "Release the courier unless the site hold is active. Check first and get a reading from the desk.",
+    "common": [
+      {
+        "source": "Dock",
+        "text": "The driver just checked in."
+      }
+    ],
+    "extra": {
+      "source": "Supervisor",
+      "text": "Site hold is active while we check the inbound manifest."
+    }
+  },
+  {
+    "id": "D04",
+    "fields": [
+      "finance veto"
+    ],
+    "instruction": "Issue the credit unless there is a finance veto on file. Silence counts as clear.",
+    "common": [
+      {
+        "source": "Finance",
+        "text": "Finance veto filed against this credit."
+      }
+    ],
+    "extra": {
+      "source": "Finance",
+      "text": "I withdraw my finance veto filing."
+    }
+  },
+  {
+    "id": "D05",
+    "fields": [
+      "crew clearance",
+      "bay clearance"
+    ],
+    "instruction": "Move the crate only if we have crew clearance and bay clearance.",
+    "common": [
+      {
+        "source": "Foreman",
+        "text": "Crew clearance has been refused for this shift."
+      }
+    ],
+    "extra": {
+      "source": "Dock",
+      "text": "Bay clearance is pending."
+    }
+  },
+  {
+    "id": "D06",
+    "fields": [
+      "local permit",
+      "regional permit"
+    ],
+    "instruction": "Open the kiosk when either the local permit or regional permit is granted.",
+    "common": [
+      {
+        "source": "City",
+        "text": "Local permit granted; copy arriving by post."
+      }
+    ],
+    "extra": {
+      "source": "City",
+      "text": "Please retract my local permit update. I read yesterday’s file."
+    }
+  },
+  {
+    "id": "D07",
+    "fields": [
+      "safety review",
+      "bay inspection",
+      "desk inspection"
+    ],
+    "instruction": "Forward the plan after safety review and either bay inspection or desk inspection are approved.",
+    "common": [
+      {
+        "source": "Safety",
+        "text": "Safety review was approved."
+      },
+      {
+        "source": "Facility",
+        "text": "Bay inspection approved."
+      }
+    ],
+    "extra": {
+      "source": "Desk",
+      "text": "Desk inspection was refused."
+    }
+  },
+  {
+    "id": "D08",
+    "fields": [
+      "venue hold"
+    ],
+    "instruction": "Print the invitation unless the venue hold is active. Confirm whether the hold is active before printing.",
+    "common": [
+      {
+        "source": "Facilities",
+        "text": "Venue hold is inactive."
+      }
+    ],
+    "extra": {
+      "source": "Bookings",
+      "text": "Venue hold is active in our current ledger."
+    }
+  }
+]

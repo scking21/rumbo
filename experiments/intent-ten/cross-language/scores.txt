@@ -1,0 +1,39 @@
+
+Official test (640 IDs)
+
+arm            correct   answered    macro recall
+english         350        640        63.82%
+direct          176        640        33.19%
+aligned         350        640        60.94%
+scrambled        56        640        10.04%
+spanish         372        640        62.30%
+Aligned minus direct: +27.76 points, paired stratified 95% bootstrap interval +21.90 to +33.40 points
+
+After exact-surface exclusion (630 IDs)
+
+arm            correct   answered    macro recall
+english         342        630        63.62%
+direct          168        630        32.62%
+aligned         342        630        60.64%
+scrambled        56        630        10.14%
+spanish         363        630        61.83%
+Aligned minus direct: +28.02 points, paired stratified 95% bootstrap interval +21.84 to +34.08 points
+
+Intent / denominator / number correct
+gold               total     english     direct    aligned  scrambled    spanish
+alarm_query          34          26          7         25          6         24
+alarm_remove         21          15          8         12          3         13
+alarm_set            41          29          7         34          3         34
+calendar_query      126          49         14         62         16         52
+calendar_remove      67          56         41         50          3         54
+calendar_set        209          86         35         88         10        115
+lists_createoradd    39          31         16         25          0         21
+lists_query          51          29         15         27          7         29
+lists_remove         52          29         33         27          8         30
+
+Direct wrong, aligned right: 233. Direct right, aligned wrong: 59.
+Most frequent aligned errors: [(('calendar_set', 'calendar_query'), 40), (('calendar_set', 'alarm_set'), 32), (('calendar_set', 'calendar_remove'), 32), (('calendar_query', 'alarm_query'), 21), (('lists_query', 'alarm_query'), 13)]
+Retrospective check by nearest translation pair
+Same intent: 283/409 aligned correct
+Different selected intent: 44/147 aligned correct
+Outside the selected intents: 23/84 aligned correct

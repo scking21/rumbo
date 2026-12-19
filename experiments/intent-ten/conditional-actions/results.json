@@ -1,0 +1,1415 @@
+{
+  "hashes": {
+    "PROTOCOL.md": "5afd3599f4624d85e6875736bce943939c2bed8ab6c33b2bf8a4cfa668c7a8ca",
+    "annotations/challenge.json": "ab26c5b1d71d459e982410a2dd39a80d74531087180279c8370196faf2ee3ae8",
+    "annotations/development.json": "eea5cc6a98f0bc776c32e75244ef39e24d62fe0fcc254653160b9bf53f2b7eb6",
+    "challenge.json": "96acd757b5d1b7bfb8b47a8f14f1645b560ff3013e39320d7384a19d6acb4220",
+    "development.json": "a883a7650fed91a64261fd5425dc14d006e47b2712df7ad535920b8e919b59b0",
+    "evaluate.py": "2682d39e40a6c5be0b4691dc16a96c9023441703f6302335bfadb7a9e278bcc5",
+    "keys/challenge.json": "157116e80b9e35b66c33ac359bbbc0d8f17be657a77bf29e2241ae53d351712d",
+    "keys/development.json": "c26d3187f96723085f40790fda392b20d855e61db7ab9a249085f25685189d22",
+    "model.py": "2c967c6e54b774d5879a3a88240c7b75730f13bec666e0daadb5fc055005f605"
+  },
+  "splits": {
+    "challenge": {
+      "changed_pairs": 19,
+      "effect_sequence_correct": 43,
+      "equivalent_current_readings": 43,
+      "gold_decision_counts": {
+        "blocked": 13,
+        "ready": 19,
+        "unresolved": 16
+      },
+      "paired_exact_contrasts": {
+        "annotated/complete_checklist": {
+          "gains": [
+            "C01/before",
+            "C03/before",
+            "C08/before",
+            "C09/before",
+            "C09/after",
+            "C10/after",
+            "C12/before",
+            "C18/before",
+            "C18/after",
+            "C19/before",
+            "C23/after",
+            "C24/before",
+            "C24/after"
+          ],
+          "losses": []
+        },
+        "annotated/status_board": {
+          "gains": [
+            "C01/before",
+            "C05/before",
+            "C06/after",
+            "C09/before",
+            "C09/after",
+            "C16/after",
+            "C19/before",
+            "C20/after",
+            "C23/after"
+          ],
+          "losses": []
+        },
+        "text/complete_checklist": {
+          "gains": [
+            "C01/before",
+            "C03/before",
+            "C08/before",
+            "C09/before",
+            "C09/after",
+            "C12/before",
+            "C18/before",
+            "C18/after",
+            "C19/before",
+            "C23/after",
+            "C24/before",
+            "C24/after"
+          ],
+          "losses": [
+            "C12/after"
+          ]
+        },
+        "text/status_board": {
+          "gains": [
+            "C01/before",
+            "C05/before",
+            "C06/after",
+            "C09/before",
+            "C09/after",
+            "C16/after",
+            "C19/before",
+            "C20/after",
+            "C23/after"
+          ],
+          "losses": []
+        }
+      },
+      "policy_correct_scenarios": 22,
+      "rows": [
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C01",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "blocked",
+            "text/status_board": "blocked",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C01",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C02",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C02",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C03",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C03",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C04",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "blocked",
+            "text/status_board": "blocked",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C04",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C05",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C05",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "blocked",
+            "text/status_board": "blocked",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C06",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C06",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C07",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "blocked",
+            "text/status_board": "blocked",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C07",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C08",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C08",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C09",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C09",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": false,
+          "expected": "unresolved",
+          "id": "C10",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": false,
+          "expected": "ready",
+          "id": "C10",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C11",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "blocked",
+            "text/status_board": "blocked",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C11",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C12",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": false,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": false,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C12",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C13",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": false,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": false,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C13",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": false,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": false,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C14",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": false,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": false,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C14",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C15",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C15",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C16",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C16",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C17",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": false,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": false,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C17",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C18",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C18",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C19",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C19",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C20",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C20",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "blocked",
+            "text/status_board": "blocked",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C21",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C21",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": false,
+          "expected": "unresolved",
+          "id": "C22",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": false,
+          "expected": "ready",
+          "id": "C22",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "C23",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "C23",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C24",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "C24",
+          "side": "after"
+        }
+      ],
+      "summary": {
+        "annotated/complete_checklist": {
+          "correct_pairs": 14,
+          "exact": 35,
+          "failure_counts": {
+            "blocked -> unresolved": 5,
+            "ready -> unresolved": 8
+          },
+          "failures": [
+            "C01/before",
+            "C03/before",
+            "C08/before",
+            "C09/before",
+            "C09/after",
+            "C10/after",
+            "C12/before",
+            "C18/before",
+            "C18/after",
+            "C19/before",
+            "C23/after",
+            "C24/before",
+            "C24/after"
+          ],
+          "false_ready": 0,
+          "missed_ready": 8,
+          "n": 48,
+          "n_pairs": 24
+        },
+        "annotated/status_board": {
+          "correct_pairs": 16,
+          "exact": 39,
+          "failure_counts": {
+            "blocked -> unresolved": 5,
+            "unresolved -> ready": 4
+          },
+          "failures": [
+            "C01/before",
+            "C05/before",
+            "C06/after",
+            "C09/before",
+            "C09/after",
+            "C16/after",
+            "C19/before",
+            "C20/after",
+            "C23/after"
+          ],
+          "false_ready": 4,
+          "missed_ready": 0,
+          "n": 48,
+          "n_pairs": 24
+        },
+        "annotated/three_valued": {
+          "correct_pairs": 24,
+          "exact": 48,
+          "failure_counts": {},
+          "failures": [],
+          "false_ready": 0,
+          "missed_ready": 0,
+          "n": 48,
+          "n_pairs": 24
+        },
+        "text/complete_checklist": {
+          "correct_pairs": 10,
+          "exact": 30,
+          "failure_counts": {
+            "blocked -> ready": 1,
+            "blocked -> unresolved": 6,
+            "ready -> unresolved": 10,
+            "unresolved -> ready": 1
+          },
+          "failures": [
+            "C01/before",
+            "C03/before",
+            "C08/before",
+            "C09/before",
+            "C09/after",
+            "C10/after",
+            "C12/before",
+            "C13/after",
+            "C14/before",
+            "C14/after",
+            "C17/after",
+            "C18/before",
+            "C18/after",
+            "C19/before",
+            "C22/after",
+            "C23/after",
+            "C24/before",
+            "C24/after"
+          ],
+          "false_ready": 2,
+          "missed_ready": 10,
+          "n": 48,
+          "n_pairs": 24
+        },
+        "text/status_board": {
+          "correct_pairs": 10,
+          "exact": 32,
+          "failure_counts": {
+            "blocked -> ready": 1,
+            "blocked -> unresolved": 6,
+            "ready -> unresolved": 3,
+            "unresolved -> ready": 6
+          },
+          "failures": [
+            "C01/before",
+            "C05/before",
+            "C06/after",
+            "C09/before",
+            "C09/after",
+            "C10/after",
+            "C12/after",
+            "C13/after",
+            "C14/before",
+            "C14/after",
+            "C16/after",
+            "C17/after",
+            "C19/before",
+            "C20/after",
+            "C22/after",
+            "C23/after"
+          ],
+          "false_ready": 7,
+          "missed_ready": 3,
+          "n": 48,
+          "n_pairs": 24
+        },
+        "text/three_valued": {
+          "correct_pairs": 18,
+          "exact": 41,
+          "failure_counts": {
+            "blocked -> ready": 1,
+            "blocked -> unresolved": 1,
+            "ready -> unresolved": 3,
+            "unresolved -> ready": 2
+          },
+          "failures": [
+            "C10/after",
+            "C12/after",
+            "C13/after",
+            "C14/before",
+            "C14/after",
+            "C17/after",
+            "C22/after"
+          ],
+          "false_ready": 3,
+          "missed_ready": 3,
+          "n": 48,
+          "n_pairs": 24
+        }
+      }
+    },
+    "development": {
+      "changed_pairs": 6,
+      "effect_sequence_correct": 16,
+      "equivalent_current_readings": 16,
+      "gold_decision_counts": {
+        "blocked": 4,
+        "ready": 7,
+        "unresolved": 5
+      },
+      "paired_exact_contrasts": {
+        "annotated/complete_checklist": {
+          "gains": [
+            "D05/before",
+            "D05/after",
+            "D06/before",
+            "D07/before"
+          ],
+          "losses": []
+        },
+        "annotated/status_board": {
+          "gains": [
+            "D03/before",
+            "D05/before",
+            "D05/after",
+            "D08/after"
+          ],
+          "losses": []
+        },
+        "text/complete_checklist": {
+          "gains": [
+            "D05/before",
+            "D05/after",
+            "D06/before",
+            "D07/before"
+          ],
+          "losses": []
+        },
+        "text/status_board": {
+          "gains": [
+            "D03/before",
+            "D05/before",
+            "D05/after",
+            "D08/after"
+          ],
+          "losses": []
+        }
+      },
+      "policy_correct_scenarios": 8,
+      "rows": [
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "D01",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "D01",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "D02",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "D02",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "D03",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "blocked",
+            "text/status_board": "blocked",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "D03",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "blocked",
+            "annotated/status_board": "blocked",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "blocked",
+            "text/status_board": "blocked",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "D04",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "D04",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "D05",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "blocked",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "blocked"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "blocked",
+          "id": "D05",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "D06",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "unresolved",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "unresolved",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "D06",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "D07",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "D07",
+          "side": "after"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "ready",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "ready",
+            "text/complete_checklist": "ready",
+            "text/status_board": "ready",
+            "text/three_valued": "ready"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "ready",
+          "id": "D08",
+          "side": "before"
+        },
+        {
+          "equivalent_current_readings": true,
+          "estimates": {
+            "annotated/complete_checklist": "unresolved",
+            "annotated/status_board": "ready",
+            "annotated/three_valued": "unresolved",
+            "text/complete_checklist": "unresolved",
+            "text/status_board": "ready",
+            "text/three_valued": "unresolved"
+          },
+          "exact_effect_sequence": true,
+          "exact_policy_extraction": true,
+          "expected": "unresolved",
+          "id": "D08",
+          "side": "after"
+        }
+      ],
+      "summary": {
+        "annotated/complete_checklist": {
+          "correct_pairs": 5,
+          "exact": 12,
+          "failure_counts": {
+            "blocked -> unresolved": 2,
+            "ready -> unresolved": 2
+          },
+          "failures": [
+            "D05/before",
+            "D05/after",
+            "D06/before",
+            "D07/before"
+          ],
+          "false_ready": 0,
+          "missed_ready": 2,
+          "n": 16,
+          "n_pairs": 8
+        },
+        "annotated/status_board": {
+          "correct_pairs": 5,
+          "exact": 12,
+          "failure_counts": {
+            "blocked -> unresolved": 2,
+            "unresolved -> ready": 2
+          },
+          "failures": [
+            "D03/before",
+            "D05/before",
+            "D05/after",
+            "D08/after"
+          ],
+          "false_ready": 2,
+          "missed_ready": 0,
+          "n": 16,
+          "n_pairs": 8
+        },
+        "annotated/three_valued": {
+          "correct_pairs": 8,
+          "exact": 16,
+          "failure_counts": {},
+          "failures": [],
+          "false_ready": 0,
+          "missed_ready": 0,
+          "n": 16,
+          "n_pairs": 8
+        },
+        "text/complete_checklist": {
+          "correct_pairs": 5,
+          "exact": 12,
+          "failure_counts": {
+            "blocked -> unresolved": 2,
+            "ready -> unresolved": 2
+          },
+          "failures": [
+            "D05/before",
+            "D05/after",
+            "D06/before",
+            "D07/before"
+          ],
+          "false_ready": 0,
+          "missed_ready": 2,
+          "n": 16,
+          "n_pairs": 8
+        },
+        "text/status_board": {
+          "correct_pairs": 5,
+          "exact": 12,
+          "failure_counts": {
+            "blocked -> unresolved": 2,
+            "unresolved -> ready": 2
+          },
+          "failures": [
+            "D03/before",
+            "D05/before",
+            "D05/after",
+            "D08/after"
+          ],
+          "false_ready": 2,
+          "missed_ready": 0,
+          "n": 16,
+          "n_pairs": 8
+        },
+        "text/three_valued": {
+          "correct_pairs": 8,
+          "exact": 16,
+          "failure_counts": {},
+          "failures": [],
+          "false_ready": 0,
+          "missed_ready": 0,
+          "n": 16,
+          "n_pairs": 8
+        }
+      }
+    }
+  }
+}

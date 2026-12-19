@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Oral history transcript",
+    "quote": "Oral history transcript"
+  },
+  "items": [
+    {
+      "id": "H81C",
+      "status": "authorized",
+      "text": "The archive approved the edited transcript for the reading room. Edited copies are ready with and without speaker names.",
+      "quote": "For the reading room, use the edited transcript with speaker names. Reserve the original and the unnamed versions for staff.",
+      "scope": "Reading-room folder"
+    }
+  ],
+  "checks": []
+}
