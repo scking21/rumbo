@@ -7031,6 +7031,21 @@ def _capture():
 _TRACE = {}  # what this run's handlers tell the activity log: "act" of a Stop block, "stated"
 
 
+STDIN_WAIT_S = 2
+
+
+def _stdin_idle():
+    """True when stdin is open but nothing arrives. A hook writes at once; an agent's shell can leave
+    stdin open and empty, and reading that never returns."""
+    try:
+        if os.name == "nt" or sys.stdin.isatty():
+            return False
+        import select  # imported here: only show needs it
+        return not select.select([sys.stdin], [], [], STDIN_WAIT_S)[0]
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def _activity_log():
     """activity_log.py beside this script, imported only for a hook run, report or label."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -7821,7 +7836,7 @@ def record_problems(record):
 # Words that put two dates in order. "before" is left out: "what has to happen
 # before March 20" names a deadline without saying that it falls after the event.
 ORDER_WORDS = _lazy_pattern(r"\b(?:after|later|past|but|conflicts?|conflicting|too late|wrong|"
-                         r"mismatch(?:ed|es)?|impossible|precedes?|earlier|\d+\s+days?)\b", re.IGNORECASE)
+                         r"mismatch(?:ed|es)?|impossible|precedes?|earlier|\d+\s+(?:work(?:ing)?\s*)?days?)\b", re.IGNORECASE)
 # Words that say an amount or a time goes beyond its limit, for an overrun stated as its excess.
 OVER_WORDS = _lazy_pattern(r"\b(?:over|overruns?|overages?|exceeds?|exceeded|exceeding|past|after|late|later|longer|"
                         r"too long|too much|more than|above|beyond|short|conflicts?|conflicting)\b", re.IGNORECASE)
@@ -8941,6 +8956,8 @@ def main(argv=None):
         "label": _activity_command("cmd_label"),
     }
     global _READING
+    if args.command == "show" and _stdin_idle():
+        sys.stdin = open(os.devnull, encoding="utf-8")
     try:
         if args.command in OBSERVED_COMMANDS and os.environ.get("RUMBO_LOG") != "0":
             try:

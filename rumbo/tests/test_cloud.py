@@ -309,6 +309,27 @@ class CloudTests(unittest.TestCase):
         self.laptop.run("init", "--objective", "Plan the kitchen", "--quote", "-", stdin=GOAL)
         self.assertIn("JOINED: 1 added", self.laptop.run("resume", stdin=capsule).stdout)
 
+    def test_an_old_capsule_adds_lost_rows_and_undoes_nothing(self):
+        self.laptop.add("Use oak for the cabinets")
+        self.laptop.add("Paint the walls white")
+        capsule = self.laptop.run("carry").stdout
+        self.laptop.edit(lambda rec: (rec["items"][0].update(status="rejected"), rec["items"].pop(1)))
+        self.laptop.run("resume", stdin=capsule)
+        self.assertEqual({row["text"]: row["status"] for row in self.laptop.load()["items"]},
+                         {"Use oak for the cabinets": "rejected", "Paint the walls white": "commitment"})
+
+    def test_show_does_not_wait_for_a_hook_that_is_not_there(self):
+        self.laptop.add("Use oak for the cabinets")
+        reader, writer = os.pipe()
+        try:
+            shown = subprocess.run([sys.executable, os.path.join(self.laptop.skill, "scripts", "record.py"), "show"],
+                                   stdin=reader, capture_output=True, text=True, cwd=self.laptop.project,
+                                   env=self.laptop.env, timeout=20)
+        finally:
+            os.close(reader)
+            os.close(writer)
+        self.assertIn("Use oak for the cabinets", shown.stdout)
+
     def test_the_repository_skill_computes_a_schedule(self):
         doctor = subprocess.run([sys.executable, os.path.join(REPO, ".agents", "skills", "rumbo", "scripts", "record.py"),
                                  "doctor"], cwd=self.folder, env=self.laptop.env, capture_output=True, text=True, timeout=30)

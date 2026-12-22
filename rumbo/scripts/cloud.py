@@ -239,9 +239,11 @@ def cmd_resume(args, R):
         copies = _shared(args.record, R)
         copies.setdefault(join.name(ours), (ours, join.history(copies)))
         joined = ours
-        if join.name(theirs) not in join.history(copies) or not join.holds(ours, theirs):
+        known = join.name(theirs) in join.history(copies)
+        if not known or not join.holds(ours, theirs):
+            base = theirs if known else join.common(copies, seen)
             try:
-                joined, notes = join.join(ours, theirs, join.common(copies, seen), args.prefer)
+                joined, notes = join.join(ours, theirs, base, args.prefer)
             except join.Unsettled as error:
                 raise Refused(1, "JOIN_UNSETTLED: " + CHOICES % ", ".join(error.lines))
         if joined == ours:
