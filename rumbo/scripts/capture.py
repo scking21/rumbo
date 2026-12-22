@@ -662,7 +662,7 @@ class _RawNumber(str):
     """A JSON float token kept as written, so rewriting the record never changes a number."""
 
 
-def _dump_preserving(record):
+def _dump_preserving(record, indent=2):
     tokens = []
 
     def swap(value):
@@ -675,7 +675,7 @@ def _dump_preserving(record):
             return [swap(item) for item in value]
         return value
 
-    text = json.dumps(swap(record), indent=2, ensure_ascii=False)
+    text = json.dumps(swap(record), indent=indent, ensure_ascii=False)
     for index, token in enumerate(tokens):
         text = text.replace('"@@rumbo-number-%d@@"' % index, token, 1)
     return text + "\n"
@@ -690,13 +690,34 @@ def _next_item_id(items):
     return "I%d" % n
 
 
+def replace_record(record_path, digest, text, R):
+    """Write text over the record unless its bytes no longer have digest; None or (exit_code, message)."""
+    import tempfile
+    target = os.path.realpath(record_path)
+    fd, temp = tempfile.mkstemp(dir=os.path.dirname(target), prefix=".record-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        os.chmod(temp, stat.S_IMODE(os.stat(target).st_mode))
+        if hashlib.sha256(R._read_record_bytes(record_path)).hexdigest() != digest:
+            os.unlink(temp)
+            return 2, "RECORD_CHANGED: the record changed while this command ran; run it again"
+        os.replace(temp, target)
+    except OSError as error:
+        try:
+            os.unlink(temp)
+        except OSError:
+            pass
+        return 2, str(error)
+    return None
+
+
 def append_item(record_path, build, R):
     """Append build(record) to items, validated, without changing any other byte's meaning.
 
     Returns (item, None) or (None, (exit_code, message)). Refuses when the record changed
     while it was being read (exit 2), or when the result does not validate (exit 1).
     """
-    import tempfile
     try:
         raw = R._read_record_bytes(record_path)
     except R.LoadError as error:
@@ -718,22 +739,9 @@ def append_item(record_path, build, R):
     faults = R.validate_record(R._decode_record(text.encode("utf-8")))
     if faults:
         return None, (1, "\n".join(faults[:5]))
-    target = os.path.realpath(record_path)
-    fd, temp = tempfile.mkstemp(dir=os.path.dirname(target), prefix=".record-")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            handle.write(text)
-        os.chmod(temp, stat.S_IMODE(os.stat(target).st_mode))
-        if hashlib.sha256(R._read_record_bytes(record_path)).hexdigest() != digest:
-            os.unlink(temp)
-            return None, (2, "RECORD_CHANGED: the record changed while adding; run the command again")
-        os.replace(temp, target)
-    except OSError as error:
-        try:
-            os.unlink(temp)
-        except OSError:
-            pass
-        return None, (2, str(error))
+    problem = replace_record(record_path, digest, text, R)
+    if problem:
+        return None, problem
     return item, None
 
 

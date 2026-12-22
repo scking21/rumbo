@@ -2,7 +2,7 @@
 """rumbo record tool. Python 3.9+, standard library only.
 
 Subcommands: validate, check, explain, slip, show, lookup, corrections, handoff, delivery-gate, init, add, pending,
-dismiss, stop-gate, pre-write.
+dismiss, carry, resume, finish, doctor, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
@@ -7066,6 +7066,19 @@ def _capture_show(args, payload, record):
         print(line)
 
 
+def _cloud_command(args):
+    """The carry, resume, finish or doctor command, run by cloud.py."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import cloud
+    except ImportError as error:
+        print("CLOUD_UNAVAILABLE: %s beside %s" % (error, os.path.abspath(__file__)), file=sys.stderr)
+        return 2
+    finally:
+        sys.path.pop(0)
+    return cloud.run(args, sys.modules[__name__])
+
+
 def _capture_command(name):
     """The add, pending or dismiss command, run by capture.py."""
     def run(args):
@@ -7480,6 +7493,27 @@ def _publish_new(path, text):
             pass
 
 
+def _warn_unignored(record_path):
+    """Warn when the project's .gitignore does not cover .rumbo/, which holds the user's words."""
+    project_dir = os.path.dirname(os.path.dirname(os.path.abspath(record_path)))
+    gitignore_path = os.path.join(project_dir, ".gitignore")
+    ignored = False
+    try:
+        with open(gitignore_path, "r", encoding="utf-8") as handle:
+            for line in handle:
+                if line.strip().lstrip("/").rstrip("/*") == ".rumbo":
+                    ignored = True
+                    break
+    except OSError:
+        pass
+    if not ignored:
+        print(
+            "rumbo: .rumbo/ holds the user's verbatim words; add .rumbo/ to "
+            ".gitignore before sharing this project.",
+            file=sys.stderr,
+        )
+
+
 def cmd_init(args):
     if os.path.exists(args.record):
         print("RECORD_EXISTS", file=sys.stderr)
@@ -7510,26 +7544,7 @@ def cmd_init(args):
     except OSError as error:
         print(str(error), file=sys.stderr)
         return 2
-    # Warn the user when .rumbo/ is not covered by a .gitignore file.
-    # The .gitignore lives in the directory containing the record's parent
-    # directory (for .rumbo/record.json, that is the project directory).
-    project_dir = os.path.dirname(parent)
-    gitignore_path = os.path.join(project_dir, ".gitignore")
-    ignored = False
-    try:
-        with open(gitignore_path, "r", encoding="utf-8") as handle:
-            for line in handle:
-                if line.strip().lstrip("/").rstrip("/*") == ".rumbo":
-                    ignored = True
-                    break
-    except OSError:
-        pass
-    if not ignored:
-        print(
-            "rumbo: .rumbo/ holds the user's verbatim words; add .rumbo/ to "
-            ".gitignore before sharing this project.",
-            file=sys.stderr,
-        )
+    _warn_unignored(args.record)
     return 0
 
 
@@ -8842,6 +8857,16 @@ def build_parser():
     add_record_option(dismiss)
     dismiss.add_argument("ids", nargs="+", metavar="P<n>")
 
+    add_record_option(subparsers.add_parser("carry", help="print the record as text for another computer's session"))
+    resume = subparsers.add_parser("resume", help="join a carried record, read from stdin, into this one")
+    add_record_option(resume)
+    resume.add_argument("--prefer", choices=("here", "there"),
+                        help="which computer's version to keep where both changed the same thing")
+    add_record_option(subparsers.add_parser("finish", help="check a reply on stdin the way the Stop hook does"))
+    doctor = subparsers.add_parser("doctor", help="say whether Rumbo works on this computer and what to run by hand")
+    add_record_option(doctor)
+    doctor.add_argument("--brief", action="store_true", help="print only the first step, and only without a record")
+
     # init subcommand
     init = subparsers.add_parser("init", help="create a new record")
     add_record_option(init)
@@ -8906,6 +8931,10 @@ def main(argv=None):
         "add": _capture_command("cmd_add"),
         "pending": _capture_command("cmd_pending"),
         "dismiss": _capture_command("cmd_dismiss"),
+        "carry": _cloud_command,
+        "resume": _cloud_command,
+        "finish": _cloud_command,
+        "doctor": _cloud_command,
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
         "report": _activity_command("cmd_report"),

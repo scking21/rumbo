@@ -12,6 +12,12 @@
         "hooks": [
           {"type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/rumbo.sh show", "timeout": 10}
         ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          {"type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/rumbo.sh cloud-start", "timeout": 10}
+        ]
       }
     ],
     "UserPromptSubmit": [
