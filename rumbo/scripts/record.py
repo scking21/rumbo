@@ -2174,11 +2174,10 @@ WORKWEEK_WORDS = {
     5: _workweek_words("five|5", "fri(?:day)?s?", _WORKS + r"weekdays\b"),
     6: _workweek_words("six|6", "sat(?:urday)?s?", _WORKS + r"saturdays?\b|\bsaturdays" + _TOO
                        + r"|\bwork(?:s|ing)?\s{1,3}every\s{1,3}day\s{1,3}(?:but|except)\s{1,3}(?:on\s{1,3})?sundays?\b"),
-    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bwork(?:s|ing)?\s{1,3}every\s{1,3}(?:single\s{1,3})?day\b(?!\s{1,3}(?:but|except)\b)|\b(?:week)?ends"
-                       + _TOO + r"|\bsundays" + _TOO),
+    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bwork(?:s|ing)?\s{1,3}every\s{1,3}(?:single\s{1,3})?day\b(?!\s{1,3}(?:but|except)\b)|\bweekends" + _TOO),
 }
 NOT_SAID = _lazy_pattern(r"(?:n['\u2019]t\b|\b(?:no|not|cannot|never|nobody|none|neither|nor|without|unless|if|whether|maybe|"
-                         r"perhaps|might|could|should|would|to|stop\w*|quit|doubt\w*|unlikely|hardly|rarely|hope|wish)\b)[^,]*\Z", re.IGNORECASE)
+                         r"perhaps|might|could|should|would|to|stop\w*|quit|doubt\w*|unlikely|possibly|unsure|uncertain|false|hardly|rarely|hope|wish)\b)[^,]*\Z", re.IGNORECASE)
 SENTENCE = _lazy_pattern(r"[^.;!?\n]+[.;!?\n]?")
 
 
