@@ -2077,7 +2077,7 @@ def problem_line(record, check, passed, unsourced):
 # values: a hook asks it of the same check and text for the problem line, the
 # status line, the own-amounts note and the stated-reply test.
 _UNSOURCED_FIELDS = ("kind", "start", "end", "segments_min", "first", "second", "amounts", "total_cap", "item_cap",
-                     "due", "rule", "days_off", "workweek", "tasks")
+                     "due", "rule", "days_off", "workweek", "at_once", "tasks")
 _UNSOURCED = {}
 _UNSOURCED_KEPT = 4096
 
@@ -2164,6 +2164,18 @@ def _is_week_sourced(week, source):
     """True when source says that many days are worked a week, not that those days are off."""
     return any(not NOT_WORKED.search(source[max(0, match.start() - WEEK_WINDOW):match.start()])
                and not OFF_AFTER.match(source, match.end()) for match in WORKWEEK_WORDS[week].finditer(source))
+
+
+ALONE = _lazy_pattern(r"\b(?:alone|solo|(?:by|doing it) myself|on my own|(?:just|only) me|one (?:\w+ )?at a time|"
+                      r"one (?:person|worker|man|pair of hands))\b", re.IGNORECASE)
+
+
+def _is_at_once_sourced(count, source):
+    """True when source gives count as a number that is no length of time, or for one says the work is done alone."""
+    if count == 1:
+        return any(not NOT_WORKED.search(source[max(0, match.start() - WEEK_WINDOW):match.start()])
+                   for match in ALONE.finditer(source))
+    return _is_number_sourced(count, source, MONEY_EXCLUDED_UNIT)
 
 
 def _is_workdays_sourced(days, week, source):
@@ -2272,6 +2284,10 @@ def _value_tests(check):
         week = check.get("workweek")
         if week is not None:
             tests.append(missing(lambda: f"workweek {week}", "number", week, lambda source: _is_week_sourced(week, source)))
+        count = check.get("at_once")
+        if count is not None:
+            tests.append(missing(lambda: f"at_once {count}", "number", count,
+                                 lambda source: _is_at_once_sourced(count, source)))
         for task in check["tasks"]:
             for days in dict.fromkeys(_ends(task["workdays"])):
                 tests.append(missing(lambda task=task, days=days: f"{task['id']} workdays {days}", "number", days,
@@ -3933,6 +3949,8 @@ def _validate_finishes_by(base, check):
             full_date("%s.days_off[%d]" % (base, index), day)
     if check.get("workweek", 5) not in (5, 6, 7) or not _is_int(check.get("workweek", 5)):
         bad("%s.workweek" % base, "use 5 (Monday to Friday), 6 (through Saturday) or 7 (every day)")
+    if "at_once" in check and not (_is_int(check["at_once"]) and 1 <= check["at_once"] <= 100):
+        bad("%s.at_once" % base, "use how many tasks can run at the same time, from 1 to 100, or leave it out")
 
     tasks = check.get("tasks")
     if tasks is None:
@@ -4268,7 +4286,11 @@ def schedule_forecast(check):
     With a range for any task these are for every task at its most. Since a longer task never
     makes the whole finish earlier, that is the latest finish possible, and earliest (every task
     at its fewest) the earliest. on_time_if then holds the fewest days that have to be saved from
-    the most for the finish to be on time, one way to save them, or None when no way exists.
+    the most for the finish to be on time, one way to save them, or None when no way was found.
+
+    With at_once these are for one concrete order, in which a task also waits for the one before it in
+    its slot: the best order found, and for on_time_if maybe another. order lists its rows. A late plan
+    with no on_time_if has proved: True when every order is late, even with every task at its fewest.
     """
     key = _check_values_key(check)
     found = _FORECASTS.get(key)
@@ -4300,12 +4322,20 @@ def _run_forecast(check):
         not_before = {task["id"]: task["not_before"] for task in tasks if task.get("not_before")}
         if not_before:
             spec["not_before"] = not_before
-        ranged = fewest != most
+        ranged, slots = fewest != most, check.get("at_once")
+        if slots:
+            given = state
+            state, order, hopeless = _in_slots(engine, given, spec, slots)
         if ranged and spec["deadline"] >= spec["start"]:
             spec["minimum_workdays"] = fewest
         result = engine.forecast(state, spec)
         if ranged:
-            best = engine.forecast(state, dict(spec, workdays=fewest))
+            quickest = dict(spec, workdays=fewest)
+            best = engine.forecast(state, quickest)
+            saving = result.get("compression", {"status": "out_of_reach"})
+            if slots and saving["status"] == "out_of_reach":
+                other, _, hopeless = _in_slots(engine, given, quickest, slots)
+                saving = engine.forecast(other, spec).get("compression", saving)
     except Exception as error:
         raise ScheduleFault("CHECK_BAD_VALUE: the schedule engine refused this check: %s" % error) from error
     rows = {row["id"]: row for row in result["tasks"]}
@@ -4315,11 +4345,34 @@ def _run_forecast(check):
     if plan["margin_workdays"] >= 0:
         plan["start_by"] = {name: row["latest_start"] for name, row in rows.items()}
     if ranged:
-        saving = result.get("compression", {"status": "out_of_reach"})
         plan["earliest"] = {"finish": best["finish"], "margin_workdays": best["deadline_margin_workdays"]}
         plan["on_time_if"] = None if saving["status"] == "out_of_reach" else [
             {"id": row["id"], "workdays": row["to_workdays"], "most": row["from_workdays"]} for row in saving["changes"]]
+    if slots:
+        plan["order"] = order
+        if plan["margin_workdays"] < 0 and not plan.get("on_time_if"):
+            plan["proved"] = hopeless
     return plan
+
+
+def _in_slots(engine, state, spec, slots):
+    """state with every task also waiting for the one before it in its slot, that order, and whether no order is on time."""
+    capacity = engine.forecast(state, spec, slots=slots)["capacity"]
+    order = sorted(capacity["tasks"], key=lambda row: (row["start"], row["slot"]))
+    before, last = {}, {}
+    for row in order:
+        if row["slot"] in last:
+            before[row["id"]] = [last[row["slot"]]]
+        last[row["slot"]] = row["id"]
+    tasks = []
+    for task in state["tasks"]:
+        waits = list(dict.fromkeys(task["dependencies"] + before.get(task["id"], [])))
+        tasks.append({"id": task["id"], "status": "blocked" if waits else "open", "dependencies": waits})
+    return ({"tasks": tasks}, [{key: row[key] for key in ("id", "slot", "start", "finish")} for row in order],
+            capacity["deadline_status"] == "impossible")
+
+
+UNPROVED = ", in the best order found (another order might be on time)"
 
 
 def _finish_text(plan):
@@ -4329,22 +4382,25 @@ def _finish_text(plan):
 
 def _schedule_detail(check, plan):
     margin = plan["margin_workdays"]
-    path = " -> ".join(plan["critical"])
+    path = "critical path%s %s" % (" with %d at once" % check["at_once"] if "order" in plan else "",
+                                    " -> ".join(plan["critical"]))
     ranged = "earliest" in plan
     days = "%s, %d workday%s" % (_finish_text(plan), abs(margin), "" if abs(margin) == 1 else "s")
     if margin >= 0:
         first = plan["critical"][0]
-        return "finishes %s to spare %s %s%s; critical path %s; start %s by %s" % (
+        return "finishes %s to spare %s %s%s; %s; start %s by %s" % (
             days, check["rule"], check["due"], " at the latest" if ranged else "", path, first, plan["start_by"][first])
     needs = ""
     if ranged and plan["on_time_if"] is None:
-        needs = "; late even with every task at its fewest days"
+        needs = "; late even with every task at its fewest days" + ("" if plan.get("proved", True) else UNPROVED)
     elif ranged:
         saved = ["%s takes %d instead of %d" % (row["id"], row["workdays"], row["most"]) for row in plan["on_time_if"]]
         more = len(saved) - 4
         needs = " at the latest; on time if, for example, %s%s" % (
             " and ".join(saved[:4]), " and %d more run shorter (see explain)" % more if more > 0 else "")
-    return "finishes %s late for %s (must finish %s it)%s; critical path %s" % (
+    elif not plan.get("proved", True):
+        needs = UNPROVED
+    return "finishes %s late for %s (must finish %s it)%s; %s" % (
         days, check["due"], "before" if check["rule"] == "before" else "by", needs, path)
 
 
@@ -6026,15 +6082,18 @@ def cmd_explain(args):
 
 
 def _slip_overrides(check, settings):
-    """The check with each "task.workdays=N" or "task.not_before=DATE" applied, or an error line."""
+    """The check with each "task.workdays=N", "task.not_before=DATE" or "at_once=N" applied, or an error line."""
     import copy
     what_if = copy.deepcopy(check)
     tasks = {task["id"]: task for task in what_if["tasks"]}
     for setting in settings:
         name, _, value = setting.partition("=")
+        if name == "at_once" and re.fullmatch(r"[0-9]{1,9}", value):
+            what_if[name] = int(value)
+            continue
         task_id, _, field = name.rpartition(".")
         if task_id not in tasks or field not in ("workdays", "not_before") or not value:
-            return None, ("SLIP_BAD_SET: %r: use task.workdays=N, task.workdays=N-M or task.not_before=YYYY-MM-DD for a task of %s: %s"
+            return None, ("SLIP_BAD_SET: %r: use task.workdays=N, task.workdays=N-M or task.not_before=YYYY-MM-DD for a task of %s (%s), or at_once=N"
                           % (setting, check["id"], ", ".join(tasks)))
         if field == "workdays" and re.fullmatch(r"[0-9]+(?:-[0-9]+)?", value):
             value = [int(end) for end in value.split("-")]

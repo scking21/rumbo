@@ -173,7 +173,10 @@ budget cap, add a check:
   tasks it waits for), `not_before` (a date the user gave); `days_off` lists
   dates the user said nobody works, and `workweek` is 6 when they said the crew
   works Saturdays, 7 for every day (left out, Monday to Friday; six weeks is then
-  36 or 42 workdays). With a range the check passes only if the slowest case is on
+  36 or 42 workdays). Left alone, the check lets every task run beside the others.
+  When the user says they work alone, or how many tasks can go on together, add
+  `at_once` (1 for alone; a crew that does each task together is also 1). When they
+  did not say and tasks overlap, tell them the plan counts on that. With a range the check passes only if the slowest case is on
   time; its line says whether the fastest case is, and what has to go short for
   the plan to hold: tell the user that. A plan that is on time ends with the last
   day its first critical task can start, and `explain` lists `start_by` for every
@@ -183,7 +186,7 @@ budget cap, add a check:
   did not say shows as UNSOURCED with its task. A revised estimate is a new check
   that lists the old one in `replaces`. Before you answer what a change does to
   the schedule, run `slip --record PATH C6 --set task.workdays=N --set
-  task.not_before=YYYY-MM-DD`: it prints the finish, margin and critical path with
+  task.not_before=YYYY-MM-DD` (or `--set at_once=N`): it prints the finish, margin and critical path with
   and without your hypothetical values and writes nothing; the values it tries are
   yours, not the user's, so record a change only once they decide it.
 

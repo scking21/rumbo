@@ -71,5 +71,5 @@ Add checks to the record's `checks` list, run `RUMBO validate`, then `RUMBO chec
 Use the user's numbers and dates; `refs` names the items whose quotes hold them. A value they did not say shows as
 UNSOURCED: keep it and say it is your assumption. For a range write both ends, `[3, 5]` for "3 to 5 days", in `workdays`,
 `segments_min`, `amounts`, `unit` or `quantity`: the check passes only if the highest case fits. For a crew that works
-Saturdays add `"workweek": 6`. Never change a value to make a check pass. `RUMBO slip C4 --set
+Saturdays add `"workweek": 6`; when the user works alone add `"at_once": 1`. Never change a value to make a check pass. `RUMBO slip C4 --set
 rough.workdays=8` answers a what-if without writing. `RUMBO --help` lists the rest.
