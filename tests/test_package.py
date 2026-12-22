@@ -237,14 +237,25 @@ class PackageCompletenessTests(unittest.TestCase):
                 self.assertFalse(target.exists())
 
     def test_local_package_rejects_each_missing_launcher_runtime_module(self):
-        for module in ('__init__.py', 'core.py', 'protocol.py', 'registry.py', 'installed.py'):
-            with self.subTest(module=module), tempfile.TemporaryDirectory() as tmp:
-                root = self.copy_source(tmp)
-                (root/'rumbo'/module).unlink()
-                target = Path(tmp)/'local.zip'
-                with self.assertRaisesRegex(ValueError, 'Missing required local runtime input'):
-                    build_local(root, target)
-                self.assertFalse(target.exists())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.copy_source(tmp)
+            existing, fresh = Path(tmp)/'last.zip', Path(tmp)/'next.zip'
+            build_local(ROOT, existing)
+            before = existing.read_bytes()
+            for module in ('__init__.py', 'core.py', 'schedule.py', 'protocol.py', 'registry.py', 'installed.py'):
+                with self.subTest(module=module):
+                    source = root/'rumbo'/module
+                    contents = source.read_bytes()
+                    source.unlink()
+                    try:
+                        for target in (existing, fresh):
+                            with self.assertRaises(ValueError) as error:
+                                build_local(root, target)
+                            self.assertEqual(str(error.exception), 'Missing required local runtime input: '+module)
+                        self.assertEqual(existing.read_bytes(), before)
+                        self.assertFalse(fresh.exists())
+                    finally:
+                        source.write_bytes(contents)
 
     def test_submission_rejects_missing_remote_workflow_files(self):
         from scripts.package_release import GATES

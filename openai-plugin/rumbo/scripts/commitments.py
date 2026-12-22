@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Explicit Codex-local record operations. No host hooks or session discovery."""
 import argparse
+from functools import partial
 import importlib.util
 import io
 import sys
@@ -71,6 +72,9 @@ def main(argv=None):
     spec = importlib.util.spec_from_file_location('rumbo_commitments_runtime', runtime)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    # The single shared engine in the local ZIP is under <plugin>/rumbo.
+    # Keep the canonical runtime's source-layout default for non-Codex callers.
+    module._schedule_engine = partial(module._schedule_engine, str(script.parents[1] / 'rumbo'))
     if args.command == 'check':
         args.transcript = None  # This adapter never reads host/session transcripts.
     if args.command == 'show':

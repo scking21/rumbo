@@ -26,6 +26,31 @@ class CodexCommitmentsTests(unittest.TestCase):
     def run_cli(self, *args, input=None):
         return subprocess.run([sys.executable, '-I', '-S', str(self.plugin/'scripts/commitments.py'), *args], input=input, text=True, capture_output=True, cwd=self.base, timeout=10)
 
+    def test_local_schedule_uses_packaged_engine(self):
+        self.record.parent.mkdir(parents=True)
+        for days, expected_rc, finish in [(2, 0, '2027-10-12'), (5, 1, '2027-10-15')]:
+            quote = f'Start October 11, 2027. Build takes {days} workdays. Finish before October 14, 2027.'
+            doc = dict(version=1, objective=dict(text='Build', quote=quote),
+                       items=[dict(id='I1', text='Dates', quote=quote, status='commitment')],
+                       checks=[dict(id='C1', kind='finishes_by', label='build', start='2027-10-11',
+                                    due='2027-10-14', rule='before', refs=['I1'],
+                                    tasks=[dict(id='build', workdays=days)])])
+            self.record.write_text(json.dumps(doc))
+            for command in ('check', 'show'):
+                args = [command, '--record', str(self.record)]
+                canonical = subprocess.run([sys.executable, '-I', '-S', str(ROOT/'rumbo/scripts/record.py'), *args],
+                                           input='', text=True, capture_output=True, cwd=self.base, timeout=10)
+                bundled = self.run_cli(*args, input='')
+                self.assertEqual((bundled.returncode, bundled.stdout, bundled.stderr),
+                                 (canonical.returncode, canonical.stdout, canonical.stderr))
+                if command == 'check':
+                    self.assertEqual(bundled.returncode, expected_rc)
+                    self.assertIn(finish, bundled.stdout)
+        (self.plugin/'rumbo/schedule.py').unlink()
+        missing = self.run_cli('check', '--record', str(self.record))
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn('ENGINE_MISSING', missing.stdout)
+
     def test_explain_matches_canonical_output_and_reviews_only_on_request(self):
         self.record.parent.mkdir(parents=True)
         record = dict(version=1, objective=dict(text='Workshop', quote='$50 and $250. 3 seats.'),

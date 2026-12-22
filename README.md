@@ -72,7 +72,7 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | Component | Version | What's new |
 | --- | --- | --- |
 | Python engine | **0.3.22** | [Preserve approval after a lost check reply](docs/CHECK-RECOVERY.md) when a worker reconnects. |
-| Local Codex plugin | **0.3.43** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
+| Local Codex plugin | **0.3.44** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
 | Claude Code plugin | **0.3.72** | [A local log of what the hooks did, and a report on it](docs/UPDATE-2026-12-17-activity-log.md): `report` and `label` say which holds and blocks were followed by a change and which were noise. Keeps 0.3.71's [schedule check](docs/UPDATE-2026-12-17-finishes-by.md) and 0.3.70's [handoff gaps](docs/UPDATE-2026-12-17-handoff-gaps.md). |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
