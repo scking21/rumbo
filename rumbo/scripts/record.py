@@ -2172,8 +2172,8 @@ def _workweek_words(days, last_day, others):
 WORKWEEK_WORDS = {
     5: _workweek_words("five|5", "fri(?:day)?s?", _WORKS + r"weekdays\b"),
     6: _workweek_words("six|6", "sat(?:urday)?s?", _WORKS + r"saturdays?\b|\bsaturdays" + _TOO
-                       + r"|\bevery\s{1,3}day\s{1,3}(?:but|except)\s{1,3}(?:on\s{1,3})?sundays?\b"),
-    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bevery\s{1,3}(?:single\s{1,3})?day\b(?!\s{1,3}(?:but|except)\b)|\b(?:week)?ends"
+                       + r"|\bwork(?:s|ing)?\s{1,3}every\s{1,3}day\s{1,3}(?:but|except)\s{1,3}(?:on\s{1,3})?sundays?\b"),
+    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bwork(?:s|ing)?\s{1,3}every\s{1,3}(?:single\s{1,3})?day\b(?!\s{1,3}(?:but|except)\b)|\b(?:week)?ends"
                        + _TOO + r"|\bsundays" + _TOO),
 }
 _PEOPLE = (r"(?:people|persons|workers|helpers|friends|volunteers|employees|guys|men|women|crews|teams|painters|carpenters|"
