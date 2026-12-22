@@ -51,7 +51,8 @@ Use a UTF-8 JSON object up to 128 KiB. All dates use `YYYY-MM-DD` in years 0001 
 
 - **Required** `start` is the earliest project date. Work can start that day if it is a workday.
 - **Required** `workdays` maps every unaccepted task ID to a positive integer. Estimate remaining work through acceptance, including any repairs and reviews. Include blocked tasks and every ID passed to `--if-accepted`. Omit already accepted tasks. Refresh the file when IDs or acceptance change.
-- **Optional** `days_off` lists up to 10,000 dates to exclude. The calendar uses Monday through Friday. Duplicate dates and weekends have no extra effect. List any holidays you observe.
+- **Optional** `days_off` lists up to 10,000 dates to exclude. The calendar uses Monday through Friday unless `workweek` says otherwise. Duplicate dates and weekends have no extra effect. List any holidays you observe.
+- **Optional** `workweek` is 5 (Monday through Friday, the default), 6 (through Saturday) or 7 (every day).
 - **Optional** `not_before` maps any subset of the same IDs to inclusive earliest start dates. A task waits for both its date and its prerequisites.
 - **Optional** `deadline` is the last acceptable finish date. It sets the margin and enables deadline comparisons. It never changes the task dates.
 - **Optional** `minimum_workdays` maps the tasks you can shorten to their shortest realistic durations. With a deadline it adds a [comparison that keeps every remaining task](COMPRESSION.md). Unlisted estimates stay fixed.

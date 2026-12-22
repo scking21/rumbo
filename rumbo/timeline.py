@@ -297,7 +297,7 @@ def render(state, spec, impact):
     counts = Counter(t['title'] for t in state['tasks'])
     titles = {t['id']: '<bdi>' + escape(t['title']) + '</bdi>' +
               (' · ' + _ids([t['id']]) if counts[t['title']] > 1 else '') for t in state['tasks']}
-    calendar = _Calendar(spec.get('days_off', []))
+    calendar = _Calendar(spec.get('days_off', []), spec.get('workweek', 5))
     first = calendar.through(date.fromisoformat(spec['start']).toordinal() - 1) + 1
     plan = _view(impact['schedule'])
     show_list = 'compression' in plan or ('slots' in plan and 'deadline_options' in plan)

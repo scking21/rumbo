@@ -2032,7 +2032,7 @@ def problem_line(record, check, passed, unsourced):
 # values: a hook asks it of the same check and text for the problem line, the
 # status line, the own-amounts note and the stated-reply test.
 _UNSOURCED_FIELDS = ("kind", "start", "end", "segments_min", "first", "second", "amounts", "total_cap", "item_cap",
-                     "due", "rule", "days_off", "tasks")
+                     "due", "rule", "days_off", "workweek", "tasks")
 _UNSOURCED = {}
 _UNSOURCED_KEPT = 4096
 
@@ -2087,6 +2087,56 @@ def _read_unsourced(check, source, values_key=None):
 _VALUE_TESTS = {}
 
 
+# "2 to 3 weeks" gives neither 2 nor 3 days. Every repeat here is bounded, so a long run of
+# spaces or hyphens in a quote costs no more than a short one.
+_GAP = r"[\s-]{0,3}"
+_TO = r"(?:to|or|and|[-\u2013\u2014])"
+WEEK_UNIT = _lazy_pattern(r"[^\S\n]{0,3}(?:%s[^\S\n]{0,3}[\w-]{1,20}?)?[ \t-]{0,3}(?:work(?:ing)?[ \t-]{0,3})?weeks?\b" % _TO,
+                          re.IGNORECASE)
+WEEK_WORD = _lazy_pattern(r"(?<![^\W_])weeks?\b", re.IGNORECASE)
+WEEK_COUNT = _lazy_pattern(r"(?<![\w-])(?:([\w-]{1,20}?)\s{0,3}%s\s{0,3})?([\w-]{1,20}?)%s(?:work(?:ing)?%s)?\Z" % (_TO, _GAP, _GAP),
+                           re.IGNORECASE)
+LASTS_A_WEEK = _lazy_pattern(r"\b(?:takes?|taking|lasts?|needs?|for|about|in|another)\s{1,3}a\s{1,3}\Z", re.IGNORECASE)
+WEEK_WINDOW = 60
+
+
+def _workweek_words(days, last_day, others):
+    return _lazy_pattern(r"\b(?:%s)%sdays?\b%s(?:(?:a|per|each)\b%s)?(?:work(?:ing)?%s)?week"
+                         r"|\bmon(?:day)?s?\s{0,3}(?:to|through|thru|[-\u2013])\s{0,3}%s\b|%s"
+                         % (days, _GAP, _GAP, _GAP, _GAP, last_day, others), re.IGNORECASE)
+
+
+WORKWEEK_WORDS = {
+    5: _workweek_words("five|5", "fri(?:day)?s?", r"\bweekdays\b"),
+    6: _workweek_words("six|6", "sat(?:urday)?s?", r"\bsaturdays\b"),
+    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bevery\s{1,3}(?:single\s{1,3})?day\b|\bweekends\b|\bsundays\b"),
+}
+NOT_WORKED = _lazy_pattern(r"(?:\b(?:no|not|never|except|without|off|closed)\b|n['\u2019]t\b)[^.;\n]*\Z", re.IGNORECASE)
+OFF_AFTER = _lazy_pattern(r"\s{0,3}(?:are |is )?(?:off|closed|out|free)\b", re.IGNORECASE)
+
+
+def _is_week_sourced(week, source):
+    """True when source says that many days are worked a week, not that those days are off."""
+    return any(not NOT_WORKED.search(source[max(0, match.start() - WEEK_WINDOW):match.start()])
+               and not OFF_AFTER.match(source, match.end()) for match in WORKWEEK_WORDS[week].finditer(source))
+
+
+def _is_workdays_sourced(days, week, source):
+    """True when source gives days as a number of days, or as the whole weeks they make."""
+    if _is_number_sourced(days, source, WEEK_UNIT):
+        return True
+    weeks, rest = divmod(days, week)
+    if rest or not weeks:
+        return False
+    for match in WEEK_WORD.finditer(source):
+        before = source[max(0, match.start() - WEEK_WINDOW):match.start()]
+        counts = WEEK_COUNT.search(before)
+        if (counts and any(_is_number_sourced(weeks, count) for count in counts.groups() if count)
+                or weeks == 1 and LASTS_A_WEEK.search(before)):
+            return True
+    return False
+
+
 def _value_tests(check):
     """One function per value of check, in the order its problem line names them: given a
     text, it returns the value's (label, reading, value) when the text does not source it,
@@ -2099,8 +2149,9 @@ def _value_tests(check):
     before: each date's month and day, and its year when it has one. within_budget: each
     amount as money, or a unit price as money and its quantity as a number (a zero factor
     needs words that make it zero), then total_cap and item_cap as money. finishes_by: the
-    start, due, days_off and each not_before date like a before date, and each task's workdays
-    as a number; a label names its task ("cab workdays 2").
+    start, due, days_off and each not_before date like a before date, the workweek, and each
+    task's workdays (both ends of a range) as a number of days or whole weeks; a label names
+    its task ("cab workdays 2").
     """
     kind = check["kind"]
     tests = []
@@ -2167,9 +2218,13 @@ def _value_tests(check):
         date_tests("due", check["due"])
         for day in check.get("days_off", []):
             date_tests("days_off", day)
+        week = check.get("workweek")
+        if week is not None:
+            tests.append(missing(lambda: f"workweek {week}", "number", week, lambda source: _is_week_sourced(week, source)))
         for task in check["tasks"]:
-            tests.append(missing(lambda task=task: f"{task['id']} workdays {task['workdays']}", "number",
-                                 task["workdays"], lambda source, task=task: _is_number_sourced(task["workdays"], source)))
+            for days in dict.fromkeys(_workday_range(task)):
+                tests.append(missing(lambda task=task, days=days: f"{task['id']} workdays {days}", "number", days,
+                                     lambda source, days=days: _is_workdays_sourced(days, week or 5, source)))
             if task.get("not_before"):
                 date_tests(task["id"] + " not_before", task["not_before"])
 
@@ -3825,6 +3880,8 @@ def _validate_finishes_by(base, check):
     else:
         for index, day in enumerate(days_off):
             full_date("%s.days_off[%d]" % (base, index), day)
+    if check.get("workweek", 5) not in (5, 6, 7) or not _is_int(check.get("workweek", 5)):
+        bad("%s.workweek" % base, "use 5 (Monday to Friday), 6 (through Saturday) or 7 (every day)")
 
     tasks = check.get("tasks")
     if tasks is None:
@@ -3844,8 +3901,11 @@ def _validate_finishes_by(base, check):
             bad(path + ".id", "use a short id of letters, digits, _ . -")
         elif ids.count(task["id"]) > 1:
             bad(path + ".id", "use an id that no other task uses: " + task["id"])
-        if not _is_int(task.get("workdays")) or not 1 <= task["workdays"] <= MAX_WORKDAYS:
-            bad(path + ".workdays", "use a whole number of workdays from 1 to %d" % MAX_WORKDAYS)
+        days = task.get("workdays")
+        ends = days if isinstance(days, list) and len(days) == 2 else [days, days]
+        if not all(_is_int(end) for end in ends) or not 1 <= ends[0] <= ends[1] <= MAX_WORKDAYS:
+            bad(path + ".workdays", "use a whole number of workdays from 1 to %d, or [fewest, most] when the user "
+                                    "gave a range" % MAX_WORKDAYS)
         if task.get("not_before") is not None:
             full_date(path + ".not_before", task["not_before"])
         after = task.get("after", [])
@@ -4146,12 +4206,23 @@ def _schedule_engine():
                             % (root, error)) from error
 
 
+def _workday_range(task):
+    """(fewest, most) workdays the user gave for a task; the same number twice for a single value."""
+    days = task["workdays"]
+    return tuple(days) if isinstance(days, list) else (days, days)
+
+
 def schedule_forecast(check):
     """{finish, margin_workdays, critical, slack} for a finishes_by check, from schedule.forecast.
 
     margin_workdays counts workdays from the finish to the last day the rule allows (the day
     before due for "before"), negative when late. critical lists the tasks with no slack in
     the order they start. Raises ScheduleFault when the engine cannot compute it.
+
+    With a range for any task these are for every task at its most. Since a longer task never
+    makes the whole finish earlier, that is the latest finish possible, and earliest (every task
+    at its fewest) the earliest. on_time_if then holds the fewest days that have to be saved from
+    the most for the finish to be on time, one way to save them, or None when no way exists.
     """
     key = _check_values_key(check)
     found = _FORECASTS.get(key)
@@ -4171,35 +4242,61 @@ def _run_forecast(check):
     tasks = check["tasks"]
     state = {"tasks": [{"id": task["id"], "status": "blocked" if task.get("after") else "open",
                         "dependencies": list(task.get("after", []))} for task in tasks]}
+    fewest, most = ({task["id"]: _workday_range(task)[end] for task in tasks} for end in (0, 1))
     try:
         last = datetime.date.fromisoformat(check["due"])
         if check["rule"] == "before":
             last -= datetime.timedelta(days=1)
-        spec = {"start": check["start"], "workdays": {task["id"]: task["workdays"] for task in tasks},
-                "deadline": last.isoformat()}
-        if check.get("days_off"):
-            spec["days_off"] = list(check["days_off"])
+        spec = {"start": check["start"], "workdays": most, "deadline": last.isoformat()}
+        for field in ("days_off", "workweek"):
+            if check.get(field):
+                spec[field] = check[field]
         not_before = {task["id"]: task["not_before"] for task in tasks if task.get("not_before")}
         if not_before:
             spec["not_before"] = not_before
+        ranged = fewest != most
+        if ranged and spec["deadline"] >= spec["start"]:
+            spec["minimum_workdays"] = fewest
         result = engine.forecast(state, spec)
+        if ranged:
+            best = engine.forecast(state, dict(spec, workdays=fewest))
     except Exception as error:
         raise ScheduleFault("CHECK_BAD_VALUE: the schedule engine refused this check: %s" % error) from error
     rows = {row["id"]: row for row in result["tasks"]}
     critical = sorted(result["critical_ids"], key=lambda name: (rows[name]["start"], rows[name]["finish"], name))
-    return {"finish": result["finish"], "margin_workdays": result["deadline_margin_workdays"],
+    plan = {"finish": result["finish"], "margin_workdays": result["deadline_margin_workdays"],
             "critical": critical, "slack": {name: row["slack_workdays"] for name, row in rows.items()}}
+    if ranged:
+        saving = result.get("compression", {"status": "out_of_reach"})
+        plan["earliest"] = {"finish": best["finish"], "margin_workdays": best["deadline_margin_workdays"]}
+        plan["on_time_if"] = None if saving["status"] == "out_of_reach" else [
+            {"id": row["id"], "workdays": row["to_workdays"], "most": row["from_workdays"]} for row in saving["changes"]]
+    return plan
+
+
+def _finish_text(plan):
+    earliest = plan.get("earliest", plan)["finish"]
+    return plan["finish"] if earliest == plan["finish"] else "%s to %s" % (earliest, plan["finish"])
 
 
 def _schedule_detail(check, plan):
     margin = plan["margin_workdays"]
     path = " -> ".join(plan["critical"])
+    ranged = "earliest" in plan
+    days = "%s, %d workday%s" % (_finish_text(plan), abs(margin), "" if abs(margin) == 1 else "s")
     if margin >= 0:
-        return "finishes %s, %d workday%s to spare %s %s; critical path %s" % (
-            plan["finish"], margin, "" if margin == 1 else "s", check["rule"], check["due"], path)
-    return "finishes %s, %d workday%s late for %s (must finish %s it); critical path %s" % (
-        plan["finish"], -margin, "" if margin == -1 else "s", check["due"],
-        "before" if check["rule"] == "before" else "by", path)
+        return "finishes %s to spare %s %s%s; critical path %s" % (
+            days, check["rule"], check["due"], " at the latest" if ranged else "", path)
+    needs = ""
+    if ranged and plan["on_time_if"] is None:
+        needs = "; late even with every task at its fewest days"
+    elif ranged:
+        saved = ["%s takes %d instead of %d" % (row["id"], row["workdays"], row["most"]) for row in plan["on_time_if"]]
+        more = len(saved) - 4
+        needs = " at the latest; on time if, for example, %s%s" % (
+            " and ".join(saved[:4]), " and %d more run shorter (see explain)" % more if more > 0 else "")
+    return "finishes %s late for %s (must finish %s it)%s; critical path %s" % (
+        days, check["due"], "before" if check["rule"] == "before" else "by", needs, path)
 
 
 def evaluate_check(check, *, defer_years=False):
@@ -5866,9 +5963,12 @@ def _slip_overrides(check, settings):
         name, _, value = setting.partition("=")
         task_id, _, field = name.rpartition(".")
         if task_id not in tasks or field not in ("workdays", "not_before") or not value:
-            return None, ("SLIP_BAD_SET: %r: use task.workdays=N or task.not_before=YYYY-MM-DD for a task of %s: %s"
+            return None, ("SLIP_BAD_SET: %r: use task.workdays=N, task.workdays=N-M or task.not_before=YYYY-MM-DD for a task of %s: %s"
                           % (setting, check["id"], ", ".join(tasks)))
-        tasks[task_id][field] = int(value) if field == "workdays" and re.fullmatch(r"[0-9]+", value) else value
+        if field == "workdays" and re.fullmatch(r"[0-9]+(?:-[0-9]+)?", value):
+            value = [int(end) for end in value.split("-")]
+            value = value if len(value) == 2 else value[0]
+        tasks[task_id][field] = value
     faults = _validate_finishes_by("check", what_if)
     if faults:
         return None, "SLIP_BAD_SET: " + "; ".join(faults)
@@ -5902,7 +6002,7 @@ def cmd_slip(args):
         for name, version in rows:
             plan = schedule_forecast(version)
             lines.append("%-8s finish %s, margin %+d workday%s, %s; critical path %s" % (
-                name, plan["finish"], plan["margin_workdays"], "" if abs(plan["margin_workdays"]) == 1 else "s",
+                name, _finish_text(plan), plan["margin_workdays"], "" if abs(plan["margin_workdays"]) == 1 else "s",
                 "on time" if plan["margin_workdays"] >= 0 else "late", " -> ".join(plan["critical"])))
     except ScheduleFault as fault:
         print(fault, file=sys.stderr)
@@ -8791,7 +8891,7 @@ def build_parser():
     add_record_option(slip)
     slip.add_argument("check_id")
     slip.add_argument("--set", action="append", metavar="TASK.FIELD=VALUE",
-                      help="hypothetical task.workdays=N or task.not_before=YYYY-MM-DD; repeatable")
+                      help="hypothetical task.workdays=N (or N-M) or task.not_before=YYYY-MM-DD; repeatable")
 
     explain = subparsers.add_parser("explain", help="show margins and per-line capacity as JSON")
     add_record_option(explain)

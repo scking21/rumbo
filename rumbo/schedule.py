@@ -21,17 +21,20 @@ def _ordinal(value, name):
 class _Calendar:
     """Index working dates without enumerating days across long schedules."""
 
-    def __init__(self, days_off):
+    def __init__(self, days_off, week=5):
         if not isinstance(days_off, list) or len(days_off) > 10000:
             fail('BAD_INPUT', 'days_off must be a list of at most 10000 dates')
+        if type(week) is not int or not 5 <= week <= 7:
+            fail('BAD_INPUT', 'workweek must be 5 (Monday to Friday), 6 (through Saturday) or 7 (every day)')
+        self.week = week
         excluded = {_ordinal(day, f'days_off[{i}]') for i, day in enumerate(days_off)}
-        self.excluded = sorted(day for day in excluded if (day - 1) % 7 < 5)
+        self.excluded = sorted(day for day in excluded if (day - 1) % 7 < week)
         self.last = self.through(date.max.toordinal())
 
     def through(self, ordinal):
         """Count workdays up to and including ordinal. Day 1 is a Monday."""
         weeks, days = divmod(ordinal, 7)
-        return weeks * 5 + min(days, 5) - bisect_right(self.excluded, ordinal)
+        return weeks * self.week + min(days, self.week) - bisect_right(self.excluded, ordinal)
 
     def iso(self, index):
         # Take the first date with this count, before any trailing days off.
@@ -323,7 +326,7 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
     if isinstance(spec, dict) and any(not isinstance(key, str) for key in spec):
         fail('BAD_INPUT', 'Schedule fields must be strings')
     fields(spec, {'start', 'workdays'},
-           {'days_off', 'not_before', 'deadline', 'contract', 'minimum_workdays'})
+           {'days_off', 'not_before', 'deadline', 'contract', 'minimum_workdays', 'workweek'})
     if slots is not None:
         if type(slots) is not int or not 1 <= slots <= 100:
             fail('BAD_INPUT', 'Use a whole number of simultaneous tasks from 1 through 100 for --slots.')
@@ -336,7 +339,7 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
                 or contract['revision'] != state['contract_revision']):
             fail('BAD_INPUT', 'Different project or contract revision. Refresh --schedule-template '
                  'and check the estimates against this contract.')
-    calendar = _Calendar(spec.get('days_off', []))
+    calendar = _Calendar(spec.get('days_off', []), spec.get('workweek', 5))
     first = calendar.through(_ordinal(spec['start'], 'start') - 1) + 1
     deadline = None
     if 'deadline' in spec:

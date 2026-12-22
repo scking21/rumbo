@@ -158,15 +158,20 @@ budget cap, add a check:
   total, and a line you leave out of every check is one the gate cannot see.
 
 - `finishes_by` — a chain of dependent tasks with durations, computed by the
-  engine's own forecast (Monday to Friday workdays). Use it only when the user
+  engine's own forecast. Use it only when the user
   gave 3 or more dependent durations or a start constraint ("after the permit",
   "not before October 22"); otherwise use `before`. `start` and `due` are full
   `YYYY-MM-DD` dates (ask for the year if the user did not say it). `rule` is
   `"before"` when the finish must fall before `due`, `"by"` when on `due` is fine:
   use the user's word, since the wrong one moves the verdict by a day. Each task
-  has `id` and `workdays` (the user's number) and optionally `after` (ids of
+  has `id` and `workdays` (the user's number; for "3 to 5 days" write `[3, 5]`,
+  never a middle value, and for "6 weeks" write 30) and optionally `after` (ids of
   tasks it waits for), `not_before` (a date the user gave); `days_off` lists
-  dates the user said nobody works. Never write a finish date, a margin or a
+  dates the user said nobody works, and `workweek` is 6 when they said the crew
+  works Saturdays, 7 for every day (left out, Monday to Friday; six weeks is then
+  36 or 42 workdays). With a range the check passes only if the slowest case is on
+  time; its line says whether the fastest case is, and what has to go short for
+  the plan to hold: tell the user that. Never write a finish date, a margin or a
   duration you added up: the script computes them, and a number or date the user
   did not say shows as UNSOURCED with its task. A revised estimate is a new check
   that lists the old one in `replaces`. Before you answer what a change does to

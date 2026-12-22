@@ -69,5 +69,6 @@ Add checks to the record's `checks` list, run `RUMBO validate`, then `RUMBO chec
 ```
 
 Use the user's numbers and dates; `refs` names the items whose quotes hold them. A value they did not say shows as
-UNSOURCED: keep it and say it is your assumption. Never change a value to make a check pass. `RUMBO slip C4 --set
+UNSOURCED: keep it and say it is your assumption. For "3 to 5 days" write `"workdays": [3, 5]`; for a crew that works
+Saturdays add `"workweek": 6`. Never change a value to make a check pass. `RUMBO slip C4 --set
 rough.workdays=8` answers a what-if without writing. `RUMBO --help` lists the rest.
