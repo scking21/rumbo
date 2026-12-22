@@ -19,7 +19,6 @@ LINKS = {("items", "replaces"): "items", ("checks", "refs"): "items", ("checks",
 SOURCE_LINKS = ("source_ref", "target_ref", "policy_ref")
 # The fields of a row that change on their own. "words" is all the rest: it changes as one.
 APART = {"items": ("id", "status", "replaces", "ref"), "checks": ("id", "replaces", "dropped_by"), "outcomes": ("id",)}
-CAN_BREAK = ("status", "replaces", "dropped_by")  # the fields through which two valid copies can join into an invalid one
 TOP = "record"  # the kind of the one row that holds the record's own fields
 LINK = "\0"
 NEW = object()
@@ -247,14 +246,14 @@ def _later(ours, theirs, mark, their_mark, here, there):
     return ("there", their_mark) if behind else ("here", mark)
 
 
-def _settle(kind, ours, theirs, marks, their_marks, here, there, prefer, whole):
+def _settle(kind, ours, theirs, marks, their_marks, here, there, prefer, breaking):
     """(values, marks, notes for the user, whether the user has to choose) of one row both copies hold."""
     values, out, took, review, open_ = {}, {}, {}, [], False
     sides = {"here": ours, "there": theirs}
     for name in dict.fromkeys([*ours, *theirs, *marks, *their_marks]):
         one, other = ours.get(name), theirs.get(name)
         side, mark = _later(one, other, marks.get(name), their_marks.get(name), here, there)
-        if whole and name in CAN_BREAK and one != other and side != prefer:
+        if name in breaking and one != other and side != prefer:
             side, mark = prefer, NEW
             review.append("%s taken from the side you preferred" % name)
         elif side is None and kind == "items" and name == "status":
@@ -295,6 +294,19 @@ def _rivals(here, there):
             yield ref, ours[ref] | theirs[ref]
 
 
+def _twice(items):
+    """A line for each decision that both copies hold as separate rows, in the same words but another status."""
+    alone = {}
+    for row in items:
+        if row["ids"][0] is None:
+            alone[digest(row["values"]["words"])] = row
+    for row in items:
+        other = alone.get(digest(row["values"]["words"])) if row["ids"][1] is None else None
+        if other and other["values"]["status"] != row["values"]["status"]:
+            ids = sorted((row["values"]["id"], other["values"]["id"]), key=natural)
+            yield "%s and %s: the same words, recorded apart with different statuses; ask the user which stands" % tuple(ids)
+
+
 def _in_order(rows):
     """rows so that each copy's order holds, because a later instruction can change an earlier one; rows that only
     one copy has go by id."""
@@ -316,11 +328,14 @@ def join(ours, our_history, theirs, their_history, prefer=None, whole=False):
     It drops no row and approves nothing. notes holds "renamed" [(kind, side, old id, new id)], "review" [lines for
     the user] and "came" {item id: (its id here, its id there)}, with None where a copy did not have it.
     prefer ("here" or "there") settles what no rule can; without it, Unsettled is raised. whole takes every
-    status, replacement and dropped check that differs from that side, for copies that cannot join otherwise.
+    replacement, dropped check and status a dropped check rests on from that side where they differ: only through
+    these can two valid copies join into an invalid one.
     """
     here, there = _Side(ours, our_history), _Side(theirs, their_history)
     pairs = _pair(here, there)
-    review, unsettled, joined = [], [], {}
+    unsettled, joined = [], {}
+    dropping = {side.names["items"].get(check.get("dropped_by")) for side in (here, there)
+                for check in side.rows["checks"].values()} if whole else ()
     for kind in (TOP,) + ROWS:
         joined[kind] = []
         places = [{row_id: place for place, row_id in enumerate(side.rows[kind])} for side in (here, there)]
@@ -334,8 +349,11 @@ def join(ours, our_history, theirs, their_history, prefer=None, whole=False):
             else:
                 our_marks, their_marks = dict(here.marks[kind][our_id]), dict(there.marks[kind][their_id])
                 born = our_marks.pop("born") | their_marks.pop("born")
+                breaking = ("replaces", "dropped_by") if whole else ()
+                if here.names[kind][our_id] in dropping:
+                    breaking += ("status",)
                 values, marks, lines, open_ = _settle(kind, here.values(kind, our_id), there.values(kind, their_id),
-                                                      our_marks, their_marks, here, there, prefer, whole)
+                                                      our_marks, their_marks, here, there, prefer, breaking)
                 if open_:
                     unsettled.append("%s %s" % (kind[:-1], values["id"]) if kind != TOP else ", ".join(
                         name for name in values if marks[name] is NEW))
@@ -374,6 +392,7 @@ def join(ours, our_history, theirs, their_history, prefer=None, whole=False):
     review += sorted("%s: replaced by %s, decided on different computers; ask the user which stands"
                      % (ids.get(ref, ref), " and ".join(sorted((ids[name] for name in rivals), key=natural)))
                      for ref, rivals in _rivals(here, there))
+    review += _twice(joined["items"])
     edits = here.edits | there.edits
     fresh = any(mark is NEW for of_kind in marks.values() for row in of_kind.values() for mark in row.values())
     history = _name_edit(marks, edits, out) if fresh else {"edits": edits, "rows": marks}

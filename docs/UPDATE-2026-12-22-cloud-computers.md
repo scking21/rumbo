@@ -18,6 +18,6 @@ The join guesses nothing from what rows say. An earlier draft matched rows by th
 
 The join is symmetric (either computer first gives the same record) and idempotent. It loses no quote, keeps every link pointing at the decision it named, and turns a status in doubt into `uncertain` rather than picking one. The tests check this on 300 generated pairs, and on 450 generated histories of two and four computers that every decision ends as its maker left it.
 
-Limits: the digest catches damage, not a forged capsule. The same decision recorded separately on two computers becomes one only when every value is equal. Without `.rumbo/shared.json`, a record here joins as one that never met the other: equal rows become one, and rows that differ are both kept. A capsule carries the whole record. The local Codex package's engine path is not changed here.
+Limits: the digest catches damage, not a forged capsule. The same decision recorded separately on two computers becomes one only when every value is equal. Without `.rumbo/shared.json`, a record here joins as one that never met the other: equal rows become one, and rows that differ are both kept, with a `REVIEW` line when only their status differs. A change made and undone between two capsules counts as no change. A capsule carries the whole record. The local Codex package's engine path is not changed here.
 
 Tests: `rumbo/tests/test_join.py`, `rumbo/tests/test_cloud.py`.

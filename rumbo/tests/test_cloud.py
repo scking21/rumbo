@@ -16,19 +16,19 @@ GOAL = "Plan the kitchen with me. Demo takes 3 days, rough-in 5 days after demo,
 
 
 class Computer:
-    """One machine with its own home, holding only the installed skill and an empty project."""
+    """One machine with its own home and an empty project. It runs the skill that the class installed."""
 
-    def __init__(self, folder, name, project_install=False):
+    def __init__(self, folder, name):
         self.home = os.path.join(folder, name)
         self.project = os.path.join(self.home, "project")
         os.makedirs(self.project)
         self.env = {"PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ["PATH"], "HOME": self.home,
                     "TMPDIR": self.home}
-        args = ["--project", self.project] if project_install else []
-        self.setup = subprocess.run(["sh", SETUP] + args, env=self.env, capture_output=True, text=True, timeout=60)
-        base = self.project if project_install else self.home
-        self.skill = os.path.join(base, ".agents", "skills", "rumbo")
+        self.skill = CloudTests.skill
         self.record = os.path.join(self.project, ".rumbo", "record.json")
+
+    def setup(self, *args):
+        return subprocess.run(["sh", SETUP] + list(args), env=self.env, capture_output=True, text=True, timeout=60)
 
     def run(self, *args, stdin="", env=None):
         return subprocess.run([sys.executable, os.path.join(self.skill, "scripts", "record.py")] + list(args),
@@ -51,13 +51,22 @@ class Computer:
 
 @unittest.skipUnless(os.path.exists(SETUP), "the source checkout's cloud/ folder is not in this package")
 class CloudTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(temp.cleanup)
+        cls.skill = None
+        installed = Computer(temp.name, "installed")
+        result = installed.setup()
+        assert result.returncode == 0, result.stderr
+        cls.skill = os.path.join(installed.home, ".agents", "skills", "rumbo")
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.folder = temp.name
         self.laptop = Computer(temp.name, "laptop")
         self.cloud = Computer(temp.name, "cloud")
-        self.assertEqual(self.laptop.setup.returncode, 0, self.laptop.setup.stderr)
         self.laptop.run("init", "--objective", "Plan the kitchen", "--quote", "-", stdin=GOAL)
 
     def move(self, source, target, *args):
@@ -74,8 +83,9 @@ class CloudTests(unittest.TestCase):
         self.assertIn("C1: PASS finishes_by: finishes 2027-10-20", result.stdout)
 
     def test_a_repository_install_travels_with_the_clone(self):
-        installed = Computer(self.folder, "repo", project_install=True)
-        self.assertEqual(installed.setup.returncode, 0, installed.setup.stderr)
+        installed = Computer(self.folder, "repo")
+        result = installed.setup("--project", installed.project)
+        self.assertEqual(result.returncode, 0, result.stderr)
         clone = os.path.join(self.folder, "clone")
         for command in (["init", "-q"], ["add", "-A"],
                         ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "x"],
@@ -91,21 +101,17 @@ class CloudTests(unittest.TestCase):
         self.assertEqual(status.stdout, "")
 
     def test_setup_replaces_only_what_it_installed(self):
-        home = os.path.join(self.folder, "home")
-        other = os.path.join(home, ".claude", "skills", "rumbo")
+        computer = Computer(self.folder, "home")
+        other = os.path.join(computer.home, ".claude", "skills", "rumbo")
         os.makedirs(os.path.join(other, "scripts"))
         for name in ("SKILL.md", os.path.join("scripts", "record.py")):
             with open(os.path.join(other, name), "w") as handle:
                 handle.write("mine")
-
-        def install():
-            return subprocess.run(["sh", SETUP], env=dict(self.cloud.env, HOME=home), capture_output=True, text=True,
-                                  timeout=60)
-        refused = install()
+        refused = computer.setup()
         self.assertEqual((refused.returncode, sorted(os.listdir(other))), (1, ["SKILL.md", "scripts"]))
-        self.assertFalse(os.path.exists(os.path.join(home, ".agents")))
+        self.assertFalse(os.path.exists(os.path.join(computer.home, ".agents")))
         os.rename(other, other + "-mine")
-        self.assertEqual((install().returncode, install().returncode), (0, 0))
+        self.assertEqual((computer.setup().returncode, computer.setup().returncode), (0, 0))
         self.assertEqual(sorted(os.listdir(os.path.dirname(other))), ["rumbo", "rumbo-mine"])
 
     def test_a_record_goes_to_the_cloud_and_back(self):
@@ -442,6 +448,7 @@ class CloudTests(unittest.TestCase):
         self.move(self.laptop, self.cloud)
         self.laptop.edit(lambda rec: rec["items"][0].update(replaces=["I2"]))
         self.cloud.edit(lambda rec: rec["items"][1].update(replaces=["I1"]))
+        self.cloud.add("Spend 400 on lights", "rejected")
         before = self.laptop.load()
         refused = self.move(self.cloud, self.laptop)
         self.assertIn("JOIN_INVALID: nothing was written", refused.stdout)
@@ -449,6 +456,25 @@ class CloudTests(unittest.TestCase):
         settled = self.move(self.cloud, self.laptop, "--prefer", "there")
         self.assertIn("REVIEW I1: replaces taken from the side you preferred", settled.stdout)
         self.assertEqual(self.laptop.load(), self.cloud.load())
+
+    def test_prefer_leaves_what_can_join_alone(self):
+        for words in ("Use oak", "Use pine", "Spend 400 on lights"):
+            self.laptop.add(words)
+        self.move(self.laptop, self.cloud)
+        self.laptop.edit(lambda rec: rec["items"][0].update(replaces=["I2"]))
+        self.cloud.edit(lambda rec: (rec["items"][1].update(replaces=["I1"]), rec["items"][2].update(status="rejected")))
+        settled = self.move(self.cloud, self.laptop, "--prefer", "here").stdout
+        self.assertIn("REVIEW I2: replaces taken from the side you preferred", settled)
+        self.assertEqual([row["status"] for row in self.laptop.load()["items"]], ["commitment", "commitment", "rejected"])
+
+    def test_a_decision_changed_after_its_history_was_lost_is_named(self):
+        self.laptop.add("Use oak for the cabinets")
+        self.move(self.laptop, self.cloud)
+        os.unlink(os.path.join(self.cloud.project, ".rumbo", "shared.json"))
+        self.cloud.edit(lambda rec: rec["items"][0].update(status="rejected"))
+        moved = self.move(self.cloud, self.laptop)
+        self.assertEqual(moved.returncode, 1)
+        self.assertIn("REVIEW I1 and I2: the same words, recorded apart with different statuses", moved.stdout)
 
     def test_prefer_settles_a_dropped_check_whose_reason_is_in_doubt(self):
         self.laptop.add("Pay the speaker by May 1 2027")
