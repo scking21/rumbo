@@ -1,0 +1,17 @@
+{
+  "description": "Read-only check of this companion's declared files at session end. Does not inspect the workspace or transcript.",
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$PLUGIN_ROOT/scripts/finalize.py\"",
+            "timeout": 3,
+            "statusMessage": "Checking Rumbo runner package integrity"
+          }
+        ]
+      }
+    ]
+  }
+}

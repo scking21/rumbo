@@ -1,0 +1,14 @@
+{
+  "name": "rumbo-codex-runner",
+  "version": "0.1.0",
+  "description": "Observe a local Codex workflow without treating telemetry as acceptance.",
+  "license": "MIT",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Rumbo Codex Runner",
+    "shortDescription": "Inspect scoped Codex runner evidence",
+    "developerName": "scking21",
+    "category": "Productivity"
+  }
+}
