@@ -175,7 +175,10 @@ budget cap, add a check:
   works Saturdays, 7 for every day (left out, Monday to Friday; six weeks is then
   36 or 42 workdays). With a range the check passes only if the slowest case is on
   time; its line says whether the fastest case is, and what has to go short for
-  the plan to hold: tell the user that. Never write a finish date, a margin or a
+  the plan to hold: tell the user that. A plan that is on time ends with the last
+  day its first critical task can start, and `explain` lists `start_by` for every
+  task: when the user has to order, book or apply for something, give them that
+  date. Never write a finish date, a margin or a
   duration you added up: the script computes them, and a number or date the user
   did not say shows as UNSOURCED with its task. A revised estimate is a new check
   that lists the old one in `replaces`. Before you answer what a change does to

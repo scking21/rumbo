@@ -61,6 +61,27 @@ def random_check(rng):
 
 
 class RangeMath(unittest.TestCase):
+    def test_each_task_can_start_on_its_last_day_and_no_later(self):
+        tried = 0
+        for seed in range(400):
+            check = random_check(random.Random(seed))
+            plan = record.schedule_forecast(check)
+            lengths = {task["id"]: record._ends(task["workdays"])[1] for task in check["tasks"]}
+            last = datetime.date.fromisoformat(check["due"]) - datetime.timedelta(days=check["rule"] == "before")
+            self.assertEqual("start_by" in plan, plan["margin_workdays"] >= 0)
+            for number, (name, day) in enumerate(plan.get("start_by", {}).items()):
+                with self.subTest(seed=seed, task=name):
+                    place = [task["id"] for task in check["tasks"]].index(name)
+                    later = datetime.date.fromisoformat(day) + datetime.timedelta(days=1)
+                    while later.weekday() >= check.get("workweek", 5) or later.isoformat() in check.get("days_off", []):
+                        later += datetime.timedelta(days=1)
+                    for start, on_time in ((day, True), (later.isoformat(), False)):
+                        moved = json.loads(json.dumps(check))
+                        moved["tasks"][place]["not_before"] = start
+                        self.assertEqual(walk(moved, lengths) <= last.isoformat(), on_time)
+                    tried += 1
+        self.assertGreater(tried, 200)
+
     def test_every_outcome_of_a_range_against_brute_force(self):
         verdicts = {"safe": 0, "late": 0, "depends": 0}
         for seed in range(400):

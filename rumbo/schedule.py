@@ -390,7 +390,12 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
     }
     if 'deadline' in spec:
         result['deadline'] = spec['deadline']
-        result['deadline_margin_workdays'] = deadline - finish if graph else None
+        margin = result['deadline_margin_workdays'] = deadline - finish if graph else None
+        if graph and margin >= 0:
+            # The last day each task can start with the rest on plan and the deadline still met.
+            for row in result['tasks']:
+                key = row['id']
+                row['latest_start'] = calendar.iso(latest[key] + margin - durations[key] + 1)
         if deadline_options:
             result['deadline_options'] = _deadline_options(
                 tasks, graph, first, ready, durations, latest, finish, deadline, calendar)

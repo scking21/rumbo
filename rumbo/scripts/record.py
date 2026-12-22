@@ -4262,7 +4262,8 @@ def schedule_forecast(check):
 
     margin_workdays counts workdays from the finish to the last day the rule allows (the day
     before due for "before"), negative when late. critical lists the tasks with no slack in
-    the order they start. Raises ScheduleFault when the engine cannot compute it.
+    the order they start. When the plan is on time, start_by holds the last day each task can start
+    with the others on plan. Raises ScheduleFault when the engine cannot compute it.
 
     With a range for any task these are for every task at its most. Since a longer task never
     makes the whole finish earlier, that is the latest finish possible, and earliest (every task
@@ -4311,6 +4312,8 @@ def _run_forecast(check):
     critical = sorted(result["critical_ids"], key=lambda name: (rows[name]["start"], rows[name]["finish"], name))
     plan = {"finish": result["finish"], "margin_workdays": result["deadline_margin_workdays"],
             "critical": critical, "slack": {name: row["slack_workdays"] for name, row in rows.items()}}
+    if plan["margin_workdays"] >= 0:
+        plan["start_by"] = {name: row["latest_start"] for name, row in rows.items()}
     if ranged:
         saving = result.get("compression", {"status": "out_of_reach"})
         plan["earliest"] = {"finish": best["finish"], "margin_workdays": best["deadline_margin_workdays"]}
@@ -4330,8 +4333,9 @@ def _schedule_detail(check, plan):
     ranged = "earliest" in plan
     days = "%s, %d workday%s" % (_finish_text(plan), abs(margin), "" if abs(margin) == 1 else "s")
     if margin >= 0:
-        return "finishes %s to spare %s %s%s; critical path %s" % (
-            days, check["rule"], check["due"], " at the latest" if ranged else "", path)
+        first = plan["critical"][0]
+        return "finishes %s to spare %s %s%s; critical path %s; start %s by %s" % (
+            days, check["rule"], check["due"], " at the latest" if ranged else "", path, first, plan["start_by"][first])
     needs = ""
     if ranged and plan["on_time_if"] is None:
         needs = "; late even with every task at its fewest days"

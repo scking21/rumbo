@@ -63,6 +63,7 @@ Each task occupies its entire final workday. Its dependents can start on the nex
 
 - `start` echoes the requested project date. Each row in `tasks` has the task's earliest working `start`, inclusive `finish`, and estimated `workdays`. Project `workdays` counts working dates from the requested start through the last finish, including waits for release dates.
 - `slack_workdays` measures how long that task alone could slip without moving the earliest project finish. The calculation works backward from that finish, taking the tightest limit from each task's successors. Tasks may share slack, so adding their values can overstate the time available.
+- `latest_start` is the last day that task alone can start with the deadline still met. It appears when the forecast meets the deadline.
 - `critical_ids` lists all zero-slack tasks, including ties across parallel paths. IDs and task rows are sorted by ID.
 - `deadline_margin_workdays` counts working dates after the forecast finish through the deadline. A negative value means the forecast is late. A Friday finish against a Sunday deadline has zero workdays to spare.
 - With no work left, the forecast shows zero workdays, empty lists and a null finish. The margin is null if a deadline was supplied. Without a deadline, both deadline fields are absent.
