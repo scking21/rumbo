@@ -159,7 +159,8 @@ class CheckValueTests(unittest.TestCase):
         self.assertEqual(validate({"id": "B", "kind": "within_budget",
                                    "amounts": [{"unit": 0, "quantity": 12}, {"unit": 0.5, "quantity": 0}], "total_cap": 600}), [])
         self.assertEqual(validate({"id": "B", "kind": "within_budget", "amounts": [{"unit": -1, "quantity": 2}], "total_cap": 600}),
-                         ["checks[0].amounts[0].unit: CHECK_BAD_VALUE: use a non-negative number"])
+                         ["checks[0].amounts[0].unit: CHECK_BAD_VALUE: use a non-negative number, or [lowest, highest] "
+                          "when the user gave a range"])
 
     def test_half_a_year_after_names_the_year_question(self):
         self.assertEqual(record.evaluate_check({"id": "D", "kind": "before", "first": "07-02", "second": "01-01"}),

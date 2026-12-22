@@ -69,7 +69,7 @@ class RangeMath(unittest.TestCase):
                 self.assertEqual(record._validate_finishes_by("c", check), [])
                 plan = record.schedule_forecast(check)
                 names = [task["id"] for task in check["tasks"]]
-                spans = [range(low, high + 1) for low, high in map(record._workday_range, check["tasks"])]
+                spans = [range(low, high + 1) for low, high in (record._ends(task["workdays"]) for task in check["tasks"])]
                 finishes = {lengths: walk(check, dict(zip(names, lengths))) for lengths in itertools.product(*spans)}
                 self.assertEqual(plan["finish"], max(finishes.values()))
                 self.assertEqual(plan.get("earliest", plan)["finish"], min(finishes.values()))

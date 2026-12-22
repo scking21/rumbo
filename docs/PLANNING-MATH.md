@@ -40,6 +40,10 @@ The room costs $40 and the tickets cost $48, leaving $12 of the $100 budget. A f
 - `infeasible` means other lines already violate a limit, even at zero quantity on this line. `no_price_limit` means a zero unit price imposes no budget limit once other lines fit. Supply and availability are outside this calculation.
 - `fits_window` reports finish, deadline and signed minutes left. Set `end_next_day` for overnight windows. `before` allows equality and reports the second date minus the first in days. Month-day dates assume the same year. Specify both years for a crossing into January.
 
+## Keep a range as a range
+
+“Catering is $45 to $60 a head for 40 to 50 guests” is not $52.50 for 45. Write both ends in place of the number: `{"unit": [45, 60], "quantity": [40, 50]}`, or `[30, 45]` in `segments_min`. The check passes only when the highest case fits, and its line gives both ends. When it does not fit, the line says how far the ranges have to stay down for the plan to hold. `explain` adds `lowest_total`, or `shortest_min` and `earliest_finish`. The ranges count as independent, so the highest total assumes every one of them comes out high; it is the total you cannot exceed, not the likely one.
+
 ## Check a questionable assignment
 
 Suppose a quote says “The venue costs $900. Our total budget is $100.” A record that puts 100 in `amounts` and 900 in `total_cap` fits mathematically. The ordinary check flags the reversal when the recorded price appears only as a limit and the recorded limit appears only as a price. A line allowance within a larger unlabeled total can still pass. A handoff requiring that check cannot count the outcome as verified.
