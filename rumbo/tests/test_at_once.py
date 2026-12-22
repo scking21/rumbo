@@ -106,19 +106,15 @@ class AtOnceCheck(Project):
                       "critical path with 1 at once paint -> floor -> trim", alone)
         self.assertNotIn("another order", alone)
 
-    def test_the_number_comes_from_the_users_words(self):
-        for count, words, sourced in ((1, "I am doing it alone.", True), (1, "Just me, one task at a time.", True),
-                                      (1, "I can't do it alone.", False), (1, "There is one bathroom.", False),
-                                      (1, "Should I do it alone?", False), (1, "Nobody works alone.", False),
-                                      (2, "Two of us are working on it.", True), (2, "It rained for 2 days.", False),
-                                      (2, "Not two, just me.", False), (1, "Not two, just me.", True),
-                                      (2, "We can't get two crews.", False), (2, "It needs 2 coats.", False),
-                                      (1, "It is just me, so no rush.", True), (2, "My brother and I do it.", True),
-                                      (2, "We can do two rooms at a time.", True), (3, "I hired 3 painters.", True),
-                                      (4, "A crew of four.", True), (3, "3 people can't come.", False),
-                                      (3, "Two of us are working on it.", False)):
-            with self.subTest(words=words, count=count):
-                self.assertEqual("at_once %d" % count not in self.check(words, at_once=count), sourced)
+    def test_a_limit_is_named_and_never_makes_a_late_plan_pass(self):
+        shown = self.check("", at_once=2)
+        self.assertIn("critical path with 2 at once paint -> trim", shown)
+        self.assertNotIn("UNSOURCED", shown)
+        for seed in range(150):
+            check = random_check(random.Random(seed))
+            for count in (1, 2, 3):
+                if record.evaluate_check(dict(check, at_once=count))[0]:
+                    self.assertTrue(record.evaluate_check(check)[0], (seed, count))
 
     def test_a_count_that_is_none_is_refused(self):
         for bad in (0, -1, 101, 1.5, "2", True, None, [1, 2]):

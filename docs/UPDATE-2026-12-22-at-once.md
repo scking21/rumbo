@@ -7,7 +7,7 @@ Before: a `finishes_by` check let every task run beside the others unless one wa
 After:
 
 - `"at_once": 1` says that one task runs at a time; any number from 1 to 100 works. Left out, nothing changes.
-- The number has to come from the user: “two of us”, “I am doing it alone”.
+- The line names the limit, as in “critical path with 1 at once”, and it needs no quote: a limit can only make a plan later, never let one pass.
 - `explain` lists the order of the tasks, and the finish, critical path, `start_by` and `on_time_if` are for that order. When only another order can be on time, the line says so and `on_time_order` lists it.
 - `slip --set at_once=2` answers “what if I get a second person?” without writing anything.
 
@@ -17,6 +17,6 @@ Checked by brute force on 250 generated plans of up to 5 tasks, trying every set
 
 Limits: a slot takes any task, so “the electrician can only do the wiring” is not covered; give that task its own `not_before` or `after`.
 
-Also fixed: a work week counts as said only by a phrase that states it (“they work Saturdays”), not by any mention of Saturdays; “1.5 weeks” no longer sources 25 days; and “$500 to $2k” starts at $500, not $500,000.
+Also fixed: a work week counts as said only by a phrase that states it (“they work Saturdays”), not by any mention of Saturdays, and the line names a week longer than Monday to Friday, because the words do not show whose week it is; “1.5 weeks” no longer sources 25 days; and “$500 to $2k” starts at $500, not $500,000.
 
 Tests: `rumbo/tests/test_at_once.py`, `test_schedule_ranges.py`, `test_value_ranges.py`.

@@ -2147,17 +2147,18 @@ _GAP = r"[\s-]{0,3}"
 _TO = r"(?:to|or|and|[-\u2013\u2014])"
 WEEK_UNIT = _lazy_pattern(r"[^\S\n]{0,3}(?:%s[^\S\n]{0,3}[\w-]{1,20}?)?[ \t-]{0,3}(?:work(?:ing)?[ \t-]{0,3})?weeks?\b" % _TO,
                           re.IGNORECASE)
-WEEK_WORD = _lazy_pattern(r"(?<![^\W_])weeks?\b(?!\s{1,3}and\s{1,3}(?:(?:a|one)\s{1,3})?(?:half|quarter|[\w-]{1,12}\s{1,3}days?)\b)",
+WEEK_WORD = _lazy_pattern(r"(?<![^\W_])weeks?\b(?!\s{1,3}(?:and|plus)\s{1,3}(?:(?:a|one)\s{1,3})?(?:half|quarter|[\w-]{1,12}\s{1,3}days?)\b)",
                           re.IGNORECASE)
-WEEK_COUNT = _lazy_pattern(r"(?<![\w./-])(?:([\w-]{1,20}?)\s{0,3}%s\s{0,3})?((?!half|quarter|[\w-]*[\u00bc-\u00be])[\w-]{1,20}?)%s(?:work(?:ing)?%s)?\Z" % (_TO, _GAP, _GAP),
+WEEK_COUNT = _lazy_pattern(r"(?<![\w.,/-])(?:([\w-]{1,20}?)\s{0,3}%s\s{0,3})?((?!half|quarter|[\w-]*[\u00bc-\u00be])[\w-]{1,20}?)%s(?:work(?:ing)?%s)?\Z" % (_TO, _GAP, _GAP),
                            re.IGNORECASE)
 LASTS_A_WEEK = _lazy_pattern(r"\b(?:takes?|taking|lasts?|needs?|for|about|in|another)\s{1,3}a\s{1,3}\Z", re.IGNORECASE)
 WEEK_WINDOW = 60
 
 
 # What a sentence says, not every word it holds: "they work Saturdays" gives a six day week, while
-# "we stopped working Saturdays" and "it needs two coats" give no week and no pair of hands.
-_WORKS = (r"(?:\b(?:we|they|i|you|he|she|crews?|team|guys)\s{1,3}(?:(?:all|also|can|do|will)\s{1,3})?work|\bworks)"
+# "we stopped working Saturdays" gives none.
+_WORKS = (r"(?:\b(?:we|they|i|you|he|she|crews?|team|guys)\s{1,3}(?:(?:all|also|can|do|will)\s{1,3})?work"
+          r"|\b(?:we|they|i)(?:['\u2019](?:re|ll|m)|\s{1,3}(?:are|am|will\s{1,3}be))\s{1,3}work(?:ing)?|\bworks)"
           r"\s{1,3}(?:(?:on|every)\s{1,3})?")
 _TOO = r"(?:\s{1,3}(?:too|included|as\s{1,3}well)\b)"
 
@@ -2176,40 +2177,16 @@ WORKWEEK_WORDS = {
     7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bwork(?:s|ing)?\s{1,3}every\s{1,3}(?:single\s{1,3})?day\b(?!\s{1,3}(?:but|except)\b)|\b(?:week)?ends"
                        + _TOO + r"|\bsundays" + _TOO),
 }
-_PEOPLE = (r"(?:people|persons|workers|helpers|friends|volunteers|employees|guys|men|women|crews|teams|painters|carpenters|"
-           r"plumbers|electricians|installers|roofers|contractors|developers|engineers)")
-_AT_ONCE = r"(?:at\s{1,3}(?:once|a\s{1,3}time|the\s{1,3}same\s{1,3}time)|in\s{1,3}parallel|side\s{1,3}by\s{1,3}side)"
-HANDS = _lazy_pattern(r"\b(?:crew|team)\s{1,3}of\s{1,3}([\w-]{1,12})\b"
-                      r"|\b([\w-]{1,12})\s{1,3}(?:(?:other\s{1,3})?%s|of\s{1,3}(?:us|them)|(?:[a-z]{1,20}\s{1,3})?%s)\b"
-                      r"(?!\s{1,3}(?:\w{1,10}n['\u2019]t|cannot|(?:are|can|will|do)\s{1,3}not)\b)"
-                      % (_PEOPLE, _AT_ONCE), re.IGNORECASE)
-PAIR = _lazy_pattern(r"\bboth\s{1,3}of\s{1,3}us\b|\ba\s{1,3}couple\s{1,3}of\s{1,3}us\b|\bmy\s{1,3}\w{1,20}\s{1,3}and\s{1,3}(?:i|me)\b",
-                     re.IGNORECASE)
-ALONE = _lazy_pattern(r"\b(?:alone|solo|by myself|doing it myself|on my own|(?:just|only) me|one (?:\w{1,20} )?at a time|"
-                      r"one (?:person|worker|man|pair of hands))\b", re.IGNORECASE)
 NOT_SAID = _lazy_pattern(r"(?:n['\u2019]t\b|\b(?:no|not|cannot|never|nobody|none|neither|nor|without|unless|if|whether|maybe|"
                          r"perhaps|might|could|should|would|to|stop\w*|quit)\b)[^,]*\Z", re.IGNORECASE)
 SENTENCE = _lazy_pattern(r"[^.;!?\n]+[.;!?\n]?")
 
 
-def _said(pattern, source):
-    """Each match of pattern that its sentence states: not one that is denied, doubted or asked."""
-    for sentence in SENTENCE.findall(source):
-        for match in pattern.finditer(sentence):
-            if not NOT_SAID.search(sentence[:match.start()]) and not sentence.endswith("?"):
-                yield match
-
-
 def _is_week_sourced(week, source):
-    """True when source says that many days are worked a week."""
-    return any(True for _ in _said(WORKWEEK_WORDS[week], source))
-
-
-def _is_at_once_sourced(count, source):
-    """True when source says how many work on it or run at the same time, or for one that the work is done alone."""
-    if any(True for _ in _said(ALONE if count == 1 else PAIR, source)) and count <= 2:
-        return True
-    return any(_is_number_sourced(count, match[1] or match[2]) for match in _said(HANDS, source))
+    """True when a sentence of source states a week of that many days: not denied, doubted or asked.
+    Whose week it is stays open ("the shop is open six days a week"), so _schedule_detail names it."""
+    return any(not NOT_SAID.search(sentence[:match.start()]) and not sentence.endswith("?")
+               for sentence in SENTENCE.findall(source) for match in WORKWEEK_WORDS[week].finditer(sentence))
 
 
 def _is_workdays_sourced(days, week, source):
@@ -2318,10 +2295,6 @@ def _value_tests(check):
         week = check.get("workweek")
         if week is not None:
             tests.append(missing(lambda: f"workweek {week}", "number", week, lambda source: _is_week_sourced(week, source)))
-        count = check.get("at_once")
-        if count is not None:
-            tests.append(missing(lambda: f"at_once {count}", "number", count,
-                                 lambda source: _is_at_once_sourced(count, source)))
         for task in check["tasks"]:
             for days in dict.fromkeys(_ends(task["workdays"])):
                 tests.append(missing(lambda task=task, days=days: f"{task['id']} workdays {days}", "number", days,
@@ -4421,8 +4394,9 @@ def _finish_text(plan):
 
 def _schedule_detail(check, plan):
     margin = plan["margin_workdays"]
-    path = "critical path%s %s" % (" with %d at once" % check["at_once"] if "order" in plan else "",
-                                    " -> ".join(plan["critical"]))
+    path = "critical path%s%s %s" % (" with %d at once" % check["at_once"] if "order" in plan else "",
+                                      {6: ", working Saturdays,", 7: ", working every day,"}.get(check.get("workweek"), ""),
+                                      " -> ".join(plan["critical"]))
     ranged = "earliest" in plan
     days = "%s, %d workday%s" % (_finish_text(plan), abs(margin), "" if abs(margin) == 1 else "s")
     if margin >= 0:
