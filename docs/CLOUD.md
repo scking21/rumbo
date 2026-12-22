@@ -1,0 +1,51 @@
+# Run Rumbo on a cloud computer
+
+Cloud computers differ from a laptop in two ways that stopped Rumbo working there: they start from a fresh clone, where the ignored `.rumbo/` folder does not exist, and several of them never run a plugin's hooks. The `rumbo` skill needs neither. It is one folder with Python 3.9 scripts, and the agent runs the steps the hooks would.
+
+## Set it up
+
+| Where the agent runs | What to do | What it gets |
+| --- | --- | --- |
+| Codex Cloud, and dots using a Codex cloud environment | Put the two lines below in the environment's install script, or commit the skill to the repository | The skill |
+| Claude Code cloud, one repository | Commit the skill to the repository | The skill |
+| Claude Code cloud, project threads, Duet | Add the Rumbo plugin to your claude.ai account under Customize, Plugins | The plugin's skill; hooks in Claude Code cloud sessions |
+| Any other computer with a shell | Run the two lines below | The skill |
+
+```sh
+git clone --depth 1 https://github.com/scking21/rumbo /tmp/rumbo
+sh /tmp/rumbo/cloud/setup.sh
+```
+
+To commit the skill to a repository instead, run `sh /tmp/rumbo/cloud/setup.sh --project /path/to/repository`. It adds `.agents/skills/rumbo` for Codex and `.claude/skills/rumbo` for Claude. Run either form again to update.
+
+Then ask the agent to run `doctor`. It reports the Python version, whether the schedule engine loads, whether a record exists and survives a clone, whether any hook has run, and the exact commands to run next.
+
+## Move a record between computers
+
+`carry` prints the record as text with a SHA-256. Put all of it in the next session's brief. There, `resume` checks the digest and writes the record. When that session ends, it runs `carry` and the first computer runs `resume` on the result.
+
+`resume` joins; it does not overwrite. Every decision keeps a name from when it was first recorded, and every value the name of the edit that wrote it, in `.rumbo/shared.json` and in the capsule. So a change made on one side is taken as it is, and it reaches its own decision whatever that decision is called or says by now.
+
+- Both computers added a decision under the same id: both are kept and one is renamed.
+- Both set a different status on one item, or one changed its words and the other its status: it becomes `uncertain`, with a `REVIEW` line. Joining never creates an approval.
+- Both replaced the same decision with different ones: both stay, with a `REVIEW` line naming them.
+- Both rewrote the same wording, check, outcome or goal: nothing is written until you pass `--prefer here` or `--prefer there`.
+
+The result is the same whichever computer joins first, and joining twice changes nothing. [The tests](../rumbo/tests/test_join.py) check this on 300 generated pairs. In 450 generated histories, two or four computers reword, promote, set back and replace decisions at the same time and swap capsules, old ones too, in any order; every decision ends as the computer that made it left it.
+
+A capsule holds the user's exact words. Keep it in a session's brief or a reply to the user, never in a public place.
+
+## Without hooks
+
+`finish` reads the reply on stdin and exits 1 while it leaves out a conflict or an assumed value, the check the Stop hook makes. It cannot read the transcript, so it does not verify quotes. Quotes that no hook has verified are listed as `NOT_HEARD` wherever the record goes next. A decision that was only a draft on this computer and was promoted on one without hooks is held here until the user's words confirm it.
+
+## What is documented and what is not
+
+Read on 2026-12-22:
+
+- Codex loads skills from a repository's `.agents/skills`, and a cloud environment has an install script. Personal skills are not synced to the cloud, and plugin hooks do not run in cloud tasks ([environments](https://learn.chatgpt.com/docs/environments/cloud-environments.md), [skills](https://learn.chatgpt.com/docs/build-skills.md), [plugins](https://learn.chatgpt.com/docs/plugins.md)).
+- Claude Code cloud sessions start from a fresh clone and load plugins and skills from the claude.ai account and skills from the repository ([cloud environments](https://code.claude.com/docs/en/cloud-environments.md)).
+- Duet uses the plugins and skills of the claude.ai account ([Get started](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)). Whether its computer runs a plugin's hooks or scripts is not stated.
+- A dot can use a Codex cloud environment you set up ([Computers and apps](https://learn.chatgpt.com/docs/dots/computers-and-apps.md)). Whether its own computer has Python is not stated; `doctor` tells you.
+
+Tested: the setup script, a clone of a repository holding the skill, and records moving both ways, with a separate home folder per computer. Not tested: a live Codex Cloud task, dot or Duet session.

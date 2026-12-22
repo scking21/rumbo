@@ -15,6 +15,7 @@ Use it when multiple workers hand off work, you need to preserve agreed constrai
 - **See the board:** run [the local synthetic demo](#try-the-deterministic-demo) below
 - **Try the full workflow:** follow [the copy-paste local quickstart](docs/QUICKSTART.md), from contract to human acceptance
 - **Connect an agent:** use [the installed local plugin setup](docs/INSTALLED-PLUGIN.md) after initializing an owner-approved project
+- **Use it in the cloud:** [set up Rumbo](docs/CLOUD.md) for Codex Cloud, dots, Duet or Claude cloud sessions, and carry a decision record between computers
 - **Recover a decision after a handoff.** [Look up a current or former title](docs/TITLE-LOOKUP.md), search by wording or open the exact item by ID. [Check for a later change of plan](docs/CORRECTIONS.md) before acting on it.
 
 Local file registration works on files in an explicitly selected project root and detects later changes there. Remote/hosted workflows use server-mapped files or explicitly uploaded bytes; they cannot see your laptop or detect later edits to the original uploaded file. The [experimental Sites runtime](openai-sites/README.md) has an owner-private deployment; managed authentication and reviewer access remain unverified.
@@ -73,7 +74,7 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | --- | --- | --- |
 | Python engine | **0.3.22** | [Preserve approval after a lost check reply](docs/CHECK-RECOVERY.md) when a worker reconnects. |
 | Local Codex plugin | **0.3.43** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
-| Claude Code plugin | **0.3.72** | [A local log of what the hooks did, and a report on it](docs/UPDATE-2026-12-17-activity-log.md): `report` and `label` say which holds and blocks were followed by a change and which were noise. Keeps 0.3.71's [schedule check](docs/UPDATE-2026-12-17-finishes-by.md) and 0.3.70's [handoff gaps](docs/UPDATE-2026-12-17-handoff-gaps.md). |
+| Claude Code plugin | **0.3.73** | [Rumbo on cloud computers](docs/CLOUD.md): a skill that needs no hooks for Codex Cloud, dots, Duet and Claude cloud sessions, and `carry` and `resume` to move a record between computers. Keeps 0.3.72's [activity log](docs/UPDATE-2026-12-17-activity-log.md) and 0.3.71's [schedule check](docs/UPDATE-2026-12-17-finishes-by.md). |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 

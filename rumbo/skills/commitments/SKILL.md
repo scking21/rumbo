@@ -27,6 +27,15 @@ miss a scheduling conflict. The record is a memory aid, nothing more.
 - `stop-gate` — read the Stop hook input on stdin; block up to three times per session while checks or provenance remain unresolved. A failing or unsourced check that your reply already states (see Stopping) does not block. If the problems are unchanged when you stop again right after a block, the stop passes; at a later turn's stop, unchanged problems get a one-line status block.
 - Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 
+## On another computer
+
+A cloud computer starts from a fresh clone without `.rumbo/`, and may run no hooks. When no `rumbo` line has
+appeared in this session, run `doctor`: it says what works here and the commands to run by hand (`show` before each
+answer, `finish` with the reply on stdin before you end). When a brief holds a rumbo capsule, pass its lines to
+`resume` on stdin before anything else. Before the work moves to another session or computer, run `carry` and put
+all its lines in that session's brief, never in a public place; ask that session to end with its own `carry`. On a
+`REVIEW` line, ask the user which decision stands. On `JOIN_UNSETTLED`, compare both and rerun with `--prefer`.
+
 ## When to start
 
 Run `init` the first time the user sets a multi-step goal, passing the user's

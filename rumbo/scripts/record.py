@@ -2,7 +2,7 @@
 """rumbo record tool. Python 3.9+, standard library only.
 
 Subcommands: validate, check, explain, slip, show, lookup, corrections, handoff, delivery-gate, init, add, pending,
-dismiss, stop-gate, pre-write.
+dismiss, carry, resume, finish, doctor, stop-gate, pre-write.
 Exit codes: 0 clean, 1 content problem, 2 tool or I/O problem.
 """
 
@@ -3232,6 +3232,14 @@ def _fingerprints(record, path):
     return digest(full), digest(core)
 
 
+# How the ledger marks a quote that arrived in a capsule and that no hook found in the user's messages.
+REPORTED = "capsule, not heard"
+
+
+def _found_in_messages(entry):
+    return isinstance(entry, dict) and entry.get("session") != REPORTED
+
+
 def _read_ledger(record_path):
     """Hashes of quotes the Stop gate found in an earlier session's own transcript."""
     path = _ledger_path(record_path)
@@ -4121,7 +4129,7 @@ def _schedule_engine():
     module = sys.modules.get(ENGINE_NAME + ".schedule")
     if module is not None:
         return module
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
     try:
         import importlib.machinery
         import importlib.util
@@ -7031,6 +7039,21 @@ def _capture():
 _TRACE = {}  # what this run's handlers tell the activity log: "act" of a Stop block, "stated"
 
 
+STDIN_WAIT_S = 2
+
+
+def _stdin_idle():
+    """True when stdin is open but nothing arrives. An agent's shell can leave stdin open and empty, and reading
+    that never returns. A hook runs hook.py, which waits for its input."""
+    try:
+        if os.name == "nt" or sys.stdin.isatty():
+            return False
+        import select  # imported here: only show needs it
+        return not select.select([sys.stdin], [], [], STDIN_WAIT_S)[0]
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def _activity_log():
     """activity_log.py beside this script, imported only for a hook run, report or label."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -7064,6 +7087,19 @@ def _capture_show(args, payload, record):
         return
     for line in lines:
         print(line)
+
+
+def _cloud_command(args):
+    """The carry, resume, finish or doctor command, run by cloud.py."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import cloud
+    except ImportError as error:
+        print("CLOUD_UNAVAILABLE: %s beside %s" % (error, os.path.abspath(__file__)), file=sys.stderr)
+        return 2
+    finally:
+        sys.path.pop(0)
+    return cloud.run(args, sys.modules[__name__])
 
 
 def _capture_command(name):
@@ -7478,6 +7514,31 @@ def _publish_new(path, text):
             os.unlink(temp)
         except OSError:
             pass
+    # What an earlier record here sent and received says nothing about how this one grew.
+    shared = os.path.join(os.path.dirname(os.path.abspath(path)), "shared.json")
+    if os.path.lexists(shared):
+        os.rename(shared, shared[:-5] + "-until-%s.json" % datetime.datetime.now().strftime("%Y%m%dT%H%M%S%f"))
+
+
+def _warn_unignored(record_path):
+    """Warn when the project's .gitignore does not cover .rumbo/, which holds the user's words."""
+    project_dir = os.path.dirname(os.path.dirname(os.path.abspath(record_path)))
+    gitignore_path = os.path.join(project_dir, ".gitignore")
+    ignored = False
+    try:
+        with open(gitignore_path, "r", encoding="utf-8") as handle:
+            for line in handle:
+                if line.strip().lstrip("/").rstrip("/*") == ".rumbo":
+                    ignored = True
+                    break
+    except OSError:
+        pass
+    if not ignored:
+        print(
+            "rumbo: .rumbo/ holds the user's verbatim words; add .rumbo/ to "
+            ".gitignore before sharing this project.",
+            file=sys.stderr,
+        )
 
 
 def cmd_init(args):
@@ -7510,26 +7571,7 @@ def cmd_init(args):
     except OSError as error:
         print(str(error), file=sys.stderr)
         return 2
-    # Warn the user when .rumbo/ is not covered by a .gitignore file.
-    # The .gitignore lives in the directory containing the record's parent
-    # directory (for .rumbo/record.json, that is the project directory).
-    project_dir = os.path.dirname(parent)
-    gitignore_path = os.path.join(project_dir, ".gitignore")
-    ignored = False
-    try:
-        with open(gitignore_path, "r", encoding="utf-8") as handle:
-            for line in handle:
-                if line.strip().lstrip("/").rstrip("/*") == ".rumbo":
-                    ignored = True
-                    break
-    except OSError:
-        pass
-    if not ignored:
-        print(
-            "rumbo: .rumbo/ holds the user's verbatim words; add .rumbo/ to "
-            ".gitignore before sharing this project.",
-            file=sys.stderr,
-        )
+    _warn_unignored(args.record)
     return 0
 
 
@@ -7673,7 +7715,7 @@ def _stop_gate(args, hook_input):
             in_force = item is not None and (item.get("status") in ("commitment", "authorized") or drops)
             if path not in unverified:
                 for key in (full, core):
-                    if key not in ledger:
+                    if not _found_in_messages(ledger.get(key)):
                         ledger[key] = {"session": session_id or "", "seen": datetime.date.today().isoformat()}
                         changed = True
                 if in_force and item["id"] not in replaced and path not in strict_paths and named_corrections:
@@ -7806,7 +7848,7 @@ def record_problems(record):
 # Words that put two dates in order. "before" is left out: "what has to happen
 # before March 20" names a deadline without saying that it falls after the event.
 ORDER_WORDS = _lazy_pattern(r"\b(?:after|later|past|but|conflicts?|conflicting|too late|wrong|"
-                         r"mismatch(?:ed|es)?|impossible|precedes?|earlier|\d+\s+days?)\b", re.IGNORECASE)
+                         r"mismatch(?:ed|es)?|impossible|precedes?|earlier|\d+\s+(?:work(?:ing)?\s*)?days?)\b", re.IGNORECASE)
 # Words that say an amount or a time goes beyond its limit, for an overrun stated as its excess.
 OVER_WORDS = _lazy_pattern(r"\b(?:over|overruns?|overages?|exceeds?|exceeded|exceeding|past|after|late|later|longer|"
                         r"too long|too much|more than|above|beyond|short|conflicts?|conflicting)\b", re.IGNORECASE)
@@ -8842,6 +8884,16 @@ def build_parser():
     add_record_option(dismiss)
     dismiss.add_argument("ids", nargs="+", metavar="P<n>")
 
+    add_record_option(subparsers.add_parser("carry", help="print the record as text for another computer's session"))
+    resume = subparsers.add_parser("resume", help="join a carried record, read from stdin, into this one")
+    add_record_option(resume)
+    resume.add_argument("--prefer", choices=("here", "there"),
+                        help="which computer's version to keep where both changed the same thing")
+    add_record_option(subparsers.add_parser("finish", help="check a reply on stdin the way the Stop hook does"))
+    doctor = subparsers.add_parser("doctor", help="say whether Rumbo works on this computer and what to run by hand")
+    add_record_option(doctor)
+    doctor.add_argument("--brief", action="store_true", help="print only the first step, and only without a record")
+
     # init subcommand
     init = subparsers.add_parser("init", help="create a new record")
     add_record_option(init)
@@ -8906,6 +8958,10 @@ def main(argv=None):
         "add": _capture_command("cmd_add"),
         "pending": _capture_command("cmd_pending"),
         "dismiss": _capture_command("cmd_dismiss"),
+        "carry": _cloud_command,
+        "resume": _cloud_command,
+        "finish": _cloud_command,
+        "doctor": _cloud_command,
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
         "report": _activity_command("cmd_report"),
@@ -8926,4 +8982,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if "show" in sys.argv[1:] and _stdin_idle():
+        sys.stdin = open(os.devnull, encoding="utf-8")
     sys.exit(main())
