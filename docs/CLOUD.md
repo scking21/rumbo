@@ -24,7 +24,7 @@ Then ask the agent to run `doctor`. It reports the Python version, whether the s
 
 `carry` prints the record as text with a SHA-256. Put all of it in the next session's brief. There, `resume` checks the digest and writes the record. When that session ends, it runs `carry` and the first computer runs `resume` on the result.
 
-`resume` joins; it does not overwrite. Each computer keeps the last eight copies it sent or received in `.rumbo/shared/`, so a change made on one side since the last shared copy is taken as it is.
+`resume` joins; it does not overwrite. Each computer keeps the last sixteen copies it sent or received in `.rumbo/shared/`, so a change made on one side since the last shared copy is taken as it is.
 
 - Both computers added a decision under the same id: both are kept and one is renamed.
 - Both set a different status on one item: it becomes `uncertain`, with a `REVIEW` line. Joining never creates an approval.
