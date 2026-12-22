@@ -165,7 +165,10 @@ class RangeWords(Project):
                 (6, 5, "6 weeks", False), (6, 5, "6 weeks, and 6 days for paint", True),
                 (10, 5, "2 to 3 weeks", True), (15, 5, "2 to 3 weeks", True), (2, 5, "2 to 3 weeks", False),
                 (10, 5, "a two-week job", True), (5, 5, "it takes a week", True), (5, 5, "we meet once a week", False),
-                (5, 5, "1 week", True), (20, 5, "four working weeks", True)):
+                (5, 5, "1 week", True), (20, 5, "four working weeks", True),
+                (25, 5, "1.5 weeks", False), (25, 5, "6.5 weeks", False), (10, 5, "1/2 week", False),
+                (10, 5, "1 1/2 weeks", False), (5, 5, "one and a half weeks", False), (10, 5, "two and half weeks", False),
+                (25, 5, "5\u00bd weeks", False), (5, 5, "half a week", False), (10, 5, "it takes 2 weeks.", True)):
             with self.subTest(days=days, week=week, words=words):
                 self.assertEqual(record._is_workdays_sourced(days, week, words), sourced)
 
@@ -175,7 +178,13 @@ class RangeWords(Project):
                 (6, "they work Saturdays", True), (6, "no Saturdays", False), (6, "they don't work Saturdays", False),
                 (6, "Saturdays are off", False), (6, "the 6 weeks after", False), (7, "seven days a week", True),
                 (7, "they never work weekends", False), (7, "every day", True), (5, "Mon-Fri", True),
-                (6, "demo takes 6 days", False)):
+                (6, "demo takes 6 days", False), (7, "Nobody works weekends.", False), (6, "We skip Saturdays.", False),
+                (6, "Saturdays we don't work.", False), (6, "Saturdays aren't work days.", False),
+                (6, "Can they work Saturdays?", False), (6, "It would be faster if they worked Saturdays.", False),
+                (7, "every day except Sundays", False), (6, "every day except Sundays", True),
+                (7, "every day but Sunday", False), (6, "every day but Sunday", True),
+                (6, "Six days a week, Sundays off.", True), (6, "They work Saturdays but not Sundays.", True),
+                (6, "Monday to Friday, never on Sundays", False), (6, "Nobody minds. They work Saturdays.", True)):
             with self.subTest(week=week, words=words):
                 self.assertEqual(record._is_week_sourced(week, words), sourced)
 

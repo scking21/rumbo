@@ -17,4 +17,6 @@ Checked by brute force on 250 generated plans of up to 5 tasks, trying every set
 
 Limits: a slot takes any task, so “the electrician can only do the wiring” is not covered; give that task its own `not_before` or `after`.
 
-Tests: `rumbo/tests/test_at_once.py`.
+Also fixed: a work week, or working alone, counts as said only in a sentence that does not deny, doubt or ask it; “1.5 weeks” no longer sources 25 days; and “$500 to $2k” starts at $500, not $500,000.
+
+Tests: `rumbo/tests/test_at_once.py`, `test_schedule_ranges.py`, `test_value_ranges.py`.

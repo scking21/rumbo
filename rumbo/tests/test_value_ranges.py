@@ -106,6 +106,16 @@ class RangeLines(Project):
             self.assertIn("PASS", self.lines("At most $30,000 in total, and counters run %s." % text,
                                              dict(BUDGET, amounts=[[6000, 7500]])), text)
 
+    def test_a_unit_stays_with_its_number_when_the_first_is_larger(self):
+        for text in ("$500 to $2k", "$500-$2k", "between $500 and $2k", "500 to 2k dollars", "$500 or $2k"):
+            for low, high, sourced in ((500, 2000, True), (500000, 600000, False)):
+                with self.subTest(text=text, low=low):
+                    shown = self.lines("At most $600,000. Lighting is %s." % text,
+                                       dict(BUDGET, amounts=[[low, high]], total_cap=600000))
+                    self.assertEqual("UNSOURCED" not in shown, sourced, shown)
+        self.assertIn("amounts 900000", self.lines("At most $1,000,000. Art is $900 to $1k.",
+                                                   dict(BUDGET, amounts=[[900000, 1000000]], total_cap=1000000)))
+
     def test_a_reply_has_to_state_the_high_end(self):
         finish = lambda reply: self.lines(SAID, BUDGET, ("finish",), reply)
         self.assertIn("NOT_FINISHED", finish("The plan costs $28,450, within your $30,000."))

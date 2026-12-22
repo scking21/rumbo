@@ -1357,8 +1357,8 @@ NON_MINUTE_TIME_UNIT = _lazy_pattern(
     r"(?:-|[^\S\n]*)(?:hours?|hrs?|h|seconds?|secs?|days?|weeks?|months?|years?|nights?)\b", re.IGNORECASE)
 
 
-_RANGE_NUMBER = r"[$\u20ac\u00a3]?(?:[0-9][0-9,]{0,15}(?:\.[0-9]{1,4})?|" + "|".join(
-    "one two three four five six seven eight nine ten eleven twelve".split()) + ")"
+_COUNT_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+_RANGE_NUMBER = r"[$\u20ac\u00a3]?(?:[0-9][0-9,]{0,15}(?:\.[0-9]{1,4})?|" + "|".join(_COUNT_WORDS[1:]) + ")"
 RANGE_WITH_UNIT = _lazy_pattern(
     r"(?<![\w.,:$\u20ac\u00a3])(?:(" + _RANGE_NUMBER + r")[^\S\n]{0,2}(?:-|\u2013|\u2014|\bto\b|\bor\b)"
     r"|\bbetween[^\S\n]{1,2}(" + _RANGE_NUMBER + r")[^\S\n]{1,2}and\b)[^\S\n]{0,2}"
@@ -1366,8 +1366,17 @@ RANGE_WITH_UNIT = _lazy_pattern(
 
 
 def _spread_units(text):
-    """text with the unit that closes a range said on both numbers: "1 to 2 hours" gives 1 hour and 2 hours."""
-    return RANGE_WITH_UNIT.sub(lambda found: "%s%s; %s" % (found[1] or found[2], found[4], found[3]), text)
+    """text with the unit that closes a range said on both numbers: "1 to 2 hours" gives 1 hour and 2 hours.
+    Not when the first number is then the larger: "$500 to $2k" starts at $500."""
+    def number(said):
+        said = said.lower()
+        return _COUNT_WORDS.index(said) if said in _COUNT_WORDS else float(said.lstrip("$\u20ac\u00a3").replace(",", ""))
+
+    def spread(found):
+        low, high, unit = found[1] or found[2], found[3], found[4]
+        return found[0] if number(low) > number(high[:-len(unit)]) else "%s%s; %s" % (low, unit, high)
+
+    return RANGE_WITH_UNIT.sub(spread, text)
 
 
 def _is_minutes_sourced(minutes, source_text):
@@ -2139,7 +2148,7 @@ _TO = r"(?:to|or|and|[-\u2013\u2014])"
 WEEK_UNIT = _lazy_pattern(r"[^\S\n]{0,3}(?:%s[^\S\n]{0,3}[\w-]{1,20}?)?[ \t-]{0,3}(?:work(?:ing)?[ \t-]{0,3})?weeks?\b" % _TO,
                           re.IGNORECASE)
 WEEK_WORD = _lazy_pattern(r"(?<![^\W_])weeks?\b", re.IGNORECASE)
-WEEK_COUNT = _lazy_pattern(r"(?<![\w-])(?:([\w-]{1,20}?)\s{0,3}%s\s{0,3})?([\w-]{1,20}?)%s(?:work(?:ing)?%s)?\Z" % (_TO, _GAP, _GAP),
+WEEK_COUNT = _lazy_pattern(r"(?<![\w./-])(?:([\w-]{1,20}?)\s{0,3}%s\s{0,3})?((?!half|quarter|[\w-]*[\u00bc-\u00be])[\w-]{1,20}?)%s(?:work(?:ing)?%s)?\Z" % (_TO, _GAP, _GAP),
                            re.IGNORECASE)
 LASTS_A_WEEK = _lazy_pattern(r"\b(?:takes?|taking|lasts?|needs?|for|about|in|another)\s{1,3}a\s{1,3}\Z", re.IGNORECASE)
 WEEK_WINDOW = 60
@@ -2153,17 +2162,25 @@ def _workweek_words(days, last_day, others):
 
 WORKWEEK_WORDS = {
     5: _workweek_words("five|5", "fri(?:day)?s?", r"\bweekdays\b"),
-    6: _workweek_words("six|6", "sat(?:urday)?s?", r"\bsaturdays\b"),
-    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bevery\s{1,3}(?:single\s{1,3})?day\b|\bweekends\b|\bsundays\b"),
+    6: _workweek_words("six|6", "sat(?:urday)?s?", r"\bsaturdays\b|\bevery\s{1,3}day\s{1,3}SUNDAY_OFF\b"),
+    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bevery\s{1,3}(?:single\s{1,3})?day\b(?!\s{1,3}but\b)|\bweekends\b|\bsundays\b"),
 }
-NOT_WORKED = _lazy_pattern(r"(?:\b(?:no|not|never|except|without|off|closed)\b|n['\u2019]t\b)[^.;\n]*\Z", re.IGNORECASE)
-OFF_AFTER = _lazy_pattern(r"\s{0,3}(?:are |is )?(?:off|closed|out|free)\b", re.IGNORECASE)
+NOT_SAID = _lazy_pattern(r"\?|n['\u2019]t\b|\b(?:no|not|cannot|never|nobody|none|neither|nor|without|unless|if|whether|maybe|"
+                         r"perhaps|might|could|should|would|off|closed|free|out|rest|skip\w*|avoid\w*|except|excluding)\b",
+                         re.IGNORECASE)
+SUNDAY_OFF = _lazy_pattern(r"\b(?:no|not|never|except|but|closed|off)\b[^.;!?\n]{0,12}\bsun(?:day)?s?\b"
+                           r"|\bsun(?:day)?s?\b[^.;!?\n]{0,12}\b(?:off|closed|free|out)\b", re.IGNORECASE)
+SENTENCE = _lazy_pattern(r"[^.;!?\n]*[.;!?\n]?")
+
+
+def _is_said(pattern, source):
+    """True when a sentence of source has pattern and nothing that denies it, doubts it or asks."""
+    return any(pattern.search(sentence) and not NOT_SAID.search(sentence) for sentence in SENTENCE.findall(source))
 
 
 def _is_week_sourced(week, source):
-    """True when source says that many days are worked a week, not that those days are off."""
-    return any(not NOT_WORKED.search(source[max(0, match.start() - WEEK_WINDOW):match.start()])
-               and not OFF_AFTER.match(source, match.end()) for match in WORKWEEK_WORDS[week].finditer(source))
+    """True when source says that many days are worked a week. Sundays off do not deny a six day week."""
+    return _is_said(WORKWEEK_WORDS[week], SUNDAY_OFF.sub("SUNDAY_OFF", source) if week == 6 else source)
 
 
 ALONE = _lazy_pattern(r"\b(?:alone|solo|(?:by|doing it) myself|on my own|(?:just|only) me|one (?:\w+ )?at a time|"
@@ -2173,8 +2190,7 @@ ALONE = _lazy_pattern(r"\b(?:alone|solo|(?:by|doing it) myself|on my own|(?:just
 def _is_at_once_sourced(count, source):
     """True when source gives count as a number that is no length of time, or for one says the work is done alone."""
     if count == 1:
-        return any(not NOT_WORKED.search(source[max(0, match.start() - WEEK_WINDOW):match.start()])
-                   for match in ALONE.finditer(source))
+        return _is_said(ALONE, source)
     return _is_number_sourced(count, source, MONEY_EXCLUDED_UNIT)
 
 

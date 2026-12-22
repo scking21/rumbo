@@ -103,6 +103,7 @@ class AtOnceCheck(Project):
     def test_the_number_comes_from_the_users_words(self):
         for count, words, sourced in ((1, "I am doing it alone.", True), (1, "Just me, one task at a time.", True),
                                       (1, "I can't do it alone.", False), (1, "There is one bathroom.", False),
+                                      (1, "Should I do it alone?", False), (1, "Nobody works alone.", False),
                                       (2, "Two of us are working on it.", True), (2, "It rained for 2 days.", False),
                                       (3, "Two of us are working on it.", False)):
             with self.subTest(words=words, count=count):
