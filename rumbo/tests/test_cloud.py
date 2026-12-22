@@ -233,6 +233,46 @@ class CloudTests(unittest.TestCase):
         fourth = Computer(self.folder, "fourth")
         self.assertNotIn("NOT_HEARD", self.move(self.laptop, fourth).stdout)
 
+    def test_an_unheard_promotion_is_named_on_a_computer_that_never_saw_the_item(self):
+        self.laptop.add("Use oak for the cabinets", "draft")
+        self.gate(self.laptop, [GOAL + " Use oak for the cabinets"])
+        self.assertNotIn("NOT_HEARD", self.move(self.laptop, self.cloud).stdout)
+        self.cloud.edit(lambda rec: rec["items"][0].update(status="authorized"))
+        third = Computer(self.folder, "third")
+        self.assertIn("messages: I1.", self.move(self.cloud, third).stdout)
+        fourth = Computer(self.folder, "fourth")
+        self.assertIn("messages: I1.", self.move(third, fourth).stdout)
+
+    def test_an_unheard_objective_is_named(self):
+        self.assertIn("messages: objective.", self.move(self.laptop, self.cloud).stdout)
+
+    def test_not_heard_names_the_item_by_its_new_id(self):
+        self.move(self.laptop, self.cloud)
+        self.laptop.add("Use oak for the cabinets")
+        self.cloud.add("Paint the walls white")
+        moved = self.move(self.cloud, self.laptop).stdout
+        ids = {item["text"]: item["id"] for item in self.laptop.load()["items"]}
+        self.assertIn("messages: objective, %s." % ids["Paint the walls white"], moved)
+
+    def test_a_quote_heard_on_the_other_computer_counts_here(self):
+        self.laptop.add("Use oak for the cabinets")
+        self.move(self.laptop, self.cloud)
+        self.gate(self.cloud, ["Continue."])
+        self.gate(self.laptop, [GOAL + " Use oak for the cabinets"])
+        self.laptop.add("Paint the walls white")
+        self.assertIn("messages: I2.", self.move(self.laptop, self.cloud).stdout)
+        fifth = Computer(self.folder, "fifth")
+        self.assertIn("messages: I2.", self.move(self.cloud, fifth).stdout)
+
+    def test_claiming_a_quote_was_heard_breaks_the_capsule(self):
+        self.laptop.add("Use oak for the cabinets")
+        lines = self.laptop.run("carry").stdout.split("\n")
+        capsule = json.loads(lines[1])
+        self.assertEqual(capsule["heard"], {})
+        capsule["heard"] = {"I1": "full"}
+        lines[1] = json.dumps(capsule)
+        self.assertIn("CAPSULE_CHANGED", self.cloud.run("resume", stdin="\n".join(lines)).stdout)
+
     def test_shared_copies_never_follow_a_link_or_remove_other_files(self):
         outside = os.path.join(self.folder, "outside")
         os.makedirs(outside)

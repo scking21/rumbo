@@ -37,7 +37,7 @@ A capsule holds the user's exact words. Keep it in a session's brief or a reply 
 
 ## Without hooks
 
-`finish` reads the reply on stdin and exits 1 while it leaves out a conflict or an assumed value, the check the Stop hook makes. It cannot read the transcript, so it does not verify quotes. Quotes that no hook has verified are listed as `NOT_HEARD` when the record comes back.
+`finish` reads the reply on stdin and exits 1 while it leaves out a conflict or an assumed value, the check the Stop hook makes. It cannot read the transcript, so it does not verify quotes. Quotes that no hook has verified are listed as `NOT_HEARD` wherever the record goes next. A decision that was only a draft on this computer and was promoted on one without hooks is held here until the user's words confirm it.
 
 ## What is documented and what is not
 

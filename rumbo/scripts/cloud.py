@@ -105,49 +105,70 @@ def _base(record_path, ours, theirs, seen, R):
     return None
 
 
-def _source(record, path):
-    return record["objective"] if path == "objective.quote" else record["items"][int(path[6:path.index("]")])]
+def _quoted(record, R):
+    """(ledger keys (full, core), row) of the objective and of every item."""
+    for path, _quote in R._quote_paths(record):
+        row = record["objective"] if path == "objective.quote" else record["items"][int(path[6:path.index("]")])]
+        yield R._fingerprints(record, path), row
 
 
 def _words(row):
     return row.get("quote"), row.get("text"), row.get("scope")
 
 
-def _standing(record_path, record, R):
-    """For each quote's words: its status and the (full, core) ledger entries it has here."""
+def _found(entry):
+    return entry is not None and entry.get("session") != REPORTED
+
+
+def _heard(record_path, record, R):
+    """{item id, or "objective": "full" or "core"} for the quotes a Stop gate, here or on an earlier
+    computer, found in the user's messages: with the status they have now, or only the words."""
     ledger = R._read_ledger(record_path) or {}
-    return {_words(row): (row.get("status"), [ledger.get(key) for key in R._fingerprints(record, path)])
-            for path, _quote in R._quote_paths(record) for row in [_source(record, path)]}
+    heard = {}
+    for (full, core), row in _quoted(record, R):
+        if _found(ledger.get(full)) or _found(ledger.get(core)):
+            heard[row.get("id", "objective")] = "full" if _found(ledger.get(full)) else "core"
+    return heard
 
 
-def _unheard(record_path, record, R):
-    """Ids of the items whose quote no Stop gate, here or on an earlier computer, found in the user's messages."""
-    standing = _standing(record_path, record, R)
-    return [row["id"] for row in record.get("items") or []
-            if all(entry is None or entry.get("session") == REPORTED for entry in standing[_words(row)][1])]
+def _unheard(record, heard):
+    """The ids of record whose quote was not heard as the Stop gate needs it: a decision in force
+    with its status, anything else by its words."""
+    dropping = {check.get("dropped_by") for check in record.get("checks") or []} - {None}
+    unheard = [] if "objective" in heard else ["objective"]
+    for row in record.get("items") or []:
+        in_force = row["status"] in ("commitment", "authorized") or (row["status"] == "rejected" and row["id"] in dropping)
+        if heard.get(row["id"]) not in (("full",) if in_force else ("full", "core")):
+            unheard.append(row["id"])
+    return unheard
 
 
-def _carry_ledger(record_path, record, before, received, unheard, R):
+def _standing(record_path, record, R):
+    """For each quote's words here: its status and its (full, core) ledger entries."""
+    ledger = R._read_ledger(record_path) or {}
+    return {_words(row): (row.get("status"), [ledger.get(key) for key in keys]) for keys, row in _quoted(record, R)}
+
+
+def _carry_ledger(record_path, record, before, received, heard, R):
     """Enter the quotes that arrived with a capsule, so the Stop gate here does not look for them in a
-    transcript that never held them. Quotes already here keep the standing they had: a promotion made
-    on the other computer still needs the user's words."""
+    transcript that never held them. A quote known here that no hook heard, or its promotion on the
+    other computer, gets no entry: it still needs the user's words."""
     ledger = R._read_ledger(record_path)
     if ledger is None:
         return
     today = datetime.date.today().isoformat()
-    arrived = {_words(row): {"session": REPORTED if row.get("id") in unheard else HEARD_THERE, "seen": today}
-               for row in [received["objective"]] + (received.get("items") or [])}
-    for path, _quote in R._quote_paths(record):
-        row = _source(record, path)
-        words = _words(row)
-        if words in before:
-            status, (full, core) = before[words]
-            entries = (full if status == row.get("status") else None, core)
-        else:
-            entries = (arrived.get(words),) * 2
-        for key, entry in zip(R._fingerprints(record, path), entries):
+    arrived = {}
+    for row in [received["objective"]] + (received.get("items") or []):
+        level = heard.get(row.get("id", "objective"))
+        arrived[_words(row)] = (row.get("status"), [{"session": HEARD_THERE if found else REPORTED, "seen": today}
+                                                    for found in (level == "full", level is not None)])
+    for keys, row in _quoted(record, R):
+        sides = [side[_words(row)] for side in (before, arrived) if _words(row) in side]
+        for at, key in enumerate(keys):
+            entries = [None if at == 0 and status != row.get("status") else found[at] for status, found in sides]
+            entry = next(filter(_found, entries), entries[0] if entries else None)
             if entry:
-                ledger.setdefault(key, entry)
+                ledger[key] = entry
     R._write_ledger(record_path, ledger)
 
 
@@ -157,8 +178,8 @@ def _count(number, noun):
 
 def cmd_carry(args, R):
     record, _digest = _read(args.record, R)
-    capsule = {"rumbo_capsule": 1, "sha256": join.digest(record), "seen": _shared(args.record),
-               "unheard": _unheard(args.record, record, R), "record": record}
+    body = {"seen": _shared(args.record), "heard": _heard(args.record, record, R), "record": record}
+    capsule = dict({"rumbo_capsule": 1, "sha256": join.digest(body)}, **body)
     _keep_shared(args.record, record)
     print("%s\n%s\n%s" % (BEGIN, capture._dump_preserving(capsule, indent=None).rstrip("\n"), END))
     print("rumbo: this holds the user's exact words. Put it only in the next session's own brief or in the reply "
@@ -171,23 +192,23 @@ def _read_capsule(text, R):
     text = text.split(END, 1)[0]
     try:
         capsule = _parse(text[text.index("{"):text.rindex("}") + 1], R)
-        record, seen = capsule["record"], capsule["seen"]
-        unheard = capsule["unheard"]
-        if capsule["rumbo_capsule"] != 1 or not all(isinstance(value, list) for value in (seen, unheard)):
+        body = {field: capsule[field] for field in ("seen", "heard", "record")}
+        if capsule["rumbo_capsule"] != 1 or not isinstance(body["seen"], list) or not isinstance(body["heard"], dict):
             raise ValueError
     except (ValueError, KeyError, TypeError):
         raise Refused(1, "CAPSULE_UNREADABLE: pass every line that record.py carry printed, unchanged")
-    if join.digest(record) != capsule["sha256"]:
+    if join.digest(body) != capsule["sha256"]:
         raise Refused(1, "CAPSULE_CHANGED: its words no longer match its SHA-256; ask for a fresh copy of the capsule")
+    record = body["record"]
     faults = R.validate_record(R._decode_record(capture._dump_preserving(record).encode("utf-8")))
     if faults:
         raise Refused(1, "\n".join(["CAPSULE_INVALID: the record inside does not validate"] + faults[:5]))
-    return record, [digest for digest in seen if isinstance(digest, str)], unheard
+    return record, [digest for digest in body["seen"] if isinstance(digest, str)], body["heard"]
 
 
 def cmd_resume(args, R):
     _shared_dir(args.record)
-    theirs, seen, unheard = _read_capsule(sys.stdin.read(CAPSULE_LIMIT), R)
+    theirs, seen, heard = _read_capsule(sys.stdin.read(CAPSULE_LIMIT), R)
     notes = {"renamed": [], "review": []}
     if not os.path.lexists(args.record):
         os.makedirs(os.path.dirname(os.path.abspath(args.record)), mode=0o700, exist_ok=True)
@@ -220,13 +241,15 @@ def cmd_resume(args, R):
         print("JOINED: %d added, %d changed" % (len(set(new) - set(old)),
                                                 sum(new[key] != old[key] for key in set(new) & set(old))))
     _keep_shared(args.record, theirs)
-    _carry_ledger(args.record, joined, before, theirs, unheard, R)
+    _carry_ledger(args.record, joined, before, theirs, heard, R)
     for _kind, side, old_id, new_id in notes["renamed"]:
         print("RENAMED: %s from this computer is now %s" % (old_id, new_id) if side == "here"
               else "RENAMED: %s from the other computer is now %s" % (old_id, new_id))
+    now = {old_id: new_id for kind, side, old_id, new_id in notes["renamed"] if (kind, side) == ("items", "there")}
+    unheard = [now.get(name, name) for name in _unheard(theirs, heard)]
     if unheard:
         print("NOT_HEARD: an agent reported these quotes and no hook found them in the user's messages: %s. Before a step "
-              "that is hard to undo, confirm such an approval with the user" % ", ".join(map(str, unheard)))
+              "that is hard to undo, confirm such an approval with the user" % ", ".join(unheard))
     for line in notes["review"]:
         print("REVIEW %s" % line)
     return 1 if notes["review"] else 0
