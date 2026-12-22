@@ -4121,7 +4121,7 @@ def _schedule_engine():
     module = sys.modules.get(ENGINE_NAME + ".schedule")
     if module is not None:
         return module
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
     try:
         import importlib.machinery
         import importlib.util

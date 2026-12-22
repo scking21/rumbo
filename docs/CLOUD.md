@@ -31,7 +31,7 @@ Then ask the agent to run `doctor`. It reports the Python version, whether the s
 - Both replaced the same decision with different ones: both stay, with a `REVIEW` line naming them.
 - Both rewrote the same wording, check, outcome or goal: nothing is written until you pass `--prefer here` or `--prefer there`.
 
-The result is the same whichever computer joins first, and joining twice changes nothing. [The tests](../rumbo/tests/test_join.py) check this on 300 generated pairs.
+The result is the same whichever computer joins first, and joining twice changes nothing. A change follows its decision even when the other computer gave that decision a new id. [The tests](../rumbo/tests/test_join.py) check this on 300 generated pairs, and on 450 generated histories of two and four computers that work at the same time and swap capsules, old ones too, in any order.
 
 A capsule holds the user's exact words. Keep it in a session's brief or a reply to the user, never in a public place.
 

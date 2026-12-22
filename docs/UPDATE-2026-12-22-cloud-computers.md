@@ -12,8 +12,8 @@ After:
 - In a Claude Code cloud session with no record, a `SessionStart` hook says how to bring one over. It prints nothing anywhere else.
 - The Stop gate accepts quotes that arrived in a capsule, since this session's transcript never held them. Quotes added afterwards are still checked, and a quote this computer never verified stays unverified after a round trip.
 
-The join is a three-way merge over rows, using the last copy both computers held. It is symmetric (either computer first gives the same record) and idempotent. It loses no quote, keeps every link pointing at the decision it named, and turns a status disagreement into `uncertain` rather than picking one. The tests check each of these on 300 generated pairs.
+The join is a three-way merge over rows. Its base is the last copy both computers held; when copies crossed there are several, and the base is their own join, found the same way. It is symmetric (either computer first gives the same record) and idempotent. It loses no quote, keeps every link pointing at the decision it named, and turns a status disagreement into `uncertain` rather than picking one. The tests check each of these on 300 generated pairs, and that no change lands on another decision in 450 generated histories of two and four computers.
 
-Limits: the digest catches damage, not a forged capsule. The same words recorded separately on two computers stay two items. A capsule carries the whole record; one with 31 items came to about 8 KB. The local Codex package's engine path is not changed here.
+Limits: the digest catches damage, not a forged capsule. A decision set back to an earlier status while another computer works can come back `uncertain`. The same words recorded separately on two computers become one item when their texts match, and stay two when they do not. A capsule carries the whole record; one with 31 items came to about 8 KB. The local Codex package's engine path is not changed here.
 
 Tests: `rumbo/tests/test_join.py`, `rumbo/tests/test_cloud.py`.

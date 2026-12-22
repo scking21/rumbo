@@ -14,6 +14,7 @@ LINKS = {("items", "replaces"): "items", ("checks", "refs"): "items", ("checks",
          ("checks", "dropped_by"): "items", ("outcomes", "required_checks"): "checks"}
 SOURCE_LINKS = ("source_ref", "target_ref", "policy_ref")
 ABSENT = object()
+HISTORY = 64
 
 
 class Unsettled(Exception):
@@ -30,6 +31,36 @@ def canonical(value):
 
 def digest(value):
     return hashlib.sha256(canonical(value).encode("utf-8", "surrogatepass")).hexdigest()
+
+
+def name(record):
+    """The short name of one exact copy."""
+    return digest(record)[:16]
+
+
+def history(copies):
+    """Names of the given copies, newest first, and of every earlier copy each of them grew from."""
+    return list(dict.fromkeys(list(copies) + [older for _record, seen in copies.values() for older in seen]))[:HISTORY]
+
+
+def common(copies, seen):
+    """The record that two computers last had in common, or None.
+
+    copies is {name: (record, names it grew from)} for the copies kept here, seen the names the other
+    computer's record grew from. Copies sent both ways at once leave several last ones: those are
+    joined on what they had in common in turn.
+    """
+    held = [each for each in dict.fromkeys(seen) if each in copies]
+    last = sorted(each for each in held if not any(
+        each in copies[other][1] and other not in copies[each][1] for other in held if other != each))
+    earlier = {each: copies[each] for each in copies if each not in last}
+    base, grew_from = None, []
+    for each in last:
+        record, seen = copies[each]
+        base = record if base is None else join(base, record, common(earlier, [old for old in seen if old in grew_from]),
+                                                "here")[0]
+        grew_from = grew_from + list(seen)
+    return base
 
 
 def _natural(row_id):
@@ -64,17 +95,57 @@ def _free_id(taken, row_id):
     return "%s%d" % (prefix, max(numbers, default=1) + 1)
 
 
+def _same(kind, one, other):
+    """Whether two rows under different ids are one decision, renamed by an earlier join."""
+    return not _independent(kind, one, other) and one.get("text") == other.get("text")
+
+
+def _pairs(kind, rows, others):
+    """{id in rows: id in others} for the rows that others holds under the same or another id."""
+    pairs = {row_id: row_id for row_id, row in rows.items()
+             if row_id in others and not _independent(kind, row, others[row_id])}
+    left = [other for other in sorted(others, key=_natural) if other not in pairs]
+    for row_id in sorted(set(rows) - set(pairs), key=_natural):
+        found = next((other for other in left if _same(kind, rows[row_id], others[other])), None)
+        if found is not None:
+            pairs[row_id] = found
+            left.remove(found)
+    return pairs
+
+
 def _renames(kind, ours, theirs, base):
-    """New ids for one of each pair of separate rows that took the same id: ({ours}, {theirs})."""
-    renamed = ({}, {})
-    taken = set(ours) | set(theirs)
-    for row_id in sorted(set(ours) & set(theirs) - set(base), key=_natural):
-        here, there = ours[row_id], theirs[row_id]
-        if here != there and _independent(kind, here, there):
-            fresh = _free_id(taken, row_id)
-            taken.add(fresh)
-            renamed[digest(here) < digest(there)][row_id] = fresh
-    return renamed
+    """({old id: new id} for ours, for theirs, for base) that give every decision one id and no two
+    decisions the same one. A decision that an earlier join renamed takes its newest id, unless
+    another holds it."""
+    copies = ours, theirs, base
+    known = [_pairs(kind, base, rows) for rows in (ours, theirs)]
+    for pairs, rows in zip(known, copies):
+        edited = [row_id for row_id in base if row_id in rows and row_id not in pairs and row_id not in pairs.values()]
+        pairs.update(zip(edited, edited))
+    decisions = [(known[0].get(row_id), known[1].get(row_id), row_id) for row_id in base]
+    added = [{row_id: row for row_id, row in rows.items() if row_id not in pairs.values()}
+             for rows, pairs in zip(copies, known)]
+    both = _pairs(kind, *added)
+    decisions += [(here, there, None) for here, there in both.items()]
+    decisions += [(row_id, None, None) for row_id in added[0] if row_id not in both]
+    decisions += [(None, row_id, None) for row_id in added[1] if row_id not in both.values()]
+
+    def precedence(ids):
+        held = [row_id for row_id in ids if row_id is not None]
+        return (len(set(held)) > 1, -len(held),
+                min(digest(rows[row_id]) for rows, row_id in zip(copies, ids) if row_id is not None))
+
+    names, used, taken = ({}, {}, {}), set(), set(ours) | set(theirs) | set(base)
+    for ids in sorted(decisions, key=precedence):
+        name = max([row_id for row_id in ids[:2] if row_id is not None] or [ids[2]], key=_natural)
+        if name in used:
+            name = _free_id(taken, name)
+        used.add(name)
+        taken.add(name)
+        for side, row_id in zip(names, ids):
+            if row_id not in (None, name):
+                side[row_id] = name
+    return names
 
 
 def _relabel(record, maps):
@@ -161,11 +232,12 @@ def join(ours, theirs, base=None, prefer=None):
     prefer ("here" or "there") settles what no rule can; without it, Unsettled is raised.
     """
     base = base or {}
-    maps = ({}, {})
+    maps = ({}, {}, {})
     for kind in ROWS:
         for side, renamed in enumerate(_renames(kind, _by_id(ours, kind), _by_id(theirs, kind), _by_id(base, kind))):
             maps[side][kind] = renamed
-    ours, theirs = _relabel(ours, maps[0]), _relabel(theirs, maps[1])
+    here_ids, there_ids = ({kind: _by_id(rec, kind) for kind in ROWS} for rec in (ours, theirs))
+    ours, theirs, base = (_relabel(rec, names) for rec, names in zip((ours, theirs, base), maps))
     review, unsettled = [], []
 
     def settle(name, here, there):
@@ -200,6 +272,7 @@ def join(ours, theirs, base=None, prefer=None):
     for ref, rivals in _rivals(_by_id(ours, "items"), _by_id(theirs, "items"), _by_id(base, "items")):
         review.append("%s: replaced by %s, decided on different computers; ask the user which stands"
                       % (ref, " and ".join(rivals)))
+    held = {"here": here_ids, "there": there_ids}
     renamed = [(kind, side, old, new) for side, renames in zip(("here", "there"), maps)
-               for kind in ROWS for old, new in renames[kind].items()]
+               for kind in ROWS for old, new in renames[kind].items() if old in held[side][kind]]
     return joined, {"renamed": renamed, "review": review}

@@ -264,12 +264,55 @@ class CloudTests(unittest.TestCase):
         fifth = Computer(self.folder, "fifth")
         self.assertIn("messages: I2.", self.move(self.cloud, fifth).stdout)
 
+    def test_verification_arrives_even_when_the_record_does_not_change(self):
+        self.laptop.add("Use oak for the cabinets", "draft")
+        self.gate(self.laptop, [GOAL + " Use oak for the cabinets"])
+        self.move(self.laptop, self.cloud)
+        self.cloud.edit(lambda rec: rec["items"][0].update(status="commitment"))
+        self.move(self.cloud, self.laptop)
+        self.assertEqual(self.gate(self.cloud, ["Yes, use oak.  Use oak for the cabinets"]).stdout, "")
+        moved = self.move(self.cloud, self.laptop).stdout
+        self.assertIn("UP_TO_DATE", moved)
+        self.assertNotIn("I1", moved)
+        self.assertEqual(self.gate(self.laptop, ["Continue.", "Go on."]).stdout, "")
+
+    def test_an_item_called_objective_does_not_speak_for_the_objective(self):
+        self.laptop.edit(lambda rec: rec["items"].append(
+            {"id": "objective", "text": "Oak", "quote": "Use oak for the cabinets", "status": "draft"}))
+        self.gate(self.laptop, ["Use oak for the cabinets"])
+        self.assertIn("messages: objective.", self.move(self.laptop, self.cloud).stdout)
+
+    def test_a_change_follows_its_decision_through_a_rename(self):
+        self.laptop.add("Use oak for the cabinets")
+        self.cloud.run("init", "--objective", "Plan the kitchen", "--quote", "-", stdin=GOAL)
+        self.cloud.add("Paint the walls white")
+        self.move(self.laptop, self.cloud)
+        self.laptop.edit(lambda rec: rec["items"][0].update(status="done"))
+        self.move(self.cloud, self.laptop)
+        expected = {"Use oak for the cabinets": "done", "Paint the walls white": "commitment"}
+        self.assertEqual({row["text"]: row["status"] for row in self.laptop.load()["items"]}, expected)
+        self.move(self.laptop, self.cloud)
+        self.assertEqual({row["text"]: row["status"] for row in self.cloud.load()["items"]}, expected)
+
+    def test_an_older_capsule_changes_nothing(self):
+        self.laptop.add("Use oak for the cabinets", "draft")
+        old = self.laptop.run("carry").stdout
+        self.laptop.edit(lambda rec: rec["items"][0].update(status="commitment"))
+        self.move(self.laptop, self.cloud)
+        self.assertIn("UP_TO_DATE", self.cloud.run("resume", stdin=old).stdout)
+        self.assertEqual(self.cloud.load()["items"][0]["status"], "commitment")
+
+    def test_the_repository_skill_computes_a_schedule(self):
+        doctor = subprocess.run([sys.executable, os.path.join(REPO, ".agents", "skills", "rumbo", "scripts", "record.py"),
+                                 "doctor"], cwd=self.folder, env=self.laptop.env, capture_output=True, text=True, timeout=30)
+        self.assertIn("schedule engine: ok", doctor.stdout)
+
     def test_claiming_a_quote_was_heard_breaks_the_capsule(self):
         self.laptop.add("Use oak for the cabinets")
         lines = self.laptop.run("carry").stdout.split("\n")
         capsule = json.loads(lines[1])
-        self.assertEqual(capsule["heard"], {})
-        capsule["heard"] = {"I1": "full"}
+        self.assertEqual(capsule["heard"], {"objective": None, "items": {"I1": None}})
+        capsule["heard"]["items"]["I1"] = "full"
         lines[1] = json.dumps(capsule)
         self.assertIn("CAPSULE_CHANGED", self.cloud.run("resume", stdin="\n".join(lines)).stdout)
 
@@ -287,12 +330,12 @@ class CloudTests(unittest.TestCase):
         os.makedirs(shared)
         with open(os.path.join(shared, "notes.json"), "w") as handle:
             handle.write("mine")
-        for number in range(10):
+        for number in range(18):
             self.laptop.add("Decision %d" % number)
             self.assertEqual(self.laptop.run("carry").returncode, 0)
         kept = os.listdir(shared)
         self.assertIn("notes.json", kept)
-        self.assertEqual(len(kept), 9)
+        self.assertEqual(len(kept), 17)
 
     def test_the_cloud_start_hook_speaks_only_on_an_empty_cloud_computer(self):
         def start(computer, **env):

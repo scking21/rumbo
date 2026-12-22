@@ -91,6 +91,91 @@ class JoinLaws(unittest.TestCase):
                 self.assertEqual(named(join.join(ours, theirs, base)[0]), named(ours) | named(theirs))
 
 
+class Computer:
+    """A record and the copies it sent or received, as cloud.py keeps them."""
+
+    def __init__(self, name):
+        self.name, self.rec, self.copies = name, record(), {}
+
+    def keep(self, rec, seen):
+        self.copies.pop(join.name(rec), None)
+        self.copies = dict([(join.name(rec), (copy.deepcopy(rec), seen))] + list(self.copies.items())[:15])
+
+    def carry(self):
+        self.keep(self.rec, join.history(self.copies))
+        return copy.deepcopy(self.rec), join.history(self.copies)
+
+    def resume(self, theirs, seen):
+        self.carry()
+        if join.name(theirs) not in join.history(self.copies):
+            self.rec, _notes = join.join(self.rec, theirs, join.common(self.copies, seen))
+            self.keep(theirs, seen)
+
+
+class JoinHistories(unittest.TestCase):
+    """Computers that work at the same time and swap capsules, old ones too, in any order. Only the computer
+    that made a decision changes its status, so what each copy may say about it is known."""
+
+    def play(self, rng, names, steps):
+        computers = [Computer(name) for name in names]
+        said, sent = {}, []
+        for step in range(steps):
+            here, move = rng.choice(computers), rng.random()
+            mine = [row for row in here.rec["items"] if row["quote"].startswith(here.name)]
+            if move < 0.35:
+                taken = {row["id"] for row in here.rec["items"]}
+                quote = "%s words %d" % (here.name, step)
+                here.rec["items"].append(item(join._free_id(taken, "I0"), quote, "draft"))
+                here.rec["checks"].append(check(join._free_id({row["id"] for row in here.rec["checks"]}, "C0"),
+                                                "about " + quote, refs=[here.rec["items"][-1]["id"]]))
+                said[quote] = ["draft"]
+            elif move < 0.6 and mine:
+                row = rng.choice(mine)
+                row["status"] = rng.choice([status for status in ("draft", "commitment", "done") if status != row["status"]])
+                said[row["quote"]].append(row["status"])
+            elif move < 0.8:
+                sent.append((here, here.carry()))
+            elif sent:
+                sender, capsule = rng.choice(sent)
+                if sender is not here:
+                    here.resume(*copy.deepcopy(capsule))
+            yield computers, said
+
+    def assert_sound(self, computers, said):
+        for computer in computers:
+            self.assertEqual(R.validate_record(computer.rec), [])
+            quotes = {row["id"]: row["quote"] for row in computer.rec["items"]}
+            self.assertEqual(len(set(quotes.values())), len(quotes))
+            for row in computer.rec["items"]:
+                self.assertIn(row["status"], said[row["quote"]] + ["uncertain"])
+            for row in computer.rec["checks"]:
+                self.assertEqual(row["label"], "about " + quotes[row["refs"][0]])
+
+    def test_two_computers_end_with_each_decision_as_its_maker_left_it(self):
+        for seed in range(300):
+            with self.subTest(seed=seed):
+                for computers, said in self.play(random.Random(seed), ("laptop", "cloud"), 25):
+                    self.assert_sound(computers, said)
+                laptop, cloud = computers
+                cloud.resume(*laptop.carry())
+                laptop.resume(*cloud.carry())
+                self.assert_sound(computers, said)
+                self.assertEqual(words(laptop.rec), set(said))
+                for row in laptop.rec["items"]:
+                    statuses = said[row["quote"]]
+                    if row["status"] == "uncertain":
+                        self.assertLess(len(set(statuses)), len(statuses), "never set back, so never in doubt")
+                    else:
+                        self.assertEqual(row["status"], statuses[-1])
+                self.assertEqual(join.digest(laptop.rec), join.digest(cloud.rec))
+
+    def test_no_change_reaches_another_decision_among_four_computers(self):
+        for seed in range(150):
+            with self.subTest(seed=seed):
+                for computers, said in self.play(random.Random(seed), ("laptop", "cloud", "dot", "duet"), 40):
+                    self.assert_sound(computers, said)
+
+
 class JoinRules(unittest.TestCase):
     base = record(item("I1", "book the hall"), item("I2", "invite forty people", "draft"))
 
@@ -99,6 +184,17 @@ class JoinRules(unittest.TestCase):
         for row in rec["items"]:
             row.update(by_id.get(row["id"], {}))
         return rec
+
+    def test_a_change_follows_its_decision_after_the_other_computer_renamed_it(self):
+        laptop, cloud = record(item("I1", "use oak")), record(item("I1", "use pine"))
+        merged, notes = join.join(cloud, laptop)
+        self.assertEqual(len(notes["renamed"]), 1)
+        done = record(item("I1", "use oak", "done"))
+        joined, _ = join.join(done, merged, laptop)
+        self.assertEqual({row["quote"]: row["status"] for row in joined["items"]},
+                         {"use oak": "done", "use pine": "commitment"})
+        self.assertEqual({row["quote"]: row["id"] for row in joined["items"]},
+                         {row["quote"]: row["id"] for row in merged["items"]})
 
     def test_one_sided_change_wins_with_a_shared_copy(self):
         done = self.changed(I1={"status": "done"})
