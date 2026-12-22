@@ -5,8 +5,8 @@ and several of them never run a plugin's hooks. carry prints the whole record as
 next computer's brief, resume joins such a text into the record here, and finish does by hand
 what the Stop hook does.
 
-.rumbo/shared/ keeps the last copies this computer sent or received. The last ones both sides
-hold are the base that tells join.py which side changed a row.
+.rumbo/shared.json keeps the record as it was when a capsule last left or arrived here, with the
+history join.py needs. What differs from it now was changed on this computer since.
 """
 import datetime
 import hashlib
@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 import capture
@@ -22,13 +23,13 @@ import join
 
 BEGIN = "--- rumbo capsule: a decision record from another computer; read it with record.py resume ---"
 END = "--- end rumbo capsule ---"
-SHARED_KEPT = 16
-SHARED_NAME = re.compile(r"[0-9a-f]{16}\.json")
 CAPSULE_LIMIT = 8 * 1024 * 1024
-# How verified-quotes.json marks a quote that arrived in a capsule: checked against the user's
-# messages on the other computer, or only reported by an agent there.
-HEARD_THERE, REPORTED = "capsule", "capsule, not heard"
-CHOICES = "both computers changed these: %s; run it again with --prefer here or --prefer there"
+# How verified-quotes.json marks a quote that a hook on another computer found in the user's messages.
+HEARD_THERE = "capsule"
+OBJECTIVE = ""  # stands for the objective among item ids, which are never empty
+# The receipts each level of "heard" stands for, first the one that shows it. core: the quote's words; full: those
+# words with the item's present status; whole: those words as a whole message, which a source_check needs.
+LEVELS = {None: (), "core": ("core",), "full": ("full", "core"), "whole": ("whole:full", "whole:core", "full", "core")}
 START_NOTE = """rumbo: this computer has no decision record yet. If the task's brief holds a rumbo capsule, save it here first:
 python3 "%s" resume --record "%s" <<'CAPSULE'
 (the capsule's lines)
@@ -58,117 +59,95 @@ def _read(record_path, R):
     return _parse(raw.decode("utf-8"), R), hashlib.sha256(raw).hexdigest()
 
 
-def _shared_dir(record_path):
-    folder = os.path.join(os.path.dirname(os.path.abspath(record_path)), "shared")
-    if os.path.islink(folder):
-        raise Refused(2, "SHARED_IS_A_LINK: %s must be a plain folder; remove the link" % folder)
-    return folder
+def _say(line):
+    """Print one line, whatever characters the record's ids hold."""
+    print("".join(char if char.isprintable() else json.dumps(char)[1:-1] for char in line))
 
 
-def _shared(record_path, R):
-    """{name: (record, names it grew from)} for the copies this computer sent or received, newest first."""
-    found = []
+def _shared_path(record_path):
+    return os.path.join(os.path.dirname(os.path.abspath(record_path)), "shared.json")
+
+
+def _history(record_path, record, R):
+    """The history of the record here, with one edit for what changed since the last capsule."""
     try:
-        with os.scandir(_shared_dir(record_path)) as entries:
-            for entry in entries:
-                if SHARED_NAME.fullmatch(entry.name) and entry.is_file(follow_symlinks=False):
-                    found.append((entry.stat(follow_symlinks=False).st_mtime_ns, entry.name[:-5], entry.path))
+        with open(_shared_path(record_path), encoding="utf-8") as handle:
+            kept = _parse(handle.read(), R)
+        return join.grown(record, kept["record"], join.decode(kept["history"], kept["record"]))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return join.grown(record)
+
+
+def _keep_shared(record_path, record, history):
+    path = _shared_path(record_path)
+    fd, temp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".shared-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(capture._dump_preserving({"history": join.encode(history, record), "record": record}, indent=None))
+        os.replace(temp, path)
     except OSError:
-        return {}
-    copies = {}
-    for _when, name, path in sorted(found, reverse=True):
-        try:
-            with open(path, encoding="utf-8") as handle:
-                kept = _parse(handle.read(), R)
-            if join.name(kept["record"]) == name:
-                copies[name] = kept["record"], kept["seen"]
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
-    return copies
+        os.unlink(temp)
+        raise
 
 
-def _keep_shared(record_path, record, seen):
-    folder = _shared_dir(record_path)
-    os.makedirs(folder, mode=0o700, exist_ok=True)
-    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
-    path = os.path.join(folder, join.name(record) + ".json")
-    with os.fdopen(os.open(path, flags, 0o600), "w", encoding="utf-8") as handle:
-        handle.write(capture._dump_preserving({"seen": seen, "record": record}))
-    kept = sorted((entry.stat(follow_symlinks=False).st_mtime_ns, entry.path) for entry in os.scandir(folder)
-                  if SHARED_NAME.fullmatch(entry.name) and entry.is_file(follow_symlinks=False))
-    for _when, old in kept[:-SHARED_KEPT]:
-        os.unlink(old)
-
-
-def _quoted(record, R):
-    """(ledger keys (full, core), row, item id or None for the objective) of every quote."""
+def _quotes(record, R):
+    """{item id, or OBJECTIVE: (its row, {receipt: ledger key})} of every quote."""
+    quotes = {}
     for path, _quote in R._quote_paths(record):
         item = None if path == "objective.quote" else record["items"][int(path[6:path.index("]")])]
-        yield R._fingerprints(record, path), item or record["objective"], item and item["id"]
+        full, core = R._fingerprints(record, path)
+        quotes[item["id"] if item else OBJECTIVE] = item or record["objective"], {
+            "full": full, "core": core, "whole:full": "whole:" + full, "whole:core": "whole:" + core}
+    return quotes
 
 
-def _words(row):
-    return row.get("quote"), row.get("text"), row.get("scope")
-
-
-def _found(entry):
-    return entry is not None and entry.get("session") != REPORTED
-
-
-def _heard(record_path, record, R):
-    """{"objective": level, "items": {id: level}} for the quotes a Stop gate, here or on an earlier computer,
-    found in the user's messages: "full" with the status they have now, "core" for only the words, else None."""
-    ledger = R._read_ledger(record_path) or {}
-    heard = {"objective": None, "items": {}}
-    for (full, core), _row, item_id in _quoted(record, R):
-        level = "full" if _found(ledger.get(full)) else "core" if _found(ledger.get(core)) else None
-        if item_id is None:
-            heard["objective"] = level
-        else:
-            heard["items"][item_id] = level
+def _heard(ledger, record, R):
+    """{item id, or OBJECTIVE: level} for what a Stop gate, here or on an earlier computer, found in the user's
+    messages."""
+    heard = {}
+    for item_id, (_row, keys) in _quotes(record, R).items():
+        heard[item_id] = next((level for level in ("whole", "full", "core")
+                               if R._found_in_messages(ledger.get(keys[LEVELS[level][0]]))), None)
     return heard
 
 
-def _unheard(record, heard, joined):
-    """Names, with their ids in joined, of the quotes of record not heard as the Stop gate needs them:
-    a decision in force with its status, anything else by its words."""
-    now = {_words(row): row["id"] for row in joined.get("items") or []}
-    dropping = {check.get("dropped_by") for check in record.get("checks") or []} - {None}
-    unheard = [] if heard["objective"] else ["objective"]
-    for row in record.get("items") or []:
-        in_force = row["status"] in ("commitment", "authorized") or (row["status"] == "rejected" and row["id"] in dropping)
-        if heard["items"].get(row["id"]) not in (("full",) if in_force else ("full", "core")):
-            unheard.append(now.get(_words(row), row["id"]))
-    return unheard
+def _receive(ledger, joined, notes, ours, theirs, heard, R):
+    """Enter in ledger the quotes that a capsule brought, so the Stop gate here does not look for them in a
+    transcript that never held them, and return the names of those no hook found in the user's messages.
 
-
-def _standing(record_path, record, R):
-    """For each quote's words here: its status and its (full, core) ledger entries."""
-    ledger = R._read_ledger(record_path) or {}
-    return {_words(row): (row.get("status"), [ledger.get(key) for key in keys]) for keys, row, _id in _quoted(record, R)}
-
-
-def _carry_ledger(record_path, record, before, received, heard, R):
-    """Enter the quotes that arrived with a capsule, so the Stop gate here does not look for them in a
-    transcript that never held them. A quote known here that no hook heard, or its promotion on the
-    other computer, gets no entry: it still needs the user's words."""
-    ledger = R._read_ledger(record_path)
-    if ledger is None:
-        return
+    An item new to this computer is entered as reported. One known here whose words or status changed
+    elsewhere is not, unless a hook there heard it: it still needs the user's words."""
     today = datetime.date.today().isoformat()
-    arrived = {}
-    for _keys, row, item_id in _quoted(received, R):
-        level = heard["items"].get(item_id) if item_id is not None else heard["objective"]
-        arrived[_words(row)] = (row.get("status"), [{"session": HEARD_THERE if found else REPORTED, "seen": today}
-                                                    for found in (level == "full", level is not None)])
-    for keys, row, _id in _quoted(record, R):
-        sides = [side[_words(row)] for side in (before, arrived) if _words(row) in side]
-        for at, key in enumerate(keys):
-            entries = [None if at == 0 and status != row.get("status") else found[at] for status, found in sides]
-            entry = next(filter(_found, entries), entries[0] if entries else None)
+    here, there = _quotes(ours, R) if ours else {}, _quotes(theirs, R)
+    outcomes = {(side, old_id): new_id for kind, side, old_id, new_id in notes["renamed"] if kind == "outcomes"}
+    source_checked = {spec[key] for outcome in joined.get("outcomes") or [] if outcome["status"] == "verified"
+                      for spec in [outcome.get("source_check") or {}] for key in join.SOURCE_LINKS if key in spec}
+    dropping = {check.get("dropped_by") for check in joined.get("checks") or []}
+    unheard = []
+    for item_id, (row, keys) in _quotes(joined, R).items():
+        our_id, their_id = notes["came"].get(item_id, (OBJECTIVE, OBJECTIVE))
+        sides = []
+        if our_id in here:
+            our_row, our_keys = here[our_id]
+            sides.append(("here", our_row, {receipt: ledger.get(key) for receipt, key in our_keys.items()}))
+        if their_id is not None:
+            entries = {receipt: {"session": HEARD_THERE, "seen": today} for receipt in LEVELS[heard.get(their_id)]}
+            if not sides:
+                entries = dict(dict.fromkeys(LEVELS["full"], {"session": R.REPORTED, "seen": today}), **entries)
+            sides.append(("there", there[their_id][0], entries))
+        for receipt, key in keys.items():
+            held = [entries.get(receipt) for side, was, entries in sides
+                    if (was.get("quote"), was.get("text")) == (row.get("quote"), row.get("text"))
+                    and outcomes.get((side, was.get("scope")), was.get("scope")) == row.get("scope")
+                    and ("full" not in receipt or was.get("status") == row.get("status"))]
+            entry = next(filter(R._found_in_messages, held), next(filter(None, held), None))
             if entry:
                 ledger[key] = entry
-    R._write_ledger(record_path, ledger)
+        in_force = row.get("status") in ("commitment", "authorized") or row.get("status") == "rejected" and item_id in dropping
+        needed = ("whole:" if item_id in source_checked else "") + ("full" if in_force else "core")
+        if their_id is not None and not R._found_in_messages(ledger.get(keys[needed])):
+            unheard.append(item_id or "objective")
+    return unheard
 
 
 def _count(number, noun):
@@ -177,91 +156,99 @@ def _count(number, noun):
 
 def cmd_carry(args, R):
     record, _digest = _read(args.record, R)
-    seen = join.history(_shared(args.record, R))
-    body = {"seen": seen, "heard": _heard(args.record, record, R), "record": record}
-    capsule = dict({"rumbo_capsule": 1, "sha256": join.digest(body)}, **body)
-    _keep_shared(args.record, record, seen)
-    print("%s\n%s\n%s" % (BEGIN, capture._dump_preserving(capsule, indent=None).rstrip("\n"), END))
+    history = _history(args.record, record, R)
+    body = {"history": join.encode(history, record), "heard": _heard(R._read_ledger(args.record) or {}, record, R),
+            "record": record}
+    capsule = capture._dump_preserving(dict({"rumbo_capsule": 1, "sha256": join.digest(body)}, **body), indent=None)
+    if len(capsule) > CAPSULE_LIMIT:
+        raise Refused(1, "CAPSULE_TOO_LARGE: resume reads at most %d characters; hand over the record file itself"
+                      % CAPSULE_LIMIT)
+    _keep_shared(args.record, record, history)
+    print("%s\n%s%s" % (BEGIN, capsule, END))
     print("rumbo: this holds the user's exact words. Put it only in the next session's own brief or in the reply "
           "to the user, never in a public place such as a pull request.", file=sys.stderr)
     return 0
 
 
 def _read_capsule(text, R):
-    text = text[text.rfind(BEGIN) + len(BEGIN):] if BEGIN in text else text
-    text = text.split(END, 1)[0]
+    """(record, its history, what was heard) from the last capsule in text."""
+    starts = [match.end() for match in re.finditer("^[ \t>]*" + re.escape(BEGIN), text, re.MULTILINE)]
     try:
-        capsule = _parse(text[text.index("{"):text.rindex("}") + 1], R)
-        body = {field: capsule[field] for field in ("seen", "heard", "record")}
-        levels = [body["heard"]["objective"], *body["heard"]["items"].values()]
-        if capsule["rumbo_capsule"] != 1 or not isinstance(body["seen"], list) or set(levels) - {"full", "core", None}:
+        start = text.index("{", starts[-1] if starts else 0)
+        _value, end = json.JSONDecoder().raw_decode(text, start)
+        capsule = _parse(text[start:end], R)
+        body = {field: capsule[field] for field in ("history", "heard", "record")}
+        if capsule["rumbo_capsule"] != 1 or not set(body["heard"].values()) <= set(LEVELS):
             raise ValueError
-    except (ValueError, KeyError, TypeError, AttributeError):
+        told = capsule["sha256"]
+        raw = capture._dump_preserving(body["record"]).encode("utf-8")
+    except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
         raise Refused(1, "CAPSULE_UNREADABLE: pass every line that record.py carry printed, unchanged")
-    if join.digest(body) != capsule["sha256"]:
+    if join.digest(body) != told:
         raise Refused(1, "CAPSULE_CHANGED: its words no longer match its SHA-256; ask for a fresh copy of the capsule")
-    record = body["record"]
-    faults = R.validate_record(R._decode_record(capture._dump_preserving(record).encode("utf-8")))
+    faults = R.validate_record(R._decode_record(raw))
     if faults:
         raise Refused(1, "\n".join(["CAPSULE_INVALID: the record inside does not validate"] + faults[:5]))
-    return record, [name for name in body["seen"] if isinstance(name, str)], body["heard"]
+    try:
+        return body["record"], join.decode(body["history"], body["record"]), body["heard"]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise Refused(1, "CAPSULE_INVALID: the history inside does not fit its record")
 
 
-def _write_joined(record_path, ours, joined, file_digest, R):
-    text = capture._dump_preserving(joined)
-    faults = R.validate_record(R._decode_record(text.encode("utf-8")))
-    if faults:
-        raise Refused(1, "\n".join(["JOIN_INVALID: nothing was written; joined, the two records break a rule"]
-                                   + faults[:5]))
-    problem = capture.replace_record(record_path, file_digest, text, R)
-    if problem:
-        raise Refused(*problem)
-    old = {row["id"]: row for kind in join.ROWS for row in ours.get(kind) or []}
-    new = {row["id"]: row for kind in join.ROWS for row in joined.get(kind) or []}
-    print("JOINED: %d added, %d changed" % (len(set(new) - set(old)),
-                                            sum(new[key] != old[key] for key in set(new) & set(old))))
+def _joined(ours, our_history, theirs, their_history, prefer, R):
+    """(joined record, history, notes, its text), or Refused with nothing written."""
+    other = {"here": "there", "there": "here"}.get(prefer)
+    for whole in (False, True) if prefer else (False,):
+        try:
+            joined, history, notes = join.join(ours, our_history, theirs, their_history, prefer, whole)
+        except join.Unsettled as error:
+            raise Refused(1, "JOIN_UNSETTLED: both computers changed these: %s; run it again with --prefer here or "
+                             "--prefer there" % ", ".join(error.lines))
+        text = capture._dump_preserving(joined)
+        faults = R.validate_record(R._decode_record(text.encode("utf-8")))
+        if not faults:
+            return joined, history, notes, text
+    raise Refused(1, "\n".join(
+        ["JOIN_INVALID: nothing was written; joined, the two records break a rule. Run it again with --prefer %s"
+         % (other or "here or --prefer there")] + faults[:5]))
 
 
 def cmd_resume(args, R):
-    _shared_dir(args.record)
-    theirs, seen, heard = _read_capsule(sys.stdin.read(CAPSULE_LIMIT), R)
-    notes = {"renamed": [], "review": []}
+    theirs, their_history, heard = _read_capsule(sys.stdin.read(2 * CAPSULE_LIMIT), R)
+    ours, notes = None, {"renamed": [], "review": [], "came": {row["id"]: (None, row["id"]) for row in theirs.get("items") or []}}
     if not os.path.lexists(args.record):
         os.makedirs(os.path.dirname(os.path.abspath(args.record)), mode=0o700, exist_ok=True)
-        before, joined = {}, theirs
+        joined, history = theirs, their_history
         R._publish_new(args.record, capture._dump_preserving(joined))
         R._warn_unignored(args.record)
         print("RESUMED: %s, %s" % (_count(len(joined.get("items") or []), "item"),
                                   _count(len(joined.get("checks") or []), "check")))
     else:
         ours, file_digest = _read(args.record, R)
-        before = _standing(args.record, ours, R)
-        copies = _shared(args.record, R)
-        copies.setdefault(join.name(ours), (ours, join.history(copies)))
-        joined = ours
-        known = join.name(theirs) in join.history(copies)
-        if not known or not join.holds(ours, theirs):
-            base = theirs if known else join.common(copies, seen)
-            try:
-                joined, notes = join.join(ours, theirs, base, args.prefer)
-            except join.Unsettled as error:
-                raise Refused(1, "JOIN_UNSETTLED: " + CHOICES % ", ".join(error.lines))
+        joined, history, notes, text = _joined(ours, _history(args.record, ours, R), theirs, their_history, args.prefer, R)
         if joined == ours:
-            notes["review"] = []
             print("UP_TO_DATE: this record already holds everything in the capsule")
         else:
-            _write_joined(args.record, ours, joined, file_digest, R)
-    _keep_shared(args.record, theirs, seen)
-    _carry_ledger(args.record, joined, before, theirs, heard, R)
+            problem = capture.replace_record(args.record, file_digest, text, R)
+            if problem:
+                raise Refused(*problem)
+            old, new = ({(kind, row["id"]): row for kind in join.ROWS for row in record.get(kind) or []}
+                        for record in (ours, joined))
+            print("JOINED: %d added, %d changed" % (len(set(new) - set(old)),
+                                                    sum(new[key] != old[key] for key in set(new) & set(old))))
+    ledger = R._read_ledger(args.record)
+    receipts = dict(ledger or {})
+    unheard = _receive(receipts, joined, notes, ours, theirs, heard, R)
+    if ledger is not None and receipts != ledger:
+        R._write_ledger(args.record, receipts)
+    _keep_shared(args.record, joined, history)
     for _kind, side, old_id, new_id in notes["renamed"]:
-        print("RENAMED: %s from this computer is now %s" % (old_id, new_id) if side == "here"
-              else "RENAMED: %s from the other computer is now %s" % (old_id, new_id))
-    unheard = _unheard(theirs, heard, joined)
+        _say("RENAMED: %s from %s computer is now %s" % (old_id, "this" if side == "here" else "the other", new_id))
     if unheard:
-        print("NOT_HEARD: an agent reported these quotes and no hook found them in the user's messages: %s. Before a step "
-              "that is hard to undo, confirm such an approval with the user" % ", ".join(unheard))
+        _say("NOT_HEARD: an agent reported these quotes and no hook found them in the user's messages: %s. Before a step "
+             "that is hard to undo, confirm such an approval with the user" % ", ".join(unheard))
     for line in notes["review"]:
-        print("REVIEW %s" % line)
+        _say("REVIEW %s" % line)
     return 1 if notes["review"] else 0
 
 
@@ -303,11 +290,12 @@ def _git_keeps(record_path):
 
 
 def _last_hook(R):
-    """Epoch seconds of the last hook run logged on this computer, or None."""
+    """Epoch seconds of the last run on this computer that a hook made, which names its session, or None."""
     log = R._activity_log()
     directory = log.log_dir()
     events = log.read_events(directory) if directory else []
-    return max((row["t"] for row in events if row.get("hook") in ("show", "pre_write", "stop")), default=None)
+    return max((row["t"] for row in events if row.get("hook") in ("show", "pre_write", "stop")
+                and row.get("sid") != log.NO_SESSION), default=None)
 
 
 def cmd_doctor(args, R):

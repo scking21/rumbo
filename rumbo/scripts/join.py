@@ -1,8 +1,12 @@
 """Join two copies of one decision record that changed on different computers.
 
-join() is symmetric: both computers reach the same record whichever one joins first. It never
-drops a row and never approves anything: where the two copies disagree about a status and their
-last shared copy cannot settle it, the item becomes "uncertain".
+Nothing is inferred from what the rows say. Every row keeps the name it was born with, and every
+value the name of the edit that wrote it, so a copy knows which edits it has seen. When one copy has
+seen the edit behind the other's value and holds another value, it changed that value later and
+wins. When neither has seen the other's edit, both changed it, and a rule or the user settles it.
+
+A history is {"edits": set of edit names, "rows": {kind: {id: {"born": set of names, value: edit}}}}.
+An edit name is a digest of what the edit led to, so two clones making the same change make one edit.
 """
 import hashlib
 import json
@@ -13,275 +17,365 @@ ROWS = ("items", "checks", "outcomes")
 LINKS = {("items", "replaces"): "items", ("checks", "refs"): "items", ("checks", "replaces"): "checks",
          ("checks", "dropped_by"): "items", ("outcomes", "required_checks"): "checks"}
 SOURCE_LINKS = ("source_ref", "target_ref", "policy_ref")
-ABSENT = object()
-HISTORY = 64
+# The fields of a row that change on their own. "words" is all the rest: it changes as one.
+APART = {"items": ("id", "status", "replaces", "ref"), "checks": ("id", "replaces", "dropped_by"), "outcomes": ("id",)}
+CAN_BREAK = ("status", "replaces", "dropped_by")  # the fields through which two valid copies can join into an invalid one
+TOP = "record"  # the kind of the one row that holds the record's own fields
+LINK = "\0"
+NEW = object()
+EDIT_NAME = re.compile(r"[0-9a-f]{10}")
 
 
 class Unsettled(Exception):
-    """Fields both copies changed in ways no rule can join; .lines names them."""
+    """Values both copies changed in ways no rule can join; .lines names them."""
 
     def __init__(self, lines):
         super().__init__("; ".join(lines))
         self.lines = lines
 
 
-def canonical(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-
-
 def digest(value):
-    return hashlib.sha256(canonical(value).encode("utf-8", "surrogatepass")).hexdigest()
+    text = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
 
 
-def name(record):
-    """The short name of one exact copy."""
-    return digest(record)[:16]
+def natural(row_id):
+    return [(0, int(part), "") if part.isdigit() else (1, 0, part) for part in re.findall(r"[0-9]+|[^0-9]+", row_id)]
 
 
-def history(copies):
-    """Names of the given copies, newest first, and of every earlier copy each of them grew from."""
-    return list(dict.fromkeys(list(copies) + [older for _record, seen in copies.values() for older in seen]))[:HISTORY]
-
-
-def common(copies, seen):
-    """The record that two computers last had in common, or None.
-
-    copies is {name: (record, names it grew from)} for the copies kept here, seen the names the other
-    computer's record grew from. Copies sent both ways at once leave several last ones: those are
-    joined on what they had in common in turn.
-    """
-    held = [each for each in dict.fromkeys(seen) if each in copies]
-    last = sorted(each for each in held if not any(
-        each in copies[other][1] and other not in copies[each][1] for other in held if other != each))
-    earlier = {each: copies[each] for each in copies if each not in last}
-    base, grew_from = None, []
-    for each in last:
-        record, seen = copies[each]
-        base = record if base is None else join(base, record, common(earlier, [old for old in seen if old in grew_from]),
-                                                "here")[0]
-        grew_from = grew_from + list(seen)
-    return base
-
-
-def _natural(row_id):
-    return [(0, int(part), "") if part.isdigit() else (1, 0, part) for part in re.findall(r"\d+|\D+", row_id)]
-
-
-def _by_id(record, kind):
-    return {row["id"]: row for row in record.get(kind) or []}
-
-
-def _three_way(ours, theirs, base):
-    """The one value that carries every change since base, or ABSENT when both sides changed it."""
-    if ours == theirs or theirs == base or (base is ABSENT and theirs is None):
-        return ours
-    return theirs if ours == base or (base is ABSENT and ours is None) else ABSENT
-
-
-def _free_id(taken, row_id):
-    match = re.fullmatch(r"(.*?)(\d+)", row_id)
+def free_id(taken, row_id):
+    match = re.fullmatch(r"(.*?)([0-9]+)", row_id, re.DOTALL)
     prefix = match.group(1) if match else row_id + "-"
     numbers = [int(found.group(1)) for other in taken
-               for found in [re.fullmatch(re.escape(prefix) + r"(\d+)", other)] if found]
+               for found in [re.fullmatch(re.escape(prefix) + r"([0-9]+)", other)] if found]
     return "%s%d" % (prefix, max(numbers, default=1) + 1)
 
 
-def _same(kind, one, other):
-    """Whether two rows written or renamed apart are one decision. An item can have changed status since;
-    a check has to agree on every value it reads and rest on the same items, whose ids agree by now."""
-    if kind == "checks":
-        return all(one.get(field) == other.get(field) for field in set(one) | set(other) if field not in (
-            "id", "replaces", "refs")) and set(one.get("refs") or ()) == set(other.get("refs") or ())
-    return all(one.get(field) == other.get(field) for field in ("quote", "text", "scope", "acceptance"))
+def _rows(record):
+    """{kind: {id: row}}, the record's own fields as one more row."""
+    rows = {kind: {row["id"]: row for row in record.get(kind) or []} for kind in ROWS}
+    rows[TOP] = {TOP: {field: value for field, value in record.items() if field not in ROWS}}
+    return rows
 
 
-def _pairs(kind, rows, others, edited=False):
-    """{id in rows: id in others} for the decisions both hold. With edited, others grew from rows, so a
-    row can also have changed its wording under the same id."""
-    pairs = {row_id: row_id for row_id, row in rows.items() if row_id in others and _same(kind, row, others[row_id])}
-    left = [other for other in sorted(others, key=_natural) if other not in pairs]
-    for row_id in sorted(set(rows) - set(pairs), key=_natural):
-        found = next((other for other in left if _same(kind, rows[row_id], others[other])), None)
-        if found is not None:
-            pairs[row_id] = found
-            left.remove(found)
-    if edited:
-        pairs.update({row_id: row_id for row_id in rows if row_id in left and row_id not in pairs})
+def _values(kind, row):
+    """{name: value} of the parts of a row that change on their own."""
+    if kind == TOP:
+        return row
+    values = {field: row.get(field) for field in APART[kind]}
+    values["words"] = {field: value for field, value in row.items() if field not in APART[kind]}
+    return values
+
+
+def _row(kind, values, like):
+    """The row that holds values, its fields in the order of the row like."""
+    words = values if kind == TOP else values["words"]
+    row = dict({} if kind == TOP else {field: values[field] for field in APART[kind]}, **words)
+    return {field: row[field] for field in dict.fromkeys([*like, *row])
+            if field in row and (row[field] is not None or like.get(field, row) is None)}
+
+
+def _relink(kind, row, to):
+    """row with to(kind, id) in place of every id of another row."""
+    row = dict(row)
+    for (owner, field), named in LINKS.items():
+        value = row.get(field)
+        if owner == kind and value is not None:
+            row[field] = [to(named, ref) for ref in value] if isinstance(value, list) else to(named, value)
+    if kind == "outcomes" and row.get("source_check"):
+        row["source_check"] = {key: to("items", value) if key in SOURCE_LINKS else value
+                               for key, value in row["source_check"].items()}
+    if kind == "items" and isinstance(row.get("scope"), str):
+        row["scope"] = to("outcomes", row["scope"])  # what is said about one outcome has its id as scope
+    return row
+
+
+# ------------------------------------------------------------ history
+
+
+def grown(record, before=None, history=None):
+    """The history of record, which changed on this computer since it was before with that history."""
+    history = history or {"edits": set(), "rows": {}}
+    old, now, fresh = _rows(before or {}), _rows(record), False
+    rows = {}
+    for kind in now:
+        rows[kind] = {}
+        for row_id, row in now[kind].items():
+            marks = history["rows"].get(kind, {}).get(row_id)
+            if marks is None:
+                marks, was = {"born": {NEW}}, {}
+                fresh = True
+            else:
+                was = _values(kind, old[kind][row_id])
+            values = _values(kind, row)
+            changed = [name for name in dict.fromkeys([*values, *was]) if name not in marks
+                       or values.get(name) != was.get(name)]
+            fresh = fresh or bool(changed)
+            rows[kind][row_id] = dict(marks, **{name: NEW for name in changed})
+    return _name_edit(rows, history["edits"], record) if fresh else {"edits": set(history["edits"]), "rows": rows}
+
+
+def _name_edit(rows, edits, record):
+    """The history in which everything marked NEW was written by one edit, named after what it led to."""
+    edit = digest([sorted(edits), {kind: sorted(of_kind.items()) for kind, of_kind in _rows(record).items()}])[:10]
+    return {"edits": set(edits) | {edit}, "rows": {kind: {row_id: {
+        name: ({"%s:%s" % (edit, row_id) if uid is NEW else uid for uid in mark} if name == "born"
+               else edit if mark is NEW else mark) for name, mark in marks.items()}
+        for row_id, marks in of_kind.items()} for kind, of_kind in rows.items()}}
+
+
+def encode(history, record):
+    """The history of record as short JSON: edits by their place in the list, and no entry for a row whose every
+    value is from the first edit, which wrote the most."""
+    uses = {edit: 0 for edit in history["edits"]}
+    for of_kind in history["rows"].values():
+        for marks in of_kind.values():
+            for name, mark in marks.items():
+                if name != "born":
+                    uses[mark] = uses.get(mark, 0) + 1
+    edits = sorted(uses, key=lambda edit: (-uses[edit], edit))
+    place = {edit: index for index, edit in enumerate(edits)}
+    rows, now = {}, _rows(record)
+    for kind, of_kind in history["rows"].items():
+        for row_id, marks in of_kind.items():
+            held = _values(kind, now[kind][row_id])
+            written = [place[mark] for name, mark in marks.items() if name != "born"]
+            most = max(sorted(set(written)), key=written.count, default=0)
+            entry = {name: place[mark] for name, mark in marks.items() if name != "born" and (place[mark] != most or name not in held)}
+            born = sorted([place[uid.split(":", 1)[0]], uid.split(":", 1)[1]] for uid in marks["born"])
+            if most:
+                entry["at"] = most
+            if born != [[most, row_id]]:
+                entry["born"] = born
+            if entry:
+                rows.setdefault(kind, {})[row_id] = entry
+    return {"edits": edits, "rows": rows}
+
+
+def decode(data, record):
+    """The history that encode() wrote for record. Raises ValueError for anything else."""
+    edits, rows = data["edits"], {}
+    if not isinstance(edits, list) or not all(isinstance(edit, str) and EDIT_NAME.fullmatch(edit) for edit in edits):
+        raise ValueError("edits")
+
+    def edit(place):
+        if type(place) is not int or not 0 <= place < len(edits):
+            raise ValueError("place of an edit")
+        return edits[place]
+
+    for kind, of_kind in _rows(record).items():
+        rows[kind] = {}
+        for row_id, row in of_kind.items():
+            entry = dict(data["rows"].get(kind, {}).get(row_id, {}))
+            most = entry.pop("at", 0)
+            born = {"%s:%s" % (edit(place), name) for place, name in entry.pop("born", [[most, row_id]])}
+            marks = {name: edit(most) for name in _values(kind, row)}
+            marks.update({name: edit(place) for name, place in entry.items()})
+            rows[kind][row_id] = dict(marks, born=born)
+    return {"edits": set(edits), "rows": rows}
+
+
+# ------------------------------------------------------------ join
+
+
+class _Side:
+    """One copy: its rows and history, and the names its rows go by while the two copies are compared."""
+
+    def __init__(self, record, history):
+        self.rows, self.edits = _rows(record), history["edits"]
+        self.marks = {kind: {row_id: dict(marks) for row_id, marks in of_kind.items()}
+                      for kind, of_kind in history["rows"].items()}
+        self.names = {kind: {row_id: min(marks["born"]) for row_id, marks in self.marks[kind].items()} for kind in self.rows}
+
+    def link(self, kind, row_id):
+        name = self.names[kind].get(row_id)
+        return row_id if name is None else "%s%s%s%s" % (LINK, kind, LINK, name)
+
+    def values(self, kind, row_id):
+        """The row's values, each link by the name of the row it means, so both copies' values compare."""
+        return _values(kind, _relink(kind, self.rows[kind][row_id], self.link))
+
+
+def _pair(here, there):
+    """{kind: {id here: id there}} for the rows that are one decision, giving both the same name: rows born as
+    one, then rows recorded twice with every value equal."""
+    pairs = {TOP: {TOP: TOP}}
+    for kind in ROWS:
+        owner = {uid: row_id for row_id in there.rows[kind] for uid in there.marks[kind][row_id]["born"]}
+        pairs[kind] = {}
+        for row_id in sorted(here.rows[kind], key=natural):
+            found = sorted({owner[uid] for uid in here.marks[kind][row_id]["born"] if uid in owner}
+                           - set(pairs[kind].values()), key=natural)
+            if found:
+                pairs[kind][row_id] = found[0]
+        claimed = {uid for ours, theirs in pairs[kind].items()
+                   for uid in here.marks[kind][ours]["born"] | there.marks[kind][theirs]["born"]}
+        for side, paired in ((here, set(pairs[kind])), (there, set(pairs[kind].values()))):
+            for row_id in set(side.rows[kind]) - paired:
+                born = side.marks[kind][row_id]["born"]
+                side.marks[kind][row_id]["born"] = born - claimed or {min(born) + "'"}
+                side.names[kind][row_id] = min(side.marks[kind][row_id]["born"])
+    more = True
+    while more:
+        more = False
+        for kind in ROWS:
+            for ours, theirs in pairs[kind].items():
+                here.names[kind][ours] = there.names[kind][theirs] = min(
+                    here.marks[kind][ours]["born"] | there.marks[kind][theirs]["born"])
+        for kind in ROWS:
+            equal = {}
+            for row_id in sorted(set(there.rows[kind]) - set(pairs[kind].values()), key=natural, reverse=True):
+                equal.setdefault(digest(dict(there.values(kind, row_id), id=None)), []).append(row_id)
+            for row_id in sorted(set(here.rows[kind]) - set(pairs[kind]), key=natural):
+                found = equal.get(digest(dict(here.values(kind, row_id), id=None)))
+                if found:
+                    pairs[kind][row_id] = found.pop()
+                    more = True
     return pairs
 
 
-def holds(record, other):
-    """Whether record, which grew from other, still has every row of it, under the same or another id."""
-    for kind in ROWS:
-        rows = _by_id(other, kind)
-        pairs = _pairs(kind, rows, _by_id(record, kind), edited=True)
-        if len(pairs) < len(rows):
-            return False
-        other = _relabel(other, {kind: pairs})
-    return True
+def _later(ours, theirs, mark, their_mark, here, there):
+    """("here" or "there", the edit) for the copy whose value stands, or (None, NEW) when both changed it."""
+    behind = mark is None or mark in there.edits
+    ahead = their_mark is None or their_mark in here.edits
+    if ours == theirs:
+        if behind == ahead:
+            return "here", max(filter(None, (mark, their_mark)), default=NEW)
+        return ("there", their_mark) if behind else ("here", mark)
+    if behind == ahead:
+        return None, NEW
+    return ("there", their_mark) if behind else ("here", mark)
 
 
-def _renames(kind, ours, theirs, base):
-    """({old id: new id} for ours, for theirs, for base) that give every decision one id and no two
-    decisions the same one. A decision that an earlier join renamed takes its newest id, unless
-    another holds it."""
-    copies = ours, theirs, base
-    known = [_pairs(kind, base, rows, edited=True) for rows in (ours, theirs)]
-    decisions = [(known[0].get(row_id), known[1].get(row_id), row_id) for row_id in base]
-    added = [{row_id: row for row_id, row in rows.items() if row_id not in pairs.values()}
-             for rows, pairs in zip(copies, known)]
-    both = _pairs(kind, *added)
-    decisions += [(here, there, None) for here, there in both.items()]
-    decisions += [(row_id, None, None) for row_id in added[0] if row_id not in both]
-    decisions += [(None, row_id, None) for row_id in added[1] if row_id not in both.values()]
-
-    def precedence(ids):
-        held = [row_id for row_id in ids if row_id is not None]
-        return (len(set(held)) > 1, -len(held),
-                min(digest(rows[row_id]) for rows, row_id in zip(copies, ids) if row_id is not None))
-
-    names, used, taken = ({}, {}, {}), set(), set(ours) | set(theirs) | set(base)
-    for ids in sorted(decisions, key=precedence):
-        name = max([row_id for row_id in ids[:2] if row_id is not None] or [ids[2]], key=_natural)
-        if name in used:
-            name = _free_id(taken, name)
-        used.add(name)
-        taken.add(name)
-        for side, row_id in zip(names, ids):
-            if row_id not in (None, name):
-                side[row_id] = name
-    return names
-
-
-def _relabel(record, maps):
-    """A copy of record with the ids of the kinds in maps, and every link to them, renamed."""
-    renamed = {kind: maps.get(kind) or {} for kind in ROWS}
-    if not any(renamed.values()):
-        return record
-    out = dict(record)
-    for kind in ROWS:
-        rows = []
-        for row in record.get(kind) or []:
-            row = dict(row, id=renamed[kind].get(row["id"], row["id"]))
-            for (owner, field), named in LINKS.items():
-                value = row.get(field)
-                if owner != kind or value is None:
-                    continue
-                row[field] = ([renamed[named].get(ref, ref) for ref in value] if isinstance(value, list)
-                              else renamed[named].get(value, value))
-            if row.get("source_check"):
-                row["source_check"] = {key: renamed["items"].get(value, value) if key in SOURCE_LINKS else value
-                                       for key, value in row["source_check"].items()}
-            rows.append(row)
-        if record.get(kind) is not None:
-            out[kind] = rows
-    return out
+def _settle(kind, ours, theirs, marks, their_marks, here, there, prefer, whole):
+    """(values, marks, notes for the user, whether the user has to choose) of one row both copies hold."""
+    values, out, took, review, open_ = {}, {}, {}, [], False
+    sides = {"here": ours, "there": theirs}
+    for name in dict.fromkeys([*ours, *theirs, *marks, *their_marks]):
+        one, other = ours.get(name), theirs.get(name)
+        side, mark = _later(one, other, marks.get(name), their_marks.get(name), here, there)
+        if whole and name in CAN_BREAK and one != other and side != prefer:
+            side, mark = prefer, NEW
+            review.append("%s taken from the side you preferred" % name)
+        elif side is None and kind == "items" and name == "status":
+            values[name], out[name], took[name] = "uncertain", NEW, None
+            review.append("%s on one computer, %s on the other; now uncertain, so ask the user which stands"
+                          % tuple(sorted((one, other))))
+            continue
+        elif side is None and name == "replaces":
+            values[name], out[name] = sorted(set(one or ()) | set(other or ())), NEW
+            continue
+        elif side is None and name in ("id", "ref"):
+            values[name], out[name] = min(filter(None, (one, other)), key=natural if name == "id" else str), NEW
+            continue
+        elif side is None:
+            side, open_ = prefer or "here", open_ or not prefer
+        values[name], out[name], took[name] = sides[side].get(name), mark, side
+    if kind == "items" and values["status"] != "uncertain" and not any(
+            values["words"] == side["words"] and values["status"] == side["status"] for side in (ours, theirs)):
+        # Nobody gave this status to these words.
+        values["status"], out["status"] = "uncertain", NEW
+        review.append("its words changed on one computer and its status on the other; now uncertain, so ask the "
+                      "user whether it stands")
+    return values, out, review, open_
 
 
-def _join_links(ours, theirs, base):
-    """Union of two lists of ids, without the ids either side took out since base."""
-    ours, theirs, base = set(ours or ()), set(theirs or ()), set(base or ())
-    return sorted((ours | theirs) - (base - ours) - (base - theirs), key=_natural)
-
-
-def _join_item(ours, theirs, base, review):
-    """One item both copies hold, or ABSENT when its wording changed on both."""
-    joined = {}
-    for field in dict.fromkeys(list(ours) + list(theirs)):
-        here, there = ours.get(field), theirs.get(field)
-        value = _three_way(here, there, base.get(field) if base else ABSENT)
-        if value is ABSENT:
-            if field == "status":
-                value = "uncertain"
-                review.append("%s: %s on one computer, %s on the other; now uncertain, so ask the user which stands"
-                              % ((ours["id"],) + tuple(sorted((here, there)))))
-            elif field == "replaces":
-                value = _join_links(here, there, base and base.get(field))
-            elif field == "ref":
-                value = min(filter(None, (here, there)))
-            else:
-                return ABSENT
-        if value is not None:
-            joined[field] = value
-    return joined
-
-
-def _order(ours, theirs):
-    if set(theirs) <= set(ours):
-        return list(ours)
-    if set(ours) <= set(theirs):
-        return list(theirs)
-    return sorted(set(ours) | set(theirs), key=_natural)
-
-
-def _rivals(ours, theirs, base):
-    """Items that each computer replaced with its own new item."""
-    def replacers(rows):
+def _rivals(here, there):
+    """(replaced item, the items that replace it) by name, where each copy holds a replacement the other lacks."""
+    def replacing(side):
         found = {}
-        for row in rows.values():
-            for ref in row.get("replaces") or []:
-                found.setdefault(ref, set()).add(row["id"])
+        for row_id in side.rows["items"]:
+            for ref in side.values("items", row_id)["replaces"] or ():
+                found.setdefault(ref, set()).add(side.link("items", row_id))
         return found
 
-    here, there, before = replacers(ours), replacers(theirs), replacers(base)
-    for ref in sorted(set(here) & set(there), key=_natural):
-        only_here = here[ref] - there[ref] - before.get(ref, set())
-        only_there = there[ref] - here[ref] - before.get(ref, set())
-        if only_here and only_there:
-            yield ref, sorted(only_here | only_there, key=_natural)
+    ours, theirs = replacing(here), replacing(there)
+    for ref in set(ours) & set(theirs):
+        if ours[ref] - theirs[ref] and theirs[ref] - ours[ref]:
+            yield ref, ours[ref] | theirs[ref]
 
 
-def join(ours, theirs, base=None, prefer=None):
-    """(joined record, notes). base is the last copy both computers held, if known.
+def _in_order(rows):
+    """rows so that each copy's order holds, because a later instruction can change an earlier one; rows that only
+    one copy has go by id."""
+    chains = [sorted((row for row in rows if row["at"][side] is not None), key=lambda row: row["at"][side])
+              for side in (0, 1)]
+    ordered = []
+    while any(chains):
+        heads = [chain[0] for chain in chains if chain]
+        free = [row for row in heads if all(row is chain[0] or row["at"][side] is None
+                                            for side, chain in enumerate(chains) if chain)] or heads
+        ordered.append(min(free, key=lambda row: natural(row["values"]["id"])))
+        chains = [[row for row in chain if row is not ordered[-1]] for chain in chains]
+    return ordered
 
-    notes holds "renamed" [(kind, side, old id, new id)] and "review" [lines for the user].
-    prefer ("here" or "there") settles what no rule can; without it, Unsettled is raised.
+
+def join(ours, our_history, theirs, their_history, prefer=None, whole=False):
+    """(joined record, its history, notes). Both computers reach the same record whichever joins first.
+
+    It drops no row and approves nothing. notes holds "renamed" [(kind, side, old id, new id)], "review" [lines for
+    the user] and "came" {item id: (its id here, its id there)}, with None where a copy did not have it.
+    prefer ("here" or "there") settles what no rule can; without it, Unsettled is raised. whole takes every
+    status, replacement and dropped check that differs from that side, for copies that cannot join otherwise.
     """
-    base = base or {}
-    maps = ({}, {}, {})
-    here_ids, there_ids = ({kind: _by_id(rec, kind) for kind in ROWS} for rec in (ours, theirs))
-    copies = ours, theirs, base
-    for kind in ROWS:  # items first, so that a check can be compared by the items it rests on
-        renames = _renames(kind, *(_by_id(rec, kind) for rec in copies))
-        copies = [_relabel(rec, {kind: names}) for rec, names in zip(copies, renames)]
-        for side, names in zip(maps, renames):
-            side[kind] = names
-    ours, theirs, base = copies
-    review, unsettled = [], []
-
-    def settle(name, here, there):
-        if prefer:
-            return here if prefer == "here" else there
-        unsettled.append(name)
-        return here
-
-    joined = {}
-    for field in dict.fromkeys(list(ours) + list(theirs)):
-        if field in ROWS:
-            continue
-        here, there = ours.get(field), theirs.get(field)
-        value = _three_way(here, there, base.get(field) if base else ABSENT)
-        joined[field] = settle(field, here, there) if value is ABSENT else value
-    for kind in ROWS:
-        if ours.get(kind) is None and theirs.get(kind) is None:
-            continue
-        here, there, before = _by_id(ours, kind), _by_id(theirs, kind), _by_id(base, kind)
-        rows = []
-        for row_id in _order(here, there):
-            if row_id not in here or row_id not in there:
-                rows.append(here.get(row_id) or there[row_id])
-                continue
-            row = _three_way(here[row_id], there[row_id], before.get(row_id, ABSENT))
-            if row is ABSENT and kind == "items":
-                row = _join_item(here[row_id], there[row_id], before.get(row_id), review)
-            rows.append(settle("%s %s" % (kind[:-1], row_id), here[row_id], there[row_id]) if row is ABSENT else row)
-        joined[kind] = rows
+    here, there = _Side(ours, our_history), _Side(theirs, their_history)
+    pairs = _pair(here, there)
+    review, unsettled, joined = [], [], {}
+    for kind in (TOP,) + ROWS:
+        joined[kind] = []
+        places = [{row_id: place for place, row_id in enumerate(side.rows[kind])} for side in (here, there)]
+        known = {theirs_id: ours_id for ours_id, theirs_id in pairs[kind].items()}
+        for our_id, their_id in [(row_id, pairs[kind].get(row_id)) for row_id in here.rows[kind]] + [
+                (None, row_id) for row_id in there.rows[kind] if row_id not in known]:
+            if our_id is None or their_id is None:
+                side, row_id = (there, their_id) if our_id is None else (here, our_id)
+                values, marks, lines = side.values(kind, row_id), dict(side.marks[kind][row_id]), []
+                born = marks.pop("born")
+            else:
+                our_marks, their_marks = dict(here.marks[kind][our_id]), dict(there.marks[kind][their_id])
+                born = our_marks.pop("born") | their_marks.pop("born")
+                values, marks, lines, open_ = _settle(kind, here.values(kind, our_id), there.values(kind, their_id),
+                                                      our_marks, their_marks, here, there, prefer, whole)
+                if open_:
+                    unsettled.append("%s %s" % (kind[:-1], values["id"]) if kind != TOP else ", ".join(
+                        name for name in values if marks[name] is NEW))
+            joined[kind].append({"values": values, "marks": dict(marks, born=born), "ids": (our_id, their_id),
+                                 "at": (places[0].get(our_id), places[1].get(their_id)), "name": min(born), "review": lines})
     if unsettled:
         raise Unsettled(unsettled)
-    for ref, rivals in _rivals(_by_id(ours, "items"), _by_id(theirs, "items"), _by_id(base, "items")):
-        review.append("%s: replaced by %s, decided on different computers; ask the user which stands"
-                      % (ref, " and ".join(rivals)))
-    held = {"here": here_ids, "there": there_ids}
-    renamed = [(kind, side, old, new) for side, renames in zip(("here", "there"), maps)
-               for kind in ROWS for old, new in renames[kind].items() if old in held[side][kind]]
-    return joined, {"renamed": renamed, "review": review}
+
+    ids, renamed = {}, []
+    for kind in ROWS:
+        used, taken = set(), set(here.rows[kind]) | set(there.rows[kind])
+        for row in sorted(joined[kind], key=lambda row: (None in row["ids"], row["name"], natural(row["values"]["id"]))):
+            row_id = row["values"]["id"]
+            if row_id in used:
+                row["values"]["id"] = row_id = free_id(taken, row_id)
+                row["marks"]["id"] = NEW
+            used.add(row_id)
+            taken.add(row_id)
+            ids["%s%s%s%s" % (LINK, kind, LINK, row["name"])] = row_id
+            renamed += [(kind, side, old, row_id) for side, old in zip(("here", "there"), row["ids"]) if old not in (None, row_id)]
+
+    def named(_kind, link):
+        return ids.get(link, link)
+
+    out = _row(TOP, joined[TOP][0]["values"], here.rows[TOP][TOP])
+    marks = {TOP: {TOP: joined[TOP][0]["marks"]}}
+    for kind in ROWS:
+        marks[kind] = {row["values"]["id"]: row["marks"] for row in joined[kind]}
+        if ours.get(kind) is None and theirs.get(kind) is None:
+            continue
+        out[kind] = []
+        for row in _in_order(joined[kind]):
+            like = here.rows[kind].get(row["ids"][0]) or there.rows[kind][row["ids"][1]]
+            out[kind].append(_relink(kind, _row(kind, row["values"], like), named))
+    review = ["%s: %s" % (row["values"]["id"], line) for kind in ROWS for row in joined[kind] for line in row["review"]]
+    review += sorted("%s: replaced by %s, decided on different computers; ask the user which stands"
+                     % (ids.get(ref, ref), " and ".join(sorted((ids[name] for name in rivals), key=natural)))
+                     for ref, rivals in _rivals(here, there))
+    edits = here.edits | there.edits
+    fresh = any(mark is NEW for of_kind in marks.values() for row in of_kind.values() for mark in row.values())
+    history = _name_edit(marks, edits, out) if fresh else {"edits": edits, "rows": marks}
+    return out, history, {"renamed": renamed, "review": review,
+                          "came": {row["values"]["id"]: row["ids"] for row in joined["items"]}}

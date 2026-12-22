@@ -3232,6 +3232,14 @@ def _fingerprints(record, path):
     return digest(full), digest(core)
 
 
+# How the ledger marks a quote that arrived in a capsule and that no hook found in the user's messages.
+REPORTED = "capsule, not heard"
+
+
+def _found_in_messages(entry):
+    return isinstance(entry, dict) and entry.get("session") != REPORTED
+
+
 def _read_ledger(record_path):
     """Hashes of quotes the Stop gate found in an earlier session's own transcript."""
     path = _ledger_path(record_path)
@@ -7035,8 +7043,8 @@ STDIN_WAIT_S = 2
 
 
 def _stdin_idle():
-    """True when stdin is open but nothing arrives. A hook writes at once; an agent's shell can leave
-    stdin open and empty, and reading that never returns."""
+    """True when stdin is open but nothing arrives. An agent's shell can leave stdin open and empty, and reading
+    that never returns. A hook runs hook.py, which waits for its input."""
     try:
         if os.name == "nt" or sys.stdin.isatty():
             return False
@@ -7506,10 +7514,10 @@ def _publish_new(path, text):
             os.unlink(temp)
         except OSError:
             pass
-    # Copies that an earlier record here sent or received say nothing about how this one grew.
-    shared = os.path.join(os.path.dirname(os.path.abspath(path)), "shared")
-    if os.path.isdir(shared) and not os.path.islink(shared):
-        os.rename(shared, "%s-until-%s" % (shared, datetime.datetime.now().strftime("%Y%m%dT%H%M%S%f")))
+    # What an earlier record here sent and received says nothing about how this one grew.
+    shared = os.path.join(os.path.dirname(os.path.abspath(path)), "shared.json")
+    if os.path.lexists(shared):
+        os.rename(shared, shared[:-5] + "-until-%s.json" % datetime.datetime.now().strftime("%Y%m%dT%H%M%S%f"))
 
 
 def _warn_unignored(record_path):
@@ -7707,7 +7715,7 @@ def _stop_gate(args, hook_input):
             in_force = item is not None and (item.get("status") in ("commitment", "authorized") or drops)
             if path not in unverified:
                 for key in (full, core):
-                    if key not in ledger:
+                    if not _found_in_messages(ledger.get(key)):
                         ledger[key] = {"session": session_id or "", "seen": datetime.date.today().isoformat()}
                         changed = True
                 if in_force and item["id"] not in replaced and path not in strict_paths and named_corrections:
@@ -8960,8 +8968,6 @@ def main(argv=None):
         "label": _activity_command("cmd_label"),
     }
     global _READING
-    if args.command == "show" and _stdin_idle():
-        sys.stdin = open(os.devnull, encoding="utf-8")
     try:
         if args.command in OBSERVED_COMMANDS and os.environ.get("RUMBO_LOG") != "0":
             try:
@@ -8976,4 +8982,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if "show" in sys.argv[1:] and _stdin_idle():
+        sys.stdin = open(os.devnull, encoding="utf-8")
     sys.exit(main())

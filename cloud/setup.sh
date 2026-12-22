@@ -14,17 +14,22 @@ esac
 [ "$base" != "$repo" ] || { echo "rumbo: this repository already has the skill" >&2; exit 2; }
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' || {
     echo "rumbo: Python 3.9 or later is needed as python3" >&2; exit 1; }
+mark=INSTALLED-BY-RUMBO-SETUP
 for home in .agents .claude; do
     skill=$base/$home/skills/rumbo
-    if [ -e "$skill" ] && [ ! -f "$skill/scripts/record.py" ]; then
-        echo "rumbo: $skill exists and is not a Rumbo skill; left alone" >&2; exit 1
+    if { [ -e "$skill" ] || [ -L "$skill" ]; } && [ ! -f "$skill/$mark" ]; then
+        echo "rumbo: $skill was not installed by this script; nothing was changed" >&2; exit 1
     fi
+done
+for home in .agents .claude; do
+    skill=$base/$home/skills/rumbo
     fresh=$skill.new.$$
     mkdir -p "$fresh/scripts"
     cp "$repo/.agents/skills/rumbo/SKILL.md" "$repo/LICENSE" "$fresh/"
     for name in record capture activity_log cloud join; do cp "$repo/rumbo/scripts/$name.py" "$fresh/scripts/"; done
     for name in schedule core capacity compression; do cp "$repo/rumbo/$name.py" "$fresh/"; done
     echo __pycache__/ > "$fresh/.gitignore"
+    echo "cloud/setup.sh replaces this whole folder when it runs again." > "$fresh/$mark"
     rm -rf "$skill"
     mv "$fresh" "$skill"
     echo "rumbo: installed $skill"

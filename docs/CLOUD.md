@@ -24,14 +24,14 @@ Then ask the agent to run `doctor`. It reports the Python version, whether the s
 
 `carry` prints the record as text with a SHA-256. Put all of it in the next session's brief. There, `resume` checks the digest and writes the record. When that session ends, it runs `carry` and the first computer runs `resume` on the result.
 
-`resume` joins; it does not overwrite. Each computer keeps the last sixteen copies it sent or received in `.rumbo/shared/`, so a change made on one side since the last shared copy is taken as it is.
+`resume` joins; it does not overwrite. Every decision keeps a name from when it was first recorded, and every value the name of the edit that wrote it, in `.rumbo/shared.json` and in the capsule. So a change made on one side is taken as it is, and it reaches its own decision whatever that decision is called or says by now.
 
 - Both computers added a decision under the same id: both are kept and one is renamed.
-- Both set a different status on one item: it becomes `uncertain`, with a `REVIEW` line. Joining never creates an approval.
+- Both set a different status on one item, or one changed its words and the other its status: it becomes `uncertain`, with a `REVIEW` line. Joining never creates an approval.
 - Both replaced the same decision with different ones: both stay, with a `REVIEW` line naming them.
 - Both rewrote the same wording, check, outcome or goal: nothing is written until you pass `--prefer here` or `--prefer there`.
 
-The result is the same whichever computer joins first, and joining twice changes nothing. A change follows its decision even when the other computer gave that decision a new id. [The tests](../rumbo/tests/test_join.py) check this on 300 generated pairs, and on 450 generated histories of two and four computers that work at the same time and swap capsules, old ones too, in any order.
+The result is the same whichever computer joins first, and joining twice changes nothing. [The tests](../rumbo/tests/test_join.py) check this on 300 generated pairs. In 450 generated histories, two or four computers reword, promote, set back and replace decisions at the same time and swap capsules, old ones too, in any order; every decision ends as the computer that made it left it.
 
 A capsule holds the user's exact words. Keep it in a session's brief or a reply to the user, never in a public place.
 
