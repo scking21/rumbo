@@ -307,7 +307,18 @@ class CloudTests(unittest.TestCase):
         capsule = self.laptop.run("carry").stdout
         os.unlink(self.laptop.record)
         self.laptop.run("init", "--objective", "Plan the kitchen", "--quote", "-", stdin=GOAL)
+        self.laptop.add("Paint the walls white")
         self.assertIn("JOINED: 1 added", self.laptop.run("resume", stdin=capsule).stdout)
+        self.assertEqual({row["text"] for row in self.laptop.load()["items"]},
+                         {"Use oak for the cabinets", "Paint the walls white"})
+
+    def test_an_old_capsule_does_not_bring_back_an_edited_check(self):
+        self.laptop.edit(lambda rec: rec["checks"].append(
+            {"id": "C1", "kind": "before", "first": "2027-10-11", "second": "2027-10-20"}))
+        capsule = self.laptop.run("carry").stdout
+        self.laptop.edit(lambda rec: rec["checks"][0].update(second="2027-10-22"))
+        self.laptop.run("resume", stdin=capsule)
+        self.assertEqual([check["second"] for check in self.laptop.load()["checks"]], ["2027-10-22"])
 
     def test_an_old_capsule_adds_lost_rows_and_undoes_nothing(self):
         self.laptop.add("Use oak for the cabinets")

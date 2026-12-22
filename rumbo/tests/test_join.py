@@ -121,18 +121,19 @@ class JoinHistories(unittest.TestCase):
         said, sent = {}, []
         for step in range(steps):
             here, move = rng.choice(computers), rng.random()
-            mine = [row for row in here.rec["items"] if row["quote"].startswith(here.name)]
+            mine = [row for row in here.rec["items"] if row["text"].startswith(here.name)]
             if move < 0.35:
                 taken = {row["id"] for row in here.rec["items"]}
-                quote = "%s words %d" % (here.name, step)
-                here.rec["items"].append(item(join._free_id(taken, "I0"), quote, "draft"))
+                text = "%s decision %d" % (here.name, step)
+                said_once = "A message with several decisions, number %d" % (step // 8)
+                here.rec["items"].append(item(join._free_id(taken, "I0"), said_once, "draft", text=text))
                 here.rec["checks"].append(check(join._free_id({row["id"] for row in here.rec["checks"]}, "C0"),
-                                                "about " + quote, refs=[here.rec["items"][-1]["id"]]))
-                said[quote] = ["draft"]
+                                                "about " + text, refs=[here.rec["items"][-1]["id"]]))
+                said[text] = ["draft"]
             elif move < 0.6 and mine:
                 row = rng.choice(mine)
                 row["status"] = rng.choice([status for status in ("draft", "commitment", "done") if status != row["status"]])
-                said[row["quote"]].append(row["status"])
+                said[row["text"]].append(row["status"])
             elif move < 0.8:
                 sent.append((here, here.carry()))
             elif sent:
@@ -144,12 +145,12 @@ class JoinHistories(unittest.TestCase):
     def assert_sound(self, computers, said):
         for computer in computers:
             self.assertEqual(R.validate_record(computer.rec), [])
-            quotes = {row["id"]: row["quote"] for row in computer.rec["items"]}
-            self.assertEqual(len(set(quotes.values())), len(quotes))
+            texts = {row["id"]: row["text"] for row in computer.rec["items"]}
+            self.assertEqual(len(set(texts.values())), len(texts))
             for row in computer.rec["items"]:
-                self.assertIn(row["status"], said[row["quote"]] + ["uncertain"])
+                self.assertIn(row["status"], said[row["text"]] + ["uncertain"])
             for row in computer.rec["checks"]:
-                self.assertEqual(row["label"], "about " + quotes[row["refs"][0]])
+                self.assertEqual(row["label"], "about " + texts[row["refs"][0]])
 
     def test_two_computers_end_with_each_decision_as_its_maker_left_it(self):
         for seed in range(300):
@@ -160,9 +161,9 @@ class JoinHistories(unittest.TestCase):
                 cloud.resume(*laptop.carry())
                 laptop.resume(*cloud.carry())
                 self.assert_sound(computers, said)
-                self.assertEqual(words(laptop.rec), set(said))
+                self.assertEqual({row["text"] for row in laptop.rec["items"]}, set(said))
                 for row in laptop.rec["items"]:
-                    statuses = said[row["quote"]]
+                    statuses = said[row["text"]]
                     if row["status"] == "uncertain":
                         self.assertLess(len(set(statuses)), len(statuses), "never set back, so never in doubt")
                     else:
@@ -196,11 +197,20 @@ class JoinRules(unittest.TestCase):
         self.assertEqual({row["quote"]: row["id"] for row in joined["items"]},
                          {row["quote"]: row["id"] for row in merged["items"]})
 
+    def test_two_decisions_from_one_message_are_both_kept(self):
+        said = "Use oak and keep the sink."
+        ours, theirs = record(item("I1", said, text="Use oak")), record(item("I1", said, text="Keep the sink"))
+        joined, _ = join.join(ours, theirs, record())
+        self.assertEqual({row["text"] for row in joined["items"]}, {"Use oak", "Keep the sink"})
+        self.assertEqual(join.digest(joined), join.digest(join.join(theirs, ours, record())[0]))
+
     def test_unlabelled_checks_with_other_values_are_both_kept(self):
         def budget(row_id, cap):
             return {"id": row_id, "kind": "within_budget", "amounts": [5], "total_cap": cap}
         joined, _ = join.join(record(checks=[budget("C1", 100)]), record(checks=[budget("C2", 20)]))
         self.assertEqual([row["total_cap"] for row in joined["checks"]], [100, 20])
+        joined, _ = join.join(record(checks=[budget("C1", 100)]), record(checks=[budget("C1", 20)]))
+        self.assertEqual({row["total_cap"] for row in joined["checks"]}, {100, 20})
         joined, _ = join.join(record(checks=[budget("C1", 100)]), record(checks=[budget("C2", 100)]))
         self.assertEqual([row["id"] for row in joined["checks"]], ["C2"])
 

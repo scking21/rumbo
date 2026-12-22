@@ -26,6 +26,7 @@ is still open. Say that nothing was computed or checked by a script.
    Add `--replaces ID` when it changes an earlier item, and `--scope` with their limiting words.
 5. **Finish.** Put your reply on stdin of `RUMBO finish`. Exit 1 lists each conflict or assumption the reply does
    not state. State it plainly with its values, or fix the record from the user's words, and run it again.
+   On exit 0, give the user that same reply.
 6. **Move.** Before the work goes to another session or computer, run `RUMBO carry` and put all its lines in that
    session's brief. Ask that session to end with its own `carry`, and `resume` it here.
 

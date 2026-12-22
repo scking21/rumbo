@@ -7506,6 +7506,10 @@ def _publish_new(path, text):
             os.unlink(temp)
         except OSError:
             pass
+    # Copies that an earlier record here sent or received say nothing about how this one grew.
+    shared = os.path.join(os.path.dirname(os.path.abspath(path)), "shared")
+    if os.path.isdir(shared) and not os.path.islink(shared):
+        os.rename(shared, "%s-until-%s" % (shared, datetime.datetime.now().strftime("%Y%m%dT%H%M%S%f")))
 
 
 def _warn_unignored(record_path):

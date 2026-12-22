@@ -78,15 +78,6 @@ def _three_way(ours, theirs, base):
     return theirs if ours == base or (base is ABSENT and ours is None) else ABSENT
 
 
-def _independent(kind, ours, theirs):
-    """Whether two rows under one id were written separately, rather than one row edited twice."""
-    if kind == "items":
-        return " ".join(ours["quote"].split()) != " ".join(theirs["quote"].split())
-    if kind == "checks":
-        return (ours["kind"], ours.get("label")) != (theirs["kind"], theirs.get("label"))
-    return ours["text"] != theirs["text"]
-
-
 def _free_id(taken, row_id):
     match = re.fullmatch(r"(.*?)(\d+)", row_id)
     prefix = match.group(1) if match else row_id + "-"
@@ -96,31 +87,32 @@ def _free_id(taken, row_id):
 
 
 def _same(kind, one, other):
-    """Whether two rows under different ids are one decision, renamed by an earlier join. An item can
-    have changed status since; a check has to agree on every value it reads."""
+    """Whether two rows written or renamed apart are one decision. An item can have changed status since;
+    a check has to agree on every value it reads."""
     if kind == "checks":
         links = {"id"} | {field for owner, field in LINKS if owner == kind}
         return {key: one[key] for key in set(one) - links} == {key: other[key] for key in set(other) - links}
-    return not _independent(kind, one, other) and all(
-        one.get(field) == other.get(field) for field in ("text", "scope", "acceptance"))
+    return all(one.get(field) == other.get(field) for field in ("quote", "text", "scope", "acceptance"))
 
 
-def _pairs(kind, rows, others):
-    """{id in rows: id in others} for the rows that others holds under the same or another id."""
-    pairs = {row_id: row_id for row_id, row in rows.items()
-             if row_id in others and not _independent(kind, row, others[row_id])}
+def _pairs(kind, rows, others, edited=False):
+    """{id in rows: id in others} for the decisions both hold. With edited, others grew from rows, so a
+    row can also have changed its wording under the same id."""
+    pairs = {row_id: row_id for row_id, row in rows.items() if row_id in others and _same(kind, row, others[row_id])}
     left = [other for other in sorted(others, key=_natural) if other not in pairs]
     for row_id in sorted(set(rows) - set(pairs), key=_natural):
         found = next((other for other in left if _same(kind, rows[row_id], others[other])), None)
         if found is not None:
             pairs[row_id] = found
             left.remove(found)
+    if edited:
+        pairs.update({row_id: row_id for row_id in rows if row_id in left and row_id not in pairs})
     return pairs
 
 
 def holds(record, other):
     """Whether record has every row of other, under the same or another id."""
-    return all(len(_pairs(kind, _by_id(other, kind), _by_id(record, kind))) == len(_by_id(other, kind)) for kind in ROWS)
+    return all(len(_pairs(kind, _by_id(other, kind), _by_id(record, kind), edited=True)) == len(_by_id(other, kind)) for kind in ROWS)
 
 
 def _renames(kind, ours, theirs, base):
@@ -128,10 +120,7 @@ def _renames(kind, ours, theirs, base):
     decisions the same one. A decision that an earlier join renamed takes its newest id, unless
     another holds it."""
     copies = ours, theirs, base
-    known = [_pairs(kind, base, rows) for rows in (ours, theirs)]
-    for pairs, rows in zip(known, copies):
-        edited = [row_id for row_id in base if row_id in rows and row_id not in pairs and row_id not in pairs.values()]
-        pairs.update(zip(edited, edited))
+    known = [_pairs(kind, base, rows, edited=True) for rows in (ours, theirs)]
     decisions = [(known[0].get(row_id), known[1].get(row_id), row_id) for row_id in base]
     added = [{row_id: row for row_id, row in rows.items() if row_id not in pairs.values()}
              for rows, pairs in zip(copies, known)]
