@@ -96,8 +96,13 @@ def _free_id(taken, row_id):
 
 
 def _same(kind, one, other):
-    """Whether two rows under different ids are one decision, renamed by an earlier join."""
-    return not _independent(kind, one, other) and one.get("text") == other.get("text")
+    """Whether two rows under different ids are one decision, renamed by an earlier join. An item can
+    have changed status since; a check has to agree on every value it reads."""
+    if kind == "checks":
+        links = {"id"} | {field for owner, field in LINKS if owner == kind}
+        return {key: one[key] for key in set(one) - links} == {key: other[key] for key in set(other) - links}
+    return not _independent(kind, one, other) and all(
+        one.get(field) == other.get(field) for field in ("text", "scope", "acceptance"))
 
 
 def _pairs(kind, rows, others):
@@ -111,6 +116,11 @@ def _pairs(kind, rows, others):
             pairs[row_id] = found
             left.remove(found)
     return pairs
+
+
+def holds(record, other):
+    """Whether record has every row of other, under the same or another id."""
+    return all(len(_pairs(kind, _by_id(other, kind), _by_id(record, kind))) == len(_by_id(other, kind)) for kind in ROWS)
 
 
 def _renames(kind, ours, theirs, base):

@@ -196,6 +196,14 @@ class JoinRules(unittest.TestCase):
         self.assertEqual({row["quote"]: row["id"] for row in joined["items"]},
                          {row["quote"]: row["id"] for row in merged["items"]})
 
+    def test_unlabelled_checks_with_other_values_are_both_kept(self):
+        def budget(row_id, cap):
+            return {"id": row_id, "kind": "within_budget", "amounts": [5], "total_cap": cap}
+        joined, _ = join.join(record(checks=[budget("C1", 100)]), record(checks=[budget("C2", 20)]))
+        self.assertEqual([row["total_cap"] for row in joined["checks"]], [100, 20])
+        joined, _ = join.join(record(checks=[budget("C1", 100)]), record(checks=[budget("C2", 100)]))
+        self.assertEqual([row["id"] for row in joined["checks"]], ["C2"])
+
     def test_one_sided_change_wins_with_a_shared_copy(self):
         done = self.changed(I1={"status": "done"})
         joined, notes = join.join(self.base, done, self.base)

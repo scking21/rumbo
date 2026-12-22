@@ -302,6 +302,13 @@ class CloudTests(unittest.TestCase):
         self.assertIn("UP_TO_DATE", self.cloud.run("resume", stdin=old).stdout)
         self.assertEqual(self.cloud.load()["items"][0]["status"], "commitment")
 
+    def test_a_record_started_over_takes_an_old_capsule(self):
+        self.laptop.add("Use oak for the cabinets")
+        capsule = self.laptop.run("carry").stdout
+        os.unlink(self.laptop.record)
+        self.laptop.run("init", "--objective", "Plan the kitchen", "--quote", "-", stdin=GOAL)
+        self.assertIn("JOINED: 1 added", self.laptop.run("resume", stdin=capsule).stdout)
+
     def test_the_repository_skill_computes_a_schedule(self):
         doctor = subprocess.run([sys.executable, os.path.join(REPO, ".agents", "skills", "rumbo", "scripts", "record.py"),
                                  "doctor"], cwd=self.folder, env=self.laptop.env, capture_output=True, text=True, timeout=30)
