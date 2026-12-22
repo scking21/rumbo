@@ -12,6 +12,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -22,7 +23,11 @@ import join
 BEGIN = "--- rumbo capsule: a decision record from another computer; read it with record.py resume ---"
 END = "--- end rumbo capsule ---"
 SHARED_KEPT = 8
+SHARED_NAME = re.compile(r"([0-9a-f]{64})\.json")
 CAPSULE_LIMIT = 8 * 1024 * 1024
+# How verified-quotes.json marks a quote that arrived in a capsule: checked against the user's
+# messages on the other computer, or only reported by an agent there.
+HEARD_THERE, REPORTED = "capsule", "capsule, not heard"
 CHOICES = "both computers changed these: %s; run it again with --prefer here or --prefer there"
 START_NOTE = """rumbo: this computer has no decision record yet. If the task's brief holds a rumbo capsule, save it here first:
 python3 "%s" resume --record "%s" <<'CAPSULE'
@@ -54,14 +59,18 @@ def _read(record_path, R):
 
 
 def _shared_dir(record_path):
-    return os.path.join(os.path.dirname(os.path.abspath(record_path)), "shared")
+    folder = os.path.join(os.path.dirname(os.path.abspath(record_path)), "shared")
+    if os.path.islink(folder):
+        raise Refused(2, "SHARED_IS_A_LINK: %s must be a plain folder; remove the link" % folder)
+    return folder
 
 
 def _shared(record_path):
     """Digests of the copies this computer sent or received, newest first."""
     try:
         with os.scandir(_shared_dir(record_path)) as entries:
-            found = [(entry.stat().st_mtime_ns, entry.name[:-5]) for entry in entries if entry.name.endswith(".json")]
+            found = [(entry.stat(follow_symlinks=False).st_mtime_ns, SHARED_NAME.fullmatch(entry.name).group(1))
+                     for entry in entries if SHARED_NAME.fullmatch(entry.name) and entry.is_file(follow_symlinks=False)]
     except OSError:
         return []
     return [digest for _when, digest in sorted(found, reverse=True)]
@@ -71,7 +80,8 @@ def _keep_shared(record_path, record):
     folder = _shared_dir(record_path)
     os.makedirs(folder, mode=0o700, exist_ok=True)
     path = os.path.join(folder, join.digest(record) + ".json")
-    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as handle:
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    with os.fdopen(os.open(path, flags, 0o600), "w", encoding="utf-8") as handle:
         handle.write(capture._dump_preserving(record))
     os.utime(path)
     for digest in _shared(record_path)[SHARED_KEPT:]:
@@ -103,26 +113,40 @@ def _words(row):
     return row.get("quote"), row.get("text"), row.get("scope")
 
 
-def _heard(record_path, record, R):
-    """For each quote's words, which of its ledger keys the Stop gate has verified here."""
+def _standing(record_path, record, R):
+    """For each quote's words: its status and the (full, core) ledger entries it has here."""
     ledger = R._read_ledger(record_path) or {}
-    return {_words(_source(record, path)): tuple(key in ledger for key in R._fingerprints(record, path))
-            for path, _quote in R._quote_paths(record)}
+    return {_words(row): (row.get("status"), [ledger.get(key) for key in R._fingerprints(record, path)])
+            for path, _quote in R._quote_paths(record) for row in [_source(record, path)]}
 
 
-def _carry_ledger(record_path, record, before, received, R):
-    """Mark the quotes that arrived with a capsule, so the Stop gate here does not look for them in
-    a transcript that never held them. Quotes this computer already had keep the standing they had."""
+def _unheard(record_path, record, R):
+    """Ids of the items whose quote no Stop gate, here or on an earlier computer, found in the user's messages."""
+    standing = _standing(record_path, record, R)
+    return [row["id"] for row in record.get("items") or []
+            if all(entry is None or entry.get("session") == REPORTED for entry in standing[_words(row)][1])]
+
+
+def _carry_ledger(record_path, record, before, received, unheard, R):
+    """Enter the quotes that arrived with a capsule, so the Stop gate here does not look for them in a
+    transcript that never held them. Quotes already here keep the standing they had: a promotion made
+    on the other computer still needs the user's words."""
     ledger = R._read_ledger(record_path)
     if ledger is None:
         return
-    entry = {"session": "capsule", "seen": datetime.date.today().isoformat()}
-    arrived = {_words(row) for row in [received["objective"]] + (received.get("items") or [])}
+    today = datetime.date.today().isoformat()
+    arrived = {_words(row): {"session": REPORTED if row.get("id") in unheard else HEARD_THERE, "seen": today}
+               for row in [received["objective"]] + (received.get("items") or [])}
     for path, _quote in R._quote_paths(record):
-        words = _words(_source(record, path))
-        standing = before.get(words, (True, True) if words in arrived else (False, False))
-        for key, verified in zip(R._fingerprints(record, path), standing):
-            if verified:
+        row = _source(record, path)
+        words = _words(row)
+        if words in before:
+            status, (full, core) = before[words]
+            entries = (full if status == row.get("status") else None, core)
+        else:
+            entries = (arrived.get(words),) * 2
+        for key, entry in zip(R._fingerprints(record, path), entries):
+            if entry:
                 ledger.setdefault(key, entry)
     R._write_ledger(record_path, ledger)
 
@@ -133,10 +157,8 @@ def _count(number, noun):
 
 def cmd_carry(args, R):
     record, _digest = _read(args.record, R)
-    heard = _heard(args.record, record, R)
-    unheard = [row["id"] for row in record.get("items") or [] if not any(heard[_words(row)])]
     capsule = {"rumbo_capsule": 1, "sha256": join.digest(record), "seen": _shared(args.record),
-               "unheard": unheard, "record": record}
+               "unheard": _unheard(args.record, record, R), "record": record}
     _keep_shared(args.record, record)
     print("%s\n%s\n%s" % (BEGIN, capture._dump_preserving(capsule, indent=None).rstrip("\n"), END))
     print("rumbo: this holds the user's exact words. Put it only in the next session's own brief or in the reply "
@@ -164,6 +186,7 @@ def _read_capsule(text, R):
 
 
 def cmd_resume(args, R):
+    _shared_dir(args.record)
     theirs, seen, unheard = _read_capsule(sys.stdin.read(CAPSULE_LIMIT), R)
     notes = {"renamed": [], "review": []}
     if not os.path.lexists(args.record):
@@ -175,7 +198,7 @@ def cmd_resume(args, R):
                                   _count(len(joined.get("checks") or []), "check")))
     else:
         ours, file_digest = _read(args.record, R)
-        before = _heard(args.record, ours, R)
+        before = _standing(args.record, ours, R)
         try:
             joined, notes = join.join(ours, theirs, _base(args.record, ours, theirs, seen, R), args.prefer)
         except join.Unsettled as error:
@@ -197,13 +220,13 @@ def cmd_resume(args, R):
         print("JOINED: %d added, %d changed" % (len(set(new) - set(old)),
                                                 sum(new[key] != old[key] for key in set(new) & set(old))))
     _keep_shared(args.record, theirs)
-    _carry_ledger(args.record, joined, before, theirs, R)
+    _carry_ledger(args.record, joined, before, theirs, unheard, R)
     for _kind, side, old_id, new_id in notes["renamed"]:
         print("RENAMED: %s from this computer is now %s" % (old_id, new_id) if side == "here"
               else "RENAMED: %s from the other computer is now %s" % (old_id, new_id))
     if unheard:
-        print("NOT_HEARD: no hook on the other computer checked these quotes against the user's messages: %s"
-              % ", ".join(map(str, unheard)))
+        print("NOT_HEARD: an agent reported these quotes and no hook found them in the user's messages: %s. Before a step "
+              "that is hard to undo, confirm such an approval with the user" % ", ".join(map(str, unheard)))
     for line in notes["review"]:
         print("REVIEW %s" % line)
     return 1 if notes["review"] else 0

@@ -214,6 +214,46 @@ class CloudTests(unittest.TestCase):
         self.move(self.cloud, self.laptop)
         self.assertIn("UNVERIFIED", self.gate(self.laptop, [GOAL]).stdout)
 
+    def test_a_promotion_made_elsewhere_still_needs_the_users_words(self):
+        self.laptop.add("Use oak for the cabinets", "draft")
+        self.assertEqual(self.gate(self.laptop, [GOAL + " Use oak for the cabinets"]).stdout, "")
+        self.move(self.laptop, self.cloud)
+        self.cloud.edit(lambda rec: rec["items"][0].update(status="commitment"))
+        self.move(self.cloud, self.laptop)
+        self.assertEqual(self.laptop.load()["items"][0]["status"], "commitment")
+        self.assertIn("items[0].quote: UNVERIFIED", self.gate(self.laptop, ["Continue.", "Go on."]).stdout)
+
+    def test_a_reported_quote_stays_reported_on_every_later_computer(self):
+        self.laptop.add("Use oak for the cabinets")
+        self.move(self.laptop, self.cloud)
+        self.assertEqual(self.gate(self.cloud, ["Continue."]).stdout, "")
+        third = Computer(self.folder, "third")
+        self.assertIn("NOT_HEARD", self.move(self.cloud, third).stdout)
+        self.gate(self.laptop, [GOAL + " Use oak for the cabinets"])
+        fourth = Computer(self.folder, "fourth")
+        self.assertNotIn("NOT_HEARD", self.move(self.laptop, fourth).stdout)
+
+    def test_shared_copies_never_follow_a_link_or_remove_other_files(self):
+        outside = os.path.join(self.folder, "outside")
+        os.makedirs(outside)
+        shared = os.path.join(self.laptop.project, ".rumbo", "shared")
+        os.symlink(outside, shared)
+        capsule = self.cloud.run("init", "--objective", "x", "--quote", "x") and self.cloud.run("carry").stdout
+        before = self.laptop.load()
+        self.assertEqual(self.laptop.run("carry").returncode, 2)
+        self.assertEqual(self.laptop.run("resume", "--prefer", "there", stdin=capsule).returncode, 2)
+        self.assertEqual((os.listdir(outside), self.laptop.load()), ([], before))
+        os.unlink(shared)
+        os.makedirs(shared)
+        with open(os.path.join(shared, "notes.json"), "w") as handle:
+            handle.write("mine")
+        for number in range(10):
+            self.laptop.add("Decision %d" % number)
+            self.assertEqual(self.laptop.run("carry").returncode, 0)
+        kept = os.listdir(shared)
+        self.assertIn("notes.json", kept)
+        self.assertEqual(len(kept), 9)
+
     def test_the_cloud_start_hook_speaks_only_on_an_empty_cloud_computer(self):
         def start(computer, **env):
             return subprocess.run(["sh", os.path.join(ROOT, "scripts", "cloud-start.sh")], input="{}", text=True,
