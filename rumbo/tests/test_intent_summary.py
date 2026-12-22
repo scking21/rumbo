@@ -14,14 +14,15 @@ import record as record_module  # noqa: E402
 
 
 class IntentSummaryTests(unittest.TestCase):
-    def show(self, items, limit=1500):
+    def show(self, items, limit=1500, prompt=None):
         record = {"version": 1, "objective": {"text": "Pick a venue", "quote": "Help us pick a venue."},
                   "items": items, "checks": []}
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "record.json"
             path.write_text(json.dumps(record), encoding="utf-8")
             output = subprocess.run([sys.executable, str(SCRIPT), "show", "--record", str(path),
-                                     "--max-chars", str(limit)], input="", capture_output=True,
+                                     "--max-chars", str(limit)],
+                                    input="" if prompt is None else json.dumps({"prompt": prompt}), capture_output=True,
                                     text=True, check=True, timeout=10).stdout
         lines = output.splitlines()
         self.assertEqual(lines[-2:], ["--- end rumbo record ---", record_module.ASK_NOTE])
@@ -121,6 +122,19 @@ class IntentSummaryTests(unittest.TestCase):
         limit = len("\n".join(expected))
         shown = "\n".join(self.show(items, limit))
         self.assertEqual(shown, "\n".join(expected) + "…(truncated)")
+
+    def test_crowded_summary_leads_with_what_the_prompt_is_about(self):
+        colors = "red blue green white black brown gray pink teal gold".split()
+        items = [{"id": "I%d" % n, "status": "commitment", "text": "Paint room %s" % color, "quote": "Use %s." % color}
+                 for n, color in enumerate(colors)]
+        items.append({"id": "J", "status": "commitment", "text": "Paint room ivory", "quote": "Use ivory.",
+                      "replaces": ["I4"]})
+        for prompt, first in (("Is brown still right?", "I5"), ("What about I3?", "I3"),
+                              ("What did we decide about Paint room black?", "J")):
+            lines = self.show(items, 130, prompt)
+            self.assertTrue(lines[1].startswith("[commitment] %s " % first), (prompt, lines))
+            self.assertEqual(len(lines), len(set(lines)))
+        self.assertEqual(self.show(items, 130, "Thanks!"), self.show(items, 130))
 
     def test_crowded_summary_skips_an_oversize_item_with_a_trailing_scope(self):
         items = [

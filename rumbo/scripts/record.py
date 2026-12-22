@@ -6973,19 +6973,22 @@ def _recent_and_early(rows):
         yield rows[first]
 
 
-def _crowded_summary(header, status_groups, limit):
-    """Keep the header and whole decision rows from different statuses when space is tight."""
+PROMPT_ROWS = 5  # how many decisions the prompt is about lead a crowded summary
+
+
+def _crowded_summary(header, status_groups, limit, first=()):
+    """Keep the header and whole decision rows when space is tight: the rows in first, then some from
+    each status."""
     if len(header) >= limit:
         return header[:limit] + TRUNCATION_MARKER
     lines = [header]
     remaining = limit - len(header)
     # Rotate statuses so a long run of commitments cannot hide every trial or rejection.
     groups = [_recent_and_early(group) for group in status_groups]
-    for candidates in itertools.zip_longest(*groups):
-        for line in candidates:
-            if line is not None and len(line) + 1 <= remaining:
-                lines.append(line)
-                remaining -= len(line) + 1
+    for line in itertools.chain(first, *itertools.zip_longest(*groups)):
+        if line is not None and line not in lines and len(line) + 1 <= remaining:
+            lines.append(line)
+            remaining -= len(line) + 1
     return "\n".join(lines) + TRUNCATION_MARKER
 
 
@@ -7049,6 +7052,7 @@ def cmd_show(args):
     header = "\n".join(lines)
     status_groups = []
     quotes = []
+    rows = {}
     for status in STATUS_ORDER:
         status_lines = []
         for item in by_status.get(status, []):
@@ -7058,6 +7062,7 @@ def cmd_show(args):
             if scope:
                 line += " (scope: %s)" % _summary_field(scope)
             status_lines.append(line)
+            rows[item["id"]] = line
             quotes.append(("Recorded quote %s" % label, item["quote"]))
         if status_lines:
             status_groups.append(status_lines)
@@ -7097,7 +7102,10 @@ def cmd_show(args):
             remaining_header = [line for line in header.split("\n") if line != prefix
                                 and not line.startswith("OUTCOME " + lead["id"] + " [" + lead["status"] + "] ")]
             header = "\n".join([prefix, priority_line] + remaining_header)
-        text = _crowded_summary(header, status_groups, limit)
+        prompt = payload.get("prompt") if payload is not None else None
+        named = _lookup_rank(items, _item_replacements(items), _typed_text(prompt))[0] if isinstance(prompt, str) else []
+        text = _crowded_summary(header, status_groups, limit,
+                                [rows[item["id"]] for item in named[:PROMPT_ROWS] if item["id"] in rows])
     else:
         # Keep status and scope ahead of evidence. A clipped quote can lose
         # exactly the word that qualifies a decision, so show it whole or skip it.

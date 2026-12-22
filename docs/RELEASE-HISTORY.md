@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-22 · [0.3.75 · A crowded summary leads with what the prompt is about](UPDATE-2026-12-22-prompt-summary.md)
 - 2026-12-22 · [0.3.74 · Check a schedule whose durations are ranges](UPDATE-2026-12-22-ranges.md)
 - 2026-12-22 · [0.3.73 · Rumbo on cloud computers](UPDATE-2026-12-22-cloud-computers.md)
 - 2026-12-17 · [0.3.72 · a local log of what the hooks did, and a report on it](UPDATE-2026-12-17-activity-log.md)

@@ -74,7 +74,7 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | --- | --- | --- |
 | Python engine | **0.3.22** | [Preserve approval after a lost check reply](docs/CHECK-RECOVERY.md) when a worker reconnects. |
 | Local Codex plugin | **0.3.43** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
-| Claude Code plugin | **0.3.74** | [Rumbo on cloud computers](docs/CLOUD.md): a skill that needs no hooks for Codex Cloud, dots, Duet and Claude cloud sessions, and `carry` and `resume` to move a record between computers. Keeps 0.3.72's [activity log](docs/UPDATE-2026-12-17-activity-log.md) and 0.3.71's [schedule check](docs/UPDATE-2026-12-17-finishes-by.md). |
+| Claude Code plugin | **0.3.75** | [Rumbo on cloud computers](docs/CLOUD.md): a skill that needs no hooks for Codex Cloud, dots, Duet and Claude cloud sessions, and `carry` and `resume` to move a record between computers. Keeps 0.3.72's [activity log](docs/UPDATE-2026-12-17-activity-log.md) and 0.3.71's [schedule check](docs/UPDATE-2026-12-17-finishes-by.md). |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
