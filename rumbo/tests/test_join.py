@@ -204,6 +204,14 @@ class JoinRules(unittest.TestCase):
         self.assertEqual({row["text"] for row in joined["items"]}, {"Use oak", "Keep the sink"})
         self.assertEqual(join.digest(joined), join.digest(join.join(theirs, ours, record())[0]))
 
+    def test_equal_checks_on_different_items_are_both_kept(self):
+        cap = [{"id": "C1", "kind": "within_budget", "amounts": [40, 50], "total_cap": 100, "refs": ["I1"]}]
+        ours, theirs = (record(item("I1", quote), checks=cap) for quote in ("Tiles at most 100.", "Paint at most 100."))
+        joined, _ = join.join(ours, theirs, record())
+        said = {row["id"]: row["quote"] for row in joined["items"]}
+        self.assertEqual({said[row["refs"][0]] for row in joined["checks"]}, {"Tiles at most 100.", "Paint at most 100."})
+        self.assertTrue(join.holds(joined, ours) and join.holds(joined, theirs))
+
     def test_unlabelled_checks_with_other_values_are_both_kept(self):
         def budget(row_id, cap):
             return {"id": row_id, "kind": "within_budget", "amounts": [5], "total_cap": cap}

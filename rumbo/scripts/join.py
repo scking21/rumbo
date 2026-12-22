@@ -88,10 +88,10 @@ def _free_id(taken, row_id):
 
 def _same(kind, one, other):
     """Whether two rows written or renamed apart are one decision. An item can have changed status since;
-    a check has to agree on every value it reads."""
+    a check has to agree on every value it reads and rest on the same items, whose ids agree by now."""
     if kind == "checks":
-        links = {"id"} | {field for owner, field in LINKS if owner == kind}
-        return {key: one[key] for key in set(one) - links} == {key: other[key] for key in set(other) - links}
+        return all(one.get(field) == other.get(field) for field in set(one) | set(other) if field not in (
+            "id", "replaces", "refs")) and set(one.get("refs") or ()) == set(other.get("refs") or ())
     return all(one.get(field) == other.get(field) for field in ("quote", "text", "scope", "acceptance"))
 
 
@@ -111,8 +111,14 @@ def _pairs(kind, rows, others, edited=False):
 
 
 def holds(record, other):
-    """Whether record has every row of other, under the same or another id."""
-    return all(len(_pairs(kind, _by_id(other, kind), _by_id(record, kind), edited=True)) == len(_by_id(other, kind)) for kind in ROWS)
+    """Whether record, which grew from other, still has every row of it, under the same or another id."""
+    for kind in ROWS:
+        rows = _by_id(other, kind)
+        pairs = _pairs(kind, rows, _by_id(record, kind), edited=True)
+        if len(pairs) < len(rows):
+            return False
+        other = _relabel(other, {kind: pairs})
+    return True
 
 
 def _renames(kind, ours, theirs, base):
@@ -148,22 +154,23 @@ def _renames(kind, ours, theirs, base):
 
 
 def _relabel(record, maps):
-    """A copy of record with each kind's ids and every link to them renamed."""
-    if not any(maps.values()):
+    """A copy of record with the ids of the kinds in maps, and every link to them, renamed."""
+    renamed = {kind: maps.get(kind) or {} for kind in ROWS}
+    if not any(renamed.values()):
         return record
     out = dict(record)
     for kind in ROWS:
         rows = []
         for row in record.get(kind) or []:
-            row = dict(row, id=maps[kind].get(row["id"], row["id"]))
+            row = dict(row, id=renamed[kind].get(row["id"], row["id"]))
             for (owner, field), named in LINKS.items():
                 value = row.get(field)
                 if owner != kind or value is None:
                     continue
-                row[field] = ([maps[named].get(ref, ref) for ref in value] if isinstance(value, list)
-                              else maps[named].get(value, value))
+                row[field] = ([renamed[named].get(ref, ref) for ref in value] if isinstance(value, list)
+                              else renamed[named].get(value, value))
             if row.get("source_check"):
-                row["source_check"] = {key: maps["items"].get(value, value) if key in SOURCE_LINKS else value
+                row["source_check"] = {key: renamed["items"].get(value, value) if key in SOURCE_LINKS else value
                                        for key, value in row["source_check"].items()}
             rows.append(row)
         if record.get(kind) is not None:
@@ -232,11 +239,14 @@ def join(ours, theirs, base=None, prefer=None):
     """
     base = base or {}
     maps = ({}, {}, {})
-    for kind in ROWS:
-        for side, renamed in enumerate(_renames(kind, _by_id(ours, kind), _by_id(theirs, kind), _by_id(base, kind))):
-            maps[side][kind] = renamed
     here_ids, there_ids = ({kind: _by_id(rec, kind) for kind in ROWS} for rec in (ours, theirs))
-    ours, theirs, base = (_relabel(rec, names) for rec, names in zip((ours, theirs, base), maps))
+    copies = ours, theirs, base
+    for kind in ROWS:  # items first, so that a check can be compared by the items it rests on
+        renames = _renames(kind, *(_by_id(rec, kind) for rec in copies))
+        copies = [_relabel(rec, {kind: names}) for rec, names in zip(copies, renames)]
+        for side, names in zip(maps, renames):
+            side[kind] = names
+    ours, theirs, base = copies
     review, unsettled = [], []
 
     def settle(name, here, there):
