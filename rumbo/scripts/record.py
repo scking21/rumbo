@@ -2147,51 +2147,69 @@ _GAP = r"[\s-]{0,3}"
 _TO = r"(?:to|or|and|[-\u2013\u2014])"
 WEEK_UNIT = _lazy_pattern(r"[^\S\n]{0,3}(?:%s[^\S\n]{0,3}[\w-]{1,20}?)?[ \t-]{0,3}(?:work(?:ing)?[ \t-]{0,3})?weeks?\b" % _TO,
                           re.IGNORECASE)
-WEEK_WORD = _lazy_pattern(r"(?<![^\W_])weeks?\b", re.IGNORECASE)
+WEEK_WORD = _lazy_pattern(r"(?<![^\W_])weeks?\b(?!\s{1,3}and\s{1,3}(?:(?:a|one)\s{1,3})?(?:half|quarter|[\w-]{1,12}\s{1,3}days?)\b)",
+                          re.IGNORECASE)
 WEEK_COUNT = _lazy_pattern(r"(?<![\w./-])(?:([\w-]{1,20}?)\s{0,3}%s\s{0,3})?((?!half|quarter|[\w-]*[\u00bc-\u00be])[\w-]{1,20}?)%s(?:work(?:ing)?%s)?\Z" % (_TO, _GAP, _GAP),
                            re.IGNORECASE)
 LASTS_A_WEEK = _lazy_pattern(r"\b(?:takes?|taking|lasts?|needs?|for|about|in|another)\s{1,3}a\s{1,3}\Z", re.IGNORECASE)
 WEEK_WINDOW = 60
 
 
+# What a sentence says, not every word it holds: "they work Saturdays" gives a six day week, while
+# "we stopped working Saturdays" and "it needs two coats" give no week and no pair of hands.
+_WORKS = (r"(?:\b(?:we|they|i|you|he|she|crews?|team|guys)\s{1,3}(?:(?:all|also|can|do|will)\s{1,3})?work|\bworks)"
+          r"\s{1,3}(?:(?:on|every)\s{1,3})?")
+_TOO = r"(?:\s{1,3}(?:too|included|as\s{1,3}well)\b)"
+
+
 def _workweek_words(days, last_day, others):
-    return _lazy_pattern(r"\b(?:%s)%sdays?\b%s(?:(?:a|per|each)\b%s)?(?:work(?:ing)?%s)?week"
+    return _lazy_pattern(r"\b(?:%s)%sdays?\b%s(?:(?:a|per|each)\b%s)?(?:work(?:ing)?%s)?week\b"
+                         r"(?!\s{1,3}(?:is|are|was|were|would|isn|aren)\b)"
                          r"|\bmon(?:day)?s?\s{0,3}(?:to|through|thru|[-\u2013])\s{0,3}%s\b|%s"
                          % (days, _GAP, _GAP, _GAP, _GAP, last_day, others), re.IGNORECASE)
 
 
 WORKWEEK_WORDS = {
-    5: _workweek_words("five|5", "fri(?:day)?s?", r"\bweekdays\b"),
-    6: _workweek_words("six|6", "sat(?:urday)?s?", r"\bsaturdays\b|\bevery\s{1,3}day\s{1,3}SUNDAY_OFF\b"),
-    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bevery\s{1,3}(?:single\s{1,3})?day\b(?!\s{1,3}but\b)|\bweekends\b|\bsundays\b"),
+    5: _workweek_words("five|5", "fri(?:day)?s?", _WORKS + r"weekdays\b"),
+    6: _workweek_words("six|6", "sat(?:urday)?s?", _WORKS + r"saturdays?\b|\bsaturdays" + _TOO
+                       + r"|\bevery\s{1,3}day\s{1,3}(?:but|except)\s{1,3}(?:on\s{1,3})?sundays?\b"),
+    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bevery\s{1,3}(?:single\s{1,3})?day\b(?!\s{1,3}(?:but|except)\b)|\b(?:week)?ends"
+                       + _TOO + r"|\bsundays" + _TOO),
 }
-NOT_SAID = _lazy_pattern(r"\?|n['\u2019]t\b|\b(?:no|not|cannot|never|nobody|none|neither|nor|without|unless|if|whether|maybe|"
-                         r"perhaps|might|could|should|would|off|closed|free|out|rest|skip\w*|avoid\w*|except|excluding)\b",
-                         re.IGNORECASE)
-SUNDAY_OFF = _lazy_pattern(r"\b(?:no|not|never|except|but|closed|off)\b[^.;!?\n]{0,12}\bsun(?:day)?s?\b"
-                           r"|\bsun(?:day)?s?\b[^.;!?\n]{0,12}\b(?:off|closed|free|out)\b", re.IGNORECASE)
-SENTENCE = _lazy_pattern(r"[^.;!?\n]*[.;!?\n]?")
+_PEOPLE = (r"(?:people|persons|workers|helpers|friends|volunteers|employees|guys|men|women|crews|teams|painters|carpenters|"
+           r"plumbers|electricians|installers|roofers|contractors|developers|engineers)")
+_AT_ONCE = r"(?:at\s{1,3}(?:once|a\s{1,3}time|the\s{1,3}same\s{1,3}time)|in\s{1,3}parallel|side\s{1,3}by\s{1,3}side)"
+HANDS = _lazy_pattern(r"\b(?:crew|team)\s{1,3}of\s{1,3}([\w-]{1,12})\b"
+                      r"|\b([\w-]{1,12})\s{1,3}(?:(?:other\s{1,3})?%s|of\s{1,3}(?:us|them)|(?:[a-z]{1,20}\s{1,3})?%s)\b"
+                      r"(?!\s{1,3}(?:\w{1,10}n['\u2019]t|cannot|(?:are|can|will|do)\s{1,3}not)\b)"
+                      % (_PEOPLE, _AT_ONCE), re.IGNORECASE)
+PAIR = _lazy_pattern(r"\bboth\s{1,3}of\s{1,3}us\b|\ba\s{1,3}couple\s{1,3}of\s{1,3}us\b|\bmy\s{1,3}\w{1,20}\s{1,3}and\s{1,3}(?:i|me)\b",
+                     re.IGNORECASE)
+ALONE = _lazy_pattern(r"\b(?:alone|solo|by myself|doing it myself|on my own|(?:just|only) me|one (?:\w{1,20} )?at a time|"
+                      r"one (?:person|worker|man|pair of hands))\b", re.IGNORECASE)
+NOT_SAID = _lazy_pattern(r"(?:n['\u2019]t\b|\b(?:no|not|cannot|never|nobody|none|neither|nor|without|unless|if|whether|maybe|"
+                         r"perhaps|might|could|should|would|to|stop\w*|quit)\b)[^,]*\Z", re.IGNORECASE)
+SENTENCE = _lazy_pattern(r"[^.;!?\n]+[.;!?\n]?")
 
 
-def _is_said(pattern, source):
-    """True when a sentence of source has pattern and nothing that denies it, doubts it or asks."""
-    return any(pattern.search(sentence) and not NOT_SAID.search(sentence) for sentence in SENTENCE.findall(source))
+def _said(pattern, source):
+    """Each match of pattern that its sentence states: not one that is denied, doubted or asked."""
+    for sentence in SENTENCE.findall(source):
+        for match in pattern.finditer(sentence):
+            if not NOT_SAID.search(sentence[:match.start()]) and not sentence.endswith("?"):
+                yield match
 
 
 def _is_week_sourced(week, source):
-    """True when source says that many days are worked a week. Sundays off do not deny a six day week."""
-    return _is_said(WORKWEEK_WORDS[week], SUNDAY_OFF.sub("SUNDAY_OFF", source) if week == 6 else source)
-
-
-ALONE = _lazy_pattern(r"\b(?:alone|solo|(?:by|doing it) myself|on my own|(?:just|only) me|one (?:\w+ )?at a time|"
-                      r"one (?:person|worker|man|pair of hands))\b", re.IGNORECASE)
+    """True when source says that many days are worked a week."""
+    return any(True for _ in _said(WORKWEEK_WORDS[week], source))
 
 
 def _is_at_once_sourced(count, source):
-    """True when source gives count as a number that is no length of time, or for one says the work is done alone."""
-    if count == 1:
-        return _is_said(ALONE, source)
-    return _is_number_sourced(count, source, MONEY_EXCLUDED_UNIT)
+    """True when source says how many work on it or run at the same time, or for one that the work is done alone."""
+    if any(True for _ in _said(ALONE if count == 1 else PAIR, source)) and count <= 2:
+        return True
+    return any(_is_number_sourced(count, match[1] or match[2]) for match in _said(HANDS, source))
 
 
 def _is_workdays_sourced(days, week, source):
@@ -4305,7 +4323,8 @@ def schedule_forecast(check):
     the most for the finish to be on time, one way to save them, or None when no way was found.
 
     With at_once these are for one concrete order, in which a task also waits for the one before it in
-    its slot: the best order found, and for on_time_if maybe another. order lists its rows. A late plan
+    its slot: the best order found, whose rows order lists. When only another order can be saved,
+    on_time_if is for that one, and on_time_order lists its rows. A late plan
     with no on_time_if has proved: True when every order is late, even with every task at its fewest.
     """
     key = _check_values_key(check)
@@ -4342,6 +4361,7 @@ def _run_forecast(check):
         if slots:
             given = state
             state, order, hopeless = _in_slots(engine, given, spec, slots)
+            in_order = False
         if ranged and spec["deadline"] >= spec["start"]:
             spec["minimum_workdays"] = fewest
         result = engine.forecast(state, spec)
@@ -4350,8 +4370,9 @@ def _run_forecast(check):
             best = engine.forecast(state, quickest)
             saving = result.get("compression", {"status": "out_of_reach"})
             if slots and saving["status"] == "out_of_reach":
-                other, _, hopeless = _in_slots(engine, given, quickest, slots)
+                other, faster, hopeless = _in_slots(engine, given, quickest, slots)
                 saving = engine.forecast(other, spec).get("compression", saving)
+                in_order = saving["status"] != "out_of_reach"
     except Exception as error:
         raise ScheduleFault("CHECK_BAD_VALUE: the schedule engine refused this check: %s" % error) from error
     rows = {row["id"]: row for row in result["tasks"]}
@@ -4366,6 +4387,8 @@ def _run_forecast(check):
             {"id": row["id"], "workdays": row["to_workdays"], "most": row["from_workdays"]} for row in saving["changes"]]
     if slots:
         plan["order"] = order
+        if in_order:
+            plan["on_time_order"] = faster
         if plan["margin_workdays"] < 0 and not plan.get("on_time_if"):
             plan["proved"] = hopeless
     return plan
@@ -4412,8 +4435,9 @@ def _schedule_detail(check, plan):
     elif ranged:
         saved = ["%s takes %d instead of %d" % (row["id"], row["workdays"], row["most"]) for row in plan["on_time_if"]]
         more = len(saved) - 4
-        needs = " at the latest; on time if, for example, %s%s" % (
-            " and ".join(saved[:4]), " and %d more run shorter (see explain)" % more if more > 0 else "")
+        needs = " at the latest; on time if, for example, %s%s%s" % (
+            " and ".join(saved[:4]), " and %d more run shorter (see explain)" % more if more > 0 else "",
+            ", in another order (see explain)" if "on_time_order" in plan else "")
     elif not plan.get("proved", True):
         needs = UNPROVED
     return "finishes %s late for %s (must finish %s it)%s; %s" % (

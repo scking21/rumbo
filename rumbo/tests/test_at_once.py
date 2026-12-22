@@ -63,8 +63,14 @@ class AtOnceMath(unittest.TestCase):
                     if plan.get("on_time_if"):
                         shorter += 1
                         saved = json.loads(json.dumps(check))
+                        order = plan.get("on_time_order", plan["order"])
                         for row in plan["on_time_if"]:
                             next(task for task in saved["tasks"] if task["id"] == row["id"])["workdays"] = row["workdays"]
+                        for lane in {row["slot"] for row in order}:
+                            queue = [row["id"] for row in order if row["slot"] == lane]
+                            for before, name in zip(queue, queue[1:]):
+                                task = next(task for task in saved["tasks"] if task["id"] == name)
+                                task["after"] = task.get("after", []) + [before]
                         self.assertLessEqual(soonest(saved, 1), last.isoformat())
                     else:
                         self.assertTrue(plan["proved"])
@@ -105,6 +111,11 @@ class AtOnceCheck(Project):
                                       (1, "I can't do it alone.", False), (1, "There is one bathroom.", False),
                                       (1, "Should I do it alone?", False), (1, "Nobody works alone.", False),
                                       (2, "Two of us are working on it.", True), (2, "It rained for 2 days.", False),
+                                      (2, "Not two, just me.", False), (1, "Not two, just me.", True),
+                                      (2, "We can't get two crews.", False), (2, "It needs 2 coats.", False),
+                                      (1, "It is just me, so no rush.", True), (2, "My brother and I do it.", True),
+                                      (2, "We can do two rooms at a time.", True), (3, "I hired 3 painters.", True),
+                                      (4, "A crew of four.", True), (3, "3 people can't come.", False),
                                       (3, "Two of us are working on it.", False)):
             with self.subTest(words=words, count=count):
                 self.assertEqual("at_once %d" % count not in self.check(words, at_once=count), sourced)
@@ -119,6 +130,15 @@ class AtOnceCheck(Project):
         tried = self.run_record("slip", "--record", self.path, "C1", "--set", "at_once=2").stdout
         self.assertIn("what-if  finish 2027-10-25, margin +4 workdays, on time", tried)
         self.assertEqual(self.run_record("slip", "--record", self.path, "C1", "--set", "at_once=0").returncode, 2)
+
+    def test_a_saving_that_needs_another_order_names_it(self):
+        check = dict(KITCHEN, start="2027-01-01", due="2027-01-15", rule="before", workweek=7, at_once=1, tasks=[
+            {"id": "a", "workdays": 3}, {"id": "b", "workdays": [3, 5]},
+            {"id": "c", "workdays": [8, 11], "not_before": "2027-01-06"}])
+        plan = record.schedule_forecast(check)
+        self.assertEqual([row["id"] for row in plan["order"]], ["b", "c", "a"])
+        self.assertEqual([row["id"] for row in plan["on_time_order"]], ["a", "b", "c"])
+        self.assertIn("c takes 8 instead of 11, in another order (see explain)", record.evaluate_check(check)[1])
 
     def test_a_late_order_that_is_not_proved_best_says_so(self):
         rng = random.Random(4)
