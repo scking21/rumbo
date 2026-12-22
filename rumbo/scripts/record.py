@@ -2178,7 +2178,7 @@ WORKWEEK_WORDS = {
                        + _TOO + r"|\bsundays" + _TOO),
 }
 NOT_SAID = _lazy_pattern(r"(?:n['\u2019]t\b|\b(?:no|not|cannot|never|nobody|none|neither|nor|without|unless|if|whether|maybe|"
-                         r"perhaps|might|could|should|would|to|stop\w*|quit)\b)[^,]*\Z", re.IGNORECASE)
+                         r"perhaps|might|could|should|would|to|stop\w*|quit|doubt\w*|unlikely|hardly|rarely|hope|wish)\b)[^,]*\Z", re.IGNORECASE)
 SENTENCE = _lazy_pattern(r"[^.;!?\n]+[.;!?\n]?")
 
 
@@ -4392,11 +4392,15 @@ def _finish_text(plan):
     return plan["finish"] if earliest == plan["finish"] else "%s to %s" % (earliest, plan["finish"])
 
 
+def _path_text(check, plan):
+    return "critical path%s%s %s" % (
+        " with %d at once" % check["at_once"] if "at_once" in check else "",
+        {6: ", working Saturdays,", 7: ", working every day,"}.get(check.get("workweek"), ""), " -> ".join(plan["critical"]))
+
+
 def _schedule_detail(check, plan):
     margin = plan["margin_workdays"]
-    path = "critical path%s%s %s" % (" with %d at once" % check["at_once"] if "order" in plan else "",
-                                      {6: ", working Saturdays,", 7: ", working every day,"}.get(check.get("workweek"), ""),
-                                      " -> ".join(plan["critical"]))
+    path = _path_text(check, plan)
     ranged = "earliest" in plan
     days = "%s, %d workday%s" % (_finish_text(plan), abs(margin), "" if abs(margin) == 1 else "s")
     if margin >= 0:
@@ -4768,6 +4772,7 @@ def explain_checks(record, *, review_roles=False, review_pairings=False):
             if finish > end:
                 row["overrun_split"] = _overrun_split(_at_end(check, 1)["segments_min"], end - parse_time(check["start"]))
         elif check["kind"] == "finishes_by":
+            row.update({field: check[field] for field in ("workweek", "at_once") if field in check})
             try:
                 row.update(schedule_forecast(check))
             except ScheduleFault as fault:
@@ -6145,9 +6150,9 @@ def cmd_slip(args):
             check["id"], check["kind"], " " + check["label"] if check.get("label") else "")]
         for name, version in rows:
             plan = schedule_forecast(version)
-            lines.append("%-8s finish %s, margin %+d workday%s, %s; critical path %s" % (
+            lines.append("%-8s finish %s, margin %+d workday%s, %s; %s" % (
                 name, _finish_text(plan), plan["margin_workdays"], "" if abs(plan["margin_workdays"]) == 1 else "s",
-                "on time" if plan["margin_workdays"] >= 0 else "late", " -> ".join(plan["critical"])))
+                "on time" if plan["margin_workdays"] >= 0 else "late", _path_text(version, plan)))
     except ScheduleFault as fault:
         print(fault, file=sys.stderr)
         return 2

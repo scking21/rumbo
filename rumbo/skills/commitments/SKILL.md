@@ -177,7 +177,8 @@ budget cap, add a check:
   When the user says they work alone, or how many tasks can go on together, add
   `at_once` (1 for alone; a crew that does each task together is also 1). When they
   did not say and tasks overlap, tell them the plan counts on that. The result line
-  names the week and the limit it counts on; if either is your guess, say so. With a range the check passes only if the slowest case is on
+  names the limit, and a work week beyond Monday to Friday; if either is your guess,
+  say so. With a range the check passes only if the slowest case is on
   time; its line says whether the fastest case is, and what has to go short for
   the plan to hold: tell the user that. A plan that is on time ends with the last
   day its first critical task can start, and `explain` lists `start_by` for every

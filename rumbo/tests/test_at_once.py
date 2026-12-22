@@ -124,7 +124,7 @@ class AtOnceCheck(Project):
     def test_slip_tries_another_number_of_people(self):
         self.check("I am doing it alone.", at_once=1)
         tried = self.run_record("slip", "--record", self.path, "C1", "--set", "at_once=2").stdout
-        self.assertIn("what-if  finish 2027-10-25, margin +4 workdays, on time", tried)
+        self.assertIn("what-if  finish 2027-10-25, margin +4 workdays, on time; critical path with 2 at once", tried)
         self.assertEqual(self.run_record("slip", "--record", self.path, "C1", "--set", "at_once=0").returncode, 2)
 
     def test_a_saving_that_needs_another_order_names_it(self):
