@@ -1,6 +1,6 @@
 # Run Rumbo on a cloud computer
 
-Cloud computers differ from a laptop in two ways that stopped Rumbo working there: they start from a fresh clone, where the ignored `.rumbo/` folder does not exist, and several of them never run a plugin's hooks. The `rumbo` skill needs neither. It is one folder with Python 3.9 scripts, and the agent runs the steps the hooks would.
+Cloud computers differ from a laptop in two ways that stopped Rumbo working there: a new session starts from a fresh clone or from an environment's saved files, so the `.rumbo/` folder of an earlier session is not there, and several of them never run a plugin's hooks. The `rumbo` skill needs neither. It is one folder with Python 3.9 scripts, and the agent runs the steps the hooks would.
 
 ## Set it up
 
@@ -17,6 +17,10 @@ sh /tmp/rumbo/cloud/setup.sh
 ```
 
 To commit the skill to a repository instead, run `sh /tmp/rumbo/cloud/setup.sh --project /path/to/repository`. It adds `.agents/skills/rumbo` for Codex and `.claude/skills/rumbo` for Claude. Run either form again to update.
+
+A Codex cloud environment starts new tasks from its saved files. OpenAI says the repository in them refreshes in the background, but on 2026-12-22 a task got a checkout 26 days old, without the skill. If the skill is missing there, compare `git rev-parse HEAD` with the branch on GitHub. To update the saved files, open Settings, Codex Cloud, Environments, choose Edit from the environment's menu, save, choose Republish, and start a new task ([saved state](https://learn.chatgpt.com/docs/environments/cloud-environments#reuse-and-update-saved-state)).
+
+Rumbo itself writes only to the project's `.rumbo/` folder when nothing else is writable. The two lines above need a writable `/tmp`, which that task did not have; they belong in the install script, or use a folder the task can write to.
 
 Then ask the agent to run `doctor`. It reports the Python version, whether the schedule engine loads, whether a record exists and survives a clone, whether any hook has run, and the exact commands to run next.
 
@@ -48,4 +52,4 @@ Read on 2026-12-22:
 - Duet uses the plugins and skills of the claude.ai account ([Get started](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)). Whether its computer runs a plugin's hooks or scripts is not stated.
 - A dot can use a Codex cloud environment you set up ([Computers and apps](https://learn.chatgpt.com/docs/dots/computers-and-apps.md)). Whether its own computer has Python is not stated; `doctor` tells you.
 
-Tested: the setup script, a clone of a repository holding the skill, and records moving both ways, with a separate home folder per computer. Not tested: a live Codex Cloud task, dot or Duet session.
+Tested: the setup script, a clone of a repository holding the skill, and records moving both ways, with a separate home folder per computer, and the main commands on a Mac with only the project folder writable. A live Codex Cloud task started and ran Python 3.12, but its old checkout had no skill, so Rumbo has not run there yet. Not tested: a dot, Duet or Claude Code cloud session.
