@@ -53,6 +53,7 @@ class AtOnceMath(unittest.TestCase):
                 plan = record.schedule_forecast(check)
                 last = datetime.date.fromisoformat(check["due"]) - datetime.timedelta(days=check["rule"] == "before")
                 self.assertEqual(plan["finish"], soonest(check, 1))
+                self.assertEqual(plan.get("earliest", plan)["finish"], soonest(check, 0))
                 self.assertEqual(plan["margin_workdays"] >= 0, plan["finish"] <= last.isoformat())
                 for name, day in plan.get("start_by", {}).items():
                     moved = json.loads(json.dumps(check))
@@ -135,6 +136,7 @@ class AtOnceCheck(Project):
         self.assertEqual([row["id"] for row in plan["order"]], ["b", "c", "a"])
         self.assertEqual([row["id"] for row in plan["on_time_order"]], ["a", "b", "c"])
         self.assertIn("c takes 8 instead of 11, in another order (see explain)", record.evaluate_check(check)[1])
+        self.assertIn("finishes 2027-01-14 to 2027-01-19", record.evaluate_check(check)[1])
 
     def test_a_late_order_that_is_not_proved_best_says_so(self):
         rng = random.Random(4)

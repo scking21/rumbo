@@ -4295,7 +4295,8 @@ def schedule_forecast(check):
     the most for the finish to be on time, one way to save them, or None when no way was found.
 
     With at_once these are for one concrete order, in which a task also waits for the one before it in
-    its slot: the best order found, whose rows order lists. When only another order can be saved,
+    its slot: the best order found, whose rows order lists. earliest is for the best order found with
+    every task at its fewest, which can be another one. When only another order can be saved,
     on_time_if is for that one, and on_time_order lists its rows. A late plan
     with no on_time_if has proved: True when every order is late, even with every task at its fewest.
     """
@@ -4341,10 +4342,12 @@ def _run_forecast(check):
             quickest = dict(spec, workdays=fewest)
             best = engine.forecast(state, quickest)
             saving = result.get("compression", {"status": "out_of_reach"})
-            if slots and saving["status"] == "out_of_reach":
+            if slots:
                 other, faster, hopeless = _in_slots(engine, given, quickest, slots)
-                saving = engine.forecast(other, spec).get("compression", saving)
-                in_order = saving["status"] != "out_of_reach"
+                best = min(best, engine.forecast(other, quickest), key=lambda found: found["finish"])
+                if saving["status"] == "out_of_reach":
+                    saving = engine.forecast(other, spec).get("compression", saving)
+                    in_order = saving["status"] != "out_of_reach"
     except Exception as error:
         raise ScheduleFault("CHECK_BAD_VALUE: the schedule engine refused this check: %s" % error) from error
     rows = {row["id"]: row for row in result["tasks"]}

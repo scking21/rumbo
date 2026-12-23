@@ -13,7 +13,7 @@ After:
 
 The math: the engine's `--slots` forecast finds the order and a finish that no order can beat. Each task then also waits for the one before it in its slot, so the ranges, the dates and the savings use the same calculation as before. Lengths inside the ranges keep that order on time when the slowest case is.
 
-Checked by brute force on 250 generated plans of up to 5 tasks, trying every set of tasks to start on every workday: the finish is the earliest there is, and a plan called late is late in every order. On 3,000 generated plans of 9 to 15 tasks the order was proved best in 2,820. In the others it is at most 3 workdays above the bound, and a check that is late then says that another order might be on time. 200 tasks take under 0.1 seconds.
+Checked by brute force on 250 generated plans of up to 5 tasks, trying every set of tasks to start on every workday: the finish is the earliest there is, for the longest and for the shortest lengths, and a plan called late is late in every order. On 3,000 generated plans of 9 to 15 tasks the order was proved best in 2,820. In the others it is at most 3 workdays above the bound, and a check that is late then says that another order might be on time. 200 tasks take under 0.1 seconds.
 
 Limits: a slot takes any task, so “the electrician can only do the wiring” is not covered; give that task its own `not_before` or `after`.
 
