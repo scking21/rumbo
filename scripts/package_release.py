@@ -142,7 +142,7 @@ def write_zip(target,files,prefix='rumbo'):
 
 def build_local(root,target):
     root=Path(root);files=read_plugin(root, review_profile='local')
-    required={'__init__.py','core.py','protocol.py','registry.py','installed.py','web/board.html'}
+    required={'__init__.py','core.py','schedule.py','protocol.py','registry.py','installed.py','web/board.html'}
     missing={name for name in required if not (root/'rumbo'/name).is_file()}
     if missing:
         raise ValueError('Missing required local runtime input: '+', '.join(sorted(missing)))
@@ -193,6 +193,7 @@ def build_local(root,target):
     extension['interface']['brandColor'] = '#1466F5'
     publication = extension['publication']
     publication['release_notes'] = (
+        '0.3.44 loads the packaged commitments engine for local source and schedule checks. '
         '0.3.43 carries restart limits, binds optional direct checks to the reviewed record and holds ambiguous keyed retries on accepted revisions after a reconnect. '
         '0.3.41 keeps decision conflict summaries scoped to their own work record. '
         '0.3.40 finds the least time to save while keeping every remaining task. '

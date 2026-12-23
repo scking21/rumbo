@@ -4284,11 +4284,22 @@ class ScheduleFault(Exception):
     """A finishes_by check the engine cannot compute; str() is the detail line."""
 
 
-def _schedule_engine():
+def _schedule_engine(root=None):
+    if root is None:
+        root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    else:
+        # The local distribution puts the shared engine in its own directory.
+        # Never replace a missing bundled module with one from cwd or another copy.
+        for part in ("core", "schedule"):
+            path = os.path.join(root, part + ".py")
+            loaded = sys.modules.get(ENGINE_NAME + "." + part)
+            if not os.path.isfile(path) or os.path.realpath(path) != path:
+                raise ScheduleFault("ENGINE_MISSING: expected bundled engine file: " + path)
+            if loaded is not None and getattr(loaded, "__file__", None) != path:
+                raise ScheduleFault("ENGINE_MISSING: loaded engine does not match bundle: " + path)
     module = sys.modules.get(ENGINE_NAME + ".schedule")
     if module is not None:
         return module
-    root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
     try:
         import importlib.machinery
         import importlib.util

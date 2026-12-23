@@ -73,7 +73,7 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | Component | Version | What's new |
 | --- | --- | --- |
 | Python engine | **0.3.22** | [Preserve approval after a lost check reply](docs/CHECK-RECOVERY.md) when a worker reconnects. |
-| Local Codex plugin | **0.3.43** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
+| Local Codex plugin | **0.3.44** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
 | Claude Code plugin | **0.3.79** | [Rumbo on cloud computers](docs/CLOUD.md): the plugin and its hooks in Claude cloud sessions ([tested there](docs/UPDATE-2026-12-23-brief-words.md)), a skill that needs no hooks for Codex Cloud, dots and Duet, and `carry` and `resume` to move a record between computers. Schedules, [budgets and time windows](docs/UPDATE-2026-12-22-value-ranges.md) take ranges such as "3 to 5 days" and are judged on the worst case, and a crowded summary [leads with what the prompt is about](docs/UPDATE-2026-12-22-prompt-summary.md). Keeps 0.3.72's [activity log](docs/UPDATE-2026-12-17-activity-log.md) and 0.3.71's [schedule check](docs/UPDATE-2026-12-17-finishes-by.md). |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
