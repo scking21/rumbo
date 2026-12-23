@@ -2463,12 +2463,35 @@ def _not_the_users(entry):
             or entry.get("turnOrigin") == "host_synthetic")
 
 
+# A capsule's first line and brace, or its first key alone; an editor may have curled the quotes.
+CAPSULE_START = _lazy_pattern(r'^[ \t>]*--- rumbo capsule:[^\n]*\n[\s>]*(?=\{)|(?=\{\s*["\u201c\u201d]rumbo_capsule["\u201c\u201d])',
+                              re.MULTILINE)
+CAPSULE_END = _lazy_pattern(r"^[ \t>]*--- end rumbo capsule ---", re.MULTILINE)
+
+
+def _without_capsules(text):
+    """text without the records that carry printed: an agent wrote those, so a quote inside one is not
+    the user saying it here. A capsule that does not parse goes up to its end line, or, without one, with
+    the rest of the message; inside a quote that line never starts a line, since JSON escapes line breaks."""
+    kept, start = [], 0
+    while True:
+        opening = CAPSULE_START.search(text, start)
+        if not opening:
+            return "\n".join(kept + [text[start:]]) if kept else text
+        kept.append(text[start:opening.start()])
+        try:
+            start = json.JSONDecoder().raw_decode(text, opening.end())[1]
+        except (ValueError, RecursionError):
+            closing = CAPSULE_END.search(text, opening.end())
+            start = closing.start() if closing else len(text)
+
+
 def _message_text(content):
     if isinstance(content, str):
-        return _without_injected(content)
+        return _without_capsules(_without_injected(content))
     if not isinstance(content, list):
         return ""
-    parts = [_without_injected(block["text"]) for block in content
+    parts = [_without_capsules(_without_injected(block["text"])) for block in content
              if isinstance(block, dict) and block.get("type") == "text" and isinstance(block.get("text"), str)]
     return "\n".join(part for part in parts if part)
 
@@ -2479,13 +2502,15 @@ def user_messages(transcript_path):
     Skips lines that are not valid JSON. Keeps an entry only if:
     - entry["type"] == "user"
     - not _not_the_users(entry)
-    - if entry has "origin", origin.get("kind") == "human"; without one, its text
-      is not a session brief (SESSION_BRIEF), which another session's agent wrote
+    - if entry has "origin", origin.get("kind") == "human"
+    - its text is not a session brief (SESSION_BRIEF), which another session's agent
+      wrote; a Claude cloud session marks its brief origin human
     - "toolUseResult" not in entry; one that answers an earlier AskUserQuestion
       call instead adds each thing the user picked or typed (see _dialog_words)
     Text: message.content if it is a str, else concatenation (joined with "\n")
     of the "text" of every block whose type is "text" (skip tool_result, image, others),
-    each with its leading injected blocks removed (see _without_injected).
+    each with its leading injected blocks (see _without_injected) and any capsule
+    (see _without_capsules) removed.
     A queued_command attachment with commandMode "prompt", a human origin and
     not _not_the_users is a prompt typed while the agent worked, and adds its
     text the same way.
@@ -2533,11 +2558,10 @@ def user_messages(transcript_path):
         if origin is not None and not _is_human(origin):
             continue
         if "toolUseResult" in entry:
-            messages.extend(_dialog_words(entry, content, asked))
+            messages.extend(map(_without_capsules, _dialog_words(entry, content, asked)))
             continue
         text = _message_text(content)
-        # Older transcripts give a session brief no origin and no host_synthetic mark.
-        if origin is None and text.startswith(SESSION_BRIEF):
+        if text.startswith(SESSION_BRIEF):
             continue
         messages.append(text)
 

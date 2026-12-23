@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-23 · [0.3.79 · A brief or a pasted record is not the user speaking](UPDATE-2026-12-23-brief-words.md)
 - 2026-12-22 · [0.3.78 · A schedule check knows how many tasks can run at once](UPDATE-2026-12-22-at-once.md)
 - 2026-12-22 · [0.3.77 · A schedule check says when to start](UPDATE-2026-12-22-start-by.md)
 - 2026-12-22 · [0.3.76 · Budgets and time windows take ranges](UPDATE-2026-12-22-value-ranges.md)

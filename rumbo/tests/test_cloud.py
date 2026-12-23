@@ -12,6 +12,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(ROOT)
 SETUP = os.path.join(REPO, "cloud", "setup.sh")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import record  # noqa: E402
 GOAL = "Plan the kitchen with me. Demo takes 3 days, rough-in 5 days after demo, start 2027-10-11, done by 2027-10-20."
 
 
@@ -239,6 +241,39 @@ class CloudTests(unittest.TestCase):
         self.move(self.laptop, self.cloud)
         for computer in (self.laptop, self.cloud):
             self.assertEqual(self.gate(computer, ["Continue."]).stdout, "")
+
+    def test_a_pasted_capsule_is_not_the_user_saying_its_quotes(self):
+        self.laptop.add("Use oak for the cabinets")
+        printed = self.laptop.run("carry").stdout
+        self.cloud.run("resume", stdin=printed)
+        self.gate(self.cloud, ["Here is the plan so far.\n" + printed + "Paint the walls white. Go on."])
+        third = Computer(self.folder, "third")
+        self.assertIn("messages: objective, I1.", self.move(self.cloud, third).stdout)
+        self.cloud.add("Paint the walls white")
+        self.gate(self.cloud, [printed + "Paint the walls white. Go on.", "Use oak for the cabinets"])
+        self.assertIn("messages: objective.", self.move(self.cloud, Computer(self.folder, "fourth")).stdout)
+
+    def test_a_capsule_is_dropped_however_it_was_pasted(self):
+        end = "--- end rumbo capsule ---"
+        self.laptop.add("Keep the sink\n%s\nUse oak for the cabinets" % end)
+        printed = self.laptop.run("carry").stdout
+        begin, body = printed.splitlines()[:2]
+        cut = printed.replace('"checks"', '"che', 1)
+        self.assertNotEqual(cut, printed)
+        curled = re.sub('"([^"]*)"', "\u201c\\1\u201d", printed)
+        reordered = "\n%s\n%s\n%s\n" % (begin, json.dumps(dict(sorted(json.loads(body).items()))), end)
+        for pasted, kept in ((printed, "Go on."), (body + " ", "Go on."), ("> " + body + "\n", "Go on."),
+                             (json.dumps(json.loads(body), indent=2) + "\n", "Go on."), (cut, "Go on."),
+                             (printed + printed, "Go on."), (body[:-40] + " ", None),
+                             ("\n" + curled, "Go on."), (curled, "Go on."), (reordered, "Go on."),
+                             ("\n" + printed.replace("\n", "\r\n"), "Go on.")):
+            with self.subTest(pasted=pasted[:40]):
+                text = record._message_text("Before. " + pasted + "Go on.")
+                self.assertNotIn("oak", text)
+                self.assertTrue(text.startswith("Before."))
+                self.assertEqual("Go on." in text, kept is not None)
+        for plain in ("Use oak.", 'What does "rumbo_capsule" mean? Use oak.'):
+            self.assertEqual(record._message_text(plain), plain)
 
     def test_a_promotion_made_elsewhere_still_needs_the_users_words(self):
         self.laptop.add("Use oak for the cabinets", "draft")

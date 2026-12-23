@@ -441,7 +441,7 @@ def dialog_answers(entries, R, prompt=None):
         for word in words:
             question = next((q for q, a in mapping.items() if a == word or (isinstance(a, list) and word in a)), default)
             found.append((question, word))
-    if not found and isinstance(prompt, str) and last_typed is not None and R._fold(last_typed) == R._fold(prompt):
+    if not found and isinstance(prompt, str) and last_typed is not None and R._fold(last_typed) == R._fold(R._message_text(prompt)):
         return before
     return found
 

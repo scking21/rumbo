@@ -144,8 +144,14 @@ class SessionBriefTests(unittest.TestCase):
         self.assertEqual(self.messages(self.entry(BRIEF, turnOrigin="sdk", promptSource="sdk"),
                                        self.entry("Book it.")), ["Book it."])
 
-    def test_brief_wording_the_user_typed_is_theirs(self):
-        self.assertEqual(self.messages(self.entry(BRIEF, origin={"kind": "human"})), [BRIEF])
+    def test_a_brief_that_a_cloud_session_marks_human_is_not_the_users(self):
+        # The labels a Claude cloud session gave its first message on 2026-12-23.
+        self.assertEqual(self.messages(self.entry(BRIEF, origin={"kind": "human"}, turnOrigin="human"),
+                                       self.entry("Book it.", origin={"kind": "human"}, turnOrigin="human")), ["Book it."])
+
+    def test_brief_wording_inside_a_users_message_stays(self):
+        said = "Why does it say this?\n" + BRIEF
+        self.assertEqual(self.messages(self.entry(said, origin={"kind": "human"})), [said])
 
 
 class RelevantHoldTests(unittest.TestCase):
