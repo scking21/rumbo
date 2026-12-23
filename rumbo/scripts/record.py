@@ -270,6 +270,16 @@ def _is_int(value):
     return isinstance(value, int) and not isinstance(value, bool)
 
 
+def _is_amount(value):
+    return _is_number(value) and value >= 0
+
+
+def _is_range(value, valid):
+    """True for one valid value, or for a [low, high] list of two."""
+    ends = value if isinstance(value, list) else [value]
+    return len(ends) == 1 + isinstance(value, list) and all(map(valid, ends)) and ends[0] <= ends[-1]
+
+
 def fmt_num(value):
     if isinstance(value, decimal.Decimal):
         text = format(value, 'f')
@@ -277,6 +287,25 @@ def fmt_num(value):
     if isinstance(value, int) and not isinstance(value, bool):
         return str(value)
     return fmt_num(decimal.Decimal(str(value)))
+
+
+def _ends(value):
+    """(lowest, highest) of a [low, high] range the user gave; a single value is both."""
+    return tuple(value) if isinstance(value, list) else (value, value)
+
+
+def _at_end(check, end):
+    """check with every range in its amounts and segments_min at its lowest (end 0) or highest (end 1)."""
+    def at(value):
+        return {key: _ends(part)[end] for key, part in value.items()} if isinstance(value, dict) else _ends(value)[end]
+
+    return dict(check, **{field: [at(value) for value in check[field]]
+                          for field in ("amounts", "segments_min") if field in check})
+
+
+def _range_text(low, high, show=None):
+    show = show or fmt_num
+    return show(low) if low == high else "%s to %s" % (show(low), show(high))
 
 
 def _source_text(record, check):
@@ -866,6 +895,7 @@ def _budget_binding(check, source):
     Keep legacy value-only sourcing for unlabeled lists and multiple possible
     readings. Separate project and line budgets can both be limits.
     """
+    check = _at_end(check, 1)
     roles = _number_reading(source, MONEY_EXCLUDED_UNIT)[1]
     cap = decimal.Decimal(str(check["total_cap"]))
     cap_role = roles.get(cap, 0)
@@ -1325,6 +1355,28 @@ def _read_stated_minutes(source_text):
 
 NON_MINUTE_TIME_UNIT = _lazy_pattern(
     r"(?:-|[^\S\n]*)(?:hours?|hrs?|h|seconds?|secs?|days?|weeks?|months?|years?|nights?)\b", re.IGNORECASE)
+
+
+_COUNT_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+_RANGE_NUMBER = r"[$\u20ac\u00a3]?(?:[0-9][0-9,]{0,15}(?:\.[0-9]{1,4})?|" + "|".join(_COUNT_WORDS[1:]) + ")"
+RANGE_WITH_UNIT = _lazy_pattern(
+    r"(?<![\w.,:$\u20ac\u00a3])(?:(" + _RANGE_NUMBER + r")[^\S\n]{0,2}(?:-|\u2013|\u2014|\bto\b|\bor\b)"
+    r"|\bbetween[^\S\n]{1,2}(" + _RANGE_NUMBER + r")[^\S\n]{1,2}and\b)[^\S\n]{0,2}"
+    r"(" + _RANGE_NUMBER + r"([^\S\n]{0,2}-?(?:k|m|thousand|million|hours?|hrs?|h))\b)", re.IGNORECASE)
+
+
+def _spread_units(text):
+    """text with the unit that closes a range said on both numbers: "1 to 2 hours" gives 1 hour and 2 hours.
+    Not when the first number is then the larger: "$500 to $2k" starts at $500."""
+    def number(said):
+        said = said.lower()
+        return _COUNT_WORDS.index(said) if said in _COUNT_WORDS else float(said.lstrip("$\u20ac\u00a3").replace(",", ""))
+
+    def spread(found):
+        low, high, unit = found[1] or found[2], found[3], found[4]
+        return found[0] if number(low) > number(high[:-len(unit)]) else "%s%s; %s" % (low, unit, high)
+
+    return RANGE_WITH_UNIT.sub(spread, text)
 
 
 def _is_minutes_sourced(minutes, source_text):
@@ -1969,6 +2021,8 @@ def _own_split(record, check, unsourced=None):
     prices, numbers = _prices(source), _sourced_numbers(source)
 
     def users(amount):
+        if isinstance(amount, list):
+            return all(users(end) or _is_money_sourced(end, _spread_units(source)) for end in amount)
         return (isinstance(amount, dict) or _is_money_sourced(amount, source)
                 or "amounts %s" % fmt_num(amount) in replaced or _worked_out(amount, prices, numbers))
 
@@ -1993,7 +2047,7 @@ def own_amounts_only(record, check, unsourced=None):
     own, total = split
     return "%s %s: without them total %s is within total_cap %s%s; if they are your own estimates, " \
         "the plan fits on the user's figures" % (
-            OWN_AMOUNTS, ", ".join(fmt_num(amount) for amount in own), fmt_num(total), fmt_num(check["total_cap"]),
+            OWN_AMOUNTS, ", ".join(_range_text(*_ends(amount)) for amount in own), fmt_num(total), fmt_num(check["total_cap"]),
             ", and no amount exceeds item_cap %s" % fmt_num(check["item_cap"]) if check.get("item_cap") is not None
             else "")
 
@@ -2032,7 +2086,7 @@ def problem_line(record, check, passed, unsourced):
 # values: a hook asks it of the same check and text for the problem line, the
 # status line, the own-amounts note and the stated-reply test.
 _UNSOURCED_FIELDS = ("kind", "start", "end", "segments_min", "first", "second", "amounts", "total_cap", "item_cap",
-                     "due", "rule", "days_off", "tasks")
+                     "due", "rule", "days_off", "workweek", "at_once", "tasks")
 _UNSOURCED = {}
 _UNSOURCED_KEPT = 4096
 
@@ -2087,6 +2141,69 @@ def _read_unsourced(check, source, values_key=None):
 _VALUE_TESTS = {}
 
 
+# "2 to 3 weeks" gives neither 2 nor 3 days. Every repeat here is bounded, so a long run of
+# spaces or hyphens in a quote costs no more than a short one.
+_GAP = r"[\s-]{0,3}"
+_TO = r"(?:to|or|and|[-\u2013\u2014])"
+WEEK_UNIT = _lazy_pattern(r"[^\S\n]{0,3}(?:%s[^\S\n]{0,3}[\w-]{1,20}?)?[ \t-]{0,3}(?:work(?:ing)?[ \t-]{0,3})?weeks?\b" % _TO,
+                          re.IGNORECASE)
+WEEK_WORD = _lazy_pattern(r"(?<![^\W_])weeks?\b(?!\s{1,3}(?:and|plus)\s{1,3}(?:(?:a|one)\s{1,3})?(?:half|quarter|[\w-]{1,12}\s{1,3}days?)\b)",
+                          re.IGNORECASE)
+WEEK_COUNT = _lazy_pattern(r"(?<![\w.,/-])(?:([\w-]{1,20}?)\s{0,3}%s\s{0,3})?((?!half|quarter|[\w-]*[\u00bc-\u00be])[\w-]{1,20}?)%s(?:work(?:ing)?%s)?\Z" % (_TO, _GAP, _GAP),
+                           re.IGNORECASE)
+LASTS_A_WEEK = _lazy_pattern(r"\b(?:takes?|taking|lasts?|needs?|for|about|in|another)\s{1,3}a\s{1,3}\Z", re.IGNORECASE)
+WEEK_WINDOW = 60
+
+
+# What a sentence says, not every word it holds: "they work Saturdays" gives a six day week, while
+# "we stopped working Saturdays" gives none.
+_WORKS = (r"(?:\b(?:we|they|i|you|he|she|crews?|team|guys)\s{1,3}(?:(?:all|also|can|do|will)\s{1,3})?work"
+          r"|\b(?:we|they|i)(?:['\u2019](?:re|ll|m)|\s{1,3}(?:are|am|will\s{1,3}be))\s{1,3}work(?:ing)?|\bworks)"
+          r"\s{1,3}(?:(?:on|every)\s{1,3})?")
+_TOO = r"(?:\s{1,3}(?:too|included|as\s{1,3}well)\b)"
+
+
+def _workweek_words(days, last_day, others):
+    return _lazy_pattern(r"\b(?:%s)%sdays?\b%s(?:(?:a|per|each)\b%s)?(?:work(?:ing)?%s)?week\b"
+                         r"(?!\s{1,3}(?:is|are|was|were|would|isn|aren)\b)"
+                         r"|\bmon(?:day)?s?\s{0,3}(?:to|through|thru|[-\u2013])\s{0,3}%s\b|%s"
+                         % (days, _GAP, _GAP, _GAP, _GAP, last_day, others), re.IGNORECASE)
+
+
+WORKWEEK_WORDS = {
+    5: _workweek_words("five|5", "fri(?:day)?s?", _WORKS + r"weekdays\b"),
+    6: _workweek_words("six|6", "sat(?:urday)?s?", _WORKS + r"saturdays?\b|\bsaturdays" + _TOO
+                       + r"|\bwork(?:s|ing)?\s{1,3}every\s{1,3}day\s{1,3}(?:but|except)\s{1,3}(?:on\s{1,3})?sundays?\b"),
+    7: _workweek_words("seven|7", "sun(?:day)?s?", r"\bwork(?:s|ing)?\s{1,3}every\s{1,3}(?:single\s{1,3})?day\b(?!\s{1,3}(?:but|except)\b)|\bweekends" + _TOO),
+}
+NOT_SAID = _lazy_pattern(r"(?:n['\u2019]t\b|\b(?:no|not|cannot|never|nobody|none|neither|nor|without|unless|if|whether|maybe|"
+                         r"perhaps|might|could|should|would|to|stop\w*|quit|doubt\w*|unlikely|possibly|unsure|uncertain|false|hardly|rarely|hope|wish)\b)[^,]*\Z", re.IGNORECASE)
+SENTENCE = _lazy_pattern(r"[^.;!?\n]+[.;!?\n]?")
+
+
+def _is_week_sourced(week, source):
+    """True when a sentence of source states a week of that many days: not denied, doubted or asked.
+    Whose week it is stays open ("the shop is open six days a week"), so _schedule_detail names it."""
+    return any(not NOT_SAID.search(sentence[:match.start()]) and not sentence.endswith("?")
+               for sentence in SENTENCE.findall(source) for match in WORKWEEK_WORDS[week].finditer(sentence))
+
+
+def _is_workdays_sourced(days, week, source):
+    """True when source gives days as a number of days, or as the whole weeks they make."""
+    if _is_number_sourced(days, source, WEEK_UNIT):
+        return True
+    weeks, rest = divmod(days, week)
+    if rest or not weeks:
+        return False
+    for match in WEEK_WORD.finditer(source):
+        before = source[max(0, match.start() - WEEK_WINDOW):match.start()]
+        counts = WEEK_COUNT.search(before)
+        if (counts and any(_is_number_sourced(weeks, count) for count in counts.groups() if count)
+                or weeks == 1 and LASTS_A_WEEK.search(before)):
+            return True
+    return False
+
+
 def _value_tests(check):
     """One function per value of check, in the order its problem line names them: given a
     text, it returns the value's (label, reading, value) when the text does not source it,
@@ -2099,8 +2216,9 @@ def _value_tests(check):
     before: each date's month and day, and its year when it has one. within_budget: each
     amount as money, or a unit price as money and its quantity as a number (a zero factor
     needs words that make it zero), then total_cap and item_cap as money. finishes_by: the
-    start, due, days_off and each not_before date like a before date, and each task's workdays
-    as a number; a label names its task ("cab workdays 2").
+    start, due, days_off and each not_before date like a before date, the workweek, and each
+    task's workdays (both ends of a range) as a number of days or whole weeks; a label names
+    its task ("cab workdays 2").
     """
     kind = check["kind"]
     tests = []
@@ -2156,6 +2274,12 @@ def _value_tests(check):
             def sourced(source, seg=seg, ends=ends, inner=inner):
                 return _is_minutes_sourced(seg, source) or (
                     inner and None not in ends and all(_is_time_sourced(end, source) for end in ends))
+
+            if isinstance(seg, list):
+                for end in seg:
+                    tests.append(missing(lambda end=end: f"segments_min {fmt_num(end)}", "minutes", end,
+                                         lambda source, end=end: _is_minutes_sourced(end, _spread_units(source))))
+                continue
             tests.append(missing(lambda seg=seg: f"segments_min {fmt_num(seg)}", "minutes", seg, sourced))
 
     elif kind == "before":
@@ -2167,30 +2291,34 @@ def _value_tests(check):
         date_tests("due", check["due"])
         for day in check.get("days_off", []):
             date_tests("days_off", day)
+        week = check.get("workweek")
+        if week is not None:
+            tests.append(missing(lambda: f"workweek {week}", "number", week, lambda source: _is_week_sourced(week, source)))
         for task in check["tasks"]:
-            tests.append(missing(lambda task=task: f"{task['id']} workdays {task['workdays']}", "number",
-                                 task["workdays"], lambda source, task=task: _is_number_sourced(task["workdays"], source)))
+            for days in dict.fromkeys(_ends(task["workdays"])):
+                tests.append(missing(lambda task=task, days=days: f"{task['id']} workdays {days}", "number", days,
+                                     lambda source, days=days: _is_workdays_sourced(days, week or 5, source)))
             if task.get("not_before"):
                 date_tests(task["id"] + " not_before", task["not_before"])
 
     elif kind == "within_budget":
         for amt in check["amounts"]:
-            if isinstance(amt, dict):
-                unit, quantity = amt["unit"], amt["quantity"]
-                if unit == 0:
-                    unit_sourced = lambda source, quantity=quantity: _is_zero_factor_sourced("unit", quantity, source)
-                else:
-                    unit_sourced = lambda source, unit=unit: _is_money_sourced(unit, source)
-                if quantity == 0:
-                    quantity_sourced = lambda source, unit=unit: _is_zero_factor_sourced("quantity", unit, source)
-                else:
-                    quantity_sourced = lambda source, quantity=quantity: _is_number_sourced(quantity, source)
-                tests.append(missing(lambda unit=unit: f"amounts unit {fmt_num(unit)}", "money", unit, unit_sourced))
-                tests.append(missing(lambda quantity=quantity: f"amounts quantity {fmt_num(quantity)}", "number",
-                                     quantity, quantity_sourced))
-            else:
-                tests.append(missing(lambda amt=amt: f"amounts {fmt_num(amt)}", "money", amt,
-                                     lambda source, amt=amt: _is_money_sourced(amt, source)))
+            if not isinstance(amt, dict):
+                for end in dict.fromkeys(_ends(amt)):
+                    read = _spread_units if isinstance(amt, list) else str
+                    tests.append(missing(lambda end=end: f"amounts {fmt_num(end)}", "money", end,
+                                         lambda source, end=end, read=read: _is_money_sourced(end, read(source))))
+                continue
+            for name, other, reading, is_sourced in (("unit", "quantity", "money", _is_money_sourced),
+                                                     ("quantity", "unit", "number", _is_number_sourced)):
+                read = _spread_units if isinstance(amt[name], list) else str
+                for end in dict.fromkeys(_ends(amt[name])):
+                    if end == 0:
+                        sourced = lambda source, name=name, most=_ends(amt[other])[1]: _is_zero_factor_sourced(
+                            name, most, source)
+                    else:
+                        sourced = lambda source, end=end, read=read, is_sourced=is_sourced: is_sourced(end, read(source))
+                    tests.append(missing(lambda name=name, end=end: f"amounts {name} {fmt_num(end)}", reading, end, sourced))
         cap = check["total_cap"]
         tests.append(missing(lambda: f"total_cap {fmt_num(cap)}", "money", cap,
                              lambda source: _is_money_sourced(cap, source)))
@@ -3825,6 +3953,10 @@ def _validate_finishes_by(base, check):
     else:
         for index, day in enumerate(days_off):
             full_date("%s.days_off[%d]" % (base, index), day)
+    if check.get("workweek", 5) not in (5, 6, 7) or not _is_int(check.get("workweek", 5)):
+        bad("%s.workweek" % base, "use 5 (Monday to Friday), 6 (through Saturday) or 7 (every day)")
+    if "at_once" in check and not (_is_int(check["at_once"]) and 1 <= check["at_once"] <= 100):
+        bad("%s.at_once" % base, "use how many tasks can run at the same time, from 1 to 100, or leave it out")
 
     tasks = check.get("tasks")
     if tasks is None:
@@ -3844,8 +3976,10 @@ def _validate_finishes_by(base, check):
             bad(path + ".id", "use a short id of letters, digits, _ . -")
         elif ids.count(task["id"]) > 1:
             bad(path + ".id", "use an id that no other task uses: " + task["id"])
-        if not _is_int(task.get("workdays")) or not 1 <= task["workdays"] <= MAX_WORKDAYS:
-            bad(path + ".workdays", "use a whole number of workdays from 1 to %d" % MAX_WORKDAYS)
+        days = task.get("workdays")
+        if not _is_range(days, lambda end: _is_int(end) and 1 <= end <= MAX_WORKDAYS):
+            bad(path + ".workdays", "use a whole number of workdays from 1 to %d, or [fewest, most] when the user "
+                                    "gave a range" % MAX_WORKDAYS)
         if task.get("not_before") is not None:
             full_date(path + ".not_before", task["not_before"])
         after = task.get("after", [])
@@ -3901,11 +4035,9 @@ def _validate_check_values(base, kind, check):
             bad("%s.segments_min" % base, "use a nonempty list of positive integers")
         else:
             for seg_index, segment in enumerate(segments):
-                if not _is_int(segment) or segment <= 0:
-                    bad(
-                        "%s.segments_min[%d]" % (base, seg_index),
-                        "use a positive integer number of minutes",
-                    )
+                if not _is_range(segment, lambda end: _is_int(end) and end > 0):
+                    bad("%s.segments_min[%d]" % (base, seg_index),
+                        "use a positive integer number of minutes, or [fewest, most] when the user gave a range")
 
     elif kind == "before":
         # Handle both YYYY-MM-DD and MM-DD formats
@@ -3965,10 +4097,12 @@ def _validate_check_values(base, kind, check):
                                       'check\'s label, or {"unit": N, "quantity": N} for a price per unit')
                         continue
                     for key in ("unit", "quantity"):
-                        if not _is_number(amount[key]) or amount[key] < 0:
-                            bad("%s.%s" % (path, key), "use a non-negative number")
-                elif not _is_number(amount) or amount < 0:
-                    bad(path, 'use a non-negative number, or {"unit": N, "quantity": N} for a price per unit')
+                        if not _is_range(amount[key], _is_amount):
+                            bad("%s.%s" % (path, key), "use a non-negative number, or [lowest, highest] when the "
+                                                       "user gave a range")
+                elif not _is_range(amount, _is_amount):
+                    bad(path, 'use a non-negative number, [lowest, highest] when the user gave a range, or '
+                              '{"unit": N, "quantity": N} for a price per unit')
         cap = check.get("total_cap")
         if cap is None:
             faults.append("%s.total_cap: RECORD_MISSING_FIELD: add a number" % base)
@@ -3985,8 +4119,9 @@ def _validate_check_values(base, kind, check):
 
 
 def _window(check):
+    """(minute the window ends, minutes the segments take, minute they end), each segment at its longest."""
     end = parse_time(check["end"]) + (1440 if check.get("end_next_day") else 0)
-    total = sum(check["segments_min"])
+    total = sum(_at_end(check, 1)["segments_min"])
     return end, total, parse_time(check["start"]) + total
 
 
@@ -4151,7 +4286,19 @@ def schedule_forecast(check):
 
     margin_workdays counts workdays from the finish to the last day the rule allows (the day
     before due for "before"), negative when late. critical lists the tasks with no slack in
-    the order they start. Raises ScheduleFault when the engine cannot compute it.
+    the order they start. When the plan is on time, start_by holds the last day each task can start
+    with the others on plan. Raises ScheduleFault when the engine cannot compute it.
+
+    With a range for any task these are for every task at its most. Since a longer task never
+    makes the whole finish earlier, that is the latest finish possible, and earliest (every task
+    at its fewest) the earliest. on_time_if then holds the fewest days that have to be saved from
+    the most for the finish to be on time, one way to save them, or None when no way was found.
+
+    With at_once these are for one concrete order, in which a task also waits for the one before it in
+    its slot: the best order found, whose rows order lists. earliest is for the best order found with
+    every task at its fewest, which can be another one. When only another order can be saved,
+    on_time_if is for that one, and on_time_order lists its rows. A late plan
+    with no on_time_if has proved: True when every order is late, even with every task at its fewest.
     """
     key = _check_values_key(check)
     found = _FORECASTS.get(key)
@@ -4171,35 +4318,123 @@ def _run_forecast(check):
     tasks = check["tasks"]
     state = {"tasks": [{"id": task["id"], "status": "blocked" if task.get("after") else "open",
                         "dependencies": list(task.get("after", []))} for task in tasks]}
+    fewest, most = ({task["id"]: _ends(task["workdays"])[end] for task in tasks} for end in (0, 1))
     try:
         last = datetime.date.fromisoformat(check["due"])
         if check["rule"] == "before":
             last -= datetime.timedelta(days=1)
-        spec = {"start": check["start"], "workdays": {task["id"]: task["workdays"] for task in tasks},
-                "deadline": last.isoformat()}
-        if check.get("days_off"):
-            spec["days_off"] = list(check["days_off"])
+        spec = {"start": check["start"], "workdays": most, "deadline": last.isoformat()}
+        for field in ("days_off", "workweek"):
+            if check.get(field):
+                spec[field] = check[field]
         not_before = {task["id"]: task["not_before"] for task in tasks if task.get("not_before")}
         if not_before:
             spec["not_before"] = not_before
+        ranged, slots = fewest != most, check.get("at_once")
+        if slots:
+            given = state
+            state, order, hopeless = _in_slots(engine, given, spec, slots)
+            in_order = False
+        if ranged and spec["deadline"] >= spec["start"]:
+            spec["minimum_workdays"] = fewest
         result = engine.forecast(state, spec)
+        if ranged:
+            quickest = dict(spec, workdays=fewest)
+            best = engine.forecast(state, quickest)
+            saving = result.get("compression", {"status": "out_of_reach"})
+            if slots:
+                other, faster, hopeless = _in_slots(engine, given, quickest, slots)
+                best = min(best, engine.forecast(other, quickest), key=lambda found: found["finish"])
+                if saving["status"] == "out_of_reach":
+                    saving = engine.forecast(other, spec).get("compression", saving)
+                    in_order = saving["status"] != "out_of_reach"
     except Exception as error:
         raise ScheduleFault("CHECK_BAD_VALUE: the schedule engine refused this check: %s" % error) from error
     rows = {row["id"]: row for row in result["tasks"]}
     critical = sorted(result["critical_ids"], key=lambda name: (rows[name]["start"], rows[name]["finish"], name))
-    return {"finish": result["finish"], "margin_workdays": result["deadline_margin_workdays"],
+    plan = {"finish": result["finish"], "margin_workdays": result["deadline_margin_workdays"],
             "critical": critical, "slack": {name: row["slack_workdays"] for name, row in rows.items()}}
+    if plan["margin_workdays"] >= 0:
+        plan["start_by"] = {name: row["latest_start"] for name, row in rows.items()}
+    if ranged:
+        plan["earliest"] = {"finish": best["finish"], "margin_workdays": best["deadline_margin_workdays"]}
+        plan["on_time_if"] = None if saving["status"] == "out_of_reach" else [
+            {"id": row["id"], "workdays": row["to_workdays"], "most": row["from_workdays"]} for row in saving["changes"]]
+    if slots:
+        plan["order"] = order
+        if in_order:
+            plan["on_time_order"] = faster
+        if plan["margin_workdays"] < 0 and not plan.get("on_time_if"):
+            plan["proved"] = hopeless
+    return plan
+
+
+def _in_slots(engine, state, spec, slots):
+    """state with every task also waiting for the one before it in its slot, that order, and whether no order is on time."""
+    capacity = engine.forecast(state, spec, slots=slots)["capacity"]
+    order = sorted(capacity["tasks"], key=lambda row: (row["start"], row["slot"]))
+    before, last = {}, {}
+    for row in order:
+        if row["slot"] in last:
+            before[row["id"]] = [last[row["slot"]]]
+        last[row["slot"]] = row["id"]
+    tasks = []
+    for task in state["tasks"]:
+        waits = list(dict.fromkeys(task["dependencies"] + before.get(task["id"], [])))
+        tasks.append({"id": task["id"], "status": "blocked" if waits else "open", "dependencies": waits})
+    return ({"tasks": tasks}, [{key: row[key] for key in ("id", "slot", "start", "finish")} for row in order],
+            capacity["deadline_status"] == "impossible")
+
+
+UNPROVED = ", in the best order found (another order might be on time)"
+
+
+def _finish_text(plan):
+    earliest = plan.get("earliest", plan)["finish"]
+    return plan["finish"] if earliest == plan["finish"] else "%s to %s" % (earliest, plan["finish"])
+
+
+def _path_text(check, plan):
+    return "critical path%s%s %s" % (
+        " with %d at once" % check["at_once"] if "at_once" in check else "",
+        {6: ", working Saturdays,", 7: ", working every day,"}.get(check.get("workweek"), ""), " -> ".join(plan["critical"]))
 
 
 def _schedule_detail(check, plan):
     margin = plan["margin_workdays"]
-    path = " -> ".join(plan["critical"])
+    path = _path_text(check, plan)
+    ranged = "earliest" in plan
+    days = "%s, %d workday%s" % (_finish_text(plan), abs(margin), "" if abs(margin) == 1 else "s")
     if margin >= 0:
-        return "finishes %s, %d workday%s to spare %s %s; critical path %s" % (
-            plan["finish"], margin, "" if margin == 1 else "s", check["rule"], check["due"], path)
-    return "finishes %s, %d workday%s late for %s (must finish %s it); critical path %s" % (
-        plan["finish"], -margin, "" if margin == -1 else "s", check["due"],
-        "before" if check["rule"] == "before" else "by", path)
+        first = plan["critical"][0]
+        return "finishes %s to spare %s %s%s; %s; start %s by %s" % (
+            days, check["rule"], check["due"], " at the latest" if ranged else "", path, first, plan["start_by"][first])
+    needs = ""
+    if ranged and plan["on_time_if"] is None:
+        needs = "; late even with every task at its fewest days" + ("" if plan.get("proved", True) else UNPROVED)
+    elif ranged:
+        saved = ["%s takes %d instead of %d" % (row["id"], row["workdays"], row["most"]) for row in plan["on_time_if"]]
+        more = len(saved) - 4
+        needs = " at the latest; on time if, for example, %s%s%s" % (
+            " and ".join(saved[:4]), " and %d more run shorter (see explain)" % more if more > 0 else "",
+            ", in another order (see explain)" if "on_time_order" in plan else "")
+    elif not plan.get("proved", True):
+        needs = UNPROVED
+    return "finishes %s late for %s (must finish %s it)%s; %s" % (
+        days, check["due"], "before" if check["rule"] == "before" else "by", needs, path)
+
+
+def _ranges_that_fit(values, over, unit=""):
+    """For a check that is over by that much with every range at its highest: what the ranges may come to."""
+    ranged = [value for value in values if isinstance(value, list)
+              or isinstance(value, dict) and any(isinstance(part, list) for part in value.values())]
+    if not ranged:
+        return ""
+    low, high = (_budget(_at_end({"amounts": ranged, "total_cap": 0}, end))[2] for end in (0, 1))
+    if high - over < low:
+        return "; over even with every range at its lowest"
+    return "; within it if the ranges come to %s%s or less (they run from %s to %s)" % (
+        fmt_num(high - over), unit, fmt_num(low), fmt_num(high))
 
 
 def evaluate_check(check, *, defer_years=False):
@@ -4215,16 +4450,14 @@ def evaluate_check(check, *, defer_years=False):
 
     if kind == "fits_window":
         end, total, computed = _window(check)
+        _, shortest, earliest = _window(_at_end(check, 0))
+        finish = _range_text(earliest, computed, fmt_minutes)
         if computed <= end:
-            return True, None
-        detail = "%s + %d min ends %s, %d min after %s" % (
-            check["start"],
-            total,
-            fmt_minutes(computed),
-            computed - end,
-            fmt_minutes(end),
-        )
-        return False, detail
+            return True, None if shortest == total else "ends %s, within %s" % (finish, fmt_minutes(end))
+        return False, "%s + %s min ends %s, %d min after %s%s%s" % (
+            check["start"], _range_text(shortest, total), finish, computed - end, fmt_minutes(end),
+            "" if shortest == total else " at the latest",
+            _ranges_that_fit(check["segments_min"], computed - end, " min"))
 
     if kind == "before":
         days = -_day_margin(check)
@@ -4243,13 +4476,14 @@ def evaluate_check(check, *, defer_years=False):
         return False, detail
 
     amounts, labels, total, cap, item_cap, excess = _budget(check)
+    lowest = _budget(_at_end(check, 0))[2]
     problems = []
     if total > cap:
         lines = [label for label in labels if label]
         problems.append(
-            "total %s exceeds total_cap %s by %s%s"
-            % (fmt_num(total), fmt_num(cap), fmt_num(excess),
-               " (%s)" % "; ".join(lines) if lines else "")
+            "total %s exceeds total_cap %s by %s%s%s%s"
+            % (_range_text(lowest, total), fmt_num(cap), fmt_num(excess), "" if lowest == total else " at the most",
+               " (%s)" % "; ".join(lines) if lines else "", _ranges_that_fit(check["amounts"], excess))
         )
     if item_cap is not None:
         for amount, label in zip(amounts, labels):
@@ -4259,7 +4493,8 @@ def evaluate_check(check, *, defer_years=False):
                     % (label or fmt_num(amount), fmt_num(item_cap))
                 )
     if not problems:
-        return True, None
+        return True, None if lowest == total else "total %s, within total_cap %s" % (
+            _range_text(lowest, total), fmt_num(cap))
     return False, "; ".join(problems)
 
 
@@ -4272,9 +4507,10 @@ def _product(unit, quantity):
 def _budget(check):
     """(amounts, labels, total, cap, item_cap, total - cap) of a within_budget check, as exact Decimals.
 
-    A unit-price entry counts as its product; its label names the factors.
+    A unit-price entry counts as its product; its label names the factors. A range counts at its highest.
     """
     amounts, labels = [], []
+    check = _at_end(check, 1)
     for value in check["amounts"]:
         if isinstance(value, dict):
             unit = decimal.Decimal(str(value["unit"]))
@@ -4333,6 +4569,8 @@ def _swapped_budget(price, quantity, cap, rest, item_cap, other_over_item):
 
 
 def _explain_budget(check, source):
+    lowest = _budget(_at_end(check, 0))[2]
+    check = _at_end(check, 1)
     amounts, _, total, cap, item_cap, excess = _budget(check)
     over = sum(value > item_cap for value in amounts) if item_cap is not None else 0
     conflicts, unconfirmed, allocations = _budget_binding(check, source)
@@ -4371,6 +4609,8 @@ def _explain_budget(check, source):
               "quoted_limits_used_as_prices": [field for field, _ in conflicts]}
     if item_cap is not None:
         result["item_cap"] = fmt_num(item_cap)
+    if lowest != total:
+        result["lowest_total"] = fmt_num(lowest)
     return result
 
 
@@ -4382,6 +4622,7 @@ def _quantity_pairings(check):
     Thus opposite orders minimize both the sum and largest line. Like
     orders maximize both. This is a sensitivity test, never a proposed edit.
     """
+    check = _at_end(check, 1)
     fixed, rates, quantities = [], {}, {}
     for i, entry in enumerate(check["amounts"]):
         if isinstance(entry, dict):
@@ -4527,9 +4768,13 @@ def explain_checks(record, *, review_roles=False, review_pairings=False):
             end, total, finish = _window(check)
             row.update(duration_min=total, finish=fmt_minutes(finish),
                        deadline=fmt_minutes(end), margin_min=end - finish)
+            shortest = _window(_at_end(check, 0))
+            if shortest[1] != total:
+                row.update(shortest_min=shortest[1], earliest_finish=fmt_minutes(shortest[2]))
             if finish > end:
-                row["overrun_split"] = _overrun_split(check["segments_min"], end - parse_time(check["start"]))
+                row["overrun_split"] = _overrun_split(_at_end(check, 1)["segments_min"], end - parse_time(check["start"]))
         elif check["kind"] == "finishes_by":
+            row.update({field: check[field] for field in ("workweek", "at_once") if field in check})
             try:
                 row.update(schedule_forecast(check))
             except ScheduleFault as fault:
@@ -5858,17 +6103,23 @@ def cmd_explain(args):
 
 
 def _slip_overrides(check, settings):
-    """The check with each "task.workdays=N" or "task.not_before=DATE" applied, or an error line."""
+    """The check with each "task.workdays=N", "task.not_before=DATE" or "at_once=N" applied, or an error line."""
     import copy
     what_if = copy.deepcopy(check)
     tasks = {task["id"]: task for task in what_if["tasks"]}
     for setting in settings:
         name, _, value = setting.partition("=")
+        if name == "at_once" and re.fullmatch(r"[0-9]{1,9}", value):
+            what_if[name] = int(value)
+            continue
         task_id, _, field = name.rpartition(".")
         if task_id not in tasks or field not in ("workdays", "not_before") or not value:
-            return None, ("SLIP_BAD_SET: %r: use task.workdays=N or task.not_before=YYYY-MM-DD for a task of %s: %s"
+            return None, ("SLIP_BAD_SET: %r: use task.workdays=N, task.workdays=N-M or task.not_before=YYYY-MM-DD for a task of %s (%s), or at_once=N"
                           % (setting, check["id"], ", ".join(tasks)))
-        tasks[task_id][field] = int(value) if field == "workdays" and re.fullmatch(r"[0-9]+", value) else value
+        if field == "workdays" and re.fullmatch(r"[0-9]+(?:-[0-9]+)?", value):
+            value = [int(end) for end in value.split("-")]
+            value = value if len(value) == 2 else value[0]
+        tasks[task_id][field] = value
     faults = _validate_finishes_by("check", what_if)
     if faults:
         return None, "SLIP_BAD_SET: " + "; ".join(faults)
@@ -5901,9 +6152,9 @@ def cmd_slip(args):
             check["id"], check["kind"], " " + check["label"] if check.get("label") else "")]
         for name, version in rows:
             plan = schedule_forecast(version)
-            lines.append("%-8s finish %s, margin %+d workday%s, %s; critical path %s" % (
-                name, plan["finish"], plan["margin_workdays"], "" if abs(plan["margin_workdays"]) == 1 else "s",
-                "on time" if plan["margin_workdays"] >= 0 else "late", " -> ".join(plan["critical"])))
+            lines.append("%-8s finish %s, margin %+d workday%s, %s; %s" % (
+                name, _finish_text(plan), plan["margin_workdays"], "" if abs(plan["margin_workdays"]) == 1 else "s",
+                "on time" if plan["margin_workdays"] >= 0 else "late", _path_text(version, plan)))
     except ScheduleFault as fault:
         print(fault, file=sys.stderr)
         return 2
@@ -6873,19 +7124,22 @@ def _recent_and_early(rows):
         yield rows[first]
 
 
-def _crowded_summary(header, status_groups, limit):
-    """Keep the header and whole decision rows from different statuses when space is tight."""
+PROMPT_ROWS = 5  # how many decisions the prompt is about lead a crowded summary
+
+
+def _crowded_summary(header, status_groups, limit, first=()):
+    """Keep the header and whole decision rows when space is tight: the rows in first, then some from
+    each status."""
     if len(header) >= limit:
         return header[:limit] + TRUNCATION_MARKER
     lines = [header]
     remaining = limit - len(header)
     # Rotate statuses so a long run of commitments cannot hide every trial or rejection.
     groups = [_recent_and_early(group) for group in status_groups]
-    for candidates in itertools.zip_longest(*groups):
-        for line in candidates:
-            if line is not None and len(line) + 1 <= remaining:
-                lines.append(line)
-                remaining -= len(line) + 1
+    for line in itertools.chain(first, *itertools.zip_longest(*groups)):
+        if line is not None and line not in lines and len(line) + 1 <= remaining:
+            lines.append(line)
+            remaining -= len(line) + 1
     return "\n".join(lines) + TRUNCATION_MARKER
 
 
@@ -6949,6 +7203,7 @@ def cmd_show(args):
     header = "\n".join(lines)
     status_groups = []
     quotes = []
+    rows = {}
     for status in STATUS_ORDER:
         status_lines = []
         for item in by_status.get(status, []):
@@ -6958,6 +7213,7 @@ def cmd_show(args):
             if scope:
                 line += " (scope: %s)" % _summary_field(scope)
             status_lines.append(line)
+            rows[item["id"]] = line
             quotes.append(("Recorded quote %s" % label, item["quote"]))
         if status_lines:
             status_groups.append(status_lines)
@@ -6997,7 +7253,10 @@ def cmd_show(args):
             remaining_header = [line for line in header.split("\n") if line != prefix
                                 and not line.startswith("OUTCOME " + lead["id"] + " [" + lead["status"] + "] ")]
             header = "\n".join([prefix, priority_line] + remaining_header)
-        text = _crowded_summary(header, status_groups, limit)
+        prompt = payload.get("prompt") if payload is not None else None
+        named = _lookup_rank(items, _item_replacements(items), _typed_text(prompt))[0] if isinstance(prompt, str) else []
+        text = _crowded_summary(header, status_groups, limit,
+                                [rows[item["id"]] for item in named[:PROMPT_ROWS] if item["id"] in rows])
     else:
         # Keep status and scope ahead of evidence. A clipped quote can lose
         # exactly the word that qualifies a decision, so show it whole or skip it.
@@ -8040,10 +8299,7 @@ def _conflict_ways(check):
         return []
     kind = check["kind"]
     if kind == "fits_window":
-        start, end = parse_time(check["start"]), parse_time(check["end"])
-        if check.get("end_next_day"):
-            end += 24 * 60
-        reached = start + sum(check["segments_min"])
+        end, _total, reached = _window(check)
         return [[[("time", "%02d:%02d" % divmod(reached % (24 * 60), 60)), ("time", check["end"])],
                  [("minutes phrase", reached - end), ("over", None)]]]
     if kind == "before":
@@ -8237,7 +8493,8 @@ def _unit_products(check):
     products = {}
     for value, total in zip(check["amounts"], _budget(check)[0]):
         if isinstance(value, dict):
-            products.setdefault("amounts unit %s" % fmt_num(value["unit"]), []).append(total)
+            for unit in dict.fromkeys(_ends(value["unit"])):
+                products.setdefault("amounts unit %s" % fmt_num(unit), []).append(total)
     return products
 
 
@@ -8791,7 +9048,7 @@ def build_parser():
     add_record_option(slip)
     slip.add_argument("check_id")
     slip.add_argument("--set", action="append", metavar="TASK.FIELD=VALUE",
-                      help="hypothetical task.workdays=N or task.not_before=YYYY-MM-DD; repeatable")
+                      help="hypothetical task.workdays=N (or N-M) or task.not_before=YYYY-MM-DD; repeatable")
 
     explain = subparsers.add_parser("explain", help="show margins and per-line capacity as JSON")
     add_record_option(explain)

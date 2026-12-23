@@ -152,26 +152,43 @@ budget cap, add a check:
 - `within_budget` — `amounts`, `total_cap`, optional `item_cap`. For a price
   per unit ("$45 per person for 12", "$150 an hour for 4 hours") write the
   entry as `{"unit": 45, "quantity": 12}` and let the script multiply; never
-  put a product you computed in `amounts`. Keep one check of the plan's total:
+  put a product you computed in `amounts`. When the user gave a range ("$45 to
+  $60 a head", "15 to 20 guests", "30 to 45 minutes"), write `[45, 60]` in place
+  of the number, here and in `segments_min`, never a middle value: the check
+  passes only if the highest case fits, and its line says what the ranges may
+  come to. Keep one check of the plan's total:
   every line of the plan, the user's and any you priced yourself, against their
   total cap. A line checked alone against the total cap says nothing about the
   total, and a line you leave out of every check is one the gate cannot see.
 
 - `finishes_by` — a chain of dependent tasks with durations, computed by the
-  engine's own forecast (Monday to Friday workdays). Use it only when the user
+  engine's own forecast. Use it only when the user
   gave 3 or more dependent durations or a start constraint ("after the permit",
   "not before October 22"); otherwise use `before`. `start` and `due` are full
   `YYYY-MM-DD` dates (ask for the year if the user did not say it). `rule` is
   `"before"` when the finish must fall before `due`, `"by"` when on `due` is fine:
   use the user's word, since the wrong one moves the verdict by a day. Each task
-  has `id` and `workdays` (the user's number) and optionally `after` (ids of
+  has `id` and `workdays` (the user's number; for "3 to 5 days" write `[3, 5]`,
+  never a middle value, and for "6 weeks" write 30) and optionally `after` (ids of
   tasks it waits for), `not_before` (a date the user gave); `days_off` lists
-  dates the user said nobody works. Never write a finish date, a margin or a
+  dates the user said nobody works, and `workweek` is 6 when they said the crew
+  works Saturdays, 7 for every day (left out, Monday to Friday; six weeks is then
+  36 or 42 workdays). Left alone, the check lets every task run beside the others.
+  When the user says they work alone, or how many tasks can go on together, add
+  `at_once` (1 for alone; a crew that does each task together is also 1). When they
+  did not say and tasks overlap, tell them the plan counts on that. The result line
+  names the limit, and a work week beyond Monday to Friday; if either is your guess,
+  say so. With a range the check passes only if the slowest case is on
+  time; its line says whether the fastest case is, and what has to go short for
+  the plan to hold: tell the user that. A plan that is on time ends with the last
+  day its first critical task can start, and `explain` lists `start_by` for every
+  task: when the user has to order, book or apply for something, give them that
+  date. Never write a finish date, a margin or a
   duration you added up: the script computes them, and a number or date the user
   did not say shows as UNSOURCED with its task. A revised estimate is a new check
   that lists the old one in `replaces`. Before you answer what a change does to
   the schedule, run `slip --record PATH C6 --set task.workdays=N --set
-  task.not_before=YYYY-MM-DD`: it prints the finish, margin and critical path with
+  task.not_before=YYYY-MM-DD` (or `--set at_once=N`): it prints the finish, margin and critical path with
   and without your hypothetical values and writes nothing; the values it tries are
   yours, not the user's, so record a change only once they decide it.
 

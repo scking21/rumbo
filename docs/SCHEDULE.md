@@ -51,7 +51,8 @@ Use a UTF-8 JSON object up to 128 KiB. All dates use `YYYY-MM-DD` in years 0001 
 
 - **Required** `start` is the earliest project date. Work can start that day if it is a workday.
 - **Required** `workdays` maps every unaccepted task ID to a positive integer. Estimate remaining work through acceptance, including any repairs and reviews. Include blocked tasks and every ID passed to `--if-accepted`. Omit already accepted tasks. Refresh the file when IDs or acceptance change.
-- **Optional** `days_off` lists up to 10,000 dates to exclude. The calendar uses Monday through Friday. Duplicate dates and weekends have no extra effect. List any holidays you observe.
+- **Optional** `days_off` lists up to 10,000 dates to exclude. The calendar uses Monday through Friday unless `workweek` says otherwise. Duplicate dates and weekends have no extra effect. List any holidays you observe.
+- **Optional** `workweek` is 5 (Monday through Friday, the default), 6 (through Saturday) or 7 (every day).
 - **Optional** `not_before` maps any subset of the same IDs to inclusive earliest start dates. A task waits for both its date and its prerequisites.
 - **Optional** `deadline` is the last acceptable finish date. It sets the margin and enables deadline comparisons. It never changes the task dates.
 - **Optional** `minimum_workdays` maps the tasks you can shorten to their shortest realistic durations. With a deadline it adds a [comparison that keeps every remaining task](COMPRESSION.md). Unlisted estimates stay fixed.
@@ -62,6 +63,7 @@ Each task occupies its entire final workday. Its dependents can start on the nex
 
 - `start` echoes the requested project date. Each row in `tasks` has the task's earliest working `start`, inclusive `finish`, and estimated `workdays`. Project `workdays` counts working dates from the requested start through the last finish, including waits for release dates.
 - `slack_workdays` measures how long that task alone could slip without moving the earliest project finish. The calculation works backward from that finish, taking the tightest limit from each task's successors. Tasks may share slack, so adding their values can overstate the time available.
+- `latest_start` is the last day that task alone can start with the deadline still met. It appears when the forecast meets the deadline.
 - `critical_ids` lists all zero-slack tasks, including ties across parallel paths. IDs and task rows are sorted by ID.
 - `deadline_margin_workdays` counts working dates after the forecast finish through the deadline. A negative value means the forecast is late. A Friday finish against a Sunday deadline has zero workdays to spare.
 - With no work left, the forecast shows zero workdays, empty lists and a null finish. The margin is null if a deadline was supplied. Without a deadline, both deadline fields are absent.

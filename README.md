@@ -74,7 +74,7 @@ Agents can use the explicit local CLI shown in the quickstart or [the installed 
 | --- | --- | --- |
 | Python engine | **0.3.22** | [Preserve approval after a lost check reply](docs/CHECK-RECOVERY.md) when a worker reconnects. |
 | Local Codex plugin | **0.3.43** | [Bind current checks to the reviewed record and keep limits on restart](docs/DELIVERY-SURFACE.md#current-direct-checks). |
-| Claude Code plugin | **0.3.73** | [Rumbo on cloud computers](docs/CLOUD.md): a skill that needs no hooks for Codex Cloud, dots, Duet and Claude cloud sessions, and `carry` and `resume` to move a record between computers. Keeps 0.3.72's [activity log](docs/UPDATE-2026-12-17-activity-log.md) and 0.3.71's [schedule check](docs/UPDATE-2026-12-17-finishes-by.md). |
+| Claude Code plugin | **0.3.78** | [Rumbo on cloud computers](docs/CLOUD.md): a skill that needs no hooks for Codex Cloud, dots, Duet and Claude cloud sessions, and `carry` and `resume` to move a record between computers. Schedules, [budgets and time windows](docs/UPDATE-2026-12-22-value-ranges.md) take ranges such as "3 to 5 days" and are judged on the worst case, and a crowded summary [leads with what the prompt is about](docs/UPDATE-2026-12-22-prompt-summary.md). Keeps 0.3.72's [activity log](docs/UPDATE-2026-12-17-activity-log.md) and 0.3.71's [schedule check](docs/UPDATE-2026-12-17-finishes-by.md). |
 
 [Retry a check safely](docs/CHECK-RECOVERY.md) · [Review a handoff](docs/REVIEWED-HANDOFFS.md) · [Understand the ask audit](docs/UPDATE-2026-12-05-ask-audit.md)
 
@@ -163,7 +163,7 @@ Since 0.3.72 the Claude hooks keep a local activity log (hashes, counts and time
 
 Since 0.3.70 `handoff` names outcomes that no check, artifact or source check measured, flags a required check that passes with a thin margin, and holds a pass on a quoted date like 4/3 that fails when read the other way round, so a COMPLETE handoff no longer hides how it was reached ([details](docs/UPDATE-2026-12-17-handoff-gaps.md)).
 
-Since 0.3.71 a `finishes_by` check holds a chain of dependent tasks, each duration and date sourced from the user's words, and the engine's own forecast gives the finish, the margin in workdays and the critical path; a finish past the user's date holds a write and blocks a stop like an over-budget total. `slip` recomputes it with hypothetical values and writes nothing ([details](docs/UPDATE-2026-12-17-finishes-by.md)).
+Since 0.3.71 a `finishes_by` check holds a chain of dependent tasks, each duration and date sourced from the user's words, and the engine's own forecast gives the finish, the margin in workdays and the critical path; a finish past the user's date holds a write and blocks a stop like an over-budget total. Since 0.3.74 a duration can be a range ("3 to 5 days") and the crew can work a six or seven day week; the check then says whether the plan is always, sometimes or never on time ([details](docs/UPDATE-2026-12-22-ranges.md)). `slip` recomputes it with hypothetical values and writes nothing ([details](docs/UPDATE-2026-12-17-finishes-by.md)).
 
 ## Verify
 
