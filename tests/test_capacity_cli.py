@@ -5,11 +5,17 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from rumbo.core import RumboError
 from rumbo.demo import create_demo
 from rumbo.schedule import forecast
 from rumbo.timeline import render
+
+
+def proof_search_off():
+    """Plan as if every proof search ran out at once, to reach unresolved answers."""
+    return mock.patch.multiple('rumbo.capacity', _STEPS=0, _ROUNDS=0, _ENERGY=0)
 
 
 def example(lengths, **predecessors):
@@ -85,7 +91,16 @@ class CapacityForecastTests(unittest.TestCase):
         state, spec = example([8, 4, 6, 7, 6, 3, 6, 3, 7], F="A")
         # The two groups (8, 4, 6, 7) and (6, 3, 6, 3, 7) each take 25.
         spec.update(deadline='2027-02-12')
+        # The exact search finds that plan and proves it.
         raw = forecast(state, spec, slots=2)
+        plan = raw['capacity']
+        self.assertEqual((plan['workdays'], plan['lower_bound_workdays']), (25, 25))
+        self.assertTrue(plan['optimal'])
+        self.assertEqual(plan['deadline_status'], 'met')
+        self.assertNotIn('A different assignment might meet', render(state, spec, {'schedule': raw}))
+        # When the search runs out first, the gap stays honest and unresolved.
+        with proof_search_off():
+            raw = forecast(state, spec, slots=2)
         plan = raw['capacity']
         self.assertEqual(plan['lower_bound_workdays'], 25)
         self.assertEqual(plan['lower_bound_finish'], spec['deadline'])
@@ -140,6 +155,10 @@ class CapacityForecastTests(unittest.TestCase):
         state, spec = example(lengths, F="A")
         spec.update(deadline='2027-02-12')
         info = forecast(state, spec, slots=2, deadline_options=True)['capacity']['deadline_options']
+        # A proved 25 workday plan meets the deadline with no assumption.
+        self.assertEqual((info['status'], info['minimum_count']), ('on_time', 0))
+        with proof_search_off():
+            info = forecast(state, spec, slots=2, deadline_options=True)['capacity']['deadline_options']
         self.assertEqual(info['count_lower_bound'], 0)
         self.assertIsNone(info['minimum_count'])
         self.assertIsNone(info['minimum_set_count'])
@@ -148,6 +167,10 @@ class CapacityForecastTests(unittest.TestCase):
         state, spec = example([1] + lengths, **{key: 'AB' if key == 'G' else 'A' for key in 'BCDEFGHIJ'})
         spec.update(deadline='2027-02-12')
         preview = forecast(state, spec, slots=2, deadline_options=True, assumed_ids=['A'])
+        self.assertTrue(preview['capacity']['optimal'])
+        self.assertEqual(preview['capacity']['deadline_options']['status'], 'on_time')
+        with proof_search_off():
+            preview = forecast(state, spec, slots=2, deadline_options=True, assumed_ids=['A'])
         info = preview['capacity']['deadline_options']
         self.assertEqual(info['status'], 'unresolved')
         self.assertFalse(info['choices'])

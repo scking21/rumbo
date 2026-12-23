@@ -42,6 +42,7 @@ KEEP_DAYS = 90
 PENDING_LIMIT = 4
 REPEAT_SECONDS = 60
 SAMPLE = 5
+SAMPLE_PER_GROUP = 2  # events suggested for labelling from each proxy group of each gate
 HEAD = 240
 NO_SESSION = "-"
 MAX_DAYS = 36500
@@ -328,8 +329,8 @@ def read_events(directory):
     return events
 
 
-def _timing(rows):
-    millis = sorted(row["ms"] for row in rows if isinstance(row.get("ms"), (int, float)))
+def _timing(millis):
+    """(median, p95) of sorted milliseconds, or (None, None)."""
     if not millis:
         return None, None
     middle = len(millis) // 2
@@ -370,7 +371,18 @@ def _unchanged_injections(injections):
     return unchanged, compared
 
 
+def _stats():
+    """activity_stats.py beside this file: the report's interval and labelling arithmetic, kept off the hook path."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import activity_stats
+    finally:
+        sys.path.pop(0)
+    return activity_stats
+
+
 def build_report(events, days, now):
+    stats = _stats()
     since = now - days * 86400
     outcome = {row["of"]: row["out"] for row in events if row.get("hook") == "outcome"}
     label = {row["of"]: row["lab"] for row in events if row.get("hook") == "label"}
@@ -379,10 +391,12 @@ def build_report(events, days, now):
 
     hooks = {}
     for name, rows in by_hook.items():
-        median, p95 = _timing(rows)
+        millis = sorted(row["ms"] for row in rows if isinstance(row.get("ms"), (int, float)))
+        median, p95 = _timing(millis)
+        median_ci, p95_ci = stats.timing_intervals(millis)
         size = sum(row.get("b") or 0 for row in rows)
         hooks[name] = {"runs": len(rows), "median_ms": median, "p95_ms": p95, "bytes": size,
-                       "tokens_inferred": size // 4}
+                       "tokens_inferred": size // 4, "median_ci_ms": median_ci, "p95_ci_ms": p95_ci}
 
     holds = [row for row in by_hook["pre_write"] if row.get("act") == "hold"]
     held = [outcome[row["id"]] for row in holds if row["id"] in outcome]
@@ -393,22 +407,32 @@ def build_report(events, days, now):
     unchanged, compared = _unchanged_injections(injections)
     in_session = [row for row in injections if row["sid"] != NO_SESSION]
     sessions = len({row["sid"] for row in in_session})
+    hold_intervals, hold_sessions = stats.share_intervals(holds, outcome, HOLD_OUTCOMES)
+    block_intervals, block_sessions = stats.share_intervals(blocks, outcome, BLOCK_OUTCOMES)
+    unchanged_ids = {row["id"] for row in unchanged}
+    compared_rows = _compared_injections(injections)
+    unchanged_ci = stats.session_interval(
+        [(sum(1 for row in rows if row["id"] in unchanged_ids), len(rows))
+         for rows in stats.by_session(compared_rows).values()])
 
     sections = {
         "pre_write": {"silent": sum(1 for row in by_hook["pre_write"] if row.get("act") == "silent"),
                       "context": sum(1 for row in by_hook["pre_write"] if row.get("act") == "context"),
                       "holds": len(holds), "holds_resolved": len(held),
-                      "outcome_shares": _shares(held, HOLD_OUTCOMES)},
+                      "outcome_shares": _shares(held, HOLD_OUTCOMES),
+                      "outcome_intervals": hold_intervals, "resolved_sessions": hold_sessions},
         "stop": {"passes": sum(1 for row in by_hook["stop"] if row.get("act") == "pass"),
                  "blocks": len(blocks), "blocks_resolved": len(blocked),
                  "by_act": {act: sum(1 for row in blocks if row["act"] == act) for act in BLOCK_ACTS},
                  "outcome_shares": _shares(blocked, BLOCK_OUTCOMES),
+                 "outcome_intervals": block_intervals, "resolved_sessions": block_sessions,
                  "repeats_within_60s": len(repeated)},
         "show": {"injections": len(injections), "sessions": sessions,
                  "in_sessions": len(in_session),
                  "per_session": round(len(in_session) / sessions, 1) if sessions else None,
                  "compared_with_previous": compared, "record_unchanged": len(unchanged),
-                 "unchanged_share": len(unchanged) / compared if compared else None},
+                 "unchanged_share": len(unchanged) / compared if compared else None,
+                 "unchanged_interval": None if unchanged_ci is None else [round(v, 4) for v in unchanged_ci[:2]]},
         "check": {"runs": len(by_hook["check"])},
     }
 
@@ -437,47 +461,68 @@ def build_report(events, days, now):
     judged = [(verdicts[key], lab) for key, lab in label.items() if key in verdicts]
     agreement = {"labels": len(label), "with_proxy": len(judged),
                  "agree": sum(1 for proxy, lab in judged if proxy == lab)}
+    labelling = stats.labelling(holds, blocks, compared_rows, unchanged_ids, outcome, label,
+                                USEFUL_OUTCOMES, NOISE_OUTCOMES, SAMPLE_PER_GROUP)
     return {"days": days, "hooks": hooks, "sections": sections, "noise_signals": signals,
-            "label_agreement": agreement}
+            "label_agreement": agreement, "labelling": labelling}
+
+
+def _compared_injections(injections):
+    """Injections that had an earlier injection in the same session, the denominator of the unchanged share."""
+    seen, compared = set(), []
+    for row in injections:
+        if row["sid"] == NO_SESSION:
+            continue
+        if row["sid"] in seen:
+            compared.append(row)
+        seen.add(row["sid"])
+    return compared
 
 
 def _pct(value):
     return "n/a" if value is None else "%d%%" % round(value * 100)
 
 
-def _shares_text(shares):
-    return ", ".join("%s %s" % (kind, _pct(share)) for kind, share in shares.items())
+def _shares_text(shares, intervals=None, span=lambda interval: ""):
+    intervals = intervals or {}
+    return ", ".join("%s %s%s" % (kind, _pct(share), span(intervals.get(kind)) if share is not None else "")
+                     for kind, share in shares.items())
 
 
 def render(report, directory):
+    stats = _stats()
     hooks, sections = report["hooks"], report["sections"]
     out = ["Rumbo activity, last %d days (log: %s)" %
            (report["days"], directory or "none: RUMBO_LOG_DIR must be an absolute path")]
     for name in ("show", "pre_write", "stop", "check"):
         row = hooks[name]
-        timing = ("median %s ms, p95 %s ms" % (row["median_ms"], row["p95_ms"])
-                  if row["median_ms"] is not None else "no timing")
         out.append("%s: %d %s, %s, %d bytes printed (about %d tokens, inferred)" %
-                   (name, row["runs"], "run" if row["runs"] == 1 else "runs", timing, row["bytes"], row["tokens_inferred"]))
+                   (name, row["runs"], "run" if row["runs"] == 1 else "runs", stats.timing_text(row), row["bytes"],
+                    row["tokens_inferred"]))
     pre, stop, show = sections["pre_write"], sections["stop"], sections["show"]
-    out.append("pre_write holds: %d, resolved %d (%s); %d added context, %d silent" %
-               (pre["holds"], pre["holds_resolved"], _shares_text(pre["outcome_shares"]), pre["context"], pre["silent"]))
-    out.append("stop blocks: %d (%s), resolved %d (%s); %d repeated within %d s" %
+    out.append("pre_write holds: %d, resolved %d in %d %s (%s); %d added context, %d silent" %
+               (pre["holds"], pre["holds_resolved"], pre.get("resolved_sessions", 0),
+                "session" if pre.get("resolved_sessions") == 1 else "sessions",
+                _shares_text(pre["outcome_shares"], pre.get("outcome_intervals"), stats.span), pre["context"], pre["silent"]))
+    out.append("stop blocks: %d (%s), resolved %d in %d %s (%s); %d repeated within %d s" %
                (stop["blocks"], ", ".join("%d %s" % (n, act) for act, n in stop["by_act"].items()),
-                stop["blocks_resolved"], _shares_text(stop["outcome_shares"]),
+                stop["blocks_resolved"], stop.get("resolved_sessions", 0),
+                "session" if stop.get("resolved_sessions") == 1 else "sessions",
+                _shares_text(stop["outcome_shares"], stop.get("outcome_intervals"), stats.span),
                 stop["repeats_within_60s"], REPEAT_SECONDS))
     out.append("show: %d injections, %d of them in %d sessions (%s per session); record unchanged since the last "
-               "injection: %d of %d" %
+               "injection: %d of %d%s" %
                (show["injections"], show["in_sessions"], show["sessions"],
                 "n/a" if show["per_session"] is None else show["per_session"], show["record_unchanged"],
-                show["compared_with_previous"]))
+                show["compared_with_previous"], stats.span(show.get("unchanged_interval"))))
     out.append("checks run: %d" % sections["check"]["runs"])
     out.append("Outcomes are proxies read from the next hook run, not verdicts. Unresolved events are left out of the shares.")
+    out.append("Brackets are 95% intervals with the session as the unit; few sessions make them wide, as they should be.")
     if report["noise_signals"]:
-        out.append("Noise signals (judge a few with: record.py label EVENT_ID useful|noise):")
+        out.append("Noise signals:")
         for signal in report["noise_signals"][:5]:
-            out.append("- %d times, %s. Unlabelled: %s" %
-                       (signal["events"], signal["signal"], ", ".join(signal["label"]) or "none"))
+            out.append("- %d times, %s." % (signal["events"], signal["signal"]))
+    out += stats.labelling_lines(report.get("labelling") or {})
     agree = report["label_agreement"]
     if agree["labels"]:
         out.append("Labels: %d, of which %d have a proxy verdict and the proxy agrees with %d." %
@@ -489,11 +534,14 @@ def render(report, directory):
 
 def cmd_report(args, host):
     directory = log_dir()
-    report = build_report(read_events(directory) if directory else [], args.days, time.time())
-    if args.json:
-        print(json.dumps(report, indent=2, sort_keys=True))
-    else:
-        print(render(report, directory))
+    try:
+        report = build_report(read_events(directory) if directory else [], args.days, time.time())
+        text = None if args.json else render(report, directory)
+    except ImportError:
+        print("ACTIVITY_LOG_UNAVAILABLE: activity_stats.py is not beside %s" % os.path.abspath(__file__),
+              file=sys.stderr)
+        return 2
+    print(json.dumps(report, indent=2, sort_keys=True) if args.json else text)
     return 0
 
 

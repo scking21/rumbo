@@ -7,6 +7,7 @@ import random
 import sys
 import time
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -143,11 +144,29 @@ class AtOnceCheck(Project):
         size, slots = rng.randrange(9, 16), rng.choice((2, 3, 4))
         tasks = [{"id": "t%d" % n, "workdays": rng.randrange(1, 12),
                   "after": ["t%d" % rng.randrange(n)] if n and rng.random() < 0.6 else []} for n in range(size)]
-        for due, said in (("2027-11-02", False), ("2027-11-01", True), ("2027-10-29", False)):
+        dues = ("2027-11-02", "2027-11-01", "2027-10-29")
+        # The planner proves 2027-11-02 is the soonest finish of any order,
+        # as the brute force agrees, so no late plan carries the caveat.
+        self.assertEqual(soonest(dict(KITCHEN, at_once=slots, tasks=tasks, due=dues[0]), 1), dues[0])
+        for due in dues:
             detail = record.evaluate_check(dict(KITCHEN, at_once=slots, tasks=tasks, due=due))[1]
-            with self.subTest(due=due):
+            with self.subTest(due=due, search="full"):
                 self.assertEqual("late for " + due in detail, due != "2027-11-02")
-                self.assertEqual("in the best order found (another order might be on time)" in detail, said)
+                self.assertNotIn("another order might be on time", detail)
+        # When the proof search runs out first, the plan found is not proved
+        # best, and a plan one workday late says another order might fit.
+        record._schedule_engine()
+        capacity = sys.modules[record.ENGINE_NAME + ".capacity"]
+        record._FORECASTS.clear()
+        try:
+            with mock.patch.multiple(capacity, _STEPS=0, _ROUNDS=0, _ENERGY=0):
+                for due, said in zip(dues, (False, True, False)):
+                    detail = record.evaluate_check(dict(KITCHEN, at_once=slots, tasks=tasks, due=due))[1]
+                    with self.subTest(due=due, search="off"):
+                        self.assertEqual("late for " + due in detail, due != "2027-11-02")
+                        self.assertEqual("in the best order found (another order might be on time)" in detail, said)
+        finally:
+            record._FORECASTS.clear()
 
 
 if __name__ == "__main__":

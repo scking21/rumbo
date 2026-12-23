@@ -2654,11 +2654,49 @@ def _quote_in(quote, message, ignore_negation=False):
     return False
 
 
+WORD_RUN = _lazy_pattern(r"\w+")
+
+
+def _word_index(texts):
+    """{word: [positions of the texts holding it as a whole word, in order]}."""
+    index = {}
+    for position, text in enumerate(texts):
+        for word in set(WORD_RUN.findall(text)):
+            index.setdefault(word, []).append(position)
+    return index
+
+
+def _rarest_postings(index, quote):
+    """The positions that can hold quote under _quote_in, in order; () when none can; None
+    when quote has no word, so every position must be tried.
+
+    Exact, not a heuristic: _quote_starts accepts a match only with no word character
+    just before or just after it, so every whole word of quote is a whole word of any
+    text _quote_in finds it in (\\w and _is_word_char agree on every character), and
+    the texts holding the quote's rarest word include all of them.
+    """
+    rarest = None
+    for word in set(WORD_RUN.findall(quote)):
+        postings = index.get(word)
+        if not postings:
+            return ()
+        if rarest is None or len(postings) < len(rarest):
+            rarest = postings
+    return rarest
+
+
 class _Messages:
     """Folded messages joined once, so a quote finds the messages that hold its text with
-    one search of the whole session instead of a test of each message in turn."""
+    one search of the whole session instead of a test of each message in turn.
+
+    Each search still reads the whole session, so a large record against a long session
+    is quotes times session length. Once the searches of a run pass INDEX_WORK characters,
+    a word index replaces them: a quote is tried only on the messages that hold its
+    rarest word. Small sessions never build it.
+    """
 
     SEPARATOR = "\x00"
+    INDEX_WORK = 20000000
 
     def __init__(self, folded):
         self.folded = folded
@@ -2668,21 +2706,41 @@ class _Messages:
             self.starts.append(offset)
             offset += len(text) + 1
         self.joined = self.SEPARATOR.join(folded)
+        self._index = None
+        self._work = 0
 
-    def any_quote_in(self, quote, ignore_negation=False):
-        """any(_quote_in(quote, message, ignore_negation) for message in folded)."""
+    def _positions(self, quote):
+        """In order, the positions of the messages where quote's text occurs or, once
+        the word index is built, may occur; _quote_in decides each."""
         if not quote or self.SEPARATOR in quote:
-            return any(_quote_in(quote, message, ignore_negation) for message in self.folded)
+            yield from range(len(self.folded))
+            return
+        if self._index is None:
+            self._work += len(self.joined)
+            if self._work >= self.INDEX_WORK:
+                self._index = _word_index(self.folded)
+        if self._index is not None:
+            postings = _rarest_postings(self._index, quote)
+            yield from range(len(self.folded)) if postings is None else postings
+            return
         joined, starts = self.joined, self.starts
         at = joined.find(quote)
         while at >= 0:
             index = bisect.bisect_right(starts, at) - 1
-            if _quote_in(quote, self.folded[index], ignore_negation):
-                return True
+            yield index
             if index + 1 >= len(starts):
-                return False
+                return
             at = joined.find(quote, starts[index + 1])
-        return False
+
+    def any_quote_in(self, quote, ignore_negation=False):
+        """any(_quote_in(quote, message, ignore_negation) for message in folded)."""
+        folded = self.folded
+        return any(_quote_in(quote, folded[index], ignore_negation) for index in self._positions(quote))
+
+    def first_quote_in(self, quote):
+        """The first position whose message _quote_in(quote, message) holds, or None."""
+        folded = self.folded
+        return next((index for index in self._positions(quote) if _quote_in(quote, folded[index])), None)
 
 
 def _unverified_line(record, path, messages, folded=None):
@@ -2704,11 +2762,14 @@ def _unverified_line(record, path, messages, folded=None):
     return "%s: UNVERIFIED: quote not found in the user's messages" % path
 
 
-def unverified_quotes(record, messages):
+def unverified_quotes(record, messages, folded=None):
     """Return list of JSON paths whose folded quote is not found by _quote_in
     in any single folded message.
+
+    folded, when given, is a _Messages of messages already passed through _fold, so
+    the Stop gate folds and indexes the session once for every quote it checks.
     """
-    normalized_messages = _Messages([_fold(m) for m in messages])
+    normalized_messages = folded if folded is not None else _Messages([_fold(m) for m in messages])
     unverified = []
 
     # Check objective quote
@@ -2815,15 +2876,29 @@ def record_behind_line(record, messages):
     quotes = [_fold(item.get("quote") or "") for item in items] + [_fold(objective.get("quote") or "")]
     held = _sourced_numbers("\n".join(quotes), MONEY_EXCLUDED_UNIT)
     tying = [quote for quote in quotes if len(quote.split()) >= BEHIND_QUOTE_WORDS]
-    behind = []
+    candidates = []
     for message in messages:
         # Code is cut out before the message is: a fence that crosses the cut is still code.
         text = _fold(CODE_SPAN.sub(" ", message[:2 * BEHIND_READ]))[:BEHIND_READ]
         new = [(start, written) for start, written, value in _money_amounts(text) if value and value not in held]
-        if not new:
-            continue
-        whole = _fold(message)
-        if any(_quote_in(quote, whole, ignore_negation=True) for quote in tying):
+        if new:
+            candidates.append((text, new, _fold(message)))
+    if len(candidates) < BEHIND_MIN:
+        return None
+    # Testing every tying quote against every such message was quotes times messages
+    # calls; a word index tries each quote only on the messages that hold its rarest
+    # word, which is exact (see _rarest_postings).
+    wholes = [whole for _text, _new, whole in candidates]
+    index = _word_index(wholes)
+    tied = set()
+    for quote in dict.fromkeys(tying):
+        postings = _rarest_postings(index, quote)
+        for position in range(len(wholes)) if postings is None else postings:
+            if position not in tied and _quote_in(quote, wholes[position], ignore_negation=True):
+                tied.add(position)
+    behind = []
+    for position, (text, new, _whole) in enumerate(candidates):
+        if position in tied:
             continue
         written = []
         for _start, amount in new:
@@ -2857,16 +2932,25 @@ def _words(text):
     return {w for w in re.findall(r"[a-z0-9']+", text.lower()) if len(w) >= 4 and w not in STOPWORDS}
 
 
-def _retraction_for(item, messages):
+def _retracting(messages):
+    """(message, points back at an earlier decision, its words) for each message with a
+    retraction word, in order. None of it depends on the item, so the Stop gate reads
+    each message once for all the earlier decisions it checks, not once for each."""
+    return [(message, EARLIER_DECISION.search(message) is not None, _words(message))
+            for message in messages if RETRACTION.search(message)]
+
+
+def _retraction_for(item, messages, retracting=None):
     """A message from this session that takes this item back, shortened, or None.
 
     It must contain a retraction word and either point back at an earlier
     decision or share a word with the item, so "use bullets instead of a
-    table" does not reopen an unrelated approval.
+    table" does not reopen an unrelated approval. retracting, when given, is
+    _retracting(messages).
     """
     item_words = _words(item.get("text", "") + " " + item.get("quote", ""))
-    for message in messages:
-        if RETRACTION.search(message) and (EARLIER_DECISION.search(message) or item_words & _words(message)):
+    for message, earlier, words in _retracting(messages) if retracting is None else retracting:
+        if earlier or item_words & words:
             text = " ".join(message.split())
             return text if len(text) <= 120 else text[:117] + "..."
     return None
@@ -2929,19 +3013,53 @@ def _direct_reaffirmation(claim, turn):
                            _DIRECT_APPROVAL_PREFIX.sub("", turn, count=1))
 
 
-def _later_named_correction(item, quote, folded, candidates):
+def _reaffirmation_key(text):
+    """What _direct_reaffirmation compares: casefolded, without trailing "." or "!" and
+    one approval prefix. Equal texts have equal keys, so equal keys decide it."""
+    return _DIRECT_APPROVAL_PREFIX.sub("", text.casefold().rstrip(".!"), count=1)
+
+
+class _CorrectionTables:
+    """What _later_named_correction asks of a session's folded turns, read once per run
+    instead of once per decision: the last turn with each reaffirmation key, and the
+    first turn that quotes a claim."""
+
+    def __init__(self, folded, messages=None):
+        self.messages = messages if messages is not None else _Messages(folded)
+        self.last = {}
+        for position, turn in enumerate(folded):
+            if not turn.endswith("?"):
+                self.last[_reaffirmation_key(turn)] = position
+        self._first = {}
+
+    def reaffirmed_from(self, claim, index):
+        """any(_direct_reaffirmation(claim, turn) for turn in folded[index:])."""
+        return bool(claim.casefold().rstrip(".!")) and self.last.get(_reaffirmation_key(claim), -1) >= index
+
+    def quoted_by(self, claim, index):
+        """any(_quote_in(claim, turn) for turn in folded[:index + 1])."""
+        if claim not in self._first:
+            self._first[claim] = self.messages.first_quote_in(claim)
+        first = self._first[claim]
+        return first is not None and first <= index
+
+
+def _later_named_correction(item, quote, folded, candidates, tables=None):
+    """tables, when given, is _CorrectionTables(folded)."""
     words = _named_correction_words(" ".join((item["text"], quote, item.get("scope") or "")))
     reinstatement = item["status"] == "rejected"
     claim = _fold(quote)
     for index, target, restores, excerpt in reversed(candidates):
         if not target <= words:
             continue
-        if any(_direct_reaffirmation(claim, turn) for turn in itertools.islice(folded, index, None)):
+        if tables is None:
+            tables = _CorrectionTables(folded)
+        if tables.reaffirmed_from(claim, index):
             return None
         # The most recent unambiguous directive controls the warning in either direction.
         # Verify that the quoted decision is actually present by this point; a later
         # original approval should not be treated as already canceled.
-        if restores != reinstatement or not any(_quote_in(claim, turn) for turn in folded[:index + 1]):
+        if restores != reinstatement or not tables.quoted_by(claim, index):
             return None
         return excerpt
     return None
@@ -4592,6 +4710,144 @@ def _swapped_budget(price, quantity, cap, rest, item_cap, other_over_item):
             "arithmetic_ok": margin >= 0 and not item_blocked}
 
 
+JOINT_QUANTITIES_MAX = 20
+JOINT_QUANTITIES_MAX_STEPS = 20000
+
+
+def _joint_quantities(check):
+    """Whole quantities on two or more unit lines that fit together, every fixed line held.
+
+    A combination is listed when no line can take one more unit without
+    breaking total_cap or item_cap, so it is a corner of the exact set of
+    choices that fit (the Pareto frontier of a one limit knapsack). The one
+    at a time maxima in each line's capacity can overspend when combined;
+    these cannot. Exact: amounts are counted as whole numbers of the record's
+    smallest decimal unit. The last line's count follows from the money left, so the walk takes one step
+    per combination of the other lines, at most JOINT_QUANTITIES_MAX_STEPS.
+    """
+    fixed, rates, where = [], [], []
+    for index, entry in enumerate(check["amounts"]):
+        if isinstance(entry, dict):
+            rates.append(Fraction(decimal.Decimal(str(entry["unit"]))))
+            where.append(index)
+        else:
+            fixed.append(Fraction(decimal.Decimal(str(entry))))
+    if len(rates) < 2 or not all(rate > 0 for rate in rates):
+        return None
+    cap = Fraction(decimal.Decimal(str(check["total_cap"])))
+    item_cap = check.get("item_cap")
+    item_cap = None if item_cap is None else Fraction(decimal.Decimal(str(item_cap)))
+    left = cap - sum(fixed, Fraction(0))
+    if left < 0 or (item_cap is not None and any(value > item_cap for value in fixed)):
+        return None
+    # Count in the record's smallest unit, so the walk uses whole numbers.
+    scale = math.lcm(*[value.denominator for value in rates + [left] + ([] if item_cap is None else [item_cap])])
+    quantities = [Fraction(decimal.Decimal(str(check["amounts"][i]["quantity"]))) for i in where]
+    rates = [int(rate * scale) for rate in rates]
+    left = int(left * scale)
+    item_cap = None if item_cap is None else int(item_cap * scale)
+
+    def most(rate, money):
+        top = money // rate
+        return top if item_cap is None else min(top, item_cap // rate)
+
+    found, steps, truncated = [], 0, False
+
+    def walk(index, money, chosen):
+        nonlocal steps, truncated
+        if truncated:
+            return
+        if index == len(rates) - 1:
+            steps += 1
+            last = most(rates[index], money)
+            counts = chosen + [last]
+            rest = money - last * rates[index]
+            # Every earlier line must be unable to take one more unit.
+            if all(rate > rest or (item_cap is not None and rate * (count + 1) > item_cap)
+                   for rate, count in zip(rates, counts)):
+                if len(found) == JOINT_QUANTITIES_MAX:
+                    truncated = True
+                else:
+                    found.append([int(count) for count in counts])
+            if steps >= JOINT_QUANTITIES_MAX_STEPS:
+                truncated = True
+            return
+        for count in range(int(most(rates[index], money)), -1, -1):
+            walk(index + 1, money - count * rates[index], chosen + [count])
+            if truncated:
+                return
+
+    walk(0, left, [])
+    singles = []
+    for own, rate in enumerate(rates):
+        money = left - sum((r * q for k, (r, q) in enumerate(zip(rates, quantities)) if k != own), Fraction(0))
+        money = math.floor(money)
+        singles.append(None if money < 0 else most(rate, money))
+    together = None if None in singles else sum(r * c for r, c in zip(rates, singles)) <= left
+    return {"rate_lines": where, "fit_together": found, "truncated": truncated,
+            "one_at_a_time_maxima_fit_together": together}
+
+
+TOTAL_CAP_CUTS_MAX_BITS = 1 << 29
+
+
+def _total_cap_cuts(values, limit):
+    """Smallest whole line drops that bring the total within the limit.
+
+    Fewest lines: any k lines remove at most what the k largest remove, so
+    the first k whose largest lines cover the overrun is the minimum. Keep
+    the most: Bellman's subset sum table over the record's smallest decimal
+    unit, one bit per reachable kept total and one table per number of kept
+    lines, finds the largest total that fits, ties to fewer dropped lines.
+    Lines of zero or less are never dropped. This is arithmetic, never a
+    chosen cut.
+    """
+    exact = [Fraction(decimal.Decimal(str(value))) for value in values]
+    cap = Fraction(decimal.Decimal(str(limit)))
+    total = sum(exact, Fraction(0))
+    if total <= cap:
+        return None
+    over = total - cap
+    positive = sorted((i for i, v in enumerate(exact) if v > 0), key=lambda i: (-exact[i], i))
+    kept_floor = sum((v for v in exact if v <= 0), Fraction(0))
+    if kept_floor > cap:
+        return {"over_by": _fraction_text(over, None), "fewest_lines": None, "keep_most": None,
+                "not_computed": "the lines that cannot be dropped exceed the limit"}
+    removed, count = Fraction(0), 0
+    for i in positive:
+        if removed >= over:
+            break
+        removed += exact[i]
+        count += 1
+    result = {"over_by": _fraction_text(over, None),
+              "fewest_lines": {"count": count, "example": sorted(positive[:count])}}
+    scale = math.lcm(*[exact[i].denominator for i in positive] + [(cap - kept_floor).denominator])
+    room = math.floor((cap - kept_floor) * scale)
+    sizes = [int(exact[i] * scale) for i in positive]
+    lines = len(sizes)
+    if (lines + 1) ** 2 * (room + 1) > TOTAL_CAP_CUTS_MAX_BITS:
+        result.update(keep_most=None, not_computed="the table would exceed %d bits" % TOTAL_CAP_CUTS_MAX_BITS)
+        return result
+    mask = (1 << (room + 1)) - 1
+    # tables[i][k]: bit t set when some k of the first i lines sum to t.
+    tables = [[1] + [0] * lines]
+    for i, size in enumerate(sizes):
+        last = tables[-1]
+        tables.append([last[0]] + [(last[k] | (last[k - 1] << size)) & mask for k in range(1, lines + 1)])
+    best, kept = max((table.bit_length() - 1, k) for k, table in enumerate(tables[-1]) if table)
+    target, chosen = best, []
+    for i in range(lines, 0, -1):
+        if not (tables[i - 1][kept] >> target) & 1:
+            chosen.append(positive[i - 1])
+            target -= sizes[i - 1]
+            kept -= 1
+    kept_total = Fraction(best, scale) + kept_floor
+    dropped = sorted(i for i in positive if i not in chosen)
+    result["keep_most"] = {"drop": dropped, "kept_total": _fraction_text(kept_total, None),
+                           "dropped_total": _fraction_text(total - kept_total, None)}
+    return result
+
+
 def _explain_budget(check, source):
     lowest = _budget(_at_end(check, 0))[2]
     check = _at_end(check, 1)
@@ -4635,6 +4891,9 @@ def _explain_budget(check, source):
         result["item_cap"] = fmt_num(item_cap)
     if lowest != total:
         result["lowest_total"] = fmt_num(lowest)
+    joint = _joint_quantities(check)
+    if joint:
+        result["joint_quantities"] = joint
     return result
 
 
@@ -4782,6 +5041,7 @@ def explain_checks(record, *, review_roles=False, review_pairings=False):
             amounts, _, _, cap, _, excess = _budget(check)
             if excess > 0:
                 row["overrun_split"] = _overrun_split(amounts, cap)
+                row["total_cap_cuts"] = _total_cap_cuts(amounts, cap)
             pairings = _quantity_pairings(check) if review_pairings else None
             if pairings:
                 row["quantity_pairings"] = pairings
@@ -7149,22 +7409,78 @@ def _recent_and_early(rows):
 
 
 PROMPT_ROWS = 5  # how many decisions the prompt is about lead a crowded summary
+HIDDEN_INDEX_MAX = 120  # characters of a crowded summary kept for the ids of rows that did not fit
+HIDDEN_INDEX_HEAD = "Not shown (lookup --item ID):"
 
 
-def _crowded_summary(header, status_groups, limit, first=()):
+def _prompt_rows(items, newer_of, prompt, rows):
+    """The rows the prompt is about, best first, ranked as lookup ranks a question but only on words found on
+    at most max(2, a tenth of) the rows: "keep" in "ok, keep going" must not pull every "Keep a printed copy
+    ..." row to the front. With no such word and no named id the position order stays as it is."""
+    ranked, _ = _lookup_rank(items, newer_of, prompt, max_matches=max(2, len(rows) // 10))
+    return [rows[item["id"]] for item in ranked if item["id"] in rows][:PROMPT_ROWS]
+
+
+def _hidden_index(ids, room):
+    """One line naming rows a crowded summary left out, within room characters, ending "+N more"."""
+    if not ids:
+        return ""
+    text = HIDDEN_INDEX_HEAD
+    for index, item_id in enumerate(ids):
+        later = len(ids) - index - 1
+        tail = " +%d more" % later if later else ""
+        piece = (" " if index == 0 else ", ") + item_id
+        if len(text) + len(piece) + len(tail) > room:
+            text += " +%d more" % (later + 1)
+            break
+        text += piece
+    return text if len(text) <= room else ""
+
+
+def _crowded_summary(header, status_groups, limit, first=(), ids=None):
     """Keep the header and whole decision rows when space is tight: the rows in first, then some from
-    each status."""
+    each status, then the ids of rows that did not fit (ids maps each row to its item id)."""
     if len(header) >= limit:
         return header[:limit] + TRUNCATION_MARKER
     lines = [header]
     remaining = limit - len(header)
+    every = [line for group in status_groups for line in group]
+    reserve = 0
+    if ids is not None and sum(len(line) + 1 for line in every) > remaining:
+        reserve = min(HIDDEN_INDEX_MAX, remaining // 5)
+        if reserve < len(HIDDEN_INDEX_HEAD) + 8:
+            reserve = 0
+    remaining -= reserve
     # Rotate statuses so a long run of commitments cannot hide every trial or rejection.
     groups = [_recent_and_early(group) for group in status_groups]
     for line in itertools.chain(first, *itertools.zip_longest(*groups)):
         if line is not None and line not in lines and len(line) + 1 <= remaining:
             lines.append(line)
             remaining -= len(line) + 1
+    if reserve:
+        shown = set(lines)
+        index = _hidden_index([ids[line] for line in every if line not in shown], reserve + remaining - 1)
+        if index:
+            lines.append(index)
     return "\n".join(lines) + TRUNCATION_MARKER
+
+
+def _actions_once(problems):
+    """Print each repeated action once: a later line with the same action after " -> " points to the
+    first line that gave it. The lines themselves, and what was told, are unchanged."""
+    first = {}
+    out = []
+    for line in problems:
+        head, sep, action = line.partition(" -> ")
+        match = re.match(r"(?:CONFLICT|ASSUMPTION|SOURCE) (\S+): ", head) if sep else None
+        if match is None:
+            out.append(line)
+        elif action in first:
+            out.append("%s -> same as %s" % (head, first[action]))
+        else:
+            first[action] = match.group(1)
+            out.append(line)
+    return out
 
 
 def cmd_show(args):
@@ -7201,7 +7517,7 @@ def cmd_show(args):
     problems = [line for line in problems if line not in told_lines]
     if problems:
         lines.append("Open problems:" if background else OPEN_HEADER)
-        lines.extend(problems)
+        lines.extend(_actions_once(problems))
     if told_lines:
         lines.append(TOLD_HEADER)
         lines.extend(told_lines)
@@ -7228,6 +7544,7 @@ def cmd_show(args):
     status_groups = []
     quotes = []
     rows = {}
+    labels = {}
     for status in STATUS_ORDER:
         status_lines = []
         for item in by_status.get(status, []):
@@ -7238,6 +7555,7 @@ def cmd_show(args):
                 line += " (scope: %s)" % _summary_field(scope)
             status_lines.append(line)
             rows[item["id"]] = line
+            labels[line] = label
             quotes.append(("Recorded quote %s" % label, item["quote"]))
         if status_lines:
             status_groups.append(status_lines)
@@ -7278,9 +7596,9 @@ def cmd_show(args):
                                 and not line.startswith("OUTCOME " + lead["id"] + " [" + lead["status"] + "] ")]
             header = "\n".join([prefix, priority_line] + remaining_header)
         prompt = payload.get("prompt") if payload is not None else None
-        named = _lookup_rank(items, _item_replacements(items), _typed_text(prompt))[0] if isinstance(prompt, str) else []
-        text = _crowded_summary(header, status_groups, limit,
-                                [rows[item["id"]] for item in named[:PROMPT_ROWS] if item["id"] in rows])
+        first = _prompt_rows(items, _item_replacements(items), _typed_text(prompt), rows) \
+            if isinstance(prompt, str) else []
+        text = _crowded_summary(header, status_groups, limit, first, labels)
     else:
         # Keep status and scope ahead of evidence. A clipped quote can lose
         # exactly the word that qualifies a decision, so show it whole or skip it.
@@ -7418,6 +7736,15 @@ def _lookup_terms(text):
     return set(re.findall(r"[^\W_]+", folded)) - LOOKUP_STOPWORDS
 
 
+def _lookup_counts(text):
+    """How often each searchable word occurs in text (the words _lookup_terms finds)."""
+    folded = unicodedata.normalize("NFKC", text).casefold()
+    return Counter(word for word in re.findall(r"[^\W_]+", folded) if word not in LOOKUP_STOPWORDS)
+
+
+LOOKUP_K1 = 1.2  # BM25 term frequency saturation: a word said three times counts about 1.7 times, not 3
+
+
 def _mentions_history_id(question, item_id):
     if not item_id or item_id not in question:
         return False
@@ -7449,13 +7776,22 @@ def _lookup_title_key(value):
     return unicodedata.normalize("NFC", _normalize(value)).casefold()
 
 
-def _lookup_rank(items, newer_of, question):
+def _lookup_rank(items, newer_of, question, max_matches=None):
+    """Current items sharing words with the question, best first. With max_matches, a word found on more
+    items than that picks nothing out and is ignored."""
     terms = _lookup_terms(question)
     former_name = FORMER_NAME.search(question)
     decision = _title_phrase(question) if _DECISION_QUERY.search(question) else None
     history_terms = terms - HISTORY_CUE_WORDS
     matches = []
-    frequency = {}
+    counts = {}
+    frequency = Counter()  # how many current items hold each question word
+    for item in items:
+        words = counts[item["id"]] = _lookup_counts(
+            " ".join((item["id"], item["text"], item["quote"], item.get("scope") or "")))
+        if item["id"] not in newer_of and item["status"] != "done":
+            frequency.update(terms & words.keys())
+    current = sum(1 for item in items if item["id"] not in newer_of and item["status"] != "done")
     for item in items:
         item_id = item["id"]
         lookup_terms = terms
@@ -7475,15 +7811,27 @@ def _lookup_rank(items, newer_of, question):
                 lookup_terms = history_terms
         elif item["status"] == "done":
             continue
-        words = " ".join((item["id"], item["text"], item["quote"], item.get("scope") or ""))
-        shared = sorted(lookup_terms & _lookup_terms(words))
+        shared = sorted(lookup_terms & counts[item_id].keys())
         if shared or exact_id:
             matches.append((item_id, shared, exact_id))
-            for term in shared:
-                frequency[term] = frequency.get(term, 0) + 1
-    # A distinctive place or item name outweighs a word repeated on every row.
+    if max_matches is not None:
+        common = {term for term, count in frequency.items() if count > max_matches}
+        matches = [(item_id, [word for word in shared if word not in common], exact_id)
+                   for item_id, shared, exact_id in matches]
+        matches = [match for match in matches if match[1] or match[2]]
+
+    def weight(match):
+        # BM25 with no length penalty (b = 0): rumbo keeps quotes verbatim, so a long quote is not a
+        # sign of a weak match. A distinctive place or item name outweighs a word repeated on every row,
+        # and a word said again adds less each time.
+        total = 0.0
+        for word in match[1]:
+            held = frequency[word]
+            said = counts[match[0]][word]
+            total += math.log(1 + (current - held + 0.5) / (held + 0.5)) * said * (LOOKUP_K1 + 1) / (said + LOOKUP_K1)
+        return total
     # Stable sorting keeps record order on ties. Status never breaks a tie.
-    matches.sort(key=lambda match: (not match[2], -sum(1 / frequency[word] for word in match[1])))
+    matches.sort(key=lambda match: (not match[2], -weight(match)))
     return _lookup_current(items, newer_of, (match[0] for match in matches))
 
 
@@ -7858,6 +8206,75 @@ def cmd_init(args):
     return 0
 
 
+class GateTimeBudget(BaseException):
+    """The Stop gate's alarm: the gate is out of time (see STOP_BUDGET).
+
+    A BaseException, so no "except Exception" on the way can swallow it and let the
+    gate run on into the hook timeout."""
+
+
+# Claude Code cancels a hook at its timeout, 10 s in hooks.json, and a cancelled Stop
+# hook renders no decision, so the turn ends unchecked. An alarm this many seconds
+# into the gate stops its slow checks first, and the gate blocks with what it found.
+# RUMBO_STOP_BUDGET sets another positive number of seconds, for tests.
+STOP_BUDGET = 7.0
+_BUDGET = {"live": False, "expired": False}
+
+
+def _budget_alarm(_signum, _frame):
+    _BUDGET["expired"] = True
+    if _BUDGET["live"]:
+        _BUDGET["live"] = False
+        raise GateTimeBudget()
+
+
+class _budget_paused:
+    """No alarm inside: a file being written is not left half written. An alarm that
+    came meanwhile is raised on the way out."""
+
+    def __enter__(self):
+        self.live = _BUDGET["live"]
+        _BUDGET["live"] = False
+
+    def __exit__(self, *_exc):
+        if self.live and _BUDGET["expired"]:
+            raise GateTimeBudget()
+        _BUDGET["live"] = self.live
+        return False
+
+
+def _budget_end():
+    """From here the gate writes its decision; an alarm no longer interrupts it."""
+    _BUDGET["live"] = False
+
+
+def _arm_budget():
+    """Start the Stop gate's alarm and return what stops it. Where there are no
+    interval timers (Windows) or this is not the main thread, there is no alarm."""
+    try:
+        import signal
+        seconds = float(os.environ.get("RUMBO_STOP_BUDGET") or STOP_BUDGET)
+        if not 0 < seconds < 3600:
+            seconds = STOP_BUDGET
+        previous = signal.signal(signal.SIGALRM, _budget_alarm)
+    except (ImportError, AttributeError, ValueError, OSError):
+        return lambda: None
+    _BUDGET.update(live=True, expired=False)
+    try:
+        signal.setitimer(signal.ITIMER_REAL, seconds)
+    except (AttributeError, ValueError, OSError):
+        _BUDGET["live"] = False
+
+    def disarm():
+        _BUDGET["live"] = False
+        try:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+        except (AttributeError, ValueError, OSError):
+            pass
+        signal.signal(signal.SIGALRM, signal.SIG_DFL if previous is None else previous)
+    return disarm
+
+
 def cmd_stop_gate(args):
     try:
         raw = sys.stdin.read()
@@ -7869,15 +8286,22 @@ def cmd_stop_gate(args):
             hook_input = _loads(raw)
         except ValueError:
             hook_input = None
+    disarm = _arm_budget()
     try:
-        return _stop_gate(args, hook_input)
-    except Exception:
+        try:
+            return _stop_gate(args, hook_input)
+        finally:
+            _budget_end()
+    except (GateTimeBudget, Exception) as error:
         # Fail closed: a non-zero exit without block JSON would let the stop through.
         session_id = hook_input.get("session_id") if isinstance(hook_input, dict) else None
         chained = isinstance(hook_input, dict) and hook_input.get("stop_hook_active") is True
         if chained and not session_id:
             return 0
-        return _block_bounded(session_id, [GATE_ERROR], GATE_ERROR_TAIL, chained=chained)
+        reason = GATE_TIME_BUDGET if isinstance(error, GateTimeBudget) else GATE_ERROR
+        return _block_bounded(session_id, [reason], GATE_ERROR_TAIL, chained=chained)
+    finally:
+        disarm()
 
 
 def _stop_gate(args, hook_input):
@@ -7944,98 +8368,111 @@ def _stop_gate(args, hook_input):
         if key in scopes and labels[0].startswith("conflict "):
             # Keep assumption multiplicity and a single trailing pair on disk.
             labels[:] = labels[1:] + [labels[0], scopes[key]]
-    _remember_told(session_id, told, in_full, suffix, snapshot)
+    with _budget_paused():
+        _remember_told(session_id, told, in_full, suffix, snapshot)
     stated_parts = {part for part, check_id in zip(parts, problem_ids) if check_id in stated}
     for check_id in _read_failed_ids(session_id):
         if check_id not in {c.get("id") for c in record.get("checks") or []}:
             parts.append("%s: check was failing and has been removed from the record" % check_id)
     ledger_parts = []
     transcript = hook_input.get("transcript_path") if isinstance(hook_input, dict) else None
-    messages = user_messages(transcript) if isinstance(transcript, str) else None
-    if messages is None:
-        parts.append("transcript_path: TRANSCRIPT_UNREADABLE: cannot verify the "
-                     "record's quotes; provide a readable transcript_path from "
-                     "the harness or disclose that provenance is unverified")
-    else:
-        unverified = set(unverified_quotes(record, messages))
-        # Source-check decisions bind the whole human turn, not a substring
-        # selected from inside an example, a condition or an explicit denial.
-        source_refs = {spec[key] for row in record.get("outcomes") or [] if row["status"] == "verified"
-                       for spec in [row.get("source_check") or {}]
-                       for key in ("source_ref", "target_ref", "policy_ref") if key in spec}
-        strict_paths = set()
-        if source_refs:
-            parts.extend(_pending_source_corrections(record, messages))
-            whole_turns = {message.strip() for message in messages}
-            for i, item in enumerate(record.get("items") or []):
-                if item["id"] in source_refs:
-                    path = "items[%d].quote" % i
-                    strict_paths.add(path)
-                    if item["quote"].strip() not in whole_turns:
-                        unverified.add(path)
-        named_corrections = _named_corrections(messages)
-        folded_turns = [_fold(message) for message in messages] if unverified or named_corrections else []
-        folded = _Messages(folded_turns)
-        saved = _read_ledger(args.record)
-        if saved is None:
-            ledger_parts.append("LEDGER_UNREADABLE: keep the unreadable ledger intact for review"
-                                if background else LEDGER_UNREADABLE)
-        ledger = saved or {}
-        changed = False
-        items = record.get("items") or []
-        replaced = {ref for item in items for ref in item.get("replaces") or []}
-        # A rejection that drops a check is a decision in force, as an approval is:
-        # it needs words recorded for that status, and a later retraction reopens it.
-        dropping = {check["dropped_by"] for check in record.get("checks") or [] if check.get("dropped_by") is not None}
-        for path, quote in _quote_paths(record):
-            full, core = _fingerprints(record, path)
-            if path in strict_paths:
-                # Prior substring-only ledger receipts cannot supply whole-turn provenance.
-                full, core = "whole:" + full, "whole:" + core
-            match = re.fullmatch(r"items\[(\d+)\]\.quote", path)
-            item = items[int(match.group(1))] if match else None
-            drops = item is not None and item.get("status") == "rejected" and item.get("id") in dropping
-            in_force = item is not None and (item.get("status") in ("commitment", "authorized") or drops)
-            if path not in unverified:
-                for key in (full, core):
-                    if not _found_in_messages(ledger.get(key)):
-                        ledger[key] = {"session": session_id or "", "seen": datetime.date.today().isoformat()}
-                        changed = True
-                if in_force and item["id"] not in replaced and path not in strict_paths and named_corrections:
-                    said = _later_named_correction(item, quote, folded_turns, named_corrections)
-                    if said:
-                        parts.append('%s: LATER_CORRECTION: this decision is still in the record, but the user '
-                                     'later said "%s"; reconcile it before finishing. Do not infer a replacement.' % (path, said))
-                continue
-            if (full if in_force else core) not in ledger:
-                parts.append(_unverified_line(record, path, messages, folded))
-                continue
-            # Verified in an earlier session. That shows the words were said, not
-            # that an approval or a decision still stands after this session's messages.
-            if in_force and item.get("id") not in replaced:
-                said = _retraction_for(item, messages)
-                if said and drops:
-                    parts.append('%s: EARLIER_APPROVAL: decided in an earlier session, and it drops a check, '
-                                 'but this session the user said "%s"; check it still stands, and replace it '
-                                 'in the record if it changed, so the check comes back' % (path, said))
-                elif said:
-                    parts.append('%s: EARLIER_APPROVAL: approved in an earlier session, but this '
-                                 'session the user said "%s"; check it still stands, and replace '
-                                 'or reject it in the record if it changed' % (path, said))
-        if changed and saved is not None:
-            try:
-                _write_ledger(args.record, ledger)
-            except OSError:
-                ledger_parts.append("LEDGER_UNWRITABLE: quotes could not be saved for later verification"
-                                    if background else LEDGER_UNWRITABLE)
-        behind = record_behind_line(record, messages)
-        if behind:
-            parts.append(behind)
-            # Once per lapse: a reply cannot settle it, and repeating it would spend the
-            # session's blocks; after its block it counts as heard until the record
-            # follows, and then it can come back (review of 0.3.45).
-            if _problem_key(behind) in _read_named(_marker_path(session_id, ".named")):
-                stated_parts.add(behind)
+    try:
+        messages = user_messages(transcript) if isinstance(transcript, str) else None
+        if messages is None:
+            parts.append("transcript_path: TRANSCRIPT_UNREADABLE: cannot verify the "
+                         "record's quotes; provide a readable transcript_path from "
+                         "the harness or disclose that provenance is unverified")
+        else:
+            # Folded and indexed once for every quote this stop checks.
+            folded_turns = [_fold(message) for message in messages]
+            folded = _Messages(folded_turns)
+            unverified = set(unverified_quotes(record, messages, folded))
+            # Source-check decisions bind the whole human turn, not a substring
+            # selected from inside an example, a condition or an explicit denial.
+            source_refs = {spec[key] for row in record.get("outcomes") or [] if row["status"] == "verified"
+                           for spec in [row.get("source_check") or {}]
+                           for key in ("source_ref", "target_ref", "policy_ref") if key in spec}
+            strict_paths = set()
+            if source_refs:
+                parts.extend(_pending_source_corrections(record, messages))
+                whole_turns = {message.strip() for message in messages}
+                for i, item in enumerate(record.get("items") or []):
+                    if item["id"] in source_refs:
+                        path = "items[%d].quote" % i
+                        strict_paths.add(path)
+                        if item["quote"].strip() not in whole_turns:
+                            unverified.add(path)
+            named_corrections = _named_corrections(messages)
+            tables = _CorrectionTables(folded_turns, folded) if named_corrections else None
+            retracting = None
+            saved = _read_ledger(args.record)
+            if saved is None:
+                ledger_parts.append("LEDGER_UNREADABLE: keep the unreadable ledger intact for review"
+                                    if background else LEDGER_UNREADABLE)
+            ledger = saved or {}
+            changed = False
+            items = record.get("items") or []
+            replaced = {ref for item in items for ref in item.get("replaces") or []}
+            # A rejection that drops a check is a decision in force, as an approval is:
+            # it needs words recorded for that status, and a later retraction reopens it.
+            dropping = {check["dropped_by"] for check in record.get("checks") or [] if check.get("dropped_by") is not None}
+            for path, quote in _quote_paths(record):
+                full, core = _fingerprints(record, path)
+                if path in strict_paths:
+                    # Prior substring-only ledger receipts cannot supply whole-turn provenance.
+                    full, core = "whole:" + full, "whole:" + core
+                match = re.fullmatch(r"items\[(\d+)\]\.quote", path)
+                item = items[int(match.group(1))] if match else None
+                drops = item is not None and item.get("status") == "rejected" and item.get("id") in dropping
+                in_force = item is not None and (item.get("status") in ("commitment", "authorized") or drops)
+                if path not in unverified:
+                    for key in (full, core):
+                        if not _found_in_messages(ledger.get(key)):
+                            ledger[key] = {"session": session_id or "", "seen": datetime.date.today().isoformat()}
+                            changed = True
+                    if in_force and item["id"] not in replaced and path not in strict_paths and named_corrections:
+                        said = _later_named_correction(item, quote, folded_turns, named_corrections, tables)
+                        if said:
+                            parts.append('%s: LATER_CORRECTION: this decision is still in the record, but the user '
+                                         'later said "%s"; reconcile it before finishing. Do not infer a replacement.' % (path, said))
+                    continue
+                if (full if in_force else core) not in ledger:
+                    parts.append(_unverified_line(record, path, messages, folded))
+                    continue
+                # Verified in an earlier session. That shows the words were said, not
+                # that an approval or a decision still stands after this session's messages.
+                if in_force and item.get("id") not in replaced:
+                    if retracting is None:
+                        retracting = _retracting(messages)
+                    said = _retraction_for(item, messages, retracting)
+                    if said and drops:
+                        parts.append('%s: EARLIER_APPROVAL: decided in an earlier session, and it drops a check, '
+                                     'but this session the user said "%s"; check it still stands, and replace it '
+                                     'in the record if it changed, so the check comes back' % (path, said))
+                    elif said:
+                        parts.append('%s: EARLIER_APPROVAL: approved in an earlier session, but this '
+                                     'session the user said "%s"; check it still stands, and replace '
+                                     'or reject it in the record if it changed' % (path, said))
+            if changed and saved is not None:
+                try:
+                    with _budget_paused():
+                        _write_ledger(args.record, ledger)
+                except OSError:
+                    ledger_parts.append("LEDGER_UNWRITABLE: quotes could not be saved for later verification"
+                                        if background else LEDGER_UNWRITABLE)
+            behind = record_behind_line(record, messages)
+            if behind:
+                parts.append(behind)
+                # Once per lapse: a reply cannot settle it, and repeating it would spend the
+                # session's blocks; after its block it counts as heard until the record
+                # follows, and then it can come back (review of 0.3.45).
+                if _problem_key(behind) in _read_named(_marker_path(session_id, ".named")):
+                    stated_parts.add(behind)
+    except GateTimeBudget:
+        # Out of time: block with what was found so far rather than be cancelled
+        # at the hook timeout, which renders no decision and lets the turn end unchecked.
+        parts.append(TRANSCRIPT_UNFINISHED)
+    _budget_end()
 
     if not parts:
         ledger_markers = () if ledger_parts else (".ledger-blocks", ".ledger-lastreason", ".ledger-named")
@@ -8081,6 +8518,10 @@ def _stop_gate(args, hook_input):
 
 BROKEN_RECORD = "rumbo: the decision record is unreadable or invalid"
 GATE_ERROR = "rumbo: GATE_ERROR: the stop gate hit an internal error and could not check the decision record"
+GATE_TIME_BUDGET = "rumbo: GATE_TIME_BUDGET: the stop gate ran out of time and could not check the decision record"
+TRANSCRIPT_UNFINISHED = ("transcript_path: TRANSCRIPT_CHECK_UNFINISHED: the stop gate ran out of time before it "
+                         "finished checking the record against this session's messages, so problems beyond "
+                         "those listed may be unreported; tell the user the record was not fully checked this turn")
 LEDGER_UNREADABLE = ("verified-quotes.json: LEDGER_UNREADABLE: quotes verified in earlier sessions "
                      "cannot be read and this session's are not saved; the file is left as it is. "
                      "Restore it, or tell the user and move it aside, not delete it, so the gate "

@@ -10,8 +10,10 @@ import json
 import math
 import os
 from pathlib import Path
+import marshal
 import re
 import sqlite3
+import threading
 import time
 
 MAX_ARTIFACT = 5 * 1024 * 1024
@@ -21,6 +23,14 @@ MAX_EVENTS = 10000
 MAX_LEDGER_BYTES = 16 * 1024 * 1024
 MAX_ARTIFACT_JSON_DEPTH = 512
 MAX_ARTIFACT_JSON_INTEGER_DIGITS = 4300
+# Process-local replay checkpoints: (events applied, digest of that event, marshal
+# bytes of the unprojected, JSON-typed state; marshal is only used on bytes this
+# process produced in memory). Never persisted, so every new process replays from event one.
+# A checkpoint is used only when the whole hash chain verifies on that call and the
+# row at its sequence still carries its digest, which pins every earlier payload.
+_REPLAY_CHECKPOINTS = {}
+_REPLAY_CHECKPOINT_LOCK = threading.Lock()
+_REPLAY_CHECKPOINT_LIMIT = 32
 ROLES = {'human', 'worker', 'reviewer', 'viewer'}
 REVISION_SCOPES = ('contract', 'task')
 IDENTIFIER = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')
@@ -338,13 +348,56 @@ class Engine:
         finally:
             if db is not None:db.close()
 
-    def _replay(self, db):
-        state = dict(version=1, project_id=None, goal='', original_request='', decision_owner='', contract_revision=0, constraints=[], tasks=[], requests=[], demo=False, events_count=0, ledger_head='0'*64, integrity={'valid': True})
+    @staticmethod
+    def _initial_state():
+        return dict(version=1, project_id=None, goal='', original_request='', decision_owner='', contract_revision=0, constraints=[], tasks=[], requests=[], demo=False, events_count=0, ledger_head='0'*64, integrity={'valid': True})
+
+    def _checkpoint_key(self):
+        # Key on the subclass's fold too, so a different _apply never shares state.
+        return (str(self.db_path), type(self)._apply)
+
+    def _remember_checkpoint(self, count, digest, blob):
+        key = self._checkpoint_key()
+        with _REPLAY_CHECKPOINT_LOCK:
+            _REPLAY_CHECKPOINTS.pop(key, None)
+            while len(_REPLAY_CHECKPOINTS) >= _REPLAY_CHECKPOINT_LIMIT:
+                _REPLAY_CHECKPOINTS.pop(next(iter(_REPLAY_CHECKPOINTS)))
+            _REPLAY_CHECKPOINTS[key] = (count, digest, blob)
+
+    def _after_replay(self, state):
+        """Hook for adapters that bind extra identity checks to every replayed state."""
+        return state
+
+    def _replay(self, db, full=False):
         rows = db.execute('SELECT seq,payload,previous,digest FROM events ORDER BY seq').fetchall()
         if len(rows) > MAX_EVENTS:
             fail('LEDGER_LIMIT', 'Ledger exceeds ' + str(MAX_EVENTS) + ' events; ask its owner to archive the project and start a new one')
+        state = None
+        start = 0
         previous = '0'*64
-        for expected, (seq, raw, prev, digest) in enumerate(rows, 1):
+        checkpoint = None
+        if not full:
+            with _REPLAY_CHECKPOINT_LOCK:
+                checkpoint = _REPLAY_CHECKPOINTS.get(self._checkpoint_key())
+        if checkpoint and 0 < checkpoint[0] <= len(rows) and rows[checkpoint[0]-1][3] == checkpoint[1]:
+            # Verify the verified prefix's whole hash chain, as a full replay does;
+            # skip only decoding and folding events the checkpoint already folded.
+            count = checkpoint[0]
+            intact = True
+            for expected, (seq, raw, prev, digest) in enumerate(rows[:count], 1):
+                if seq != expected or prev != previous or hashlib.sha256((prev+'\n'+raw).encode()).hexdigest() != digest:
+                    intact = False
+                    break
+                previous = digest
+            if intact:
+                state = marshal.loads(checkpoint[2])
+                start = count
+            else:
+                # Fall back to the exact original fold, which raises its usual error.
+                previous = '0'*64
+        if state is None:
+            state = self._initial_state()
+        for expected, (seq, raw, prev, digest) in enumerate(rows[start:], start+1):
             if seq != expected or prev != previous or hashlib.sha256((prev+'\n'+raw).encode()).hexdigest() != digest:
                 fail('LEDGER_CORRUPT', 'Hash-chain verification failed; restore from a trusted copy')
             try:
@@ -354,6 +407,15 @@ class Engine:
                 fail('LEDGER_CORRUPT', 'Invalid ledger event')
             previous = digest
         state['events_count'] = len(rows); state['ledger_head'] = previous
+        state = self._after_replay(state)
+        if start and start == len(rows):
+            blob = checkpoint[2]
+        else:
+            blob = marshal.dumps(state)
+            if rows:
+                self._remember_checkpoint(len(rows), previous, blob)
+        # execute() copies the unprojected state from these bytes after appending.
+        self._last_replay = (state, blob)
         return state
 
     def _apply(self, state, event):
@@ -769,7 +831,8 @@ class Engine:
     def checkpoint(self):
         """Verify existing ledger history without reading mutable artifact files."""
         with self._db() as db:
-            state = self._replay(db)
+            # On-demand full audit: decode and fold every event, ignoring checkpoints.
+            state = self._replay(db, full=True)
         if not state['contract_revision']:
             fail('NO_CONTRACT', 'The existing ledger has no owner-approved contract')
         return {key: state[key] for key in ('project_id', 'events_count', 'ledger_head', 'integrity')}
@@ -943,6 +1006,8 @@ class Engine:
         with self._db() as db:
             db.execute('BEGIN IMMEDIATE')
             state = self._replay(db)
+            last, self._last_replay = getattr(self, '_last_replay', None), None
+            base = last[1] if last is not None and last[0] is state else marshal.dumps(state)
             # Linearize eligibility after lock acquisition and replay. Metadata
             # uses this same decision time even if artifact work takes longer.
             now = self._now()
@@ -996,8 +1061,20 @@ class Engine:
             if action == 'ingest_artifact':
                 self._store_upload(data['artifact']['sha256'], arguments['content'].encode('utf-8'))
             digest = hashlib.sha256((prev+'\n'+raw).encode()).hexdigest()
-            db.execute('INSERT INTO events VALUES(?,?,?,?)', (state['events_count']+1,raw,prev,digest))
-            result = self._project(self._replay(db))
+            count = state['events_count']+1
+            db.execute('INSERT INTO events VALUES(?,?,?,?)', (count,raw,prev,digest))
+            # Fold only the appended event, decoded from the exact stored text, into
+            # the unprojected state replayed under this same write lock. The chain of
+            # earlier rows was verified above and cannot change while the lock is held.
+            result = marshal.loads(base)
+            try:
+                self._apply(result, json.loads(raw))
+            except (ValueError, KeyError, TypeError, IndexError):
+                fail('LEDGER_CORRUPT', 'Invalid ledger event')
+            result['events_count'] = count; result['ledger_head'] = digest
+            result = self._after_replay(result)
+            self._remember_checkpoint(count, digest, marshal.dumps(result))
+            result = self._project(result)
             if keyed_question:
                 return self._acknowledge_question(result, data, appended=True)
             if keyed_check:

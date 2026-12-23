@@ -272,8 +272,7 @@ class ExistingProjectEngine(Engine):
             fail('LEDGER_CORRUPT', 'Existing ledger failed SQLite integrity validation')
         return Engine._read_retired_check_observations(db, 'LEDGER_INVALID', 'LEDGER_LIMIT')
 
-    def _replay(self, db):
-        state = super()._replay(db)
+    def _after_replay(self, state):
         if hasattr(self, 'project_id') and state.get('project_id') != self.project_id:
             fail('PROJECT_ID_MISMATCH', 'Bound ledger project identity changed; owner inspection is required')
         return state

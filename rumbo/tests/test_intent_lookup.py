@@ -72,7 +72,8 @@ class IntentLookupTests(unittest.TestCase):
                       "Reserve a lavalier for the speaker.")
         items[32] = target
         self.write(*items)
-        self.assertNotIn("I32 ", self.output("show"))
+        # The crowded hook summary may list I32's id or even its short row, never its quote.
+        self.assertNotIn(target["quote"], self.output("show"))
         matches = self.question("What did we decide about the speaker lavalier?", limit=500)
         self.assertEqual(matches[0]["id"], "I32")
         self.assertEqual(matches[0]["recorded_quote"], target["quote"])

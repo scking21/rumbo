@@ -7,6 +7,7 @@ line, the next run of the session says how an earlier hold or block turned
 out, and `report` counts them.
 """
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -24,6 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(ROOT, "scripts", "record.py")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import activity_log  # noqa: E402
+import activity_stats  # noqa: E402
 
 OBJECTIVE = "Please help me plan the conference on March 12."
 PRINTER = "The printer needs the names by March 20."
@@ -382,6 +384,21 @@ class FailureTests(LogCase):
         self.assertEqual(report.returncode, 2)
         self.assertIn("ACTIVITY_LOG_UNAVAILABLE", report.stderr)
 
+    def test_hooks_never_load_the_report_statistics(self):
+        alone = os.path.join(self.dir, "nostats")
+        os.makedirs(alone)
+        for name in ("record.py", "activity_log.py"):
+            shutil.copy(os.path.join(os.path.dirname(SCRIPT), name), alone)
+        script = os.path.join(alone, "record.py")
+        shown = subprocess.run([sys.executable, script, "show", "--record", self.record], input='{"session_id":"s"}',
+                               capture_output=True, text=True, env=self.env, timeout=20)
+        self.assertEqual((shown.returncode, shown.stdout, shown.stderr), (0, self.show(session="s").stdout, ""))
+        self.assertEqual(len(self.events("show")), 2, "both hook runs were logged without activity_stats.py")
+        report = subprocess.run([sys.executable, script, "report"], capture_output=True, text=True, env=self.env,
+                                timeout=20)
+        self.assertEqual(report.returncode, 2)
+        self.assertIn("ACTIVITY_LOG_UNAVAILABLE: activity_stats.py", report.stderr)
+
     def test_a_relative_log_directory_is_refused(self):
         env = dict(self.env, RUMBO_LOG_DIR="relative-log")
         proc = self.show(env=env)
@@ -480,7 +497,9 @@ class ReportTests(LogCase):
 
     def test_hook_runs_timing_and_bytes(self):
         hooks = self.report()["hooks"]
-        self.assertEqual(hooks["show"], {"runs": 5, "median_ms": 20, "p95_ms": 40, "bytes": 2000, "tokens_inferred": 500})
+        # Five runs bound neither side of the median and only the lower side of p95.
+        self.assertEqual(hooks["show"], {"runs": 5, "median_ms": 20, "p95_ms": 40, "bytes": 2000, "tokens_inferred": 500,
+                                         "median_ci_ms": [None, None], "p95_ci_ms": [30, None]})
         self.assertEqual(hooks["stop"]["runs"], 5)
         self.assertEqual(hooks["stop"]["bytes"], 700 * 3 + 200)
         self.assertEqual(hooks["check"]["runs"], 2)
@@ -532,7 +551,9 @@ class ReportTests(LogCase):
         self.assertEqual(self.report()["label_agreement"], {"labels": 3, "with_proxy": 2, "agree": 1})
 
     def test_there_is_no_composite_score(self):
-        self.assertEqual(sorted(self.report()), ["days", "hooks", "label_agreement", "noise_signals", "sections"])
+        self.assertEqual(sorted(self.report()),
+                         ["days", "hooks", "label_agreement", "labelling", "noise_signals", "sections"])
+        self.assertNotIn("score", json.dumps(self.report()))
 
     def test_an_empty_log_reports_zeros(self):
         report = activity_log.build_report([], 30, NOW)
@@ -546,7 +567,9 @@ class ReportTests(LogCase):
         text = subprocess.run([sys.executable, SCRIPT, "report", "--days", "36500"], capture_output=True, text=True,
                               env=env, timeout=20)
         self.assertEqual((text.returncode, text.stderr), (0, ""))
-        self.assertIn("pre_write holds: 4, resolved 3 (rewrote_changed 33%, rewrote_same 33%, wrote_elsewhere 33%)", text.stdout)
+        self.assertIn("pre_write holds: 4, resolved 3 in 1 session (rewrote_changed 33% [3 to 91%], rewrote_same 33% "
+                      "[3 to 91%], wrote_elsewhere 33% [3 to 91%])", text.stdout)
+        self.assertIn("p95 40 ms (at least 20 ms; bounding p95 from above needs 72 runs)", text.stdout)
         self.assertIn("about 500 tokens, inferred", text.stdout)
         self.assertIn("Labels: 3, of which 2 have a proxy verdict and the proxy agrees with 1.", text.stdout)
         data = subprocess.run([sys.executable, SCRIPT, "report", "--json", "--days", "36500"], capture_output=True,
@@ -607,6 +630,92 @@ class ReportTests(LogCase):
         proc = subprocess.run([sys.executable, SCRIPT, "report", "--days", "36500", "--json"], capture_output=True,
                               text=True, env=dict(self.env, RUMBO_LOG="0"), timeout=20)
         self.assertEqual(json.loads(proc.stdout)["sections"]["show"]["injections"], 6)
+
+
+class IntervalTests(unittest.TestCase):
+    def test_wilson_matches_newcombe_1998_table(self):
+        # Newcombe, Statistics in Medicine 17 (1998), method 3 (score interval without continuity correction).
+        for (k, n), (low, high) in {(81, 263): (0.2553, 0.3662), (15, 148): (0.0624, 0.1605),
+                                    (0, 20): (0.0, 0.1611), (1, 29): (0.0061, 0.1718)}.items():
+            got = activity_stats.wilson(k, n)
+            self.assertAlmostEqual(got[0], low, places=4)
+            self.assertAlmostEqual(got[1], high, places=4)
+        self.assertIsNone(activity_stats.wilson(0, 0))
+
+    def test_wilson_inverts_the_score_test(self):
+        # Each bound p satisfies |k/n - p| = z * sqrt(p (1 - p) / n), solved here by bisection, independently.
+        for k, n in ((2, 15), (7, 9), (40, 41)):
+            for bound, side in zip(activity_stats.wilson(k, n), (-1, 1)):
+                lo, hi = (0.0, k / n) if side < 0 else (k / n, 1.0)
+                for _ in range(200):
+                    mid = (lo + hi) / 2
+                    inside = abs(k / n - mid) < activity_stats.Z95 * math.sqrt(mid * (1 - mid) / n)
+                    if (side < 0) == inside:
+                        hi = mid
+                    else:
+                        lo = mid
+                self.assertAlmostEqual(bound, (lo + hi) / 2, places=9)
+
+    def test_session_interval_counts_sessions_not_events(self):
+        independent = activity_stats.session_interval([(1, 1)] * 6 + [(0, 1)] * 14)
+        clustered = activity_stats.session_interval([(3, 3)] * 2 + [(0, 3)] * 4 + [(0, 1)] * 2)
+        self.assertGreater(independent[2], 18)
+        self.assertLess(clustered[2], 9, "twenty events in eight sessions that move together are worth few draws")
+        self.assertGreater(clustered[1] - clustered[0], independent[1] - independent[0])
+        self.assertEqual(activity_stats.session_interval([(2, 4)])[2], 1.0)
+        self.assertIsNone(activity_stats.session_interval([]))
+
+    def test_t_quantiles(self):
+        self.assertEqual(activity_stats.t975(1), 12.706)
+        self.assertEqual(activity_stats.t975(30), 2.042)
+        self.assertAlmostEqual(activity_stats.t975(60), 2.0003, places=3)
+        self.assertAlmostEqual(activity_stats.t975(120), 1.9799, places=3)
+
+    def test_order_statistic_ranks_match_binomial_tables(self):
+        self.assertEqual(activity_stats.order_ranks(10, 0.5), (2, 9))  # the classic median interval for n = 10
+        self.assertEqual(activity_stats.order_ranks(5, 0.5), (None, None))
+        self.assertEqual(activity_stats.runs_to_bound(0.95), 72)
+        self.assertIsNone(activity_stats.order_ranks(71, 0.95)[1])
+        self.assertIsNotNone(activity_stats.order_ranks(72, 0.95)[1])
+        exact, approx = activity_stats.order_ranks(2000, 0.95), activity_stats.order_ranks(2001, 0.95)
+        self.assertLessEqual(abs(exact[0] - approx[0]), 2)
+        self.assertLessEqual(abs(exact[1] - approx[1]), 3)
+
+
+class StratifiedLabelTests(unittest.TestCase):
+    def rows(self):
+        rows, outs = [], []
+        for n in range(1, 21):
+            rows.append(event(n, "pre_write", "hold", n * 100, sid="S%d" % (n % 7)))
+            outs.append(outcome("e%d" % n, "rewrote_changed" if n <= 8 else "rewrote_same" if n <= 18 else "wrote_elsewhere"))
+        return rows + outs
+
+    def test_suggestions_come_from_every_proxy_group(self):
+        report = activity_log.build_report(self.rows(), 30, NOW)
+        nxt = report["labelling"]["pre_write"]["label_next"]
+        self.assertEqual({name: len(ids) for name, ids in nxt.items()}, {"useful": 2, "noise": 2, "none": 2})
+        self.assertTrue(set(nxt["useful"]) <= {"e%d" % n for n in range(1, 9)})
+        self.assertTrue(set(nxt["noise"]) <= {"e%d" % n for n in range(9, 19)})
+        self.assertEqual(report, activity_log.build_report(self.rows(), 30, NOW), "the same log suggests the same events")
+
+    def test_agreement_table_per_proxy_and_corrected_share(self):
+        rows = self.rows() + [label("e1", "useful"), label("e2", "noise"), label("e9", "noise"), label("e10", "noise"),
+                              label("e11", "useful"), label("e19", "noise")]
+        gate = activity_log.build_report(rows, 30, NOW)["labelling"]["pre_write"]
+        self.assertEqual(gate["table"], {"useful": {"useful": 1, "noise": 1}, "noise": {"useful": 1, "noise": 2}})
+        self.assertEqual((gate["by_proxy"]["rewrote_changed"]["agree"], gate["by_proxy"]["rewrote_changed"]["labelled"]), (1, 2))
+        self.assertEqual((gate["by_proxy"]["rewrote_same"]["agree"], gate["by_proxy"]["rewrote_same"]["labelled"]), (2, 3))
+        estimate, low, high = gate["corrected_useful_share"]
+        self.assertAlmostEqual(estimate, 8 / 20 * 1 / 2 + 10 / 20 * 1 / 3 + 2 / 20 * 0, places=4)
+        self.assertLess(low, estimate)
+        self.assertGreater(high, estimate)
+
+    def test_no_corrected_share_until_every_group_has_a_label(self):
+        rows = self.rows() + [label("e1", "useful"), label("e9", "noise")]
+        gate = activity_log.build_report(rows, 30, NOW)["labelling"]["pre_write"]
+        self.assertIsNone(gate["corrected_useful_share"])
+        text = activity_log.render(activity_log.build_report(rows, 30, NOW), "/x")
+        self.assertIn("pre_write useful share corrected by the labels: needs a label in no proxy verdict", text)
 
 
 class LabelTests(LogCase):

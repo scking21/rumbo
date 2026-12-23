@@ -722,6 +722,9 @@ class RecordTest(unittest.TestCase):
         self.assertEqual((code, err), (0, ""))
         self.assertIn("ASSUMPTION C1: start 09:00, end 12:00", out)
         self.assertIn("ASSUMPTION C2: first month-day 03-12", out)
+        # Each repeated action is printed once; the second line points to the first.
+        self.assertEqual(out.count(record.ASSUMPTION_ACTION), 1)
+        self.assertIn("ASSUMPTION C2: first month-day 03-12 not in the user's quoted words -> same as C1", out)
         with tempfile.TemporaryDirectory() as state:
             result = self._gate({"transcript_path": self._transcript(record_data)},
                                 dict(os.environ, RUMBO_STATE_DIR=state))

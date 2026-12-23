@@ -126,25 +126,25 @@ def _timing(tasks, assumed, first, ready, durations):
     return graph, starts, finishes, latest, finish
 
 
-def _slot_options(timing, durations, slots, first):
+def _slot_options(timing, durations, slots, first, pot=None):
     from .capacity import plan_options
 
     graph, starts, _, latest, finish = timing
     heads = {key: starts[key] - first for key in graph}
     tails = {key: finish - latest[key] for key in graph}
-    lower, choices = plan_options(graph, heads, tails, durations, slots)
+    lower, choices = plan_options(graph, heads, tails, durations, slots, pot)
     return graph, heads, lower, choices
 
 
-def _slot_plan(timing, durations, slots, first, original=None):
+def _slot_plan(timing, durations, slots, first, original=None, pot=None):
     from .capacity import reuse_slots
 
-    graph, heads, lower, choices = _slot_options(timing, durations, slots, first)
+    graph, heads, lower, choices = _slot_options(timing, durations, slots, first, pot)
     rows = choices[0]
     # The fastest original plan need not compact best after removing work.
     # Keep both slot orders if refinement changed the original assignment.
     if original and rows and lower < max(end for _, end, _ in rows.values()):
-        _, _, _, originals = _slot_options(original(), durations, slots, first)
+        _, _, _, originals = _slot_options(original(), durations, slots, first, pot)
         for prior in originals:
             compact = reuse_slots(graph, heads, durations, prior)
             if max(v[1] for v in compact.values()) < max(v[1] for v in rows.values()):
@@ -226,13 +226,17 @@ def _limited_options(tasks, assumed, graph, first, ready, durations, slots,
         return dict(status='on_time', count_lower_bound=0, minimum_count=0,
                     minimum_set_count=1, choices=[option([], current['workdays'])])
 
+    # All trials share one plan's worth of proof search between them.
+    from .capacity import allowance
+    pot = allowance(1)
+
     def evaluate(extra):
         # Never promote an originally blocked task into the assumption set.
         if not extra:
             return current['lower_bound_workdays'], current['workdays']
         timing = _timing(tasks, assumed.union(extra), first, ready, durations)
         lower, rows = _slot_plan(timing, durations, slots, first,
-                                 lambda: _timing(tasks, set(), first, ready, durations))
+                                 lambda: _timing(tasks, set(), first, ready, durations), pot)
         return lower, max((end for _, end, _ in rows.values()), default=0)
 
     lower, all_days = evaluate(candidates)
@@ -316,6 +320,284 @@ def _limited_options(tasks, assumed, graph, first, ready, durations, slots,
                 minimum_set_count=None, choices=[best])
 
 
+# Probabilists' Gauss Hermite rule, 15 points, weights normalized to sum to 1.
+# Fixed constants (numpy.polynomial.hermite_e.hermegauss(15)), so the same
+# inputs always give the same answer with no random numbers.
+_HERMITE15 = (
+    (-6.363947888829839, 8.589649899633252e-10),
+    (-5.190093591304781, 5.975419597920599e-07),
+    (-4.1962077112690155, 5.642146405189029e-05),
+    (-3.2890824243987664, 0.001567357503549956),
+    (-2.432436827009758, 0.017365774492137616),
+    (-1.6067100690287297, 0.08941779539984437),
+    (-0.799129068324548, 0.23246229360973225),
+    (0.0, 0.31825951825951815),
+    (0.799129068324548, 0.23246229360973225),
+    (1.6067100690287297, 0.08941779539984437),
+    (2.432436827009758, 0.017365774492137616),
+    (3.2890824243987664, 0.001567357503549956),
+    (4.1962077112690155, 5.642146405189029e-05),
+    (5.190093591304781, 5.975419597920599e-07),
+    (6.363947888829839, 8.589649899633252e-10),
+)
+_UNCERTAINTY_HORIZON = 4000
+
+
+def _uncertainty_input(value):
+    fields(value, set(), {'spread', 'shared'})
+    out = {}
+    for key, default, top in (('spread', 0.5, 2), ('shared', 0.3, 1)):
+        number = value.get(key, default)
+        if type(number) not in (int, float) or not 0 <= number <= top:
+            fail('BAD_INPUT', f'uncertainty.{key} must be a number from 0 through {top}')
+        out[key] = number
+    return out
+
+
+_TAIL = 1e-8
+
+
+def _duration_mass(estimate, spread, shared, z):
+    """Whole workday durations for one estimate, given the shared factor z.
+
+    An estimate of n workdays is read as continuous work in (n - 1, n]: a
+    lognormal with median n - 0.5, rounded up. With no spread this is
+    exactly n, so the forecast reduces to the plan. Returns the first
+    duration and the probabilities from there on; tails below _TAIL are
+    folded into the end bins.
+    """
+    from math import ceil, exp, floor, log, sqrt
+    from statistics import NormalDist
+
+    median = (estimate - 0.5) * exp(spread * sqrt(shared) * z)
+    own = spread * sqrt(1 - shared)
+    if own == 0:
+        return max(1, ceil(median)), [1.0]
+    normal, centre = NormalDist(), log(median)
+    width = normal.inv_cdf(1 - _TAIL) * own
+    low = max(1, floor(median * exp(-width)))
+    high = max(low, ceil(median * exp(width)))
+    mass, before = [], 0.0
+    for k in range(low, high + 1):
+        below = normal.cdf((log(k) - centre) / own)
+        mass.append(below - before)
+        before = below
+    mass[-1] += 1.0 - before
+    return low, mass
+
+
+def _combine(curves, conservative):
+    """Distribution function of the latest of several finishes, as (first index, values).
+
+    Values are P(finish <= first + i); the function is 0 before and 1 after.
+    Given the shared factor the tasks are independent, and finishes that share
+    an ancestor are positively associated, so the product never overstates the
+    chance that all are done (Kleindorfer 1971) and the smallest never
+    understates it.
+    """
+    low = max(c[0] for c in curves)
+    high = max(c[0] + len(c[1]) for c in curves)
+    out = [1.0] * (high - low)
+    for start, values in curves:
+        offset = low - start
+        for i in range(min(len(out), start + len(values) - low)):
+            v = values[i + offset]
+            out[i] = out[i] * v if conservative else min(out[i], v)
+    return low, out
+
+
+def _shift_add(begin, first_day, mass):
+    """Finish distribution: start distribution (first index, values) plus a duration minus one."""
+    low, values = begin
+    probs, before = [], 0.0
+    for v in values:
+        probs.append(v - before)
+        before = v
+    probs.append(1.0 - before)
+    base = low + first_day - 1
+    finish = [0.0] * (len(probs) + len(mass) - 1)
+    # Loop over the shorter list and add the longer one as a whole slice.
+    outer, inner = (probs, mass) if len(probs) <= len(mass) else (mass, probs)
+    width = len(inner)
+    for s, p in enumerate(outer):
+        if p > 1e-16:
+            finish[s:s + width] = [a + p * q for a, q in zip(finish[s:s + width], inner)]
+    total, cdf = 0.0, []
+    for p in finish:
+        total += p
+        cdf.append(total)
+    lead = 0
+    while lead < len(cdf) and cdf[lead] < _TAIL:
+        lead += 1
+    end = lead
+    while end < len(cdf) and cdf[end] <= 1 - _TAIL:
+        end += 1
+    # Values below _TAIL count as 0 and above 1 - _TAIL as 1.
+    return base + lead, cdf[lead:end]
+
+
+def _finish_curve(graph, offsets, durations, spread, shared, z):
+    """P(project finish offset <= i) given the shared factor z, merging with products.
+
+    Exact when no two inputs of a merge share an ancestor (see _reconverges);
+    otherwise never above the true chance (Kleindorfer 1971).
+    """
+    curves = {}
+    for key in TopologicalSorter(graph).static_order():
+        first_day, mass = _duration_mass(durations[key], spread, shared, z)
+        parents = [(curves[dep][0] + 1, curves[dep][1]) for dep in graph[key]]
+        # Released at its date: the distribution function is a step there.
+        begin = _combine(parents + [(offsets[key], [])], True)
+        curves[key] = _shift_add(begin, first_day, mass)
+    ends = [key for key in graph if not any(key in deps for deps in graph.values())]
+    low, values = _combine([curves[key] for key in ends], True)
+    return [0.0] * low + values + [1.0]
+
+
+def _reconverges(graph):
+    """True when some merge (a task, or the project end) has two inputs with a common ancestor."""
+    ancestors = {}
+    for key in TopologicalSorter(graph).static_order():
+        seen = set()
+        for dep in graph[key]:
+            mine = ancestors[dep] | {dep}
+            if seen & mine:
+                return True
+            seen |= mine
+        ancestors[key] = seen
+    ends = [key for key in graph if not any(key in deps for deps in graph.values())]
+    seen = set()
+    for key in ends:
+        mine = ancestors[key] | {key}
+        if seen & mine:
+            return True
+        seen |= mine
+    return False
+
+
+# A rank-1 lattice: point i has coordinate j at frac(i * 76**j / 1021 + shift).
+# 76 is a primitive root of the prime 1021, so the first 1020 tasks get
+# distinct coordinates. Fixed constants, no random numbers.
+_LATTICE_POINTS, _LATTICE_GENERATOR, _LATTICE_TASKS = 1021, 76, 200
+_GOLDEN = 0.6180339887498949
+
+
+def _lattice_curve(graph, offsets, durations, spread, shared, nodes):
+    """P(project finish offset <= i): Gauss Hermite over the shared factor, a fixed lattice over each task's own."""
+    from math import ceil, exp, log, sqrt
+    from statistics import NormalDist
+
+    inverse = NormalDist().inv_cdf
+    order = list(TopologicalSorter(graph).static_order())
+    index = {key: i for i, key in enumerate(order)}
+    parents = [[index[dep] for dep in graph[key]] for key in order]
+    releases = [offsets[key] for key in order]
+    n = _LATTICE_POINTS
+    steps = [pow(_LATTICE_GENERATOR, j, n) for j in range(len(order))]
+    own, common = spread * sqrt(1 - shared), spread * sqrt(shared)
+    medians = [log(durations[key] - 0.5) for key in order]
+
+    def sizes(shift):
+        # exp(log median + own delay) for every point and task
+        rows = []
+        for i in range(n):
+            row = []
+            for j, step in enumerate(steps):
+                u = ((i * step) % n + 0.5) / n + (shift * (j + 1)) % 1.0
+                row.append(exp(medians[j] + own * inverse(u - 1.0 if u >= 1.0 else u)))
+            rows.append(row)
+        return rows
+
+    if shared:
+        # One point set for every value of the shared factor.
+        copies = [(exp(common * z), weight, 0) for z, weight in nodes]
+        fixed = sizes(0.0)
+    else:
+        # No shared factor: as many shifted copies of the lattice, equal weights.
+        copies = [(1.0, 1.0, j + 1) for j in range(len(nodes))]
+        fixed = None
+    scale = 1.0 / sum(weight for _, weight, _ in copies)
+    counts = {}
+    for factor, weight, copy in copies:
+        rows = fixed if fixed is not None else sizes(copy * _GOLDEN)
+        add = scale * weight / n
+        for row in rows:
+            finish = []
+            for j, size in enumerate(row):
+                start = releases[j]
+                for p in parents[j]:
+                    if finish[p] >= start:
+                        start = finish[p] + 1
+                finish.append(start + max(1, ceil(size * factor)) - 1)
+            end = max(finish)
+            counts[end] = counts.get(end, 0.0) + add
+    curve, total = [], 0.0
+    for i in range(max(counts) + 1):
+        total += counts.get(i, 0.0)
+        curve.append(min(total, 1.0))
+    return curve + [1.0]
+
+
+def _uncertainty(options, graph, first, ready, durations, finish, deadline, calendar):
+    """Likely (P50) and safe (P80) finishes and the chance of the deadline.
+
+    Durations share one common delay factor (a one factor lognormal model).
+    The shared factor is integrated with fixed Gauss Hermite points. Given
+    it, a plan whose merges never join paths with a common ancestor is
+    computed exactly by convolution and products ("exact"). Otherwise each
+    task's own delay is integrated on a fixed rank-1 lattice ("lattice"),
+    because the product rule would be too late there. No random numbers.
+    """
+    spread, shared = options['spread'], options['shared']
+    result = dict(model='lognormal_shared_factor', spread=spread, shared=shared,
+                  median_reading='an estimate of n workdays has median n - 0.5, rounded up')
+    if not graph:
+        return dict(result, status='computed', method='exact', likely_finish=None, safe_finish=None,
+                    plan_chance=1.0, **({} if deadline is None else {'deadline_chance': 1.0}))
+    from math import exp
+    reach = sum(max(1, round((n - 0.5) * exp(4 * spread))) + 1 for n in durations.values())
+    if reach > _UNCERTAINTY_HORIZON:
+        return dict(result, status='not_computed',
+                    reason=f'the spread of these estimates exceeds {_UNCERTAINTY_HORIZON} workdays')
+    offsets = {key: max(0, ready.get(key, first) - first) for key in graph}
+    lengths = {key: durations[key] for key in graph}
+    # The four outermost points carry 1.2e-6 of the weight in all; leave them out.
+    nodes = _HERMITE15[2:-2]
+    if spread == 0 or not _reconverges(graph):
+        method = 'exact'
+        if spread == 0 or shared == 0:
+            nodes = ((0.0, 1.0),)
+        scale = 1.0 / sum(weight for _, weight in nodes)
+        curve = []
+        for z, weight in nodes:
+            one = _finish_curve(graph, offsets, lengths, spread, shared, z)
+            if len(curve) < len(one):
+                curve.extend([curve[-1] if curve else 0.0] * (len(one) - len(curve)))
+            for i in range(len(curve)):
+                curve[i] += scale * weight * (one[i] if i < len(one) else 1.0)
+    elif len(graph) > _LATTICE_TASKS:
+        return dict(result, status='not_computed',
+                    reason=f'more than {_LATTICE_TASKS} open tasks with shared paths')
+    else:
+        method = 'lattice'
+        curve = _lattice_curve(graph, offsets, lengths, spread, shared, nodes)
+
+    def chance(offset):
+        return 0.0 if offset < 0 else round(min(1.0, curve[offset] if offset < len(curve) else 1.0), 3)
+
+    def quantile(level):
+        index = next((i for i, v in enumerate(curve) if v >= level - 1e-9), len(curve) - 1)
+        return calendar.iso(first + index) if first + index <= calendar.last else None, index + 1
+
+    likely, likely_days = quantile(0.5)
+    safe, safe_days = quantile(0.8)
+    result.update(status='computed', method=method, likely_finish=likely, likely_workdays=likely_days,
+                  safe_finish=safe, safe_workdays=safe_days, plan_chance=chance(finish - first))
+    if deadline is not None:
+        result['deadline_chance'] = chance(deadline - first)
+    return result
+
+
 def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None):
     """Apply calendar constraints, assuming independent work runs in parallel.
 
@@ -326,7 +608,8 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
     if isinstance(spec, dict) and any(not isinstance(key, str) for key in spec):
         fail('BAD_INPUT', 'Schedule fields must be strings')
     fields(spec, {'start', 'workdays'},
-           {'days_off', 'not_before', 'deadline', 'contract', 'minimum_workdays', 'workweek'})
+           {'days_off', 'not_before', 'deadline', 'contract', 'minimum_workdays', 'workweek',
+            'uncertainty', 'cost_per_workday'})
     if slots is not None:
         if type(slots) is not int or not 1 <= slots <= 100:
             fail('BAD_INPUT', 'Use a whole number of simultaneous tasks from 1 through 100 for --slots.')
@@ -340,6 +623,7 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
             fail('BAD_INPUT', 'Different project or contract revision. Refresh --schedule-template '
                  'and check the estimates against this contract.')
     calendar = _Calendar(spec.get('days_off', []), spec.get('workweek', 5))
+    spread = _uncertainty_input(spec['uncertainty']) if 'uncertainty' in spec else None
     first = calendar.through(_ordinal(spec['start'], 'start') - 1) + 1
     deadline = None
     if 'deadline' in spec:
@@ -362,6 +646,18 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
         for key, value in minimums.items():
             integer(value, f'minimum_workdays.{key} (1 through {durations[key]})', maximum=durations[key])
             floors[key] = value
+    costs = None
+    if 'cost_per_workday' in spec:
+        if 'minimum_workdays' not in spec:
+            fail('BAD_INPUT', 'cost_per_workday needs minimum_workdays.')
+        costs = _task_map(spec['cost_per_workday'], 'cost_per_workday', tasks)
+        for key, value in costs.items():
+            if key not in minimums:
+                fail('BAD_INPUT', f'Remove {key} from cost_per_workday or give it a minimum_workdays.')
+            integer(value, f'cost_per_workday.{key} (1 through 1000000)', maximum=1000000)
+        missing = sorted(minimums.keys() - costs.keys())
+        if missing:
+            fail('BAD_INPUT', 'Provide cost_per_workday for ' + ', '.join(missing))
     releases = _task_map(spec.get('not_before', {}), 'not_before', tasks)
     ready = {key: calendar.through(_ordinal(day, f'not_before.{key}') - 1) + 1
              for key, day in releases.items()}
@@ -399,6 +695,9 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
         if deadline_options:
             result['deadline_options'] = _deadline_options(
                 tasks, graph, first, ready, durations, latest, finish, deadline, calendar)
+    if spread is not None:
+        result['uncertainty'] = _uncertainty(spread, graph, first, ready, durations, finish,
+                                             deadline, calendar)
     if slots is not None:
         def original():
             return _timing(tasks, set(), first, ready, durations)
@@ -419,8 +718,8 @@ def forecast(state, spec, *, assumed_ids=(), deadline_options=False, slots=None)
             return calendar.iso(first + length - 1) if length else None
 
         inputs = graph, offsets, durations, floors, deadline - first + 1, day
-        result['compression'] = compression(*inputs)
+        result['compression'] = compression(*inputs, costs=costs)
         if slots is not None:
             capacity = result['capacity']
-            capacity['compression'] = compression(*inputs, slots=capacity['tasks'])
+            capacity['compression'] = compression(*inputs, slots=capacity['tasks'], costs=costs)
     return result

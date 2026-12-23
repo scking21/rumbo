@@ -1,8 +1,10 @@
 """Regression tests for the independent finite-slot integer scheduler."""
 from collections import deque
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 import unittest
+from unittest import mock
 
+from rumbo import capacity
 from rumbo.capacity import _gap, _list_plan, _reserve, plan
 
 
@@ -121,6 +123,8 @@ class CapacityPlanTests(unittest.TestCase):
             self.assertEqual((lower, max(r[1] for r in rows.values())), (expected, expected))
 
     def test_huge_values_use_the_bounded_fallback(self):
+        # Too many bits for the two slot table; the assignment search still
+        # splits (8, 4, 6, 7) from (6, 3, 6, 3, 7) and proves the finish.
         lengths = [8, 4, 6, 7, 6, 3, 6, 3, 7]
         durations = {str(i): 20_000 * n for i, n in enumerate(lengths)}
         graph = {key: [] for key in durations}
@@ -128,7 +132,7 @@ class CapacityPlanTests(unittest.TestCase):
         lower, rows = plan(graph, heads, tails, durations, 2)
         self.assert_feasible(graph, heads, durations, 2, lower, rows)
         self.assertEqual(lower, 500_000)
-        self.assertEqual(max(r[1] for r in rows.values()), 520_000)
+        self.assertEqual(max(r[1] for r in rows.values()), 500_000)
 
     def test_more_than_eight_jobs_keeps_safe_bound_and_cap_at_100(self):
         names = ["j%03d" % number for number in range(100)]
@@ -186,3 +190,123 @@ class CapacityPlanTests(unittest.TestCase):
                                         if busy[slot].isdisjoint(range(day, day + length)))
                         self.assertEqual(_gap(lanes, release, length), expected)
             self.assertEqual(lanes[0], [(1, 6), (7, 9)])
+
+
+def unit_inputs(graph, releases):
+    heads, tails = {}, dict.fromkeys(graph, 0)
+    for key, deps in graph.items():
+        heads[key] = max([releases[key]] + [heads[p] + 1 for p in deps])
+    for key in reversed(graph):
+        for parent in graph[key]:
+            tails[parent] = max(tails[parent], tails[key] + 1)
+    return heads, tails
+
+
+class ProofSearchTests(unittest.TestCase):
+    """More than eight tasks: prove plans optimal within a fixed step budget."""
+
+    assert_feasible = CapacityPlanTests.assert_feasible
+
+    def test_independent_tasks_on_three_and_four_slots_match_all_assignments(self):
+        for seed, slots in product(range(4), (3, 4)):
+            names = 'ABCDEFGHIJ' if slots == 3 else 'ABCDEFGHI'
+            graph = {key: [] for key in names}
+            tails = dict.fromkeys(names, 0)
+            heads = {key: (n * 5 + seed * 3) % 7 for n, key in enumerate(names)}
+            durations = {key: 1 + (n * (seed + 3) + seed) % 9 for n, key in enumerate(names)}
+            order = sorted(names, key=heads.get)
+
+            def finish(lanes):
+                free = [0] * slots
+                for key, lane in zip(order, lanes):
+                    free[lane] = max(free[lane], heads[key]) + durations[key]
+                return max(free)
+
+            # First task on slot one; release order on each slot is optimal.
+            expected = min(finish((0,) + rest) for rest in product(range(slots), repeat=len(names) - 1))
+            lower, rows = plan(graph, heads, tails, durations, slots)
+            self.assert_feasible(graph, heads, durations, slots, lower, rows)
+            self.assertEqual((lower, max(r[1] for r in rows.values())), (expected, expected))
+
+    def test_unit_dependency_cases_above_eight_tasks_match_exhaustive_optimum(self):
+        names = 'abcdefghijk'
+        for seed in range(6):
+            graph = {key: [names[j] for j in range(i) if (i * 7 + j * 3 + seed) % 5 == 0]
+                     for i, key in enumerate(names)}
+            releases = {key: (i * seed) % 4 for i, key in enumerate(names)}
+            heads, tails = unit_inputs(graph, releases)
+            durations = dict.fromkeys(graph, 1)
+            for slots in (2, 3):
+                expected = unit_optimum(graph, releases, slots)
+                first = plan(graph, heads, tails, durations, slots)
+                self.assertEqual(first, plan(graph, heads, tails, durations, slots))
+                lower, rows = first
+                self.assert_feasible(graph, heads, durations, slots, lower, rows)
+                self.assertEqual((lower, max(r[1] for r in rows.values())), (expected, expected))
+
+    def test_dependency_gap_is_closed_by_the_exact_search(self):
+        # F after A. The list plans take 26; splitting (8, 4, 6, 7) from
+        # (6, 3, 6, 3, 7) takes 25, the lower bound.
+        lengths = [8, 4, 6, 7, 6, 3, 6, 3, 7]
+        durations = dict(zip('ABCDEFGHI', lengths))
+        graph = {key: ['A'] if key == 'F' else [] for key in durations}
+        heads = dict.fromkeys(graph, 0)
+        heads['F'] = 8
+        tails = dict.fromkeys(graph, 0)
+        tails['A'] = 3
+        lower, rows = plan(graph, heads, tails, durations, 2)
+        self.assert_feasible(graph, heads, durations, 2, lower, rows)
+        self.assertEqual((lower, max(r[1] for r in rows.values())), (25, 25))
+
+    def test_energetic_reasoning_raises_a_weak_bound(self):
+        # Two slots: a, b and c (3, 5 and 5 days), then d (3 days) after all
+        # three. The load bound says 10. In any window that ends when d must
+        # start, a five day task cannot fit beside the other work, so the
+        # three take 8 days and d ends no sooner than 11.
+        graph = {'a': [], 'b': [], 'c': [], 'd': ['a', 'b', 'c']}
+        durations = {'a': 3, 'b': 5, 'c': 5, 'd': 3}
+        heads = {'a': 0, 'b': 0, 'c': 0, 'd': 5}
+        tails = {'a': 3, 'b': 3, 'c': 3, 'd': 0}
+        children = {'a': ['d'], 'b': ['d'], 'c': ['d'], 'd': []}
+        lower = capacity._lower_bound(heads, tails, durations, 2)
+        raised = capacity._shave(graph, children, heads, tails, durations, 2, lower, 99, [10**6])
+        self.assertEqual((lower, raised), (10, 11))
+        self.assertEqual(plan(graph, heads, tails, durations, 2)[0], 11)
+
+    def test_an_exhausted_search_keeps_a_feasible_plan_and_a_safe_bound(self):
+        names = ['t%02d' % n for n in range(30)]
+        graph = {key: [names[j] for j in range(i) if (i * 11 + j * 7) % 13 == 0]
+                 for i, key in enumerate(names)}
+        releases = {key: (i * 5) % 9 for i, key in enumerate(names)}
+        durations = {key: 1 + (i * 7) % 10 for i, key in enumerate(names)}
+        heads, tails = {}, {}
+        for key, deps in graph.items():
+            heads[key] = max([releases[key]] + [heads[p] + durations[p] for p in deps])
+        children = {key: [k for k, deps in graph.items() if key in deps] for key in graph}
+        for key in reversed(names):
+            tails[key] = max([0] + [tails[c] + durations[c] for c in children[key]])
+        full = plan(graph, heads, tails, durations, 3)
+        for steps in (0, 1, 50):
+            with mock.patch.multiple(capacity, _STEPS=steps, _ROUNDS=steps, _ENERGY=steps):
+                lower, rows = plan(graph, heads, tails, durations, 3)
+            self.assert_feasible(graph, heads, durations, 3, lower, rows)
+            self.assertLessEqual(lower, full[0])
+            self.assertLessEqual(full[0], max(r[1] for r in full[1].values()))
+
+    def test_shared_allowance_is_drawn_down_and_never_overdrawn(self):
+        # Independent tasks on three slots need the assignment search.
+        names = 'ABCDEFGHIJ'
+        graph = {key: [] for key in names}
+        tails = dict.fromkeys(names, 0)
+        heads = {key: (n * 5) % 7 for n, key in enumerate(names)}
+        durations = {key: 1 + (n * 3) % 9 for n, key in enumerate(names)}
+        pot = capacity.allowance()
+        proved, choices = capacity.plan_options(graph, heads, tails, durations, 3, pot)
+        self.assertEqual(proved, max(r[1] for r in choices[0].values()))
+        self.assertLess(pot[0], capacity._STEPS)
+        self.assertGreaterEqual(pot[0], 0)
+        empty = [0, 0]
+        lower, choices = capacity.plan_options(graph, heads, tails, durations, 3, empty)
+        self.assertEqual(empty, [0, 0])
+        self.assert_feasible(graph, heads, durations, 3, lower, choices[0])
+        self.assertLessEqual(lower, proved)

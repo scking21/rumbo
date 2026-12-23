@@ -118,10 +118,34 @@ class IntentSummaryTests(unittest.TestCase):
                     "[commitment] I7 Keep decision 7 (scope: preview only)",
                     "[commitment] I0 Keep decision 0 (scope: preview only)",
                     "[commitment] I6 Keep decision 6 (scope: preview only)",
-                    "[commitment] I1 Keep decision 1 (scope: preview only)"]
-        limit = len("\n".join(expected))
+                    "Not shown (lookup --item ID): I1, I2, I3, I4, I5"]
+        limit = len("\n".join(expected[:4] + ["[commitment] I1 Keep decision 1 (scope: preview only)"]))
         shown = "\n".join(self.show(items, limit))
         self.assertEqual(shown, "\n".join(expected) + "…(truncated)")
+
+    def test_crowded_summary_lists_the_ids_of_rows_that_did_not_fit(self):
+        items = [{"id": "I%d" % n, "status": "commitment", "text": "Order badges for table %d" % n,
+                  "quote": "Order them."} for n in range(60)]
+        limit = 600
+        lines = self.show(items, limit)
+        shown = "\n".join(lines)
+        self.assertLessEqual(len(shown), limit + len("…(truncated)"))
+        index = lines[-1].replace("…(truncated)", "")
+        self.assertTrue(index.startswith("Not shown (lookup --item ID): "), lines)
+        rows = {line.split(" ")[1] for line in lines if line.startswith("[commitment] ")}
+        listed = index.split(": ", 1)[1].split(" +")[0].split(", ")
+        self.assertFalse(rows & set(listed))
+        more = int(index.rsplit(" +", 1)[1].split(" ")[0]) if " +" in index else 0
+        self.assertEqual(len(rows) + len(listed) + more, len(items))
+        self.assertNotIn("Not shown", "\n".join(self.show(items[:3], limit)))
+
+    def test_crowded_summary_ignores_prompt_words_found_on_many_rows(self):
+        items = [{"id": "I%d" % n, "status": "commitment",
+                  "text": ("Keep a printed copy for crew %d" if n % 3 == 0 else "Send the roster to crew %d") % n,
+                  "quote": "Do it."} for n in range(40)]
+        items[20] = {"id": "I20", "status": "rejected", "text": "Use the copper signs at the gate", "quote": "No."}
+        self.assertEqual(self.show(items, 500, "ok, keep going"), self.show(items, 500))
+        self.assertTrue(self.show(items, 500, "What about the copper signs?")[1].startswith("[rejected] I20 "))
 
     def test_crowded_summary_leads_with_what_the_prompt_is_about(self):
         colors = "red blue green white black brown gray pink teal gold".split()

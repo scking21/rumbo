@@ -1,7 +1,9 @@
 """Workday schedules with a finite number of interchangeable slots.
 
 Use integer workdays from zero and half-open intervals internally. No wall clock,
-external solver, random seed or iteration over the calendar is needed.
+external solver, random seed or iteration over the calendar is needed. Searches
+that try to prove an unproved plan optimal stop after a fixed count of steps, so
+the same input always gives the same answer on any machine.
 """
 
 from bisect import bisect_left
@@ -150,39 +152,274 @@ def _two_slots(heads, durations, lower, upper):
     return lower, rows
 
 
-def _exact(graph, heads, tails, durations, slots, lower, best):
+class _Spent(Exception):
+    """A search used its whole step budget before it finished."""
+
+
+# Fixed step budgets keep answers identical across machines and loads.
+_STEPS = 20_000      # assignment and exact search nodes per plan
+_ROUNDS = 60         # local search rounds per plan
+_ENERGY = 200_000    # task and window pairs examined by energetic reasoning
+_DEPTH = 300         # deepest recursion the exact searches may use
+_SMALL = 8           # up to this many tasks the exact search runs to the end
+
+
+def _exact(graph, heads, tails, durations, slots, lower, best, budget=None):
     # Enumerate chronological start orders (dependencies first). For each
     # order start the next task as early as free capacity, predecessors and
     # that order allow. Slot availability is the slots-th largest
     # earlier finish (padded with zeroes). Moving earlier jobs forward
     # cannot increase it. This includes deliberately idle slots.
+    #
+    # Two partial plans with the same started tasks, the same slot free
+    # times and the same finishes still gating unstarted work have the same
+    # futures, so explore each once. No later task may start before the
+    # latest start, so earlier times count as that start. Skipping a repeat
+    # or a hopeless branch never changes which plans are found, or in what
+    # order. Return the best plan, its finish and whether it is proved.
+    keys = list(graph)
+    count = len(keys)
+    position = {key: i for i, key in enumerate(keys)}
+    parents = [[position[p] for p in graph[key]] for key in keys]
+    needs, gates = [0] * count, [0] * count
+    for i, group in enumerate(parents):
+        for p in group:
+            needs[i] |= 1 << p
+            gates[p] |= 1 << i
+    size = [durations[key] for key in keys]
+    head = [heads[key] for key in keys]
+    tail = [tails[key] for key in keys]
+    full = (1 << count) - 1
     finish = max(row[1] for row in best.values())
-    rows = {}
-    free = [(0, i + 1) for i in range(slots)]
+    rows = [None] * count
+    free = [0] * slots
+    seen = set()
+    found = None
 
-    def visit(previous, last):
-        nonlocal best, finish
-        if len(rows) == len(graph):
-            best, finish = dict(rows), last
+    def visit(done, previous, work):
+        nonlocal finish, found
+        if done == full:
+            finish, found = max(free), list(rows)
             return
-        available, slot = min(free)
-        for key in graph:
+        if budget is not None:
+            budget[0] -= 1
+            if budget[0] < 0:
+                raise _Spent
+        times = [max(time, previous) for time in free]
+        # Each slot ends no earlier than its free time plus its new work.
+        if (sum(times) + work + slots - 1) // slots >= finish:
+            return
+        gating = tuple((i, rows[i][1]) for i in range(count)
+                       if done >> i & 1 and gates[i] & ~done and rows[i][1] > previous)
+        state = done, tuple(sorted(times)), previous, gating
+        if state in seen:
+            return
+        available = min(free)
+        slot = free.index(available)
+        for i in range(count):
             if finish == lower:
                 return
-            if key in rows or not all(p in rows for p in graph[key]):
+            if done >> i & 1 or needs[i] & ~done:
                 continue
-            start = max([available, previous, heads[key]] + [rows[p][1] for p in graph[key]])
-            end = start + durations[key]
-            if end + tails[key] >= finish:
+            start = max([available, previous, head[i]] + [rows[p][1] for p in parents[i]])
+            end = start + size[i]
+            if end + tail[i] >= finish:
                 continue
-            rows[key] = start, end, slot
-            free[slot - 1] = end, slot
-            visit(start, max(last, end))
-            del rows[key]
-            free[slot - 1] = available, slot
+            rows[i] = start, end, slot + 1
+            free[slot] = end
+            visit(done | 1 << i, start, work - size[i])
+            free[slot] = available
+            rows[i] = None
+        seen.add(state)
 
-    visit(0, 0)
+    try:
+        visit(0, 0, sum(size))
+        proved = True
+    except _Spent:
+        proved = False
+    if found is not None:
+        best = {key: found[i] for i, key in enumerate(keys)}
+    return best, finish, proved
+
+
+def _independent(heads, durations, slots, lower, upper, budget):
+    """Search for the earliest finish of independent jobs on any number of slots."""
+    # A slot's jobs fit by a finish limit exactly when, for each release r
+    # among them, the work released at r or later fits between r and the
+    # limit: pack backward from the limit, latest releases first. Run in
+    # release order, the same jobs then finish in time. Assign jobs in
+    # descending release order. Slots with equal loads are interchangeable,
+    # and a failed (job, loads) state fails again however it is reached.
+    jobs = sorted(heads, key=lambda k: (-heads[k], -durations[k], k))
+    total = len(jobs)
+
+    def fits(limit):
+        failed = set()
+        joined = [0] * total
+
+        def visit(i, loads):
+            if i == total:
+                return True
+            if (i, loads) in failed:
+                return False
+            budget[0] -= 1
+            if budget[0] < 0:
+                raise _Spent
+            key = jobs[i]
+            room = limit - heads[key] - durations[key]
+            tried = None
+            # Try the fullest slot that still fits first.
+            for j in range(slots - 1, -1, -1):
+                load = loads[j]
+                if load == tried or load > room:
+                    continue
+                tried = joined[i] = load
+                after = sorted(loads[:j] + (load + durations[key],) + loads[j + 1:])
+                if visit(i + 1, tuple(after)):
+                    return True
+            failed.add((i, loads))
+            return False
+
+        if not visit(0, (0,) * slots):
+            return None
+        loads, members = [0] * slots, [[] for _ in range(slots)]
+        for i, key in enumerate(jobs):
+            lane = loads.index(joined[i])
+            loads[lane] += durations[key]
+            members[lane].append(key)
+        rows = {}
+        for lane, keys in enumerate(members):
+            free = 0
+            for key in reversed(keys):
+                start = max(free, heads[key])
+                free = start + durations[key]
+                rows[key] = start, free, lane + 1
+        return rows
+
+    best = None
+    try:
+        while lower < upper:
+            limit = (lower + upper) // 2
+            rows = fits(limit)
+            if rows is None:
+                lower = limit + 1
+            else:
+                best, upper = rows, max(row[1] for row in rows.values())
+    except _Spent:
+        pass
+    return lower, best
+
+
+def _mix(turn, index):
+    """A fixed, well spread integer for each search round and task."""
+    value = (turn * 0x9E3779B1 + index * 0x85EBCA77 + 0x165667B1) & 0xFFFFFFFF
+    value = ((value ^ value >> 15) * 0x2C1B3C6D) & 0xFFFFFFFF
+    value = ((value ^ value >> 12) * 0x297A2D39) & 0xFFFFFFFF
+    return value ^ value >> 15
+
+
+def _search(graph, successors, heads, tails, durations, slots, lower, best, rounds):
+    # Shift each start in the best plan by a fixed pseudo random amount,
+    # replay that order forward, then justify it backward and forward again
+    # (Valls, Ballestin and Quintanilla 2005). Keep any shorter plan.
+    from heapq import heapify, heappop, heappush
+
+    keys = list(graph)
+    finish = max(row[1] for row in best.values())
+    spread = max(1, sum(durations[k] for k in keys) // (2 * len(keys)))
+    for turn in range(rounds):
+        if finish == lower:
+            break
+        rank = {key: (best[key][0] + _mix(turn, i) % (2 * spread + 1) - spread, i)
+                for i, key in enumerate(keys)}
+        waiting = {key: len(graph[key]) for key in keys}
+        heap = [(rank[key], key) for key in keys if not waiting[key]]
+        heapify(heap)
+        order = []
+        while heap:
+            key = heappop(heap)[1]
+            order.append(key)
+            for child in successors[key]:
+                waiting[child] -= 1
+                if not waiting[child]:
+                    heappush(heap, (rank[child], child))
+        rows = _replay(order, graph, heads, durations, slots)
+        back = _replay(sorted(keys, key=lambda k: (-rows[k][1], -rows[k][0], rank[k])),
+                       successors, tails, durations, slots)
+        again = _replay(sorted(keys, key=lambda k: (-back[k][1], back[k][2], rank[k])),
+                        graph, heads, durations, slots)
+        for candidate in (rows, again):
+            end = max(row[1] for row in candidate.values())
+            if end < finish:
+                best, finish = candidate, end
     return best
+
+
+def _refutes(graph, successors, order, heads, tails, durations, slots, limit, budget):
+    """True when energetic reasoning shows that no plan finishes by limit."""
+    # Baptiste, Le Pape and Nuijten (2001). Each job runs inside [release,
+    # due]. In any window a job must spend at least the overlap of its
+    # earliest and latest placements. Too much required work refutes the
+    # limit. A job that cannot fit beside the others' required work when
+    # it starts at its release must start later, and symmetrically end
+    # earlier. Dependencies pass every tightened date on.
+    release = {key: heads[key] for key in graph}
+    due = {key: limit - tails[key] for key in graph}
+    while True:
+        for key in order:
+            release[key] = max([release[key]] + [release[p] + durations[p] for p in graph[key]])
+        for key in reversed(order):
+            due[key] = min([due[key]] + [due[c] - durations[c] for c in successors[key]])
+        if any(release[k] + durations[k] > due[k] for k in order):
+            return True
+        firsts = sorted({release[k] for k in order} | {due[k] - durations[k] for k in order}
+                        | {release[k] + durations[k] for k in order})
+        lasts = sorted({due[k] for k in order} | {release[k] + durations[k] for k in order}
+                       | {due[k] - durations[k] for k in order})
+        changed = False
+        for left in firsts:
+            for right in lasts:
+                if right <= left:
+                    continue
+                budget[0] -= 2 * len(order)
+                if budget[0] < 0:
+                    return False
+                width = right - left
+                need = {}
+                for key in order:
+                    size = durations[key]
+                    part = min(size, width, release[key] + size - left, right - due[key] + size)
+                    if part > 0:
+                        need[key] = part
+                load = sum(need.values())
+                if load > slots * width:
+                    return True
+                for key in order:
+                    # Room left for this job once the others take their share.
+                    room = slots * width - load + need.get(key, 0)
+                    size = durations[key]
+                    if (release[key] <= left < right - room
+                            and min(size, width, release[key] + size - left) > room):
+                        release[key], changed = right - room, True
+                    if (due[key] >= right > left + room
+                            and min(size, width, right - due[key] + size) > room):
+                        due[key], changed = left + room, True
+                    if release[key] + size > due[key]:
+                        return True
+        if not changed:
+            return False
+
+
+def _shave(graph, successors, heads, tails, durations, slots, lower, upper, budget):
+    """Raise the lower bound while energetic reasoning refutes it."""
+    from graphlib import TopologicalSorter
+
+    order = list(TopologicalSorter(graph).static_order())
+    while lower < upper:
+        if not _refutes(graph, successors, order, heads, tails, durations, slots, lower, budget):
+            break
+        lower += 1
+    return lower
 
 
 def _replay(order, graph, heads, durations, slots):
@@ -235,8 +472,23 @@ def plan(graph, heads, tails, durations, slots):
     return lower, choices[0]
 
 
-def plan_options(graph, heads, tails, durations, slots):
-    """Keep the prior slot order as a fallback for previews that remove jobs."""
+def allowance(plans=1):
+    """Search steps that several plans may share, as [search nodes, energy checks]."""
+    return [_STEPS * plans, _ENERGY * plans]
+
+
+def _draw(pot, index, cap):
+    """Take at most one plan's share from a shared allowance."""
+    share = min(cap, max(0, pot[index]))
+    return [share], share
+
+
+def plan_options(graph, heads, tails, durations, slots, pot=None):
+    """Keep the prior slot order as a fallback for previews that remove jobs.
+
+    Pot is an optional allowance shared by many plans, such as the trials
+    behind deadline options. No single plan takes more than its own share.
+    """
     if not graph:
         return 0, ({},)
     lower = _lower_bound(heads, tails, durations, slots)
@@ -258,19 +510,52 @@ def plan_options(graph, heads, tails, durations, slots):
             best, finish = rows, end
         if finish == lower:
             return lower, (best,)
-    if len(graph) > 8 and slots == 2 and not any(graph.values()):
+    independent = not any(graph.values())
+    if len(graph) > _SMALL and slots == 2 and independent:
         exact = _two_slots(heads, durations, lower, finish)
         if exact is not None:
             bound, rows = exact
             return bound, (rows or best,)
-    if len(graph) <= 8:
-        best = _exact(graph, heads, tails, durations, slots, lower, best)
+    if len(graph) <= _SMALL:
+        best = _exact(graph, heads, tails, durations, slots, lower, best)[0]
         lower = max(row[1] for row in best.values())
-    else:
-        improved = _refine(graph, successors, heads, tails, durations, slots, lower, best)
-        if improved is not best:
-            return lower, (improved, best)
-    return lower, (best,)
+        return lower, (best,)
+
+    # Larger plans: each step below runs only while a gap remains, within
+    # a fixed step budget, and keeps a plan only when it finishes sooner.
+    if pot is None:
+        pot = allowance()
+    budget, share = _draw(pot, 0, _STEPS)
+    current = best
+    try:
+        if independent and not any(tails[k] for k in graph) and len(graph) <= _DEPTH:
+            lower, rows = _independent(heads, durations, slots, lower, finish, budget)
+            if rows is not None:
+                current, finish = rows, max(row[1] for row in rows.values())
+            if finish == lower:
+                return lower, (current,)
+        improved = _refine(graph, successors, heads, tails, durations, slots, lower, current)
+        current = _search(graph, successors, heads, tails, durations, slots, lower, improved,
+                          _ROUNDS)
+        finish = max(row[1] for row in current.values())
+        if finish > lower and len(graph) <= _DEPTH:
+            current, finish, proved = _exact(graph, heads, tails, durations, slots, lower,
+                                             current, budget)
+            if proved:
+                lower = finish
+    finally:
+        pot[0] -= share - max(0, budget[0])
+    if finish > lower:
+        budget, share = _draw(pot, 1, _ENERGY)
+        lower = _shave(graph, successors, heads, tails, durations, slots, lower, finish, budget)
+        pot[1] -= share - max(0, budget[0])
+    if finish == lower:
+        return lower, (current,)
+    choices = [current]
+    for rows in (improved, best):
+        if all(rows != other for other in choices):
+            choices.append(rows)
+    return lower, tuple(choices)
 
 
 def reuse_slots(graph, heads, durations, original):

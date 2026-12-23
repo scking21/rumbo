@@ -1,9 +1,11 @@
 """Tabulate multi-turn eval runs: grader pass counts, Stop blocks, write holds, record ids named and cost per arm.
 
-usage: python3 scripts/eval_summary.py LABEL=DIR [LABEL=DIR ...] [--coverage]
+usage: python3 scripts/eval_summary.py LABEL=DIR [LABEL=DIR ...] [--coverage] [--compare A B [--k N]]
 
 Each DIR holds the summary.json that scripts/claude_multiturn_eval.py writes.
 Use --coverage for recorded-row denominators and rubric scope instead.
+Use --compare A B to test label B against label A within each case and model:
+exact tests, an anytime valid stop rule, and pass@k beside pass^k (k=3 by default).
 Give the same LABEL to several DIRs to pool them into one column, such as a
 run and a later run of the cases it did not have. Prints two markdown tables
 and each arm's cost; an incomplete session counts in "complete sessions" only.
@@ -17,8 +19,10 @@ import sys
 
 if __package__:
     from .eval_session_paths import identity, project_identity
+    from . import eval_stats
 else:
     from eval_session_paths import identity, project_identity
+    import eval_stats
 
 
 def load(folder):
@@ -55,6 +59,102 @@ def tabulate(arms):
     return list(costs), table, costs, failures
 
 
+def _span(interval):
+    return "" if not interval else " [%d to %d%%]" % (round(interval[0] * 100), round(interval[1] * 100))
+
+
+def _cell(passed, graded):
+    return "%d/%d%s" % (passed, graded, _span(eval_stats.wilson(passed, graded)))
+
+
+def sessions_by_stratum(arms):
+    """{label: {(case, model): [(run, every grader passed, passes, gradings)]}} for complete, graded sessions."""
+    found = collections.OrderedDict()
+    for label, folder in arms:
+        data = load(folder)
+        model = data.get("model") if isinstance(data.get("model"), str) else "-"
+        strata = found.setdefault(label, collections.OrderedDict())
+        for row in data["sessions"]:
+            if row.get("failure"):
+                continue
+            verdicts = [v for v in (row.get("graders") or {}).values() if v in ("PASS", "FAIL")]
+            if not verdicts:
+                continue
+            case = os.path.basename(os.path.normpath(row["case"]))
+            passes = sum(v == "PASS" for v in verdicts)
+            strata.setdefault((case, model), []).append((row.get("run") or 0, passes == len(verdicts), passes,
+                                                         len(verdicts)))
+    return found
+
+
+def arm_lines(arms):
+    """Per label: sessions where every grader passed, and the grader pass share with the session as the unit."""
+    out = []
+    for label, strata in sessions_by_stratum(arms).items():
+        rows = [row for runs in strata.values() for row in runs]
+        if not rows:
+            continue
+        whole = sum(row[1] for row in rows)
+        pooled = eval_stats.session_interval([(row[2], row[3]) for row in rows])
+        passes, gradings = sum(row[2] for row in rows), sum(row[3] for row in rows)
+        out.append("%s: every grader passed in %s sessions; gradings passed %d/%d (%d%%%s, session as the unit)" %
+                   (label, _cell(whole, len(rows)), passes, gradings, round(100 * passes / gradings),
+                    _span(pooled[:2])))
+    if out:
+        out.append("Brackets are 95% Wilson intervals; a cell's unit is the session. Pooled lines mix cases with "
+                   "different run counts, so compare versions with --compare, not with them.")
+    return out
+
+
+def compare(arms, first, second, k=3, alpha=0.05):
+    """Text comparing label `second` (B) with label `first` (A) within each case and model."""
+    strata = sessions_by_stratum(arms)
+    if first not in strata or second not in strata:
+        return None
+    a_side, b_side = strata[first], strata[second]
+    keys = [key for key in a_side if key in b_side]
+    out = ["Comparison: %s (B) against %s (A), within each case and model. Unit: a complete session; it passes "
+           "when every PASS/FAIL grader passed." % (second, first),
+           "| Case | Model | A passed | B passed | exact p, B better | A pass@%d | A pass^%d | B pass@%d | B pass^%d |"
+           % (k, k, k, k), "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+
+    def show(value):
+        return "n/a" if value is None else "%.2f" % value
+
+    cells, sequence = [], []
+    for key in keys:
+        a_runs, b_runs = sorted(a_side[key]), sorted(b_side[key])
+        a, n_a = sum(row[1] for row in a_runs), len(a_runs)
+        b, n_b = sum(row[1] for row in b_runs), len(b_runs)
+        cells.append((a, n_a, b, n_b))
+        out.append("| %s | %s | %s | %s | %.3f | %s | %s | %s | %s |" %
+                   (key[0], key[1], _cell(a, n_a), _cell(b, n_b), eval_stats.fisher_one_sided(a, n_a, b, n_b),
+                    show(eval_stats.pass_at_k(a, n_a, k)), show(eval_stats.pass_hat_k(a, n_a, k)),
+                    show(eval_stats.pass_at_k(b, n_b, k)), show(eval_stats.pass_hat_k(b, n_b, k))))
+        sequence.append([int(y[1]) - int(x[1]) for x, y in zip(a_runs, b_runs)])
+    if not keys:
+        out.append("No case and model has complete sessions in both labels.")
+        return "\n".join(out)
+    observed, expected, upper, lower, two = eval_stats.stratified_exact(cells)
+    out.append("")
+    out.append("Exact test across %d case and model strata: B passed %d sessions where %.1f were expected with no "
+               "difference; one sided p %.3f (B better), %.3f (A better); two sided p %.3f." %
+               (len(keys), observed, expected, upper, lower, two))
+    # Pairs: the i-th A and i-th B session (by run number) of a stratum, taken round robin across strata.
+    ordered = [pairs[i] for i in range(max(len(p) for p in sequence)) for pairs in sequence if i < len(pairs)]
+    decision, where, e_b, e_a = eval_stats.sequential_decision(ordered, alpha)
+    discordant = sum(1 for x in ordered if x)
+    if decision:
+        out.append("Anytime valid stop rule (e value %d or more for either side): %s, reached at pair %d of %d. "
+                   "Stopping there keeps the chance of a false win at or below %d%%." %
+                   (2 / alpha, decision, where, len(ordered), round(alpha * 100)))
+    else:
+        out.append("Anytime valid stop rule: no decision after %d pairs (%d discordant); e value %.2f for B, %.2f "
+                   "for A, and either needs %d. Keep running, or stop and report no clear difference." %
+                   (len(ordered), discordant, e_b, e_a, 2 / alpha))
+    return "\n".join(out)
+
+
 def render(arms):
     labels, table, costs, failures = tabulate(arms)
     out = ["| Case | Grader | " + " | ".join(labels) + " |", "| --- | --- | " + " | ".join("---" for _ in labels) + " |"]
@@ -63,7 +163,7 @@ def render(arms):
             cells = []
             for label in labels:
                 entry = by_arm.get(label)
-                cells.append("%d/%d" % (entry["passed"][name], entry["graded"][name])
+                cells.append(_cell(entry["passed"][name], entry["graded"][name])
                              if entry and entry["graded"][name] else "-")
             out.append("| %s | %s | %s |" % (case, name, " | ".join(cells)))
     out += ["", "| Case | Measure | " + " | ".join(labels) + " |", "| --- | --- | " + " | ".join("---" for _ in labels) + " |"]
@@ -81,6 +181,7 @@ def render(arms):
                     cells.append(str(entry[measure]))
             out.append("| %s | %s | %s |" % (case, title, " | ".join(cells)))
     out.append("")
+    out += arm_lines(arms)
     out += ["%s total cost: $%.2f" % (label, costs[label]) for label in labels]
     out += ["INCOMPLETE %s %s run %d: %s" % failure for failure in failures]
     return "\n".join(out)
@@ -282,12 +383,30 @@ def coverage(arms):
 
 
 def main(argv=None):
-    args = sys.argv[1:] if argv is None else argv
+    args = list(sys.argv[1:] if argv is None else argv)
     want_coverage = "--coverage" in args
+    pair, k = None, 3
+    if "--compare" in args:
+        at = args.index("--compare")
+        pair = args[at + 1:at + 3]
+        del args[at:at + 3]
+    if "--k" in args:
+        at = args.index("--k")
+        value = args[at + 1] if at + 1 < len(args) else ""
+        del args[at:at + 2]
+        k = int(value) if value.isdigit() and int(value) > 0 else 0
     arms = [arg.split("=", 1) for arg in args if arg != "--coverage"]
-    if not arms or any(len(arm) != 2 or not arm[0] or not arm[1] for arm in arms):
+    if (not arms or any(len(arm) != 2 or not arm[0] or not arm[1] for arm in arms)
+            or (pair is not None and len(pair) != 2) or not k):
         print(__doc__.strip().splitlines()[2], file=sys.stderr)
         return 2
+    if pair is not None:
+        text = compare(arms, pair[0], pair[1], k)
+        if text is None:
+            print("UNKNOWN_LABEL: --compare needs two labels given as LABEL=DIR", file=sys.stderr)
+            return 2
+        print(text)
+        return 0
     if want_coverage:
         report, incomplete_input = coverage(arms)
         print(report)

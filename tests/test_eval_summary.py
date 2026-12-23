@@ -46,9 +46,12 @@ class EvalSummaryTests(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
         lines = done.stdout.splitlines()
         self.assertEqual(lines[0], "| Case | Grader | one | two |")
-        self.assertIn("| 01-x | g | 1/1 | 0/1 |", lines)
-        self.assertIn("| 01-x | h | 1/2 | - |", lines)
-        self.assertIn("| 02-y | k | 1/1 | - |", lines)
+        # Each pass count carries its 95% Wilson interval (session as the unit).
+        self.assertIn("| 01-x | g | 1/1 [21 to 100%] | 0/1 [0 to 79%] |", lines)
+        self.assertIn("| 01-x | h | 1/2 [9 to 91%] | - |", lines)
+        self.assertIn("| 02-y | k | 1/1 [21 to 100%] | - |", lines)
+        self.assertIn("one: every grader passed in 2/3 [21 to 94%] sessions; gradings passed 3/4 "
+                      "(75% [10 to 99%], session as the unit)", lines)
         self.assertFalse(any("| f |" in line for line in lines), "SKIPPED is not a verdict")
         self.assertIn("| 01-x | complete sessions | 2/3 | 1/1 |", lines)
         self.assertIn("| 01-x | Stop blocks | 2 | 0 |", lines)
