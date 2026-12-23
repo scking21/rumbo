@@ -19,6 +19,7 @@ from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(ROOT, "scripts", "record.py")
+HOOK = os.path.join(os.path.dirname(SCRIPT), "hook.py")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import record  # noqa: E402
 
@@ -463,15 +464,16 @@ class CostTests(Project):
         times = []
         for _ in range(runs):
             start = time.perf_counter()
-            result = subprocess.run([sys.executable, SCRIPT, "show", "--record", self.path], input="",
+            # As the prompt hook runs it: hook.py keeps record.py's bytecode, which a direct run compiles each time.
+            result = subprocess.run([sys.executable, HOOK, "show", "--record", self.path], input="",
                                     text=True, capture_output=True, env=self.env, timeout=20)
             times.append((time.perf_counter() - start) * 1000)
             self.assertEqual(result.returncode, 0, result.stderr)
         return statistics.median(times)
 
-    def test_show_on_a_ten_task_schedule_stays_under_150_ms(self):
+    def test_the_prompt_hook_on_a_ten_task_schedule_stays_under_110_ms(self):
         self.write(document(kitchen(fab=15), quote(fab=15)))
-        self.assertLess(self.median_ms(), 150)
+        self.assertLess(self.median_ms(), 110)
 
 
 if __name__ == "__main__":
