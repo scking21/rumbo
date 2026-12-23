@@ -41,7 +41,7 @@ A capsule holds the user's exact words. Keep it in a session's brief or a reply 
 
 ## Without hooks
 
-`finish` reads the reply on stdin and exits 1 while it leaves out a conflict or an assumed value, the check the Stop hook makes. It cannot read the transcript, so it does not verify quotes. Quotes that no hook has verified are listed as `NOT_HEARD` wherever the record goes next. A decision that was only a draft on this computer and was promoted on one without hooks is held here until the user's words confirm it.
+`finish` reads the reply on stdin and exits 1 while it leaves out a conflict or an assumed value, the check the Stop hook makes. It cannot read the transcript, so it does not verify quotes. Quotes that no hook has verified are listed as `NOT_HEARD` wherever the record goes next. Pasting a capsule into a brief or a message does not verify the quotes inside it, and neither does a brief that another session's agent wrote: only the user's own message does. A decision that was only a draft on this computer and was promoted on one without hooks is held here until the user's words confirm it.
 
 ## What is documented and what is not
 
@@ -52,4 +52,8 @@ Read on 2026-12-22:
 - Duet uses the plugins and skills of the claude.ai account ([Get started](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)). Whether its computer runs a plugin's hooks or scripts is not stated.
 - A dot can use a Codex cloud environment you set up ([Computers and apps](https://learn.chatgpt.com/docs/dots/computers-and-apps.md)). Whether its own computer has Python is not stated; `doctor` tells you.
 
-Tested: the setup script, a clone of a repository holding the skill, and records moving both ways, with a separate home folder per computer, and the main commands on a Mac with only the project folder writable. A live Codex Cloud task started and ran Python 3.12, but its old checkout had no skill, so Rumbo has not run there yet. Not tested: a dot, Duet or Claude Code cloud session.
+Tested: the setup script, a clone of a repository holding the skill, and records moving both ways, with a separate home folder per computer, and the main commands on a Mac with only the project folder writable. A live Codex Cloud task started and ran Python 3.12, but its old checkout had no skill, so Rumbo has not run there yet.
+
+In Claude Code cloud sessions on 2026-12-23, version 0.3.78 loaded from the claude.ai account on Python 3.13, its start hook ran, and `init`, `add`, `validate`, `check`, `show`, `carry`, `resume`, `doctor` and the setup script worked. A record from a Mac arrived with its date conflict, the edit hook held a write once for it, the Stop hook held a reply that left it out, and the record went back to the Mac with the decision added there. Those sessions ran in this repository, which also has the hooks in its own `.claude/settings.json`, so each message could come from either copy, and some came twice. The prompt hook ran with no record to show.
+
+Not tested: a dot or Duet.
