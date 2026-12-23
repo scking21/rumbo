@@ -41,7 +41,7 @@ A capsule holds the user's exact words. Keep it in a session's brief or a reply 
 
 ## Without hooks
 
-`finish` reads the reply on stdin and exits 1 while it leaves out a conflict or an assumed value, the check the Stop hook makes. It cannot read the transcript, so it does not verify quotes. Quotes that no hook has verified are listed as `NOT_HEARD` wherever the record goes next. Pasting a capsule into a brief or a message does not verify the quotes inside it, and neither does a brief that another session's agent wrote: only the user's own message does. A decision that was only a draft on this computer and was promoted on one without hooks is held here until the user's words confirm it.
+`finish` reads the reply on stdin and exits 1 while it leaves out a conflict or an assumed value, the check the Stop hook makes. It cannot read the transcript, so it does not verify quotes. Quotes that no hook has verified are listed as `NOT_HEARD` wherever the record goes next. Pasting a capsule into a message, as `carry` printed it, does not verify the quotes inside it, and neither does a message that opens with the app's line `Background (from the session that started this one):`. A brief without that line, or a quote copied out of a capsule by hand, cannot be told from the user's own words. A decision that was only a draft on this computer and was promoted on one without hooks is held here until the user's words confirm it.
 
 ## What is documented and what is not
 

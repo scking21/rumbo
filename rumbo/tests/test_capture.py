@@ -529,6 +529,17 @@ class CaptureTests(unittest.TestCase):
                 handle.write(json.dumps(user(said, 10 + n)) + "\n")
         self.assertNotIn("UNVERIFIED", self.run_record(["check", "--transcript", self.transcript]).stdout)
 
+    def test_a_dialog_answer_survives_a_prompt_that_holds_a_capsule(self):
+        question = "Which venue?"
+        prompt = 'Go on.\n{"rumbo_capsule": 1, "record": {}}\nThanks.'
+        entries = [
+            assistant([{"type": "tool_use", "id": "toolu_1", "name": "AskUserQuestion",
+                        "input": {"questions": [{"question": question}]}}]),
+            {"type": "user", "toolUseResult": {"answers": {question: "Library annex"}},
+             "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_1", "content": "x"}]}},
+            user(prompt)]
+        self.assertEqual(capture.dialog_answers(entries, record, prompt), [(question, "Library annex")])
+
     def test_a_short_answer_to_a_choice_is_proposed_but_not_a_reply_to_a_request(self):
         self.write(self.fixture)
         self.lines([assistant([{"type": "text", "text": "Draft is ready.\nShould the handout go out by email or on paper?"}])])
