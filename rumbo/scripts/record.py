@@ -2463,13 +2463,16 @@ def _not_the_users(entry):
             or entry.get("turnOrigin") == "host_synthetic")
 
 
-CAPSULE_START = _lazy_pattern(r'\{\s*"rumbo_capsule"')
-CAPSULE_END = "--- end rumbo capsule ---"
+# A capsule's first line and brace, or its first key alone; an editor may have curled the quotes.
+CAPSULE_START = _lazy_pattern(r'^[ \t>]*--- rumbo capsule:[^\n]*\n[\s>]*(?=\{)|(?=\{\s*["\u201c\u201d]rumbo_capsule["\u201c\u201d])',
+                              re.MULTILINE)
+CAPSULE_END = _lazy_pattern(r"^[ \t>]*--- end rumbo capsule ---", re.MULTILINE)
 
 
 def _without_capsules(text):
     """text without the records that carry printed: an agent wrote those, so a quote inside one is not
-    the user saying it here. A capsule that does not parse goes up to its end line, or whole."""
+    the user saying it here. A capsule that does not parse goes up to its end line, or, without one, with
+    the rest of the message; inside a quote that line never starts a line, since JSON escapes line breaks."""
     kept, start = [], 0
     while True:
         opening = CAPSULE_START.search(text, start)
@@ -2477,10 +2480,10 @@ def _without_capsules(text):
             return "\n".join(kept + [text[start:]]) if kept else text
         kept.append(text[start:opening.start()])
         try:
-            start = json.JSONDecoder().raw_decode(text, opening.start())[1]
+            start = json.JSONDecoder().raw_decode(text, opening.end())[1]
         except (ValueError, RecursionError):
-            closing = text.find(CAPSULE_END, opening.end())
-            start = closing if closing >= 0 else len(text)
+            closing = CAPSULE_END.search(text, opening.end())
+            start = closing.start() if closing else len(text)
 
 
 def _message_text(content):

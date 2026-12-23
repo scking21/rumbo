@@ -13,6 +13,6 @@ After: a message that opens as a session brief does not count, whatever its mark
 
 Found by running 0.3.78 in Claude cloud sessions on 2026-12-23; [the cloud guide](CLOUD.md) lists what worked there.
 
-Limits: a decision that the user made in one session and that reaches the next only as a brief stays `NOT_HEARD` there, unless its capsule says that a hook heard it. A capsule pasted without its end line and cut short hides the words after it.
+Limits: a decision that the user made in one session and that reaches the next only as a brief stays `NOT_HEARD` there, unless its capsule says that a hook heard it. A damaged capsule without its end line hides the words after it in that message.
 
 Tests: `rumbo/tests/test_cloud.py`, `test_typed_words.py`.

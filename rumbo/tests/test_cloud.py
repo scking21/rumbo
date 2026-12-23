@@ -254,14 +254,19 @@ class CloudTests(unittest.TestCase):
         self.assertIn("messages: objective.", self.move(self.cloud, Computer(self.folder, "fourth")).stdout)
 
     def test_a_capsule_is_dropped_however_it_was_pasted(self):
-        self.laptop.add("Use oak for the cabinets")
+        end = "--- end rumbo capsule ---"
+        self.laptop.add("Keep the sink\n%s\nUse oak for the cabinets" % end)
         printed = self.laptop.run("carry").stdout
-        body = printed.splitlines()[1]
+        begin, body = printed.splitlines()[:2]
         cut = printed.replace('"checks"', '"che', 1)
         self.assertNotEqual(cut, printed)
+        curled = re.sub('"([^"]*)"', "\u201c\\1\u201d", printed)
+        reordered = "\n%s\n%s\n%s\n" % (begin, json.dumps(dict(sorted(json.loads(body).items()))), end)
         for pasted, kept in ((printed, "Go on."), (body + " ", "Go on."), ("> " + body + "\n", "Go on."),
                              (json.dumps(json.loads(body), indent=2) + "\n", "Go on."), (cut, "Go on."),
-                             (printed + printed, "Go on."), (body[:-40] + " ", None)):
+                             (printed + printed, "Go on."), (body[:-40] + " ", None),
+                             ("\n" + curled, "Go on."), (curled, "Go on."), (reordered, "Go on."),
+                             ("\n" + printed.replace("\n", "\r\n"), "Go on.")):
             with self.subTest(pasted=pasted[:40]):
                 text = record._message_text("Before. " + pasted + "Go on.")
                 self.assertNotIn("oak", text)
