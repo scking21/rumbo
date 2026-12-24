@@ -1,0 +1,23 @@
+{
+  "closed_utc": "2026-12-01T21:01:13.105661+00:00",
+  "returned": 36,
+  "assigned": 36,
+  "readers": {
+    "M1.jsonl": {
+      "sha256": "2296b344beafccd681bf63e86aedb7700eade7133ba4d3d23058b44e93f312bc",
+      "lines": 9
+    },
+    "M2.jsonl": {
+      "sha256": "0cc4062b464b5a979635438e037390f20117bb82869032784c59df3df1cffec2",
+      "lines": 9
+    },
+    "M3.jsonl": {
+      "sha256": "c393df1c9793e78de7932110101d5810049ce929053282bf3996f569a03e3da7",
+      "lines": 9
+    },
+    "M4.jsonl": {
+      "sha256": "793232bd61f578f29509ba95c9d70e957f39b85a300fa4c3221f3ba041db1ffe",
+      "lines": 9
+    }
+  }
+}

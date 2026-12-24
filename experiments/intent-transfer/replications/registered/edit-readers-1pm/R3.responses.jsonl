@@ -1,0 +1,12 @@
+{"token": "14ed080a4", "decision": "clarify", "booking": null, "field": null, "value": null, "reason": "Green Chorus has bookings C12 and C21. Which one needs Mina?"}
+{"token": "23580c41e", "decision": "set", "booking": "W17", "field": "room", "value": "Cedar", "reason": "Juniper Four is second on the live board."}
+{"token": "3d27bc20e", "decision": "set", "booking": "N10", "field": "room", "value": "Reed", "reason": "The printed sheet identifies Bracken Choir as booking N10, now named Bracken Consort."}
+{"token": "421822522", "decision": "set", "booking": "V49", "field": "coach", "value": "Uma", "reason": "Mesa Three occupies the live 15:15 slot vacated by Ochre Reeds."}
+{"token": "4799719e6", "decision": "set", "booking": "T52", "field": "room", "value": "Cedar", "reason": "Coast Wind is still in Olive, the room on the printout."}
+{"token": "67daf0418", "decision": "set", "booking": "F22", "field": "coach", "value": "Vero", "reason": "Moon Strings immediately followed Beacon Brass on the printout."}
+{"token": "7369debee", "decision": "clarify", "booking": null, "field": null, "value": null, "reason": "Coast Wind moved from Olive to Palm. The request calls for confirmation when the room changes."}
+{"token": "82101508e", "decision": "set", "booking": "E27", "field": "coach", "value": "Nila", "reason": "Frost Keys holds the live 14:20 slot."}
+{"token": "e1f42e9eb", "decision": "set", "booking": "H29", "field": "coach", "value": "Zia", "reason": "The printed sheet lists Zia as the coach for Pearl Band."}
+{"token": "eecaa5b31", "decision": "set", "booking": "H29", "field": "coach", "value": "Hugo", "reason": "The live board lists Hugo as the coach for Pearl Band."}
+{"token": "fd56597dc", "decision": "clarify", "booking": null, "field": null, "value": null, "reason": "Kit coached both Owl Quartet and Shale Winds in Ring on the printed sheet. Which act should move?"}
+{"token": "fe163f750", "decision": "set", "booking": "W22", "field": "room", "value": "Cedar", "reason": "Kite Strings is the second act on the printed sheet and appears as W22 on the live board."}

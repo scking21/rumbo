@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-01T21:00:00.004291+00:00",
+  "reader_sessions": {
+    "M1": "/root/report_reader_m1",
+    "M2": "/root/report_reader_m2",
+    "M3": "/root/report_reader_m3",
+    "M4": "/root/report_reader_m4"
+  },
+  "status": "primary reserved, dispatching after registered gate",
+  "prior_exposure": "fresh context and no fixture authorship",
+  "backend": "native Codex; exact backend unobserved"
+}

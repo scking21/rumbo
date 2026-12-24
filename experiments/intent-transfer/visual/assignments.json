@@ -1,0 +1,380 @@
+[
+  {
+    "reader": "V01",
+    "position": 1,
+    "token": "AE3A5D",
+    "case": "linden",
+    "arm": "proof"
+  },
+  {
+    "reader": "V01",
+    "position": 2,
+    "token": "8FD7B6",
+    "case": "aspen",
+    "arm": "description"
+  },
+  {
+    "reader": "V01",
+    "position": 3,
+    "token": "BCA573",
+    "case": "reed",
+    "arm": "layout"
+  },
+  {
+    "reader": "V01",
+    "position": 4,
+    "token": "A07BA4",
+    "case": "opal",
+    "arm": "description"
+  },
+  {
+    "reader": "V01",
+    "position": 5,
+    "token": "5DB047",
+    "case": "mica",
+    "arm": "proof"
+  },
+  {
+    "reader": "V01",
+    "position": 6,
+    "token": "31FA23",
+    "case": "cedar",
+    "arm": "layout"
+  },
+  {
+    "reader": "V02",
+    "position": 1,
+    "token": "2298E4",
+    "case": "mica",
+    "arm": "description"
+  },
+  {
+    "reader": "V02",
+    "position": 2,
+    "token": "959549",
+    "case": "opal",
+    "arm": "layout"
+  },
+  {
+    "reader": "V02",
+    "position": 3,
+    "token": "B81F1A",
+    "case": "linden",
+    "arm": "description"
+  },
+  {
+    "reader": "V02",
+    "position": 4,
+    "token": "B2B5BE",
+    "case": "cedar",
+    "arm": "proof"
+  },
+  {
+    "reader": "V02",
+    "position": 5,
+    "token": "AECAC4",
+    "case": "aspen",
+    "arm": "layout"
+  },
+  {
+    "reader": "V02",
+    "position": 6,
+    "token": "2B6C06",
+    "case": "reed",
+    "arm": "proof"
+  },
+  {
+    "reader": "V03",
+    "position": 1,
+    "token": "A0FF87",
+    "case": "aspen",
+    "arm": "proof"
+  },
+  {
+    "reader": "V03",
+    "position": 2,
+    "token": "C37901",
+    "case": "cedar",
+    "arm": "description"
+  },
+  {
+    "reader": "V03",
+    "position": 3,
+    "token": "3AEB86",
+    "case": "mica",
+    "arm": "layout"
+  },
+  {
+    "reader": "V03",
+    "position": 4,
+    "token": "EDA0D8",
+    "case": "opal",
+    "arm": "proof"
+  },
+  {
+    "reader": "V03",
+    "position": 5,
+    "token": "DD0D32",
+    "case": "linden",
+    "arm": "layout"
+  },
+  {
+    "reader": "V03",
+    "position": 6,
+    "token": "767E63",
+    "case": "reed",
+    "arm": "description"
+  },
+  {
+    "reader": "V04",
+    "position": 1,
+    "token": "A8AF39",
+    "case": "aspen",
+    "arm": "layout"
+  },
+  {
+    "reader": "V04",
+    "position": 2,
+    "token": "31F8C9",
+    "case": "opal",
+    "arm": "layout"
+  },
+  {
+    "reader": "V04",
+    "position": 3,
+    "token": "E39C42",
+    "case": "reed",
+    "arm": "description"
+  },
+  {
+    "reader": "V04",
+    "position": 4,
+    "token": "4CA019",
+    "case": "cedar",
+    "arm": "description"
+  },
+  {
+    "reader": "V04",
+    "position": 5,
+    "token": "67F74B",
+    "case": "mica",
+    "arm": "proof"
+  },
+  {
+    "reader": "V04",
+    "position": 6,
+    "token": "52837B",
+    "case": "linden",
+    "arm": "proof"
+  },
+  {
+    "reader": "V05",
+    "position": 1,
+    "token": "E009AF",
+    "case": "aspen",
+    "arm": "proof"
+  },
+  {
+    "reader": "V05",
+    "position": 2,
+    "token": "53B0B2",
+    "case": "opal",
+    "arm": "proof"
+  },
+  {
+    "reader": "V05",
+    "position": 3,
+    "token": "0F779C",
+    "case": "reed",
+    "arm": "layout"
+  },
+  {
+    "reader": "V05",
+    "position": 4,
+    "token": "0279D3",
+    "case": "linden",
+    "arm": "description"
+  },
+  {
+    "reader": "V05",
+    "position": 5,
+    "token": "E69E2E",
+    "case": "mica",
+    "arm": "description"
+  },
+  {
+    "reader": "V05",
+    "position": 6,
+    "token": "B5776E",
+    "case": "cedar",
+    "arm": "layout"
+  },
+  {
+    "reader": "V06",
+    "position": 1,
+    "token": "D0EAAD",
+    "case": "cedar",
+    "arm": "proof"
+  },
+  {
+    "reader": "V06",
+    "position": 2,
+    "token": "DBAAE3",
+    "case": "linden",
+    "arm": "layout"
+  },
+  {
+    "reader": "V06",
+    "position": 3,
+    "token": "F58C1A",
+    "case": "aspen",
+    "arm": "description"
+  },
+  {
+    "reader": "V06",
+    "position": 4,
+    "token": "3FDBCD",
+    "case": "opal",
+    "arm": "description"
+  },
+  {
+    "reader": "V06",
+    "position": 5,
+    "token": "CFCAF1",
+    "case": "mica",
+    "arm": "layout"
+  },
+  {
+    "reader": "V06",
+    "position": 6,
+    "token": "F791F5",
+    "case": "reed",
+    "arm": "proof"
+  },
+  {
+    "reader": "V07",
+    "position": 1,
+    "token": "A00AC7",
+    "case": "mica",
+    "arm": "description"
+  },
+  {
+    "reader": "V07",
+    "position": 2,
+    "token": "BADF12",
+    "case": "reed",
+    "arm": "proof"
+  },
+  {
+    "reader": "V07",
+    "position": 3,
+    "token": "5EAC5E",
+    "case": "opal",
+    "arm": "layout"
+  },
+  {
+    "reader": "V07",
+    "position": 4,
+    "token": "F03073",
+    "case": "aspen",
+    "arm": "layout"
+  },
+  {
+    "reader": "V07",
+    "position": 5,
+    "token": "77681A",
+    "case": "linden",
+    "arm": "description"
+  },
+  {
+    "reader": "V07",
+    "position": 6,
+    "token": "EDF388",
+    "case": "cedar",
+    "arm": "proof"
+  },
+  {
+    "reader": "V08",
+    "position": 1,
+    "token": "6C15FF",
+    "case": "linden",
+    "arm": "proof"
+  },
+  {
+    "reader": "V08",
+    "position": 2,
+    "token": "655595",
+    "case": "mica",
+    "arm": "proof"
+  },
+  {
+    "reader": "V08",
+    "position": 3,
+    "token": "513756",
+    "case": "opal",
+    "arm": "description"
+  },
+  {
+    "reader": "V08",
+    "position": 4,
+    "token": "242C4B",
+    "case": "cedar",
+    "arm": "layout"
+  },
+  {
+    "reader": "V08",
+    "position": 5,
+    "token": "3A1DB8",
+    "case": "reed",
+    "arm": "layout"
+  },
+  {
+    "reader": "V08",
+    "position": 6,
+    "token": "419C1B",
+    "case": "aspen",
+    "arm": "description"
+  },
+  {
+    "reader": "V09",
+    "position": 1,
+    "token": "D00E20",
+    "case": "cedar",
+    "arm": "description"
+  },
+  {
+    "reader": "V09",
+    "position": 2,
+    "token": "97CAB5",
+    "case": "reed",
+    "arm": "description"
+  },
+  {
+    "reader": "V09",
+    "position": 3,
+    "token": "F529CF",
+    "case": "aspen",
+    "arm": "proof"
+  },
+  {
+    "reader": "V09",
+    "position": 4,
+    "token": "1DCC92",
+    "case": "linden",
+    "arm": "layout"
+  },
+  {
+    "reader": "V09",
+    "position": 5,
+    "token": "F255DD",
+    "case": "mica",
+    "arm": "layout"
+  },
+  {
+    "reader": "V09",
+    "position": 6,
+    "token": "35C0B6",
+    "case": "opal",
+    "arm": "proof"
+  }
+]

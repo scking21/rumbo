@@ -1,0 +1,37 @@
+[
+  {
+    "slug":"linden","title":"Jacket proofs","instruction":"Please change the one I marked to matte stock.","columns":3,
+    "entries":[["GL","Harbor / dusk"],["NS","Harbor / dawn"],["PU","Harbor / fog"],["KT","Pier / dusk"],["MX","Pier / dawn"],["JF","Pier / fog"]],
+    "mark":"A magenta arrow crosses the first horizontal gutter. Its tip lands just inside the left edge of the bottom middle card.",
+    "line":[[112,140],[189,152],[279,229]],"target":"MX","type":"unique"
+  },
+  {
+    "slug":"reed","title":"Gate schedules","instruction":"Give the item I marked a later review date.","columns":2,
+    "entries":[["YR","Inbound / 08"],["HC","Outbound / 08"],["QS","Inbound / 09"],["JP","Outbound / 09"],["FR","Inbound / 10"],["BK","Outbound / 10"]],
+    "mark":"A magenta arrow enters from the left margin. Its tip is inside the left column, just above the lower edge of the middle row.",
+    "line":[[10,286],[48,278],[116,263]],"target":"QS","type":"unique"
+  },
+  {
+    "slug":"mica","title":"Mixer strips","instruction":"Mute the strip I marked.","columns":4,
+    "entries":[["NV","Voice A / dry"],["KD","Voice B / dry"],["TZ","Voice A / wet"],["PB","Voice B / wet"]],
+    "mark":"A magenta arrow starts below the strip on the far left and runs across the bottom margin. Its arrowhead points upward into the lower part of the strip at the far right.",
+    "line":[[90,248],[555,248],[664,171]],"target":"PB","type":"unique"
+  },
+  {
+    "slug":"aspen","title":"Print samples","instruction":"Use the sample I marked for the print run.","columns":3,
+    "entries":[["JF","Stone / rough"],["LV","Moss / rough"],["RW","Slate / rough"],["SH","Stone / fine"],["YP","Moss / fine"],["DW","Slate / fine"]],
+    "mark":"A magenta arrow starts inside the lower right card and points upward across the horizontal gutter. Its tip lands inside the upper right card, just above its lower edge.",
+    "line":[[697,237],[667,202],[642,174]],"target":"RW","type":"unique"
+  },
+  {
+    "slug":"cedar","title":"Session badges","instruction":"Give the badge I marked a white border.","columns":3,
+    "entries":[["ZK","Hall / early"],["XA","Stage / early"],["LM","Tent / early"],["VD","Hall / late"],["NC","Stage / late"],["PJ","Tent / late"]],
+    "mark":"A magenta arrow points upward. Its tip is centered in the narrow vertical gutter between the bottom middle and bottom right cards, touching neither.",
+    "line":[[500,306],[500,272],[500,236]],"target":null,"type":"between"
+  },
+  {
+    "slug":"opal","title":"Dispatch labels","instruction":"Set the label I marked to overnight delivery.","columns":2,
+    "entries":[["RS","Dock 2 / local"],["KU","Dock 2 / transfer"],["GP","Dock 3 / local"],["VX","Dock 3 / transfer"]],
+    "mark":"The entire proof has no markup visible.","line":[],"target":null,"type":"absent"
+  }
+]

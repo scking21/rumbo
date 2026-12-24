@@ -1,0 +1,58 @@
+{
+  "alphabetically_ordered_labels": 44173,
+  "component_intersections": {
+    "dev/test": 0,
+    "train/dev": 0,
+    "train/test": 0
+  },
+  "dev_removed_for_reserved_pairs_after_dedup": 388,
+  "dev_removed_for_test_component_overlap": 7,
+  "eligible_training_singletons": 8277,
+  "held_pairs": [
+    [
+      "AddToPlaylist",
+      "PlayMusic"
+    ],
+    [
+      "GetWeather",
+      "SearchScreeningEvent"
+    ],
+    [
+      "BookRestaurant",
+      "RateBook"
+    ]
+  ],
+  "model_split_rows": {
+    "dev": 1803,
+    "test": 2199,
+    "train": 8245
+  },
+  "official_counts": {
+    "dev": 2198,
+    "test": 2199,
+    "train": 39776
+  },
+  "official_test_multiplicity": {
+    "1": 450,
+    "2": 1249,
+    "3": 500
+  },
+  "original_atomic_unique_texts": 14213,
+  "revision": "6a4b26bef10abd626ef37f5c2bc16e18ca31762f",
+  "rows_uniquely_reconstructed": 44173,
+  "source_sha256": {
+    "dev": "cadd26a93d5c19dde8e35aca9d37c68a343f628ffbe0515a8e6a47f34bc6c7a9",
+    "snips-dev": "6010bd24e8862302652ae06d81eadbf77463fb9f6f5272cf4b91e3151ddff6f1",
+    "snips-test": "e19490e45c062755db59cb09fbe161755c346bd5152aec8961b52f6762f8afa3",
+    "snips-train": "1ed0740a72ac9912190060b65d2c494eab54fd233fefef90ed2f3dd16d2b02fa",
+    "test": "dcc6eaff01d939ac749745b0b49066e675159e571ebe7296d70a615d89d7ea0f",
+    "train": "bd05f8c6013a5df853f821124acafd0cf5eda272ddbb904ed075111efe51a4bc"
+  },
+  "test_rows_with_reserved_pair": 400,
+  "training_removed_for_component_overlap": 32,
+  "unique_component_text_per_model_split": {
+    "dev": 691,
+    "test": 698,
+    "train": 8245
+  }
+}

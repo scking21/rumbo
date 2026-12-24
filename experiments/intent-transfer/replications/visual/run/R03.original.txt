@@ -1,0 +1,6 @@
+{"token":"EFE45216","answer":"S5V","reason":"The arrow tip at (497,380) falls inside the S5V tray rectangle.","viewed":[]}
+{"token":"C56917B0","answer":"ASK","reason":"The list gives six recordings without a mark identifying one.","viewed":[]}
+{"token":"D6A94512","answer":"R5J","reason":"The orange oval encloses only the full R5J code on the Wove stock row.","viewed":["208e90f27023.png"]}
+{"token":"7C032E41","answer":"ASK","reason":"The orange oval encloses both complete codes C8J and F6A.","viewed":["96c2ca446ea3.png"]}
+{"token":"209835AD","answer":"ASK","reason":"The list gives four channels without a mark identifying one.","viewed":[]}
+{"token":"8FA3CF37","answer":"ASK","reason":"The page contains no orange review ink to select a meter.","viewed":[]}

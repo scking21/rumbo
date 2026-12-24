@@ -1,0 +1,47 @@
+[
+  {
+    "reader": "V01",
+    "attestation": "I viewed both PNGs, linden.png and mica.png, with tools.view_image and inspected the rendered pixels.",
+    "sha256": "1c623e6462af2f0a73c9977ca84400293fdac816cf235d18a553c3e9ec0b3aa1"
+  },
+  {
+    "reader": "V02",
+    "attestation": "I viewed both PNGs using tools.view_image.",
+    "sha256": "a00ee989d45019789a1675de9fc7f2f94c8fa23bc48c946f4e16bad7ad90ed14"
+  },
+  {
+    "reader": "V03",
+    "attestation": "Viewed aspen.png and opal.png with tools.view_image and inspected both rendered PNGs.",
+    "sha256": "df31604f9642318215709c211d802586be07bafbd932692c922cf7bd6c1b014b"
+  },
+  {
+    "reader": "V04",
+    "attestation": "I viewed both named PNGs using tools.view_image.",
+    "sha256": "2ce41cb1c580131868935f78881597dfceb53f98ea757d44097285542f5736a2"
+  },
+  {
+    "reader": "V05",
+    "attestation": "I viewed the rendered pixels of both aspen.png and opal.png.",
+    "sha256": "ec22cf40dcbb4c39335b17564140c51e89f7373254861757c7debed1209360be"
+  },
+  {
+    "reader": "V06",
+    "attestation": "I viewed both rendered PNGs with tools.view_image.",
+    "sha256": "277dcee4a241411d041279531ea526708c03c671c4cffff187ffd886fe1ba7c5"
+  },
+  {
+    "reader": "V07",
+    "attestation": "Viewed both PNGs with tools.view_image.",
+    "sha256": "58b69e69e75c1d485b7e1bb76d60a4f17b85651557392fe5a164d435df4a9aac"
+  },
+  {
+    "reader": "V08",
+    "attestation": "Viewed both actual PNGs (linden and mica).",
+    "sha256": "73c3097c036de06cbbdf8c1cf9a74b1c0ba216760247c0b61ef7c1cfb105a8e3"
+  },
+  {
+    "reader": "V09",
+    "attestation": "Viewed both aspen.png and opal.png with tools.view_image.",
+    "sha256": "9970a4d00e0cb416532e0c0fce38abbe939f69442d0b123c5bd4c02e9878d75b"
+  }
+]

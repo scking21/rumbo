@@ -1,0 +1,7 @@
+split	id	family	request	metric	cohort	week	first	north	south
+blind	m1	users	Per signup, how many orders did A place over the full four weeks? Keep people who ordered nothing in the denominator.	orders_roster	A	all	A	5/3	7/5
+blind	m2	shares	Looking only at people who bought something, give each B buyer equal weight. What is the average of their personal fulfillment percentages across the full period?	share_macro	B	all	A	125/2	400/9
+blind	m3	weeks	For a typical week at this site, give me the median number of orders over all four weeks. Empty weeks count.	weeks_median_all	all	all	A	9/2	5/2
+blind	m4	lift	By how many percentage points did B exceed A on fulfillment, giving fast and slow tiers equal weight in each cohort?	lift_equal_points	all	all	B	-75/4	55/3
+blind	m5	shares	What fraction of actual orders placed during week four was fulfilled?	share_orders	all	4	A	NA	NA
+blind	m6	unspecified	Which cohort did better?	ASK:measure	all	all	A	-	-

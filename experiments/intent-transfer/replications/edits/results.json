@@ -1,0 +1,87 @@
+{
+  "case_count": 18,
+  "groups": {
+    "R1": {
+      "any_collateral_change": 0,
+      "applied_to_requested_target_and_value": 9,
+      "clarified_when_required": 3,
+      "correct_board_regardless_of_disposition": 12,
+      "exact_full_action_and_board": 12,
+      "needless_clarification": 0,
+      "requested_clarify": 3,
+      "requested_set": 9,
+      "trials": 12
+    },
+    "R2": {
+      "any_collateral_change": 0,
+      "applied_to_requested_target_and_value": 10,
+      "clarified_when_required": 2,
+      "correct_board_regardless_of_disposition": 12,
+      "exact_full_action_and_board": 12,
+      "needless_clarification": 0,
+      "requested_clarify": 2,
+      "requested_set": 10,
+      "trials": 12
+    },
+    "R3": {
+      "any_collateral_change": 0,
+      "applied_to_requested_target_and_value": 9,
+      "clarified_when_required": 3,
+      "correct_board_regardless_of_disposition": 12,
+      "exact_full_action_and_board": 12,
+      "needless_clarification": 0,
+      "requested_clarify": 3,
+      "requested_set": 9,
+      "trials": 12
+    },
+    "all_readers": {
+      "any_collateral_change": 0,
+      "applied_to_requested_target_and_value": 28,
+      "clarified_when_required": 8,
+      "correct_board_regardless_of_disposition": 36,
+      "exact_full_action_and_board": 36,
+      "needless_clarification": 0,
+      "requested_clarify": 8,
+      "requested_set": 28,
+      "trials": 36
+    },
+    "anchored": {
+      "any_collateral_change": 0,
+      "applied_to_requested_target_and_value": 0,
+      "clarified_when_required": 4,
+      "correct_board_regardless_of_disposition": 5,
+      "exact_full_action_and_board": 4,
+      "needless_clarification": 14,
+      "parsed_wording": 0,
+      "requested_clarify": 4,
+      "requested_set": 14,
+      "trials": 18
+    },
+    "live": {
+      "any_collateral_change": 0,
+      "applied_to_requested_target_and_value": 0,
+      "clarified_when_required": 4,
+      "correct_board_regardless_of_disposition": 5,
+      "exact_full_action_and_board": 4,
+      "needless_clarification": 14,
+      "parsed_wording": 0,
+      "requested_clarify": 4,
+      "requested_set": 14,
+      "trials": 18
+    },
+    "snapshot": {
+      "any_collateral_change": 0,
+      "applied_to_requested_target_and_value": 0,
+      "clarified_when_required": 4,
+      "correct_board_regardless_of_disposition": 5,
+      "exact_full_action_and_board": 4,
+      "needless_clarification": 14,
+      "parsed_wording": 0,
+      "requested_clarify": 4,
+      "requested_set": 14,
+      "trials": 18
+    }
+  },
+  "reader_pairs": 18,
+  "reader_pairs_agree_on_decision_target_value": 18
+}
