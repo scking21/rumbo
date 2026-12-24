@@ -1692,6 +1692,31 @@ class RecordTest(unittest.TestCase):
                 with open(self.record_path, encoding="utf-8") as handle:
                     self.assertEqual(json.load(handle), doc)
 
+    def test_a_decision_is_not_its_own_later_correction(self):
+        # Live run 2026-12-23: the user's "Drop ..." message was recorded as the decision,
+        # and the gate then reported that same message as a later correction of it.
+        said = ("Drop the range hood upgrade and keep the old one. And switch to the stock "
+                "cabinets after all, if the cabinet shop will take them back.")
+        cases = [
+            (("Plan the kitchen", said), "Drop the range hood upgrade and keep the old one.", False),
+            (("Plan the kitchen", said), said, False),
+            (("Plan the kitchen", "Add the range hood upgrade.", "Drop the range hood upgrade."),
+             "Add the range hood upgrade.", True),
+        ]
+        for turns, quote, expect in cases:
+            with self.subTest(quote=quote, turns=turns), tempfile.TemporaryDirectory() as folder:
+                env = dict(os.environ, RUMBO_STATE_DIR=os.path.join(folder, "state"))
+                doc = {"version": 1, "objective": {"text": "Plan the kitchen", "quote": "Plan the kitchen"},
+                       "items": [{"id": "I1", "text": "Range hood upgrade", "quote": quote,
+                                  "status": "commitment"}], "checks": []}
+                self._write(doc)
+                current = os.path.join(folder, "session.jsonl")
+                with open(current, "w", encoding="utf-8") as handle:
+                    for turn in turns:
+                        handle.write(json.dumps({"type": "user", "message": {"content": turn}}) + "\n")
+                result = self._gate({"session_id": folder, "transcript_path": current}, env)
+                self.assertEqual(bool(result and "items[0].quote: LATER_CORRECTION" in result["reason"]), expect)
+
     def test_a_recorded_replacement_resolves_a_same_session_retraction(self):
         with tempfile.TemporaryDirectory() as folder:
             env = dict(os.environ, RUMBO_STATE_DIR=os.path.join(folder, 'state'))

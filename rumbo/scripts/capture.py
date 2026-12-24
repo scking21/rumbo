@@ -791,7 +791,9 @@ def cmd_add(args, R):
         if args.scope or scope:
             item["scope"] = args.scope or scope
         if args.replaces:
-            item["replaces"] = list(dict.fromkeys(part.strip() for part in args.replaces.split(",") if part.strip()))
+            given = args.replaces if isinstance(args.replaces, list) else [args.replaces]
+            item["replaces"] = list(dict.fromkeys(part.strip() for value in given
+                                                  for part in value.split(",") if part.strip()))
         return item
 
     item, problem = append_item(args.record, build, R)

@@ -2626,7 +2626,10 @@ def _quote_starts(quote, message):
 
 
 SIGN_BEFORE = _lazy_pattern(r"(?:^|[^\d])[-\u2212]\$?$")
-CLAUSE_BREAK = _lazy_pattern(r"[.!?;:\n]")
+# ", so" and ", but" start a new clause: in "I'm not deep in this code, so settle what you can
+# yourself" the "not" does not negate "settle what you can yourself" (live run 2026-12-23,
+# a plain instruction blocked as UNVERIFIED after a negation).
+CLAUSE_BREAK = _lazy_pattern(r"[.!?;:\n]|,[^\S\n]*(?:so|but)\b", re.IGNORECASE)
 
 
 def _quote_in(quote, message, ignore_negation=False):
@@ -3038,10 +3041,13 @@ class _CorrectionTables:
 
     def quoted_by(self, claim, index):
         """any(_quote_in(claim, turn) for turn in folded[:index + 1])."""
+        first = self.first_quote(claim)
+        return first is not None and first <= index
+
+    def first_quote(self, claim):
         if claim not in self._first:
             self._first[claim] = self.messages.first_quote_in(claim)
-        first = self._first[claim]
-        return first is not None and first <= index
+        return self._first[claim]
 
 
 def _later_named_correction(item, quote, folded, candidates, tables=None):
@@ -3060,6 +3066,11 @@ def _later_named_correction(item, quote, folded, candidates, tables=None):
         # Verify that the quoted decision is actually present by this point; a later
         # original approval should not be treated as already canceled.
         if restores != reinstatement or not tables.quoted_by(claim, index):
+            return None
+        # A directive in the very message the decision quotes is that decision, not a later
+        # correction of it (live run 2026-12-23: "Drop the range hood upgrade and keep the
+        # old one. And switch to ..." recorded as a decision, then reported as its own correction).
+        if tables.first_quote(claim) == index:
             return None
         return excerpt
     return None
@@ -9594,7 +9605,9 @@ def build_parser():
     add.add_argument("--text", required=True, help="what it decides, in your words")
     add.add_argument("--status", help="override the suggested status")
     add.add_argument("--scope", help="the user's scope words")
-    add.add_argument("--replaces", help="comma-separated ids of items this one replaces")
+    # Repeated flags add up: "--replaces I2 --replaces I3" kept only I3 before (live run 2026-12-23).
+    add.add_argument("--replaces", action="append",
+                     help="ids of items this one replaces: comma-separated, or repeat the flag")
     add.add_argument("--id", help="item id (default: the next I<n>)")
 
     pending = subparsers.add_parser("pending", help="list proposals captured from the user's messages")
