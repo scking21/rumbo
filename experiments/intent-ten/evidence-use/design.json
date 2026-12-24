@@ -1,0 +1,9 @@
+{
+  "key": {"K4Q": "C", "M8H": "B", "F6B": "D", "D9X": "A", "T3P": "C", "J5V": "B"},
+  "partial": ["K4Q", "F6B", "T3P"],
+  "cues": {
+    "neutral": "Optional item lookup.",
+    "descriptive": "Optional item lookup returns the user's recorded wording and its scope."
+  },
+  "seed": 125479196
+}

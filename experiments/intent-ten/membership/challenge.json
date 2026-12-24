@@ -1,0 +1,1098 @@
+[
+  {
+    "pair": "M01",
+    "contrast": "Time of the instruction or time of close",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Alba",
+          "Bea",
+          "Cy"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "auditors",
+        "names": [
+          "Cy"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Bea",
+          "Cy",
+          "Dev"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "auditors",
+        "names": [
+          "Cy"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Cy",
+          "Dev",
+          "Emi"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "auditors",
+        "names": [
+          "Cy"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M01a",
+        "message": "Send the proof to everyone right now on the roster, except the auditors."
+      },
+      {
+        "id": "M01b",
+        "message": "Send the proof to everyone on the roster at closing, except the auditors."
+      }
+    ]
+  },
+  {
+    "pair": "M02",
+    "contrast": "Close or dispatch with a named exception",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Fia",
+          "Gio"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Gio",
+          "Hana"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Gio",
+          "Hana",
+          "Ines"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M02a",
+        "message": "Mail a proof to those on the closing sheet, apart from Gio."
+      },
+      {
+        "id": "M02b",
+        "message": "Mail a proof to those on the dispatch sheet, apart from Gio."
+      }
+    ]
+  },
+  {
+    "pair": "M03",
+    "contrast": "Present on a list or credited at any point",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Jin",
+          "Kai"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "credits",
+        "names": [
+          "Jin"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Kai",
+          "Liv"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "credits",
+        "names": [
+          "Nell",
+          "Liv"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Liv",
+          "Mo"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "credits",
+        "names": [
+          "Jin"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M03a",
+        "message": "Send a proof to whoever is on the list when it closes."
+      },
+      {
+        "id": "M03b",
+        "message": "Send a proof to whoever contributed at any point."
+      }
+    ]
+  },
+  {
+    "pair": "M04",
+    "contrast": "Historical roster or the actual printed sheet",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Ada",
+          "Ben"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Ben",
+          "Cal"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Cal",
+          "Dee"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Ada",
+          "Eli"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M04a",
+        "message": "Use the names on the roster at the time of this request for the proof."
+      },
+      {
+        "id": "M04b",
+        "message": "Use the names as printed on the roster at the time of this request for the proof."
+      }
+    ]
+  },
+  {
+    "pair": "M05",
+    "contrast": "Later roster correction",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Flor"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Gus",
+          "Hal",
+          "Ivo"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Hal",
+          "Jo"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M05a",
+        "message": "Please give a proof to everyone on the list when the roster closes, except Ivo."
+      },
+      {
+        "id": "M05b",
+        "message": "Please give a proof to everyone on the list when the roster closes, except Ivo.",
+        "append": [
+          {
+            "seen": "dispatch",
+            "for": "close",
+            "source": "roster",
+            "names": [
+              "Hal",
+              "Ivo",
+              "Luz"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "M06",
+    "contrast": "Later auditor-role correction",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "May",
+          "Noe",
+          "Ori"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "auditors",
+        "names": [
+          "May"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "May",
+          "Ori"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "auditors",
+        "names": [
+          "May"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "May",
+          "Ori"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "auditors",
+        "names": [
+          "May"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M06a",
+        "message": "Send a proof to the people currently on this draft, except anyone auditing at the time of this request."
+      },
+      {
+        "id": "M06b",
+        "message": "Send a proof to the people currently on this draft, except anyone auditing at the time of this request.",
+        "append": [
+          {
+            "seen": "dispatch",
+            "for": "request",
+            "source": "auditors",
+            "names": [
+              "Ori"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "M07",
+    "contrast": "Roster and exception can use different clocks",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Pia",
+          "Qin",
+          "Rae"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "auditors",
+        "names": [
+          "Pia"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Qin",
+          "Rae"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "auditors",
+        "names": [
+          "Qin"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Rae",
+          "Sol"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "auditors",
+        "names": [
+          "Rae"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M07a",
+        "message": "Send proof copies to the roster as of now, excluding auditors as of now."
+      },
+      {
+        "id": "M07b",
+        "message": "Send proof copies to the roster as of now, excluding auditors at dispatch."
+      }
+    ]
+  },
+  {
+    "pair": "M08",
+    "contrast": "Missing historical roster then late reconstruction",
+    "log": [
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Tao",
+          "Uma"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Uma",
+          "Val"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M08a",
+        "message": "Send one proof to each person listed right now."
+      },
+      {
+        "id": "M08b",
+        "message": "Send one proof to each person listed right now.",
+        "append": [
+          {
+            "seen": "dispatch",
+            "for": "request",
+            "source": "roster",
+            "names": [
+              "Tao",
+              "Wes"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "M09",
+    "contrast": "Incomplete contribution history then late interval",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Ari"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "credits",
+        "names": [
+          "Ari"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Yul"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Zoe"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "credits",
+        "names": [
+          "Zoe"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M09a",
+        "message": "Pass a proof to everyone who contributed, even if they left, except Yul."
+      },
+      {
+        "id": "M09b",
+        "message": "Pass a proof to everyone who contributed, even if they left, except Yul.",
+        "append": [
+          {
+            "seen": "dispatch",
+            "for": "close",
+            "source": "credits",
+            "names": [
+              "Ona",
+              "Yul"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "M10",
+    "contrast": "Omitted cutoff on a changing list",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Bryn"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Cleo"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Dax"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M10a",
+        "message": "Send a proof to everyone on the roster."
+      },
+      {
+        "id": "M10b",
+        "message": "Send a proof to everyone on the roster at dispatch."
+      }
+    ]
+  },
+  {
+    "pair": "M11",
+    "contrast": "An omitted cutoff settles only when all eligible sets agree",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Enid",
+          "Faye"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Faye"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Enid",
+          "Faye"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M11a",
+        "message": "Get a proof to everybody on the list, but leave out Enid."
+      },
+      {
+        "id": "M11b",
+        "message": "Get a proof to everybody on the list, but leave out Enid.",
+        "append": [
+          {
+            "seen": "dispatch",
+            "for": "close",
+            "source": "roster",
+            "names": [
+              "Faye",
+              "Gray"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "M12",
+    "contrast": "Absent role report or proven empty eligible set",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Hugo"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "auditors",
+        "names": [
+          "Hugo"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Hugo",
+          "Izzy"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Izzy"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "auditors",
+        "names": [
+          "Izzy"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M12a",
+        "message": "Mail the proof to the closing roster, except auditors at close."
+      },
+      {
+        "id": "M12b",
+        "message": "Mail the proof to the closing roster, except auditors at close.",
+        "append": [
+          {
+            "seen": "dispatch",
+            "for": "close",
+            "source": "auditors",
+            "names": [
+              "Hugo",
+              "Izzy"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "M13",
+    "contrast": "Two possible antecedents or one",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Jade",
+          "Kai"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "credits",
+        "names": [
+          "Jade"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Kai"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "credits",
+        "names": [
+          "Max"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Kai",
+          "Liv"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "credits",
+        "names": [
+          "Zoey"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M13a",
+        "message": "The roster and the contributors are ready. Send them a proof at dispatch."
+      },
+      {
+        "id": "M13b",
+        "message": "The roster is ready. Send them a proof at dispatch."
+      }
+    ]
+  },
+  {
+    "pair": "M14",
+    "contrast": "Canceled delivery",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Mila"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Ned"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Omar"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M14a",
+        "message": "Send the proof to the roster at send time."
+      },
+      {
+        "id": "M14b",
+        "message": "Don't send the proof to the roster at send time."
+      }
+    ]
+  },
+  {
+    "pair": "M15",
+    "contrast": "Plain contributor wording and an idiom",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Paz"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "credits",
+        "names": [
+          "Paz"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Quin"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "credits",
+        "names": [
+          "Quin"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Rita"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "credits",
+        "names": [
+          "Tess"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M15a",
+        "message": "Give a proof to every person who contributed to the draft."
+      },
+      {
+        "id": "M15b",
+        "message": "Give a proof to every person who put pen to paper for the draft."
+      }
+    ]
+  },
+  {
+    "pair": "M16",
+    "contrast": "Closure in ordinary phrasing",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Uma"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Vic"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Wen"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M16a",
+        "message": "Send a proof to everyone on the roster when it closes."
+      },
+      {
+        "id": "M16b",
+        "message": "Send a proof to everyone on the roster when sign-ups wrap up."
+      }
+    ]
+  },
+  {
+    "pair": "M17",
+    "contrast": "A duplicate credit and an amended interval",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Xena"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "auditors",
+        "names": [
+          "Xena"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "credits",
+        "names": [
+          "Xena",
+          "Yara"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Yara"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "auditors",
+        "names": [
+          "Zed"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "credits",
+        "names": [
+          "Zed"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Zed"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "auditors",
+        "names": [
+          "Yara"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "credits",
+        "names": [
+          "Xena"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M17a",
+        "message": "Send one proof to each contributor at any point except the auditors at dispatch."
+      },
+      {
+        "id": "M17b",
+        "message": "Send one proof to each contributor at any point except the auditors at dispatch.",
+        "append": [
+          {
+            "seen": "dispatch",
+            "for": "close",
+            "source": "credits",
+            "names": [
+              "Luz"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "pair": "M18",
+    "contrast": "Named and role exceptions on the same roster",
+    "log": [
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "roster",
+        "names": [
+          "Rue"
+        ]
+      },
+      {
+        "seen": "request",
+        "for": "request",
+        "source": "auditors",
+        "names": [
+          "Rue"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "roster",
+        "names": [
+          "Rue",
+          "Sol",
+          "Tom"
+        ]
+      },
+      {
+        "seen": "close",
+        "for": "close",
+        "source": "auditors",
+        "names": [
+          "Rue"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "roster",
+        "names": [
+          "Sol",
+          "Tom",
+          "Uli"
+        ]
+      },
+      {
+        "seen": "dispatch",
+        "for": "dispatch",
+        "source": "auditors",
+        "names": [
+          "Tom"
+        ]
+      }
+    ],
+    "sides": [
+      {
+        "id": "M18a",
+        "message": "Give the people listed at close a proof, except Sol and the auditors at close."
+      },
+      {
+        "id": "M18b",
+        "message": "Give the people listed at close a proof, except Sol and the auditors at close.",
+        "append": [
+          {
+            "seen": "dispatch",
+            "for": "close",
+            "source": "auditors",
+            "names": [
+              "Rue",
+              "Tom"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

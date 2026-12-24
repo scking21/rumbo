@@ -1,0 +1,12 @@
+{
+  "selection": "Take the first six different scenario families in the shuffled visible card file, using the first message encountered in each. No selection by predictions or correctness.",
+  "reader": "Study coordinator, a separate agent who knew the general role rubric and development-domain description, but had not seen predictions, reference labels or other messages in these pairs.",
+  "answers": {
+    "d222c1b11": ["user", "user", "none"],
+    "5e8dfcbdf": ["user", "assistant", "user"],
+    "cd13c4ea2": ["assistant", "user", "unknown"],
+    "7efd19904": ["assistant", "user", "unknown"],
+    "1df939a02": ["Nia", "assistant", "unknown"],
+    "0546eb634": ["assistant", "user", "unknown"]
+  }
+}

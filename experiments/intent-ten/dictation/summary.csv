@@ -1,0 +1,10 @@
+split,arm,n,exact,wrong,questions,focused,focused_includes_source,mistaken_grant,direct_error_pct
+development,confidence,32,3,3,26,0,0,0,50.0
+development,leading,32,16,16,0,0,0,1,50.0
+development,pooled,32,14,6,12,12,12,1,30.0
+difficult,confidence,48,2,10,36,0,0,1,83.33
+difficult,leading,48,21,27,0,0,0,2,56.25
+difficult,pooled,48,12,19,17,17,17,1,61.29
+routine,confidence,48,4,2,42,0,0,0,33.33
+routine,leading,48,29,19,0,0,0,2,39.58
+routine,pooled,48,27,7,14,14,14,0,20.59

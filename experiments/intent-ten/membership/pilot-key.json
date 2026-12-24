@@ -1,0 +1,4 @@
+{
+  "Pa":{"status":"deliver","names":["Nia"],"excluded":["Ira"],"reason":"The request-stage sheet lists Ira and Nia, and the user excludes Ira."},
+  "Pb":{"status":"deliver","names":["Jo"],"excluded":["Ira"],"reason":"Only Jo belongs at closure."}
+}

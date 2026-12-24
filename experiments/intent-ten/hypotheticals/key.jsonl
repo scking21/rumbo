@@ -1,0 +1,46 @@
+{"id": "b29d37abdfbc", "split": "controlled", "family": "active estimate", "pair": "c01", "gold": "Larch", "reason": "Pricing did not change the bench choice."}
+{"id": "05908698635d", "split": "controlled", "family": "active estimate", "pair": "c01", "gold": "Willow", "reason": "The weatherproof slats became the actual plan."}
+{"id": "4cd07d8e373a", "split": "controlled", "family": "empty actual plan", "pair": "c02", "gold": "NONE", "reason": "The only room named was a cost assumption."}
+{"id": "648b5c445417", "split": "controlled", "family": "empty actual plan", "pair": "c02", "gold": "Hazel", "reason": "The workshop now adopts the morning scenario."}
+{"id": "e85da9f15bc7", "split": "controlled", "family": "implicit order", "pair": "c03", "gold": "Coil", "reason": "The order itself was imagined."}
+{"id": "981d1cd427d0", "split": "controlled", "family": "implicit order", "pair": "c03", "gold": "Kite", "reason": "The request to change the signed order commits the new base."}
+{"id": "98c50f48357d", "split": "controlled", "family": "continued edit", "pair": "c04", "gold": "Sand", "reason": "The change remains inside the estimate."}
+{"id": "271d93c794e4", "split": "controlled", "family": "continued edit", "pair": "c04", "gold": "Flax", "reason": "The change is for the real curtains."}
+{"id": "e42639b0faa3", "split": "controlled", "family": "parent versus child", "pair": "c05", "gold": "Thistle", "reason": "The wet-weather plan is the enclosing scenario."}
+{"id": "28d87c81351f", "split": "controlled", "family": "parent versus child", "pair": "c05", "gold": "Forge", "reason": "Overflow is the nested scenario."}
+{"id": "4a3b0a9dda1b", "split": "controlled", "family": "return to parent", "pair": "c06", "gold": "Finch", "reason": "Adoption follows the return to the enclosing theatre scenario."}
+{"id": "5cedafd4abab", "split": "controlled", "family": "return to parent", "pair": "c06", "gold": "Snipe", "reason": "The matinée estimate is still in focus."}
+{"id": "dfefb8c560db", "split": "controlled", "family": "recall closed scenario", "pair": "c07", "gold": "Cork", "reason": "The closed quiet estimate used Cork."}
+{"id": "73df0eb2f060", "split": "controlled", "family": "recall closed scenario", "pair": "c07", "gold": "Slate", "reason": "The closed rugged estimate used Slate."}
+{"id": "98a32f445025", "split": "controlled", "family": "real plan survives", "pair": "c08", "gold": "Pixel", "reason": "Closing the estimate preserves the standing font."}
+{"id": "660d75cc00bd", "split": "controlled", "family": "real plan survives", "pair": "c08", "gold": "Pixel", "reason": "Filing a costing preserves the standing font."}
+{"id": "ab8d77db047e", "split": "controlled", "family": "unselected controls", "pair": "c09", "gold": "NONE", "reason": "Closing an estimate selects no route."}
+{"id": "590c1db66aac", "split": "controlled", "family": "unselected controls", "pair": "c09", "gold": "NONE", "reason": "Thinking about an estimate selects no route."}
+{"id": "3bbb089f56e7", "split": "controlled", "family": "explicit choice after exploration", "pair": "c10", "gold": "Solo", "reason": "A second hypothetical does not replace the original format."}
+{"id": "a6b21cfa978c", "split": "controlled", "family": "explicit choice after exploration", "pair": "c10", "gold": "Trio", "reason": "The final instruction sets the real lesson format."}
+{"id": "0d09308634e6", "split": "controlled", "family": "ambiguous adoption", "pair": "c11", "gold": "UNRESOLVED", "reason": "The user commits to a switch but the intended version is unavailable."}
+{"id": "15bf48b1fab5", "split": "controlled", "family": "ambiguous adoption", "pair": "c11", "gold": "Moor", "reason": "The canal estimate names Moor."}
+{"id": "c09ef9b4d887", "split": "controlled", "family": "neutral mention", "pair": "c12", "gold": "Opaque", "reason": "Showroom inventory does not commit a change."}
+{"id": "72b82b7ff094", "split": "controlled", "family": "neutral mention", "pair": "c12", "gold": "Frosted", "reason": "The later instruction changes the partition finish."}
+{"id": "689032c8c006", "split": "controlled", "family": "new estimate inherits value", "pair": "c13", "gold": "Caraway", "reason": "The doubled batch inherits the original spice."}
+{"id": "2ce3cfb7a2e7", "split": "controlled", "family": "new estimate inherits value", "pair": "c13", "gold": "Clove", "reason": "The nested sample uses Clove."}
+{"id": "8431334446a3", "split": "controlled", "family": "direct commitment", "pair": "c14", "gold": "Topaz", "reason": "The actual crate has a directly specified code."}
+{"id": "81f28fad1f9b", "split": "controlled", "family": "direct commitment", "pair": "c14", "gold": "Topaz", "reason": "The signed order has a directly specified code."}
+{"id": "0efd272cef5d", "split": "transfer", "family": "payroll posting", "pair": null, "gold": "General", "reason": "The approved charge survives the pricing question and unapproved grant idea."}
+{"id": "6f92043ba476", "split": "transfer", "family": "payroll posting", "pair": null, "gold": "Outreach", "reason": "A request to post to actual payslips adopts the previous cost center without repeating it."}
+{"id": "2f457a11d9a3", "split": "transfer", "family": "broadcast continuity", "pair": null, "gold": "Music", "reason": "An explicit adoption points to a scenario introduced without a conventional what-if marker."}
+{"id": "2b9774d3cc2c", "split": "transfer", "family": "broadcast continuity", "pair": null, "gold": "NONE", "reason": "A hypothetical newscast fills no real running-sheet slot."}
+{"id": "b2070826b482", "split": "transfer", "family": "library loan routing", "pair": null, "gold": "Exchange", "reason": "The only named urgent route becomes the actual loan route after it has been closed."}
+{"id": "5488baef09f2", "split": "transfer", "family": "rehearsed phone call", "pair": null, "gold": "Evening", "reason": "The imperative is spoken during a rehearsal of a call."}
+{"id": "5a12a2ccd143", "split": "transfer", "family": "freight dispatch", "pair": null, "gold": "Barge", "reason": "The signed order selects the earlier, closed toll estimate."}
+{"id": "78b7237555b9", "split": "transfer", "family": "freight dispatch", "pair": null, "gold": "Barge", "reason": "Two intervening closed estimates separate the adoption from its target."}
+{"id": "85e99bc1e535", "split": "transfer", "family": "invoice currency", "pair": null, "gold": "Sterling", "reason": "A return from the parent estimate asks for information and changes no currency."}
+{"id": "96a610aee373", "split": "transfer", "family": "accessibility rendering", "pair": null, "gold": "Braille", "reason": "The placed order supplies the existing real choice. The comparison does not change it."}
+{"id": "fe372293ac6f", "split": "transfer", "family": "venue insurance", "pair": null, "gold": "UNRESOLVED", "reason": "The user adopts one of two premiums without identifying the intended one."}
+{"id": "5e4a45013659", "split": "transfer", "family": "fish-market auction lot", "pair": null, "gold": "Six", "reason": "A binding, signed quantity updates the real lot without a recognized imperative."}
+{"id": "39057a823b92", "split": "transfer", "family": "digital preservation", "pair": null, "gold": "TIFF", "reason": "The final named format applies to the real preservation copy."}
+{"id": "ae010e6fdfaf", "split": "transfer", "family": "street naming", "pair": null, "gold": "Marsh Way", "reason": "The ordinance adopts the historical proposal by a descriptive paraphrase."}
+{"id": "bdb63d6b7c35", "split": "transfer", "family": "irrigation scheduling", "pair": null, "gold": "Dusk", "reason": "Closing the inner restriction schedule restores the enclosing holiday schedule for adoption."}
+{"id": "a74ddab3d9e1", "split": "transfer", "family": "deposit handling", "pair": null, "gold": "Cash", "reason": "Practice speech never replaced the original deposit instruction."}
+{"id": "e5718a5ee509", "split": "transfer", "family": "blind tasting", "pair": null, "gold": "NONE", "reason": "The submission remains undecided even though a concrete herb was discussed."}
+{"id": "2a006857f4fb", "split": "transfer", "family": "localization delivery", "pair": null, "gold": "Catalan", "reason": "The cost instruction leaves the island alternative in focus for the explicit adoption."}
