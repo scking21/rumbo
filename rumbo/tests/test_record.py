@@ -1411,10 +1411,53 @@ class RecordTest(unittest.TestCase):
             env = dict(os.environ, RUMBO_STATE_DIR=state)
             self._approved_last_session(folder, env)
             saved = json.loads(self._ledger_bytes())
-            self.assertEqual(len(saved["quotes"]), 4)  # two fingerprints per quote
+            self.assertEqual(len(saved["quotes"]), 6)  # three fingerprints per quote
             self.assertNotIn("sapphire", json.dumps(saved))  # hashes, not text
             second = self._transcript_file(folder, "session-2.jsonl", "Now draft the invitation.")
             self.assertIsNone(self._gate({"session_id": "s2", "transcript_path": second}, env))
+
+    def test_item_reworded_after_an_earlier_session_is_named_not_called_unsaid(self):
+        # Live run Dec 24 2026: a later session edited an earlier item's text, and the gate said the
+        # user's words were "not found", so the agent asked the user to repeat a price they gave.
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as state:
+            env = dict(os.environ, RUMBO_STATE_DIR=state)
+            record = self._approved_last_session(folder, env)
+            record["items"][0]["text"] = "Sapphire, set in the ring"
+            self._write(record)
+            second = self._transcript_file(folder, "session-2.jsonl", "Now draft the invitation.")
+            reason = self._gate({"session_id": "s2", "transcript_path": second}, env)["reason"]
+            self.assertIn("items[0].quote: UNVERIFIED: REWORDED", reason)
+            self.assertNotIn("quote not found", reason)
+            record["items"][0]["text"] = "Sapphire"
+            self._write(record)
+            self.assertIsNone(self._gate({"session_id": "s2b", "transcript_path": second}, env))
+
+    def test_status_raised_after_an_earlier_session_still_needs_new_words(self):
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as state:
+            env = dict(os.environ, RUMBO_STATE_DIR=state)
+            record = self._approved_last_session(folder, env)
+            record["items"][0]["status"] = "preference"
+            self._write(record)
+            first = self._transcript_file(folder, "session-1b.jsonl", "Pick a gem. Approve the sapphire option")
+            self.assertIsNone(self._gate({"session_id": "s1b", "transcript_path": first}, env))
+            os.remove(self._ledger_path())
+            self.assertIsNone(self._gate({"session_id": "s1c", "transcript_path": first}, env))
+            record["items"][0]["status"] = "commitment"
+            self._write(record)
+            second = self._transcript_file(folder, "session-2.jsonl", "Now draft the invitation.")
+            reason = self._gate({"session_id": "s2", "transcript_path": second}, env)["reason"]
+            self.assertIn("items[0].quote: UNVERIFIED: STATUS_RAISED", reason)
+
+    def test_words_never_said_are_still_unverified(self):
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as state:
+            env = dict(os.environ, RUMBO_STATE_DIR=state)
+            record = self._approved_last_session(folder, env)
+            record["items"].append({"id": "I2", "text": "Ruby", "quote": "Take the ruby", "status": "preference"})
+            self._write(record)
+            second = self._transcript_file(folder, "session-2.jsonl", "Now draft the invitation.")
+            reason = self._gate({"session_id": "s2", "transcript_path": second}, env)["reason"]
+            self.assertIn("items[1].quote: UNVERIFIED: quote not found", reason)
+            self.assertNotIn("REWORDED", reason)
 
     def _ledger_path(self):
         return os.path.join(self.dir, ".rumbo", "verified-quotes.json")
@@ -1577,7 +1620,7 @@ class RecordTest(unittest.TestCase):
             os.rename(self._ledger_path(), self._ledger_path() + ".bad")
             current = self._transcript_file(folder, "session-2.jsonl", "Pick a gem. Approve the sapphire option")
             self.assertIsNone(self._gate({"session_id": "s2", "transcript_path": current}, env))
-            self.assertEqual(len(json.loads(self._ledger_bytes())["quotes"]), 4)
+            self.assertEqual(len(json.loads(self._ledger_bytes())["quotes"]), 6)
 
     @unittest.skipIf(os.geteuid() == 0, "root ignores file modes")
     def test_ledger_that_cannot_be_saved_blocks_and_keeps_the_old_file(self):
@@ -1597,7 +1640,7 @@ class RecordTest(unittest.TestCase):
             self.assertEqual(self._ledger_bytes(), kept)
             os.chmod(dot, 0o700)
             self.assertIsNone(self._gate(hook, env))
-            self.assertEqual(len(json.loads(self._ledger_bytes())["quotes"]), 6)
+            self.assertEqual(len(json.loads(self._ledger_bytes())["quotes"]), 9)
 
     def test_ledger_write_that_fails_part_way_leaves_no_temp_file(self):
         import resource

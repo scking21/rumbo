@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-24 · [0.3.82 · A reworded item is named, not called unsaid; eval cases for memory across sessions](UPDATE-2026-12-24-reworded-and-evals.md)
 - 2026-12-24 · [0.3.81 · Fewer false Stop blocks, found in live sessions](UPDATE-2026-12-24-live-test-fixes.md)
 - 2026-12-23 · [0.3.80 · A faster Stop hook, faster record writes, better plans and forecasts](UPDATE-2026-12-23-performance.md)
 - 2026-12-23 · [0.3.79 · A brief or a pasted record is not the user speaking](UPDATE-2026-12-23-brief-words.md)

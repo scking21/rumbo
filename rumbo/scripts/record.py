@@ -3513,6 +3513,33 @@ def _fingerprints(record, path):
     return digest(full), digest(core)
 
 
+def _words_key(record, path):
+    """Ledger key for the quote's words alone, bound to its item id (or the objective) but not to
+    the item's text, scope or status. It verifies nothing by itself; it lets the gate tell a quote
+    whose item was reworded after an earlier session verified it from words never said at all."""
+    match = re.fullmatch(r"items\[(\d+)\]\.quote", path)
+    source = record["items"][int(match.group(1))] if match else record["objective"]
+    value = {"words": True, "path": "item" if match else "objective", "id": source.get("id"),
+             "quote": _normalize(source.get("quote", ""))}
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _reworded_line(path, item, core_known):
+    """What to say when a quote verified in an earlier session no longer matches its item.
+
+    It keeps the "path: UNVERIFIED" prefix every reader of the gate's reason keys on, and then
+    says why, so an agent does not tell the user their words were never said."""
+    which = "item %s" % item.get("id") if item else "the objective"
+    if core_known:
+        return ("%s: UNVERIFIED: STATUS_RAISED: these words were verified in an earlier session while %s had a "
+                "lower status; raising it to a decision needs the user's words from this session, so keep the "
+                "earlier status or record a new item quoting what they said now. Do not ask them to repeat a "
+                "value they gave" % (path, which))
+    return ("%s: UNVERIFIED: REWORDED: these words were verified in an earlier session, but %s's text or scope "
+            "has changed since; put the earlier text back, or record the change as a new item that replaces it. "
+            "Do not ask the user to confirm a value they already gave" % (path, which))
+
+
 # How the ledger marks a quote that arrived in a capsule and that no hook found in the user's messages.
 REPORTED = "capsule, not heard"
 
@@ -8436,8 +8463,9 @@ def _stop_gate(args, hook_input):
                 item = items[int(match.group(1))] if match else None
                 drops = item is not None and item.get("status") == "rejected" and item.get("id") in dropping
                 in_force = item is not None and (item.get("status") in ("commitment", "authorized") or drops)
+                words = _words_key(record, path)
                 if path not in unverified:
-                    for key in (full, core):
+                    for key in (full, core, words):
                         if not _found_in_messages(ledger.get(key)):
                             ledger[key] = {"session": session_id or "", "seen": datetime.date.today().isoformat()}
                             changed = True
@@ -8448,7 +8476,12 @@ def _stop_gate(args, hook_input):
                                          'later said "%s"; reconcile it before finishing. Do not infer a replacement.' % (path, said))
                     continue
                 if (full if in_force else core) not in ledger:
-                    parts.append(_unverified_line(record, path, messages, folded))
+                    if _found_in_messages(ledger.get(core)):
+                        parts.append(_reworded_line(path, item, True))
+                    elif _found_in_messages(ledger.get(words)):
+                        parts.append(_reworded_line(path, item, False))
+                    else:
+                        parts.append(_unverified_line(record, path, messages, folded))
                     continue
                 # Verified in an earlier session. That shows the words were said, not
                 # that an approval or a decision still stands after this session's messages.
