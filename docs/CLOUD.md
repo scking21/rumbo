@@ -52,6 +52,10 @@ Each record keeps one file, which later saves update. Two sessions that change i
 
 In a live test on 2026-12-24, with a fresh agent per session and the record deleted between sessions as a new computer deletes it, the two chat only eval cases were right in 4 of 4 runs with the keep and 0 of 4 without (Fisher exact, one sided, p = 0.014). Each agent restored the listed record with the printed command. Saving takes 70 to 105 ms when the record changed, beside the Stop gate, and about 2 ms when it did not.
 
+## Keep the installed copy current
+
+A claude.ai account installs the plugin from a zip that its owner uploads, and that copy does not follow this repository. After each push to main whose full check passes, the Verify Rumbo run saves the zip as an artifact named `rumbo-claude-plugin-<version>` (kept 90 days), built by `scripts/package_claude_plugin.py` from the files git tracks under `rumbo/`, with the plugin folder's contents at the top. The same commit gives the same bytes. When a cloud session starts on a computer whose copy is older than the one that saved a kept record, the start hook says so.
+
 ## Without hooks
 
 `finish` reads the reply on stdin and exits 1 while it leaves out a conflict or an assumed value, the check the Stop hook makes. It cannot read the transcript, so it does not verify quotes. Quotes that no hook has verified are listed as `NOT_HEARD` wherever the record goes next. Pasting a capsule into a message, as `carry` printed it, does not verify the quotes inside it, and neither does a message that opens with the app's line `Background (from the session that started this one):`. A brief without that line, or a quote copied out of a capsule by hand, cannot be told from the user's own words. A decision that was only a draft on this computer and was promoted on one without hooks is held here until the user's words confirm it.

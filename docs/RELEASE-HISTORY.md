@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-25 · [0.3.84 · GitHub builds the Claude plugin upload file after each passing check](UPDATE-2026-12-25-upload-file.md)
 - 2026-12-24 · [0.3.83 · The record follows the project between cloud computers](UPDATE-2026-12-24-keep.md)
 - 2026-12-24 · [0.3.82 · A reworded item is named, not called unsaid; eval cases for memory across sessions](UPDATE-2026-12-24-reworded-and-evals.md)
 - 2026-12-24 · [0.3.81 · Fewer false Stop blocks, found in live sessions](UPDATE-2026-12-24-live-test-fixes.md)
