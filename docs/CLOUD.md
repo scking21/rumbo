@@ -39,6 +39,19 @@ The result is the same whichever computer joins first, and joining twice changes
 
 A capsule holds the user's exact words. Keep it in a session's brief or a reply to the user, never in a public place.
 
+## Keep the record between computers by itself
+
+Since 0.3.83 a cloud computer does not need a capsule in a brief. The Stop hook saves the record to a keep: a folder that outlives the computer. On a Claude cloud computer that has the project folder its app keeps between computers (`/mnt/project-files`), the keep is `/mnt/project-files/.rumbo-keep`. Anywhere else, set `RUMBO_KEEP_DIR` to a folder that lasts; `RUMBO_KEEP=off` turns it off.
+
+When the next session starts without a record:
+
+- In a clone of a GitHub style repository, the record of that repository comes back by itself, whatever the clone's path or remote address.
+- In a folder that is not a repository, the session start lists the records that earlier sessions here kept, newest first, each with a `restore` command, and the first planning prompt points at them. The agent restores the one the user's request continues. Several unrelated tasks can share one folder, so nothing is restored without that choice.
+
+Each record keeps one file, which later saves update. Two sessions that change it at once are joined as `resume` joins; when both changed the same line, the second side is kept in a file of its own beside the first. A computer that runs an older rumbo than the one that saved a record is told so.
+
+In a live test on 2026-12-24, with a fresh agent per session and the record deleted between sessions as a new computer deletes it, the two chat only eval cases were right in 4 of 4 runs with the keep and 0 of 4 without (Fisher exact, one sided, p = 0.014). Each agent restored the listed record with the printed command. Saving takes 70 to 105 ms when the record changed, beside the Stop gate, and about 2 ms when it did not.
+
 ## Without hooks
 
 `finish` reads the reply on stdin and exits 1 while it leaves out a conflict or an assumed value, the check the Stop hook makes. It cannot read the transcript, so it does not verify quotes. Quotes that no hook has verified are listed as `NOT_HEARD` wherever the record goes next. Pasting a capsule into a message, as `carry` printed it, does not verify the quotes inside it, and neither does a message that opens with the app's line `Background (from the session that started this one):`. A brief without that line, or a quote copied out of a capsule by hand, cannot be told from the user's own words. A decision that was only a draft on this computer and was promoted on one without hooks is held here until the user's words confirm it.
@@ -56,4 +69,6 @@ Tested: the setup script, a clone of a repository holding the skill, and records
 
 In Claude Code cloud sessions on 2026-12-23, version 0.3.78 loaded from the claude.ai account on Python 3.13, its start hook ran, and `init`, `add`, `validate`, `check`, `show`, `carry`, `resume`, `doctor` and the setup script worked. A record from a Mac arrived with its date conflict, the edit hook held a write once for it, the Stop hook held a reply that left it out, and the record went back to the Mac with the decision added there. Those sessions ran in this repository, which also has the hooks in its own `.claude/settings.json`, so each message could come from either copy, and some came twice. The prompt hook ran with no record to show.
 
-Not tested: a dot or Duet.
+On 2026-12-24 in a Claude Duet task session, rumbo 0.3.79 from the claude.ai account ran its hooks: the start hook printed the no record note, the prompt hook its nudge, and the edit hook held a write once. The project folder there was the home folder, not a repository, and `/mnt/project-files` existed and was writable.
+
+Not tested: a dot.

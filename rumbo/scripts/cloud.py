@@ -8,8 +8,10 @@ what the Stop hook does.
 .rumbo/shared.json keeps the record as it was when a capsule last left or arrived here, with the
 history join.py needs. What differs from it now was changed on this computer since.
 """
+import contextlib
 import datetime
 import hashlib
+import io
 import json
 import os
 import re
@@ -154,17 +156,23 @@ def _count(number, noun):
     return "%d %s%s" % (number, noun, "" if number == 1 else "s")
 
 
-def cmd_carry(args, R):
-    record, _digest = _read(args.record, R)
-    history = _history(args.record, record, R)
-    body = {"history": join.encode(history, record), "heard": _heard(R._read_ledger(args.record) or {}, record, R),
+def _capsule(record_path, R, **extra):
+    """The record here as capsule text (without its BEGIN and END lines), noted in shared.json as having left."""
+    record, _digest = _read(record_path, R)
+    history = _history(record_path, record, R)
+    body = {"history": join.encode(history, record), "heard": _heard(R._read_ledger(record_path) or {}, record, R),
             "record": record}
-    capsule = capture._dump_preserving(dict({"rumbo_capsule": 1, "sha256": join.digest(body)}, **body), indent=None)
+    capsule = capture._dump_preserving(dict({"rumbo_capsule": 1, "sha256": join.digest(body)}, **extra, **body),
+                                       indent=None)
     if len(capsule) > CAPSULE_LIMIT:
         raise Refused(1, "CAPSULE_TOO_LARGE: resume reads at most %d characters; hand over the record file itself"
                       % CAPSULE_LIMIT)
-    _keep_shared(args.record, record, history)
-    print("%s\n%s%s" % (BEGIN, capsule, END))
+    _keep_shared(record_path, record, history)
+    return capsule
+
+
+def cmd_carry(args, R):
+    print("%s\n%s%s" % (BEGIN, _capsule(args.record, R), END))
     print("rumbo: this holds the user's exact words. Put it only in the next session's own brief or in the reply "
           "to the user, never in a public place such as a pull request.", file=sys.stderr)
     return 0
@@ -214,34 +222,39 @@ def _joined(ours, our_history, theirs, their_history, prefer, R):
 
 
 def cmd_resume(args, R):
-    theirs, their_history, heard = _read_capsule(sys.stdin.read(2 * CAPSULE_LIMIT), R)
+    return _resume(sys.stdin.read(2 * CAPSULE_LIMIT), args.record, args.prefer, R)
+
+
+def _resume(text, record_path, prefer, R):
+    """Join the capsule in text into the record at record_path; print what changed."""
+    theirs, their_history, heard = _read_capsule(text, R)
     ours, notes = None, {"renamed": [], "review": [], "came": {row["id"]: (None, row["id"]) for row in theirs.get("items") or []}}
-    if not os.path.lexists(args.record):
-        os.makedirs(os.path.dirname(os.path.abspath(args.record)), mode=0o700, exist_ok=True)
+    if not os.path.lexists(record_path):
+        os.makedirs(os.path.dirname(os.path.abspath(record_path)), mode=0o700, exist_ok=True)
         joined, history = theirs, their_history
-        R._publish_new(args.record, capture._dump_preserving(joined))
-        R._warn_unignored(args.record)
+        R._publish_new(record_path, capture._dump_preserving(joined))
+        R._warn_unignored(record_path)
         print("RESUMED: %s, %s" % (_count(len(joined.get("items") or []), "item"),
                                   _count(len(joined.get("checks") or []), "check")))
     else:
-        ours, file_digest = _read(args.record, R)
-        joined, history, notes, text = _joined(ours, _history(args.record, ours, R), theirs, their_history, args.prefer, R)
+        ours, file_digest = _read(record_path, R)
+        joined, history, notes, text = _joined(ours, _history(record_path, ours, R), theirs, their_history, prefer, R)
         if joined == ours:
             print("UP_TO_DATE: this record already holds everything in the capsule")
         else:
-            problem = capture.replace_record(args.record, file_digest, text, R)
+            problem = capture.replace_record(record_path, file_digest, text, R)
             if problem:
                 raise Refused(*problem)
             old, new = ({(kind, row["id"]): row for kind in join.ROWS for row in record.get(kind) or []}
                         for record in (ours, joined))
             print("JOINED: %d added, %d changed" % (len(set(new) - set(old)),
                                                     sum(new[key] != old[key] for key in set(new) & set(old))))
-    ledger = R._read_ledger(args.record)
+    ledger = R._read_ledger(record_path)
     receipts = dict(ledger or {})
     unheard = _receive(receipts, joined, notes, ours, theirs, heard, R)
     if ledger is not None and receipts != ledger:
-        R._write_ledger(args.record, receipts)
-    _keep_shared(args.record, joined, history)
+        R._write_ledger(record_path, receipts)
+    _keep_shared(record_path, joined, history)
     for _kind, side, old_id, new_id in notes["renamed"]:
         _say("RENAMED: %s from %s computer is now %s" % (old_id, "this" if side == "here" else "the other", new_id))
     if unheard:
@@ -303,7 +316,7 @@ def cmd_doctor(args, R):
     script = os.path.abspath(R.__file__)
     if args.brief:
         if not os.path.lexists(args.record):
-            print(START_NOTE % (script, args.record))
+            print(_keep_start(args.record, R) or START_NOTE % (script, args.record))
         return 0
     faulty = False
     print("computer: %s, Python %s" % ("Claude Code cloud session" if os.environ.get("CLAUDE_CODE_REMOTE") == "true"
@@ -340,7 +353,313 @@ def cmd_doctor(args, R):
     return 1 if faulty else 0
 
 
-COMMANDS = {"carry": cmd_carry, "resume": cmd_resume, "finish": cmd_finish, "doctor": cmd_doctor}
+# ------------------------------------------------------------------ the project keep
+# A Claude cloud computer is reclaimed after a while, and the record goes with it. A folder that outlives the
+# computer, the keep, holds a capsule of each record, so the next computer starts with what the user said.
+# RUMBO_KEEP_DIR names the folder. Without it, a Claude cloud session uses the project folder that its app keeps
+# between computers, when there is one. RUMBO_KEEP=off turns the keep off.
+KEEP_FOLDER = "/mnt/project-files"
+KEEP_SUBFOLDER = ".rumbo-keep"
+KEEP_LISTED = 5
+KEEP_READ = 20
+KEEP_NAME = re.compile(r"\A[0-9a-f]{12}-[0-9a-f]{12}(?:-[0-9a-f]{8})?\.capsule\Z")
+KEEP_OFF = ("off", "0", "no", "false")
+
+
+def keep_dir(environ=None):
+    """The keep folder for this computer, or None when there is none."""
+    environ = os.environ if environ is None else environ
+    if environ.get("RUMBO_KEEP", "").strip().lower() in KEEP_OFF:
+        return None
+    chosen = environ.get("RUMBO_KEEP_DIR", "").strip()
+    if chosen:
+        return os.path.abspath(os.path.expanduser(chosen))
+    if (environ.get("CLAUDE_CODE_REMOTE") == "true" and os.path.isdir(KEEP_FOLDER)
+            and os.access(KEEP_FOLDER, os.W_OK | os.X_OK)):
+        return os.path.join(KEEP_FOLDER, KEEP_SUBFOLDER)
+    return None
+
+
+def _git(root, *args):
+    try:
+        done = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def _repository(root):
+    """owner/name of the GitHub style repository whose top folder is root, or None."""
+    top = _git(root, "rev-parse", "--show-toplevel")
+    if not top or os.path.realpath(top) != os.path.realpath(root):
+        return None
+    url = _git(root, "config", "--get", "remote.origin.url") or ""
+    parts = [part for part in re.split(r"[/:]", url.strip().rstrip("/")) if part]
+    if len(parts) < 2:
+        return None
+    name = parts[-1][:-4] if parts[-1].lower().endswith(".git") else parts[-1]
+    return ("%s/%s" % (parts[-2].rsplit("@", 1)[-1], name)).lower() if name else None
+
+
+def _project(record_path, R):
+    """(the keep's name for this project, whether it is a git repository). A clone of the same repository on
+    another computer has the same name, as does the same folder."""
+    root = R._record_project_root(record_path)
+    repository = _repository(root)
+    key = "repo:" + repository if repository else "path:" + os.path.realpath(root)
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()[:12], repository is not None
+
+
+def _sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _bytes(path):
+    try:
+        with open(path, "rb") as handle:
+            return handle.read()
+    except OSError:
+        return None
+
+
+def _meta_path(record_path):
+    return os.path.join(os.path.dirname(os.path.abspath(record_path)), "keep.json")
+
+
+def _meta(record_path):
+    try:
+        with open(_meta_path(record_path), encoding="utf-8") as handle:
+            meta = json.load(handle)
+        return meta if isinstance(meta, dict) and KEEP_NAME.match(str(meta.get("file"))) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_atomic(path, data, mode=0o600):
+    fd, temp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".keep-")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+        os.chmod(temp, mode)
+        os.replace(temp, path)
+    except OSError:
+        with contextlib.suppress(OSError):
+            os.unlink(temp)
+        raise
+
+
+def _note_meta(record_path, name, kept):
+    record = _bytes(record_path) or b""
+    _write_atomic(_meta_path(record_path), json.dumps(
+        {"file": name, "seen": _sha(kept), "saved": _sha(record)}).encode("utf-8"))
+
+
+@contextlib.contextmanager
+def _locked(folder):
+    """Hold the keep's lock while one session writes, where the file system has locks."""
+    handle = None
+    try:
+        import fcntl
+        handle = open(os.path.join(folder, ".lock"), "a")
+        for _attempt in range(40):
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                time.sleep(0.05)
+    except (ImportError, OSError):
+        pass
+    try:
+        yield
+    finally:
+        if handle:
+            handle.close()
+
+
+def _version():
+    """The version of the Claude Code plugin this script belongs to, or None."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, ".claude-plugin",
+                               "plugin.json"), encoding="utf-8") as handle:
+            version = json.load(handle).get("version")
+        return version if isinstance(version, str) and re.fullmatch(r"\d+(?:\.\d+)*", version) else None
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def _older(version, than):
+    try:
+        return tuple(map(int, version.split("."))) < tuple(map(int, than.split(".")))
+    except (AttributeError, ValueError):
+        return False
+
+
+def _quietly(call, *args):
+    """call(*args) with its printed lines kept back; (its result, those lines)."""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        result = call(*args)
+    return result, out.getvalue()
+
+
+def cmd_keep(args, R):
+    """Stop hook: save this record to the keep when it changed since it was last saved. Prints nothing."""
+    folder = keep_dir()
+    record = _bytes(args.record)
+    if not folder or record is None:
+        return 0
+    meta = _meta(args.record)
+    name = meta.get("file")
+    if name and meta.get("saved") == _sha(record) and _sha(_bytes(os.path.join(folder, name)) or b"") == meta.get("seen"):
+        return 0
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    with _locked(folder):
+        if not name:
+            current, _digest = _read(args.record, R)
+            objective = current["objective"]
+            born = "%s\n%s\n%s" % (objective.get("text"), objective.get("quote"), datetime.datetime.now().isoformat())
+            name = "%s-%s.capsule" % (_project(args.record, R)[0], _sha(born.encode("utf-8"))[:12])
+        path = os.path.join(folder, name)
+        there = _bytes(path)
+        if there is not None and _sha(there) != meta.get("seen"):
+            # Another session saved this record since this one last read it: take its changes in first.
+            try:
+                _quietly(_resume, there.decode("utf-8"), args.record, None, R)
+            except (Refused, UnicodeDecodeError):
+                # Both changed the same line; keep this computer's side beside the other, for the user to settle.
+                name = name[:25] + "-" + _sha(record)[:8] + ".capsule"
+                path = os.path.join(folder, name)
+        kept = ("%s\n%s%s\n" % (BEGIN, _capsule(args.record, R, written_by=_version(),
+                                                 saved=datetime.datetime.now(datetime.timezone.utc)
+                                                 .strftime("%Y-%m-%d %H:%M UTC")), END)).encode("utf-8")
+        _write_atomic(path, kept)
+        _note_meta(args.record, name, kept)
+    return 0
+
+
+def _kept(folder, project, R):
+    """[(file name, record, extras)] of this project's kept records, newest first."""
+    try:
+        names = [name for name in os.listdir(folder) if KEEP_NAME.match(name) and name.startswith(project + "-")]
+    except OSError:
+        return []
+    names.sort(key=lambda name: os.path.getmtime(os.path.join(folder, name)), reverse=True)
+    found = []
+    for name in names[:KEEP_READ]:
+        text = (_bytes(os.path.join(folder, name)) or b"").decode("utf-8", "replace")
+        try:
+            record, _history, _heard = _read_capsule(text, R)
+        except Exception:  # noqa: BLE001 - an unreadable or damaged file is left out, never a failure
+            continue
+        extras = {}
+        with contextlib.suppress(ValueError, IndexError):
+            start = text.index("{")
+            extras = json.JSONDecoder().raw_decode(text, start)[0]
+        found.append((name, record, {key: extras.get(key) for key in ("written_by", "saved")}))
+    return found
+
+
+def _restore(record_path, folder, name, R):
+    """Join the kept record into the one here, and note where it came from. Its printed lines."""
+    path = os.path.join(folder, name)
+    kept = _bytes(path)
+    if kept is None:
+        raise Refused(1, "KEEP_MISSING: %s is not in %s" % (name, folder))
+    code, said = _quietly(_resume, kept.decode("utf-8"), record_path, None, R)
+    _note_meta(record_path, name, kept)
+    return said
+
+
+def _describe(record, extras):
+    objective = " ".join(str(record["objective"].get("text") or "").split())
+    if len(objective) > 90:
+        objective = objective[:87] + "..."
+    return '"%s" (%s, %s%s)' % (objective, _count(len(record.get("items") or []), "item"),
+                                _count(len(record.get("checks") or []), "check"),
+                                ", saved %s" % extras["saved"] if extras.get("saved") else "")
+
+
+def _version_line(found):
+    here = _version()
+    newest = max((extras.get("written_by") for _name, _record, extras in found if extras.get("written_by")),
+                 key=lambda v: tuple(map(int, v.split("."))), default=None)
+    if here and newest and _older(here, newest):
+        return ("rumbo: this computer runs rumbo %s, older than the %s that saved this project's records, so fixes "
+                "made since are missing here." % (here, newest))
+    return None
+
+
+def _keep_start(record_path, R):
+    """What a session starting without a record says about the keep: a restored record, a list of kept records
+    to choose from, or None when the keep holds nothing for this project."""
+    folder = keep_dir()
+    if not folder or not os.path.isdir(folder):
+        return None
+    project, repository = _project(record_path, R)
+    found = _kept(folder, project, R)
+    if not found:
+        return None
+    script = os.path.abspath(R.__file__)
+    lines = []
+    if repository:
+        name, record, extras = found[0]
+        try:
+            said = _restore(record_path, folder, name, R)
+        except (Refused, OSError, UnicodeDecodeError) as error:
+            lines.append("rumbo: this repository's kept record could not be restored: %s" % error)
+        else:
+            lines.append("rumbo: restored this repository's decision record from the project keep: %s." % _describe(record, extras))
+            lines.extend(line for line in said.splitlines() if line.startswith(("NOT_HEARD", "REVIEW", "RENAMED")))
+    else:
+        lines.append("rumbo: this computer has no decision record yet. Earlier sessions in this project kept these; "
+                     "if the user's request continues one, restore it before answering:")
+        for number, (name, record, extras) in enumerate(found[:KEEP_LISTED], 1):
+            lines.append("%d. %s" % (number, _describe(record, extras)))
+            lines.append('   python3 "%s" restore --record "%s" --keep-dir "%s" --keep %s' % (script, record_path, folder, name))
+        lines.append("Otherwise start a new record with init once the user sets a multi-step goal.")
+    version = _version_line(found)
+    if version:
+        lines.append(version)
+    return "\n".join(lines)
+
+
+def kept_note(record_path, R):
+    """One line for the no-record nudge when the keep holds records of this project, else None."""
+    folder = keep_dir()
+    if not folder or not os.path.isdir(folder):
+        return None
+    project = _project(record_path, R)[0]
+    count = sum(1 for name in os.listdir(folder) if KEEP_NAME.match(name) and name.startswith(project + "-"))
+    if not count:
+        return None
+    return ('rumbo: earlier sessions in this project kept %s; if this work continues one, restore it instead of '
+            'starting over (python3 "%s" restore --record "%s" --keep-dir "%s" lists them).'
+            % ("a decision record" if count == 1 else "%d decision records" % count, os.path.abspath(R.__file__),
+               record_path, folder))
+
+
+def cmd_restore(args, R):
+    """Restore a kept record by name, or list this project's kept records. --keep-dir names the folder, so the
+    command a hook printed works in a shell whose environment differs from the hook's."""
+    folder = os.path.abspath(os.path.expanduser(args.keep_dir)) if args.keep_dir else keep_dir()
+    if not folder:
+        raise Refused(1, "KEEP_OFF: this computer has no keep; set RUMBO_KEEP_DIR to a folder that outlives it")
+    if args.keep:
+        if not KEEP_NAME.match(args.keep):
+            raise Refused(1, "KEEP_NAME: pass a file name exactly as the list shows it")
+        print(_restore(args.record, folder, args.keep, R).rstrip("\n"))
+        return 0
+    found = _kept(folder, _project(args.record, R)[0], R)
+    if not found:
+        print("KEEP_EMPTY: the keep holds no record for this project")
+        return 0
+    for number, (name, record, extras) in enumerate(found[:KEEP_LISTED], 1):
+        print('%d. %s --keep-dir "%s" --keep %s' % (number, _describe(record, extras), folder, name))
+    return 0
+
+
+COMMANDS = {"carry": cmd_carry, "resume": cmd_resume, "finish": cmd_finish, "doctor": cmd_doctor,
+            "keep": cmd_keep, "restore": cmd_restore}
 
 
 def run(args, R):

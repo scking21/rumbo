@@ -7403,6 +7403,9 @@ def maybe_nudge(args, payload):
             if existing and os.path.exists(existing):
                 return
     print(NUDGE_TEMPLATE % (os.path.abspath(__file__), args.record))
+    kept = _kept_note(args.record)
+    if kept:
+        print(kept)
     if MONTH_DAY.search(prompt) and not YEAR_WORD.search(prompt):
         print(NUDGE_NO_YEAR)
     marker_path = _marker_path(session_id, ".nudged")
@@ -7729,7 +7732,7 @@ def _capture_show(args, payload, record):
 
 
 def _cloud_command(args):
-    """The carry, resume, finish or doctor command, run by cloud.py."""
+    """The carry, resume, finish, doctor, keep or restore command, run by cloud.py."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     try:
         import cloud
@@ -7739,6 +7742,21 @@ def _cloud_command(args):
     finally:
         sys.path.pop(0)
     return cloud.run(args, sys.modules[__name__])
+
+
+def _kept_note(record_path):
+    """The nudge's line about records that earlier sessions here left in the project keep, or None.
+    Only a computer with a keep (cloud.py) pays for the import, and a fault here never stops the prompt hook."""
+    if not (os.environ.get("RUMBO_KEEP_DIR") or os.environ.get("CLAUDE_CODE_REMOTE") == "true"):
+        return None
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import cloud
+        return cloud.kept_note(record_path, sys.modules[__name__])
+    except Exception:  # noqa: BLE001
+        return None
+    finally:
+        sys.path.pop(0)
 
 
 def _capture_command(name):
@@ -9661,6 +9679,11 @@ def build_parser():
     doctor = subparsers.add_parser("doctor", help="say whether Rumbo works on this computer and what to run by hand")
     add_record_option(doctor)
     doctor.add_argument("--brief", action="store_true", help="print only the first step, and only without a record")
+    add_record_option(subparsers.add_parser("keep", help="save the record to the project keep when it changed (Stop hook)"))
+    restore = subparsers.add_parser("restore", help="restore a kept record into this one, or list the kept records")
+    add_record_option(restore)
+    restore.add_argument("--keep", metavar="FILE", help="the kept file's name, as the list shows it")
+    restore.add_argument("--keep-dir", metavar="DIR", help="the keep folder, as the list shows it (default: this computer's)")
 
     # init subcommand
     init = subparsers.add_parser("init", help="create a new record")
@@ -9730,6 +9753,8 @@ def main(argv=None):
         "resume": _cloud_command,
         "finish": _cloud_command,
         "doctor": _cloud_command,
+        "keep": _cloud_command,
+        "restore": _cloud_command,
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
         "report": _activity_command("cmd_report"),

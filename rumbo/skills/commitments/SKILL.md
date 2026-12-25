@@ -35,6 +35,9 @@ answer, `finish` with the reply on stdin before you end). When a brief holds a r
 `resume` on stdin before anything else. Before the work moves to another session or computer, run `carry` and put
 all its lines in that session's brief, never in a public place; ask that session to end with its own `carry`. On a
 `REVIEW` line, ask the user which decision stands. On `JOIN_UNSETTLED`, compare both and rerun with `--prefer`.
+Where the session start lists records that earlier sessions kept, and the user's request continues one, run the
+`restore` command printed beside it before you answer or start a new record; on a computer with a keep, each Stop
+saves the record there by itself.
 
 ## When to start
 
