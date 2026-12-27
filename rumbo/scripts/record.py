@@ -52,6 +52,171 @@ def _lazy_pattern(pattern, flags=0):
     return _LazyPattern(pattern, flags)
 
 
+class _PatternCache:
+    """Compiled regular expressions kept between hook runs, beside the cached bytecode.
+
+    Each hook run is a new Python process, and turning a pattern's text into the regular
+    expression engine's code took about half of a hook's time with a record. That code depends only
+    on the pattern, its flags and the Python build, so the hooks keep it in a file next to
+    __pycache__/record.*.pyc and hand it straight to the engine the next time. The file is
+    named for the exact Python build. Only the modules' own lazy patterns are kept, whose text
+    is in the source: a pattern built from a quote or a value of a record is compiled as before
+    and never written down, so the file holds none of the user's words. Python's own compiler
+    still does every pattern the file lacks, and anything unexpected (another Python, an
+    unreadable or unwritable folder, a damaged file) leaves Python's own path in place.
+    """
+
+    LIMIT = 512  # patterns kept; a record's values make patterns of their own, so the file starts over past this
+
+    def __init__(self):
+        self.entries = {}
+        self.used = set()
+        self.added = False
+        self.path = None
+        self.original = None
+        self.compiler = None
+        self.typecode = None
+
+    def install(self, folder=None):
+        """Route re's compiler through the file in folder (default: this script's __pycache__)."""
+        # re._compiler from Python 3.11, sre_compile before it.
+        compiler = getattr(re, "_compiler", None) or getattr(re, "sre_compile", None)
+        if sys.implementation.name != "cpython" or compiler is None:
+            return
+        engine = getattr(compiler, "_sre", None)
+        if engine is None or not callable(getattr(compiler, "compile", None)):
+            return
+        if self.original is not None:
+            return
+        folder = folder or os.path.join(os.path.dirname(os.path.abspath(__file__)), "__pycache__")
+        tag = hashlib.sha256(("%s|%s|%s" % (sys.version, getattr(engine, "MAGIC", ""),
+                                             getattr(engine, "CODESIZE", ""))).encode()).hexdigest()[:16]
+        self.path = os.path.join(folder, "rumbo-patterns.%s.marshal" % tag)
+        import array
+        typecode = next((code for code in "HIL" if array.array(code).itemsize == getattr(engine, "CODESIZE", 0)), None)
+        if typecode is None:
+            return
+        self.typecode = typecode
+        try:
+            import marshal
+            with open(self.path, "rb") as handle:
+                loaded = marshal.loads(handle.read())  # marshal.load reads a file in small pieces, far slower
+            if isinstance(loaded, dict):
+                self.entries = loaded
+        except (OSError, EOFError, ValueError, TypeError):
+            self.entries = {}
+        self.original = compiler.compile
+        self.compiler = compiler
+        cache = self
+
+        class _Recorder:
+            def __init__(self):
+                self.args = None
+
+            def compile(self, *args):
+                self.args = args
+                return engine.compile(*args)
+
+            def __getattr__(self, name):
+                return getattr(engine, name)
+
+        def compile(p, flags=0):
+            if not isinstance(p, (str, bytes)) or flags & re.DEBUG:
+                return cache.original(p, flags)
+            key = (p, int(flags))  # re.sub and friends pass an int subclass for no flags
+            cache.used.add(key)
+            args = cache.entries.get(key)
+            if args is not None:
+                try:
+                    return engine.compile(*cache.unpack(args))
+                except Exception:  # noqa: BLE001 - a damaged entry: compile it the usual way
+                    cache.entries.pop(key, None)
+            recorder = _Recorder()
+            compiler._sre = recorder
+            try:
+                result = cache.original(p, flags)
+            finally:
+                compiler._sre = engine
+            if recorder.args is not None and _from_lazy_pattern(sys._getframe(1)):
+                plain = cache.plain(recorder.args)
+                if plain is not None:
+                    cache.entries[key] = plain
+                    cache.added = True
+            return result
+
+        def _from_lazy_pattern(frame):
+            """Whether a _LazyPattern (record.py's or capture.py's) asked for this pattern, a few calls up."""
+            for _ in range(4):
+                if frame is None:
+                    return False
+                if frame.f_code.co_name == "__getattr__" and \
+                        type(frame.f_locals.get("self")).__name__ == "_LazyPattern":
+                    return True
+                frame = frame.f_back
+            return False
+
+        compiler.compile = compile
+
+    def uninstall(self):
+        """Give re its own compiler back (the tests use this)."""
+        if self.original is not None:
+            self.compiler.compile = self.original
+            self.original = None
+
+    def unpack(self, args):
+        """The engine's arguments back from plain(): the packed code as the list the engine takes."""
+        import array
+        return tuple(array.array(self.typecode, value).tolist() if index == 2 else value
+                     for index, value in enumerate(args))
+
+    def plain(self, args):
+        """The engine's arguments as plain values the marshal module stores, or None. The compiler's
+        opcodes are int subclasses with names; the engine reads them as the same numbers."""
+        import array
+        typecode = self.typecode
+        out = []
+        for index, value in enumerate(args):
+            if (index == 2) != isinstance(value, list):
+                return None  # the code list is the third argument in every Python this was tried on
+            elif isinstance(value, bool) or value is None or isinstance(value, (str, bytes)):
+                out.append(value)
+            elif isinstance(value, int):
+                out.append(int(value))
+            elif isinstance(value, list) and all(isinstance(x, int) for x in value):
+                out.append(array.array(typecode, value).tobytes())  # packed: loads ten times faster
+            elif isinstance(value, dict) and all(isinstance(k, str) and isinstance(v, int) for k, v in value.items()):
+                out.append({k: int(v) for k, v in value.items()})
+            elif isinstance(value, tuple) and all(x is None or isinstance(x, str) for x in value):
+                out.append(value)
+            else:
+                return None
+        return tuple(out)
+
+    def save(self):
+        """Write the file again when this run compiled a pattern it did not hold. Past LIMIT it keeps only the
+        patterns this run used, so values that left the record do not pile up."""
+        if not (self.added and self.path):
+            return
+        if len(self.entries) > self.LIMIT:
+            self.entries = {key: args for key, args in self.entries.items() if key in self.used}
+        temp = "%s.%d.tmp" % (self.path, os.getpid())
+        try:
+            import marshal
+            with open(temp, "wb") as handle:
+                handle.write(marshal.dumps(self.entries))
+            os.replace(temp, self.path)  # whole or not at all, also with two hooks at once
+        except (OSError, ValueError):
+            try:
+                os.unlink(temp)
+            except OSError:
+                pass
+
+
+_PATTERNS = _PatternCache()
+# The hooks Claude Code runs on each prompt, stop and file write; only they keep compiled patterns.
+HOOK_COMMANDS = ("show", "stop-gate", "pre-write")
+
+
 def Path(*parts):
     """pathlib.Path, imported on first use: only the source checks need it."""
     from pathlib import Path as path
@@ -7305,14 +7470,36 @@ def _print_handoff(result):
     return result["exit_code"]
 
 
+def _temp_dir():
+    """The directory tempfile.gettempdir() names, without importing tempfile when it is plain to see.
+
+    Importing tempfile (with shutil, random and weakref) cost the prompt hook about 5 ms on every
+    prompt. Python takes the first of TMPDIR, TEMP and TMP that is set, then /tmp on a POSIX system;
+    when that one is a directory this user can write in, it is the answer. Anything less plain, an
+    unusable directory or Windows, asks tempfile itself, which also tries the remaining candidates.
+    """
+    candidate = None
+    for name in ("TMPDIR", "TEMP", "TMP"):
+        value = os.environ.get(name)
+        if value:
+            candidate = value
+            break
+    if candidate is None and os.name == "posix":
+        candidate = "/tmp"
+    if candidate is not None and os.name == "posix" and os.path.isdir(candidate) and \
+            os.access(candidate, os.W_OK | os.X_OK):
+        return os.path.normcase(os.path.abspath(candidate))
+    import tempfile  # imported here: only an unusual temp directory needs it
+    return tempfile.gettempdir()
+
+
 def _marker_path(session_id, suffix):
     """Per-session marker file for the no-record nudge, or None without a session."""
-    import tempfile  # imported here: most hook calls never need it
     if not (isinstance(session_id, str) and session_id):
         return None
     # A directory the user configured may be reached through a link; the shared default may not.
     configured = os.environ.get("RUMBO_STATE_DIR")
-    state_dir = os.path.realpath(configured) if configured else os.path.join(tempfile.gettempdir(), "rumbo")
+    state_dir = os.path.realpath(configured) if configured else os.path.join(_temp_dir(), "rumbo")
     digest = hashlib.sha256(session_id.encode("utf-8", "replace")).hexdigest()[:12]
     safe = re.sub(r"[^A-Za-z0-9_-]", "_", session_id)[:64]
     return os.path.join(state_dir, "%s-%s%s" % (safe, digest, suffix))
@@ -9182,7 +9369,6 @@ def _update_told(session_id, suffix, snapshot, *, prune=None, additions=None):
     source, digest = snapshot["path"], snapshot["digest"]
     try:
         import fcntl
-        import tempfile
         import time
         from contextlib import ExitStack
         with _open_marker(path + ".lock", "a+") as lock, ExitStack() as stack:
@@ -9192,6 +9378,7 @@ def _update_told(session_id, suffix, snapshot, *, prune=None, additions=None):
                 initial = _read_told(session_id, suffix)
                 preview = prune(initial)
             if additions or (prune and preview != initial):
+                import tempfile  # imported here: most prompts change nothing told
                 directory = stack.enter_context(tempfile.TemporaryDirectory(dir=os.path.dirname(path)))
                 stage = os.path.join(directory, "next.told")
                 try:
@@ -9761,6 +9948,8 @@ def main(argv=None):
         "label": _activity_command("cmd_label"),
     }
     global _READING
+    if args.command in HOOK_COMMANDS:
+        _PATTERNS.install()
     try:
         if args.command in OBSERVED_COMMANDS and os.environ.get("RUMBO_LOG") != "0":
             try:
@@ -9772,6 +9961,7 @@ def main(argv=None):
         return handlers[args.command](args)
     finally:
         _READING = None
+        _PATTERNS.save()
 
 
 if __name__ == "__main__":

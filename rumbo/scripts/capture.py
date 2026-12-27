@@ -21,9 +21,32 @@ import re
 import stat
 import sys
 
+
+class _LazyPattern:
+    """A regular expression compiled the first time it is used, like record.py's.
+
+    Compiling all of this module's patterns took about half of the prompt hook's import of it,
+    while one prompt reaches only some of them. After the first use, its methods are the compiled
+    pattern's own; .pattern needs no compiling, so patterns built from others' sources stay lazy.
+    """
+
+    def __init__(self, pattern, flags=0):
+        self.pattern = pattern
+        self._flags = flags
+
+    def __getattr__(self, name):
+        compiled = re.compile(self.pattern, self._flags)
+        for attr in ("search", "match", "fullmatch", "finditer", "findall", "sub", "subn", "split",
+                     "flags", "groups", "groupindex", "scanner"):
+            setattr(self, attr, getattr(compiled, attr))
+        return getattr(compiled, name)
+
+
+_lazy = _LazyPattern
+
 PENDING_NAME = "pending.json"
 MAX_PER_PROMPT = 2
-ITEM_ID = re.compile(r"[A-Za-z][A-Za-z0-9._-]{0,31}")
+ITEM_ID = _lazy(r"[A-Za-z][A-Za-z0-9._-]{0,31}")
 MAX_DIALOG = 12
 SHOWN = 3
 MAX_STORE = 40
@@ -36,15 +59,15 @@ HOST_TEXT = ("[Request interrupted by user", "I hit my usage limit while you wer
              "Something went wrong while you were working", "The dev server failed to start",
              "Please continue from where you left off")
 # Pasted text is usually another agent's or a vendor's words; a channel wake is machine text.
-DROPPED_BLOCK = re.compile(r"<(pasted_content|wake)\b[^<>]*>.*?</\1>", re.S)
-ARGS_TAG = re.compile(r"</?command-args>")
-REPLY_QUOTE = re.compile(r"^\s*(?:>|<!--\s*reply\b)")
-FENCE = re.compile(r"^\s*```")
-SENTENCE_BREAK = re.compile(r"(?<=[.!?;])\s+(?=\S)")
+DROPPED_BLOCK = _lazy(r"<(pasted_content|wake)\b[^<>]*>.*?</\1>", re.S)
+ARGS_TAG = _lazy(r"</?command-args>")
+REPLY_QUOTE = _lazy(r"^\s*(?:>|<!--\s*reply\b)")
+FENCE = _lazy(r"^\s*```")
+SENTENCE_BREAK = _lazy(r"(?<=[.!?;])\s+(?=\S)")
 
-MONEY = re.compile(r"[$€£]\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m|million|thousand)?\b", re.I)
-CLOCK = re.compile(r"\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b|\b\d{1,2}:\d{2}\b|\b(?:noon|midnight)\b", re.I)
-DATE = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\b"
+MONEY = _lazy(r"[$€£]\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m|million|thousand)?\b", re.I)
+CLOCK = _lazy(r"\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b|\b\d{1,2}:\d{2}\b|\b(?:noon|midnight)\b", re.I)
+DATE = _lazy(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\b"
                   r"|\b\d{4}-\d{2}-\d{2}\b|\b(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|"
                   r"sunday)\b|\btomorrow\b|\btonight\b|\bnext week\b|\bend of (?:today|the day|the week)\b", re.I)
 
@@ -90,43 +113,43 @@ _CUES = [
                             r"|^(?:yes|yep|yeah|approved|agreed|confirmed)\b"
                             r"|\b(?:we'?ve decided|decided to|we'?re going with|we'?re keeping|(?:we should|let'?s|we'?ll|i'?ll) go with)\b"),
 ]
-CUES = [(kind, status, re.compile(pattern, re.I)) for kind, status, pattern in _CUES]
-CONSTRAINT = re.compile(r"\b(?:budget|must|has to|have to|cap|no more than|at most|deadline|by end|by \w+day|only|"
+CUES = [(kind, status, _lazy(pattern, re.I)) for kind, status, pattern in _CUES]
+CONSTRAINT = _lazy(r"\b(?:budget|must|has to|have to|cap|no more than|at most|deadline|by end|by \w+day|only|"
                         r"exactly|defaults? to|round|no exceptions|limit|firm|can'?t|cannot|go over|stays?)\b", re.I)
 # A dated instruction ("check next wednesday at 9am") commits to a time even without a constraint word.
-DATED_ORDER = re.compile(r"^(?:please\s+)?(?:check|call|email|send|ship|publish|release|start|finish|meet|book|remind me|"
+DATED_ORDER = _lazy(r"^(?:please\s+)?(?:check|call|email|send|ship|publish|release|start|finish|meet|book|remind me|"
                          r"follow up|review|tag|launch)\b", re.I)
-GOAL = re.compile(r"^(?:(?:the |my |our )?(?:goal|objective)(?: for (?:today|this session|this week))?\s*(?::|is)|"
+GOAL = _lazy(r"^(?:(?:the |my |our )?(?:goal|objective)(?: for (?:today|this session|this week))?\s*(?::|is)|"
                   r"success is)\b", re.I)
-QUESTION = re.compile(r"\?\s*$|^(?:what|how|why|who|whose)\b|^(?:where|when|which)\s+(?:is|are|do|does|did|can|"
+QUESTION = _lazy(r"\?\s*$|^(?:what|how|why|who|whose)\b|^(?:where|when|which)\s+(?:is|are|do|does|did|can|"
                       r"should|will|would)\b|^(?:is|are|do|does|did|can|could|would|should|will|has|have)\s+"
                       r"(?:i|you|we|they|it|he|she|this|that|there|the|my|our)\b", re.I)
 # The agent's question offers the user a choice (not a request to act, like "can you click Sign in?").
-CHOICE_QUESTION = re.compile(r"\b(?:which|or|prefer|should (?:we|i|it|the|this)|do you want|would you like|"
+CHOICE_QUESTION = _lazy(r"\b(?:which|or|prefer|should (?:we|i|it|the|this)|do you want|would you like|"
                              r"what (?:should|would)|go with|keep)\b", re.I)
-ACTION_REQUEST = re.compile(r"^(?:can|could|would|will) you\b|\b(?:can|could) you (?:click|sign|log|open|check|run|"
+ACTION_REQUEST = _lazy(r"^(?:can|could|would|will) you\b|\b(?:can|could) you (?:click|sign|log|open|check|run|"
                             r"send|approve|re-?verify|finish)\b", re.I)
-CONTINUE = re.compile(r"^(?:(?:no|ok(?:ay)?|yes)[,.!]?\s+)?(?:please\s+)?"
+CONTINUE = _lazy(r"^(?:(?:no|ok(?:ay)?|yes)[,.!]?\s+)?(?:please\s+)?"
                       r"(?:(?P<resume>continue|keep going|go on|try again|finish it|resume|carry on)"
                       r"|thanks?|thank you|that'?s it)\b", re.I)
 # A bare continuation carries no decision. Preserve an explicit boundary in
 # the same sentence, never as permission to carry out the requested work.
-RESUME_LIMIT = re.compile(r"\b(?:only|without|do not|don['’]?t|never|in the background|offline|until)\b", re.I)
+RESUME_LIMIT = _lazy(r"\b(?:only|without|do not|don['’]?t|never|in the background|offline|until)\b", re.I)
 # Match a complete instruction about running work. "Keep" also expresses
 # ordinary adoption, and a visual element can belong in the background.
-WORK_MODE = re.compile(
+WORK_MODE = _lazy(
     r"\b(?:please\s+)?(?:(?:keep\s+(?:this|that|the)\s+(?:task|work|job|check|checks|review)(?:\s+running)?"
     r"|let\s+(?:this|that|the)\s+(?:task|work|job|check|checks|review)\s+run)\s+in\s+the\s+background"
     r"|no\s+foreground\s+(?:checks?|ui|actions?))\b", re.I)
 # The mode must be explicit. Within it, recognize the shape of a restriction,
 # not a list of permitted actions. Each coordinated part must stay negative.
 PROHIBITION = r"(?:do\s+not|don['’]t|never)\s+"
-LIMIT_PREFIX = re.compile(r"(?:[,;:–—]\s*|-\s+)?(?:(?P<without>without)\s+|(?:(?:and|but)\s+)?"
+LIMIT_PREFIX = _lazy(r"(?:[,;:–—]\s*|-\s+)?(?:(?P<without>without)\s+|(?:(?:and|but)\s+)?"
                           + PROHIBITION + r")", re.I)
 # A second imperative needs its own negative marker. Never infer one after "and".
-LIMIT_JOIN = re.compile(r"(?<=\w)(?:,\s*|\s+)(?=(?:and|but)\s+" + PROHIBITION + r")", re.I)
-LIMIT_NOUN = re.compile(r"(?:(?:a|an|any|the)\s+)?(?:windows?|tabs?|ui|messages?|notifications?|calls?|foreground checks?)", re.I)
-LIMIT_BREAK = re.compile(r"\b(?:if|unless|except|until|when|then|but|instead|otherwise|not|never|no|without|"
+LIMIT_JOIN = _lazy(r"(?<=\w)(?:,\s*|\s+)(?=(?:and|but)\s+" + PROHIBITION + r")", re.I)
+LIMIT_NOUN = _lazy(r"(?:(?:a|an|any|the)\s+)?(?:windows?|tabs?|ui|messages?|notifications?|calls?|foreground checks?)", re.I)
+LIMIT_BREAK = _lazy(r"\b(?:if|unless|except|until|when|then|but|instead|otherwise|not|never|no|without|"
                          r"may|might|can|cannot|could|should|would|will|must|please|you|we|they|i|and|or)\b", re.I)
 
 
@@ -152,9 +175,9 @@ def _work_clause(text):
     return True
 
 
-COMPLAINT = re.compile(r"^(?:you (?:assumed|are|were|did|didn'?t|have|hallucinat|ignored|failed|drifted|need to do a "
+COMPLAINT = _lazy(r"^(?:you (?:assumed|are|were|did|didn'?t|have|hallucinat|ignored|failed|drifted|need to do a "
                        r"better)|stop being|why)\b", re.I)
-SCOPE = re.compile(r"\b(?:for (?:this|the) [\w -]{2,30}? only|for (?:this|the) (?:workshop|project|release|session|"
+SCOPE = _lazy(r"\b(?:for (?:this|the) [\w -]{2,30}? only|for (?:this|the) (?:workshop|project|release|session|"
                    r"week|trip|event)|from now on|going forward|for now|this goes for any work i do|for any work i do|"
                    r"in this project|this time|today)\b", re.I)
 

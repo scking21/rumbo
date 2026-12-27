@@ -12,6 +12,7 @@ import copy
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -200,6 +201,228 @@ class StartupTests(unittest.TestCase):
             text=True, capture_output=True, timeout=30)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(out.stdout.strip(), "")
+
+
+class PromptHookStartupTests(unittest.TestCase):
+    """The prompt hook loads less on each prompt (0.3.85): capture.py's patterns compile when first used, the
+    temp folder is found without tempfile, an empty keep runs no git, and the hooks keep compiled patterns."""
+
+    def run_code(self, code, **env):
+        out = subprocess.run([sys.executable, "-c", code], text=True, capture_output=True, timeout=60,
+                             env=dict(os.environ, **env))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        return out.stdout.strip().splitlines()[-1]
+
+    def test_importing_capture_compiles_no_pattern(self):
+        code = ("import re, sys; sys.path.insert(0, %r); calls = []; real = re.compile\n"
+                "def counting(*a, **k):\n"
+                "    if sys._getframe(1).f_code.co_filename.endswith('capture.py'): calls.append(a)\n"
+                "    return real(*a, **k)\n"
+                "re.compile = counting\n"
+                "import capture; print(len(calls))") % SCRIPTS
+        # 0.3.84 compiled 25 patterns here, CUES's included.
+        self.assertEqual(self.run_code(code), "0")
+
+    def test_capture_patterns_behave_as_compiled_ones(self):
+        import capture
+        for name in ("MONEY", "CLOCK", "DATE", "QUESTION", "CONTINUE", "WORK_MODE", "LIMIT_JOIN", "SCOPE"):
+            lazy = getattr(capture, name)
+            compiled = re.compile(lazy.pattern, lazy._flags)
+            for text in ("Keep it under $400 by March 3 at 7pm.", "ok continue", "What time is it?",
+                         "for this workshop only, and don't email anyone"):
+                self.assertEqual([m.span() for m in lazy.finditer(text)], [m.span() for m in compiled.finditer(text)],
+                                 (name, text))
+            self.assertEqual(lazy.split("a and do not b"), compiled.split("a and do not b"))
+        kinds = [kind for kind, _status, pattern in capture.CUES if pattern.search("From now on always ask me first.")]
+        self.assertIn("rule", kinds)
+
+    def test_the_temp_folder_is_the_one_tempfile_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            usable = os.path.join(tmp, "usable")
+            os.makedirs(usable)
+            code = ("import sys, tempfile; sys.path.insert(0, %r); import record; "
+                    "print(record._temp_dir() == tempfile.gettempdir())") % SCRIPTS
+            cases = [{}, {"TMPDIR": usable}, {"TMPDIR": usable + "/"}, {"TMPDIR": os.path.join(tmp, "missing")},
+                     {"TMPDIR": "", "TEMP": usable}, {"TMPDIR": os.path.join(usable, "..", "usable")}]
+            for case in cases:
+                env = {key: value for key, value in os.environ.items() if key not in ("TMPDIR", "TEMP", "TMP")}
+                env.update(case)
+                out = subprocess.run([sys.executable, "-c", code], text=True, capture_output=True, timeout=30, env=env)
+                self.assertEqual(out.stdout.strip(), "True", (case, out.stderr))
+
+    def test_the_no_record_nudge_neither_imports_tempfile_nor_misplaces_its_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            temp = os.path.join(tmp, "temp")
+            os.makedirs(temp)
+            record_path = os.path.join(tmp, "project", ".rumbo", "record.json")
+            payload = json.dumps({"session_id": "nudge-start", "prompt": "Book the hall for March 3 at 7pm under $400."})
+            code = ("import io, sys; sys.path.insert(0, %r); import record; sys.stdin = io.StringIO(%r); "
+                    "record.main(['show', '--record', %r]); sys.stdout = sys.__stdout__; "
+                    "print('TEMPFILE' if 'tempfile' in sys.modules else 'NONE')") % (SCRIPTS, payload, record_path)
+            env = {key: value for key, value in os.environ.items()
+                   if key not in ("RUMBO_STATE_DIR", "TEMP", "TMP", "CLAUDE_CODE_REMOTE", "RUMBO_KEEP_DIR")}
+            env["TMPDIR"] = temp
+            out = subprocess.run([sys.executable, "-c", code], text=True, capture_output=True, timeout=60, env=env)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertEqual(out.stdout.strip().splitlines()[-1], "NONE")
+            self.assertTrue(any(name.endswith(".nudged") for name in os.listdir(os.path.join(temp, "rumbo"))))
+
+    def test_cloud_loads_no_subprocess_or_tempfile_and_an_empty_keep_runs_no_git(self):
+        code = ("import sys; sys.path.insert(0, %r); import cloud; "
+                "print(' '.join(m for m in ('subprocess', 'tempfile') if m in sys.modules) or 'NONE')") % SCRIPTS
+        self.assertEqual(self.run_code(code), "NONE")
+        import cloud
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as keep:
+            with mock.patch.dict(os.environ, {"RUMBO_KEEP_DIR": keep}), \
+                    mock.patch.object(cloud, "_project", side_effect=AssertionError("git ran")):
+                self.assertIsNone(cloud.kept_note(os.path.join(keep, "p", ".rumbo", "record.json"), record))
+            open(os.path.join(keep, "%s-%s.capsule" % ("a" * 12, "b" * 12)), "w").close()
+            with mock.patch.dict(os.environ, {"RUMBO_KEEP_DIR": keep}), \
+                    mock.patch.object(cloud, "_project", return_value=("c" * 12, False)) as project:
+                self.assertIsNone(cloud.kept_note(os.path.join(keep, "p", ".rumbo", "record.json"), record))
+                project.assert_called_once()
+
+
+PATTERNS = [(r"(?P<a>\d+)-(?P<b>[a-z]+)", 0), (r"hello\s+WORLD", re.I), (rb"by\x00tes+", 0),
+            (r"^x.*y$", re.M | re.S), ("[\u00e9\u2013]+", 0), (r"(a)(b)?(?:c) # note", re.X),
+            (r"(?<![\d.])\$\s?(\d[\d,]*)(?:\.(\d{2}))?", 0), (r"\b(one|two|three)[^\S\n]+(past|to)\b", re.I)]
+
+
+class PatternCacheTests(unittest.TestCase):
+    """The hooks keep compiled patterns between runs (0.3.85); a kept pattern is the pattern Python builds."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        re.purge()
+        self.addCleanup(re.purge)
+
+    def cache(self):
+        cache = record._PatternCache()
+        cache.install(self.tmp.name)
+        self.addCleanup(cache.uninstall)
+        return cache
+
+    def compile_all(self):
+        """PATTERNS as the modules use them, through a lazy pattern; a bound method's __self__ is the pattern."""
+        re.purge()
+        return [record._LazyPattern(pattern, flags).search.__self__ for pattern, flags in PATTERNS]
+
+    def test_a_kept_pattern_equals_the_one_python_compiles(self):
+        plain = self.compile_all()
+        first = self.cache()
+        if first.path is None:
+            self.skipTest("this Python has no re compiler to keep patterns for")
+        self.compile_all()
+        self.assertTrue(first.added)
+        first.save()
+        first.uninstall()
+        second = self.cache()
+        self.assertEqual(len(second.entries), len(PATTERNS))
+        kept = self.compile_all()
+        self.assertFalse(second.added)  # every pattern came from the file
+        self.assertEqual(kept, plain)
+        for pattern, fresh in zip(kept, plain):
+            self.assertEqual((pattern.flags, pattern.groups, pattern.groupindex), (fresh.flags, fresh.groups, fresh.groupindex))
+        texts = ["12-ab x", "HELLO   world", b"by\x00tesss", "x\nfoo\ny", "\u00e9\u2013", "abc ac", "a $1,200.50 fee",
+                 "half past ONE  past"]
+        for pattern, fresh, text in zip(kept, plain, texts):
+            self.assertEqual([m.groups() for m in pattern.finditer(text)], [m.groups() for m in fresh.finditer(text)])
+
+    def test_a_pattern_built_from_a_record_is_not_kept(self):
+        cache = self.cache()
+        if cache.path is None:
+            self.skipTest("this Python has no re compiler to keep patterns for")
+        quote = "Zanzibar Quuxworth pays $431"
+        self.assertTrue(record._quote_pattern(quote).search("so " + quote + " today"))
+        self.assertTrue(re.search(re.escape(quote), quote))
+        self.assertFalse(cache.added)
+        self.compile_all()
+        cache.save()
+        with open(cache.path, "rb") as handle:
+            data = handle.read()
+        self.assertNotIn(b"Quuxworth", data)
+        self.assertIn(b"hello", data)
+
+    def test_a_damaged_file_or_entry_falls_back_to_python(self):
+        plain = self.compile_all()
+        first = self.cache()
+        if first.path is None:
+            self.skipTest("this Python has no re compiler to keep patterns for")
+        with open(first.path, "wb") as handle:
+            handle.write(b"not a cache")
+        first.uninstall()
+        cache = self.cache()
+        self.assertEqual(cache.entries, {})
+        key = (PATTERNS[0][0], PATTERNS[0][1])
+        cache.entries[key] = ("wrong", 0, b"\x00\x00", 0, {}, ())
+        self.assertEqual(self.compile_all(), plain)
+        self.assertNotEqual(cache.entries[key][0], "wrong")
+
+    def test_an_unwritable_folder_only_skips_the_save(self):
+        cache = record._PatternCache()
+        cache.install(os.path.join(self.tmp.name, "missing"))
+        self.addCleanup(cache.uninstall)
+        self.compile_all()
+        cache.save()
+        self.assertFalse(os.path.exists(os.path.join(self.tmp.name, "missing")))
+
+    def test_past_the_limit_the_file_keeps_only_this_runs_patterns(self):
+        cache = self.cache()
+        if cache.path is None:
+            self.skipTest("this Python has no re compiler to keep patterns for")
+        cache.entries = {("old %d" % n, 0): ("x",) for n in range(cache.LIMIT + 1)}
+        self.compile_all()
+        cache.save()
+        cache.uninstall()
+        self.assertEqual(len(self.cache().entries), len(PATTERNS))
+
+    def test_only_the_hooks_keep_patterns_and_their_answers_do_not_change(self):
+        scripts = os.path.join(self.tmp.name, "scripts")
+        shutil.copytree(SCRIPTS, scripts, ignore=shutil.ignore_patterns("__pycache__"))
+        project = os.path.join(self.tmp.name, "project")
+        record_path = os.path.join(project, ".rumbo", "record.json")
+        state = os.path.join(self.tmp.name, "state")
+        transcript = os.path.join(ROOT, "tests", "fixtures", "transcript.jsonl")
+        env = dict(os.environ, RUMBO_STATE_DIR=state, RUMBO_LOG="0")
+        env.pop("CLAUDE_CODE_REMOTE", None)
+
+        def fresh():
+            """The project and hook state as they were before any hook ran: a hook's answer depends on them."""
+            shutil.rmtree(project, ignore_errors=True)
+            shutil.rmtree(state, ignore_errors=True)
+            os.makedirs(os.path.dirname(record_path))
+            shutil.copy(os.path.join(ROOT, "tests", "fixtures", "workshop.json"), record_path)
+
+        def kept():
+            folder = os.path.join(scripts, "__pycache__")
+            return sorted(n for n in os.listdir(folder) if n.startswith("rumbo-patterns.")) if os.path.isdir(folder) else []
+
+        def run(command, prompt):
+            payload = json.dumps({"session_id": "cache", "prompt": prompt, "transcript_path": transcript,
+                                  "last_assistant_message": "Done.", "stop_hook_active": False})
+            out = subprocess.run([sys.executable, os.path.join(scripts, "hook.py"), command, "--record", record_path],
+                                 input=payload, text=True, capture_output=True, env=env, timeout=60)
+            self.assertIn(out.returncode, (0, 1) if command == "check" else (0,), out.stderr)  # check: 1 is FAIL
+            return out.stdout
+
+        fresh()
+        run("check", "")
+        self.assertEqual(kept(), [])  # not a hook: Python's own compiler only
+        prompt = "Keep the budget under $600 and start at 9:00 on March 12."
+        for command in ("show", "pre-write", "stop-gate"):
+            fresh()
+            first = run(command, prompt)
+            self.assertEqual(len(kept()), 1, command)
+            fresh()
+            self.assertEqual(run(command, prompt), first, command)
+        with open(os.path.join(scripts, "__pycache__", kept()[0]), "rb") as handle:
+            data = handle.read()
+        with open(record_path, encoding="utf-8") as handle:
+            doc = json.load(handle)
+        for row in doc["items"] + [doc["objective"]]:
+            self.assertNotIn(row["quote"].encode("utf-8"), data)  # the user's words stay in the project
 
 
 class HookArgumentTests(unittest.TestCase):

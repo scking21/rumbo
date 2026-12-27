@@ -15,9 +15,7 @@ import io
 import json
 import os
 import re
-import subprocess
 import sys
-import tempfile
 import time
 
 import capture
@@ -81,6 +79,7 @@ def _history(record_path, record, R):
 
 
 def _keep_shared(record_path, record, history):
+    import tempfile  # imported here, as in _write_atomic
     path = _shared_path(record_path)
     fd, temp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".shared-")
     try:
@@ -291,6 +290,7 @@ def cmd_finish(args, R):
 
 def _git_keeps(record_path):
     """Whether git tracks the record, or None when git cannot say."""
+    import subprocess  # imported here, as in _git
     folder = os.path.dirname(os.path.abspath(record_path))
     try:
         inside = subprocess.run(["git", "-C", folder, "rev-parse"], capture_output=True, timeout=10)
@@ -381,6 +381,7 @@ def keep_dir(environ=None):
 
 
 def _git(root, *args):
+    import subprocess  # imported here: the prompt hook's keep note runs git only when the keep has records
     try:
         done = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True, timeout=10)
     except (OSError, subprocess.SubprocessError):
@@ -436,6 +437,7 @@ def _meta(record_path):
 
 
 def _write_atomic(path, data, mode=0o600):
+    import tempfile  # imported here: the prompt hook's keep note never writes
     fd, temp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".keep-")
     try:
         with os.fdopen(fd, "wb") as handle:
@@ -628,8 +630,11 @@ def kept_note(record_path, R):
     folder = keep_dir()
     if not folder or not os.path.isdir(folder):
         return None
+    kept = [name for name in os.listdir(folder) if KEEP_NAME.match(name)]
+    if not kept:
+        return None  # An empty keep needs no project name, which runs git.
     project = _project(record_path, R)[0]
-    count = sum(1 for name in os.listdir(folder) if KEEP_NAME.match(name) and name.startswith(project + "-"))
+    count = sum(1 for name in kept if name.startswith(project + "-"))
     if not count:
         return None
     return ('rumbo: earlier sessions in this project kept %s; if this work continues one, restore it instead of '
