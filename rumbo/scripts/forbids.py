@@ -37,20 +37,23 @@ def pattern(text):
                       (r"(?![\w-])" if re.search(r"\w$", text.strip()) else ""), re.I)
 
 
+HERE = re.compile(r"<<-?[^\S\n]*(?:\"([^\"\n]+)\"|'([^'\n]+)'|\\?([\w.-]+))")
+SHELL_WRITE = re.compile(r"^(?:\w+=\S*\s+)*(?:sudo\s+)?(cat|tee)\b")
+TARGET = re.compile(r"(?<![\d&>])>>?[^\S\n]*(?:\"([^\"\n]+)\"|'([^'\n]+)'|([^\s;&|<>()]+))")
+TEE_TARGET = re.compile(r"\btee(?:[^\S\n]+-\S+)*[^\S\n]+(?:\"([^\"\n]+)\"|'([^'\n]+)'|([^\s;&|<>()]+))")
+
+
 def commands(text):
-    """The simple commands of a shell line: split at ; & | and new lines outside quotes. A here-document's lines
-    stay with the command that reads it."""
-    parts, start, quote, index, ends = [], 0, None, 0, None
+    """The simple commands of a shell text: split at ; & | and new lines outside quotes. A here-document's lines
+    go to the command that reads it, or to the one it is piped into."""
+    return [head + "".join(body) for head, body in _split(text)]
+
+
+def _split(text):
+    """[[command, [its here-documents' lines, joined, ...]]]."""
+    parts, start, quote, index, waiting = [["", []]], 0, None, 0, []
     while index < len(text):
         char = text[index]
-        if ends:
-            stop = text.find("\n", index)
-            stop = len(text) if stop < 0 else stop
-            line, index = text[index:stop], stop + 1
-            if line.strip() == ends:
-                parts.append(text[start:index])
-                start, ends = index, None
-            continue
         if char == "\\" and quote != "'":
             index += 2
             continue
@@ -58,15 +61,52 @@ def commands(text):
             quote = None if char == quote else quote
         elif char in "\"'":
             quote = char
-        elif char in ";&|\n":
-            here = re.search(r"<<-?\s*[\"']?(\w+)[\"']?[^\n]*$", text[start:index]) if char == "\n" else None
-            if here:
-                ends = here.group(1)
-            else:
-                parts.append(text[start:index])
-                start = index + 1
+        elif char == "<":
+            here = HERE.match(text, index)
+            if here and text[index:index + 3] != "<<<":
+                waiting.append([len(parts) - 1, next(filter(None, here.groups()))])
+                index = here.end()
+                continue
+            if text.startswith("<<<", index):
+                index += 3
+                continue
+        elif char in ";&|\n" and not (char == "&" and text[index - 1:index] in (">", "<")):
+            parts[-1][0] = text[start:index]
+            start = index + 1
+            if char == "|" and text[index + 1:index + 2] != "|" and text[index - 1:index] != "|":
+                for here in waiting:
+                    if here[0] == len(parts) - 1:
+                        here[0] += 1
+            parts.append(["", []])
+            if char == "\n" and waiting:
+                for owner, ends in waiting:
+                    body = start
+                    while True:
+                        stop = text.find("\n", start)
+                        stop = len(text) if stop < 0 else stop
+                        line, start = text[start:stop], stop + 1
+                        if line.strip() == ends or stop == len(text):
+                            break
+                    done = start - len(line) - 1 if line.strip() == ends else len(text)
+                    parts[owner][1].append("\n" + text[body:done])
+                waiting, index = [], start
+                continue
         index += 1
-    return parts + [text[start:]]
+    parts[-1][0] = text[start:]
+    return parts
+
+
+def shell_writes(command):
+    """[(target, text)] for each file a command fills from a here-document with cat or tee, the way an agent
+    writes a file without a write tool. A target the shell still has to expand is given as written."""
+    out = []
+    for head, bodies in _split(command) if "<<" in command else ():
+        program = SHELL_WRITE.match(head.strip())
+        if program and bodies:
+            target = (TEE_TARGET if program.group(1) == "tee" else TARGET).search(head)
+            if target:
+                out.append((next(filter(None, target.groups())), "".join(bodies)[1:]))
+    return out
 
 
 def _before(tool_input, target):

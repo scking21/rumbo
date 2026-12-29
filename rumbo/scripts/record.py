@@ -8445,7 +8445,7 @@ def cmd_pre_write(args):
             return 0
         tool_input = payload.get("tool_input")
         command = isinstance(tool_input, dict) and isinstance(tool_input.get("command"), str)
-        output = None if command else _pre_write(args, payload)
+        output = _shell_write(args, payload) if command else _pre_write(args, payload)
         ruled_out = _ruled_out_hold(args, payload)
         if ruled_out:
             shown = (output or {}).get("permissionDecisionReason") or (output or {}).get("additionalContext")
@@ -8460,6 +8460,21 @@ def cmd_pre_write(args):
     except Exception:
         pass
     return 0
+
+
+def _shell_write(args, payload):
+    """_pre_write for the files a shell command fills from here-documents: agents often write a plan that way."""
+    if "<<" not in payload["tool_input"]["command"]:
+        return None
+    written = []
+    for target, text in _forbids().shell_writes(payload["tool_input"]["command"]):
+        write = dict(payload, tool_input={"file_path": target, "content": text})
+        if not _in_record_dir(args, write) and "/.rumbo/" not in "/" + target:
+            written.append((target, text))
+    if not written:
+        return None
+    return _pre_write(args, dict(payload, tool_input={
+        "file_path": written[0][0], "content": "\n".join(text for _target, text in written)}))
 
 
 def _in_record_dir(args, payload):

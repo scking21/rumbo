@@ -935,15 +935,16 @@ def show_lines(args, payload, record, R, script):
     dirty = lapse(store, R) or dirty
     dirty = settle(store, record, R) or dirty
     digest = session_digest(payload.get("session_id"))
-    rows, earlier, left_open, mark, shown = [], [], [], None, SHOWN
+    rows, left_open, shown = [], [], SHOWN
+    known = _known(store, digest, R)
+    texts, mark = R.midturn_messages(payload)
+    # A compaction in the middle of a turn: what the user typed in it goes with the context unless it is shown now.
+    earlier = _store_rows(store, _from_messages(texts, record, R, known), digest)
     if isinstance(prompt, str):
         transcript = payload.get("transcript_path")
         entries = tail_entries(transcript) if isinstance(transcript, str) else []
         last = last_assistant_text(entries)
         asked = asked_from(last)
-        known = _known(store, digest, R)
-        texts, mark = R.midturn_messages(payload)
-        earlier = _store_rows(store, _from_messages(texts, record, R, known), digest)
         numbered = numbered_answers(prompt, last, record, R, known)
         if numbered:
             said, rest, left_open = numbered
@@ -960,10 +961,11 @@ def show_lines(args, payload, record, R, script):
         rows = _store_rows(store, new, digest)
         head = "rumbo: this message may hold decisions the record does not have yet (the user's exact words):"
     else:
-        rows = [r for r in store["proposals"] if r.get("state") == "pending" and digest and r.get("session") == digest]
+        rows = [r for r in store["proposals"] if r.get("state") == "pending" and digest and r.get("session") == digest
+                and r not in earlier]
         shown = MAX_FROM_LIST
         head = "rumbo: shown before the compaction and not yet recorded (the user's exact words):"
-    if dirty or ((rows or earlier) and isinstance(prompt, str)):
+    if dirty or earlier or (rows and isinstance(prompt, str)):
         save_store(args.record, store)
     R.mark_midturn(payload.get("session_id"), mark)
     lines = [MIDTURN_HEAD] + [_line(row, R) for row in earlier] if earlier else []

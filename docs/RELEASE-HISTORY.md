@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-29 · [0.3.92 · Files written from the shell are checked too](UPDATE-2026-12-29-shell-writes.md)
 - 2026-12-29 · [0.3.91 · Short answers keep their questions](UPDATE-2026-12-29-numbered-answers.md)
 - 2026-12-29 · [0.3.90 · Banned text is caught before it lands](UPDATE-2026-12-29-ruled-out-text.md)
 - 2026-12-29 · [0.3.89 · What you type while the agent works is caught](UPDATE-2026-12-29-typed-while-working.md)
