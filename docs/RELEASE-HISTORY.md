@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-29 · [0.3.86 · Short decisions are proposed, goodbyes are not](UPDATE-2026-12-29-short-decisions.md)
 - 2026-12-27 · [0.3.85 · The hooks start faster](UPDATE-2026-12-27-hook-start.md)
 - 2026-12-25 · [0.3.84 · GitHub builds the Claude plugin upload file after each passing check](UPDATE-2026-12-25-upload-file.md)
 - 2026-12-24 · [0.3.83 · The record follows the project between cloud computers](UPDATE-2026-12-24-keep.md)

@@ -173,6 +173,29 @@ class DroppedValidationTests(unittest.TestCase):
                     self.assertEqual(len(faults), 1, faults)
                     self.assertIn("I3's words name a value (%s)" % json.dumps(named, ensure_ascii=False), faults[0])
 
+    def test_a_decision_may_name_what_it_drops_by_its_date(self):
+        """"Drop the March 20 slides" names the dropped option; it gives the check no new value."""
+        def faults(quote, status="rejected"):
+            items = document([])["items"]
+            items[2] = item("I3", quote, status, replaces=["I2"])
+            return self.faults([DROPPED], items)
+
+        for quote in ("Let's drop the March slides.", "Drop the slides due March 20.", "Cancel the March 20 slides",
+                      "We're skipping the March approval.", "Ok, scrap Dr. Okafor's slides".replace("Dr. ", ""),
+                      "The March approval is off.", "Let\u2019s not do the March slides.", "We're not doing the March 20 slides."):
+            with self.subTest(quote=quote):
+                self.assertEqual(faults(quote), [])
+        # Another date, a change of date, a second clause or a condition may still update the check.
+        for quote in ("Let's drop the April slides.", "Drop the March 25 slides.", "Drop the March 20 2027 slides.",
+                      "Move the slides to March.", "Drop the slides to March 20.", "Drop the March slides, do March 20.",
+                      "Drop the slides and use March 20.", "Cancel the slides unless he sends them March 20.",
+                      "Drop the slides by March 20.", "Drop the slides; March 20 is now the deadline.",
+                      "Drop the slides if March 20 slips.", "Skip the March - 20 slides.",
+                      "The March 20 slides are now March 20.", "Let's not do it before March 20."):
+            with self.subTest(quote=quote):
+                self.assertEqual(len(faults(quote)), 1)
+                self.assertIn("words name a value", faults(quote)[0])
+
     def test_a_check_whose_values_all_stay_in_force_is_still_about_the_plan(self):
         # The printer deadline also names I2, but none of its values came from it.
         printer = {"id": "C2", "kind": "before", "label": "handouts before the workshop", "first": "03-01",

@@ -456,6 +456,45 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(out.returncode, 1)
         self.assertIn("PROPOSAL_NOT_PENDING", out.stdout)
 
+    def test_short_decisions_are_proposed_and_sign_offs_are_not(self):
+        """The labelled short turns in fixtures/short-turns.tsv: 24 of 75 decisions and 12 of 105 other turns
+        were proposed before 0.3.86."""
+        empty = {"objective": {"text": "x", "quote": "zzzz"}, "items": [], "checks": []}
+        found, false, decisions = [], [], 0
+        with open(os.path.join(ROOT, "tests", "fixtures", "short-turns.tsv"), encoding="utf-8") as handle:
+            for line in handle:
+                if line.startswith("#"):
+                    continue
+                label, text, *asked = line.rstrip("\n").split("\t")
+                proposed = capture.candidates(text, empty, record, (), asked[0] if asked else None)
+                decisions += label == "D"
+                if proposed:
+                    (found if label == "D" else false).append(text)
+        self.assertEqual(decisions, 75)
+        self.assertGreaterEqual(len(found), 64)
+        self.assertLessEqual(len(false), 1, false)
+
+    def test_a_sign_off_does_not_hide_a_decision_after_it(self):
+        self.assertIsNone(capture.classify("Let's leave it there for tonight."))
+        self.assertIsNone(capture.classify("OK, let's pick this up again on Monday."))
+        self.assertEqual(capture.classify("Let's stop here for today, but don't merge the branch yet."),
+                         ("defer", "deferred"))
+        # A time alone is no goodbye: these leave or move the work.
+        self.assertEqual(capture.classify("Let's leave it for now.")[1], "commitment")
+        self.assertEqual(capture.classify("Leave the legend there."), ("adopt", "commitment"))
+
+    def test_a_title_does_not_end_a_sentence(self):
+        self.assertEqual(capture.typed_sentences("Thanks. Let's book Dr. Okafor for May. Ask Mrs. Lee, e.g. by mail.", record),
+                         ["Thanks.", "Let's book Dr. Okafor for May.", "Ask Mrs. Lee, e.g. by mail."])
+
+    def test_dismiss_says_what_it_dismissed(self):
+        self.write(self.fixture)
+        self.show("Let's not book the ropes course yet.")
+        done = self.run_record(["dismiss", "P1", "P9"])
+        self.assertEqual(done.returncode, 1)
+        self.assertEqual(done.stdout, 'DISMISSED P1 "Let\'s not book the ropes course yet.": it will not be '
+                                      'proposed again\nPROPOSAL_NOT_PENDING: P9\n')
+
     def test_an_old_proposal_lapses_and_drops_its_words(self):
         self.write(self.fixture)
         self.show(MESSAGE)

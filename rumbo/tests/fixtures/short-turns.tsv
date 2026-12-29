@@ -1,0 +1,183 @@
+# D = the user's turn decides something, N = it does not. Optional third field: the question it answers.
+# Set A: written before the rules of 0.3.86, but in view while they were written.
+D	Redis for the queue.	Should the job queue use Redis or Postgres?
+D	the first one	Do you want option 1 (rewrite the parser) or option 2 (patch it)?
+D	Postgres it is.
+D	No GraphQL.
+D	MapLibre, not Mapbox.
+D	Max 5 retries.
+D	Name the package trailkit.
+D	Call the flag offline_first.
+D	Push the release to Friday.
+D	Bump the minimum iOS to 18.
+D	Release on Tuesday.
+D	Target Python 3.11.
+D	Tests run on every push.
+D	We're on SwiftUI for this.
+D	Raise the timeout to 30 seconds.
+D	Lower the cap to $20 a month.
+D	Mapbox is out.
+D	Cut the watch app from v1.
+D	Leave offline maps for v2.
+D	Option C.
+D	JSON over YAML.
+D	Apache license.
+D	Rebase, don't merge.
+D	The cache expires after 24 hours.
+D	Use the 10 meter tiles.
+D	Only peer reviewed sources.
+D	Sources from 2020 on.
+D	Rank by effect size.
+D	No new dependencies.
+D	Main only, no release branches.
+D	Let's go with the second approach and keep the old endpoint until June.
+D	Don't touch the billing code.
+D	Never push to main without tests passing.
+D	Stick with the current schema.
+D	I decided against the rewrite.
+D	Park the Android port until after launch.
+D	Actually make it two columns.
+D	Yes, delete the old table.
+D	We'll ship without push notifications.
+D	Skip the migration for now.
+N	That's all for tonight.
+N	Thanks, let's stop here for today.
+N	Let's leave it here for tonight, back at it tomorrow.
+N	Okay, let's pick this up on Monday.
+N	I'll take a look tomorrow.
+N	I'll keep reading.
+N	I'll send you the logs in a minute.
+N	Let's hold there for today.
+N	Good stuff, keep it up.
+N	I'll leave you to it.
+N	We'll pick up the tests tomorrow morning.
+N	Ok, done for the day.
+N	I'm heading out, back tonight.
+N	Run the tests again.
+N	Open the log file.
+N	Fix the failing test.
+N	Show me the diff.
+N	No luck.
+N	No problem.
+N	No idea.
+N	No error this time.
+N	The build failed.
+N	Tests pass now.
+N	It crashed on launch.
+N	Read the paper I linked.
+N	Two tests failed.
+N	The second one failed.
+N	Summarize the three papers.
+N	Nice work.
+N	Looks good.
+N	Push the branch and tell me when it is green.
+N	Set up the project and run the tests.
+N	The server is back up.
+N	It is slow on my phone.
+N	Name three alternatives.
+N	Call me when it's done.
+N	Release notes look fine.
+N	The map is blank.
+N	Bump.
+N	Check the version in the plist.
+N	Explain the second approach.
+N	Max is on vacation.
+N	What did we decide about the cache?
+N	Can you compare the two libraries?
+N	Same error as before.
+N	Continue.
+N	List the open issues.
+N	The first draft is in the docs folder.
+N	Raise an issue for that.
+N	Still failing.
+N	I pushed a fix.
+N	Use of the API is documented here.
+N	Try again with the flag on.
+N	Only two tests are left.
+N	It should work now.
+N	I think the docs are wrong.
+# Set B: written after the rules were frozen, scored once, then three false flags in it were fixed.
+D	Tailwind it is.
+D	No telemetry.
+D	No force pushes.
+D	Vitest over Jest.
+D	Cap the context at 8000 tokens.
+D	Drop the retry logic to 2 attempts.
+D	Delay the beta to January 12.
+D	Move the deadline to Thursday.
+D	Pin numpy to 2.1.
+D	Require Node 22.
+D	Call it Waypoint.
+D	Name the branch offline-cache.
+D	Approach 2.
+D	Minimum 30 samples per group.
+D	At most 3 agents at once.
+D	Only primary sources.
+D	Sort the findings by impact.
+D	We're using Playwright for the browser tests.
+D	Commit often, don't squash.
+D	Remove the login screen from the MVP.
+D	Shelve the iPad layout until spring.
+D	We decided not to support Windows.
+D	Set the budget to $150.
+D	Launch Wednesday.
+D	Let's stop here for today, but don't merge the branch yet.
+D	Plan B.
+D	Keep the API private.
+D	English only.
+D	Exclude the 2019 cohort from the analysis.
+D	Weight the scores by sample size.
+D	Metric units throughout.
+D	One table per species.
+D	Write it in Rust.
+D	The answer is yes on dark mode.
+D	Two decimals everywhere.
+N	Let's wrap it up for tonight.
+N	Alright, I'll check back tomorrow morning.
+N	Let's call it a night.
+N	Thanks, we can continue this tomorrow.
+N	I'll look into it over the weekend.
+N	Okay I'll let you know.
+N	Let's take this back up next week.
+N	I'll be out until Monday.
+N	No luck with the login.
+N	No output at all.
+N	No crash now.
+N	No answer from the vendor.
+N	Set the table up like before.
+N	Move on to the next file.
+N	Push it.
+N	Cut and paste from my notes.
+N	Only the header changed.
+N	Only one test ran.
+N	Sort this out please.
+N	It is what it is.
+N	That's how it is.
+N	Game over.
+N	Start over.
+N	Call them later.
+N	We're on it.
+N	We're on version 3 of this conversation.
+N	Name one paper that supports this.
+N	Require is a function in Node.
+N	Raise your hand if the tests hang.
+N	Order more filters.
+N	Lower down the page there's a typo.
+N	Change the wording in the second paragraph.
+N	Maximum confusion here.
+N	Version 2 crashed.
+N	Bring up the log at line 40.
+N	Support is asking for an update.
+N	Limit reached.
+N	Write up the results.
+N	Give me a one line summary.
+N	Search for the original paper.
+N	Double check the numbers in table 2.
+N	The app froze again.
+N	Pull the latest main.
+N	Rerun it with the seed at 7.
+N	Zero errors.
+N	No more crashes.
+N	Same thing on the phone.
+N	I left it running.
+N	Here it is.

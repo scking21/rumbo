@@ -63,7 +63,9 @@ DROPPED_BLOCK = _lazy(r"<(pasted_content|wake)\b[^<>]*>.*?</\1>", re.S)
 ARGS_TAG = _lazy(r"</?command-args>")
 REPLY_QUOTE = _lazy(r"^\s*(?:>|<!--\s*reply\b)")
 FENCE = _lazy(r"^\s*```")
-SENTENCE_BREAK = _lazy(r"(?<=[.!?;])\s+(?=\S)")
+# A title's period does not end a sentence: "Dr. Okafor can't come" is one sentence, quoted whole.
+SENTENCE_BREAK = _lazy(r"(?<=[.!?;])(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bMrs\.)(?<!\bProf\.)(?<!\bSt\.)"
+                       r"(?<!\bvs\.)(?<!\be\.g\.)(?<!\bi\.e\.)\s+(?=\S)")
 
 MONEY = _lazy(r"[$€£]\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m|million|thousand)?\b", re.I)
 CLOCK = _lazy(r"\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b|\b\d{1,2}:\d{2}\b|\b(?:noon|midnight)\b", re.I)
@@ -107,18 +109,77 @@ _CUES = [
                             r"|^(?:let'?s|we'?ll|we will|i'?ll|i will|we'?re going to)\s+(?:just\s+)?"
                             r"(?:go with|go ahead|do it|take it|use|pick|choose|book|keep|leave|add|include|start with|stack on|"
                             r"stick with|publish|post|send|land|merge|ship|tag|apply|approve|confirm|drop|skip|move|hold)\b"
-                            r"|^(?:please\s+|just\s+)?(?:go with|go ahead|do it|take it|use|pick|choose|book|keep|leave|start with|"
+                            r"|^(?:please\s+|just\s+)?(?:go with|go ahead|do it|take it|use(?! of\b)|pick|choose|book|keep|leave|start with|"
                             r"stack on|stick with|settle on|opt for|approve|confirm|"
                             r"(?:publish|post|send|land|merge|ship|tag) (?:it|them|both|all))\b"
                             r"|^(?:yes|yep|yeah|approved|agreed|confirmed)\b"
                             r"|\b(?:we'?ve decided|decided to|we'?re going with|we'?re keeping|(?:we should|let'?s|we'?ll|i'?ll) go with)\b"),
 ]
 CUES = [(kind, status, _lazy(pattern, re.I)) for kind, status, pattern in _CUES]
+
+# Leaving, coming back and what the user will do about the session itself decide nothing about the work:
+# "Let's leave it here for tonight", "okay, let's pick this up on Monday", "I'll keep you posted".
+_BACK_AT = (r"(?:for |on |in )?(?:today|tonight|now|the (?:day|night|evening|week|weekend|morning)|tomorrow|later|"
+            r"a (?:bit|while|minute|moment|few \w+)|(?:next |this )?(?:week|weekend|mon|tues|wednes|thurs|fri|satur|sun)(?:day)?)"
+            r"(?: (?:morning|afternoon|evening|night|today|tonight))?")
+SIGN_OFF = _lazy(
+    r"^(?:(?:ok(?:ay)?|alright|right|great|good|thanks|thank you|good night|perfect|cool)\b[,.!]*\s*)*"
+    r"(?:"
+    # stop here, for now: the place ("here", "there") or the session, and a time
+    r"(?:(?:let'?s|we'?ll|we can|i'?ll|i will)\s+)?(?:just\s+)?"
+    r"(?:(?:leave|hold|stop|end|pause|park) (?:it |this |things )?(?:here|there)(?: " + _BACK_AT + r")?"
+    r"|(?:pick|take) (?:it|this|that|things|[\w' -]{1,30}?)(?: back)? up(?: again)?(?: from (?:here|there))? " + _BACK_AT +
+    r"|pick up [\w' -]{0,30}?" + _BACK_AT +
+    r"|(?:continue|resume|carry on|wrap (?:it |this )?up)(?: (?:it|this|here|there))? " + _BACK_AT +
+    r"|call it a (?:day|night))"
+    # what the user does meanwhile
+    r"|(?:i'?ll|i will|i'?m going to)\s+(?:(?:be|come|check|report) back|(?:take a|have a) look|"
+    r"keep (?:reading|looking|you posted|you updated|an eye|thinking|watching|digging)|let you (?:know|get)|leave you|"
+    r"send (?:you|it over|them over)|get back|look (?:at|into|over))\b[^,;]*?"
+    r")(?=[.!,;]|\s*$)", re.I)
+
+# Short instructions that settle something without a cue word above: "Postgres it is", "No Redis",
+# "Set VERSION to 2.3.2", "Slip the release to the 22nd", "Option B".
+_MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|"
+          r"oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b")
+_WHEN = r"(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|week|month)\b|" + _MONTH
+_VALUE = r"(?:the )?(?:[$\u20ac\u00a3v]?\d|" + _WHEN + r"|(?:one|two|three|four|five|six|seven|eight|nine|ten|zero|none)\b)"
+_NOT_A_CHOICE = (r"(?:foreground|luck|problems?|idea|worries|rush|hurry|need|thanks|thank|way|issues?|news|results?|output|joy|good|"
+                 r"answer|response|reply|sign|clue|doubt|matter|wonder|big deal|pressure|errors?|warnings?|crash(?:es)?|"
+                 r"fail(?:ures?|ed|ing)?|tests? (?:ran|run|failed)|one|more questions?|further questions?|questions?|"
+                 r"changes?|difference|comment|kidding|longer|sweat|harm|dice|signal|more|new|extra)")
+_SHORT = [
+    ("reject", "rejected", r"^(?:no|zero)(?: more| new| extra)? (?!" + _NOT_A_CHOICE + r"\b)[\w+#.`'-]+(?: (?!(?:is|are|was|were|has|"
+                           r"have|had|found|yet|left|either|here|there|again|this|that|in|from|when|since|on)\b)[\w+#`'-]+){0,2}[.!]?$"
+                           r"|\b(?:is|are|'?re) out unless\b|\bdecided (?:against|not to)\b"
+                           r"|^(?:cut|remove|exclude|omit|leave|take) .{1,40}? (?:from|out of) (?:v?\d|the (?:first|mvp|release|scope|plan|app)\b)"),
+    ("defer", "deferred", r"^(?:please\s+)?(?:park|shelve|table|push back|hold) .{1,40}? (?:until|till|for (?:now|later|v?\d))\b"),
+    ("adopt", "commitment", r"^(?!(?:here|there|so|as|that|this|what|how|where|who|it)\b)[\w+#./` -]{1,40}? it is[.!]?$"
+                            r"|^(?:option|choice|plan|approach|number|version)\s+(?:[a-e]|\d{1,2})(?:,? please)?[.!]?$"
+                            r"|^[\w+#.`-]+ over [\w+#.`-]+[.!]?$(?<!over here)(?<!over there)(?<!over it)(?<!over now)"
+                            r"|^(?:name|call) (?:it|this|that|them|the [\w-]+(?: [\w-]+)?) "
+                            r"(?!(?:a|an|the|when|if|back|again|once|later|out|off|for|in|on|to|before|after|with)\b)[\w.`'\"/-]+[.!]?$"
+                            r"|^we'?re (?:on|using|targeting|staying (?:on|with)|sticking (?:to|with)) "
+                            r"(?!(?:it|track|time|schedule|page|the same|hold|our|a|to)\b)[\w`]"),
+    ("constraint", "commitment",
+     r"^(?:max(?:imum)?|min(?:imum)?|at most|at least|up to|no more than)(?: of)? " + _VALUE +
+     r"|^(?:please\s+)?(?:set|bump|raise|lower|cut|increase|decrease|reduce|cap|limit|slip|push|move|delay|change|bring|shift|"
+     r"pin|upgrade|downgrade)\b[^?]{1,60}? (?:to|at|from \S+ to) " + _VALUE +
+     r"|^(?:please\s+)?(?:target|pin|require|support)\b[^?]{0,30}? v?\d"
+     r"|^(?:please\s+)?(?:rank|order|sort|group|weight) (?:[\w-]+ ){0,3}by \w"
+     r"|^only (?!.*\b(?:is|are|was|were|has|have|left|fails?|failed|passed|passes|one|changed|ran|works?|worked|crashed|broke|shows?)\b)\w"
+     r"|^[\w+#.-]+(?: [\w+#.-]+)? only\b"
+     r"|^[\w' -]{2,40}, (?:don'?t|do not|never|no) \w"),
+]
+SHORT = [(kind, status, _lazy(pattern, re.I)) for kind, status, pattern in _SHORT]
+SHORT_WORDS = 14
+REPORT = _lazy(r"^no (?:\w+ )?" + _NOT_A_CHOICE + r"\b|^only .*\b(?:changed|ran|works?|worked|crashed|broke|"
+               r"fails?|failed|pass(?:es|ed)|left|shows?|showed)\b", re.I)
 CONSTRAINT = _lazy(r"\b(?:budget|must|has to|have to|cap|no more than|at most|deadline|by end|by \w+day|only|"
                         r"exactly|defaults? to|round|no exceptions|limit|firm|can'?t|cannot|go over|stays?)\b", re.I)
 # A dated instruction ("check next wednesday at 9am") commits to a time even without a constraint word.
 DATED_ORDER = _lazy(r"^(?:please\s+)?(?:check|call|email|send|ship|publish|release|start|finish|meet|book|remind me|"
-                         r"follow up|review|tag|launch)\b", re.I)
+                         r"follow up|review|tag|launch|merge|deploy|land)\b", re.I)
 GOAL = _lazy(r"^(?:(?:the |my |our )?(?:goal|objective)(?: for (?:today|this session|this week))?\s*(?::|is)|"
                   r"success is)\b", re.I)
 QUESTION = _lazy(r"\?\s*$|^(?:what|how|why|who|whose)\b|^(?:where|when|which)\s+(?:is|are|do|does|did|can|"
@@ -211,13 +272,25 @@ def classify(sentence):
         return None
     if GOAL.search(s):
         return "goal", "commitment"
+    leaving = SIGN_OFF.match(s)
+    if leaving:
+        # "Let's stop here for today, but don't merge it yet": what follows the goodbye can still decide.
+        rest = re.sub(r"^[\s.!,;]*(?:(?:and|but|so)\b\s*)?", "", s[leaving.end():], flags=re.I)
+        return classify(rest) if rest else None
     for kind, status, pattern in CUES:
         if pattern.search(s):
+            # "No error this time." reports what happened; the rejection cue reads its shape as a refusal.
+            if kind == "reject" and REPORT.match(s):
+                return None
             return kind, status
+    if len(s.split()) <= SHORT_WORDS:
+        for kind, status, pattern in SHORT:
+            if pattern.search(s):
+                return kind, status
     if _values(s) and (CONSTRAINT.search(s) or DATED_ORDER.match(s)
                        or re.match(r"^(?:fine|ok(?:ay)?|right|yes|sure)\b", s, re.I)):
         return "constraint", "commitment"
-    if len(s.split()) <= 4 and re.search(r"\bonly\b", s, re.I):
+    if len(s.split()) <= 4 and re.search(r"\bonly\b", s, re.I) and not REPORT.match(s):
         return "constraint", "commitment"
     return None
 
@@ -867,15 +940,18 @@ def cmd_dismiss(args, R):
     except (OSError, ValueError):
         print("PENDING_UNREADABLE", file=sys.stderr)
         return 2
-    missing = []
+    missing, dismissed = [], []
     for pid in args.ids:
         row = next((r for r in store["proposals"] if r.get("id") == pid and r.get("state") == "pending"), None)
         if row is None:
             missing.append(pid)
             continue
         store["dismissed"].append(answer_fingerprint(row["quote"], row.get("answers"), R))
+        dismissed.append("DISMISSED %s %s: it will not be proposed again" % (pid, R._display_json(row["quote"])))
         forget(row, "dismissed")
     save_store(args.record, store)
+    for line in dismissed:
+        print(line)
     if missing:
         print("PROPOSAL_NOT_PENDING: %s" % ", ".join(missing))
         return 1

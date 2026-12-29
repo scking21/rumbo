@@ -4149,8 +4149,10 @@ def retired_checks(record):
 DROPPED_STATUSES = ("commitment", "rejected")
 # A decision that names a value of the check's kind may change the check
 # rather than drop it ("Dr. Okafor's slides are now due March 25"), so the
-# words that drop a check name none: no digit, no number word, and no month or
-# weekday for a date, hour or minute for a schedule, or money for a budget.
+# words that drop a check name none, except as part of what they drop (one
+# plain "drop X" clause, see _names_what_it_drops): no digit, no number word,
+# and no month or weekday for a date, hour or minute for a schedule, or money
+# for a budget.
 # Telling a value the check already has from a new one would need every form
 # the source check reads ("two hundred fifty dollars", "March 20-25",
 # "three-quarter hour"), so any value counts. "one" and "may" alone do not,
@@ -4235,6 +4237,9 @@ def _dropped_value_faults(record, pending):
     by_id = {item["id"]: item for item in record.get("items") or []}
     for path, check, decision, dropped_refs in pending:
         named = _named_value(check["kind"], decision["quote"])
+        if named is not None and _names_what_it_drops(check["kind"], decision["quote"],
+                                                      [by_id[ref]["quote"] for ref in dropped_refs]):
+            named = None
         if named is not None:
             faults.append("%s: RECORD_BAD_REF: %s's words name a value (%s), so the decision may update the check "
                           "rather than drop it: if the user gave a new value, write a check with it that lists %s "
@@ -4251,6 +4256,47 @@ def _dropped_value_faults(record, pending):
                           "it is still about the current plan: resolve it or tell the user, and remove dropped_by"
                           % (path, decision["id"]))
     return faults
+
+
+# A decision that only drops something may name it by its date or amount: "Let's drop the October trip."
+# It opens with a verb that ends a plan, is one clause, and moves nothing: no word that sets, bounds or
+# exchanges a value, and no comma, "and" or "but" behind which a new plan could follow.
+DROP_ONLY = _lazy_pattern(
+    r"(?:(?:no|ok(?:ay)?|yes|actually|right|so)[,.]?\s+)?(?:please\s+)?(?:"
+    r"(?:(?:(?:let'?s|we'?ll|we will|i'?ll|we should|we can|we'?re going to)\s+)?(?:just\s+)?"
+    r"(?:drop|cancel|scrap|scratch|skip|forget|kill|abandon|call off|rule out)"
+    r"|(?:we'?re|we are|i'?m)\s+(?:dropping|cancell?ing|scrapping|skipping|abandoning|calling off|ruling out)"
+    r"|(?:let'?s not|we won'?t|we will not)\s+(?:do|have|hold|run|book|go on|go to)"
+    r"|(?:we'?re|we are) not\s+(?:doing|having|holding|running|booking|going on|going to))"
+    r"\s+(?P<what>[^,;:.!?\n()\u2013\u2014]+)"
+    r"|(?P<gone>(?:the|our|that|this)\s[^,;:.!?\n()\u2013\u2014]+?)\s+(?:is|are)\s+"
+    r"(?:off|cancell?ed|dropped|off the table|not happening))[.!]?\s*", re.IGNORECASE)
+MOVES_VALUE = _lazy_pattern(
+    r"\b(?:to|until|till|til|by|before|after|from|at|under|over|below|above|within|into|instead|rather|unless|if|when|"
+    r"except|but|and|or|then|now|keep|make|move|moved|set|use|switch|change|is|are|was|only|plus|minus|less|more|not)\b"
+    r"|\s-|-\s", re.IGNORECASE)
+
+
+def _names_what_it_drops(kind, quote, old_quotes):
+    """Whether quote only drops an option and every value word in it is one the dropped items' words hold.
+
+    Read word by word, so "the March 2027 trip" is not taken for a "March trip" and "March 20" not for "March 25".
+    """
+    match = DROP_ONLY.fullmatch(_plain_quotes(quote).strip())
+    dropped = match and (match["what"] or match["gone"])
+    if not dropped or MOVES_VALUE.search(dropped):
+        return False
+    held = set(_value_tokens(" ".join(old_quotes)))
+    words = _value_tokens(dropped)
+    return all(word in held for word in words if NAMES_VALUE[kind].search(word))
+
+
+def _plain_quotes(text):
+    return text.replace("\u2019", "'").replace("\u2018", "'")
+
+
+def _value_tokens(text):
+    return [word.strip(".,;:!?\"'()").lower() for word in _plain_quotes(text).split()]
 
 
 def _named_value(kind, text):
