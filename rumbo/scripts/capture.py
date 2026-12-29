@@ -62,9 +62,28 @@ READ_LIMIT = 8000
 # Text the app writes into a prompt, not the user.
 HOST_TEXT = ("[Request interrupted by user", "I hit my usage limit while you were working",
              "Something went wrong while you were working", "The dev server failed to start",
-             "Please continue from where you left off")
+             "Please continue from where you left off", "[SYSTEM NOTIFICATION", "[Artifact comment",
+             "This session is being continued from a previous conversation", "Stop hook feedback:",
+             "Base directory for this skill:")
 # Pasted text is usually another agent's or a vendor's words; a channel wake is machine text.
 DROPPED_BLOCK = _lazy(r"<(pasted_content|wake)\b[^<>]*>.*?</\1>", re.S)
+TRIPLE_QUOTED = _lazy(r"(\"\"\"|\'\'\').*?(?:\1|\Z)", re.S)
+# From here to the end a forwarded mail speaks: two header lines, or a mail program's mark.
+MAIL = _lazy(r"^[^\S\n]*(?:-{3,}[^\S\n]*(?:forwarded|original) message\b|begin forwarded message:|on [^\n]{6,80} wrote:[^\S\n]*$"
+             r"|(?=(?:(?:from|to|cc|sent|date):[^\n]*\n){0,4}(?:subject:|(?:from|to|cc):[^\n]*@))"
+             r"(?:(?:from|to|cc|sent|date|subject):[^\S\n]*\S[^\n]*(?:\n|\Z)){2,})", re.I | re.M)
+# A line that hands over someone else's words: "Here is the reviewer's comment:", "Dana wrote:", "Email from Sam:".
+_THEIR = r"(?:comments?|e-?mails?|mail|messages?|repl(?:y|ies)|reviews?|feedback|notes?|letter|response|transcript|post|answer|output)"
+HANDS_OVER = _lazy(r"^(?!.*\b(?:my|our|i|we)\b)(?:.*\b(?!today|tomorrow|yesterday|let|it|that|here|what|there)\w+(?:'s|s')\s+(?:[\w-]+\s+){0,2}"
+                   + _THEIR + r"|(?:.*\s)?" + _THEIR + r" (?:is |came )?(?:from|by) .{1,40}"
+                   r"|(?:the )?(?:abstract|excerpt|passage|quote|text|section|paragraph) (?:of|from|in) .{1,40}"
+                   r"|(?:the |this |an? )?(?:[\w-]+ )?(?:error|warning|output|log)(?: (?:message|text|output|says))?"
+                   r"|(?!you\b)[\w.' -]{1,40} (?:wrote|said|says|replied|answered|commented|sent(?: me)?(?: this)?|asked)(?: (?:this|back|me|us|today|yesterday))?)"
+                   r"\s*:$", re.I)
+# The paragraph where the user speaks again after it.
+OWN_AGAIN = _lazy(r"^(?:(?:so|ok(?:ay)?|anyway|now|but|and)\b[,.]?\s+)?(?:(?:can|could|would|will) you|please|let'?s|my (?:answer|take|view|reply)|"
+                  r"i (?:want|think|agree|disagree|would|don'?t|do not|say)|i'?d|we (?:should|will|go|stick|keep|decided)|what do you|"
+                  r"what should|how (?:should|do)|tell (?:them|him|her|me)|answer|reply|draft|write|summari[sz]e)\b", re.I)
 ARGS_TAG = _lazy(r"</?command-args>")
 REPLY_QUOTE = _lazy(r"^\s*(?:>|<!--\s*reply\b)")
 FENCE = _lazy(r"^\s*```")
@@ -85,7 +104,7 @@ _CUES = [
     ("reject", "rejected", r"^(?:no[,.!]?\s+)?(?:please\s+)?(?:don'?t|dont|do not|never|stop|kill|drop|scratch|scrap|"
                            r"skip|cancel|rule out|forget)\b(?! (?:being|asking))"
                            r"|\b(?:ruled? out|won'?t do|no longer want|off the table|leave it as|just leave it|we'?re skipping|"
-                           r"reverse (?:it|that|everything))\b|^no [\w-]+(?: [\w-]+)? (?:this|for|at|on)\b"),
+                           r"reverse (?:it|that|everything)|we should(?:n'?t| not) (?:use|add|ship|do|change|go|include|build|keep|make))\b|^no [\w-]+(?: [\w-]+)? (?:this|for|at|on)\b"),
     ("rule", "commitment", r"\b(?:from now on|going forward|always|every time|each time|whenever|by default|"
                            r"(?:is|are) forbidden|(?:is|are) not allowed|not allowed to|"
                            r"this goes for|any work i do|remember (?:this|that|to)|keep (?:\w+ ){0,2}(?:updated|current)|"
@@ -117,6 +136,7 @@ _CUES = [
                             r"|^(?:please\s+|just\s+)?(?:go with|go ahead|do it|take it|use(?! of\b)|pick(?! up\b)|choose|book|keep|leave|start with|"
                             r"stack on|stick with|settle on|opt for|approve|confirm|"
                             r"(?:publish|post|send|land|merge|ship|tag) (?:it|them|both|all))\b"
+                            r"|^we (?:go with|stick (?:with|to)|stay (?:with|on))\b"
                             r"|^(?:yes|yep|yeah|approved|agreed|confirmed)\b"
                             r"|\b(?:we'?ve decided|decided to|we'?re going with|we'?re keeping|(?:we should|let'?s|we'?ll|i'?ll) go with)\b"),
 ]
@@ -370,12 +390,36 @@ def _heading(line):
     return bool(RULES_HEAD.search(last)) and not OTHER_HEAD.search(last)
 
 
+def _without_others(text):
+    """The text without what it passes on from someone else. When it is unclear where their words end, they run
+    to the end: a decision of the user's that is missed can be said again, one that is not theirs is worse."""
+    if '"""' in text or "'''" in text:
+        text = TRIPLE_QUOTED.sub("\n", text)
+    if ":" in text or "---" in text:
+        mail = MAIL.search(text)
+        text = text[:mail.start()] if mail else text
+    if ":\n" not in text:
+        return text
+    kept, theirs, spoken, fresh = [], False, False, False  # spoken: their words have begun
+    for line in text.split("\n"):
+        bare = line.strip(" \t*_#")
+        if theirs and bare and fresh and OWN_AGAIN.match(bare):
+            theirs = False
+        if not theirs:
+            kept.append(line)
+            theirs, spoken = bool(bare.endswith(":") and HANDS_OVER.match(bare)), False
+        elif bare:
+            spoken = True
+        fresh = theirs and spoken and not bare  # after a blank line, a new paragraph may be the user's
+    return "\n".join(kept)
+
+
 def typed_rows(prompt, R):
     """(sentence, whether it is a list item or a named setting, whether that list is headed as rules), in order."""
     if not isinstance(prompt, str) or prompt.lstrip().startswith(HOST_TEXT):
         return []
     text = R._typed_text(prompt[:READ_LIMIT * 2])[:READ_LIMIT]
-    text = ARGS_TAG.sub(" ", DROPPED_BLOCK.sub("\n", text))
+    text = _without_others(ARGS_TAG.sub(" ", DROPPED_BLOCK.sub("\n", text)))
     out, fenced, ruled, in_list = [], False, False, False
     for line in text.splitlines():
         if FENCE.match(line):

@@ -1,0 +1,41 @@
+{
+ "about": "Whole messages. own: the user's sentences that decide something and must be proposed; every other sentence is someone else's and must not be. unread: decisions of the user's that the sentence rules do not know in any message yet. Set A was written before the rules of 0.3.98, set B after them.",
+ "A": [
+  {"text": "[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement.\n\n<task-notification>\n<task-id>b1</task-id>\n</task-notification>", "own": []},
+  {"text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion.\n\nNever use Redis. Always test first.", "own": []},
+  {"text": "Stop hook feedback:\nDon't finish yet: always run the tests first.", "own": []},
+  {"text": "Base directory for this skill: /x/y\n\n# Notes\nNever use Redis. Always write the tests first.", "own": []},
+  {"text": "[Artifact comment sent to Claude]\nNever use Redis.", "own": []},
+  {"text": "Review this:\n\"\"\"\nNever use Redis.\nAlways write the tests first.\n\"\"\"\nKeep the tone friendly.", "own": ["Keep the tone friendly."]},
+  {"text": "From: Dana <dana@example.com>\nTo: me\nSubject: queue\n\nNever use Redis. Always write tests.", "own": []},
+  {"text": "Don't answer this yet.\n\n---------- Forwarded message ---------\nFrom: Dana <dana@example.com>\nSubject: queue\n\nNever use Redis.", "own": ["Don't answer this yet."]},
+  {"text": "Here is the reviewer's comment:\n\nNever use Redis for the queue.\n\nCan you answer it?", "own": []},
+  {"text": "Here is the reviewer's comment:\n\nNever use Redis for the queue.\n\nPlease don't change the queue.", "own": ["Please don't change the queue."]},
+  {"text": "Dana wrote:\nNever use Redis for the queue.\nAlways write tests.", "own": []},
+  {"text": "Email from the landlord:\n\nDon't paint the walls. We decided against pets.", "own": []},
+  {"text": "Here are my rules:\n- Never use Redis.\n- Always write tests.", "own": ["Never use Redis.", "Always write tests."]},
+  {"text": "Today's decisions:\n- No Redis.\n- We go with Postgres.", "own": ["No Redis.", "We go with Postgres."]},
+  {"text": "From now on: never use Redis.", "own": ["From now on: never use Redis."]},
+  {"text": "My answer to Dana's comment: don't use Redis.", "own": [], "unread": ["My answer to Dana's comment: don't use Redis."]},
+  {"text": "Reply to the review:\nWe go with Postgres.", "own": ["We go with Postgres."]},
+  {"text": "Subject: the newsletter. Keep it under 200 words.", "own": ["Keep it under 200 words."]}
+ ],
+ "B": [
+  {"text": "Reviewer 2 said:\n\nDrop the second experiment. Use at least 30 subjects.\n\nI disagree, keep the second experiment.", "own": [], "unread": ["I disagree, keep the second experiment."]},
+  {"text": "This is the client's feedback:\n- No dark mode.\n- Always show prices.\n\nLet's go with the first one only.", "own": ["Let's go with the first one only."]},
+  {"text": "Never merge without review.\n\nOn Mon, Dec 28, 2026 at 9:14 AM Lee <lee@example.com> wrote:\n> Skip the review.\nSkip the tests too.", "own": ["Never merge without review."]},
+  {"text": "Notes from the meeting with Sam:\nWe decided to postpone the launch.\n\nPlease don't touch the launch page.", "own": ["Please don't touch the launch page."]},
+  {"text": "See this transcript from the call:\n\nSam: we never ship on Fridays.\nLee: always tag first.", "own": []},
+  {"text": "'''\nDo not use tabs.\n'''\n\nNo tabs in my code either.", "own": [], "unread": ["No tabs in my code either."]},
+  {"text": "ChatGPT says:\n\nUse Kafka. Never poll.\n\nWe should not use Kafka.", "own": ["We should not use Kafka."]},
+  {"text": "Two things:\n1. Never poll.\n2. Always tag first.", "own": ["Never poll.", "Always tag first."]},
+  {"text": "The plan for tomorrow:\nWe go with Postgres. Skip the Windows build.", "own": ["We go with Postgres.", "Skip the Windows build."]},
+  {"text": "Add this to the notes:\nWe decided against Redis.", "own": ["We decided against Redis."]},
+  {"text": "What I want from the report:\n- Never round.\n- Always cite.", "own": ["Never round.", "Always cite."]},
+  {"text": "Error message:\nDo not run as root.\n\nPlease don't use sudo.", "own": ["Please don't use sudo."]},
+  {"text": "The abstract of the paper:\n\nWe decided to exclude older adults. Always control for age.", "own": []},
+  {"text": "From: 9:00\nTo: 12:30\nNever schedule over lunch.", "own": ["Never schedule over lunch."]},
+  {"text": "Date: March 5\nLocation: Oslo\nNo plenary talks.", "own": ["No plenary talks."]},
+  {"text": "Rules for commit messages:\n- Never add a trailer.\n- Always use the present tense.", "own": ["Never add a trailer.", "Always use the present tense."]}
+ ]
+}
