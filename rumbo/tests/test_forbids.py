@@ -163,6 +163,81 @@ class ForbidsTests(unittest.TestCase):
             with self.subTest(quote=quote):
                 self.assertEqual(forbids.suggestions(quote), texts)
 
+    def test_the_names_a_rule_suggests(self):
+        for quote, names in (
+                ("Never use Redis for the queue.", ["Redis"]),
+                ("No GraphQL.", ["GraphQL"]),
+                ("Don't use Tailwind.", ["Tailwind"]),
+                ("Mapbox is out.", ["Mapbox"]),
+                ("No jQuery, please.", ["jQuery"]),
+                ("Do not install Docker or Podman.", ["Docker", "Podman"]),
+                ("Avoid Next.js.", ["Next.js"]),
+                ("We don't use Kafka anymore.", ["Kafka"]),
+                ("Never add Sentry.", ["Sentry"]),
+                ("MongoDB is off the table.", ["MongoDB"]),
+                ("No Windows build.", []),
+                ("No meetings on Friday.", []),
+                ("Don't email Dana.", []),
+                ("Use Postgres.", []),
+                ("Don't merge PR 12.", []),
+                ("No English version.", []),
+                ("Never use Redis unless I say so.", []),
+                ("Use Postgres instead of Redis.", []),
+                ("Don't touch the README.", []),
+                ("No tabs.", []),
+                ("Never push on Monday.", []),
+                ("I don't want a summary.", []),
+                ("Don't write to Notion yet.", []),
+                ("Please don't bring in Webpack for this.", ["Webpack"]),
+                ("No Firebase or Supabase.", ["Firebase", "Supabase"]),
+                ("Never import Lodash.", ["Lodash"]),
+                ("Stop using Moment.js.", ["Moment.js"]),
+                ("Let's not use Selenium here.", ["Selenium"]),
+                ("TypeORM is banned.", ["TypeORM"]),
+                ("We should not go with AWS.", ["AWS"]),
+                ("Skip Storybook.", ["Storybook"]),
+                ("Do it without Electron.", ["Electron"]),
+                ("Don't include Table 3.", []),
+                ("No Slack messages at night.", []),
+                ("Never use CAPITALS in headings.", []),
+                ("Avoid Section 4.", []),
+                ("Don't add Lee as a reviewer.", []),
+                ("No, use Vue.", []),
+                ("Not Monday.", []),
+                ("Don't use the API key.", []),
+                ("Drop the Chicago trip.", []),
+                ("Never use Latin.", []),
+                ("No PDF export.", []),
+                ("Don't bring in Terraform.", ["Terraform"]),
+                ("No Bootstrap in this project.", ["Bootstrap"]),
+                ("Never switch to Yarn.", ["Yarn"]),
+                ("We won't use OpenSSL here.", ["OpenSSL"]),
+                ("Avoid Celery and RabbitMQ.", ["Celery", "RabbitMQ"]),
+                ("Drop Babel.", ["Babel"]),
+                ("Elasticsearch is out.", ["Elasticsearch"]),
+                ("Don't use Dana's draft.", []),
+                ("No Mac support.", []),
+                ("Never include Appendix B.", []),
+                ("Skip Chapter 3.", []),
+                ("Don't add me to Slack.", []),
+                ("No emails to Lee.", []),
+                ("Never deploy without QA.", []),
+                ("Don't use First Person.", [])):
+            with self.subTest(quote=quote):
+                self.assertEqual(forbids.suggestions(quote), names)
+
+    def test_from_the_rule_to_the_held_write(self):
+        self.save()
+        _code, out = self.script("add", "--quote", "-", "--status", "rejected", "--text", "No Redis", "--id", "R1",
+                                 stdin="Never use Redis for the queue.")
+        self.assertIn(" R1 Redis", out)
+        self.assertIsNone(self.write("import redis", name="a.py"))
+        self.script("never", "R1", "Redis")
+        self.assertIn('- "Redis", by R1: "Never use Redis for the queue."', self.write("import redis", name="b.py"))
+        self.assertIsNotNone(self.run_command("pip install redis"))
+        self.assertIsNone(self.write("import predis", name="c.py"))
+        self.assertIsNone(self.run_command("pip install psycopg"))
+
 
 if __name__ == "__main__":
     unittest.main()

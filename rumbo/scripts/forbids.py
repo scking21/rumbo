@@ -17,7 +17,7 @@ READS = re.compile(r"^(?:\w+=\S*\s+)*(?:sudo\s+)?(?:(?:e|f|z)?grep|rg|ag|ack|git
 DASH = "\u2014"
 WORDS_FOR = ((re.compile(r"\bem[- ]?dash(?:es)?\b", re.I), DASH), (re.compile(r"\ben[- ]?dash(?:es)?\b", re.I), "\u2013"),
              (re.compile(r"\bforce[- ]push(?:es|ed|ing)?\b", re.I), "--force"))
-RULES_OUT = re.compile(r"\b(?:never|no|not|don'?t|do not|without|avoid|stop|forbidden|banned)\b", re.I)
+RULES_OUT = re.compile(r"\b(?:never|no|not|don'?t|won'?t|do not|without|avoid|stop|forbidden|banned)\b", re.I)
 QUOTED = re.compile(r"\"([^\"\n]{4,60})\"|`([^`\n]{4,60})`|\u201c([^\u201d\n]{4,60})\u201d|(?<!\w)'([^'\n]{4,60})'(?!\w)"
                     r"|\b([A-Z]\w+(?:-[A-Z]\w+)+)\b")
 
@@ -160,17 +160,37 @@ def reason(hits):
     return "\n".join(lines)
 
 
+# A tool or product ruled out by name: "Never use Redis for the queue", "No GraphQL", "Mapbox is out". Not a name that
+# only describes another word ("No Windows build"), nor a day, a month or a language.
+_NAME = (r"(?P<name>(?!(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|(?:January|February|March|April|May|June|July|August|September|October|"
+         r"November|December|English|British|American|German|French|Spanish|Latin|Roman|I|OK|No|Never|Please|CAPITALS|CAPS)\b)"
+         r"(?:[A-Z][\w+#-]*[\w+#]|[a-z]+[A-Z]\w*)(?:\.[a-z]{2,3}\b)?)")
+_ENDS = r"(?=\s*(?:[.,;:!)]|$)|\s+(?:for|in|on|at|and|or|here|anymore|any more|again|because|since|until|instead|either|anywhere|ever)\b)"
+NAMED = (re.compile(r"\b(?i:use|using|add|adding|install|import|include|bring in|switch to|move to|go with|no|without|avoid|skip|drop|ditch|and|or)\s+" + _NAME + _ENDS),
+         re.compile(r"^" + _NAME + r"\s+(?:is|are) (?:out|off the table|forbidden|banned|not allowed)\b"))
+
+
+def names(quote):
+    """The tools and products that the user's sentence rules out by name."""
+    if NAMED[1].search(quote):
+        return [NAMED[1].search(quote).group("name")]
+    start = RULES_OUT.search(quote) or re.match(r"(?:skip|drop|ditch)\b", quote, re.I)
+    if not start or re.match(r"no\s*,", quote, re.I) or re.search(r"\b(?:instead of|rather than|unless|except|without)\b", quote[start.end():], re.I):
+        return []
+    return list(dict.fromkeys(match.group("name") for match in NAMED[0].finditer(quote[start.start():])))
+
+
 def suggestions(quote):
     """Exact text that a rule of the user's rules out, for the agent to confirm: what it quotes after its "never",
     a hyphenated name such as Co-Authored-By, an em dash, --force for a force push."""
     start = RULES_OUT.search(quote)
     if not start:
-        return []
+        return names(quote)[:5]
     rest = quote[start.end():]
     # `never push to "main"` names a place, not text.
     texts = [next(group for group in match.groups() if group) for match in QUOTED.finditer(rest)
              if not re.search(r"\b(?:to|on|onto|from|in|into|at|of|branch|file|folder)\s*$", rest[:match.start()], re.I)]
-    return list(dict.fromkeys(texts + [text for words, text in WORDS_FOR if words.search(rest)]))[:5]
+    return list(dict.fromkeys(texts + [text for words, text in WORDS_FOR if words.search(rest)] + names(quote)))[:5]
 
 
 # A rule about wording covers the agent's answers; one about commits, code or files alone does not, and "never use
