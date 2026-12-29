@@ -1112,7 +1112,24 @@ def cmd_add(args, R):
         elif (row or {}).get("changes"):
             line += " (it may change %s; if it does, list that id in this item's replaces)" % ", ".join(row["changes"])
         print(line)
+        ruled_out = _ruled_out(item, R)
+        if ruled_out:
+            print(ruled_out % (args.record, item["id"]))
     return 0
+
+
+def _ruled_out(item, R):
+    """How to have exact text that this item's words rule out held by the hooks, or None."""
+    try:
+        import shlex
+        rules = R._forbids()
+        texts = rules.suggestions(item["quote"]) if item["status"] not in rules.NOT_IN_FORCE else []
+    except Exception:
+        return None
+    if not texts:
+        return None
+    return ('  It seems to rule out exact text. If so, have a write or command with it held first: python3 "%s" never '
+            '--record "%%s" %%s %s' % (os.path.abspath(R.__file__), " ".join(map(shlex.quote, texts)).replace("%", "%%")))
 
 
 def cmd_pending(args, R):

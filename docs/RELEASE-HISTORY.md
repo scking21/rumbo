@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-29 · [0.3.90 · Banned text is caught before it lands](UPDATE-2026-12-29-ruled-out-text.md)
 - 2026-12-29 · [0.3.89 · What you type while the agent works is caught](UPDATE-2026-12-29-typed-while-working.md)
 - 2026-12-29 · [0.3.88 · The first message's rules reach the record](UPDATE-2026-12-29-rules-first-message.md)
 - 2026-12-29 · [0.3.87 · The rules in a brief are kept](UPDATE-2026-12-29-brief-rules.md)

@@ -59,6 +59,9 @@ When the prompt hook shows proposals (`rumbo: this message may hold decisions`),
 record each one that affects later work with `add --from P<n>`, checking its
 suggested status against the status rules below and passing `--replaces` when it
 changes an item (`may change` names the likely ones). Skip the rest: they lapse.
+When a rule bans exact text ("no Co-Authored-By lines", "never use em dashes"),
+`add` prints a `never` command; run it if the text is right. A write or command
+with that text is then held once, before it goes through.
 A later session in the same project keeps the same record: go on updating it
 there. When the Stop gate reports `record: BEHIND`, two or more of the
 session's messages give amounts that no item holds; record what the user

@@ -3982,6 +3982,10 @@ def _validate_outcomes(record):
     return faults
 
 
+NEVER_TEXTS = 10
+NEVER_LENGTH = 200
+
+
 def validate_record(record):
     """Return a list of fault strings: '<path>: <CODE>: <hint>'."""
     faults = []
@@ -4082,6 +4086,14 @@ def validate_record(record):
 
         if item.get("scope") is not None and not isinstance(item["scope"], str):
             fault("%s.scope" % base, "RECORD_MISSING_FIELD", "scope must be a string")
+
+        never = item.get("never")
+        if never is not None and not (isinstance(never, list) and len(never) <= NEVER_TEXTS and all(
+                isinstance(text, str) and text.strip() and len(text) <= NEVER_LENGTH and
+                not (len(text.strip()) < 3 and text.strip().isalnum()) for text in never)):
+            fault("%s.never" % base, "RECORD_BAD_NEVER",
+                  "never lists at most %d exact texts the user ruled out, each up to %d characters and more than "
+                  "two letters or digits" % (NEVER_TEXTS, NEVER_LENGTH))
 
         replaces = item.get("replaces")
         if replaces is not None:
@@ -8159,6 +8171,10 @@ def _kept_note(record_path):
         sys.path.pop(0)
 
 
+def _never_command(args):
+    return _forbids().cmd_never(args, sys.modules[__name__])
+
+
 def _capture_command(name):
     """The add, pending or dismiss command, run by capture.py."""
     def run(args):
@@ -8427,7 +8443,13 @@ def cmd_pre_write(args):
         payload = _hook_payload()
         if payload is None:
             return 0
-        output = _pre_write(args, payload)
+        tool_input = payload.get("tool_input")
+        command = isinstance(tool_input, dict) and isinstance(tool_input.get("command"), str)
+        output = None if command else _pre_write(args, payload)
+        ruled_out = _ruled_out_hold(args, payload)
+        if ruled_out:
+            shown = (output or {}).get("permissionDecisionReason") or (output or {}).get("additionalContext")
+            output = _hold("\n".join(filter(None, [ruled_out, shown])))
         said = _midturn_note(args, payload)
         if said:
             output = output or {}
@@ -8438,6 +8460,54 @@ def cmd_pre_write(args):
     except Exception:
         pass
     return 0
+
+
+def _in_record_dir(args, payload):
+    """True when the write's target is inside the record's own directory."""
+    tool_input = payload.get("tool_input")
+    target = (tool_input.get("file_path") or tool_input.get("notebook_path")) if isinstance(tool_input, dict) else None
+    if not isinstance(target, str) or not target:
+        return False
+    record_dir = os.path.realpath(os.path.dirname(os.path.abspath(args.record)))
+    base = payload.get("cwd") if isinstance(payload.get("cwd"), str) else os.getcwd()
+    full = os.path.realpath(os.path.join(base, target))
+    return full == record_dir or full.startswith(record_dir + os.sep)
+
+
+def _forbids():
+    """forbids.py beside this script, imported only for a record whose items list text in "never"."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import forbids
+    finally:
+        sys.path.pop(0)
+    return forbids
+
+
+def _ruled_out_hold(args, payload):
+    """Why this write or command is held for text an item in force rules out, or None. Each such text is held
+    once per file or command; without a marker to remember it, nothing is held. A fault never stops the tool."""
+    try:
+        record = load_record(args.record)
+        if not any(isinstance(item, dict) and item.get("never") for item in record.get("items") or []):
+            return None
+        marker = _marker_path(payload.get("session_id"), ".never")
+        if marker is None or validate_record(record) or _in_record_dir(args, payload):
+            return None
+        rules = _forbids()
+        try:
+            with _open_marker(marker) as handle:
+                seen = handle.read().split()
+        except OSError:
+            seen = []
+        hits = [hit for hit in rules.found(record, payload, sys.modules[__name__]) if hit[0] not in seen]
+        if not hits or len(seen) >= rules.MAX_HOLDS:
+            return None
+        with _open_marker(marker, "w") as handle:
+            handle.write("\n".join(seen + [hit[0] for hit in hits]))
+        return rules.reason(hits)
+    except Exception:
+        return None
 
 
 def _midturn_note(args, payload):
@@ -8462,15 +8532,8 @@ def _midturn_note(args, payload):
 def _pre_write(args, payload):
     """The hook output's fields for the record's own state, or None."""
     tool_input = payload.get("tool_input")
-    target = None
-    if isinstance(tool_input, dict):
-        target = tool_input.get("file_path") or tool_input.get("notebook_path")
-    record_dir = os.path.realpath(os.path.dirname(os.path.abspath(args.record)))
-    if isinstance(target, str) and target:
-        base = payload.get("cwd") if isinstance(payload.get("cwd"), str) else os.getcwd()
-        full = os.path.realpath(os.path.join(base, target))
-        if full == record_dir or full.startswith(record_dir + os.sep):
-            return
+    if _in_record_dir(args, payload):
+        return
     session_id = payload.get("session_id")
     try:
         record = load_record(args.record)
@@ -10109,6 +10172,12 @@ def build_parser():
     add_record_option(dismiss)
     dismiss.add_argument("ids", nargs="+", metavar="P<n>")
 
+    never = subparsers.add_parser("never", help="exact text an item rules out: the hooks hold a write or command with it")
+    add_record_option(never)
+    never.add_argument("id", metavar="ID")
+    never.add_argument("texts", nargs="*", metavar="TEXT")
+    never.add_argument("--clear", action="store_true", help="hold nothing for this item")
+
     add_record_option(subparsers.add_parser("carry", help="print the record as text for another computer's session"))
     resume = subparsers.add_parser("resume", help="join a carried record, read from stdin, into this one")
     add_record_option(resume)
@@ -10190,6 +10259,7 @@ def main(argv=None):
         "add": _capture_command("cmd_add"),
         "pending": _capture_command("cmd_pending"),
         "dismiss": _capture_command("cmd_dismiss"),
+        "never": _never_command,
         "carry": _cloud_command,
         "resume": _cloud_command,
         "finish": _cloud_command,
