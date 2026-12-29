@@ -207,6 +207,19 @@ _SHORT = [
                            r"|^(?:the|our|my|that) (?!" + _TROUBLE + r"\b)[\w' -]{2,30}? (?:has to go|have to go|must go)[.!]?$"
                            r"|\b(?:is|are|'?re) out unless\b|\bdecided (?:against|not to)\b"
                            r"|^(?:cut|remove|exclude|omit|leave|take) .{1,40}? (?:from|out of) (?:v?\d|the (?:first|mvp|release|scope|plan|app)\b)"),
+    # An order for the work, a way back, a pick, and the same rule for something else.
+    ("rule", "commitment", r"^(?:please\s+)?(?:let'?s\s+)?(?:begin with (?=[^,?]{1,50}, then )|(?:do|write|build|finish|ship|fix) (?=.* first\b))(?!it\b|that\b|this\b|your\b)[^,?]{1,50}?(?: first)?(?:,? (?:and )?then |,? and )\w"
+                           r"|^(?!(?:at|the|i|it|that|this|he|she|we|they|you|first)\b)(?!.*\byour\b)[\w' -]{2,30} first, (?:then |and then )?(?!(?:it|i|he|she|they|we|you|nothing|there)\b)(?!.*\bi'll\b)[\w' -]{2,40}[.!]?$"
+                           r"|^(?:please\s+)?(?:write|put|finish|build|do|ship|fix|make) (?!it\b|that\b|this\b)[^,?]{2,40}? before (?:the|you|any|we)\b(?! (?:meeting|call|weekend|end)\b)"
+                           r"|^(?!(?:we|i|you|they|he|she|it|that|this|the)\b)[\w' -]{2,30} (?:come|comes|go|goes) (?:before|after) (?:the |any )?(?!a\b|an\b|lunch\b)[\w-]+(?: [\w-]+)?[.!]?$"
+                           r"|^(?:the )?same (?:(?:rule )?(?:goes|applies) (?:for|to)|rule (?:for|to)) \w"),
+    ("adopt", "commitment", r"^(?:please\s+)?(?!.* and (?:look|check|tell|see|show|try|read|run|open|do)\b)(?:go back|revert|switch back|roll back) to (?:the|my|our|using) (?!(?:start|end|top|beginning|bottom|page|file|(?:last|first) (?:error|step|line|page|message))\b)\w"
+                            r"|^(?:please\s+)?(?:bring back|restore) (?:the|my|our) (?!(?:results?|page|file|window|tab|backup|database|session|server)\b)\w|^undo the [\w-]+(?: [\w-]+)?(?: and|,)(?: but)? (?:keep|leave|use|go)\b"
+                            r"|^i(?:'d| would) (?:go (?:with|for)|take|pick|choose|keep) (?:(?:the|option|number|both)\b|an? (?!(?:look|break|walk|nap|guess|second|minute|moment|step|chance|eye)\b))"
+                            r"|^(?:please\s+)?(?:write|phrase|word) (?!it\b)[\w' -]{2,30} in (?:the )?(?:first|third|second|past|present|active|passive|plain)\b"
+                            r"|, (?:use|go with|keep) (?:that|it|the old one)[.!]?$|^not (?:that|this) one, the \w"
+                            r"|^i want the (?:[\w-]+ ){1,2}(?:version|layout|one|option|design|title|format|style)[.!]?$"
+                            r"|^stick (?:to|with) (?:the|our|my) \w"),
     ("defer", "deferred", r"^(?:please\s+)?(?:park|shelve|table|push back|hold) .{1,40}? (?:until|till|for (?:now|later|v?\d))\b"),
     ("adopt", "commitment", r"^(?!(?:here|there|so|as|that|this|what|how|where|who|it)\b)[\w+#./` -]{1,40}? it is[.!]?$"
                             r"|^(?:option|choice|plan|approach|number|version)\s+(?:[a-e]|\d{1,2})(?:,? please)?[.!]?$"
@@ -245,7 +258,8 @@ DATED_ORDER = _lazy(r"^(?:please\s+)?(?:check|call|email|send|ship|publish|relea
 GOAL = _lazy(r"^(?:(?:the |my |our )?(?:goal|objective)(?: for (?:today|this session|this week))?\s*(?::|is)|"
                   r"success is)\b", re.I)
 QUESTION = _lazy(r"\?\s*$|^(?:what|how|why|who|whose)\b|^(?:where|when|which)\s+(?:is|are|do|does|did|can|"
-                      r"should|will|would)\b|^(?:is|are|do|does|did|can|could|would|should|will|has|have)\s+"
+                      r"should|will|would)\b|^(?!do (?:the|my|our|that|this) [^?]{1,50} first(?:,| and\b))"
+                      r"(?:is|are|do|does|did|can|could|would|should|will|has|have)\s+"
                       r"(?:i|you|we|they|it|he|she|this|that|there|the|my|our)\b", re.I)
 # The agent's question offers the user a choice (not a request to act, like "can you click Sign in?").
 CHOICE_QUESTION = _lazy(r"\b(?:which|or|prefer|should (?:we|i|it|the|this)|do you want|would you like|"
@@ -298,7 +312,8 @@ def _work_clause(text):
     return True
 
 
-LEAD_IN = _lazy(r"^(?:oh,? )?(?:and |plus,? )?also,? (?=\S)", re.I)  # "Also never deploy on Fridays."
+LEAD_IN = _lazy(r"^(?:oh,? )?(?:and |plus,? )?also,? (?=\S)"
+                r"|^(?:no,? )?(?:i )?(?:disagree|don'?t agree|do not agree)[,;:] (?=\S)|^no, (?=(?:keep|use|leave|go with|make) (?!your\b|sure\b|going\b))|^(?:neither(?: of (?:those|them))?|wrong|not that one), (?=\S)", re.I)  # "Also never deploy on Fridays."
 COMPLAINT = _lazy(r"^(?:you (?:assumed|are|were|did|didn'?t|have|hallucinat|ignored|failed|drifted|need to do a "
                        r"better)|stop being|why)\b", re.I)
 SCOPE = _lazy(r"\b(?:for (?:this|the) [\w -]{2,30}? only|for (?:this|the) (?:workshop|project|release|session|"

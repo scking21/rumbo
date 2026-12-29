@@ -1,0 +1,203 @@
+# Labels as in statements.tsv: 1 a decision, 0 not one, m a decision still missed, f still wrongly proposed. Sets 1 and 2 were written before the rules of 0.3.102, 3 to 6 each after the fixes for the one before.
+# Set 1
+1	I disagree, keep the second experiment.
+m	No tabs in my code either.
+1	Do B first, then A.
+1	I'd go with the second title.
+1	Neither, go back to the old layout.
+1	Start with the parser, then the exporter.
+1	Tests come before the refactor.
+1	I prefer the shorter intro.
+1	Go back to the version from yesterday.
+1	Leave the footer the way it was.
+m	Disagree. The first chart stays.
+1	Write the summary in first person.
+1	Put the results before the methods.
+1	I'd rather have one file than five.
+1	Finish the search before you touch the map.
+1	Let's do the audit first and the fixes after.
+1	The old name was better, use that.
+1	I like option two better, go with it.
+1	Undo the rename and keep the rest.
+1	Same rule for the tests.
+0	I disagree with that review.
+0	What comes first, A or B?
+0	Which title would you go with?
+0	The first test failed, then the second.
+0	Go back and check the log.
+f	I like the chart.
+0	Would you rather have one file?
+0	Start the server.
+0	Did you finish the search?
+0	The old name was in the readme.
+0	Then what?
+0	Neither of them loaded.
+0	Put it on.
+f	Leave it running.
+0	The summary is in first person.
+0	Run the first test, then the second.
+0	Undo.
+0	Is the same rule in the tests?
+0	He said he disagrees.
+f	I'd like to see the second title.
+# Set 2
+1	Exporter first, parser second.
+1	Write the tests before the fix.
+1	I'd take the blue one.
+1	Neither of those, use a plain table.
+m	Not that one, the other chart.
+1	Revert to the old intro.
+1	Do the research first and then write.
+1	No, keep both columns.
+m	I don't agree, the limit stays at five.
+1	Conclusion first, then the evidence.
+1	Switch back to the old sidebar.
+1	I'd go for the longer version.
+1	Same goes for the headings.
+1	Bring back the old menu.
+1	Restore the original order.
+1	Map first, everything else later.
+1	Wrong, use the median.
+1	I want the short version.
+1	Stick to the original plan.
+1	Begin with the data model, then the screens.
+0	First I saw an error, then nothing.
+0	I'd go there on Friday.
+0	I don't agree with him.
+0	It went back to the old page.
+0	No, it broke.
+0	The first one failed.
+0	Open the file, then close it.
+0	Not that one.
+0	Wrong file.
+0	I'd say it works.
+0	Before the fix it was slow.
+0	Go back a page.
+0	Revert?
+0	Same here.
+f	I want to see it.
+0	The old menu was blue.
+0	Bring it up again tomorrow.
+0	Do that first.
+0	He'd go with the second one.
+0	At first it loaded, then it hung.
+# Set 3
+m	Do the parser before anything else, then the docs.
+1	Put the summary first, details after.
+1	I'd keep the old header.
+1	I don't agree, use the average.
+1	Go back to the first draft.
+1	Let's finish the tests first, then the readme.
+1	I want the simple layout.
+1	Begin with the introduction, then the methods.
+1	No, leave the title alone.
+1	Neither, use Postgres.
+1	Write the abstract in past tense.
+1	Tables go after the text.
+1	Stick to the first plan.
+1	Roll back to our last release.
+1	The same rule applies to captions.
+0	I want a coffee first.
+0	The table goes after a while.
+0	Go back to the start of the video.
+0	I'd take a look at it.
+0	I want the logs.
+0	No, that is the old one.
+0	We go before the judge.
+0	Do your best first and then rest.
+0	Run it once before the call.
+0	The build comes after the push and it failed.
+0	I'd keep an eye on it.
+0	Stick around.
+0	Begin.
+0	I tried the parser first, then gave up.
+0	Return to the file and read line 3.
+# Set 4
+1	Do the audit first, then the write up.
+1	Fix the crash first and then the layout.
+1	Charts come before tables.
+1	Go back to our first structure.
+1	Revert to the numbered headings.
+1	I'd pick the middle option.
+1	No, use the 2024 data.
+m	Neither, stay with the current one.
+1	Disagree, leave the title.
+1	Bring back the search bar.
+1	Same goes for the footer.
+1	I want the plain version.
+1	Stick with my wording.
+1	Put the chart before the table.
+1	Begin with the api, then the client.
+0	Go back to the page you had open.
+0	The next one comes after lunch.
+0	Same thing for lunch.
+0	He goes before me.
+0	I'd take a break.
+0	Go back to the last error.
+0	Write it down first.
+0	Do you want the first one?
+0	Bring back the results.
+0	No, keep going.
+0	I want the one I sent.
+0	Undo the last step.
+0	No, use your head.
+f	Stick with it.
+0	Fix it first.
+# Set 5
+1	Do our tests first, then the release.
+1	Finish chapter one before the figures.
+1	Go back to the simple prompt.
+1	I'd go with the earlier date.
+1	The same rule goes for the notes.
+m	No, make the button bigger.
+1	Methods first, results second.
+1	Restore the old colours.
+1	I disagree, use the smaller sample.
+1	I want the long format.
+1	Captions go after figures.
+1	Not this one, the green one.
+1	Ship the api first and then the app.
+1	Phrase the title in plain words.
+0	Go back to the app and look again.
+f	I'd take the bus.
+0	Same goes.
+0	Dinner first, then I'll look.
+0	Do the tests pass?
+0	I want the answer.
+f	No, make sure it saved.
+0	Restore the backup.
+0	I'd keep going.
+0	Take the first left and then right.
+0	The meeting comes before lunch.
+0	Undo the change and tell me what it did.
+0	Not that one, the second time.
+0	Finish before the deadline.
+# Set 6
+1	Fix the login first, then the colours.
+1	Results come before discussion.
+1	Revert to the first wording.
+1	I'd choose the lighter font.
+1	Same goes for the appendix.
+1	No, use metres.
+1	Budget first, schedule second.
+1	Go back to my outline.
+1	I don't agree, keep it at ten.
+1	I want the two column layout.
+1	Write the intro before the methods.
+m	Word it in the present tense.
+1	Begin with the map, then the list.
+1	Switch back to the free plan.
+f	Go back to the menu.
+0	I'd pick you up at nine.
+0	Finish your lunch first, then call.
+0	The second one goes after five minutes.
+f	No, use the other door.
+f	Same rule as always.
+0	I want the link.
+0	Undo that.
+0	First things first, then.
+0	Bring back the window.
+0	The bug comes after the login.
+0	I'd go with you.
+0	Build it before the demo.
+0	Do the first one.

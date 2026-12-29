@@ -21,7 +21,7 @@
   {"text": "Subject: the newsletter. Keep it under 200 words.", "own": ["Keep it under 200 words."]}
  ],
  "B": [
-  {"text": "Reviewer 2 said:\n\nDrop the second experiment. Use at least 30 subjects.\n\nI disagree, keep the second experiment.", "own": [], "unread": ["I disagree, keep the second experiment."]},
+  {"text": "Reviewer 2 said:\n\nDrop the second experiment. Use at least 30 subjects.\n\nI disagree, keep the second experiment.", "own": ["I disagree, keep the second experiment."]},
   {"text": "This is the client's feedback:\n- No dark mode.\n- Always show prices.\n\nLet's go with the first one only.", "own": ["Let's go with the first one only."]},
   {"text": "Never merge without review.\n\nOn Mon, Dec 28, 2026 at 9:14 AM Lee <lee@example.com> wrote:\n> Skip the review.\nSkip the tests too.", "own": ["Never merge without review."]},
   {"text": "Notes from the meeting with Sam:\nWe decided to postpone the launch.\n\nPlease don't touch the launch page.", "own": ["Please don't touch the launch page."]},

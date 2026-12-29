@@ -1,7 +1,7 @@
 # Labels as in statements.tsv. Sets 1 and 2 were written before the rules of 0.3.100 (set 2 before they were checked), 3 and 4 each after the fixes for the one before.
 # Set 1
 1	We go live without the search page.
-m	I disagree, keep the second experiment.
+1	I disagree, keep the second experiment.
 m	No tabs in my code either.
 m	Postgres is fine, stop looking for alternatives.
 1	I don't care about IE11.
@@ -10,7 +10,7 @@ m	Postgres is fine, stop looking for alternatives.
 m	I'd say Friday.
 m	The cheaper one.
 m	Both.
-m	Do B first, then A.
+1	Do B first, then A.
 1	It should work offline.
 1	It needs to load in under a second.
 1	The tone should feel friendly.
@@ -58,8 +58,8 @@ m	Tests have to pass before anything is merged.
 1	Count duplicates once.
 1	Round down, not up.
 m	The first one, but shorter.
-m	Neither, go back to the old layout.
-m	I'd go with the second title.
+1	Neither, go back to the old layout.
+1	I'd go with the second title.
 1	Assume everyone has read the paper.
 1	Treat weekends as working days.
 1	Ask before installing anything.
