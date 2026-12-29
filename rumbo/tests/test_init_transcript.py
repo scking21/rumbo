@@ -96,6 +96,14 @@ class InitTranscriptTests(unittest.TestCase):
         self.assertNotIn('"Let\'s book the hall', done)
         self.assertIn('"Keep the bar open."', done)
 
+    def test_a_rule_taken_as_the_goals_words_is_still_listed(self):
+        for rule in ("And the CSV stays as it is, we never write to it.", "Never push on Friday.", "No Redis."):
+            with self.subTest(rule=rule):
+                self.said(human("Write trails.py for the app. " + rule))
+                self.assertIn('"%s"' % rule, self.init(quote=rule).stdout)
+                os.unlink(self.record)
+                os.unlink(os.path.join(os.path.dirname(self.record), "pending.json"))
+
     def test_only_the_users_words_are_listed(self):
         self.said(human("Plan the release."),
                   {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Let's use Redis."}]}},
