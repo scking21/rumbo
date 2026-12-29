@@ -131,7 +131,7 @@ class ListedRulesTests(unittest.TestCase):
 
     def test_a_long_message_may_hold_more_decisions_than_a_short_one(self):
         said = ["Let's use Redis.", "Never push on Friday.", "Keep the old screen.", "We'll ship the beta."]
-        self.assertEqual(len(capture.candidates(" ".join(said), EMPTY, record)), 2)
+        self.assertEqual(len(capture.candidates(" ".join(said), EMPTY, record)), 3)
         filler = " ".join("The app has a map and a list of trails that people open on their phones." for _ in range(4))
         self.assertEqual(len(capture.candidates((" %s " % filler).join(said), EMPTY, record)), 4)
 

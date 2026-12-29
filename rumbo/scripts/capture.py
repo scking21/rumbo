@@ -46,7 +46,7 @@ class _LazyPattern:
 _lazy = _LazyPattern
 
 PENDING_NAME = "pending.json"
-MAX_PER_PROMPT = 2   # from a short prompt's prose; a long one adds one per 60 words up to MAX_FROM_PROSE
+MAX_PER_PROMPT = 3   # from a short prompt's prose; a long one adds one per 60 words up to MAX_FROM_PROSE
 MAX_FROM_PROSE = 5
 MAX_FROM_LIST = 15
 MAX_SAID = 20        # listed by init from everything said before the record
@@ -109,7 +109,7 @@ _CUES = [
                            r"(?:is|are) forbidden|(?:is|are) not allowed|not allowed to|"
                            r"this goes for|any work i do|remember (?:this|that|to)|keep (?:\w+ ){0,2}(?:updated|current)|"
                            r"make sure|ensure|i mainly care|you need to|needs? to be|is fine to|are fine to|"
-                           r"(?:is|are) separate|only bring me|not (?:my|our) \w+|(?:is|are) supposed to|should (?:be|always|never|use|stay)|"
+                           r"(?:is|are) separate|only bring me|not (?:my|our) \w+|(?:is|are) supposed to|should (?:be(?! (?:\w+ing|fixed|done|there|ready|ok|fine|easy|possible|able)\b)|always|never|use|stay)|"
                            r"(?:a |the )?(?:global |standing )?rule (?:to|that)|as a rule|"
                            # exact-copy and keep-working constraints, requirements and thresholds
                            r"exactly as|save (?:it |this |these |them )?exactly|verbatim|word for word|"
@@ -184,7 +184,21 @@ _CAME_OUT = (r"(?!(?:the|a|an|my|your|his|her)\b|[\w ]+ and )(?!(?:(?:our) )?(?:
              r"builds?|servers?|power|internet|lights?|network|battery|phone|laptop|data|files?|reports?|book|scores?)\b)"
              r"(?!(?:it|he|she|they|that|this|time|everyone|everybody|nobody|someone|i|we|you)\b)")
 _NUM = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|\d{1,4})"
+# What something has to be or do, and not what it did or probably does ("it should be fixed now").
+_NEEDS = (r"(?:should(?:n'?t| not)?|must(?:n'?t| not)?|(?:has|have|needs?) to) "
+          r"(?!have (?:\w+ed|been|caught|done|gone)\b|do with\b|be (?:down|up|late|in use|somewhere|something|some|broken|wrong|because|that|a bug|stuck)\b|"
+          r"(?:call|go|leave|update|open|come|talk|sleep|eat|pass|restart)\b|(?:be |get )?(?:fix|work|load|restart|see)\w*\b(?! (?:on|in|with|without|off|offline|under|at)\b)|be (?:done|there|ready|ok|fine|easy|possible)\b)\w")
 _SHORT = [
+    ("rule", "commitment", r"^(?:please\s+)?(?:(?:ask|check with|show|tell|warn)(?: me)?|test|run|wait)\b.* before (?:you|anything|\w+ing)\b"
+                           r"|^(?:please\s+)?only .* (?:when|if|after) i\b|^(?:please\s+)?tell me (?:when|if) .* instead of\b"
+                           r"|^(?!(?:i|we|you|that|he|she|they|there|my|his|her)\b)(?!.*(?:\b(?:now|again)[.!]?$|\bbut (?!not\b|only\b)|\bthat'?s (?:the|a) (?:bug|problem|issue)))(?:[\w'-]+ ){1,4}?" + _NEEDS),
+    ("constraint", "commitment", r"^(?:please\s+)?treat .{1,40} as \w|^(?:please\s+)?assume (?:\d+|every\w*|all|no|the|a|that)\b"
+                                 r"|^(?:please\s+)?(?:count|round) .{1,30}\b(?:once|twice|up|down)\b|^round (?:up|down)\b"
+                                 r"|^(?:the|every|each|all) [\w-]+ needs? (?:a|an|at least|\d)\b(?! (?:restart|fix|look|rewrite|reboot|while|moment|minute|second)\b)"),
+    ("reject", "rejected", r"^let'?s not \w|^(?:i|we) (?:don'?t|do not) (?:need|care about) (?!to\b|it\b|that\b|this\b|you\b|help\b|any help\b)\w"
+                           r"|^i'?m not interested in \w|^we(?:'?re| are) not (?:doing|supporting|using|adding|building|including|offering) \w"
+                           r"|^(?:(?:good|great|nice|ok(?:ay)?|fine|perfect|yes)[,.]? (?:but )?)?without (?!that\b|it\b|this\b|a doubt\b|doubt\b|question\b)(?!.*\b(?:it|they|we|i|nothing|everything) \w)\w[^,]*(?:, please)?[.!]?$"
+                           r"|^we (?:go live|ship|launch|release|start|publish) without \w"),
     ("reject", "rejected", r"^(?:no|zero)(?: more| new| extra)? (?!" + _NOT_A_CHOICE + r"\b)[\w+#.`'-]+(?: (?!(?:is|are|was|were|has|"
                            r"have|had|found|yet|left|either|here|there|again|this|that|in|from|when|since|on|\w+(?<!shar)(?<!unus)ed)\b)[\w+#`'-]+){0,2}[.!]?$"
                            r"|^" + _CAME_OUT + r"[\w+#./`' -]{2,40}? (?:is|are) out(?:[.!]?$|, (?:use|we|so|go|stick|keep)\b)"

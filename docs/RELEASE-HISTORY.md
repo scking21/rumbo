@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-29 · [0.3.100 · Requirements in everyday words](UPDATE-2026-12-29-requirements.md)
 - 2026-12-29 · [0.3.99 · When you change your mind, the old decision goes](UPDATE-2026-12-29-changed-minds.md)
 - 2026-12-29 · [0.3.98 · Only your own words count as your decisions](UPDATE-2026-12-29-whose-words.md)
 - 2026-12-29 · [0.3.97 · Decisions said as plain statements](UPDATE-2026-12-29-plain-statements.md)

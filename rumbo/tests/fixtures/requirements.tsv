@@ -1,0 +1,165 @@
+# Labels as in statements.tsv. Sets 1 and 2 were written before the rules of 0.3.100 (set 2 before they were checked), 3 and 4 each after the fixes for the one before.
+# Set 1
+1	We go live without the search page.
+m	I disagree, keep the second experiment.
+m	No tabs in my code either.
+m	Postgres is fine, stop looking for alternatives.
+1	I don't care about IE11.
+1	Let's not add a login.
+1	We're not doing internationalization.
+m	I'd say Friday.
+m	The cheaper one.
+m	Both.
+m	Do B first, then A.
+1	It should work offline.
+1	It needs to load in under a second.
+1	The tone should feel friendly.
+1	Everything has to run on a laptop.
+m	I want the summary before the details.
+1	Leave out the pilot data.
+1	Treat missing answers as zero.
+1	Assume 40 hours per week.
+1	Test it on the real data before you tell me it works.
+1	Ask me before you delete anything.
+1	Tell me when a test fails instead of fixing it silently.
+1	Only commit when I say so.
+1	Don't bother with the changelog.
+1	Good, but without the animation.
+0	Can you check the logs?
+0	Fix the failing test.
+0	Add a README.
+0	I think the parser is slow.
+0	It should have worked.
+0	It needs a restart, I guess.
+0	Everything runs on my laptop.
+0	Run the tests again.
+0	What do you think about Postgres?
+0	Tell me what the function does.
+0	Ask Dana if she knows.
+0	The summary is before the details.
+0	Assume makes no sense here.
+0	Good, thanks.
+0	I don't care, you choose.
+0	Test it.
+f	I want to understand the parser.
+0	The tone is friendly.
+0	Looks good so far.
+# Set 2
+1	Check with me before you publish.
+1	Show me the draft before you send it.
+m	Tests have to pass before anything is merged.
+1	The page should fit on one screen.
+1	It has to be readable on a phone.
+1	The report needs an executive summary.
+1	I don't need the French version.
+1	We don't need authentication.
+1	I'm not interested in the 2010 data.
+1	We're not supporting Windows.
+1	Count duplicates once.
+1	Round down, not up.
+m	The first one, but shorter.
+m	Neither, go back to the old layout.
+m	I'd go with the second title.
+1	Assume everyone has read the paper.
+1	Treat weekends as working days.
+1	Ask before installing anything.
+m	Only tell me what changed.
+1	Without a login, please.
+1	Users shouldn't have to register.
+1	The answer must cite its sources.
+0	Check the logs.
+0	Show me the draft.
+0	The tests have passed.
+0	The page should be loading now.
+0	It has to do with the cache.
+0	I don't understand the error.
+0	We don't know why it fails.
+f	I'm not sure what happened.
+0	It needs fixing.
+0	The first one failed.
+0	Users are complaining.
+0	Before that it worked.
+f	I'd like to know why.
+0	Ask the API for the list.
+0	The report has a summary.
+0	Count the duplicates.
+0	You should see an error.
+0	It should be fixed now.
+0	That should do it.
+0	Tell me what changed.
+# Set 3
+1	Run it by me before you submit.
+1	Ask me before spending money.
+1	Show the numbers to Dana before sending.
+1	The summary must fit on one page.
+1	Buttons should have labels.
+1	Every figure needs a caption.
+1	The script has to finish in ten minutes.
+1	Names must not appear in the output.
+1	We don't need a mobile version.
+1	I don't care about the old browsers.
+1	Let's not rewrite the parser.
+1	We're not adding payments.
+1	Ok, but without the logo.
+1	Treat empty cells as missing.
+1	Assume no internet connection.
+1	Count each patient once.
+1	We launch without the blog.
+1	The form needs at least three fields.
+1	Only publish after I approve.
+1	Tell me if you skip a step instead of hiding it.
+0	The script has to be somewhere.
+0	The cat has to go to the vet.
+0	The test should have caught that.
+0	The server must be down.
+0	The build must have failed.
+0	Dana needs to call me back.
+0	My laptop needs to update.
+0	I need to leave at five.
+0	We don't need to worry.
+0	We're not getting any data.
+0	Without that it crashes.
+0	Without the flag it works.
+0	The disk needs a reboot.
+0	The link should open now.
+0	Show me the error.
+f	Test it before lunch if you can.
+0	Assume makes an ass of you and me.
+0	I had it running before you changed it.
+0	The user has to be logged in, I think, is that the bug?
+0	The next step should be the tests, right?
+# Set 4
+1	Ask me before you change the schema.
+1	Check with Dana before sending anything out.
+1	The header should stick to the top.
+m	Links must open in a new tab.
+1	The talk has to end by noon.
+1	Each section needs an example.
+1	The app shouldn't ask for a password.
+1	We don't need a database.
+1	I don't care about print styles.
+1	Let's not touch the config.
+1	We're not using cookies.
+1	Without music, please.
+1	Treat the pilot as a separate study.
+1	Assume the reader is a beginner.
+1	Round up to the next dollar.
+1	Only deploy when I tell you.
+1	The chart needs a legend.
+1	Answers should start with the conclusion.
+0	The train has to be late again.
+0	The tests should pass after that.
+0	The password must have changed.
+0	The kids need to eat first.
+0	The browser needs to restart.
+0	We don't need this anymore, do we?
+0	We're not seeing the change.
+0	Without a doubt.
+0	The function should return a list but returns None.
+0	The page should show ten rows but shows nine.
+0	I don't need help with that.
+0	Ask away.
+0	Wait before that there was an error.
+0	The chart needs a while to load.
+0	Users have to click twice, that's the bug.
+0	The port must be in use.
