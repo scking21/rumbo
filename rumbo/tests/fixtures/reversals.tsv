@@ -1,0 +1,114 @@
+# the item's words<TAB>its status<TAB>the new sentence<TAB>1 reverses or answers it anew, 0 does not; m reverses it but is still
+# missed, f does not but is still named. Sets 1 to 4 were written one after another, each after the fixes for the one before.
+# Set 1
+Never use Redis for the queue.	rejected	Let's use Redis after all.	1
+No dark mode.	rejected	Ok, add dark mode.	1
+Skip the Windows build.	rejected	Let's include the Windows build.	1
+Don't touch the billing module.	rejected	You can change the billing module now.	1
+Hold off on the newsletter.	deferred	Let's send the newsletter.	1
+Drop the second experiment.	rejected	Keep the second experiment.	1
+Mapbox is out.	rejected	We go with Mapbox.	1
+Never squash commits.	commitment	Squash the commits from now on.	1
+Use Postgres for the store.	commitment	Switch to SQLite for the store.	1
+Use Postgres for the store.	commitment	Actually, let's go with SQLite instead of Postgres.	1
+Use British spelling.	commitment	Use American spelling.	1
+Cap the summary at 200 words.	commitment	Cap the summary at 300 words.	1
+Two decimals everywhere.	commitment	One decimal everywhere.	1
+Ship on Friday.	commitment	Let's ship on Monday instead.	1
+Never use Redis for the queue.	rejected	Use Postgres for the queue.	0
+No dark mode.	rejected	Let's add a print mode.	0
+Skip the Windows build.	rejected	Let's use GitHub Actions.	0
+Use Postgres for the store.	commitment	Use British spelling.	0
+Cap the summary at 200 words.	commitment	Always cite the source.	0
+Ship on Friday.	commitment	Never commit secrets.	0
+Don't touch the billing module.	rejected	Never touch the auth module.	0
+Use Postgres for the store.	commitment	Use Postgres for the sessions too.	0
+Hold off on the newsletter.	deferred	Let's send the invoice.	0
+# Set 2
+Don't use Tailwind.	rejected	We can use Tailwind for the landing page.	1
+Go with the blue logo.	commitment	Let's go with the green logo.	1
+Exclude studies before 2015.	rejected	Include studies before 2015 after all.	1
+At most 5 slides.	commitment	Up to 8 slides is fine.	1
+Always deploy to staging first.	commitment	No need to deploy to staging anymore.	1
+Park the mobile app until March.	deferred	Let's start the mobile app now.	1
+Leave the footer as it is.	commitment	Change the footer to two columns.	1
+Hotel near the station.	commitment	Actually, a hotel near the beach.	1
+No emojis in the README.	rejected	Emojis are fine in the README.	1
+Let's name it Harbor.	commitment	Call it Beacon instead of Harbor.	1
+Meet every Tuesday.	commitment	Move the meeting to Thursday.	m
+The API key goes in the config file.	commitment	Put the API key in the environment, not in the config file.	1
+Only peer reviewed papers.	commitment	Preprints are allowed too.	m
+Budget is $400.	commitment	The budget is $600 now.	1
+Never push to main.	commitment	You can push to main.	1
+Don't use Tailwind.	rejected	Use plain CSS.	0
+Go with the blue logo.	commitment	Let's go with the short title.	0
+At most 5 slides.	commitment	At most 3 authors.	0
+Never push to main.	commitment	Push the branch to origin.	0
+Budget is $400.	commitment	The deadline is March 5.	0
+Always deploy to staging first.	commitment	Always run the tests first.	0
+No emojis in the README.	rejected	Add a license section to the README.	0
+Park the mobile app until March.	deferred	Use the web app for the demo.	0
+Hotel near the station.	commitment	Dinner near the station.	0
+Leave the footer as it is.	commitment	Leave the header as it is.	0
+Meet every Tuesday.	commitment	Send the notes every Friday.	0
+Let's name it Harbor.	commitment	Use snake case for the file names.	0
+Exclude studies before 2015.	rejected	Include the sample size of each study.	0
+Only peer reviewed papers.	commitment	Skip the grey literature.	0
+# Set 3
+No GraphQL.	rejected	Let's add GraphQL for the mobile client.	1
+Leave the old tests alone.	commitment	You can delete the old tests.	1
+Quote prices in euros.	commitment	Quote prices in dollars.	1
+Table the pricing page.	deferred	Pricing page is back in.	1
+Three interviews per week.	commitment	Five interviews per week.	1
+Use the long title.	commitment	Use the short title.	1
+We're using npm.	commitment	Switch from npm to pnpm.	1
+Don't email the reviewers.	rejected	Ok, email the reviewers now.	1
+Start with the methods section.	commitment	Start with the results section instead.	1
+Release on January 15.	commitment	Slip the release to January 22.	1
+Never delete raw data.	commitment	Delete the raw data from the pilot.	1
+Skip the peer review step.	rejected	Do the peer review step.	m
+Keep the sidebar.	commitment	Drop the sidebar.	1
+Hide the beta badge.	commitment	Show the beta badge.	1
+No GraphQL.	rejected	Add a REST endpoint for the mobile client.	0
+No GraphQL.	rejected	The GraphQL schema is broken.	0
+Quote prices in euros.	commitment	Quote the reviewers in full.	0
+Three interviews per week.	commitment	Two reminders per interview.	0
+Use the long title.	commitment	Use the long title in the footer too.	0
+We're using npm.	commitment	Pin node to 22.	0
+Don't email the reviewers.	rejected	Don't call the reviewers.	0
+Release on January 15.	commitment	Send the invoice on January 20.	0
+Never delete raw data.	commitment	Never overwrite raw data.	f
+Keep the sidebar.	commitment	Keep the search bar.	0
+Skip the peer review step.	rejected	Let's add a cleaning step.	0
+Start with the methods section.	commitment	Use past tense in the methods section.	0
+Hide the beta badge.	commitment	Use a blue badge for the new plan.	0
+Leave the old tests alone.	commitment	Let's add new tests for the parser.	0
+# Set 4
+Don't include appendices.	rejected	Let's include one appendix after all.	m
+Use tabs.	commitment	Use spaces, not tabs.	1
+No tracking scripts.	rejected	Tracking scripts are ok on the blog.	1
+Host it on Netlify.	commitment	Host it on Vercel.	1
+Hold off on the Spanish version.	deferred	We'll do the Spanish version this week.	1
+The report is for the board.	commitment	The report is for investors, not the board.	1
+Limit the search to English papers.	commitment	Include German papers too.	m
+Retry 3 times.	commitment	Retry 5 times.	1
+Keep the changelog short.	commitment	Make the changelog detailed.	m
+Always squash.	commitment	Don't squash this one.	1
+Turn off notifications.	commitment	Turn on notifications.	1
+We stay on Python 3.9.	commitment	Move to Python 3.12.	m
+No interviews with minors.	rejected	Interviews with minors are allowed with consent.	1
+Write it in the first person.	commitment	Write it in the third person.	m
+Don't include appendices.	rejected	Include a glossary.	0
+Use tabs.	commitment	Use the staging key.	0
+No tracking scripts.	rejected	Add a build script.	0
+Host it on Netlify.	commitment	Publish it on Friday.	0
+Retry 3 times.	commitment	Wait 5 seconds between retries.	0
+Keep the changelog short.	commitment	Keep the README short too.	0
+Always squash.	commitment	Always sign the commits.	0
+Turn off notifications.	commitment	Turn off the sound.	0
+We stay on Python 3.9.	commitment	Pin numpy to 1.26.	0
+Write it in the first person.	commitment	Write it for nurses.	0
+The report is for the board.	commitment	The slides are for the board.	0
+Hold off on the Spanish version.	deferred	Fix the typos in the English version.	0
+Limit the search to English papers.	commitment	Limit the abstract to 250 words.	0
+No interviews with minors.	rejected	Record the interviews with a phone.	0

@@ -473,6 +473,16 @@ def _in_force(record):
     return [item for item in items if item["id"] not in replaced and item["status"] not in ("done", "rejected")]
 
 
+def _reversal():
+    """reversal.py beside this script, imported only for a decision made with items in the record."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import reversal
+    finally:
+        sys.path.pop(0)
+    return reversal
+
+
 def _changes(sentence, record, R):
     """Ids of in-force items this sentence may withdraw or correct, read the way `corrections` reads a turn."""
     items = _in_force(record)
@@ -492,10 +502,33 @@ def _changes(sentence, record, R):
         ranked, _origins = R._lookup_rank(items, {}, sentence)
         terms = R._lookup_terms(sentence)
         for item in ranked[:1]:
-            shared = terms & R._lookup_terms(item["text"] + " " + item["quote"])
+            # "Let's" and "always" in both say nothing about what either decides.
+            shared = (terms & R._lookup_terms(item["text"] + " " + item["quote"])) - _reversal().EMPTY - {"let", "s", "t"}
             if len(shared) >= 2:
                 hits.append(item["id"])
     return list(dict.fromkeys(hits))[:3]
+
+
+def _lifted(sentence, record):
+    """The kind and status of a sentence that decides only because of what the record holds: "Emojis are fine in the
+    README" after "No emojis in the README"."""
+    if not record.get("items") or len(sentence.split()) > SHORT_WORDS or QUESTION.search(sentence) or \
+            COMPLAINT.match(sentence) or WORK_MODE.search(sentence) or not _turned_around(sentence, "correct", record, lifts=True):
+        return None
+    return "correct", "commitment"
+
+
+def _turned_around(sentence, kind, record, lifts=False):
+    """Ids of the items, ruled out and put off ones too, that this sentence reverses or answers anew."""
+    items = record.get("items") or []
+    replaced = {ref for item in items for ref in item.get("replaces") or []}
+    items = [item for item in items if item["id"] not in replaced and item.get("status") not in ("done", "exploring", "draft")]
+    # A limit on how to work ("keep this task in the background") is narrowed by the next one, not turned around.
+    if not items or kind in ("goal", "answer") or WORK_MODE.search(sentence) or CONTINUE.match(sentence):
+        return []
+    reversal = _reversal()
+    sentence = EMPHASIS.sub("", sentence)
+    return reversal.lifts(sentence, items) if lifts else reversal.about(sentence, items)
 
 
 def _work_scope(quote):
@@ -555,7 +588,7 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
     for sentence, listed, ruled in rows:
         if len(sentence) > 400:
             continue
-        kind_status = classify_row(sentence, listed, ruled)
+        kind_status = classify_row(sentence, listed, ruled) or _lifted(sentence, record)
         if not kind_status:
             continue
         quote = R._fold(sentence)
@@ -582,10 +615,10 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
             row["answers"] = asked[:160]
         if scope:
             row["scope"] = scope.group(0)
-        if kind in ("reject", "correct", "defer", "rule"):
-            changes = _changes(sentence, record, R)
-            if changes:
-                row["changes"] = changes
+        changes = _changes(sentence, record, R) if kind in ("reject", "correct", "defer", "rule") else []
+        changes = list(dict.fromkeys(changes + _turned_around(sentence, kind, record)))[:3]
+        if changes:
+            row["changes"] = changes
         values = _values(sentence)
         if values:
             row["values"] = values
