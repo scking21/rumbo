@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-29 · [0.3.106 · A session starts with the whole record](UPDATE-2026-12-29-whole-record-first.md)
 - 2026-12-29 · [0.3.105 · A coding session gets a record too](UPDATE-2026-12-29-coding-sessions-start.md)
 - 2026-12-29 · [0.3.104 · Subagents know what you decided](UPDATE-2026-12-29-subagents-know.md)
 - 2026-12-29 · [0.3.103 · A decision changed in another session is pointed out](UPDATE-2026-12-29-changed-elsewhere.md)

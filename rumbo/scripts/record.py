@@ -7985,6 +7985,31 @@ def _actions_once(problems):
     return out
 
 
+# The summary at each prompt, and the one that starts a context: a session's first, and the one after a compaction.
+# Claude Code keeps at most 10,000 characters of a hook's output in context, and other lines follow the summary.
+SHOW_CHARS = 1500
+FIRST_SHOW_CHARS = 5000
+
+
+def _starts_context(payload, path):
+    """Whether this session has not been shown this record yet, or its context was just compacted."""
+    if not isinstance(payload, dict):
+        return False
+    if payload.get("source") == "compact":
+        return True
+    marker = _marker_path(payload.get("session_id"), ".saw")
+    if not marker or not isinstance(payload.get("prompt"), str):
+        return False
+    try:
+        with _open_marker(marker) as handle:
+            return json.load(handle).get("record") != hashlib.sha256(
+                json.dumps([os.path.realpath(path)]).encode("utf-8", "replace")).hexdigest()[:16]
+    except FileNotFoundError:
+        return True
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def cmd_show(args):
     payload = _hook_payload()
     try:
@@ -8070,6 +8095,8 @@ def cmd_show(args):
 
     text = "\n".join(lines)
     limit = max(0, args.max_chars) if args.max_chars is not None else None
+    if limit == SHOW_CHARS and len(text) > limit and _starts_context(payload, args.record):
+        limit = FIRST_SHOW_CHARS
     if limit is not None and len(text) > limit:
         outcomes = record.get("outcomes") or []
         lead = next((row for row in outcomes if row["status"] == "runnable"), None)

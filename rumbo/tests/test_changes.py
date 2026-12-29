@@ -137,9 +137,9 @@ class ChangesTests(unittest.TestCase):
     def test_one_that_was_only_listed_as_not_shown_keeps_its_id(self):
         many = [item("N%d" % n, "Rule number %d about the way that part of the app is built" % n) for n in range(1, 41)]
         self.save(many)
-        self.assertEqual(self.prompt(limit=1500), [])
+        self.assertEqual(self.prompt(limit=1400), [])
         self.save([row if row["id"] != "N21" else item("N21", "Another wording") for row in many if row["id"] != "N20"])
-        self.assertEqual(self.prompt(limit=1500), ['N21 is now [commitment] "Another wording"', "N20 was taken out"])
+        self.assertEqual(self.prompt(limit=1400), ['N21 is now [commitment] "Another wording"', "N20 was taken out"])
 
     def test_the_state_directory_holds_no_words(self):
         self.prompt()
