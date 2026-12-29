@@ -1,0 +1,189 @@
+# 1 a decision, proposed; 0 not one, not proposed; m a decision still missed; f not one, still proposed: its words say
+# the same as a rule's ("Prices in dollars."). Sets 1 to 4 were written one after another, each after the fixes for the one before.
+# Set 1
+1	Mapbox is out.
+1	Two decimals everywhere.
+1	Postgres it is.
+1	Dark mode is off the table.
+m	The old API stays.
+1	Tabs, not spaces.
+1	Python only, no Node.
+1	One commit per feature.
+1	Metric units throughout.
+1	Redis is dead, we're on Postgres now.
+1	Tests before code, every time.
+1	Sentence case in all headings.
+m	The export button goes.
+1	Citations in APA style.
+1	Max 200 words per summary.
+1	British spelling throughout.
+1	Accuracy over speed.
+1	Three retries at most.
+1	Small PRs only.
+1	The second layout wins.
+1	Login by email only.
+1	Plain text everywhere, no HTML.
+1	Raw data stays untouched.
+1	Peer reviewed sources only.
+1	Same colors as the homepage.
+0	The new release is out.
+0	The build is broken.
+0	The server is down again.
+0	The API returns a list.
+0	The tests pass now.
+0	Lunch is at noon.
+0	The office is out of coffee.
+0	Dana is out today.
+0	The old API stays up until June according to their docs.
+0	Only two tests fail.
+0	Errors everywhere.
+0	The bug is everywhere in the logs.
+0	Three retries happened at most.
+0	Same error as before.
+0	Same problem on staging.
+0	The second test fails.
+0	Page 3, second paragraph.
+0	The cache wins some and loses some.
+0	One more thing.
+0	Two questions.
+0	Thanks, that works.
+0	The parser is slow on big files.
+0	There are typos throughout.
+0	Red squiggles everywhere in the editor.
+0	No idea.
+0	No errors now.
+0	No luck with the restart.
+0	My laptop is off.
+0	The logs show 200 words per line.
+# Set 2
+1	GraphQL is out.
+1	Newsletter signup is off the table.
+1	Relative paths throughout.
+1	Two spaces everywhere.
+1	One idea per slide.
+1	Five slides max.
+m	The sidebar stays.
+1	The blue theme wins.
+m	The carousel goes.
+1	The intro stays as is.
+1	Dates in ISO format.
+1	Prices in euros.
+1	Same font as the logo.
+1	The footer has to go.
+1	Two authors at least.
+1	One source per claim.
+1	No jargon anywhere.
+1	Active voice throughout.
+1	Firefox support is out.
+1	Unit tests stay in the repo.
+0	The results are out.
+0	My phone is dead.
+0	The new Python is out.
+0	Warnings everywhere.
+0	Same crash as yesterday.
+0	The timer goes off too early.
+0	The light stays on.
+0	Two tests per second is slow.
+0	One failure per run on average.
+0	Three files changed at most.
+0	Trailing spaces everywhere.
+0	The first match wins in this regex.
+0	The memory goes up over time.
+0	Nothing in the logs.
+0	Text in the wrong place.
+0	Two errors at least.
+0	The power is out.
+0	The process stays alive after exit.
+0	Dead links throughout.
+0	The data is gone.
+0	Everything in order.
+0	Same thing on my machine.
+# Set 3
+1	Elasticsearch is out, use the database for search.
+1	Kubernetes is off the table.
+1	Subheadings are out.
+m	Our logo stays in the header.
+m	The login modal goes.
+m	The appendix stays.
+1	Snake case throughout.
+1	Absolute numbers everywhere, not percentages.
+1	Three bullets per section.
+1	Eight pages max.
+1	Two reviewers at least.
+1	Amounts in US dollars.
+1	Timestamps in UTC.
+1	Tables in Markdown format.
+m	Same margins as last year's report.
+1	Same structure as the first chapter.
+1	The newsletter draft stays private.
+1	One table per result.
+1	Oxford comma everywhere.
+1	The shorter title wins.
+1	jQuery is gone, we're on plain JavaScript.
+1	Existing tests stay unchanged.
+0	The numbers are out of date.
+0	The tide is out.
+0	Dana and Lee are out.
+0	The invoice is out.
+0	Rounding differences everywhere.
+0	Null values throughout.
+0	Red cells everywhere.
+0	The page goes blank.
+0	The spinner stays.
+0	The spinner stays forever.
+0	The alarm goes.
+0	Two tests at least.
+0	Four of them at most.
+0	Same as before.
+0	Same warning as in CI.
+0	Same numbers as the dashboard.
+0	The columns in wrong order.
+0	Rows in random order.
+0	The laptop stays in sleep mode.
+0	The team wins again.
+0	Files in the bucket.
+0	One request per page load, I think.
+0	Two hours per night, roughly.
+0	Everything stays as it was.
+# Set 4
+1	Webpack is out.
+1	Popups are out, use inline messages.
+1	A native app is off the table.
+1	Title case throughout.
+1	Absolute imports everywhere.
+1	One test file per module.
+1	Six items max.
+1	Two examples per rule.
+1	Four columns at most.
+1	The left layout wins.
+1	The old names stay as is.
+1	Weights in metric units.
+1	Quotes in Chicago style.
+1	Same order as the table.
+1	Same tone as the last post.
+1	The license stays unchanged.
+1	The banner has to go.
+1	Email templates stay in the repo.
+1	Next.js is gone, plain HTML from here.
+1	Short sentences throughout.
+0	The sun is out.
+f	Half the team is out.
+0	Sam is out until Thursday.
+f	Tickets are out.
+0	Boxes everywhere.
+f	Old names throughout.
+f	Three rows at least.
+0	Two timeouts per hour.
+f	One hit per page.
+0	The older branch wins in the merge.
+f	The volume stays unchanged.
+0	Same font as before.
+0	Same numbers again.
+f	Prices in dollars.
+0	Something in all caps.
+0	The dialog stays open.
+0	Seven failures max.
+0	The cat has to go to the vet.
+0	One line per entry is what I see.
+f	Garbage characters everywhere.
+0	Old cookies are gone, still logged out.

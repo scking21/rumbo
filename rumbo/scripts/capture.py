@@ -153,9 +153,24 @@ _NOT_A_CHOICE = (r"(?:foreground|luck|problems?|idea|worries|rush|hurry|need|tha
                  r"answer|response|reply|sign|clue|doubt|matter|wonder|big deal|pressure|errors?|warnings?|crash(?:es)?|"
                  r"fail(?:ures?|ed|ing)?|tests? (?:ran|run|failed)|one|more questions?|further questions?|questions?|"
                  r"changes?|difference|comment|kidding|longer|sweat|harm|dice|signal|more|new|extra)")
+# "Mapbox is out", "Two decimals everywhere", "The old API stays": a statement without an order in it. What went wrong
+# or came out has the same shape ("Errors everywhere", "The release is out"), so those words are left alone.
+_TROUBLE = (r"(?:errors?|warnings?|typos?|bugs?|crash(?:es)?|failures?|mistakes?|problems?|issues?|duplicates?|squiggles?|conflicts?|"
+            r"leaks?|exceptions?|differences?|gaps?|values|null|nan|blank|empty|random|red|dead|broken|missing|trailing|stray|wrong|nothing|everything|something|none)")
+_SAYS = (r"(?:is|are|was|were|has|have|had|there|i|it|we|you|they|he|she|this|that|see|got|get|still|shows?|fails?|failed|"
+         r"changed|happened|found|" + _TROUBLE + r")")
+_VERBLESS = r"(?!(?:[\w'-]+ )*" + _SAYS + r"\b)"
+_CAME_OUT = (r"(?!(?:the|a|an|my|your|his|her)\b|[\w ]+ and )(?!(?:(?:our) )?(?:(?:new|latest|next|first|last) )?(?:releases?|versions?|updates?|results?|papers?|news|"
+             r"builds?|servers?|power|internet|lights?|network|battery|phone|laptop|data|files?|reports?|book|scores?)\b)"
+             r"(?!(?:it|he|she|they|that|this|time|everyone|everybody|nobody|someone|i|we|you)\b)")
+_NUM = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|\d{1,4})"
 _SHORT = [
     ("reject", "rejected", r"^(?:no|zero)(?: more| new| extra)? (?!" + _NOT_A_CHOICE + r"\b)[\w+#.`'-]+(?: (?!(?:is|are|was|were|has|"
                            r"have|had|found|yet|left|either|here|there|again|this|that|in|from|when|since|on|\w+(?<!shar)(?<!unus)ed)\b)[\w+#`'-]+){0,2}[.!]?$"
+                           r"|^" + _CAME_OUT + r"[\w+#./`' -]{2,40}? (?:is|are) out(?:[.!]?$|, (?:use|we|so|go|stick|keep)\b)"
+                           r"|^(?!(?:it|that|this|nothing|everything)\b)[\w+#./`' -]{2,40}? (?:is|are) off the table\b"
+                           r"|^[\w+#./-]+ is (?:dead|gone), "
+                           r"|^(?:the|our|my|that) (?!" + _TROUBLE + r"\b)[\w' -]{2,30}? (?:has to go|have to go|must go)[.!]?$"
                            r"|\b(?:is|are|'?re) out unless\b|\bdecided (?:against|not to)\b"
                            r"|^(?:cut|remove|exclude|omit|leave|take) .{1,40}? (?:from|out of) (?:v?\d|the (?:first|mvp|release|scope|plan|app)\b)"),
     ("defer", "deferred", r"^(?:please\s+)?(?:park|shelve|table|push back|hold) .{1,40}? (?:until|till|for (?:now|later|v?\d))\b"),
@@ -174,6 +189,14 @@ _SHORT = [
      r"|^(?:please\s+)?(?:rank|order|sort|group|weight) (?:[\w-]+ ){0,3}by \w"
      r"|^only (?!.*\b(?:is|are|was|were|has|have|left|fails?|failed|passed|passes|one|changed|ran|works?|worked|crashed|broke|shows?)\b)\w"
      r"|^[\w+#.-]+(?: [\w+#.-]+)? only\b"
+     r"|^" + _VERBLESS + r"[\w'/-]+(?: [\w'/-]+){1,4} (?:everywhere|throughout|across the board)\b(?! in\b)"
+     r"|^" + _VERBLESS + r"[\w'/-]+(?: [\w'/-]+){0,2} in (?:all (?:the |our )?[\w-]+|(?:[\w-]+ )?(?:style|format|case|units|euros|dollars|"
+     r"english|british english|american english|utc))[.!]?$"
+     r"|^(?:one|a single|two|three) " + _VERBLESS + r"[\w-]+(?: [\w-]+)? per (?!run\b|second\b|minute\b|hour\b)[\w-]+(?: [\w-]+)?[.!]?$"
+     r"|^" + _NUM + r" " + _VERBLESS + r"(?!(?:of|tests?|files?|people|users?)\b)(?:[\w-]+ ){1,3}(?:at most|at least|max(?:imum)?|min(?:imum)?|tops)[.!]?$"
+     r"|^(?:the|our|my) [\w' -]{2,30}? (?:wins|stays? (?:as (?:is|it is)|in|out|put|unchanged|untouched))[.!]?$"
+     r"|^(?!(?:it|he|she|this|that)\b)[\w' -]{2,30}? stays? (?:as (?:is|it is)|put|unchanged|untouched|private|local|in the (?:repo|project|plan|scope))[.!]?$"
+     r"|^(?:the )?same (?!" + _TROUBLE + r"\b|(?:result|output|thing|story|answer|behaviou?r|number|value|count|place|day|time)s?\b)[\w-]+(?: [\w-]+)? as (?!before\b|yesterday\b|last\b)\w"
      r"|^[\w' -]{2,40}, (?:don'?t|do not|never|no) \w"),
 ]
 SHORT = [(kind, status, _lazy(pattern, re.I)) for kind, status, pattern in _SHORT]
