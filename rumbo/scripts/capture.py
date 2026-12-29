@@ -789,43 +789,80 @@ def show_lines(args, payload, record, R, script):
     dirty = lapse(store, R) or dirty
     dirty = settle(store, record, R) or dirty
     digest = session_digest(payload.get("session_id"))
-    rows, shown = [], SHOWN
+    rows, earlier, mark, shown = [], [], None, SHOWN
     if isinstance(prompt, str):
         transcript = payload.get("transcript_path")
         entries = tail_entries(transcript) if isinstance(transcript, str) else []
         asked = asked_from(last_assistant_text(entries))
-        # A different session cannot see this session's pending work after compaction.
-        # Current commitments are checked against the record itself, not an old proposal.
-        known = set(store["dismissed"])
-        for row in store["proposals"]:
-            quote = row.get("quote")
-            if quote and (not _work_scope(quote) or (row.get("state") == "pending" and row.get("session") == digest)):
-                known.add(answer_fingerprint(quote, row.get("answers"), R))
+        known = _known(store, digest, R)
+        texts, mark = R.midturn_messages(payload)
+        earlier = _store_rows(store, _from_messages(texts, record, R, known), digest)
         said = candidates(prompt, record, R, known, asked)
         new = dialog_candidates(dialog_answers(entries, R, prompt), record, R, known) + said
         if len(said) > SHOWN:
             shown = MAX_FROM_LIST + MAX_FROM_PROSE  # a brief's rules: each is shown, this once
-        stamp = _now().isoformat().replace("+00:00", "Z")
-        for row in new:
-            row = dict(row, id="P%d" % store["next"], session=digest, at=stamp, state="pending")
-            store["next"] += 1
-            store["proposals"].append(row)
-            rows.append(row)
+        rows = _store_rows(store, new, digest)
         head = "rumbo: this message may hold decisions the record does not have yet (the user's exact words):"
     else:
         rows = [r for r in store["proposals"] if r.get("state") == "pending" and digest and r.get("session") == digest]
         shown = MAX_FROM_LIST
         head = "rumbo: shown before the compaction and not yet recorded (the user's exact words):"
-    if dirty or (rows and isinstance(prompt, str)):
+    if dirty or ((rows or earlier) and isinstance(prompt, str)):
         save_store(args.record, store)
-    if not rows:
-        return []
-    lines = [head] + [_line(row, R) for row in rows[:shown]]
+    R.mark_midturn(payload.get("session_id"), mark)
+    lines = [MIDTURN_HEAD] + [_line(row, R) for row in earlier] if earlier else []
+    if rows:
+        lines += [head] + [_line(row, R) for row in rows[:shown]]
     if len(rows) > shown:
         lines.append("... and %d more: %s (record.py pending shows them)" % (
             len(rows) - shown, ", ".join(r["id"] for r in rows[shown:])))
-    lines.append(_hint(rows, args, script))
-    return lines
+    return lines + [_hint(earlier + rows, args, script)] if lines else []
+
+
+def _known(store, digest, R):
+    """Fingerprints of what is not proposed again. A different session cannot see this session's pending work
+    after compaction. Current commitments are checked against the record itself, not an old proposal."""
+    known = set(store["dismissed"])
+    for row in store["proposals"]:
+        quote = row.get("quote")
+        if quote and (not _work_scope(quote) or (row.get("state") == "pending" and row.get("session") == digest)):
+            known.add(answer_fingerprint(quote, row.get("answers"), R))
+    return known
+
+
+def _store_rows(store, rows, digest):
+    """Add proposals to the store, numbered, and return them as stored."""
+    stamp = _now().isoformat().replace("+00:00", "Z")
+    rows = [dict(row, id="P%d" % (store["next"] + n), session=digest, at=stamp, state="pending")
+            for n, row in enumerate(rows)]
+    store["next"] += len(rows)
+    store["proposals"].extend(rows)
+    return rows
+
+
+def _from_messages(texts, record, R, known):
+    """The latest MAX_SAID proposals of several messages, each sentence once; known gains them all."""
+    rows = []
+    for text in texts:
+        for row in candidates(text, record, R, known):
+            if row["kind"] != "goal":
+                known.add(fingerprint(row["quote"], R))
+                rows.append(row)
+    return rows[-MAX_SAID:]
+
+
+MIDTURN_HEAD = "rumbo: the user typed this while you worked, and the record does not have it yet (their exact words):"
+
+
+def midturn_lines(args, payload, record, R, script, texts, mark):
+    """Lines for the write hook: proposals from what the user typed while the agent worked."""
+    store = load_store(args.record, R)
+    digest = session_digest(payload.get("session_id"))
+    rows = _store_rows(store, _from_messages(texts, record, R, _known(store, digest, R)), digest)
+    if rows:
+        save_store(args.record, store)
+    R.mark_midturn(payload.get("session_id"), mark)
+    return [MIDTURN_HEAD] + [_line(row, R) for row in rows] + [_hint(rows, args, script)] if rows else []
 
 
 def _hint(rows, args, script):
@@ -842,24 +879,16 @@ def said_lines(args, record, R, script):
     goal = R._fold(record["objective"]["quote"])
     blank = dict(record, objective={"text": "", "quote": ""})
     store = load_store(args.record, R)
-    known, rows = set(store["dismissed"]), []
-    for message in R.user_messages(args.transcript) or []:
-        for row in candidates(message, blank, R, known):
-            quote = R._fold(row["quote"])
-            if quote == goal or row["kind"] == "goal":
-                continue
-            known.add(fingerprint(row["quote"], R))
-            rows.append(row)
-    rows = rows[-MAX_SAID:]
+    known = set(store["dismissed"]) | {fingerprint(goal, R)}
+    # Marked before the read: what the user types from here on is still new to the hooks.
+    session = os.path.splitext(os.path.basename(args.transcript))[0]
+    mark = R.midturn_messages({"session_id": session, "transcript_path": args.transcript})[1]
+    rows = _from_messages(R.user_messages(args.transcript) or [], blank, R, known)
+    R.mark_midturn(session, mark)
     if not rows:
         return []
     # A transcript is named for its session, so after a compaction the prompt hook finds these again.
-    digest = session_digest(os.path.splitext(os.path.basename(args.transcript))[0])
-    stamp = _now().isoformat().replace("+00:00", "Z")
-    rows = [dict(row, id="P%d" % (store["next"] + n), session=digest, at=stamp, state="pending")
-            for n, row in enumerate(rows)]
-    store["next"] += len(rows)
-    store["proposals"].extend(rows)
+    rows = _store_rows(store, rows, session_digest(session))
     save_store(args.record, store)
     return ["rumbo: record started. The user's messages so far may hold these decisions (their exact words):"] + \
         [_line(row, R) for row in rows] + [_hint(rows, args, script)]

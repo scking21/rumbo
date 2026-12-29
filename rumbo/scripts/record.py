@@ -2664,6 +2664,74 @@ def _message_text(content):
     return "\n".join(part for part in parts if part)
 
 
+def _midturn_text(attachment):
+    """The text of a message the user typed while the agent worked, or "" for any other attachment."""
+    if (attachment.get("type") == "queued_command" and attachment.get("commandMode") == "prompt"
+            and _is_human(attachment.get("origin")) and not _not_the_users(attachment)):
+        return _message_text(attachment.get("prompt"))
+    return ""
+
+
+MIDTURN_LIMIT = 64 * 1024 * 1024  # bytes of new transcript read at once; more than one turn writes
+MIDTURN_FIRST = 256 * 1024        # and for a session with no mark yet
+
+
+def midturn_messages(payload):
+    """(texts, mark): what the user typed while the agent worked since the last call for this session, and the
+    offset to pass to mark_midturn once the texts are dealt with (None when there is nothing to mark).
+
+    No prompt hook runs for such a message. A per-session marker holds how far the transcript was read, so a
+    call reads only what is new, and a message is reported once. An unfinished last line waits for the next call.
+    """
+    path, marker = payload.get("transcript_path"), _marker_path(payload.get("session_id"), ".read")
+    if marker is None or not isinstance(path, str):
+        return [], None
+    start, texts = None, []
+    try:
+        with _open_marker(marker) as handle:
+            start = int(handle.read().strip())
+    except (OSError, ValueError):
+        pass
+    try:
+        info = os.stat(path)
+        if not stat.S_ISREG(info.st_mode):
+            return [], None
+        if start is None or not 0 <= start <= info.st_size:
+            start = max(0, info.st_size - MIDTURN_FIRST)
+        mark = start = max(start, info.st_size - MIDTURN_LIMIT)
+        if start == info.st_size:
+            return [], None
+        with open(path, "rb") as handle:
+            handle.seek(start)
+            for line in handle:
+                if not line.endswith(b"\n"):
+                    break
+                mark += len(line)
+                if b'"queued_command"' not in line:
+                    continue
+                try:
+                    entry = _loads(line.decode("utf-8", "replace"))
+                except ValueError:
+                    continue
+                if not isinstance(entry, dict) or entry.get("type") != "attachment":
+                    continue
+                attachment = entry.get("attachment")
+                if isinstance(attachment, dict):
+                    texts.append(_midturn_text(attachment))
+    except OSError:
+        return [], None
+    return [text for text in texts if text], mark
+
+
+def mark_midturn(session_id, mark):
+    if mark is not None:
+        try:
+            with _open_marker(_marker_path(session_id, ".read"), "w") as handle:
+                handle.write(str(mark))
+        except (OSError, TypeError):
+            pass
+
+
 def user_messages(transcript_path):
     """Read transcript JSONL and return list of user message texts.
 
@@ -2706,9 +2774,7 @@ def user_messages(transcript_path):
             continue
         attachment = entry.get("attachment")
         if entry.get("type") == "attachment" and isinstance(attachment, dict):
-            if (attachment.get("type") == "queued_command" and attachment.get("commandMode") == "prompt"
-                    and _is_human(attachment.get("origin")) and not _not_the_users(attachment)):
-                messages.append(_message_text(attachment.get("prompt")))
+            messages.append(_midturn_text(attachment))
             continue
 
         message = entry.get("message")
@@ -8358,16 +8424,43 @@ def cmd_pre_write(args):
     only lines already shown this session.
     """
     try:
-        _pre_write(args)
+        payload = _hook_payload()
+        if payload is None:
+            return 0
+        output = _pre_write(args, payload)
+        said = _midturn_note(args, payload)
+        if said:
+            output = output or {}
+            field = "permissionDecisionReason" if "permissionDecision" in output else "additionalContext"
+            output[field] = "\n".join(filter(None, [output.get(field), said]))
+        if output:
+            print(json.dumps({"hookSpecificOutput": dict({"hookEventName": "PreToolUse"}, **output)}))
     except Exception:
         pass
     return 0
 
 
-def _pre_write(args):
-    payload = _hook_payload()
-    if payload is None:
-        return 0
+def _midturn_note(args, payload):
+    """Proposals from what the user typed while the agent worked, or "". A subagent's write is left alone:
+    the note is for the agent that keeps the record. A fault here never loses the rest of the hook's output."""
+    if payload.get("agent_id") or not os.path.exists(args.record):
+        return ""
+    try:
+        texts, mark = midturn_messages(payload)
+        if not texts:
+            mark_midturn(payload.get("session_id"), mark)
+            return ""
+        record = load_record(args.record)
+        if validate_record(record):
+            return ""
+        return "\n".join(_capture().midturn_lines(args, payload, record, sys.modules[__name__],
+                                                  os.path.abspath(__file__), texts, mark))
+    except Exception:
+        return ""
+
+
+def _pre_write(args, payload):
+    """The hook output's fields for the record's own state, or None."""
     tool_input = payload.get("tool_input")
     target = None
     if isinstance(tool_input, dict):
@@ -8383,7 +8476,7 @@ def _pre_write(args):
         record = load_record(args.record)
     except LoadError as error:
         if error.code == "RECORD_NOT_FOUND" and _hold_without_record(session_id):
-            _print_hold(PRE_WRITE_NO_RECORD)
+            return _hold(PRE_WRITE_NO_RECORD)
         return
     if validate_record(record):
         return
@@ -8439,9 +8532,8 @@ def _pre_write(args):
                          "--- end rumbo record ---"])
     # A hold needs the marker saved first: without it the same lines would hold every write.
     if saved and _take_hold(session_id):
-        _print_hold(context + "\n" + PRE_WRITE_AGAIN)
-        return
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": context}}))
+        return _hold(context + "\n" + PRE_WRITE_AGAIN)
+    return {"additionalContext": context}
 
 
 def _pre_write_key(line):
@@ -8458,10 +8550,9 @@ def _pre_write_key(line):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def _print_hold(reason):
+def _hold(reason):
     """Deny this one write: the model reads the reason before it writes again."""
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
-                                             "permissionDecisionReason": reason}}))
+    return {"permissionDecision": "deny", "permissionDecisionReason": reason}
 
 
 def _take_hold(session_id):
