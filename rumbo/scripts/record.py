@@ -8093,6 +8093,8 @@ def cmd_show(args):
     print(BACKGROUND_NOTE if background else ASK_NOTE)
     if not background and any(item.get("due") for item in items):
         _show_due(record, payload)
+    if not background and any(item.get("never") for item in items):
+        _show_reply_breaks(record, payload)
     _capture_show(args, payload, record)
     return 0
 
@@ -8111,6 +8113,21 @@ def _today():
     """This computer's date, or RUMBO_TODAY (YYYY-MM-DD) for tests and replays."""
     fixed = os.environ.get("RUMBO_TODAY")
     return datetime.date.fromisoformat(fixed) if fixed and _full_date(fixed) else datetime.date.today()
+
+
+def _show_reply_breaks(record, payload):
+    """Print what the agent's last answer used although the user ruled it out. Never fails the hook."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("prompt"), str) or \
+            not isinstance(payload.get("transcript_path"), str):
+        return
+    try:
+        capture = _capture()
+        reply = capture.last_assistant_text(capture.tail_entries(payload["transcript_path"]))
+        lines = _forbids().reply_lines(record, reply, sys.modules[__name__]) if reply else []
+    except Exception:
+        return
+    for line in lines:
+        print(line)
 
 
 def _show_due(record, payload):

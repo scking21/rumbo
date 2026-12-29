@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-29 · [0.3.96 · A wording rule holds in the answers too](UPDATE-2026-12-29-ruled-out-in-answers.md)
 - 2026-12-29 · [0.3.95 · A decision left unrecorded reaches the next session](UPDATE-2026-12-29-left-over-decisions.md)
 - 2026-12-29 · [0.3.94 · What you put off comes back on its day](UPDATE-2026-12-29-due-days.md)
 - 2026-12-29 · [0.3.93 · The Verify run is faster](UPDATE-2026-12-29-faster-verify.md)

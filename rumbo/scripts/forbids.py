@@ -173,6 +173,46 @@ def suggestions(quote):
     return list(dict.fromkeys(texts + [text for words, text in WORDS_FOR if words.search(rest)]))[:5]
 
 
+# A rule about wording covers the agent's answers; one about commits, code or files alone does not, and "never use
+# --force" is not broken by an answer that mentions it.
+WORDING = re.compile(r"\b(?:say(?:ing)?|words?|wording|phrases?|terms?|prose|tone|repl(?:y|ies)|answers?)\b", re.I)
+TELLS = re.compile(r"\b(?:writ(?:e|ing)|(?:start|begin|open|end) with|call(?:ing)?|us(?:e|ing) the)\b", re.I)  # with the text in quotes
+PLACE = re.compile(r"\bin(?:to)? \w|\b(?:commits?|code|files?|readme|docs?|notes?|comments?|changelog|titles?|prs?|pull requests?|urls?|"
+                   r"branch(?:es)?|captions?|slides?|report|paper|headings?)\b", re.I)
+EVERYWHERE = re.compile(r"\b(?:prose|repl(?:y|ies)|answers?|anywhere|anything|everything|everywhere|chat|to me|for me)\b", re.I)
+NOT_PROSE = re.compile(r"```.*?(?:```|\Z)|`[^`\n]*`|^[^\S\n]*>[^\n]*|\"[^\"\n]*\"|\u201c[^\u201d\n]*\u201d", re.S | re.M)
+REPLY_HEAD = "rumbo: your last answer used what the user ruled out:"
+REPLY_TAIL = "Keep it out of this answer and the later ones. Do not send the last one again."
+
+
+def covers_replies(item, text):
+    said = "%s %s" % (item.get("quote") or "", item.get("scope") or "")
+    if PLACE.search(said) and not EVERYWHERE.search(said):
+        return False
+    if not re.search(r"\w", text) or WORDING.search(said):
+        return True
+    quoted = re.search(r"[\"'\u201c\u2018]" + re.escape(text.strip()) + r"[.,!?]?[\"'\u201d\u2019]", said, re.I)
+    return bool(quoted and TELLS.search(said))
+
+
+def reply_lines(record, reply, R):
+    """Lines for the prompt hook when the agent's last answer holds text that an item in force rules out of answers.
+    Code, quoted lines and words in quotation marks do not count: there the text is mentioned or someone else's."""
+    lines, prose = [], None
+    for item, text in rules(record):
+        if not covers_replies(item, text):
+            continue
+        prose = NOT_PROSE.sub(lambda match: " " * len(match.group()), reply) if prose is None else prose
+        hits = list(pattern(text).finditer(prose))
+        if hits:
+            start, end = hits[0].span()
+            around = " ".join(reply[max(0, start - 30):end + 30].split())
+            lines.append("- %s %s%s, in %s. Their words: %s" % (
+                item["id"], R._display_json(text), "" if len(hits) == 1 else " (%d times)" % len(hits),
+                R._display_json(around), R._display_json(R._summary_field(item.get("quote") or "")[:200])))
+    return [REPLY_HEAD] + lines[:5] + [REPLY_TAIL] if lines else []
+
+
 def cmd_never(args, R):
     """never ID [TEXT ...] [--clear]: set the exact text that an item rules out."""
     texts = [text for text in args.texts if text.strip()]
