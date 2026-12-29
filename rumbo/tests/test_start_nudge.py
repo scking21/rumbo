@@ -1,0 +1,61 @@
+"""A session that settles things without planning words is told to start a record at the third decision."""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.join(os.path.dirname(HERE), "scripts")
+FIRST = "Write trails.py with a function that reads a CSV. Standard library only."
+SECOND = "Now add a sort. And the CSV stays as it is, we never write to it."
+THIRD = "Miles are out."
+
+
+class StartNudgeTests(unittest.TestCase):
+    def setUp(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self.root = root.name
+        self.record = os.path.join(self.root, ".rumbo", "record.json")
+
+    def prompt(self, text, session="s1"):
+        done = subprocess.run([sys.executable, os.path.join(SCRIPTS, "hook.py"), "show", "--record", self.record],
+                              input=json.dumps({"session_id": session, "prompt": text}), text=True, capture_output=True,
+                              cwd=self.root, env=dict(os.environ, RUMBO_STATE_DIR=os.path.join(self.root, "state"), RUMBO_LOG="0"))
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        return done.stdout
+
+    def test_the_third_decision_suggests_a_record_once(self):
+        self.assertEqual(self.prompt(FIRST), "")
+        self.assertEqual(self.prompt(SECOND), "")
+        out = self.prompt(THIRD)
+        self.assertIn("The user has settled 3 things in this session", out)
+        self.assertIn('just now: "Miles are out."', out)
+        self.assertIn("init --record", out)
+        self.assertEqual(self.prompt("No Docker."), "")
+
+    def test_each_session_counts_for_itself(self):
+        for session, text in (("a", FIRST), ("b", SECOND), ("c", THIRD), ("a", SECOND)):
+            self.assertEqual(self.prompt(text, session), "")
+        self.assertIn("settled 3 things", self.prompt(THIRD, "a"))
+        self.assertEqual(self.prompt(THIRD, None), "")
+
+    def test_work_without_decisions_is_left_alone(self):
+        for text in ("Fix the crash in the parser.", "Why does it fail?", "I like the chart.", "Run the tests again.",
+                     "Thanks, that works.", "Now explain the second function.", "It still fails on line 3."):
+            self.assertEqual(self.prompt(text), "", text)
+
+    def test_a_long_decision_is_cut_and_the_marker_holds_only_a_number(self):
+        out = self.prompt("Never use %s. No Docker. Miles are out." % ("a very old library " * 12).strip())
+        self.assertIn("\\u2026", out.encode("unicode_escape").decode())
+        state = os.path.join(self.root, "state")
+        name, = [name for name in os.listdir(state) if name.endswith(".said")]
+        with open(os.path.join(state, name), encoding="utf-8") as handle:
+            self.assertEqual(handle.read(), "3")
+
+
+if __name__ == "__main__":
+    unittest.main()

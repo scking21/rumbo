@@ -267,6 +267,8 @@ NUDGE_PLANNING = ("If this is multi-step work with decisions, times, dates or mo
                   "(see the commitments skill):")
 NUDGE_RULES = ("This message lists %d rules that later steps and sessions have to keep; start one, so they outlast "
                "this context (see the commitments skill):")
+NUDGE_SAID = ("The user has settled %d things in this session that later steps and sessions have to keep, just now: %s. Start "
+              "one before you go on, so they outlast this context, and add these (see the commitments skill):")
 NUDGE_TEMPLATE = (
     'rumbo: no decision record yet. %s\n'
     'python3 "%s" init --record "%s"%s --objective "<goal>" --quote - <<\'QUOTE\'\n'
@@ -7791,11 +7793,41 @@ def _listed_rules(prompt):
         return 0
 
 
+def _short_quote(quote, limit=160):
+    quote = " ".join(quote.split())
+    return quote if len(quote) <= limit else quote[:limit - 1] + "\u2026"
+
+
+def _said_so_far(prompt, session_id):
+    """(how many decisions the user's messages of this session hold, this message's own), counted in a marker that
+    holds only the number. Without a session, or once nudged, nothing is counted."""
+    path = _marker_path(session_id, ".said")
+    if not path or not prompt.strip():
+        return 0, []
+    try:
+        empty = {"objective": {"text": "", "quote": ""}, "items": [], "checks": []}
+        quotes = [row["quote"] for row in _capture().candidates(prompt, empty, sys.modules[__name__])
+                  if row["status"] in ("commitment", "rejected", "deferred")]
+        if not quotes:
+            return 0, []
+        try:
+            with _open_marker(path) as handle:
+                before = int(handle.read() or 0)
+        except (OSError, ValueError):
+            before = 0
+        with _open_marker(path, "w") as handle:
+            handle.write(str(before + len(quotes)))
+        return before + len(quotes), quotes
+    except Exception:
+        return 0, []
+
+
 def maybe_nudge(args, payload):
     """Print the no-record nudge when the hook payload carries planning-looking work.
 
     Silent unless the payload has a string "prompt" whose typed words (see
-    _typed_text) match PLANNING_PATTERN or list at least RULES_LISTED rules.
+    _typed_text) match PLANNING_PATTERN or list at least RULES_LISTED rules, or
+    the session's messages so far hold at least RULES_LISTED decisions.
     Only the first counts toward the Stop gate's block and the write hold.
     If the nudge is printed and there is a session_id, write a marker file.
     """
@@ -7810,15 +7842,21 @@ def maybe_nudge(args, payload):
         reason = NUDGE_PLANNING
         _count_planning_prompt(session_id)
     else:
-        rules = _listed_rules(prompt)
-        if rules < RULES_LISTED:
-            return
-        reason = NUDGE_RULES % rules
+        reason = None
     if session_id:
         for suffix in (".nudged", ".enforced"):
             existing = _marker_path(session_id, suffix)
             if existing and os.path.exists(existing):
                 return
+    if reason is None:
+        rules = _listed_rules(prompt)
+        if rules >= RULES_LISTED:
+            reason = NUDGE_RULES % rules
+        else:
+            said, quotes = _said_so_far(prompt, session_id)
+            if said < RULES_LISTED:
+                return
+            reason = NUDGE_SAID % (said, "; ".join(_display_json(_short_quote(quote)) for quote in quotes))
     print(NUDGE_TEMPLATE % (reason, os.path.abspath(__file__), args.record, _transcript_flag(payload.get("transcript_path"))))
     kept = _kept_note(args.record)
     if kept:

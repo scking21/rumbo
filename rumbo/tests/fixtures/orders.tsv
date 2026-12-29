@@ -201,3 +201,30 @@ f	Same rule as always.
 0	I'd go with you.
 0	Build it before the demo.
 0	Do the first one.
+# Set 7, for 0.3.105: after "And", limits inside a request, what to leave out
+1	And the CSV stays as it is, we never write to it.
+1	And no Docker.
+1	And do the map first, then the login.
+1	And it has to work offline.
+1	And the footer has to go.
+0	And then it crashed.
+0	And what about the footer?
+0	And it works now.
+0	And the tests?
+0	And that is the whole story.
+0	And there were no errors.
+0	And the first one failed.
+m	Now a short README, ten lines at most, and leave the filter out of it for now.
+1	And the CSV stays as it is, we never write to it.
+1	Write a summary, 200 words max.
+1	Leave the pricing out of the intro.
+1	Give me a table, five rows at most, sorted by cost.
+1	The header stays, the footer goes, and leave the logo out.
+1	Leave dark mode out for now.
+0	It took ten minutes, five at most for you.
+0	Did you leave the filter out?
+0	The build stays red, I think.
+0	You left the filter out.
+0	It loads three rows, or fewer?
+0	I waited, two hours at most.
+f	Leave it out there.

@@ -205,6 +205,7 @@ _SHORT = [
                            r"|^(?!(?:it|that|this|nothing|everything)\b)[\w+#./`' -]{2,40}? (?:is|are) off the table\b"
                            r"|^[\w+#./-]+ is (?:dead|gone), "
                            r"|^(?:the|our|my|that) (?!" + _TROUBLE + r"\b)[\w' -]{2,30}? (?:has to go|have to go|must go)[.!]?$"
+                           r"|(?:^|, (?:and |but )?)(?:please )?leave (?!(?:it|that|this|me|us)\b)[\w' -]{2,40}? out(?: of (?:it|this|that|the [\w-]+))?(?: for now)?[.!]?$"
                            r"|\b(?:is|are|'?re) out unless\b|\bdecided (?:against|not to)\b"
                            r"|^(?:cut|remove|exclude|omit|leave|take) .{1,40}? (?:from|out of) (?:v?\d|the (?:first|mvp|release|scope|plan|app)\b)"),
     # An order for the work, a way back, a pick, and the same rule for something else.
@@ -241,8 +242,9 @@ _SHORT = [
      r"english|british english|american english|utc))[.!]?$"
      r"|^(?:one|a single|two|three) " + _VERBLESS + r"[\w-]+(?: [\w-]+)? per (?!run\b|second\b|minute\b|hour\b)[\w-]+(?: [\w-]+)?[.!]?$"
      r"|^" + _NUM + r" " + _VERBLESS + r"(?!(?:of|tests?|files?|people|users?)\b)(?:[\w-]+ ){1,3}(?:at most|at least|max(?:imum)?|min(?:imum)?|tops)[.!]?$"
-     r"|^(?:the|our|my) [\w' -]{2,30}? (?:wins|stays? (?:as (?:is|it is)|in|out|put|unchanged|untouched))[.!]?$"
-     r"|^(?!(?:it|he|she|this|that)\b)[\w' -]{2,30}? stays? (?:as (?:is|it is)|put|unchanged|untouched|private|local|in the (?:repo|project|plan|scope))[.!]?$"
+     r"|^(?:the|our|my) [\w' -]{2,30}? (?:wins|stays? (?:as (?:is|it is)|in|out|put|unchanged|untouched))(?:[.!]?$|, )"
+     r"|^(?!(?:it|he|she|this|that)\b)[\w' -]{2,30}? stays? (?:as (?:is|it is)|put|unchanged|untouched|private|local|in the (?:repo|project|plan|scope))(?:[.!]?$|, )"
+     r"|^(?!(?:i|it|we|you|he|she|that|there)\b)[^,]*, (?:and )?(?:" + _NUM + r") [\w-]+(?: [\w-]+)? (?:at most|max(?:imum)?|tops|or (?:less|fewer|shorter))\b"
      r"|^(?:the )?same (?!" + _TROUBLE + r"\b|(?:result|output|thing|story|answer|behaviou?r|number|value|count|place|day|time)s?\b)[\w-]+(?: [\w-]+)? as (?!before\b|yesterday\b|last\b)\w"
      r"|^[\w' -]{2,40}, (?:don'?t|do not|never|no) \w"),
 ]
@@ -313,7 +315,7 @@ def _work_clause(text):
 
 
 LEAD_IN = _lazy(r"^(?:oh,? )?(?:and |plus,? )?also,? (?=\S)"
-                r"|^(?:no,? )?(?:i )?(?:disagree|don'?t agree|do not agree)[,;:] (?=\S)|^no, (?=(?:keep|use|leave|go with|make) (?!your\b|sure\b|going\b))|^(?:neither(?: of (?:those|them))?|wrong|not that one), (?=\S)", re.I)  # "Also never deploy on Fridays."
+                r"|^(?:no,? )?(?:i )?(?:disagree|don'?t agree|do not agree)[,;:] (?=\S)|^no, (?=(?:keep|use|leave|go with|make) (?!your\b|sure\b|going\b))|^(?:neither(?: of (?:those|them))?|wrong|not that one), (?=\S)|^and (?=\S)", re.I)  # "Also never deploy on Fridays."
 COMPLAINT = _lazy(r"^(?:you (?:assumed|are|were|did|didn'?t|have|hallucinat|ignored|failed|drifted|need to do a "
                        r"better)|stop being|why)\b", re.I)
 SCOPE = _lazy(r"\b(?:for (?:this|the) [\w -]{2,30}? only|for (?:this|the) (?:workshop|project|release|session|"
