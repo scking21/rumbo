@@ -214,7 +214,7 @@ class _PatternCache:
 
 _PATTERNS = _PatternCache()
 # The hooks Claude Code runs on each prompt, stop and file write; only they keep compiled patterns.
-HOOK_COMMANDS = ("show", "stop-gate", "pre-write")
+HOOK_COMMANDS = ("show", "stop-gate", "pre-write", "brief")
 
 
 def Path(*parts):
@@ -8164,6 +8164,26 @@ def _show_changes(record, payload, path, quiet=False):
         return
 
 
+def cmd_brief(args):
+    """Print the user's decisions as context for a subagent that starts. Never fails the hook."""
+    _hook_payload()
+    try:
+        record, _snapshot = _load_hook_record(args.record)
+        if validate_record(record):
+            return 0
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            import brief
+        finally:
+            sys.path.pop(0)
+        text = brief.text(record, os.path.abspath(args.record), sys.modules[__name__])
+    except Exception:
+        return 0
+    if text:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SubagentStart", "additionalContext": text}}))
+    return 0
+
+
 def _show_due(record, payload):
     """Print the items whose day has come, each once per session. Never fails the hook."""
     if not isinstance(payload, dict) or not (isinstance(payload.get("prompt"), str) or payload.get("source") == "compact"):
@@ -10332,12 +10352,13 @@ def build_parser():
 
     # pre-write subcommand
     add_record_option(subparsers.add_parser("pre-write", help="PreToolUse hook for file writes"))
+    add_record_option(subparsers.add_parser("brief", help="SubagentStart hook: the user's decisions for a subagent"))
 
     return parser
 
 
 # The arguments each hook script's command line parses to, beyond --record (0.3.48).
-HOOK_DEFAULTS = {"show": {"max_chars": 1500}, "stop-gate": {}, "pre-write": {}}
+HOOK_DEFAULTS = {"show": {"max_chars": 1500}, "stop-gate": {}, "pre-write": {}, "brief": {}}
 
 
 class _HookArgs:
@@ -10394,6 +10415,7 @@ def main(argv=None):
         "restore": _cloud_command,
         "stop-gate": cmd_stop_gate,
         "pre-write": cmd_pre_write,
+        "brief": cmd_brief,
         "report": _activity_command("cmd_report"),
         "label": _activity_command("cmd_label"),
     }
