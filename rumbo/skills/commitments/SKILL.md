@@ -46,8 +46,9 @@ own words verbatim through `--quote -` with a quoted heredoc (`<<'QUOTE'`),
 since inside double quotes the shell rewrites `$` amounts and backticks. The objective is what the user is trying to
 achieve. Constraints, cautions and limits go in items, never in the objective.
 If a hook line says "no decision record yet", decide whether this is multi-step
-work with decisions; if it is, run init with the user's own words; if not,
-ignore it. A record with only its objective checks nothing: once you start
+work with decisions; if it is, run the init command it prints with the user's own
+words; if not, ignore it. Keep the `--transcript` part: init then lists the
+decisions the user has already stated, ready for `add --from P1-P<n>`. A record with only its objective checks nothing: once you start
 one, record the decisions the user has already made, and keep adding them.
 
 ## When to update

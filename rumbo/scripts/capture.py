@@ -48,6 +48,7 @@ PENDING_NAME = "pending.json"
 MAX_PER_PROMPT = 2   # from a short prompt's prose; a long one adds one per 60 words up to MAX_FROM_PROSE
 MAX_FROM_PROSE = 5
 MAX_FROM_LIST = 15
+MAX_SAID = 20        # listed by init from everything said before the record
 ITEM_ID = _lazy(r"[A-Za-z][A-Za-z0-9._-]{0,31}")
 MAX_DIALOG = 12
 SHOWN = 3
@@ -97,7 +98,7 @@ _CUES = [
                               r"make it|switch (?:\w+ ){0,3}(?:to|back)|move (?:it|that|the [\w-]+(?: [\w-]+)?) to|i meant|i want \w+ (?:hours|days|minutes)|not \w+ but|, not\b|"
                               r"round to|(?:is|are) back on|back on the table|change of plan)\b"),
     ("try", "authorized", r"^(?:let'?s|we'?ll|please)?\s*(?:try|compare|test out|explore|experiment)\b|\blet'?s try\b"
-                          r"|\b(?:you can|you may|feel free to|go ahead and)\b"),
+                          r"|\b(?:you can|you may|feel free to|go ahead and|you have (?:my |\w+ )?permission)\b"),
     ("prefer", "preference", r"\b(?:i(?:'d| would)? (?:like|love|prefer)|i'?m leaning|i'?d rather|we'?d rather|"
                              r"i want to|i don'?t want|i was thinking|(?:my partner|my wife|my husband|the board|our board|they) wants?)\b"),
     ("uncertain", "uncertain", r"\b(?:not sure|undecided|haven'?t decided|i'?ll think about it|tentative(?:ly)?|pencil (?:it |that |this )?in)\b"),
@@ -823,8 +824,45 @@ def show_lines(args, payload, record, R, script):
     if len(rows) > shown:
         lines.append("... and %d more: %s (record.py pending shows them)" % (
             len(rows) - shown, ", ".join(r["id"] for r in rows[shown:])))
-    lines.append(ADD_HINT % (script, args.record, SEVERAL_HINT % (rows[0]["id"], rows[-1]["id"]) if len(rows) > 1 else ""))
+    lines.append(_hint(rows, args, script))
     return lines
+
+
+def _hint(rows, args, script):
+    several = SEVERAL_HINT % (rows[0]["id"], rows[-1]["id"]) if len(rows) > 1 else ""
+    return ADD_HINT % (script, args.record, several)
+
+
+def said_lines(args, record, R, script):
+    """Lines for init: the decisions in this session's messages so far, which no prompt hook run could store
+    because there was no record. The latest MAX_SAID of them when there are more."""
+    if not stat.S_ISREG(os.stat(args.transcript).st_mode):
+        return []
+    # An objective that quotes the whole brief would count as holding each rule in it; only the goal sentence does.
+    goal = R._fold(record["objective"]["quote"])
+    blank = dict(record, objective={"text": "", "quote": ""})
+    store = load_store(args.record, R)
+    known, rows = set(store["dismissed"]), []
+    for message in R.user_messages(args.transcript) or []:
+        for row in candidates(message, blank, R, known):
+            quote = R._fold(row["quote"])
+            if quote == goal or row["kind"] == "goal":
+                continue
+            known.add(fingerprint(row["quote"], R))
+            rows.append(row)
+    rows = rows[-MAX_SAID:]
+    if not rows:
+        return []
+    # A transcript is named for its session, so after a compaction the prompt hook finds these again.
+    digest = session_digest(os.path.splitext(os.path.basename(args.transcript))[0])
+    stamp = _now().isoformat().replace("+00:00", "Z")
+    rows = [dict(row, id="P%d" % (store["next"] + n), session=digest, at=stamp, state="pending")
+            for n, row in enumerate(rows)]
+    store["next"] += len(rows)
+    store["proposals"].extend(rows)
+    save_store(args.record, store)
+    return ["rumbo: record started. The user's messages so far may hold these decisions (their exact words):"] + \
+        [_line(row, R) for row in rows] + [_hint(rows, args, script)]
 
 
 # ---------------------------------------------------------------- commands

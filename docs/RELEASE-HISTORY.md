@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-29 · [0.3.88 · The first message's rules reach the record](UPDATE-2026-12-29-rules-first-message.md)
 - 2026-12-29 · [0.3.87 · The rules in a brief are kept](UPDATE-2026-12-29-brief-rules.md)
 - 2026-12-29 · [0.3.86 · Short decisions are proposed, goodbyes are not](UPDATE-2026-12-29-short-decisions.md)
 - 2026-12-27 · [0.3.85 · The hooks start faster](UPDATE-2026-12-27-hook-start.md)

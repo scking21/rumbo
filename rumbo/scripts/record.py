@@ -263,10 +263,13 @@ MAX_INTEGER_DIGITS = 4300
 
 TRUNCATION_MARKER = "…(truncated)"
 
+NUDGE_PLANNING = ("If this is multi-step work with decisions, times, dates or money, start one "
+                  "(see the commitments skill):")
+NUDGE_RULES = ("This message lists %d rules that later steps and sessions have to keep; start one, so they outlast "
+               "this context (see the commitments skill):")
 NUDGE_TEMPLATE = (
-    'rumbo: no decision record yet. If this is multi-step work with '
-    'decisions, times, dates or money, start one (see the commitments skill):\n'
-    'python3 "%s" init --record "%s" --objective "<goal>" --quote - <<\'QUOTE\'\n'
+    'rumbo: no decision record yet. %s\n'
+    'python3 "%s" init --record "%s"%s --objective "<goal>" --quote - <<\'QUOTE\'\n'
     "<the user's own words>\n"
     "QUOTE"
 )
@@ -7675,11 +7678,34 @@ def _hook_payload():
     return payload if isinstance(payload, dict) else None
 
 
+def _transcript_flag(path):
+    """The init option that names this session's transcript, so init can list the decisions already said in it.
+    Empty when the hook got no path a shell takes as it is between double quotes."""
+    if isinstance(path, str) and path.isprintable() and not re.search(r'["$`\\!]', path):
+        return ' --transcript "%s"' % path
+    return ""
+
+
+RULES_LISTED = 3
+
+
+def _listed_rules(prompt):
+    """How many list items of a message stand under a heading such as "Rules:". capture.py is imported only for a
+    message with that many list items, so other prompts without a record cost nothing more."""
+    if sum(1 for _ in itertools.islice(LIST_LINE.finditer(prompt), RULES_LISTED)) < RULES_LISTED:
+        return 0
+    try:
+        return sum(ruled for _sentence, _listed, ruled in _capture().typed_rows(prompt, sys.modules[__name__]))
+    except Exception:
+        return 0
+
+
 def maybe_nudge(args, payload):
     """Print the no-record nudge when the hook payload carries planning-looking work.
 
     Silent unless the payload has a string "prompt" whose typed words (see
-    _typed_text) match PLANNING_PATTERN.
+    _typed_text) match PLANNING_PATTERN or list at least RULES_LISTED rules.
+    Only the first counts toward the Stop gate's block and the write hold.
     If the nudge is printed and there is a session_id, write a marker file.
     """
     if payload is None:
@@ -7688,16 +7714,21 @@ def maybe_nudge(args, payload):
     if not isinstance(prompt, str):
         return
     prompt = _typed_text(prompt)
-    if not PLANNING_PATTERN.search(prompt):
-        return
     session_id = payload.get("session_id")
-    _count_planning_prompt(session_id)
+    if PLANNING_PATTERN.search(prompt):
+        reason = NUDGE_PLANNING
+        _count_planning_prompt(session_id)
+    else:
+        rules = _listed_rules(prompt)
+        if rules < RULES_LISTED:
+            return
+        reason = NUDGE_RULES % rules
     if session_id:
         for suffix in (".nudged", ".enforced"):
             existing = _marker_path(session_id, suffix)
             if existing and os.path.exists(existing):
                 return
-    print(NUDGE_TEMPLATE % (os.path.abspath(__file__), args.record))
+    print(NUDGE_TEMPLATE % (reason, os.path.abspath(__file__), args.record, _transcript_flag(payload.get("transcript_path"))))
     kept = _kept_note(args.record)
     if kept:
         print(kept)
@@ -8562,7 +8593,20 @@ def cmd_init(args):
         print(str(error), file=sys.stderr)
         return 2
     _warn_unignored(args.record)
+    if getattr(args, "transcript", None):  # the Codex commands build args without it
+        _propose_said(args, record)
     return 0
+
+
+def _propose_said(args, record):
+    """After init, print the decisions the user stated before the record existed, as the prompt hook does for a new
+    message: a brief's rules come in the very prompt that leads to init. Never fails init, which is done."""
+    try:
+        lines = _capture().said_lines(args, record, sys.modules[__name__], os.path.abspath(__file__))
+    except Exception:
+        return
+    for line in lines:
+        print(line)
 
 
 class GateTimeBudget(BaseException):
@@ -9994,6 +10038,8 @@ def build_parser():
     add_record_option(init)
     init.add_argument("--objective", required=True)
     init.add_argument("--quote", required=True)
+    init.add_argument("--transcript", metavar="PATH",
+                      help="this session's transcript, as the prompt hook names it: list the decisions already in it")
 
     # stop-gate subcommand
     add_record_option(subparsers.add_parser("stop-gate", help="Stop hook gate"))
