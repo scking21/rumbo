@@ -3982,6 +3982,16 @@ def _validate_outcomes(record):
     return faults
 
 
+def _full_date(text):
+    if not (isinstance(text, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text)):
+        return False
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
+
+
 NEVER_TEXTS = 10
 NEVER_LENGTH = 200
 
@@ -4086,6 +4096,9 @@ def validate_record(record):
 
         if item.get("scope") is not None and not isinstance(item["scope"], str):
             fault("%s.scope" % base, "RECORD_MISSING_FIELD", "scope must be a string")
+
+        if item.get("due") is not None and not _full_date(item["due"]):
+            fault("%s.due" % base, "RECORD_BAD_DUE", "due is the day it comes back or is due, as YYYY-MM-DD")
 
         never = item.get("never")
         if never is not None and not (isinstance(never, list) and len(never) <= NEVER_TEXTS and all(
@@ -8004,6 +8017,8 @@ def cmd_show(args):
             scope = item.get("scope") or ""
             if scope:
                 line += " (scope: %s)" % _summary_field(scope)
+            if item.get("due"):
+                line += " (%s %s)" % ("until" if status == "deferred" else "due", item["due"])
             status_lines.append(line)
             rows[item["id"]] = line
             labels[line] = label
@@ -8076,8 +8091,49 @@ def cmd_show(args):
     print(text)
     print(RECORD_END)
     print(BACKGROUND_NOTE if background else ASK_NOTE)
+    if not background and any(item.get("due") for item in items):
+        _show_due(record, payload)
     _capture_show(args, payload, record)
     return 0
+
+
+def _due():
+    """due.py beside this script, imported only for an item or a sentence with a day."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import due
+    finally:
+        sys.path.pop(0)
+    return due
+
+
+def _today():
+    """This computer's date, or RUMBO_TODAY (YYYY-MM-DD) for tests and replays."""
+    fixed = os.environ.get("RUMBO_TODAY")
+    return datetime.date.fromisoformat(fixed) if fixed and _full_date(fixed) else datetime.date.today()
+
+
+def _show_due(record, payload):
+    """Print the items whose day has come, each once per session. Never fails the hook."""
+    if not isinstance(payload, dict) or not (isinstance(payload.get("prompt"), str) or payload.get("source") == "compact"):
+        return
+    try:
+        marker = _marker_path(payload.get("session_id"), ".due")
+        seen = []
+        if marker and payload.get("source") != "compact":
+            try:
+                with _open_marker(marker) as handle:
+                    seen = handle.read().split("\n")
+            except OSError:
+                pass
+        lines, keys = _due().due_lines(record, _today(), seen, sys.modules[__name__])
+        if keys and marker:
+            with _open_marker(marker, "w") as handle:
+                handle.write("\n".join(dict.fromkeys(seen + keys)))
+    except Exception:
+        return
+    for line in lines:
+        print(line)
 
 
 def _capture():
@@ -8423,6 +8479,8 @@ def cmd_lookup(args):
                    replaces=item.get("replaces") or [], replaced_by=newer_of.get(item["id"], []))
         if "ref" in item:
             row["ref"] = item["ref"]
+        if item.get("due"):
+            row["due"] = item["due"]
         lines = [_display_json(row)]
     print(RECORD_BEGIN, *lines, RECORD_END, sep="\n")
     return 0
@@ -10176,6 +10234,8 @@ def build_parser():
     # Repeated flags add up: "--replaces I2 --replaces I3" kept only I3 before (live run 2026-12-23).
     add.add_argument("--replaces", action="append",
                      help="ids of items this one replaces: comma-separated, or repeat the flag")
+    add.add_argument("--due", metavar="YYYY-MM-DD",
+                     help="the day it comes back or is due (with --from, the day read from the sentence), or none")
     add.add_argument("--id", help="item id (default: the next I<n>)")
 
     pending = subparsers.add_parser("pending", help="list proposals captured from the user's messages")

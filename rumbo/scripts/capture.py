@@ -15,6 +15,7 @@ Proposal: {"id", "quote", "kind", "status", "scope"?, "changes"?: [item id], "va
 """
 import datetime
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -819,7 +820,7 @@ def _now():
 def forget(row, state):
     """A proposal settled without being recorded keeps no words, the user's or the agent's question."""
     row.update(state=state, quote=None)
-    for field in ("scope", "values", "answers", "picked"):
+    for field in ("scope", "values", "answers", "picked", "due"):
         row.pop(field, None)
 
 
@@ -911,6 +912,9 @@ def settle(store, record, R):
 
 def _line(row, R, state=False):
     extra = (" (scope: %s)" % row["scope"]) if row.get("scope") else ""
+    if row.get("due"):
+        extra += " (%s %s)" % ("until" if row.get("status") == "deferred" else "due",
+                               R._due().day_text(datetime.date.fromisoformat(row["due"])))
     extra += (" (may change %s)" % ", ".join(row["changes"])) if row.get("changes") else ""
     if row.get("answers"):
         question = row["answers"] if len(row["answers"]) <= 80 else row["answers"][:79] + "\u2026"
@@ -939,7 +943,7 @@ def show_lines(args, payload, record, R, script):
     known = _known(store, digest, R)
     texts, mark = R.midturn_messages(payload)
     # A compaction in the middle of a turn: what the user typed in it goes with the context unless it is shown now.
-    earlier = _store_rows(store, _from_messages(texts, record, R, known), digest)
+    earlier = _store_rows(store, _from_messages(texts, record, R, known), digest, R)
     if isinstance(prompt, str):
         transcript = payload.get("transcript_path")
         entries = tail_entries(transcript) if isinstance(transcript, str) else []
@@ -958,7 +962,7 @@ def show_lines(args, payload, record, R, script):
         new = dialog_candidates(dialog_answers(entries, R, prompt), record, R, known) + said
         if len(said) > SHOWN:
             shown = MAX_FROM_LIST + MAX_FROM_PROSE  # a brief's rules: each is shown, this once
-        rows = _store_rows(store, new, digest)
+        rows = _store_rows(store, new, digest, R)
         head = "rumbo: this message may hold decisions the record does not have yet (the user's exact words):"
     else:
         rows = [r for r in store["proposals"] if r.get("state") == "pending" and digest and r.get("session") == digest
@@ -995,8 +999,27 @@ def _known(store, digest, R):
     return known
 
 
-def _store_rows(store, rows, digest):
-    """Add proposals to the store, numbered, and return them as stored."""
+HAS_DAY = _lazy(r"\b(?:\w+day|tonight|tomorrow|weeks?|months?|days?|year|\d{1,2}(?:st|nd|rd|th)|\d{4}-\d{2}-\d{2}"
+                r"|" + _MONTH + r")\b", re.I)
+
+
+def _with_day(row, R):
+    """The proposal with the day it comes back or is due, when its sentence names one. What is ruled out only
+    until a day is put off, not turned down."""
+    if row.get("due") or not HAS_DAY.search(row["quote"]) or row["status"] in ("done", "authorized"):
+        return row
+    try:
+        day = R._due().read_due(row["quote"], R._today(), "deferred" if row["status"] == "rejected" else row["status"])
+    except Exception:
+        return row
+    if not day:
+        return row
+    return dict(row, due=day.isoformat(), status="deferred" if row["status"] == "rejected" else row["status"])
+
+
+def _store_rows(store, rows, digest, R, today=True):
+    """Add proposals to the store, numbered, and return them as stored. today: the user said them just now."""
+    rows = [_with_day(row, R) for row in rows] if today else rows
     stamp = _now().isoformat().replace("+00:00", "Z")
     rows = [dict(row, id="P%d" % (store["next"] + n), session=digest, at=stamp, state="pending")
             for n, row in enumerate(rows)]
@@ -1023,7 +1046,7 @@ def midturn_lines(args, payload, record, R, script, texts, mark):
     """Lines for the write hook: proposals from what the user typed while the agent worked."""
     store = load_store(args.record, R)
     digest = session_digest(payload.get("session_id"))
-    rows = _store_rows(store, _from_messages(texts, record, R, _known(store, digest, R)), digest)
+    rows = _store_rows(store, _from_messages(texts, record, R, _known(store, digest, R)), digest, R)
     if rows:
         save_store(args.record, store)
     R.mark_midturn(payload.get("session_id"), mark)
@@ -1033,6 +1056,20 @@ def midturn_lines(args, payload, record, R, script, texts, mark):
 def _hint(rows, args, script):
     several = SEVERAL_HINT % (rows[0]["id"], rows[-1]["id"]) if len(rows) > 1 else ""
     return ADD_HINT % (script, args.record, several)
+
+
+def _begun_today(transcript, R):
+    """Whether the transcript's first dated entry is from today, so that its "Friday" is this week's."""
+    with open(transcript, encoding="utf-8", errors="replace") as handle:
+        for line in itertools.islice(handle, 20):
+            found = re.search(r'"timestamp"\s*:\s*"([^"]+)"', line)
+            if found:
+                try:
+                    said = datetime.datetime.fromisoformat(found.group(1).replace("Z", "+00:00"))
+                except ValueError:
+                    return False
+                return said.astimezone().date() == R._today()
+    return False
 
 
 def said_lines(args, record, R, script):
@@ -1053,7 +1090,7 @@ def said_lines(args, record, R, script):
     if not rows:
         return []
     # A transcript is named for its session, so after a compaction the prompt hook finds these again.
-    rows = _store_rows(store, rows, session_digest(session))
+    rows = _store_rows(store, rows, session_digest(session), R, today=_begun_today(args.transcript, R))
     save_store(args.record, store)
     return ["rumbo: record started. The user's messages so far may hold these decisions (their exact words):"] + \
         [_line(row, R) for row in rows] + [_hint(rows, args, script)]
@@ -1214,7 +1251,7 @@ def _add_rows(args, R):
             "; nothing was recorded" if len(ids) > 1 else ""))
         return None, None, 1
     if len(ids) > 1:
-        single = [flag for flag, value in (("--text", args.text), ("--id", args.id), ("--replaces", args.replaces)) if value]
+        single = [flag for flag, value in (("--text", args.text), ("--id", args.id), ("--due", args.due), ("--replaces", args.replaces)) if value]
         if single:
             print("ADD_ONE_AT_A_TIME: %s belong%s to one proposal; add that one by itself" % (
                 ", ".join(single), "s" if len(single) == 1 else ""))
@@ -1258,6 +1295,9 @@ def cmd_add(args, R):
             scope = args.scope or (row or {}).get("scope")
             if scope:
                 item["scope"] = scope
+            day = args.due or (row or {}).get("due")
+            if day and day != "none":
+                item["due"] = day
             if args.replaces:
                 given = args.replaces if isinstance(args.replaces, list) else [args.replaces]
                 item["replaces"] = list(dict.fromkeys(part.strip() for value in given
@@ -1282,6 +1322,8 @@ def cmd_add(args, R):
         line = "RECORDED %s [%s] %s" % (item["id"], item["status"], item["text"])
         if item.get("scope"):
             line += " (scope: %s)" % item["scope"]
+        if item.get("due"):
+            line += " (%s %s)" % ("until" if item["status"] == "deferred" else "due", item["due"])
         if item.get("replaces"):
             line += " replaces %s" % ", ".join(item["replaces"])
         elif (row or {}).get("changes"):

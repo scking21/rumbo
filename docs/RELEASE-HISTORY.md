@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-29 · [0.3.94 · What you put off comes back on its day](UPDATE-2026-12-29-due-days.md)
 - 2026-12-29 · [0.3.93 · The Verify run is faster](UPDATE-2026-12-29-faster-verify.md)
 - 2026-12-29 · [0.3.92 · Files written from the shell are checked too](UPDATE-2026-12-29-shell-writes.md)
 - 2026-12-29 · [0.3.91 · Short answers keep their questions](UPDATE-2026-12-29-numbered-answers.md)

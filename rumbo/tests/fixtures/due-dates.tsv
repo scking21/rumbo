@@ -1,0 +1,79 @@
+# said on<TAB>the day it comes back or is due (- for none)<TAB>the user's sentence. 2026-12-29 is a Tuesday.
+# Set A, written before the rules of 0.3.94.
+2026-12-29	2027-01-04	Hold off on dark mode until Monday.
+2026-12-29	2027-01-04	Let's wait until next Monday for the export work.
+2026-12-29	2027-01-08	Not yet, come back to it next Friday.
+2026-12-29	2027-01-04	Park the refactor until next week.
+2026-12-29	2027-01-15	Don't touch billing until January 15.
+2026-12-29	2027-01-15	Postpone the migration to Jan 15.
+2026-12-29	2026-12-30	Leave the release for tomorrow.
+2026-12-29	2027-01-12	Wait two weeks before we delete the old tables.
+2026-12-29	2027-01-01	Remind me in 3 days to renew the certificate.
+2026-12-29	2027-01-01	Push the redesign to next month.
+2026-12-29	2027-01-01	Finish by Friday.
+2026-12-29	2027-01-01	The report has to be done by end of week.
+2026-12-29	2026-12-31	We must ship the beta by the end of the month.
+2026-12-29	2027-01-22	Slip the release to the 22nd.
+2026-12-29	2027-03-05	The deadline is March 5, 2027.
+2026-12-29	2027-03-05	Submit the draft before 5 March.
+2026-12-29	2027-01-09	Demo on 2027-01-09, no exceptions.
+2026-12-29	2026-12-29	This must go out today.
+2026-12-29	2027-01-07	Check the queue next Thursday at 9am.
+2026-12-29	2026-12-31	Launch on Thursday.
+2026-12-29	-	Hold off until the tests pass.
+2026-12-29	-	Don't deploy on Fridays.
+2026-12-29	-	Never merge before review.
+2026-12-29	-	Wait for Dana's answer.
+2026-12-29	-	Use the March 5 snapshot, not the newer one.
+2026-12-29	-	Keep the 2019 cohort out of it.
+2026-12-29	-	Always round to two decimals.
+2026-12-29	-	The cache expires after 24 hours.
+2026-12-29	-	Rule out Friday for the pilot.
+2026-12-29	-	We decided on Monday to use Postgres.
+2026-12-29	-	Not now.
+2026-12-29	-	Standup stays on Mondays at 9.
+2026-12-29	-	Only include papers published before March 2020.
+2026-12-29	-	Cap retries at 3 a day.
+# Set B, written after the first version and scored once before any fix. 2026-03-13 is a Friday, 2026-08-30 a Sunday.
+2026-03-13	2026-03-20	Leave the pricing page until Friday.
+2026-03-13	2026-03-13	The invoice has to go out by Friday.
+2026-03-13	2026-03-16	We'll pick the vendor on Monday, so don't sign anything until then.
+2026-03-13	2026-03-31	Freeze the schema until the end of the month.
+2026-03-13	2026-04-01	Skip the audit for now, revisit it April 1st.
+2026-03-13	2026-03-27	Let's not merge that for two weeks.
+2026-03-13	2026-06-13	Keep the old endpoint alive for three months.
+2026-03-13	2026-03-17	I need the slides by Tuesday morning.
+2026-03-13	2026-03-25	Paper submission closes March 25.
+2026-03-13	2026-03-18	The grant is due on the 18th.
+2026-03-13	2026-03-16	I haven't decided on the logo, ask me again Monday.
+2026-08-30	2026-08-31	Start the crawl tomorrow.
+2026-08-30	2026-08-31	Do the backfill next Monday, not before.
+2026-08-30	2026-09-15	No new features until Sept 15.
+2026-08-30	2026-12-31	The API key rotation must be finished by the end of the year.
+2026-08-30	2026-09-05	Give me a week, then ship it on September 5.
+2026-08-30	-	The outage on August 12 was caused by the cache.
+2026-08-30	-	Drop the Tuesday meeting.
+2026-08-30	-	We shipped the last one on Friday.
+2026-08-30	-	Backups run every Sunday at 2.
+2026-08-30	-	Use at most 3 days of logs.
+2026-08-30	-	Go with the plan from last Monday.
+2026-08-30	-	Hold the line on scope.
+2026-08-30	-	I prefer the 5 May version.
+2026-08-30	-	Log lines older than 30 days get deleted.
+2026-08-30	-	Did we agree to ship on Monday?
+# Set C, written after set B's misses were fixed and scored once before the next fix. 2026-05-20 is a Wednesday.
+2026-05-20	2026-05-29	Review the numbers by next Friday.
+2026-05-20	2026-05-22	Everything on the checklist must be done by Friday.
+2026-05-20	-	Keep logs for 30 days.
+2026-05-20	-	Don't cache responses for a week.
+2026-05-20	2026-06-01	Defer the logo work until June.
+2026-05-20	-	Do not use data from June 3.
+2026-05-20	2026-06-03	Table the pricing talk till June 3rd.
+2026-05-20	2026-05-21	Send Dana the draft tomorrow.
+2026-05-20	-	No meetings on Friday.
+2026-05-20	-	The build broke on Monday, do a bisect.
+2026-05-20	2026-05-25	I'll look at the logs on Monday, don't rotate them until then.
+2026-05-20	2026-08-20	Put the mobile app on hold for three months.
+2026-05-20	-	Set the retention to 90 days.
+2026-05-20	-	Do the 3 May backup first.
+2026-05-20	2026-05-31	Stay on Node 20 until May 31.

@@ -62,6 +62,10 @@ changes an item (`may change` names the likely ones). Skip the rest: they lapse.
 When a rule bans exact text ("no Co-Authored-By lines", "never use em dashes"),
 `add` prints a `never` command; run it if the text is right. A write or command
 with that text is then held once, before it goes through.
+When a proposal shows a day (`until Mon 2027-01-04`), check it against the
+user's words; `--due YYYY-MM-DD` or `--due none` corrects it. When the prompt
+hook says that the day of a decision has come, mention it in one line and record
+the answer: a new item that `--replaces` it, or status `done`.
 A later session in the same project keeps the same record: go on updating it
 there. When the Stop gate reports `record: BEHIND`, two or more of the
 session's messages give amounts that no item holds; record what the user
