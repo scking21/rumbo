@@ -8095,6 +8095,7 @@ def cmd_show(args):
         _show_due(record, payload)
     if not background and any(item.get("never") for item in items):
         _show_reply_breaks(record, payload)
+    _show_changes(record, payload, args.record, quiet=bool(background))
     _capture_show(args, payload, record)
     return 0
 
@@ -8128,6 +8129,39 @@ def _show_reply_breaks(record, payload):
         return
     for line in lines:
         print(line)
+
+
+def _show_changes(record, payload, path, quiet=False):
+    """Print what others changed in the record since this session last saw it, once. Never fails the hook."""
+    if not isinstance(payload, dict) or not (isinstance(payload.get("prompt"), str) or payload.get("source") == "compact"):
+        return
+    try:
+        marker = _marker_path(payload.get("session_id"), ".saw")
+        if not marker:
+            return
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            import changes
+        finally:
+            sys.path.pop(0)
+        now, place, saw = changes.state(record), changes.digest(os.path.realpath(path)), None
+        try:
+            with _open_marker(marker) as handle:
+                saw = json.load(handle)
+        except (OSError, ValueError):
+            pass
+        transcript = payload.get("transcript_path")
+        if isinstance(saw, dict) and saw.get("record") == place:
+            if saw["state"] == now:
+                return
+        with _open_marker(marker, "w") as handle:
+            json.dump({"record": place, "at": changes.size_of(transcript), "state": now}, handle)
+        if quiet or not isinstance(saw, dict) or saw.get("record") != place:
+            return
+        for line in changes.lines(saw["state"], record, transcript, saw["at"]):
+            print(line)
+    except Exception:
+        return
 
 
 def _show_due(record, payload):
