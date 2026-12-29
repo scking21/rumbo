@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-29 · [0.3.108 · A plan in steps outlasts the session](UPDATE-2026-12-29-plans-in-steps.md)
 - 2026-12-29 · [0.3.107 · A rule used as the goal's words is not lost](UPDATE-2026-12-29-rule-used-as-goal.md)
 - 2026-12-29 · [0.3.106 · A session starts with the whole record](UPDATE-2026-12-29-whole-record-first.md)
 - 2026-12-29 · [0.3.105 · A coding session gets a record too](UPDATE-2026-12-29-coding-sessions-start.md)

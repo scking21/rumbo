@@ -14,10 +14,11 @@ GROUPS = (("Ruled out by the user", ("rejected",)),
            ("preference", "exploring", "draft", "uncertain", "deferred")))
 
 
-def _line(item, R):
+def _line(item, R, without=""):
     line = "- %s %s" % (item["id"], R._summary_field(item["text"]))
     if not R._says_the_same(item["text"], item["quote"]) and len(item["quote"]) <= 200:
         line += ' (the user: %s)' % R._display_json(item["quote"])
+    line += without
     if item["status"] in ("preference", "draft", "deferred", "uncertain"):
         line += " [%s]" % item["status"]
     if item.get("scope"):
@@ -35,14 +36,16 @@ def text(record, path, R, limit=MAX_CHARS):
     items = [item for item in record.get("items") or [] if item["status"] != "done" and item["id"] not in gone]
     if not items:
         return None
-    lines, left, room = [HEAD, "Objective: %s" % R._summary_field(record["objective"]["text"])[:300]], [], limit
+    without, _leave_out = R._steps_taken_back(record)
+    lines = [HEAD, "Objective: %s%s" % (R._summary_field(record["objective"]["text"])[:300], without.get(None, ""))]
+    left, room = [], limit
     room -= sum(map(len, lines)) + len(TAIL) + 260
     for title, statuses in GROUPS:
         # The newest first: when room runs out, the older ones are named by id.
         rows = [item for item in reversed(items) if item["status"] in statuses]
         kept = []
         for item in rows:
-            line = _line(item, R)
+            line = _line(item, R, without.get(item["id"], ""))
             if len(line) + 1 + (0 if kept else len(title) + 2) > room:
                 left.append(item["id"])
                 continue
