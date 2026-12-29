@@ -269,6 +269,8 @@ NUDGE_RULES = ("This message lists %d rules that later steps and sessions have t
                "this context (see the commitments skill):")
 NUDGE_SAID = ("The user has settled %d things in this session that later steps and sessions have to keep, just now: %s. Start "
               "one before you go on, so they outlast this context, and add these (see the commitments skill):")
+NUDGE_STEPS = ("This message lays the work out in %d steps. A later session cannot pick up the ones left over unless a record "
+               "holds them; start one before you go on (see the commitments skill):")
 NUDGE_TEMPLATE = (
     'rumbo: no decision record yet. %s\n'
     'python3 "%s" init --record "%s"%s --objective "<goal>" --quote - <<\'QUOTE\'\n'
@@ -7799,17 +7801,18 @@ def _short_quote(quote, limit=160):
 
 
 def _said_so_far(prompt, session_id):
-    """(how many decisions the user's messages of this session hold, this message's own), counted in a marker that
-    holds only the number. Without a session, or once nudged, nothing is counted."""
+    """(how many decisions the user's messages of this session hold, this message's own, how many steps the plan in
+    it has), counted in a marker that holds only the number. Without a session, or once nudged, nothing is counted."""
     path = _marker_path(session_id, ".said")
     if not path or not prompt.strip():
-        return 0, []
+        return 0, [], 0
     try:
         empty = {"objective": {"text": "", "quote": ""}, "items": [], "checks": []}
-        quotes = [row["quote"] for row in _capture().candidates(prompt, empty, sys.modules[__name__])
-                  if row["status"] in ("commitment", "rejected", "deferred")]
+        rows = _capture().candidates(prompt, empty, sys.modules[__name__])
+        quotes = [row["quote"] for row in rows if row["status"] in ("commitment", "rejected", "deferred")]
+        steps = max([row.get("steps") or 0 for row in rows] or [0])
         if not quotes:
-            return 0, []
+            return 0, [], 0
         try:
             with _open_marker(path) as handle:
                 before = int(handle.read() or 0)
@@ -7817,9 +7820,9 @@ def _said_so_far(prompt, session_id):
             before = 0
         with _open_marker(path, "w") as handle:
             handle.write(str(before + len(quotes)))
-        return before + len(quotes), quotes
+        return before + len(quotes), quotes, steps
     except Exception:
-        return 0, []
+        return 0, [], 0
 
 
 def maybe_nudge(args, payload):
@@ -7827,7 +7830,7 @@ def maybe_nudge(args, payload):
 
     Silent unless the payload has a string "prompt" whose typed words (see
     _typed_text) match PLANNING_PATTERN or list at least RULES_LISTED rules, or
-    the session's messages so far hold at least RULES_LISTED decisions.
+    the session's messages so far hold at least RULES_LISTED decisions, or this one lays out a plan in steps.
     Only the first counts toward the Stop gate's block and the write hold.
     If the nudge is printed and there is a session_id, write a marker file.
     """
@@ -7848,15 +7851,18 @@ def maybe_nudge(args, payload):
             existing = _marker_path(session_id, suffix)
             if existing and os.path.exists(existing):
                 return
-    if reason is None:
-        rules = _listed_rules(prompt)
-        if rules >= RULES_LISTED:
-            reason = NUDGE_RULES % rules
-        else:
-            said, quotes = _said_so_far(prompt, session_id)
-            if said < RULES_LISTED:
-                return
+    # What the message holds is named where it can be: an agent passes over "If this is multi-step work".
+    rules = _listed_rules(prompt)
+    if rules >= RULES_LISTED:
+        reason = NUDGE_RULES % rules
+    else:
+        said, quotes, steps = _said_so_far(prompt, session_id)
+        if steps:
+            reason = NUDGE_STEPS % steps
+        elif said >= RULES_LISTED:
             reason = NUDGE_SAID % (said, "; ".join(_display_json(_short_quote(quote)) for quote in quotes))
+        elif reason is None:
+            return
     print(NUDGE_TEMPLATE % (reason, os.path.abspath(__file__), args.record, _transcript_flag(payload.get("transcript_path"))))
     kept = _kept_note(args.record)
     if kept:
@@ -7890,6 +7896,20 @@ def _display_json(value):
 def _summary_field(value):
     """Preserve ordinary display text and keep multiline fields on their own row."""
     return value if value.isprintable() else _display_json(value)
+
+
+def _steps_taken_back(record):
+    """({item id, or None for the objective: the note that a later decision takes a step out of that plan}, the line
+    that says so to the agent that goes on with it)."""
+    if not any(item["status"] in ("rejected", "deferred") for item in record.get("items") or []):
+        return {}, None
+    try:
+        import steps
+        rows = steps.taken_back(record, lambda text: _capture().typed_rows(text, sys.modules[__name__]))
+        line = steps.reminder(rows, record)
+        return {key: _summary_field(steps.note(found)) for key, found in rows.items()}, line and _summary_field(line)
+    except Exception:
+        return {}, None  # an addition to the summary; the items themselves are shown either way
 
 
 def _says_the_same(text, quote):
@@ -8010,6 +8030,17 @@ def _starts_context(payload, path):
         return False
 
 
+def _goes_on(payload, path):
+    """Whether this context starts here, or the message goes on with a plan."""
+    if _starts_context(payload, path):
+        return True
+    prompt = payload.get("prompt") if isinstance(payload, dict) else None
+    if not isinstance(prompt, str):
+        return False
+    import steps
+    return bool(steps.GOING_ON.search(prompt[:2000]))
+
+
 def cmd_show(args):
     payload = _hook_payload()
     try:
@@ -8048,7 +8079,10 @@ def cmd_show(args):
     if told_lines:
         lines.append(TOLD_HEADER)
         lines.extend(told_lines)
-    lines.append("Objective: %s" % _summary_field(record["objective"]["text"]))
+    without, leave_out = _steps_taken_back(record)
+    if leave_out and not _goes_on(payload, args.record):
+        leave_out = None
+    lines.append("Objective: %s%s" % (_summary_field(record["objective"]["text"]), without.get(None, "")))
     lines.extend(_recorded_outcome_lines(record))
     if empty:
         lines.append(EMPTY_NOTE)
@@ -8082,6 +8116,7 @@ def cmd_show(args):
                 line += " (scope: %s)" % _summary_field(scope)
             if item.get("due"):
                 line += " (%s %s)" % ("until" if status == "deferred" else "due", item["due"])
+            line += without.get(item["id"], "")
             status_lines.append(line)
             rows[item["id"]] = line
             labels[line] = label
@@ -8156,6 +8191,8 @@ def cmd_show(args):
     print(text)
     print(RECORD_END)
     print(BACKGROUND_NOTE if background else ASK_NOTE)
+    if leave_out:
+        print(leave_out)
     if not background and any(item.get("due") for item in items):
         _show_due(record, payload)
     if not background and any(item.get("never") for item in items):

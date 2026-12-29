@@ -203,6 +203,7 @@ _SHORT = [
                            r"have|had|found|yet|left|either|here|there|again|this|that|in|from|when|since|on|\w+(?<!shar)(?<!unus)ed)\b)[\w+#`'-]+){0,2}[.!]?$"
                            r"|^" + _CAME_OUT + r"[\w+#./`' -]{2,40}? (?:is|are) out(?:[.!]?$|, (?:use|we|so|go|stick|keep)\b)"
                            r"|^(?!(?:it|that|this|nothing|everything)\b)[\w+#./`' -]{2,40}? (?:is|are) off the table\b"
+                           r"|^(?:the|those|these) (?!(?:kids?|children|team|people|guys|girls|boys|others?|rest|guests?)\b)[\w+#./`' -]{2,30}? can go(?:[.!]?$|, )"
                            r"|^[\w+#./-]+ is (?:dead|gone), "
                            r"|^(?:the|our|my|that) (?!" + _TROUBLE + r"\b)[\w' -]{2,30}? (?:has to go|have to go|must go)[.!]?$"
                            r"|(?:^|, (?:and |but )?)(?:please )?leave (?!(?:it|that|this|me|us)\b)[\w' -]{2,40}? out(?: of (?:it|this|that|the [\w-]+))?(?: for now)?[.!]?$"
@@ -597,6 +598,25 @@ def _is_a_decision(quote):
     return bool(kind_status) and kind_status[0] in ("reject", "constraint", "rule", "defer")
 
 
+def _steps(rows, prompt, held, dismissed, R):
+    """A proposal for the plan this message lays out in steps, unless the record holds it or it was dismissed."""
+    if len(rows) < 1 or len(prompt) < 30:
+        return None
+    try:
+        import steps
+    except ImportError:
+        return None
+    text = R._typed_text(prompt[:READ_LIMIT * 2])[:READ_LIMIT]
+    found = steps.plan(rows, text)
+    if not found:
+        return None
+    quote = R._fold(found[0])
+    if not R._quote_in(quote, R._fold(R._message_text(prompt))) or any(R._quote_in(quote, old) for old in held) \
+            or fingerprint(found[0], R) in dismissed:
+        return None
+    return dict(quote=found[0], kind="steps", status="commitment", steps=found[1])
+
+
 def candidates(prompt, record, R, dismissed=(), asked=None):
     """Proposal dicts (without id, session, at, state) for one prompt, at most MAX_FROM_PROSE from its prose
     and MAX_FROM_LIST from its lists.
@@ -664,15 +684,22 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
         if values:
             row["values"] = values
         found.append((row, listed))
+    steps = _steps(rows, prompt, held, dismissed, R)
+    if steps:
+        # The plan holds its own list items; a "no" or a limit among them still counts for itself.
+        whole = R._fold(steps["quote"])
+        found = [(row, listed) for row, listed in found
+                 if row["kind"] in ("reject", "constraint") or R._fold(row["quote"]) not in whole]
     # Prose holds a decision or two among other sentences; a list is mostly what the user wants kept, item by item.
     prose = [row for row, listed in found if not listed]
     words = sum(len(sentence.split()) for sentence, listed, _ruled in rows if not listed)
     limit = min(MAX_FROM_PROSE, max(MAX_PER_PROMPT, 1 + words // 60))
     best = sorted(prose, key=lambda row: rank.get(row["kind"], len(rank)))[:limit]
     kept = [row for row, listed in found if listed or any(row is one for one in best)]
+    lead = [steps] if steps else []
     if len(kept) == len(best):
-        return best
-    return kept[:MAX_FROM_LIST + len(best)]
+        return lead + best
+    return lead + kept[:MAX_FROM_LIST + len(best)]
 
 
 # A numbered or lettered entry of the agent's message: "1. ...", "**2. Appendix:** ...", "a) ...", "Option B: ...".
@@ -1045,7 +1072,7 @@ def settle(store, record, R):
         constraint = row.get("kind") == "constraint"
         for item_id, old in held:
             if old and (R._quote_in(quote, old, ignore_negation=not constraint) or (
-                    not constraint and len(old.split()) >= 3 and R._quote_in(old, quote, ignore_negation=True))):
+                    not constraint and row.get("kind") != "steps" and len(old.split()) >= 3 and R._quote_in(old, quote, ignore_negation=True))):
                 row["state"] = "recorded:%s" % item_id
                 changed = True
                 break
@@ -1058,6 +1085,8 @@ def _line(row, R, state=False):
         extra += " (%s %s)" % ("until" if row.get("status") == "deferred" else "due",
                                R._due().day_text(datetime.date.fromisoformat(row["due"])))
     extra += (" (may change %s)" % ", ".join(row["changes"])) if row.get("changes") else ""
+    if row.get("steps"):
+        extra += " (the plan, %d steps: one item, so a later session can pick up the ones left)" % row["steps"]
     if row.get("answers"):
         question = row["answers"] if len(row["answers"]) <= 80 else row["answers"][:79] + "\u2026"
         extra += " (answers: %s)" % R._display_json(question)

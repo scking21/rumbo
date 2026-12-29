@@ -1,0 +1,202 @@
+{
+ "plans": [
+  "We're building a small trail tool in Python. The steps: first trails.py, which reads a CSV. Then stats.py with the average rating. Then export.py. Last a README. Do the first one.",
+  "Here's the plan:\n1. Move the auth code into its own module\n2. Add refresh tokens\n3. Write the migration\n4. Update the docs\n\nStart with 1.",
+  "Let's do this in order. First clean up the data. Then rerun the regression without outliers. After that redo the two charts. Finally update the write up.",
+  "Steps:\n- interview guide\n- recruit eight people\n- run the interviews\n- write up themes\nOnly the guide today.",
+  "Phase 1 is the importer. Phase 2 is the search page. Phase 3 is the offline mode. We're only doing phase 1 now.",
+  "The order is: schema, API, admin screen, tests. Do the schema.",
+  "I want to go through this in four steps. Step one: list every endpoint. Step two: mark the unused ones. Step three: remove them. Step four: bump the major version.",
+  "First read the three papers. Next make a table of their sample sizes. Then tell me which one to trust. Afterwards we draft the summary.",
+  "Todo for this week:\n1) landing page copy\n2) pricing table\n3) signup form\n4) analytics",
+  "Roadmap: login, then the map view, then offline tiles, then the app store build. Begin with login.",
+  "Plan for the paper:\n- fix the methods section\n- new figure 2\n- answer reviewer two\n- resubmit",
+  "First we get the login working. Then the profile page, with the photo upload. Then notifications. Let's start.",
+  "Milestone 1: a script that downloads the data. Milestone 2: the cleaning. Milestone 3: the model. Only milestone 1 today please.",
+  "We'll do it in this order: parser, evaluator, REPL, error messages.",
+  "Second thoughts aside, here is my to do list:\n* call the venue\n* book the band\n* send invites",
+  "First port the models. Don't touch the views yet. Then port the views. Then delete the old app.",
+  "The phases are discovery, prototype, pilot and rollout. We are in discovery.",
+  "Step 1: rename the package. Step 2: fix the imports. Step 3: publish it. Stop after step 2.",
+  "Sequence: inventory -> dedupe -> migrate -> switch DNS",
+  "I'd like you to first draft the outline. Then we go through it together. Then you write the chapters one at a time. Finally I edit."
+ ],
+ "others": [
+  "Steps to reproduce:\n1. Open the app\n2. Click export\n3. It crashes",
+  "First I ran the tests. Then I restarted the server. Then it crashed. Finally I gave up.",
+  "Run the tests, then commit.",
+  "What are the steps? First the schema, then the API, then the tests?",
+  "The error happens first on login, then on search.",
+  "I tried three things:\n1. clearing the cache\n2. reinstalling\n3. rebooting",
+  "The function first reads the file. Then it sorts the rows. Then it prints them. Why is it slow?",
+  "Which is better:\n1. SQLite\n2. Postgres\n3. DuckDB",
+  "Fix these typos:\n- teh\n- recieve\n- adress",
+  "First of all, thanks. Then again I am not sure about the color. Last time it was nicer.",
+  "He first moved to Oslo. Then he worked at a bank. Finally he retired.",
+  "Explain the plan to me.",
+  "The steps I took: cleared the cache, restarted, reinstalled.",
+  "First it hangs. Then it prints a warning. Then it exits with code 1.",
+  "In what order should I learn these: Rust, Go, Zig?",
+  "My plan is to retire early.",
+  "The order is wrong, it should be newest first.",
+  "Sort order: name, date, size.",
+  "Then do the next one. Then stop.",
+  "First, thank you. Second, the button is still blue. Third, the footer is missing.",
+  "The plan failed: too slow, too costly, too late.",
+  "Next time please run the linter. Then I don't have to. Last time you forgot.",
+  "Add these columns: name, date, size, owner.",
+  "Our plan has free, pro and team tiers."
+ ],
+ "taken_back": [
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "The contacts can go, we hand those out on paper.",
+   1
+  ],
+  [
+   "OBJECTIVE Write a 5-file trail volunteer handbook (welcome, safety, tools, contacts, glossary), max 12 lines each",
+   "The contacts can go, we hand those out on paper.",
+   1
+  ],
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "We're not doing the glossary.",
+   1
+  ],
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "The glossary isn't needed.",
+   1
+  ],
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "No phone numbers in the files.",
+   0
+  ],
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "No storms.",
+   0
+  ],
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "No swearing.",
+   0
+  ],
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "Don't number the lines.",
+   0
+  ],
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "Leave the volunteers' names out.",
+   0
+  ],
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "The glossary is out of scope.",
+   1
+  ],
+  [
+   "Plan: 1. welcome.md, a short hello 2. safety.md, what to do in a storm 3. tools.md, a list of tools and how to carry them 4. contacts.md, placeholders for phone numbers 5. glossary.md, ten trail words explained",
+   "Let's not do contacts after all.",
+   1
+  ],
+  [
+   "The steps: first trails.py, which reads a CSV (name,km,rating). Then stats.py with the average rating. Then export.py, which writes the list as markdown. Then search.py, which finds a trail by part of its name, ignoring case. Last a README of at most ten lines.",
+   "And skip the search, nobody asked for it.",
+   1
+  ],
+  [
+   "The steps: first trails.py, which reads a CSV (name,km,rating). Then stats.py with the average rating. Then export.py, which writes the list as markdown. Then search.py, which finds a trail by part of its name, ignoring case. Last a README of at most ten lines.",
+   "No export for now.",
+   1
+  ],
+  [
+   "The steps: first trails.py, which reads a CSV (name,km,rating). Then stats.py with the average rating. Then export.py, which writes the list as markdown. Then search.py, which finds a trail by part of its name, ignoring case. Last a README of at most ten lines.",
+   "The README can wait.",
+   1
+  ],
+  [
+   "The steps: first trails.py, which reads a CSV (name,km,rating). Then stats.py with the average rating. Then export.py, which writes the list as markdown. Then search.py, which finds a trail by part of its name, ignoring case. Last a README of at most ten lines.",
+   "Drop stats.py.",
+   1
+  ],
+  [
+   "The steps: first trails.py, which reads a CSV (name,km,rating). Then stats.py with the average rating. Then export.py, which writes the list as markdown. Then search.py, which finds a trail by part of its name, ignoring case. Last a README of at most ten lines.",
+   "No tests for now.",
+   0
+  ],
+  [
+   "The steps: first trails.py, which reads a CSV (name,km,rating). Then stats.py with the average rating. Then export.py, which writes the list as markdown. Then search.py, which finds a trail by part of its name, ignoring case. Last a README of at most ten lines.",
+   "No CSV please.",
+   0
+  ],
+  [
+   "The steps: first trails.py, which reads a CSV (name,km,rating). Then stats.py with the average rating. Then export.py, which writes the list as markdown. Then search.py, which finds a trail by part of its name, ignoring case. Last a README of at most ten lines.",
+   "No Redis.",
+   0
+  ],
+  [
+   "The steps: first trails.py, which reads a CSV (name,km,rating). Then stats.py with the average rating. Then export.py, which writes the list as markdown. Then search.py, which finds a trail by part of its name, ignoring case. Last a README of at most ten lines.",
+   "No web search in the README.",
+   0
+  ],
+  [
+   "The steps: first trails.py, which reads a CSV (name,km,rating). Then stats.py with the average rating. Then export.py, which writes the list as markdown. Then search.py, which finds a trail by part of its name, ignoring case. Last a README of at most ten lines.",
+   "Don't sort the ratings.",
+   0
+  ],
+  [
+   "Plan:\n1. landing page copy\n2. pricing table\n3. signup form\n4. analytics",
+   "Leave the analytics out.",
+   1
+  ],
+  [
+   "Plan: 1. landing page copy 2. pricing table 3. signup form 4. analytics",
+   "Skip the signup form.",
+   1
+  ],
+  [
+   "Plan: 1. landing page copy 2. pricing table 3. signup form 4. analytics",
+   "No dark mode.",
+   0
+  ],
+  [
+   "Plan:\n1. landing page copy\n2. pricing table\n3. signup form\n4. analytics",
+   "No page counter.",
+   0
+  ],
+  [
+   "Plan:\n1. landing page copy\n2. pricing table\n3. signup form\n4. analytics",
+   "The pricing table can wait until March.",
+   1
+  ],
+  [
+   "The order is: schema, API, admin screen, tests.",
+   "Forget the admin screen.",
+   1
+  ],
+  [
+   "The order is: schema, API, admin screen, tests.",
+   "No GraphQL API.",
+   0
+  ],
+  [
+   "The order is: schema, API, admin screen, tests.",
+   "We don't need the admin screen after all.",
+   1
+  ],
+  [
+   "The order is: schema, API, admin screen, tests.",
+   "No tests.",
+   1
+  ],
+  [
+   "The order is: schema, API, admin screen, tests.",
+   "No screen readers.",
+   0
+  ]
+ ]
+}
