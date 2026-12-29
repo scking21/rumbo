@@ -239,6 +239,7 @@ def _work_clause(text):
     return True
 
 
+LEAD_IN = _lazy(r"^(?:oh,? )?(?:and |plus,? )?also,? (?=\S)", re.I)  # "Also never deploy on Fridays."
 COMPLAINT = _lazy(r"^(?:you (?:assumed|are|were|did|didn'?t|have|hallucinat|ignored|failed|drifted|need to do a "
                        r"better)|stop being|why)\b", re.I)
 SCOPE = _lazy(r"\b(?:for (?:this|the) [\w -]{2,30}? only|for (?:this|the) (?:workshop|project|release|session|"
@@ -273,7 +274,7 @@ EMPHASIS = _lazy(r"\*\*|__|(?<!\w)[*_](?=\w)|(?<=\w)[*_](?!\w)")
 
 def classify(sentence):
     """(kind, status) for one sentence of the user's own text, or None."""
-    s = sentence.strip()
+    s = LEAD_IN.sub("", sentence.strip())
     if len(s) < 3 or QUESTION.search(s) or COMPLAINT.match(s):
         return None
     continuation = CONTINUE.match(s)
@@ -452,6 +453,7 @@ def _work_match(commitments, quote, scope, R):
 
 
 ANSWER_WORDS = 12
+ASSENT = _lazy(r"^(?:yes|yep|yeah|ok(?:ay)?|sure|agreed|approved|confirmed)\b", re.I)
 
 
 def candidates(prompt, record, R, dismissed=(), asked=None):
@@ -494,16 +496,21 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
         # A sentence the record already quotes is held, unless one negates the other: that reverses
         # the decision. A short quote ("Yes") inside a longer sentence says too little to hold it.
         scope = SCOPE.search(sentence)
+        # "Yes" says too little without the question it answers, and a second "Yes" is another decision.
+        answered = (asked and sentence is sentences[0] and not listed and kind_status[0] == "adopt"
+                    and len(quote.split()) <= 4 and ASSENT.match(quote) and not ACTION_REQUEST.search(asked))
         if _work_scope(quote):
             if _work_match(commitments, quote, scope.group(0) if scope else None, R):
                 continue
-        elif any(R._quote_in(quote, old) or (kind_status[0] != "constraint" and len(old.split()) >= 3
+        elif not answered and any(R._quote_in(quote, old) or (kind_status[0] != "constraint" and len(old.split()) >= 3
                                             and R._quote_in(old, quote)) for old in held):
             continue
-        if fingerprint(sentence, R) in dismissed:
+        if (answer_fingerprint(sentence, asked, R) if answered else fingerprint(sentence, R)) in dismissed:
             continue
         kind, status = kind_status
         row = dict(quote=sentence, kind=kind, status=status)
+        if answered:
+            row["answers"] = asked[:160]
         if scope:
             row["scope"] = scope.group(0)
         if kind in ("reject", "correct", "defer", "rule"):
@@ -523,6 +530,143 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
     if len(kept) == len(best):
         return best
     return kept[:MAX_FROM_LIST + len(best)]
+
+
+# A numbered or lettered entry of the agent's message: "1. ...", "**2. Appendix:** ...", "a) ...", "Option B: ...".
+ENTRY = _lazy(r"^(?P<indent>[^\S\n]*)(?:[-*\u2022][^\S\n]+)?(?:\*\*|__)?(?:(?:option|question|q)[^\S\n]*)?\(?"
+              r"(?P<key>\d{1,2}|[A-Ha-h])[.):](?:\*\*|__)?[^\S\n]+(?P<text>\S.*)$", re.I | re.M)
+ASKS_TO_PICK = _lazy(r"\b(?:which|pick|choose|prefer|let me know|your call|go with|option)\b", re.I)
+# "1b 2a": a question's number with the letter of an option it lists.
+COMPACT = _lazy(r"^\W*(?:\d{1,2}[a-h]\b[\s,;.]*(?:and\s+)?)+(?:please|thanks?)?\W*$", re.I)
+NUMBERED = _lazy(r"(?:^|(?<=[\n,;.)\s]))(?:#|q|\()?(?P<key>\d{1,2})(?P<mark>[^\S\n]*[.):](?=\s|[A-Za-z])|[^\S\n]+[-\u2013\u2014=](?=\s))?"
+                 r"[^\S\n]*(?=\S)", re.I)
+PICK = _lazy(r"^(?:(?:ok(?:ay)?|yes|yeah|yep|sure)[,.!]*\s+)?(?:(?:please|just|i'?d|i'?ll|we'?ll|let'?s|i|we)\s+)*"
+             r"(?:(?:go with|go|do|use|pick|choose|take|prefer|like|say|want)\s+)?(?:for\s+)?(?:the\s+)?(?:#|no\.?\s*|option\s+|number\s+|choice\s+)?"
+             r"(?P<key>\d{1,2}|[a-h]|first|second|third|fourth|last)\b(?:\s+(?:one|option))?"
+             r"(?=\s*(?:$|[.,;!]|please\b|but\b|and\b|with\b|since\b|because\b|for now\b|thanks?\b))", re.I)
+ORDINALS = {"first": 0, "second": 1, "third": 2, "fourth": 3, "last": -1}
+LEFT_TO_AGENT = _lazy(r"^(?:it'?s |that'?s )?(?:your (?:call|choice|pick)|up to you|you (?:decide|choose|pick)|whatever|"
+                      r"either|any|don'?t care|no preference|dunno|idk|i don'?t know|skip(?: (?:it|this|that))?|n/?a|see above)\b", re.I)
+
+
+def _plain(text):
+    return " ".join(EMPHASIS.sub("", text).split())
+
+
+def asked_list(text):
+    """(questions, options) of the agent's last message: {number: question} for a numbered list with a question in
+    it, and {key: option} for a list to pick from; a question's own options have the key (number, letter)."""
+    entries, questions, options = list(ENTRY.finditer(text or "")), {}, {}
+    if not entries:
+        return questions, options
+    outer = min(len(match.group("indent").expandtabs()) for match in entries)
+    top, bodies = None, []
+    for index, match in enumerate(entries):
+        end = entries[index + 1].start() if index + 1 < len(entries) else len(text)
+        body = text[match.start("text"):end].split("\n\n", 1)[0]
+        key = match.group("key").lower()
+        nested = len(match.group("indent").expandtabs()) > outer or (key.isalpha() and top is not None and top.isdigit())
+        if nested:
+            if top is not None:
+                options[top, key] = _plain(match.group("text"))
+            continue
+        top = key
+        bodies.append((key, body))
+    closing = asked_from(text)
+    # The list asks when an entry has a question; a list to pick from is followed by one.
+    if any("?" in body for _key, body in bodies):
+        for key, body in bodies:
+            if key.isdigit():
+                line = _plain(body)
+                questions[key] = line[:line.index("?") + 1] if "?" in line else line
+    elif len(bodies) > 1 and (closing or ASKS_TO_PICK.search(text[entries[-1].start("text"):])):
+        options.update((key, _plain(body)) for key, body in bodies)
+    return questions, options
+
+
+def _numbered_pieces(line, questions):
+    """[(number, start, end)] of the answers in one line of a reply, their numbers rising, the first at its start."""
+    found, last = [], 0
+    for match in NUMBERED.finditer(line):
+        number = int(match.group("key"))
+        if match.group("key") not in questions or number <= last or (not found and line[:match.start()].strip(" \t*->(")):
+            continue
+        # A bare number in the middle counts after a comma, or as the next question: "1 yes 2 no", not "1 at 2 pm".
+        if found and not match.group("mark") and not re.search(r"[,;.]\s*(?:and\s+)?$", line[:match.start()]) and not (
+                number == last + 1 and not found[0][0].group("mark") and len(line.split()) <= 3 * len(questions)):
+            continue
+        found.append((match, number))
+        last = number
+    return [(match, found[n + 1][0].start() if n + 1 < len(found) else len(line)) for n, (match, _number) in enumerate(found)]
+
+
+def numbered_answers(prompt, text, record, R, known=()):
+    """(proposals, the rest of the reply, questions it left open) for a reply that answers the agent's numbered
+    questions by number or picks from its list, or None when it does neither."""
+    questions, options = asked_list(text)
+    typed = R._message_text(prompt)
+    if not (questions or options) or not typed.strip():
+        return None
+    pairs, rest = [], []
+    if questions and COMPACT.match(typed.strip()) and all((key, letter.lower()) in options for key, letter in
+                                                         re.findall(r"(\d{1,2})([a-h])\b", typed, re.I)):
+        pairs = [(key, key + letter, options[key, letter.lower()]) for key, letter in
+                 re.findall(r"(\d{1,2})([a-h])\b", typed, re.I)]
+    elif questions:
+        lines, marked = typed.split("\n"), False
+        for line in lines:
+            pieces = _numbered_pieces(line, questions)
+            if not pieces:
+                rest.append(line)
+                continue
+            marked = marked or len(pieces) > 1 or bool(pieces[0][0].group("mark"))
+            for match, end in pieces:
+                key, words = match.group("key"), line[match.end():end].strip().rstrip(",;").rstrip()
+                if words.endswith(".") and not words.endswith(".."):
+                    words = words[:-1]
+                pairs.append((key, words, options.get((key, words.lower().strip("(). ")))))
+        if not marked:
+            return None  # "3 hours is too long" starts with a number and answers nothing
+    if pairs:
+        rows = []
+        for key, words, picked in pairs:
+            if not words or QUESTION.search(words) or LEFT_TO_AGENT.match(words):
+                continue
+            kind, status = classify(words) or ("answer", "commitment")
+            rows.append(_answer_row(words, questions[key], picked, "deferred" if kind == "defer" or words.lower() in (
+                "later", "not now") else "uncertain" if kind == "uncertain" else "commitment"))
+        given = {key for key, words, _picked in pairs if words}
+        left = [question for key, question in questions.items() if key not in given and "?" in question]
+        return _unheld(rows, record, R, known), "\n".join(rest), left
+    if questions or QUESTION.search(typed.strip()):
+        return None
+    reply = " ".join(typed.split())
+    pick = PICK.match(reply)
+    if not pick or len(reply.split()) > 2 * ANSWER_WORDS:
+        return None
+    key = pick.group("key").lower()
+    names = [name for name in options if isinstance(name, str)]
+    if key in ORDINALS:
+        key = names[ORDINALS[key]] if ORDINALS[key] < len(names) else None
+    if key not in names:
+        return None
+    return _unheld([_answer_row(typed.strip(), asked_from(text), options[key], "commitment")], record, R, known), "", []
+
+
+def _answer_row(words, question, picked, status):
+    row = dict(quote=words, kind="answer", status=status)
+    if question:
+        row["answers"] = question[:160]
+    if picked:
+        row["picked"] = picked[:160]
+    return row
+
+
+def _unheld(rows, record, R, known):
+    """The answers not proposed before; one of three words or more that an item quotes is recorded already."""
+    held = [R._fold(item.get("quote") or "") for item in record.get("items") or []]
+    return [row for row in rows if answer_fingerprint(row["quote"], row.get("answers"), R) not in known
+            and not (len(row["quote"].split()) >= 3 and R._fold(row["quote"]) in held)]
 
 
 TAIL_BYTES = 256 * 1024
@@ -675,7 +819,7 @@ def _now():
 def forget(row, state):
     """A proposal settled without being recorded keeps no words, the user's or the agent's question."""
     row.update(state=state, quote=None)
-    for field in ("scope", "values", "answers"):
+    for field in ("scope", "values", "answers", "picked"):
         row.pop(field, None)
 
 
@@ -771,6 +915,8 @@ def _line(row, R, state=False):
     if row.get("answers"):
         question = row["answers"] if len(row["answers"]) <= 80 else row["answers"][:79] + "\u2026"
         extra += " (answers: %s)" % R._display_json(question)
+    if row.get("picked"):
+        extra += " (that is: %s)" % R._display_json(row["picked"] if len(row["picked"]) <= 80 else row["picked"][:79] + "\u2026")
     head = "%s %s" % (row["id"], row.get("state")) if state else row["id"]
     return "%s [%s] %s%s" % (head, row.get("status"), R._display_json(row.get("quote")), extra)
 
@@ -789,15 +935,25 @@ def show_lines(args, payload, record, R, script):
     dirty = lapse(store, R) or dirty
     dirty = settle(store, record, R) or dirty
     digest = session_digest(payload.get("session_id"))
-    rows, earlier, mark, shown = [], [], None, SHOWN
+    rows, earlier, left_open, mark, shown = [], [], [], None, SHOWN
     if isinstance(prompt, str):
         transcript = payload.get("transcript_path")
         entries = tail_entries(transcript) if isinstance(transcript, str) else []
-        asked = asked_from(last_assistant_text(entries))
+        last = last_assistant_text(entries)
+        asked = asked_from(last)
         known = _known(store, digest, R)
         texts, mark = R.midturn_messages(payload)
         earlier = _store_rows(store, _from_messages(texts, record, R, known), digest)
-        said = candidates(prompt, record, R, known, asked)
+        numbered = numbered_answers(prompt, last, record, R, known)
+        if numbered:
+            said, rest, left_open = numbered
+            said = said + candidates(rest, record, R, known)
+            shown = max(shown, len(said))
+        else:
+            # A reply without numbers to several questions answers them together, not the last one alone.
+            questions = asked_list(last)[0]
+            asked = " / ".join(questions.values()) if asked and len(questions) > 1 else asked
+            said = candidates(prompt, record, R, known, asked)
         new = dialog_candidates(dialog_answers(entries, R, prompt), record, R, known) + said
         if len(said) > SHOWN:
             shown = MAX_FROM_LIST + MAX_FROM_PROSE  # a brief's rules: each is shown, this once
@@ -816,7 +972,14 @@ def show_lines(args, payload, record, R, script):
     if len(rows) > shown:
         lines.append("... and %d more: %s (record.py pending shows them)" % (
             len(rows) - shown, ", ".join(r["id"] for r in rows[shown:])))
-    return lines + [_hint(earlier + rows, args, script)] if lines else []
+    if lines:
+        lines.append(_hint(earlier + rows, args, script))
+    if left_open:
+        lines.append(LEFT_OPEN % "; ".join(R._display_json(question[:160]) for question in left_open[:MAX_DIALOG]))
+    return lines
+
+
+LEFT_OPEN = "rumbo: this message leaves open what you asked: %s. Go on with your suggested answer as a stated assumption."
 
 
 def _known(store, digest, R):
@@ -1018,6 +1181,16 @@ def own_words(quote):
     return text[:-1] if text.endswith(".") and not text.endswith("..") else text
 
 
+def _item_text(row, quote):
+    """The text of an item recorded without one: the user's words, and for a short answer the question before them."""
+    words = own_words(row.get("picked") or quote)
+    if row.get("answers") and len(quote.split()) <= ANSWER_WORDS:
+        question = SENTENCE_BREAK.split(row["answers"].strip())
+        # "The tests pass. Should I merge?" is kept from its question on; "I'd pick A. OK?" is kept whole.
+        return "%s %s" % (question[-1] if len(question[-1].split()) > 2 else row["answers"].strip(), words)
+    return words
+
+
 def _add_rows(args, R):
     """(store, the proposals or [None] for words from stdin, None) or (None, None, exit code)."""
     ids = proposal_ids(args.from_id)
@@ -1078,7 +1251,7 @@ def cmd_add(args, R):
             status = args.status or row["status"]
             if not args.text and not args.status and status == "rejected" and R.NEGATION.match(quote.strip("*_ ")):
                 status = "commitment"  # in the user's words "Don't use X" is kept, where "[rejected] X" turns X down
-            item = {"id": args.id or _next_item_id(taken), "text": args.text or own_words(quote), "quote": quote,
+            item = {"id": args.id or _next_item_id(taken), "text": args.text or _item_text(row, quote), "quote": quote,
                     "status": status}
             scope = args.scope or (row or {}).get("scope")
             if scope:
