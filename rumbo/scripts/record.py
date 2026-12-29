@@ -271,6 +271,11 @@ NUDGE_SAID = ("The user has settled %d things in this session that later steps a
               "one before you go on, so they outlast this context, and add these (see the commitments skill):")
 NUDGE_STEPS = ("This message lays the work out in %d steps. A later session cannot pick up the ones left over unless a record "
                "holds them; start one before you go on (see the commitments skill):")
+LOOK_BACK = 4  # messages of the user in a session without a record
+NUDGE_LOOK_BACK = ("This is message %d of this session. Look back over what the user wrote: a rule for how you work or write, "
+                   "a limit, an option they turned down, something they put off. If there is any, a later session will not "
+                   "know it: start one now, with those as the quote, one per line, each in their exact words (see the "
+                   "commitments skill). If there is none, go on without one:")
 NUDGE_TEMPLATE = (
     'rumbo: no decision record yet. %s\n'
     'python3 "%s" init --record "%s"%s --objective "<goal>" --quote - <<\'QUOTE\'\n'
@@ -7802,27 +7807,27 @@ def _short_quote(quote, limit=160):
 
 def _said_so_far(prompt, session_id):
     """(how many decisions the user's messages of this session hold, this message's own, how many steps the plan in
-    it has), counted in a marker that holds only the number. Without a session, or once nudged, nothing is counted."""
+    it has, how many messages), counted in a marker that holds only two numbers. Without a session, or once nudged,
+    nothing is counted."""
     path = _marker_path(session_id, ".said")
     if not path or not prompt.strip():
-        return 0, [], 0
+        return 0, [], 0, 0
     try:
         empty = {"objective": {"text": "", "quote": ""}, "items": [], "checks": []}
         rows = _capture().candidates(prompt, empty, sys.modules[__name__])
         quotes = [row["quote"] for row in rows if row["status"] in ("commitment", "rejected", "deferred")]
         steps = max([row.get("steps") or 0 for row in rows] or [0])
-        if not quotes:
-            return 0, [], 0
         try:
             with _open_marker(path) as handle:
-                before = int(handle.read() or 0)
+                before, messages = map(int, handle.read().split())
         except (OSError, ValueError):
-            before = 0
+            before = messages = 0
+        messages += 0 if prompt.lstrip().startswith("/") else 1
         with _open_marker(path, "w") as handle:
-            handle.write(str(before + len(quotes)))
-        return before + len(quotes), quotes, steps
+            handle.write("%d %d" % (before + len(quotes), messages))
+        return (before + len(quotes) if quotes else 0), quotes, steps, messages
     except Exception:
-        return 0, [], 0
+        return 0, [], 0, 0
 
 
 def maybe_nudge(args, payload):
@@ -7856,13 +7861,15 @@ def maybe_nudge(args, payload):
     if rules >= RULES_LISTED:
         reason = NUDGE_RULES % rules
     else:
-        said, quotes, steps = _said_so_far(prompt, session_id)
+        said, quotes, steps, messages = _said_so_far(prompt, session_id)
         if steps:
             reason = NUDGE_STEPS % steps
         elif said >= RULES_LISTED:
             reason = NUDGE_SAID % (said, "; ".join(_display_json(_short_quote(quote)) for quote in quotes))
         elif reason is None:
-            return
+            if messages < LOOK_BACK:
+                return
+            reason = NUDGE_LOOK_BACK % messages
     print(NUDGE_TEMPLATE % (reason, os.path.abspath(__file__), args.record, _transcript_flag(payload.get("transcript_path"))))
     kept = _kept_note(args.record)
     if kept:
@@ -8981,6 +8988,11 @@ def cmd_init(args):
         "items": [],
         "checks": [],
     }
+    if getattr(args, "transcript", None) and "\n" in quote.strip():
+        try:
+            record = _capture().picked_lines(record, args.transcript, sys.modules[__name__]) or record
+        except Exception:
+            pass  # the quote stays as it was given
     parent = os.path.dirname(os.path.abspath(args.record))
     try:
         if parent and not os.path.isdir(parent):
@@ -8993,6 +9005,8 @@ def cmd_init(args):
         print(str(error), file=sys.stderr)
         return 2
     _warn_unignored(args.record)
+    for item in record["items"]:
+        print("RECORDED %s [%s] %s" % (item["id"], item["status"], _summary_field(item["text"])))
     if getattr(args, "transcript", None):  # the Codex commands build args without it
         _propose_said(args, record)
     return 0

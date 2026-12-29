@@ -104,6 +104,31 @@ class InitTranscriptTests(unittest.TestCase):
                 os.unlink(self.record)
                 os.unlink(os.path.join(os.path.dirname(self.record), "pending.json"))
 
+    def test_rules_given_one_per_line_become_items(self):
+        self.said(human("I'm writing a small to do list tool. I edit the file by hand too, so it has to stay readable."),
+                  human("Good. Dates like 29 Dec, that's how I read them. Add a done command."),
+                  human("The PDF option is out, nobody can zoom it."))
+        lines = ["- I edit the file by hand too, so it has to stay readable.", "Dates like 29 Dec, that's how I read them.",
+                 '"The PDF option is out, nobody can zoom it."', "Dates like 29 Dec, that's how I read them."]
+        done = self.init(quote="\n".join(lines))
+        self.assertIn("RECORDED I2 [commitment] Dates like 29 Dec", done.stdout)
+        with open(self.record, encoding="utf-8") as handle:
+            record = json.load(handle)
+        self.assertEqual(record["objective"]["quote"], "I'm writing a small to do list tool.")
+        self.assertEqual([(item["status"], item["quote"]) for item in record["items"]],
+                         [("commitment", lines[0][2:]), ("commitment", lines[1]), ("rejected", lines[2].strip('"'))])
+        self.assertEqual(self.run_record("validate").returncode, 0)
+
+    def test_a_line_the_user_never_wrote_leaves_the_quote_as_it_is(self):
+        self.said(human("Write a tool for me. Dates like 29 Dec."), human("Plain output only."))
+        for quote in ("Dates like 29 Dec.\nUse tabs everywhere.", "Write a tool for me."):
+            with self.subTest(quote=quote):
+                self.init(quote=quote)
+                with open(self.record, encoding="utf-8") as handle:
+                    record = json.load(handle)
+                self.assertEqual((record["objective"]["quote"], record["items"]), (quote, []))
+                os.unlink(self.record)
+
     def test_only_the_users_words_are_listed(self):
         self.said(human("Plan the release."),
                   {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Let's use Redis."}]}},

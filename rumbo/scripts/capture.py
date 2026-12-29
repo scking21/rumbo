@@ -202,6 +202,7 @@ _SHORT = [
     ("reject", "rejected", r"^(?:no|zero)(?: more| new| extra)? (?!" + _NOT_A_CHOICE + r"\b)[\w+#.`'-]+(?: (?!(?:is|are|was|were|has|"
                            r"have|had|found|yet|left|either|here|there|again|this|that|in|from|when|since|on|\w+(?<!shar)(?<!unus)ed)\b)[\w+#`'-]+){0,2}[.!]?$"
                            r"|^" + _CAME_OUT + r"[\w+#./`' -]{2,40}? (?:is|are) out(?:[.!]?$|, (?:use|we|so|go|stick|keep)\b)"
+                           r"|^(?:the|that) [\w+#./`' -]{0,30}?\b(?:option|idea|approach|plan|version|route) is out\b"
                            r"|^(?!(?:it|that|this|nothing|everything)\b)[\w+#./`' -]{2,40}? (?:is|are) off the table\b"
                            r"|^(?:the|those|these) (?!(?:kids?|children|team|people|guys|girls|boys|others?|rest|guests?)\b)[\w+#./`' -]{2,30}? can go(?:[.!]?$|, )"
                            r"|^[\w+#./-]+ is (?:dead|gone), "
@@ -1287,6 +1288,38 @@ def _begun_today(transcript, R):
                     return False
                 return said.astimezone().date() == R._today()
     return False
+
+
+def picked_lines(record, transcript, R):
+    """The record with an item for each line of a quote that lists several things the user said, or None.
+
+    An agent asked for the user's words often hands over their rules, one per line, as the words for the goal. No
+    message holds the lot, and as a goal none of them is a decision. Each line must stand in a message of theirs."""
+    if not stat.S_ISREG(os.stat(transcript).st_mode):
+        return None
+    messages = [message for message in R.user_messages(transcript) or [] if message.strip()]
+    folded = [R._fold(message) for message in messages]
+    whole = record["objective"]["quote"]
+    if not messages or any(R._quote_in(R._fold(whole), message) for message in folded):
+        return None
+    lines = [LIST_MARK.sub("", line.strip()).strip(" \"\u201c\u201d") for line in whole.split("\n")]
+    lines = list(dict.fromkeys(line for line in lines if line))
+    if not 2 <= len(lines) <= MAX_FROM_LIST or any(
+            len(line) > 400 or not any(R._quote_in(R._fold(line), message) for message in folded) for line in lines):
+        return None
+    opening = next((sentence for message in messages for sentence, _listed, _ruled in typed_rows(message, R)
+                    if len(sentence.split()) >= 4), None)
+    goal = next((line for line in lines if (classify(line) or ("",))[0] == "goal"), None) or opening
+    if not goal:
+        return None
+    items = []
+    for line in lines:
+        if R._quote_in(R._fold(line), R._fold(goal)) or R._quote_in(R._fold(goal), R._fold(line)):
+            continue
+        status = (classify(line) or ("", "commitment"))[1]
+        items.append({"id": "I%d" % (len(items) + 1), "text": line, "quote": line,
+                      "status": status if status in ("rejected", "deferred", "preference") else "commitment"})
+    return dict(record, objective=dict(record["objective"], quote=goal), items=items) if items else None
 
 
 def said_lines(args, record, R, script):

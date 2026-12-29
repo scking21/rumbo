@@ -43,9 +43,13 @@ class StartNudgeTests(unittest.TestCase):
         self.assertIn("settled 3 things", self.prompt(THIRD, "a"))
         self.assertEqual(self.prompt(THIRD, None), "")
 
-    def test_work_without_decisions_is_left_alone(self):
-        for text in ("Fix the crash in the parser.", "Why does it fail?", "I like the chart.", "Run the tests again.",
-                     "Thanks, that works.", "Now explain the second function.", "It still fails on line 3."):
+    def test_the_fourth_message_asks_to_look_back_once(self):
+        for text in ("Fix the crash in the parser.", "/compact", "Why does it fail?", "I like the chart."):
+            self.assertEqual(self.prompt(text), "", text)
+        out = self.prompt("Run the tests again.")
+        self.assertIn("This is message 4 of this session. Look back over what the user wrote", out)
+        self.assertIn("If there is none, go on without one", out)
+        for text in ("Thanks, that works.", "Now explain the second function.", "It still fails on line 3."):
             self.assertEqual(self.prompt(text), "", text)
 
     def test_a_long_decision_is_cut_and_the_marker_holds_only_a_number(self):
@@ -54,7 +58,7 @@ class StartNudgeTests(unittest.TestCase):
         state = os.path.join(self.root, "state")
         name, = [name for name in os.listdir(state) if name.endswith(".said")]
         with open(os.path.join(state, name), encoding="utf-8") as handle:
-            self.assertEqual(handle.read(), "3")
+            self.assertEqual(handle.read(), "3 1")
 
 
 if __name__ == "__main__":
