@@ -589,6 +589,14 @@ ANSWER_WORDS = 12
 ASSENT = _lazy(r"^(?:yes|yep|yeah|ok(?:ay)?|sure|agreed|approved|confirmed)\b", re.I)
 
 
+def _is_a_decision(quote):
+    """Whether the quote of an objective is one sentence that sets a limit and names no goal: an agent may take
+    "We never write to the CSV" as the words for its goal, and that still has to reach the items. "Let's book the
+    hall" can be both and stays the goal."""
+    kind_status = classify(quote) if len(SENTENCE_BREAK.split(quote.strip())) == 1 else None
+    return bool(kind_status) and kind_status[0] in ("reject", "constraint", "rule", "defer")
+
+
 def candidates(prompt, record, R, dismissed=(), asked=None):
     """Proposal dicts (without id, session, at, state) for one prompt, at most MAX_FROM_PROSE from its prose
     and MAX_FROM_LIST from its lists.
@@ -598,7 +606,9 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
     """
     message = R._fold(R._message_text(prompt))
     held = [R._fold(item.get("quote") or "") for item in record.get("items") or []]
-    held.append(R._fold((record.get("objective") or {}).get("quote") or ""))
+    objective = (record.get("objective") or {}).get("quote") or ""
+    if not _is_a_decision(objective):
+        held.append(R._fold(objective))
     held = [quote for quote in held if quote]
     commitments = _work_commitments(record, R)
     rank = {kind: n for n, (kind, _status, _pattern) in enumerate(CUES)}
@@ -1259,7 +1269,7 @@ def said_lines(args, record, R, script):
     goal = R._fold(record["objective"]["quote"])
     blank = dict(record, objective={"text": "", "quote": ""})
     store = load_store(args.record, R)
-    known = set(store["dismissed"]) | {fingerprint(goal, R)}
+    known = set(store["dismissed"]) | (set() if _is_a_decision(record["objective"]["quote"]) else {fingerprint(goal, R)})
     # Marked before the read: what the user types from here on is still new to the hooks.
     session = os.path.splitext(os.path.basename(args.transcript))[0]
     mark = R.midturn_messages({"session_id": session, "transcript_path": args.transcript})[1]
