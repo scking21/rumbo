@@ -2747,8 +2747,66 @@ def _fold(text):
     Editors and chat apps swap these silently; none of them changes what was said.
     Dots fold toward the ellipsis character because a pause does not end a
     clause: "Do not ... spend $900" stays negated.
+    A text with list items comes back as a _Listed, the same characters, which
+    also knows where its items were.
     """
-    return _normalize(re.sub(r"\.{2,}", "\u2026", text.translate(TYPOGRAPHY)))
+    folded = _normalize(re.sub(r"\.{2,}", "\u2026", text.translate(TYPOGRAPHY)))
+    if "\n" in text and LIST_LINE.search(text):
+        folded = _Listed(folded)
+        folded.raw = text
+    return folded
+
+
+# A line that starts a list item: "- x", "* x", "1. x", "2) x", "- [ ] x".
+LIST_LINE = _lazy_pattern(r"^(?P<indent>[^\S\n]*)(?:[-*+\u2022\u2013]|\d{1,3}[.)])[^\S\n]+(?=\S)", re.MULTILINE)
+
+
+class _Listed(str):
+    """A folded text that had list items. Folding puts the whole list on one line, where the "Don't" of
+    "- Don't cite blog posts" read as negating "- Compare five methods" below it, so the Stop gate
+    called the user's own words unverified. The items are found again only when a negation is met."""
+
+    raw = ""
+    _items = None
+
+    def clause_before(self, start, reach):
+        """The text within reach characters before start that can govern it: its own list item, the items
+        it is nested in and the line that leads into the list. None when start is in no list item."""
+        if self._items is None:
+            self._items = self._find_items()
+        index = bisect.bisect_right(self._items, (start, float("inf"))) - 1
+        if index < 0:
+            return None
+        begin, end, above = self._items[index]
+        if start >= end:
+            return None
+        low = max(0, start - reach)
+        spans = [span for span in above if span[1] > low] + [(begin, start)]
+        return " ".join(self[max(low, a):b] for a, b in spans)
+
+    def _find_items(self):
+        items, at = [], 0
+        lead, open_items = None, []  # the line before the list; the items the next one can be nested in
+        for line in self.raw.split("\n"):
+            text = _fold(line)
+            if not text:
+                continue
+            begin, end = at, at + len(text)
+            at = end + 1
+            marker = LIST_LINE.match(line)
+            if marker:
+                indent = len(marker["indent"].expandtabs(4))
+                while open_items and open_items[-1][0] >= indent:
+                    open_items.pop()
+                above = ([lead] if lead else []) + [span for _indent, span in open_items]
+                items.append((begin, end, above))
+                open_items.append((indent, (begin, end)))
+            elif items and open_items and line[:1].isspace():
+                items[-1] = (items[-1][0], end, items[-1][2])  # a wrapped line of the item above
+                open_items[-1] = (open_items[-1][0], (open_items[-1][1][0], end))
+            else:
+                lead, open_items = (begin, end), []
+        return items if at - 1 == len(self) else []
 
 
 NEGATION = _lazy_pattern(r"\b(?:not|no|never|\w+n't|dont|cannot|without|avoid|neither|nor|nobody|none|nothing)\b", re.IGNORECASE)
@@ -2819,6 +2877,10 @@ def _quote_in(quote, message, ignore_negation=False):
         clause = CLAUSE_BREAK.split(message[max(0, start - 40):start])[-1]
         if ignore_negation or not NEGATION.search(clause):
             return True
+        if isinstance(message, _Listed):
+            governing = message.clause_before(start, 40)
+            if governing is not None and not NEGATION.search(CLAUSE_BREAK.split(governing)[-1]):
+                return True
     return False
 
 
@@ -7670,6 +7732,12 @@ def _summary_field(value):
     return value if value.isprintable() else _display_json(value)
 
 
+def _says_the_same(text, quote):
+    """Whether an item's text already is the user's exact words, but for its last period and emphasis marks,
+    so the summary need not print them twice."""
+    return _fold(text).rstrip(". ") == _fold(quote.replace("**", "")).rstrip(". ")
+
+
 def _recent_and_early(rows):
     """Alternate ends so a crowded summary keeps recent changes and early decisions still in force."""
     first, last = 0, len(rows) - 1
@@ -7830,11 +7898,13 @@ def cmd_show(args):
             status_lines.append(line)
             rows[item["id"]] = line
             labels[line] = label
-            quotes.append(("Recorded quote %s" % label, item["quote"]))
+            if not _says_the_same(item["text"], item["quote"]):
+                quotes.append(("Recorded quote %s" % label, item["quote"]))
         if status_lines:
             status_groups.append(status_lines)
             lines.extend(status_lines)
-    quotes.append(("Recorded objective quote", record["objective"]["quote"]))
+    if not _says_the_same(record["objective"]["text"], record["objective"]["quote"]):
+        quotes.append(("Recorded objective quote", record["objective"]["quote"]))
 
     text = "\n".join(lines)
     limit = max(0, args.max_chars) if args.max_chars is not None else None
@@ -9884,9 +9954,10 @@ def build_parser():
     add = subparsers.add_parser("add", help="append one item with the user's exact words, validated")
     add_record_option(add)
     source = add.add_argument_group().add_mutually_exclusive_group(required=True)
-    source.add_argument("--from", dest="from_id", metavar="P<n>", help="a pending proposal's id; its quote is used")
+    source.add_argument("--from", dest="from_id", metavar="P<n>", action="append",
+                        help="a pending proposal's id; its quote is used. Several at once: P1,P4 or P2-P6")
     source.add_argument("--quote", choices=["-"], help="read the user's exact words from stdin")
-    add.add_argument("--text", required=True, help="what it decides, in your words")
+    add.add_argument("--text", help="what it decides, in your words (with --from, the user's sentence when left out)")
     add.add_argument("--status", help="override the suggested status")
     add.add_argument("--scope", help="the user's scope words")
     # Repeated flags add up: "--replaces I2 --replaces I3" kept only I3 before (live run 2026-12-23).

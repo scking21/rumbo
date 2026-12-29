@@ -1,0 +1,13 @@
+N|Continue the release work.
+N|
+N|Rules:
+D|* Version numbers follow the plugin manifest.
+D|* Tests run before every push.
+D|* Never force push.
+D|* Rerun a cancelled job once before you call it a failure.
+D|* Release notes are written in plain English.
+D|* Fixes go in at the cause.
+D|* Only touch files under src and tests.
+D|* Ask before you delete anything.
+N|
+N|When you stop, list what shipped.

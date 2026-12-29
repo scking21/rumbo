@@ -1,0 +1,15 @@
+N|Pick up the offline maps work where the last session stopped.
+N|
+N|Constraints from me:
+D|- All network calls go through the sync queue.
+D|- Tiles stay on the device, nothing is uploaded.
+D|- Don't change the database schema without a migration.
+D|- Cache size is capped at 500 MB.
+D|- Prefer small commits over one large commit.
+N|
+N|Known issues to look at:
+N|- The map flickers when you zoom out.
+N|- Two tests fail on the simulator.
+N|- The settings screen loads slowly.
+N|
+N|Tell me when the build is green.

@@ -45,7 +45,9 @@ class _LazyPattern:
 _lazy = _LazyPattern
 
 PENDING_NAME = "pending.json"
-MAX_PER_PROMPT = 2
+MAX_PER_PROMPT = 2   # from a short prompt's prose; a long one adds one per 60 words up to MAX_FROM_PROSE
+MAX_FROM_PROSE = 5
+MAX_FROM_LIST = 15
 ITEM_ID = _lazy(r"[A-Za-z][A-Za-z0-9._-]{0,31}")
 MAX_DIALOG = 12
 SHOWN = 3
@@ -109,7 +111,7 @@ _CUES = [
                             r"|^(?:let'?s|we'?ll|we will|i'?ll|i will|we'?re going to)\s+(?:just\s+)?"
                             r"(?:go with|go ahead|do it|take it|use|pick|choose|book|keep|leave|add|include|start with|stack on|"
                             r"stick with|publish|post|send|land|merge|ship|tag|apply|approve|confirm|drop|skip|move|hold)\b"
-                            r"|^(?:please\s+|just\s+)?(?:go with|go ahead|do it|take it|use(?! of\b)|pick|choose|book|keep|leave|start with|"
+                            r"|^(?:please\s+|just\s+)?(?:go with|go ahead|do it|take it|use(?! of\b)|pick(?! up\b)|choose|book|keep|leave|start with|"
                             r"stack on|stick with|settle on|opt for|approve|confirm|"
                             r"(?:publish|post|send|land|merge|ship|tag) (?:it|them|both|all))\b"
                             r"|^(?:yes|yep|yeah|approved|agreed|confirmed)\b"
@@ -150,7 +152,7 @@ _NOT_A_CHOICE = (r"(?:foreground|luck|problems?|idea|worries|rush|hurry|need|tha
                  r"changes?|difference|comment|kidding|longer|sweat|harm|dice|signal|more|new|extra)")
 _SHORT = [
     ("reject", "rejected", r"^(?:no|zero)(?: more| new| extra)? (?!" + _NOT_A_CHOICE + r"\b)[\w+#.`'-]+(?: (?!(?:is|are|was|were|has|"
-                           r"have|had|found|yet|left|either|here|there|again|this|that|in|from|when|since|on)\b)[\w+#`'-]+){0,2}[.!]?$"
+                           r"have|had|found|yet|left|either|here|there|again|this|that|in|from|when|since|on|\w+(?<!shar)(?<!unus)ed)\b)[\w+#`'-]+){0,2}[.!]?$"
                            r"|\b(?:is|are|'?re) out unless\b|\bdecided (?:against|not to)\b"
                            r"|^(?:cut|remove|exclude|omit|leave|take) .{1,40}? (?:from|out of) (?:v?\d|the (?:first|mvp|release|scope|plan|app)\b)"),
     ("defer", "deferred", r"^(?:please\s+)?(?:park|shelve|table|push back|hold) .{1,40}? (?:until|till|for (?:now|later|v?\d))\b"),
@@ -250,6 +252,24 @@ def _values(sentence):
     return found[:4]
 
 
+def classify_row(sentence, listed, ruled):
+    """classify() for a sentence read from a list or a named setting. Under a heading such as "Rules:" every item
+    is the user's rule, whatever its words, unless it asks something."""
+    plain = EMPHASIS.sub("", sentence)
+    found = classify(plain)
+    label = LABEL.match(plain) if listed else None
+    if found is None and label:
+        found = classify(plain[label.end():])
+    if ruled and not QUESTION.search(plain) and (found is None or found[0] == "try"):
+        return "rule", "commitment"
+    if ruled and found and found[0] == "reject":
+        return "rule", "commitment"  # "Never commit keys" is a rule the user keeps, not an option they turned down
+    return found
+
+
+EMPHASIS = _lazy(r"\*\*|__|(?<!\w)[*_](?=\w)|(?<=\w)[*_](?!\w)")
+
+
 def classify(sentence):
     """(kind, status) for one sentence of the user's own text, or None."""
     s = sentence.strip()
@@ -297,11 +317,39 @@ def classify(sentence):
 
 def typed_sentences(prompt, R):
     """Sentences of the user's typed words in a prompt hook's text, in order."""
+    return [sentence for sentence, _listed, _ruled in typed_rows(prompt, R)]
+
+
+# "- x", "* x", "3. x", "2) x", "- [ ] x": the marker is no part of what the item says.
+LIST_MARK = _lazy(r"^(?:[-*+\u2022\u2013]|\d{1,3}[.)])\s+(?:\[[ xX]\]\s+)?(?=\S)")
+# "**Length:** at most 4 pages", "Metric: recall at 10": a named setting on a line of its own.
+LABEL = _lazy(r"^[*_]{0,2}(?P<name>[A-Za-z][\w /'-]{1,30}?)[*_]{0,2}:[*_]{0,2}\s+(?=\S)")
+# A line that says the list under it holds rules or decisions, and one that says it holds something else.
+RULES_HEAD = _lazy(
+    r"\b(?:rules?|constraints?|requirements?|decisions?|decided|agreed|guidelines?|limits?|restrictions?|standards?|"
+    r"conventions?|preferences?|principles?|policy|policies|must(?: not)?|non[ -]?goals|out of scope|always|never|"
+    r"acceptance criteria|criteria|what i want|i want|keep in mind|remember|settled|do not|don'?t|do'?s and don'?ts)\b", re.I)
+OTHER_HEAD = _lazy(r"\b(?:questions?|open|undecided|issues?|problems?|bugs?|errors?|ideas?|options?|candidates?|examples?|"
+                        r"background|context|notes?|logs?|findings?|results?|steps?|tasks?|to ?dos?|if you want|maybe|might)\b|\?", re.I)
+
+
+def _heading(line):
+    """Whether a line leads into a list, and whether the list holds the user's rules: True, False or None."""
+    bare = line.strip(" #*_")
+    marked = line.startswith("#") or (line.startswith("**") and line.endswith(("**", ":", "**:")))
+    if not (bare.endswith(":") or marked) or len(bare.split()) > 16:
+        return None
+    last = re.split(r"(?<=[.!?])\s+", bare)[-1]
+    return bool(RULES_HEAD.search(last)) and not OTHER_HEAD.search(last)
+
+
+def typed_rows(prompt, R):
+    """(sentence, whether it is a list item or a named setting, whether that list is headed as rules), in order."""
     if not isinstance(prompt, str) or prompt.lstrip().startswith(HOST_TEXT):
         return []
     text = R._typed_text(prompt[:READ_LIMIT * 2])[:READ_LIMIT]
     text = ARGS_TAG.sub(" ", DROPPED_BLOCK.sub("\n", text))
-    out, fenced = [], False
+    out, fenced, ruled, in_list = [], False, False, False
     for line in text.splitlines():
         if FENCE.match(line):
             fenced = not fenced
@@ -309,6 +357,18 @@ def typed_sentences(prompt, R):
         if fenced or REPLY_QUOTE.match(line) or not line.strip():
             continue
         line = line.strip()
+        heading = _heading(line)
+        listed = LIST_MARK.match(line)
+        if listed:
+            line = line[listed.end():]
+        elif heading is not None:
+            ruled, in_list = heading, False
+        elif ruled and LABEL.match(line):
+            listed = True
+        elif in_list or ruled:
+            ruled = False  # prose after the list, or where the list was expected
+        in_list = bool(listed)
+        first = len(out)
         start = 0
         for boundary in SENTENCE_BREAK.finditer(line):
             part = line[start:boundary.start()]
@@ -318,9 +378,12 @@ def typed_sentences(prompt, R):
                     LIMIT_PREFIX.match(line, boundary.start() - 1)
                     or re.match(r"(?:and|but)\b", line[boundary.end():], re.I)):
                 continue
-            out.append(part)
+            out.append((part, in_list, ruled and in_list))
             start = boundary.end()
-        out.append(line[start:])
+        out.append((line[start:], in_list, ruled and in_list))
+        if ruled and in_list and len(out) > first + 1:
+            # A rule told in two sentences is one rule: the words after the first explain it.
+            out[first:] = [(line, True, True)] if len(line) <= 400 else out[first:]
     return out
 
 
@@ -391,7 +454,8 @@ ANSWER_WORDS = 12
 
 
 def candidates(prompt, record, R, dismissed=(), asked=None):
-    """Proposal dicts (without id, session, at, state) for one prompt, at most MAX_PER_PROMPT.
+    """Proposal dicts (without id, session, at, state) for one prompt, at most MAX_FROM_PROSE from its prose
+    and MAX_FROM_LIST from its lists.
 
     asked: the question the agent's last message ended on, if any; a short reply that is not
     itself a question then answers it, and an answer to the agent's question is the user's choice.
@@ -404,7 +468,8 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
     rank = {kind: n for n, (kind, _status, _pattern) in enumerate(CUES)}
     rank["goal"] = -1
     found = []
-    sentences = typed_sentences(prompt, R)
+    rows = typed_rows(prompt, R)
+    sentences = [sentence for sentence, _listed, _ruled in rows]
     reply = " ".join(sentences)
     if asked and CHOICE_QUESTION.search(asked) and not ACTION_REQUEST.search(asked) \
             and sentences and len(reply.split()) <= ANSWER_WORDS and not any(
@@ -415,10 +480,10 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
                 R._quote_in(old, quote, ignore_negation=True) for old in held):
             return [dict(quote=reply if len(sentences) > 1 else sentences[0], kind="answer", status="commitment",
                          answers=asked[:160])]
-    for sentence in sentences:
+    for sentence, listed, ruled in rows:
         if len(sentence) > 400:
             continue
-        kind_status = classify(sentence)
+        kind_status = classify_row(sentence, listed, ruled)
         if not kind_status:
             continue
         quote = R._fold(sentence)
@@ -447,9 +512,16 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
         values = _values(sentence)
         if values:
             row["values"] = values
-        found.append(row)
-    found.sort(key=lambda row: rank.get(row["kind"], len(rank)))
-    return found[:MAX_PER_PROMPT]
+        found.append((row, listed))
+    # Prose holds a decision or two among other sentences; a list is mostly what the user wants kept, item by item.
+    prose = [row for row, listed in found if not listed]
+    words = sum(len(sentence.split()) for sentence, listed, _ruled in rows if not listed)
+    limit = min(MAX_FROM_PROSE, max(MAX_PER_PROMPT, 1 + words // 60))
+    best = sorted(prose, key=lambda row: rank.get(row["kind"], len(rank)))[:limit]
+    kept = [row for row, listed in found if listed or any(row is one for one in best)]
+    if len(kept) == len(best):
+        return best
+    return kept[:MAX_FROM_LIST + len(best)]
 
 
 TAIL_BYTES = 256 * 1024
@@ -646,7 +718,8 @@ def session_digest(session_id):
 
 
 ADD_HINT = ('Record the ones that affect later work: python3 "%s" add --record "%s" --from P<n> --text "<what it decides, '
-            'in your words>" (--status, --scope or --replaces ID change the suggestion). Skip the rest; they lapse.')
+            'in your words>" (--status, --scope or --replaces ID change the suggestion). %sSkip the rest; they lapse.')
+SEVERAL_HINT = "Several at once, each in the user's own words: --from %s-%s, or a list such as P1,P4. "
 
 
 def _restore_partial_bindings(store, record, R):
@@ -715,7 +788,7 @@ def show_lines(args, payload, record, R, script):
     dirty = lapse(store, R) or dirty
     dirty = settle(store, record, R) or dirty
     digest = session_digest(payload.get("session_id"))
-    rows = []
+    rows, shown = [], SHOWN
     if isinstance(prompt, str):
         transcript = payload.get("transcript_path")
         entries = tail_entries(transcript) if isinstance(transcript, str) else []
@@ -727,8 +800,10 @@ def show_lines(args, payload, record, R, script):
             quote = row.get("quote")
             if quote and (not _work_scope(quote) or (row.get("state") == "pending" and row.get("session") == digest)):
                 known.add(answer_fingerprint(quote, row.get("answers"), R))
-        new = dialog_candidates(dialog_answers(entries, R, prompt), record, R, known) + \
-            candidates(prompt, record, R, known, asked)
+        said = candidates(prompt, record, R, known, asked)
+        new = dialog_candidates(dialog_answers(entries, R, prompt), record, R, known) + said
+        if len(said) > SHOWN:
+            shown = MAX_FROM_LIST + MAX_FROM_PROSE  # a brief's rules: each is shown, this once
         stamp = _now().isoformat().replace("+00:00", "Z")
         for row in new:
             row = dict(row, id="P%d" % store["next"], session=digest, at=stamp, state="pending")
@@ -738,16 +813,17 @@ def show_lines(args, payload, record, R, script):
         head = "rumbo: this message may hold decisions the record does not have yet (the user's exact words):"
     else:
         rows = [r for r in store["proposals"] if r.get("state") == "pending" and digest and r.get("session") == digest]
+        shown = MAX_FROM_LIST
         head = "rumbo: shown before the compaction and not yet recorded (the user's exact words):"
     if dirty or (rows and isinstance(prompt, str)):
         save_store(args.record, store)
     if not rows:
         return []
-    lines = [head] + [_line(row, R) for row in rows[:SHOWN]]
-    if len(rows) > SHOWN:
+    lines = [head] + [_line(row, R) for row in rows[:shown]]
+    if len(rows) > shown:
         lines.append("... and %d more: %s (record.py pending shows them)" % (
-            len(rows) - SHOWN, ", ".join(r["id"] for r in rows[SHOWN:])))
-    lines.append(ADD_HINT % (script, args.record))
+            len(rows) - shown, ", ".join(r["id"] for r in rows[shown:])))
+    lines.append(ADD_HINT % (script, args.record, SEVERAL_HINT % (rows[0]["id"], rows[-1]["id"]) if len(rows) > 1 else ""))
     return lines
 
 
@@ -809,9 +885,9 @@ def replace_record(record_path, digest, text, R):
 
 
 def append_item(record_path, build, R):
-    """Append build(record) to items, validated, without changing any other byte's meaning.
+    """Append build(record), an item or a list of them, to items, validated, without changing any other byte's meaning.
 
-    Returns (item, None) or (None, (exit_code, message)). Refuses when the record changed
+    Returns (what build returned, None) or (None, (exit_code, message)). Refuses when the record changed
     while it was being read (exit 2), or when the result does not validate (exit 1).
     """
     try:
@@ -830,7 +906,7 @@ def append_item(record_path, build, R):
         return None, item
     if record.get("items") is None:
         record["items"] = []
-    record["items"].append(item)
+    record["items"].extend(item if isinstance(item, list) else [item])
     text = _dump_preserving(record)
     faults = R.validate_record(R._decode_record(text.encode("utf-8")))
     if faults:
@@ -850,20 +926,67 @@ def settle_lapses(record_path, store, R):
             pass
 
 
+PROPOSAL_IDS = _lazy(r"P(\d+)(?:-P?(\d+))?", re.I)
+
+
+def proposal_ids(values):
+    """["P1,P4-P6"] as ["P1", "P4", "P5", "P6"], or None when a part is no id or range."""
+    ids = []
+    for part in ",".join(values).replace(" ", ",").split(","):
+        if not part:
+            continue
+        match = PROPOSAL_IDS.fullmatch(part)
+        if not match or len(part) > 24:
+            return None
+        first, last = int(match[1]), int(match[2] or match[1])
+        if not 0 <= last - first < MAX_STORE:
+            return None
+        ids.extend("P%d" % n for n in range(first, last + 1))
+    return list(dict.fromkeys(ids)) or None
+
+
+def own_words(quote):
+    """The user's sentence as an item's text: without emphasis marks, line breaks and its final period."""
+    text = " ".join(EMPHASIS.sub("", quote).split())
+    return text[:-1] if text.endswith(".") and not text.endswith("..") else text
+
+
+def _add_rows(args, R):
+    """(store, the proposals or [None] for words from stdin, None) or (None, None, exit code)."""
+    ids = proposal_ids(args.from_id)
+    if ids is None:
+        print("PROPOSAL_NOT_PENDING: pass ids such as P3, P1,P4 or P2-P6 (record.py pending lists them)")
+        return None, None, 1
+    try:
+        store = load_store(args.record, R)
+    except (OSError, ValueError):
+        print("PENDING_UNREADABLE", file=sys.stderr)
+        return None, None, 2
+    settle_lapses(args.record, store, R)
+    pending = {r.get("id"): r for r in store["proposals"] if r.get("state") == "pending" and r.get("quote")}
+    missing = [pid for pid in ids if pid not in pending]
+    if missing:
+        many = len(missing) > 1
+        print("PROPOSAL_NOT_PENDING: %s %s (record.py pending lists them)%s" % (
+            ", ".join(missing), "are not pending proposals" if many else "is not a pending proposal",
+            "; nothing was recorded" if len(ids) > 1 else ""))
+        return None, None, 1
+    if len(ids) > 1:
+        single = [flag for flag, value in (("--text", args.text), ("--id", args.id), ("--replaces", args.replaces)) if value]
+        if single:
+            print("ADD_ONE_AT_A_TIME: %s belong%s to one proposal; add that one by itself" % (
+                ", ".join(single), "s" if len(single) == 1 else ""))
+            return None, None, 1
+    return store, [pending[pid] for pid in ids], None
+
+
 def cmd_add(args, R):
     store = None
     if args.from_id:
-        try:
-            store = load_store(args.record, R)
-        except (OSError, ValueError):
-            print("PENDING_UNREADABLE", file=sys.stderr)
-            return 2
-        settle_lapses(args.record, store, R)
-        row = next((r for r in store["proposals"] if r.get("id") == args.from_id), None)
-        if row is None or row.get("state") != "pending" or not row.get("quote"):
-            print("PROPOSAL_NOT_PENDING: %s is not a pending proposal (record.py pending lists them)" % args.from_id)
-            return 1
-        quote, status, scope = row["quote"], row["status"], row.get("scope")
+        store, rows, code = _add_rows(args, R)
+        if code is not None:
+            return code
+        quotes = [row["quote"] for row in rows]
     else:
         quote = sys.stdin.read()
         if quote.endswith("\n"):
@@ -871,9 +994,11 @@ def cmd_add(args, R):
         if not quote.strip():
             print("RECORD_EMPTY_FIELD: quote from stdin was empty")
             return 1
-        row, status, scope = None, None, None
-    status = args.status or status
-    if status not in R.STATUSES:
+        if not args.text:
+            print("RECORD_EMPTY_FIELD: pass --text, what it decides in your words")
+            return 1
+        rows, quotes = [None], [quote]
+    if (args.status or (rows[0] or {}).get("status")) not in R.STATUSES:
         print("RECORD_BAD_STATUS: pass --status, one of %s" % ", ".join(R.STATUSES))
         return 1
     if args.id and not ITEM_ID.fullmatch(args.id):
@@ -881,34 +1006,45 @@ def cmd_add(args, R):
         return 1
 
     def build(record):
-        items = record.get("items") or []
-        item_id = args.id or _next_item_id(items)
-        item = {"id": item_id, "text": args.text, "quote": quote, "status": status}
-        if args.scope or scope:
-            item["scope"] = args.scope or scope
-        if args.replaces:
-            given = args.replaces if isinstance(args.replaces, list) else [args.replaces]
-            item["replaces"] = list(dict.fromkeys(part.strip() for value in given
-                                                  for part in value.split(",") if part.strip()))
-        return item
+        taken, items = list(record.get("items") or []), []
+        for row, quote in zip(rows, quotes):
+            status = args.status or row["status"]
+            if not args.text and not args.status and status == "rejected" and R.NEGATION.match(quote.strip("*_ ")):
+                status = "commitment"  # in the user's words "Don't use X" is kept, where "[rejected] X" turns X down
+            item = {"id": args.id or _next_item_id(taken), "text": args.text or own_words(quote), "quote": quote,
+                    "status": status}
+            scope = args.scope or (row or {}).get("scope")
+            if scope:
+                item["scope"] = scope
+            if args.replaces:
+                given = args.replaces if isinstance(args.replaces, list) else [args.replaces]
+                item["replaces"] = list(dict.fromkeys(part.strip() for value in given
+                                                      for part in value.split(",") if part.strip()))
+            items.append(item)
+            taken.append(item)
+        return items
 
-    item, problem = append_item(args.record, build, R)
+    items, problem = append_item(args.record, build, R)
     if problem:
         code, message = problem
         print(message, file=sys.stderr if code == 2 else sys.stdout)
         return code
-    if row is not None:
-        row["state"] = "recorded:%s" % item["id"]
+    if store is not None:
+        for row, item in zip(rows, items):
+            row["state"] = "recorded:%s" % item["id"]
         try:
             save_store(args.record, store)
         except OSError:
             pass
-    line = "RECORDED %s [%s] %s" % (item["id"], item["status"], item["text"])
-    if item.get("scope"):
-        line += " (scope: %s)" % item["scope"]
-    if item.get("replaces"):
-        line += " replaces %s" % ", ".join(item["replaces"])
-    print(line)
+    for row, item in zip(rows, items):
+        line = "RECORDED %s [%s] %s" % (item["id"], item["status"], item["text"])
+        if item.get("scope"):
+            line += " (scope: %s)" % item["scope"]
+        if item.get("replaces"):
+            line += " replaces %s" % ", ".join(item["replaces"])
+        elif (row or {}).get("changes"):
+            line += " (it may change %s; if it does, list that id in this item's replaces)" % ", ".join(row["changes"])
+        print(line)
     return 0
 
 

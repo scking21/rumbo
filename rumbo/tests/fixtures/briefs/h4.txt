@@ -1,0 +1,10 @@
+N|Here are the logs from last night:
+N|- worker 3 restarted at 02:14
+N|- queue depth went to 900
+N|- no alerts fired
+N|- disk at 71%
+N|
+N|Can you work out what happened? I think the restart came first.
+N|- Check the deploy history
+N|- Look at the memory graph
+N|- Then write up what you find

@@ -1,0 +1,13 @@
+N|We're comparing three embedding models for the search feature.
+N|
+N|Decisions so far:
+D|- Model size: under 100 MB
+D|- Languages: English and Spanish
+D|- License: must allow commercial use
+D|- Metric: recall at 10
+N|
+N|Open questions:
+N|- How do we handle typos?
+N|- Which phones do we test on?
+N|
+D|Leave the larger models for a later round.

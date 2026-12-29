@@ -1,0 +1,11 @@
+N|Look into why trail reports drop off after the first week. Some background: we launched in May and signups are fine.
+N|
+N|What I want in the report:
+D|1. A one page summary at the top.
+D|2. Every claim has a source link.
+D|3. Charts in grayscale only.
+D|4. No personal data from users.
+N|
+D|Use the anonymized export, not the live database. If a number can't be checked, leave it out. Finish by Friday.
+N|
+N|The export is in the shared folder. It has about 40 columns. Some of them are empty.
