@@ -9,7 +9,7 @@ the item a correction may change; the agent supplies the meaning when it records
 Store: pending.json beside record.json (the record's directory already holds the user's
 words and verified-quotes.json).
 {"version": 1, "next": 13, "proposals": [Proposal], "dismissed": [fingerprint]}
-Proposal: {"id", "quote", "kind", "status", "scope"?, "changes"?: [item id], "values"?: [str],
+Proposal: {"id", "quote", "kind", "status", "scope"?, "changes"?: [item id], "values"?: [str], "carried"?: true,
            "session": sha256(session_id)[:12], "at": ISO-8601 UTC, "state": "pending" |
            "recorded:<item id>" | "dismissed" | "lapsed"}
 """
@@ -53,6 +53,7 @@ MAX_SAID = 20        # listed by init from everything said before the record
 ITEM_ID = _lazy(r"[A-Za-z][A-Za-z0-9._-]{0,31}")
 MAX_DIALOG = 12
 SHOWN = 3
+MAX_CARRIED = 5      # shown to the next session from the ones before it
 MAX_STORE = 40
 MAX_DISMISSED = 200
 LAPSE_DAYS = 14
@@ -940,6 +941,7 @@ def show_lines(args, payload, record, R, script):
     dirty = settle(store, record, R) or dirty
     digest = session_digest(payload.get("session_id"))
     rows, left_open, shown = [], [], SHOWN
+    carried = _carry_over(store, record, R, payload.get("session_id")) if isinstance(prompt, str) else []
     known = _known(store, digest, R)
     texts, mark = R.midturn_messages(payload)
     # A compaction in the middle of a turn: what the user typed in it goes with the context unless it is shown now.
@@ -969,20 +971,65 @@ def show_lines(args, payload, record, R, script):
                 and r not in earlier]
         shown = MAX_FROM_LIST
         head = "rumbo: shown before the compaction and not yet recorded (the user's exact words):"
-    if dirty or earlier or (rows and isinstance(prompt, str)):
+    if dirty or earlier or carried or (rows and isinstance(prompt, str)):
         save_store(args.record, store)
     R.mark_midturn(payload.get("session_id"), mark)
-    lines = [MIDTURN_HEAD] + [_line(row, R) for row in earlier] if earlier else []
+    lines = [CARRIED_HEAD] + ["%s (said %s)" % (_line(row, R), _said_on(row)) for row in carried] if carried else []
+    lines += [MIDTURN_HEAD] + [_line(row, R) for row in earlier] if earlier else []
     if rows:
         lines += [head] + [_line(row, R) for row in rows[:shown]]
     if len(rows) > shown:
         lines.append("... and %d more: %s (record.py pending shows them)" % (
             len(rows) - shown, ", ".join(r["id"] for r in rows[shown:])))
     if lines:
-        lines.append(_hint(earlier + rows, args, script))
+        lines.append(_hint(carried + earlier + rows, args, script))
     if left_open:
         lines.append(LEFT_OPEN % "; ".join(R._display_json(question[:160]) for question in left_open[:MAX_DIALOG]))
     return lines
+
+
+CARRIED_HEAD = ("rumbo: proposed in an earlier session and never recorded (the user's exact words). Shown this once. If one "
+                "bears on this work and still holds, record it; if you cannot tell, ask the user in one line:")
+
+
+THIS_SESSION = _lazy(r"\b(?:this|the current) (?:session|chat|conversation|turn|run|time)\b|\b(?:for|right) now\b"
+                     r"|\btoday\b|\btonight\b", re.I)
+
+
+def _said_on(row):
+    return datetime.datetime.fromisoformat(row["at"].replace("Z", "+00:00")).astimezone().date().isoformat()
+
+
+def _carry_over(store, record, R, session_id):
+    """At a session's first prompt, the latest proposals that earlier sessions left pending; they become this
+    session's, so a compaction shows them again and no later session does. A permission to act and a limit on how
+    to work ("keep this task in the background") are not carried: they were for the work of that session."""
+    marker = R._marker_path(session_id, ".carried")
+    if marker is None or R._background_rows(record):
+        return []
+    try:
+        with R._open_marker(marker):
+            return []
+    except FileNotFoundError:
+        pass
+    except OSError:
+        return []
+    try:
+        with R._open_marker(marker, "w") as handle:
+            handle.write("1")
+    except OSError:
+        return []  # without the marker, every prompt would look like the first
+    digest = session_digest(session_id)
+    rows = [row for row in store["proposals"] if row.get("state") == "pending" and row.get("quote")
+            and row.get("session") != digest and not row.get("carried")
+            and row.get("status") != "authorized" and row.get("kind") != "goal"
+            and not _work_scope(row["quote"]) and not THIS_SESSION.search(row["quote"])]
+    # Said in two sessions: the later one.
+    rows = list({answer_fingerprint(row["quote"], row.get("answers"), R): row for row in rows}.values())
+    rows = sorted(rows, key=lambda row: row["at"])[-MAX_CARRIED:]
+    for row in rows:
+        row.update(session=digest, carried=True)
+    return rows
 
 
 LEFT_OPEN = "rumbo: this message leaves open what you asked: %s. Go on with your suggested answer as a stated assumption."
