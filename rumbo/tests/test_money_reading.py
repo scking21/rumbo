@@ -176,13 +176,16 @@ class MoneyReadingSpeedTests(unittest.TestCase):
         # number, and reading money took twice as long as reading numbers: a 1.2 MB
         # quote of numbers took 6.3 s to check against 2.8 s before. Cheap letter
         # checks now skip those regexes for numbers with no word beside them.
-        quote = "Budget 600. " + "1 " * 100000
-        timings = []
-        for unit in (None, record.MONEY_EXCLUDED_UNIT):
-            record._SOURCED_NUMBERS.clear()
-            started = time.perf_counter()
-            record._sourced_numbers(quote, unit)
-            timings.append(time.perf_counter() - started)
+        quote = "Budget 600. " + "1 " * 5000
+        # The best of 40 short runs, in turns: the ratio is about 1.6, and one long run on a machine busy with something
+        # else took it to 1.88 in CI.
+        timings = [float("inf")] * 2
+        for _ in range(40):
+            for side, unit in enumerate((None, record.MONEY_EXCLUDED_UNIT)):
+                record._SOURCED_NUMBERS.clear()
+                started = time.process_time()
+                record._sourced_numbers(quote, unit)
+                timings[side] = min(timings[side], time.process_time() - started)
         self.assertLess(timings[1], 1.8 * timings[0], timings)
 
     def test_the_cheap_checks_skip_the_same_spaces_as_the_regexes(self):

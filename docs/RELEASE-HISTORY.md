@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-30 · [0.3.111 · Rumbo says it once](UPDATE-2026-12-30-say-it-once.md)
 - 2026-12-30 · [0.3.110 · Short sessions leave something behind](UPDATE-2026-12-30-short-sessions.md)
 - 2026-12-29 · [0.3.109 · The agent looks back when Rumbo hears nothing](UPDATE-2026-12-29-look-back.md)
 - 2026-12-29 · [0.3.108 · A plan in steps outlasts the session](UPDATE-2026-12-29-plans-in-steps.md)

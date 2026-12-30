@@ -5572,6 +5572,11 @@ ASK_NOTE = ("rumbo: ask the user only what only they can settle: a conflict betw
             "they ask what is open. Say plainly which values are your assumptions or calculations, and never "
             "ask them to confirm a value they gave or ask again about one they answered. When they decide "
             "something, bring the record and the files you wrote in line with it without asking first.")
+# A session that has the note above and the decisions in its context gets these at the next prompts.
+ASK_AGAIN = ("rumbo: as before, ask the user only what only they can settle, and when they decide something, bring the record "
+             "and the files you wrote in line with it without asking first.")
+STANDS = "Listed earlier in this session, unchanged and still valid: %s."
+FULL_AGAIN = 8  # prompts after which the record is listed again
 COMPACT_NOTE = ("After context compaction, check each decision against its recorded wording and any later user correction.")
 PRE_WRITE_INTRO = ("rumbo: before this write, the decision record still has open problems. "
                    "Keep them out of what you write, or say them plainly to the user.")
@@ -8055,6 +8060,40 @@ def _starts_context(payload, path):
         return False
 
 
+def _row_mark(path, line):
+    return hashlib.sha256(json.dumps([os.path.realpath(path), line]).encode("utf-8", "replace")).hexdigest()[:16]
+
+
+def _context_rows(payload, args):
+    """What this session's context already has of the record: (its marker, the hashes of the rows shown, the prompts since
+    it began). The marker is None where that is not kept; after a compaction and every FULL_AGAIN prompts it starts anew."""
+    if not isinstance(payload, dict) or args.max_chars != SHOW_CHARS:
+        return None, set(), 0
+    marker = _marker_path(payload.get("session_id"), ".listed")
+    if not marker or payload.get("source") != "compact" and not isinstance(payload.get("prompt"), str):
+        return None, set(), 0
+    if payload.get("source") == "compact":
+        return marker, set(), 0
+    try:
+        with _open_marker(marker) as handle:
+            count, *rows = handle.read().split()
+        count = int(count)
+    except (OSError, ValueError):
+        return marker, set(), 0
+    return (marker, set(rows), count) if count < FULL_AGAIN else (marker, set(), 0)
+
+
+def _mark_listed(marker, listed, count, path, rows, text):
+    """Keep which rows the context has now: those from before, and those that stand whole in this summary."""
+    shown = set(text.split("\n"))
+    try:
+        with _open_marker(marker, "w") as handle:
+            handle.write("\n".join([str(count + 1)] + sorted(listed | {
+                _row_mark(path, line) for line in rows if line in shown})))
+    except OSError:
+        pass
+
+
 def _goes_on(payload, path):
     """Whether this context starts here, or the message goes on with a plan."""
     if _starts_context(payload, path):
@@ -8154,8 +8193,25 @@ def cmd_show(args):
         quotes.append(("Recorded objective quote", record["objective"]["quote"]))
 
     text = "\n".join(lines)
+    marker, listed, count = (None, set(), 0) if background or empty or record.get("outcomes") else _context_rows(payload, args)
+    stands = ""
+    every_row = list(labels)
+    if listed:
+        # What the context does not have yet and what the message is about; the rest stands where it was listed.
+        near = _prompt_rows(items, _item_replacements(items), _typed_text(payload["prompt"]), rows)
+        held = [line for line in every_row if line not in near and _row_mark(args.record, line) in listed]
+        if held:
+            names = [labels[line] for line in held]
+            stands = STANDS % (", ".join(names[:60]) + (" and %d more" % (len(names) - 60) if len(names) > 60 else ""))
+            status_groups = [group for group in ([line for line in group if line not in held] for group in status_groups) if group]
+            lines = header.split("\n") + [line for group in status_groups for line in group]
+            text = "\n".join(lines)
+            quotes = [(label, quote) for label, quote in quotes
+                      if any(label == "Recorded quote " + labels[line] for group in status_groups for line in group
+                             if _row_mark(args.record, line) not in listed)]
     limit = max(0, args.max_chars) if args.max_chars is not None else None
-    if limit == SHOW_CHARS and len(text) > limit and _starts_context(payload, args.record):
+    if limit == SHOW_CHARS and len(text) > limit and (
+            _starts_context(payload, args.record) or marker and count == 0 and os.path.exists(marker)):
         limit = FIRST_SHOW_CHARS
     if limit is not None and len(text) > limit:
         outcomes = record.get("outcomes") or []
@@ -8214,8 +8270,12 @@ def cmd_show(args):
             text += "\n…(omitted)"
     print(RECORD_BEGIN)
     print(text)
+    if stands:
+        print(stands)
     print(RECORD_END)
-    print(BACKGROUND_NOTE if background else ASK_NOTE)
+    print(BACKGROUND_NOTE if background else ASK_AGAIN if listed else ASK_NOTE)
+    if marker:
+        _mark_listed(marker, listed, count, args.record, every_row, text)
     if leave_out:
         print(leave_out)
     if not background and any(item.get("due") for item in items):
