@@ -12,6 +12,7 @@ SCRIPTS = os.path.join(os.path.dirname(HERE), "scripts")
 FIRST = "Write trails.py with a function that reads a CSV. Standard library only."
 SECOND = "Now add a sort. And the CSV stays as it is, we never write to it."
 THIRD = "Miles are out."
+EARLY = "The user just wrote: "
 
 
 class StartNudgeTests(unittest.TestCase):
@@ -28,8 +29,10 @@ class StartNudgeTests(unittest.TestCase):
         self.assertEqual((done.returncode, done.stderr), (0, ""))
         return done.stdout
 
-    def test_the_third_decision_suggests_a_record_once(self):
-        self.assertEqual(self.prompt(FIRST), "")
+    def test_a_decision_asks_at_once_and_the_third_insists(self):
+        out = self.prompt(FIRST)
+        self.assertIn(EARLY + '"Standard library only."', out)
+        self.assertIn("If it is only about this step, go on without one", out)
         self.assertEqual(self.prompt(SECOND), "")
         out = self.prompt(THIRD)
         self.assertIn("The user has settled 3 things in this session", out)
@@ -37,19 +40,32 @@ class StartNudgeTests(unittest.TestCase):
         self.assertIn("init --record", out)
         self.assertEqual(self.prompt("No Docker."), "")
 
+    def test_a_word_that_rules_often_have_is_enough_to_ask(self):
+        for n, (text, quoted) in enumerate((
+                ("I edit that file by hand too, so it has to stay readable. Add a done command.", "so it has to stay readable."),
+                ("My Mac's bash is ancient, so stick to what that can do.", "stick to what that can do."),
+                ("Comments in Dutch please.", "Comments in Dutch please."))):
+            with self.subTest(text=text):
+                out = self.prompt(text, "early%d" % n)
+                self.assertIn(EARLY, out)
+                self.assertIn(quoted, out)
+                self.assertNotIn("Add a done command", out)
+        self.assertEqual(self.prompt("Why does it never print anything?", "q"), "")
+
     def test_each_session_counts_for_itself(self):
-        for session, text in (("a", FIRST), ("b", SECOND), ("c", THIRD), ("a", SECOND)):
-            self.assertEqual(self.prompt(text, session), "")
+        for session, text in (("a", FIRST), ("b", SECOND), ("c", THIRD)):
+            self.assertIn(EARLY, self.prompt(text, session))
+        self.assertEqual(self.prompt(SECOND, "a"), "")
         self.assertIn("settled 3 things", self.prompt(THIRD, "a"))
         self.assertEqual(self.prompt(THIRD, None), "")
 
     def test_the_fourth_message_asks_to_look_back_once(self):
-        for text in ("Fix the crash in the parser.", "/compact", "Why does it fail?", "I like the chart."):
+        for text in ("Fix the crash in the parser.", "/compact", "Why does it fail?", "The chart looks good."):
             self.assertEqual(self.prompt(text), "", text)
         out = self.prompt("Run the tests again.")
         self.assertIn("This is message 4 of this session. Look back over what the user wrote", out)
         self.assertIn("If there is none, go on without one", out)
-        for text in ("Thanks, that works.", "Now explain the second function.", "It still fails on line 3."):
+        for text in ("Thanks, that works.", "Now explain the second function.", "Standard library only."):
             self.assertEqual(self.prompt(text), "", text)
 
     def test_a_long_decision_is_cut_and_the_marker_holds_only_a_number(self):
@@ -58,7 +74,7 @@ class StartNudgeTests(unittest.TestCase):
         state = os.path.join(self.root, "state")
         name, = [name for name in os.listdir(state) if name.endswith(".said")]
         with open(os.path.join(state, name), encoding="utf-8") as handle:
-            self.assertEqual(handle.read(), "3 1")
+            self.assertEqual(handle.read(), "3 1 1")
 
 
 if __name__ == "__main__":

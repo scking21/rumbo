@@ -276,6 +276,16 @@ NUDGE_LOOK_BACK = ("This is message %d of this session. Look back over what the 
                    "a limit, an option they turned down, something they put off. If there is any, a later session will not "
                    "know it: start one now, with those as the quote, one per line, each in their exact words (see the "
                    "commitments skill). If there is none, go on without one:")
+# Words that a rule or a limit often has. They decide nothing: they only make the agent look sooner than message 4.
+MAYBE_SETTLED = _lazy_pattern(
+    r"\b(?:always|never|nothing|must(?:n'?t)?|(?:has|have|needs?) to (?:be|stay|work|fit|run|keep|look)|only|at most|at least|no more than|"
+    r"everything|every (?:file|page|time|one|line)|each (?:file|page|line|one)|from now on|for now|another (?:day|time)|not (?:now|yet)|"
+    r"by hand|instead of|rather than|(?:is|are) out|no \w+(?:,|\.|$)|i (?:always|never|prefer|hate|like|want|need|edit|run|read)|"
+    r"that'?s how i|my (?:users?|team|boss|editor|terminal|client|readers?)|so (?:it|they|nothing|keep|please)|in (?:english|german|french|spanish|dutch|italian|portuguese|swedish|polish)|"
+    r"without|avoid|stick (?:to|with)|make sure|keep (?:it|them|the|everything))\b", re.IGNORECASE)
+NUDGE_MAYBE = ("The user just wrote: %s. If that holds for later work too (a rule, a limit, an option turned down, something "
+               "put off), a later session will not know it: start one now, with each such sentence of theirs as the quote, "
+               "one per line (see the commitments skill). If it is only about this step, go on without one:")
 NUDGE_TEMPLATE = (
     'rumbo: no decision record yet. %s\n'
     'python3 "%s" init --record "%s"%s --objective "<goal>" --quote - <<\'QUOTE\'\n'
@@ -7807,11 +7817,11 @@ def _short_quote(quote, limit=160):
 
 def _said_so_far(prompt, session_id):
     """(how many decisions the user's messages of this session hold, this message's own, how many steps the plan in
-    it has, how many messages), counted in a marker that holds only two numbers. Without a session, or once nudged,
-    nothing is counted."""
+    it has, how many messages, the sentences that may settle something, if not asked before), counted in a marker that holds
+    only numbers. Without a session, or once nudged, nothing is counted."""
     path = _marker_path(session_id, ".said")
     if not path or not prompt.strip():
-        return 0, [], 0, 0
+        return 0, [], 0, 0, []
     try:
         empty = {"objective": {"text": "", "quote": ""}, "items": [], "checks": []}
         rows = _capture().candidates(prompt, empty, sys.modules[__name__])
@@ -7819,15 +7829,18 @@ def _said_so_far(prompt, session_id):
         steps = max([row.get("steps") or 0 for row in rows] or [0])
         try:
             with _open_marker(path) as handle:
-                before, messages = map(int, handle.read().split())
+                before, messages, asked = map(int, handle.read().split())
         except (OSError, ValueError):
-            before = messages = 0
+            before = messages = asked = 0
         messages += 0 if prompt.lstrip().startswith("/") else 1
+        maybe = [] if asked else quotes or [
+            sentence for sentence, _listed, _ruled in _capture().typed_rows(prompt, sys.modules[__name__])
+            if "?" not in sentence and MAYBE_SETTLED.search(sentence)][:3]
         with _open_marker(path, "w") as handle:
-            handle.write("%d %d" % (before + len(quotes), messages))
-        return (before + len(quotes) if quotes else 0), quotes, steps, messages
+            handle.write("%d %d %d" % (before + len(quotes), messages, bool(asked or maybe)))
+        return (before + len(quotes) if quotes else 0), quotes, steps, messages, maybe
     except Exception:
-        return 0, [], 0, 0
+        return 0, [], 0, 0, []
 
 
 def maybe_nudge(args, payload):
@@ -7856,27 +7869,32 @@ def maybe_nudge(args, payload):
             existing = _marker_path(session_id, suffix)
             if existing and os.path.exists(existing):
                 return
+    early = False  # asked on a hint only: message 4 may still ask
     # What the message holds is named where it can be: an agent passes over "If this is multi-step work".
     rules = _listed_rules(prompt)
     if rules >= RULES_LISTED:
         reason = NUDGE_RULES % rules
     else:
-        said, quotes, steps, messages = _said_so_far(prompt, session_id)
+        said, quotes, steps, messages, maybe = _said_so_far(prompt, session_id)
         if steps:
             reason = NUDGE_STEPS % steps
         elif said >= RULES_LISTED:
             reason = NUDGE_SAID % (said, "; ".join(_display_json(_short_quote(quote)) for quote in quotes))
         elif reason is None:
-            if messages < LOOK_BACK:
+            if messages >= LOOK_BACK:
+                reason = NUDGE_LOOK_BACK % messages
+            elif maybe:
+                early = True
+                reason = NUDGE_MAYBE % "; ".join(_display_json(_short_quote(sentence)) for sentence in maybe)
+            else:
                 return
-            reason = NUDGE_LOOK_BACK % messages
     print(NUDGE_TEMPLATE % (reason, os.path.abspath(__file__), args.record, _transcript_flag(payload.get("transcript_path"))))
     kept = _kept_note(args.record)
     if kept:
         print(kept)
     if MONTH_DAY.search(prompt) and not YEAR_WORD.search(prompt):
         print(NUDGE_NO_YEAR)
-    marker_path = _marker_path(session_id, ".nudged")
+    marker_path = None if early else _marker_path(session_id, ".nudged")
     if marker_path:
         try:
             with _open_marker(marker_path, "w") as handle:
@@ -8988,7 +9006,7 @@ def cmd_init(args):
         "items": [],
         "checks": [],
     }
-    if getattr(args, "transcript", None) and "\n" in quote.strip():
+    if getattr(args, "transcript", None):
         try:
             record = _capture().picked_lines(record, args.transcript, sys.modules[__name__]) or record
         except Exception:

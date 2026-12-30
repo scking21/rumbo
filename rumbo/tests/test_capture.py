@@ -739,5 +739,27 @@ class CaptureTests(unittest.TestCase):
         self.assertNotIn(PROPOSED, proc.stdout)
 
 
+
+class UnsureTests(unittest.TestCase):
+    """Sentences with a word that rules often have, which no pattern reads, are put to the agent."""
+
+    def lines(self, prompt, items=()):
+        import record as R
+        record = {"version": 1, "objective": {"text": "g", "quote": "g"}, "items": list(items), "checks": []}
+        rows = capture.candidates(prompt, record, R)
+        return capture._unsure(prompt, record, R, rows)
+
+    def test_what_is_put_to_the_agent(self):
+        rule = "Dates like 29 Dec in everything I read, please."
+        self.assertEqual(self.lines("Good. " + rule), [rule])
+        self.assertEqual(self.lines("Good. " + rule, [{"id": "I1", "status": "commitment", "text": "x", "quote": rule}]), [])
+        for other in ("Why does it print everything twice?", "Fix the crash.", "Standard library only."):
+            self.assertEqual(self.lines(other), [], other)
+
+    def test_never_waiting_is_not_putting_off(self):
+        self.assertNotEqual((capture.classify("I run these from cron, so nothing may ever wait for input.") or ("",))[0], "defer")
+        self.assertEqual(capture.classify("The export has to wait for the beta.")[0], "defer")
+
+
 if __name__ == "__main__":
     unittest.main()

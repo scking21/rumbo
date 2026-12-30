@@ -6,6 +6,7 @@ from one brief no later prompt came either. The nudge now passes init the transc
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -71,11 +72,14 @@ class InitTranscriptTests(unittest.TestCase):
                                                               "tool_input": {"file_path": "a.py", "content": "x"}}))
             self.assertEqual((done.returncode, done.stdout), (0, ""))
         for index, other in enumerate(("Fix the importer.\n- It crashes\n- It is slow\n- It logs twice",
-                                       "Rules:\n- Never force push\n- Keep the old flag",
                                        "Known issues:\n- a\n- b\n- c",
                                        "<cross-session-message>Rules:\n- a\n- b\n- c\n- d</cross-session-message>")):
             with self.subTest(other=other):
                 self.assertEqual(self.nudge(session_id="n%d" % index, prompt=other), "")
+
+    def test_two_rules_are_asked_about(self):
+        self.assertIn('The user just wrote: "Never force push"; "Keep the old flag"',
+                      self.nudge(session_id="two", prompt="Rules:\n- Never force push\n- Keep the old flag"))
 
     def test_init_lists_the_rules_of_the_brief_and_add_records_them(self):
         done = self.init()
@@ -100,9 +104,8 @@ class InitTranscriptTests(unittest.TestCase):
         for rule in ("And the CSV stays as it is, we never write to it.", "Never push on Friday.", "No Redis."):
             with self.subTest(rule=rule):
                 self.said(human("Write trails.py for the app. " + rule))
-                self.assertIn('"%s"' % rule, self.init(quote=rule).stdout)
+                self.assertRegex(self.init(quote=rule).stdout, r"RECORDED I1 \[\w+\] " + re.escape(rule))
                 os.unlink(self.record)
-                os.unlink(os.path.join(os.path.dirname(self.record), "pending.json"))
 
     def test_rules_given_one_per_line_become_items(self):
         self.said(human("I'm writing a small to do list tool. I edit the file by hand too, so it has to stay readable."),
@@ -128,6 +131,22 @@ class InitTranscriptTests(unittest.TestCase):
                     record = json.load(handle)
                 self.assertEqual((record["objective"]["quote"], record["items"]), (quote, []))
                 os.unlink(self.record)
+
+    def test_sentences_side_by_side_that_the_agent_lists_become_items(self):
+        rules = ["My bash is 3.2, so stick to what that can do.", "And comments in Dutch please."]
+        self.said(human("Make sizes.sh for me today. " + " ".join(rules)))
+        self.init(quote="\n".join(rules))
+        with open(self.record, encoding="utf-8") as handle:
+            record = json.load(handle)
+        self.assertEqual([item["quote"] for item in record["items"]], rules)
+        self.assertEqual(record["objective"]["quote"], "Make sizes.sh for me today.")
+
+    def test_lines_the_user_broke_themselves_stay_the_goal(self):
+        said = "Two things for the site:\nthe map has to stay\nand the shop must open"
+        self.said(human(said))
+        self.init(quote=said)
+        with open(self.record, encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle)["items"], [])
 
     def test_only_the_users_words_are_listed(self):
         self.said(human("Plan the release."),

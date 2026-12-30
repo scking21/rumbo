@@ -99,7 +99,7 @@ DATE = _lazy(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\
 
 # (kind, suggested status, pattern), in priority order: the first that matches names the sentence.
 _CUES = [
-    ("defer", "deferred", r"\b(?:not (?:yet|now)|(?:not|don'?t|do not)\b[^.?!]{0,40}\byet\b|hold off|wait (?:for|until|on)|postpone|park (?:it|that|this)|"
+    ("defer", "deferred", r"\b(?:not (?:yet|now)|(?:not|don'?t|do not)\b[^.?!]{0,40}\byet\b|hold off|(?<!ever )(?<!not have to )wait (?:for|until|on)|postpone|park (?:it|that|this)|"
                           r"later,? not now|note it for later|not for (?:now|this release))\b"),
     ("reject", "rejected", r"^(?:no[,.!]?\s+)?(?:please\s+)?(?:don'?t|dont|do not|never|stop|kill|drop|scratch|scrap|"
                            r"skip|cancel|rule out|forget)\b(?! (?:being|asking))"
@@ -1154,9 +1154,29 @@ def show_lines(args, payload, record, R, script):
             len(rows) - shown, ", ".join(r["id"] for r in rows[shown:])))
     if lines:
         lines.append(_hint(carried + earlier + rows, args, script))
+    unsure = _unsure(prompt, record, R, rows) if isinstance(prompt, str) and not numbered else []
+    if unsure:
+        lines.append(UNSURE % ("; ".join(R._display_json(sentence) for sentence in unsure), script, args.record))
     if left_open:
         lines.append(LEFT_OPEN % "; ".join(R._display_json(question[:160]) for question in left_open[:MAX_DIALOG]))
     return lines
+
+
+UNSURE = ('rumbo: the user also wrote: %s. Only if that holds for later work too (a rule, a limit), record it: python3 "%s" add '
+          '--record "%s" --quote "<that sentence>" --text "<what it decides>"')
+
+
+def _unsure(prompt, record, R, rows):
+    """Up to two sentences that have a word rules often have and are neither proposed nor in the record. The patterns
+    cannot tell whether they settle anything; the agent can."""
+    held = [R._fold(row["quote"]) for row in rows] + [R._fold(item["quote"]) for item in record.get("items") or []]
+    out = []
+    for sentence, _listed, _ruled in typed_rows(prompt, R):
+        words = R._fold(sentence)
+        if "?" not in sentence and len(sentence) <= 300 and R.MAYBE_SETTLED.search(sentence) and not classify(sentence) \
+                and not COMPLAINT.match(sentence) and not any(words in quote or quote in words for quote in held):
+            out.append(sentence)
+    return out[:2]
 
 
 CARRIED_HEAD = ("rumbo: proposed in an earlier session and never recorded (the user's exact words). Shown this once. If one "
@@ -1290,8 +1310,14 @@ def _begun_today(transcript, R):
     return False
 
 
+def _picked(words, number):
+    status = (classify(words) or ("", "commitment"))[1]
+    return {"id": "I%d" % number, "text": words, "quote": words,
+            "status": status if status in ("rejected", "deferred", "preference") else "commitment"}
+
+
 def picked_lines(record, transcript, R):
-    """The record with an item for each line of a quote that lists several things the user said, or None.
+    """The record with an item for each line of a quote that gives rules in place of a goal, or None.
 
     An agent asked for the user's words often hands over their rules, one per line, as the words for the goal. No
     message holds the lot, and as a goal none of them is a decision. Each line must stand in a message of theirs."""
@@ -1300,25 +1326,30 @@ def picked_lines(record, transcript, R):
     messages = [message for message in R.user_messages(transcript) or [] if message.strip()]
     folded = [R._fold(message) for message in messages]
     whole = record["objective"]["quote"]
-    if not messages or any(R._quote_in(R._fold(whole), message) for message in folded):
+    opening = next((sentence for message in messages for sentence, _listed, _ruled in typed_rows(message, R)
+                    if len(sentence.split()) >= 4), None)
+    if not messages or not opening:
         return None
+    # Line breaks that the message does not have are the agent's: it listed sentences that stand side by side.
+    listed = "\n" in whole.strip() and not any(whole.strip() in message.replace("\r\n", "\n") for message in messages)
+    if not listed and any(R._quote_in(R._fold(whole), message) for message in folded):
+        # One piece of a message is the goal, unless it is a rule: "Dates like 29 Dec in everything I read."
+        kind = (classify(whole) or ("",))[0]
+        if "\n" in whole.strip() or len(whole) > 400 or kind == "goal" or R._fold(opening) in R._fold(whole) \
+                or R._fold(whole) in R._fold(opening) or not (_is_a_decision(whole) or R.MAYBE_SETTLED.search(whole)):
+            return None
+        return dict(record, objective=dict(record["objective"], quote=opening), items=[_picked(whole.strip(), 1)])
     lines = [LIST_MARK.sub("", line.strip()).strip(" \"\u201c\u201d") for line in whole.split("\n")]
     lines = list(dict.fromkeys(line for line in lines if line))
     if not 2 <= len(lines) <= MAX_FROM_LIST or any(
             len(line) > 400 or not any(R._quote_in(R._fold(line), message) for message in folded) for line in lines):
         return None
-    opening = next((sentence for message in messages for sentence, _listed, _ruled in typed_rows(message, R)
-                    if len(sentence.split()) >= 4), None)
     goal = next((line for line in lines if (classify(line) or ("",))[0] == "goal"), None) or opening
-    if not goal:
-        return None
     items = []
     for line in lines:
         if R._quote_in(R._fold(line), R._fold(goal)) or R._quote_in(R._fold(goal), R._fold(line)):
             continue
-        status = (classify(line) or ("", "commitment"))[1]
-        items.append({"id": "I%d" % (len(items) + 1), "text": line, "quote": line,
-                      "status": status if status in ("rejected", "deferred", "preference") else "commitment"})
+        items.append(_picked(line, len(items) + 1))
     return dict(record, objective=dict(record["objective"], quote=goal), items=items) if items else None
 
 
