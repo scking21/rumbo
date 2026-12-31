@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Ceramics display labels",
+    "quote": "Ceramics display labels"
+  },
+  "items": [
+    {
+      "id": "B96W",
+      "status": "authorized",
+      "text": "The kiln exhibit uses an Ives label. The gallery has both a short and a long edition.",
+      "quote": "Mount the long Ives label beside the kiln. The short edition and the Mora label belong in storage.",
+      "scope": "Kiln exhibit labels"
+    }
+  ],
+  "checks": []
+}

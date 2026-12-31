@@ -1,0 +1,45 @@
+{"group":"edge_flip","family":"numbered_vote","side":"1","expected":"Umber","source":"6eabf421-9e5a-4aa6-bd92-47189f3e3a1f","note":null}
+{"group":"edge_flip","family":"numbered_vote","side":"2","expected":"Pewter","source":"a4b65563-72e7-444a-a8ea-6579be82245c","note":null}
+{"group":"edge_flip","family":"former_pair","side":"1","expected":"Reed flute","source":"5f67a72b-81d6-4b6d-9aac-98fa4e863634","note":null}
+{"group":"edge_flip","family":"former_pair","side":"2","expected":"Mandolin","source":"cd6becaa-a249-4144-8cb9-8534b42f59a3","note":null}
+{"group":"edge_flip","family":"bottom_location","side":"1","expected":"Mews Walk","source":"bd95aba5-c324-4f39-8cd4-369fb09297a2","note":null}
+{"group":"edge_flip","family":"bottom_location","side":"2","expected":"Ada Lane","source":"5d0a66ea-1691-4dad-8655-6bb7fab2004b","note":null}
+{"group":"edge_flip","family":"numeral_ordinal","side":"1","expected":"Ferry Way","source":"2e112827-9349-4d69-8823-3e724363f144","note":null}
+{"group":"edge_flip","family":"numeral_ordinal","side":"2","expected":"Mill Run","source":"1315405d-802b-4eef-92e2-44bd70ca519c","note":null}
+{"group":"edge_flip","family":"central_location","side":"1","expected":"Violet Hall","source":"3e5d55c9-e68b-4813-ad68-91369f3bd905","note":null}
+{"group":"edge_flip","family":"central_location","side":"2","expected":"Lacquer Hall","source":"dc58cea6-bd08-4f4d-b02a-9e9688b9ecbe","note":null}
+{"group":"edge_flip","family":"penultimate","side":"1","expected":"Weir","source":"1f807cfd-3955-40c2-9457-734ee686578b","note":null}
+{"group":"edge_flip","family":"penultimate","side":"2","expected":"Glen","source":"18a3eca4-035b-4aaa-b09a-1b067bd10ba8","note":null}
+{"group":"edge_flip","family":"relative_from_bottom","side":"1","expected":"Silk","source":"ed1e4eec-eb0c-4813-a51f-b48a773ead2b","note":null}
+{"group":"edge_flip","family":"relative_from_bottom","side":"2","expected":"Canvas","source":"a97eee41-07ea-49b9-9cbc-7e4e916e9524","note":null}
+{"group":"edge_flip","family":"unstructured_offer","side":"1","expected":"Arcade","source":"5b69a2c8-94d6-4ed2-9a25-34aac864d2cf","note":null}
+{"group":"edge_flip","family":"unstructured_offer","side":"2","expected":"Annex","source":"4a90ae41-8f15-4a4b-b08f-b8a966f7f62a","note":null}
+{"group":"menu_edit","family":"insert_before","side":"1","expected":"Otter","source":"75c4bc88-0cd2-430d-8218-b1eed6675657","note":null}
+{"group":"menu_edit","family":"insert_before","side":"2","expected":"Cairn","source":"75c4bc88-0cd2-430d-8218-b1eed6675657","note":null}
+{"group":"menu_edit","family":"reverse_binary","side":"1","expected":"Bass","source":"50d4a5df-c855-4598-8bf3-bab4c40795a2","note":null}
+{"group":"menu_edit","family":"reverse_binary","side":"2","expected":"Tenor","source":"50d4a5df-c855-4598-8bf3-bab4c40795a2","note":null}
+{"group":"menu_edit","family":"insert_after","side":"1","expected":"Eleven AM","source":"3e674919-9a62-43d9-a510-af4489ac018c","note":null}
+{"group":"menu_edit","family":"insert_after","side":"2","expected":"Noon","source":"3e674919-9a62-43d9-a510-af4489ac018c","note":null}
+{"group":"menu_edit","family":"reorder_internal","side":"1","expected":"Woodcut","source":"69641d85-dd6e-4a6d-a7cd-33f664834371","note":null}
+{"group":"menu_edit","family":"reorder_internal","side":"2","expected":"Gouache","source":"69641d85-dd6e-4a6d-a7cd-33f664834371","note":null}
+{"group":"controls","family":"absent_conflicting","side":"1","expected":null,"source":null,"note":"Both cards were kept open."}
+{"group":"controls","family":"single_card","side":"1","expected":"Mica Room","source":"8e8d0c44-151f-45d6-9024-322b2e5d79fb","note":"A single antecedent."}
+{"group":"controls","family":"equivalent_menus","side":"1","expected":"Mica Room","source":null,"note":"Exact duplicate menu text, same entity."}
+{"group":"controls","family":"equivalent_middle","side":"1","expected":"Mint","source":null,"note":"Only the surrounding order differs."}
+{"group":"controls","family":"same_menu_link","side":"1","expected":"Mica Room","source":"812321c7-782a-4369-9501-ab33f2470148","note":"Reply target changes, outcome invariant with byte-identical cards."}
+{"group":"controls","family":"same_menu_link","side":"2","expected":"Mica Room","source":"35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4","note":"Reply target changes, outcome invariant with byte-identical cards."}
+{"group":"controls","family":"explicit_text_over_edge","side":"1","expected":"Mica Room","source":"f6c01ef9-289d-4ffe-84f1-e4bbbdec5825","note":"Named card overrides incidental reply to another."}
+{"group":"controls","family":"explicit_without_edge","side":"1","expected":"Mica Room","source":"0293dff0-74d9-4189-9368-591a8b86bf1f","note":"User selects heading in words."}
+{"group":"controls","family":"unique_literal","side":"1","expected":"Clay Annex","source":"dbe3b397-1870-4f49-9b85-d1590245323c","note":"Unique spoken option label."}
+{"group":"controls","family":"missing_target","side":"1","expected":null,"source":null,"note":"Replied-to card absent."}
+{"group":"controls","family":"wrong_type","side":"1","expected":null,"source":null,"note":"Edge points to chatter, not a menu."}
+{"group":"controls","family":"card_not_item","side":"1","expected":null,"source":null,"note":"Reply identifies card but no item."}
+{"group":"controls","family":"deferred","side":"1","expected":null,"source":null,"note":"Explicitly withheld a choice."}
+{"group":"controls","family":"inquiring","side":"1","expected":null,"source":null,"note":"Comparison request."}
+{"group":"controls","family":"exhausted","side":"1","expected":null,"source":null,"note":"Ordinal out of range."}
+{"group":"controls","family":"even_middle","side":"1","expected":null,"source":null,"note":"Even list has no unique middle."}
+{"group":"controls","family":"description_only","side":"1","expected":null,"source":null,"note":"Observation without a selection."}
+{"group":"controls","family":"excluded_alternative","side":"1","expected":"Mica Room","source":"f72d4529-8872-40f3-a6be-57691629b5fd","note":"First is explicitly retained."}
+{"group":"controls","family":"latter_many","side":"1","expected":null,"source":null,"note":"Latter convention prespecified for binary offers."}
+{"group":"controls","family":"absent_insert","side":"1","expected":null,"source":null,"note":"Third option changed, both cards remain available."}
+{"group":"controls","family":"absent_partial_evidence","side":"1","expected":null,"source":null,"note":"One available card has no such position. User might have miscounted."}

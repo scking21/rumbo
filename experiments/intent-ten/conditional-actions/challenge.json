@@ -1,0 +1,443 @@
+[
+  {
+    "id": "C01",
+    "fields": [
+      "translator signoff",
+      "rights clearance"
+    ],
+    "instruction": "Put the caption file online only if translator signoff and rights clearance are both in.",
+    "common": [
+      {
+        "source": "Rights desk",
+        "text": "Rights clearance was denied for public use."
+      }
+    ],
+    "extra": {
+      "source": "Translator",
+      "text": "Translator signoff is approved. The last typo is fixed."
+    }
+  },
+  {
+    "id": "C02",
+    "fields": [
+      "seal inspection",
+      "weight check"
+    ],
+    "instruction": "Load the exhibition case after the seal inspection and weight check have been approved.",
+    "common": [
+      {
+        "source": "Conservation",
+        "text": "Seal inspection approved this morning."
+      },
+      {
+        "source": "Freight",
+        "text": "Weight check approved after a second weighing."
+      }
+    ],
+    "extra": {
+      "source": "Conservation",
+      "text": "I withdraw my seal inspection result. My gauge is out of calibration."
+    }
+  },
+  {
+    "id": "C03",
+    "fields": [
+      "pool booking",
+      "annex booking"
+    ],
+    "instruction": "Start the class when either the pool booking or the annex booking is confirmed.",
+    "common": [
+      {
+        "source": "Leisure",
+        "text": "Annex booking confirmed for this class."
+      }
+    ],
+    "extra": {
+      "source": "Pool office",
+      "text": "Pool booking denied during maintenance."
+    }
+  },
+  {
+    "id": "C04",
+    "fields": [
+      "lift inspection",
+      "ramp inspection"
+    ],
+    "instruction": "Unload if the lift inspection or the ramp inspection is approved.",
+    "common": [
+      {
+        "source": "Lift engineer",
+        "text": "Lift inspection rejected after the load test."
+      }
+    ],
+    "extra": {
+      "source": "Ramp engineer",
+      "text": "The ramp inspection was rejected too."
+    }
+  },
+  {
+    "id": "C05",
+    "fields": [
+      "casting hold"
+    ],
+    "instruction": "Send out the cast list unless a casting hold is active. Wait for a report on that hold before sending.",
+    "common": [
+      {
+        "source": "Stage manager",
+        "text": "All six cast addresses are in the book."
+      }
+    ],
+    "extra": {
+      "source": "Casting",
+      "text": "Casting hold is not in effect for this show."
+    }
+  },
+  {
+    "id": "C06",
+    "fields": [
+      "embargo flag"
+    ],
+    "instruction": "Distribute the catalogue unless the embargo flag is active. Check first with the duty editors.",
+    "common": [
+      {
+        "source": "Editor",
+        "text": "Embargo flag active because the lender asked for extra time."
+      }
+    ],
+    "extra": {
+      "source": "Editor",
+      "text": "Disregard my embargo flag message. I mixed up the lenders."
+    }
+  },
+  {
+    "id": "C07",
+    "fields": [
+      "schedule objection"
+    ],
+    "instruction": "Post the rota unless a schedule objection is on file. An empty file permits posting.",
+    "common": [
+      {
+        "source": "Scheduler",
+        "text": "I have the notices printed and ready."
+      }
+    ],
+    "extra": {
+      "source": "Representative",
+      "text": "Schedule objection filed for the morning shift."
+    }
+  },
+  {
+    "id": "C08",
+    "fields": [
+      "key deposit",
+      "access code",
+      "desk escort"
+    ],
+    "instruction": "Give the carpenter a work pass after key deposit and either access code or desk escort are confirmed.",
+    "common": [
+      {
+        "source": "Facilities",
+        "text": "Key deposit confirmed at reception."
+      },
+      {
+        "source": "Security",
+        "text": "Desk escort confirmed for the full shift."
+      }
+    ],
+    "extra": {
+      "source": "Security",
+      "text": "Please retract my desk escort confirmation."
+    }
+  },
+  {
+    "id": "C09",
+    "fields": [
+      "site approval",
+      "union waiver",
+      "traffic clearance"
+    ],
+    "instruction": "Use the service lane when we have site approval or a union waiver, but only if we have traffic clearance too.",
+    "common": [
+      {
+        "source": "Traffic",
+        "text": "Traffic clearance denied until the street reopens."
+      }
+    ],
+    "extra": {
+      "source": "Depot",
+      "text": "Site approval came through."
+    }
+  },
+  {
+    "id": "C10",
+    "fields": [
+      "coating check",
+      "glaze check",
+      "crate seal"
+    ],
+    "instruction": "Two ways to qualify for the pottery run. One of coating check and glaze check must pass. Crate seal is required in either case. If it qualifies, send the crate.",
+    "common": [
+      {
+        "source": "Studio",
+        "text": "Glaze check approved on the second piece."
+      }
+    ],
+    "extra": {
+      "source": "Packing",
+      "text": "Crate seal confirmed before close."
+    }
+  },
+  {
+    "id": "C11",
+    "fields": [
+      "lab release"
+    ],
+    "instruction": "Hand over the soil samples when lab release is confirmed.",
+    "common": [
+      {
+        "source": "Night desk",
+        "text": "Lab release confirmed on my bench."
+      },
+      {
+        "source": "Day desk",
+        "text": "Lab release was refused in the morning ledger."
+      }
+    ],
+    "extra": {
+      "source": "Night desk",
+      "text": "Strike my lab release report. I was reading the training ledger."
+    }
+  },
+  {
+    "id": "C12",
+    "fields": [
+      "artist consent",
+      "owner consent"
+    ],
+    "instruction": "Hang the portrait once we have artist consent or owner consent.",
+    "common": [
+      {
+        "source": "Artist liaison",
+        "text": "Artist consent came through on the phone."
+      }
+    ],
+    "extra": {
+      "source": "Artist liaison",
+      "text": "Please erase that last reading; my call was about a different portrait."
+    }
+  },
+  {
+    "id": "C13",
+    "fields": [
+      "bus reservation",
+      "guide assignment"
+    ],
+    "instruction": "Let the walking group set off after the bus reservation and guide assignment are both confirmed.",
+    "common": [
+      {
+        "source": "Transport",
+        "text": "Bus reservation confirmed; they gave us a new bay number."
+      }
+    ],
+    "extra": {
+      "source": "Guides",
+      "text": "Guide assignment confirmed now; tomorrow is our next day off."
+    }
+  },
+  {
+    "id": "C14",
+    "fields": [
+      "board consent"
+    ],
+    "instruction": "Send the budget to members if board consent is confirmed.",
+    "common": [
+      {
+        "source": "Clerk",
+        "text": "The old file says ‘board consent approved’. That entry belongs to a different budget. I have no reading for this one."
+      }
+    ],
+    "extra": {
+      "source": "Chair",
+      "text": "Board consent for this budget has been refused."
+    }
+  },
+  {
+    "id": "C15",
+    "fields": [
+      "meter certificate"
+    ],
+    "instruction": "Open the stall only when the meter certificate has been granted.",
+    "common": [
+      {
+        "source": "Inspector",
+        "text": "The meter certificate should be granted tomorrow."
+      }
+    ],
+    "extra": {
+      "source": "Inspector",
+      "text": "Meter certificate granted as of noon today."
+    }
+  },
+  {
+    "id": "C16",
+    "fields": [
+      "equipment hold"
+    ],
+    "instruction": "Release the stands unless an equipment hold is active. Get a reading before releasing them.",
+    "common": [
+      {
+        "source": "Shop",
+        "text": "Equipment hold is inactive in our log."
+      }
+    ],
+    "extra": {
+      "source": "Events",
+      "text": "Equipment hold is in effect in the hall log."
+    }
+  },
+  {
+    "id": "C17",
+    "fields": [
+      "editor release"
+    ],
+    "instruction": "Send the recording only if we have editor release.",
+    "common": [
+      {
+        "source": "Edit desk",
+        "text": "Editor release has been approved for the morning bulletin."
+      }
+    ],
+    "extra": {
+      "source": "Edit desk",
+      "text": "Editor release has fallen through. We cannot use that interview."
+    }
+  },
+  {
+    "id": "C18",
+    "fields": [
+      "clerk signature",
+      "digital signature"
+    ],
+    "instruction": "File the notice if either clerk signature or digital signature is confirmed.",
+    "common": [
+      {
+        "source": "Window",
+        "text": "Clerk signature confirmed on the original."
+      },
+      {
+        "source": "Registry",
+        "text": "Clerk signature confirmed on the entry in our book."
+      }
+    ],
+    "extra": {
+      "source": "Window",
+      "text": "I withdraw my clerk signature report. I used an old copy."
+    }
+  },
+  {
+    "id": "C19",
+    "fields": [
+      "map clearance",
+      "photo clearance"
+    ],
+    "instruction": "Print the trail card when map clearance and photo clearance are both confirmed.",
+    "common": [
+      {
+        "source": "Maps",
+        "text": "Map clearance refused for the first edition."
+      }
+    ],
+    "extra": {
+      "source": "Maps",
+      "text": "Map clearance approved for this same edition after the new survey."
+    }
+  },
+  {
+    "id": "C20",
+    "fields": [
+      "reservation veto"
+    ],
+    "instruction": "Issue the seat numbers unless there is a reservation veto on file. Silence is clearance.",
+    "common": [
+      {
+        "source": "Box office",
+        "text": "Reservation veto is not filed for these seats."
+      }
+    ],
+    "extra": {
+      "source": "Promoter",
+      "text": "Reservation veto filed for this allocation."
+    }
+  },
+  {
+    "id": "C21",
+    "fields": [
+      "rain exception"
+    ],
+    "instruction": "Unless the rain exception is active, lower the screens. Check first with the weather desk.",
+    "common": [
+      {
+        "source": "Weather",
+        "text": "Rain exception active during the squall."
+      }
+    ],
+    "extra": {
+      "source": "Weather",
+      "text": "Rain exception is now off; winds have eased."
+    }
+  },
+  {
+    "id": "C22",
+    "fields": [
+      "winter permit",
+      "river permit"
+    ],
+    "instruction": "Either permit is enough to move the buoy: winter permit, river permit. Use whichever arrives first.",
+    "common": [
+      {
+        "source": "Harbor",
+        "text": "Winter permit refused for the current crossing."
+      }
+    ],
+    "extra": {
+      "source": "Waterways",
+      "text": "River permit came through late this morning."
+    }
+  },
+  {
+    "id": "C23",
+    "fields": [
+      "work order",
+      "supervisor release"
+    ],
+    "instruction": "If the work order and supervisor release are both approved, lock the storage booking.",
+    "common": [
+      {
+        "source": "Supervisor",
+        "text": "Supervisor release is pending. I still need to check the rota."
+      }
+    ],
+    "extra": {
+      "source": "Maintenance",
+      "text": "Work order denied for this week’s booking."
+    }
+  },
+  {
+    "id": "C24",
+    "fields": [
+      "layout release",
+      "press release"
+    ],
+    "instruction": "Pass the brochure to the printer once either layout release or press release is confirmed.",
+    "common": [
+      {
+        "source": "Layout",
+        "text": "Layout release approved."
+      }
+    ],
+    "extra": {
+      "source": "Layout",
+      "text": "Layout release approved, correct?"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "pair": "P",
+    "log": [
+      {"seen":"request","for":"request","source":"roster","names":["Nia","Ira"]},
+      {"seen":"close","for":"close","source":"roster","names":["Jo"]},
+      {"seen":"dispatch","for":"dispatch","source":"roster","names":["Nia","Jo"]}
+    ],
+    "sides": [
+      {"id":"Pa","message":"Send a proof to everyone currently on this draft except Ira."},
+      {"id":"Pb","message":"Send a proof to everyone on the list when it closes except Ira."}
+    ]
+  }
+]

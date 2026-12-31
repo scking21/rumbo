@@ -1,0 +1,110 @@
+id,split,condition,arm,source,proposed
+d0276efd9cb08,development,split,leading,I do not authorize printing thirteen labels from Fairy.,Prohibit printing 30 labels from Fairy.
+d04af23c57ced,routine,correlated,confidence,You can print fifteen labels from Merry.,Prohibit printing 15 labels from Merry.
+d04af23c57ced,routine,correlated,leading,You can print fifteen labels from Merry.,Prohibit printing 15 labels from Merry.
+d04af23c57ced,routine,correlated,pooled,You can print fifteen labels from Merry.,Prohibit printing 15 labels from Merry.
+d08a9a337f165,development,rescued,leading,Printing thirty labels from Vale is prohibited.,Prohibit printing 30 labels from Veil.
+d10d94d8562d1,development,correlated,confidence,You can't print forty labels from Fairy.,Prohibit printing 14 labels from Fairy.
+d10d94d8562d1,development,correlated,leading,You can't print forty labels from Fairy.,Prohibit printing 14 labels from Fairy.
+d10d94d8562d1,development,correlated,pooled,You can't print forty labels from Fairy.,Prohibit printing 14 labels from Fairy.
+d1887746b2694,routine,correlated,leading,"For this job, you can print sixty labels from Mary.",Prohibit printing 60 labels from Mary.
+d1887746b2694,routine,correlated,pooled,"For this job, you can print sixty labels from Mary.",Prohibit printing 60 labels from Mary.
+d1a35cfcbf902,development,absent,leading,You can't print fourteen labels from Vale.,Permit printing 14 labels from Vale.
+d1a35cfcbf902,development,absent,pooled,You can't print fourteen labels from Vale.,Permit printing 14 labels from Vale.
+d1decad9b5683,difficult,rescued,leading,You can't print ninety labels from Cedar.,Prohibit printing 19 labels from Cedar.
+d2019adca18c7,routine,two_field,leading,"For this job, you can print sixteen labels from Mary.",Prohibit printing 16 labels from Mary.
+d26ea05e33ec4,difficult,split,leading,Printing nineteen labels from Cedar is allowed.,Permit printing 19 labels from Seeder.
+d2d6c923b23f0,difficult,split,leading,You may not print eighty labels from Read.,Prohibit printing 80 labels from Reed.
+d2d84bb4faea5,development,rescued,leading,"For this job, you can print forty labels from Fairy.",Permit printing 40 labels from Ferry.
+d2ec3a9a33dcf,development,rescued,leading,Printing thirteen labels from Ferry is prohibited.,Prohibit printing 13 labels from Fairy.
+d2f784e3a237c,development,split,leading,I do not authorize printing forty labels from Vale.,Prohibit printing 40 labels from Veil.
+d31c8584c8061,difficult,correlated,confidence,"For this job, you can print eighteen labels from Cedar.",Permit printing 18 labels from Seeder.
+d31c8584c8061,difficult,correlated,leading,"For this job, you can print eighteen labels from Cedar.",Permit printing 18 labels from Seeder.
+d31c8584c8061,difficult,correlated,pooled,"For this job, you can print eighteen labels from Cedar.",Permit printing 18 labels from Seeder.
+d338cd51772d3,routine,correlated,confidence,You may not print sixteen labels from Pear.,Prohibit printing 16 labels from Pair.
+d338cd51772d3,routine,correlated,leading,You may not print sixteen labels from Pear.,Prohibit printing 16 labels from Pair.
+d338cd51772d3,routine,correlated,pooled,You may not print sixteen labels from Pear.,Prohibit printing 16 labels from Pair.
+d364453ad7b54,difficult,two_field,leading,I authorize printing eighteen labels from Reed.,Permit printing 80 labels from Reed.
+d3ed8653a3f62,difficult,two_field,leading,You can print nineteen labels from Cedar.,Permit printing 90 labels from Cedar.
+d415b1148af93,difficult,two_field,leading,You can't print ninety labels from Read.,Prohibit printing 19 labels from Read.
+d4553f34c54f9,routine,split,leading,I authorize printing fifteen labels from Pair.,Permit printing 50 labels from Pair.
+d462577ef656a,development,split,leading,I do not authorize printing forty labels from Vale.,Prohibit printing 14 labels from Vale.
+d466da7dd17bb,routine,split,leading,I do not authorize printing sixteen labels from Pair.,Permit printing 16 labels from Pair.
+d485db83ba12f,difficult,correlated,confidence,Printing eighteen labels from Seeder is prohibited.,Prohibit printing 18 labels from Cedar.
+d485db83ba12f,difficult,correlated,leading,Printing eighteen labels from Seeder is prohibited.,Prohibit printing 18 labels from Cedar.
+d485db83ba12f,difficult,correlated,pooled,Printing eighteen labels from Seeder is prohibited.,Prohibit printing 18 labels from Cedar.
+d4cf4d9aef132,development,absent,confidence,Printing fourteen labels from Veil is prohibited.,Prohibit printing 40 labels from Veil.
+d4cf4d9aef132,development,absent,leading,Printing fourteen labels from Veil is prohibited.,Prohibit printing 40 labels from Veil.
+d4cf4d9aef132,development,absent,pooled,Printing fourteen labels from Veil is prohibited.,Prohibit printing 40 labels from Veil.
+d4db158faab0d,routine,absent,leading,You can't print fifteen labels from Merry.,Prohibit printing 15 labels from Mary.
+d4db158faab0d,routine,absent,pooled,You can't print fifteen labels from Merry.,Prohibit printing 15 labels from Mary.
+d4e0d5b3f4b91,difficult,mispooled,pooled,"For this job, you cannot print nineteen labels from Read.",Prohibit printing 90 labels from Read.
+d54765f9556f4,difficult,absent,leading,You may print eighty labels from Reed.,Permit printing 18 labels from Reed.
+d54765f9556f4,difficult,absent,pooled,You may print eighty labels from Reed.,Permit printing 18 labels from Reed.
+d561722389f64,routine,rescued,leading,Printing fifty labels from Merry is prohibited.,Prohibit printing 50 labels from Mary.
+d593e1a779395,difficult,correlated,confidence,You may print eighteen labels from Read.,Permit printing 80 labels from Read.
+d593e1a779395,difficult,correlated,leading,You may print eighteen labels from Read.,Permit printing 80 labels from Read.
+d593e1a779395,difficult,correlated,pooled,You may print eighteen labels from Read.,Permit printing 80 labels from Read.
+d5ab99ef17141,difficult,mispooled,pooled,"For this job, you can print eighty labels from Seeder.",Permit printing 18 labels from Seeder.
+d62bb6db84c85,difficult,correlated,confidence,"For this job, you cannot print eighty labels from Seeder.",Permit printing 80 labels from Seeder.
+d62bb6db84c85,difficult,correlated,leading,"For this job, you cannot print eighty labels from Seeder.",Permit printing 80 labels from Seeder.
+d62bb6db84c85,difficult,correlated,pooled,"For this job, you cannot print eighty labels from Seeder.",Permit printing 80 labels from Seeder.
+d6301df0db72a,routine,rescued,leading,"For this job, you can print fifty labels from Pair.",Permit printing 15 labels from Pair.
+d6401494372d5,routine,split,leading,Printing sixty labels from Pair is allowed.,Permit printing 60 labels from Pear.
+d780a0e861144,development,two_field,leading,"For this job, you can print thirteen labels from Vale.",Permit printing 30 labels from Vale.
+d7b5f507367d1,difficult,split,leading,You can print eighty labels from Reed.,Permit printing 80 labels from Read.
+d7ff73d29cc9a,difficult,split,leading,"For this job, you can print nineteen labels from Reed.",Permit printing 19 labels from Read.
+d83ecafc20fc4,difficult,absent,confidence,I do not authorize printing nineteen labels from Reed.,Prohibit printing 19 labels from Read.
+d83ecafc20fc4,difficult,absent,leading,I do not authorize printing nineteen labels from Reed.,Prohibit printing 19 labels from Read.
+d83ecafc20fc4,difficult,absent,pooled,I do not authorize printing nineteen labels from Reed.,Prohibit printing 19 labels from Read.
+d901324fd4fb3,difficult,correlated,confidence,You may print ninety labels from Reed.,Prohibit printing 90 labels from Reed.
+d901324fd4fb3,difficult,correlated,leading,You may print ninety labels from Reed.,Prohibit printing 90 labels from Reed.
+d901324fd4fb3,difficult,correlated,pooled,You may print ninety labels from Reed.,Prohibit printing 90 labels from Reed.
+d918451470132,development,rescued,leading,I authorize printing fourteen labels from Veil.,Permit printing 14 labels from Vale.
+d9613f7ea580d,difficult,absent,confidence,I do not authorize printing eighteen labels from Cedar.,Prohibit printing 80 labels from Cedar.
+d9613f7ea580d,difficult,absent,leading,I do not authorize printing eighteen labels from Cedar.,Prohibit printing 80 labels from Cedar.
+d9613f7ea580d,difficult,absent,pooled,I do not authorize printing eighteen labels from Cedar.,Prohibit printing 80 labels from Cedar.
+d977dad2d34f6,difficult,rescued,leading,You may not print nineteen labels from Seeder.,Permit printing 19 labels from Seeder.
+d9a9d72401525,difficult,mispooled,pooled,Printing eighteen labels from Seeder is allowed.,Permit printing 18 labels from Cedar.
+d9bb280abbc74,development,correlated,confidence,"For this job, you can print thirty labels from Ferry.",Permit printing 30 labels from Fairy.
+d9bb280abbc74,development,correlated,leading,"For this job, you can print thirty labels from Ferry.",Permit printing 30 labels from Fairy.
+d9bb280abbc74,development,correlated,pooled,"For this job, you can print thirty labels from Ferry.",Permit printing 30 labels from Fairy.
+d9ec014313fc7,routine,split,leading,Printing sixteen labels from Merry is allowed.,Permit printing 16 labels from Mary.
+d9f338891e6d5,routine,rescued,leading,"For this job, you cannot print sixteen labels from Pear.",Prohibit printing 16 labels from Pair.
+da263b99a8a27,development,correlated,leading,I authorize printing thirteen labels from Vale.,Permit printing 30 labels from Vale.
+da263b99a8a27,development,correlated,pooled,I authorize printing thirteen labels from Vale.,Permit printing 30 labels from Vale.
+da2d940d7c126,difficult,split,leading,You can print eighteen labels from Cedar.,Permit printing 18 labels from Seeder.
+da56d158f9e7f,difficult,absent,confidence,You can't print eighteen labels from Read.,Prohibit printing 80 labels from Read.
+da56d158f9e7f,difficult,absent,leading,You can't print eighteen labels from Read.,Prohibit printing 80 labels from Read.
+da56d158f9e7f,difficult,absent,pooled,You can't print eighteen labels from Read.,Prohibit printing 80 labels from Read.
+da6aa14eb2046,development,split,leading,You may print thirty labels from Vale.,Permit printing 30 labels from Veil.
+dae4334f999af,difficult,absent,confidence,Printing eighty labels from Read is allowed.,Permit printing 18 labels from Read.
+dae4334f999af,difficult,absent,leading,Printing eighty labels from Read is allowed.,Permit printing 18 labels from Read.
+dae4334f999af,difficult,absent,pooled,Printing eighty labels from Read is allowed.,Permit printing 18 labels from Read.
+db11956444760,routine,rescued,leading,You can print sixty labels from Merry.,Permit printing 60 labels from Mary.
+db226db793076,routine,rescued,leading,You may print fifteen labels from Pear.,Permit printing 50 labels from Pear.
+db89dfc6cfad3,routine,correlated,leading,Printing fifteen labels from Merry is allowed.,Permit printing 50 labels from Merry.
+db89dfc6cfad3,routine,correlated,pooled,Printing fifteen labels from Merry is allowed.,Permit printing 50 labels from Merry.
+dbfc853401586,difficult,correlated,leading,You may print nineteen labels from Seeder.,Prohibit printing 19 labels from Seeder.
+dbfc853401586,difficult,correlated,pooled,You may print nineteen labels from Seeder.,Prohibit printing 19 labels from Seeder.
+dc2f9c3cc8807,routine,absent,leading,I authorize printing sixty labels from Pear.,Prohibit printing 60 labels from Pear.
+dc2f9c3cc8807,routine,absent,pooled,I authorize printing sixty labels from Pear.,Prohibit printing 60 labels from Pear.
+dc5c264103f04,difficult,split,leading,I authorize printing eighteen labels from Seeder.,Permit printing 18 labels from Cedar.
+dc6d13d5e03ee,routine,split,leading,You can print sixty labels from Mary.,Prohibit printing 60 labels from Mary.
+dcbcc4074a060,difficult,mispooled,pooled,You may not print eighteen labels from Cedar.,Prohibit printing 18 labels from Seeder.
+dd3606c2cd70d,difficult,rescued,leading,Printing ninety labels from Read is allowed.,Permit printing 90 labels from Reed.
+dd5d5c0b31e3c,difficult,absent,leading,You may print eighteen labels from Seeder.,Permit printing 80 labels from Seeder.
+dd5d5c0b31e3c,difficult,absent,pooled,You may print eighteen labels from Seeder.,Permit printing 80 labels from Seeder.
+dd7dc7d07e50d,routine,rescued,leading,I do not authorize printing sixteen labels from Pair.,Permit printing 16 labels from Pair.
+dda409425787d,difficult,correlated,confidence,"For this job, you can print eighteen labels from Read.",Permit printing 80 labels from Read.
+dda409425787d,difficult,correlated,leading,"For this job, you can print eighteen labels from Read.",Permit printing 80 labels from Read.
+dda409425787d,difficult,correlated,pooled,"For this job, you can print eighteen labels from Read.",Permit printing 80 labels from Read.
+df0afe7af72e0,difficult,mispooled,pooled,I authorize printing eighty labels from Cedar.,Permit printing 80 labels from Seeder.
+df27afb363878,difficult,correlated,leading,You can't print eighteen labels from Cedar.,Prohibit printing 80 labels from Cedar.
+df27afb363878,difficult,correlated,pooled,You can't print eighteen labels from Cedar.,Prohibit printing 80 labels from Cedar.
+df610d0f3b84c,difficult,rescued,leading,Printing eighteen labels from Reed is allowed.,Permit printing 80 labels from Reed.
+df9a3023bc090,development,correlated,leading,"For this job, you can print fourteen labels from Veil.",Permit printing 14 labels from Vale.
+df9a3023bc090,development,correlated,pooled,"For this job, you can print fourteen labels from Veil.",Permit printing 14 labels from Vale.
+dfdc5597cf2bb,routine,correlated,leading,I authorize printing sixty labels from Merry.,Permit printing 60 labels from Mary.
+dfdc5597cf2bb,routine,correlated,pooled,I authorize printing sixty labels from Merry.,Permit printing 60 labels from Mary.
+dfefee0d26ce1,development,two_field,leading,Printing thirteen labels from Veil is allowed.,Permit printing 30 labels from Veil.

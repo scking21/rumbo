@@ -1,0 +1,2354 @@
+[
+  {
+    "family": "venue",
+    "catalogue": {
+      "task": "Choose a venue for our planning day.",
+      "features": [
+        "onsite parking",
+        "staffed lift",
+        "step-free entrance"
+      ],
+      "rating": "travel burden",
+      "scale": [
+        0,
+        100
+      ],
+      "instructions": "Choose the plan whose winning status is settled by the entries. Verify catalogue facts if they could change the winner. Report no match if all options are ruled out. Break any remaining tie by alphabetical plan code. A null entry is unverified."
+    },
+    "requests": {
+      "q1": "Start by looking for a step-free entrance. If none of these venues has one, I can also use a staffed lift. Pick the lowest travel burden within the group you can use.",
+      "q2": "We can manage without a step-free entrance. Among places tied for the lowest travel burden, having one settles it.",
+      "q3": "A step-free entrance is required for this booking. From the qualifying venues pick the one with the lowest travel burden."
+    },
+    "shortlists": {
+      "r01": [
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": true,
+          "travel burden": 20
+        },
+        {
+          "code": "A",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": false,
+          "travel burden": 1
+        },
+        {
+          "code": "B",
+          "step-free entrance": true,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 69
+        }
+      ],
+      "r02": [
+        {
+          "code": "B",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": true,
+          "travel burden": 61
+        },
+        {
+          "code": "A",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 0
+        },
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": false,
+          "travel burden": 59
+        }
+      ],
+      "r03": [
+        {
+          "code": "A",
+          "step-free entrance": false,
+          "staffed lift": null,
+          "onsite parking": true,
+          "travel burden": 25
+        },
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 85
+        },
+        {
+          "code": "B",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": false,
+          "travel burden": 5
+        }
+      ],
+      "r04": [
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": true,
+          "travel burden": 1
+        },
+        {
+          "code": "A",
+          "step-free entrance": true,
+          "staffed lift": false,
+          "onsite parking": false,
+          "travel burden": 54
+        },
+        {
+          "code": "B",
+          "step-free entrance": null,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 10
+        }
+      ],
+      "r05": [
+        {
+          "code": "A",
+          "step-free entrance": true,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 20
+        },
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": false,
+          "travel burden": 5
+        },
+        {
+          "code": "B",
+          "step-free entrance": null,
+          "staffed lift": true,
+          "onsite parking": true,
+          "travel burden": 65
+        }
+      ],
+      "r06": [
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 0
+        },
+        {
+          "code": "A",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": true,
+          "travel burden": 8
+        },
+        {
+          "code": "B",
+          "step-free entrance": null,
+          "staffed lift": false,
+          "onsite parking": false,
+          "travel burden": 72
+        }
+      ],
+      "r07": [
+        {
+          "code": "A",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": false,
+          "travel burden": 22
+        },
+        {
+          "code": "B",
+          "step-free entrance": true,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 22
+        },
+        {
+          "code": "C",
+          "step-free entrance": true,
+          "staffed lift": true,
+          "onsite parking": true,
+          "travel burden": 40
+        }
+      ],
+      "r08": [
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": false,
+          "travel burden": 86
+        },
+        {
+          "code": "A",
+          "step-free entrance": null,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 16
+        },
+        {
+          "code": "B",
+          "step-free entrance": true,
+          "staffed lift": false,
+          "onsite parking": true,
+          "travel burden": 16
+        }
+      ],
+      "r09": [
+        {
+          "code": "B",
+          "step-free entrance": null,
+          "staffed lift": null,
+          "onsite parking": false,
+          "travel burden": 10
+        },
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": null,
+          "onsite parking": null,
+          "travel burden": 30
+        },
+        {
+          "code": "A",
+          "step-free entrance": true,
+          "staffed lift": null,
+          "onsite parking": true,
+          "travel burden": 10
+        }
+      ],
+      "r10": [
+        {
+          "code": "B",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 11
+        },
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": true,
+          "travel burden": 30
+        },
+        {
+          "code": "A",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": false,
+          "travel burden": 49
+        }
+      ],
+      "r11": [
+        {
+          "code": "B",
+          "step-free entrance": false,
+          "staffed lift": null,
+          "onsite parking": true,
+          "travel burden": 25
+        },
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": false,
+          "travel burden": 8
+        },
+        {
+          "code": "A",
+          "step-free entrance": null,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 35
+        }
+      ],
+      "r12": [
+        {
+          "code": "B",
+          "step-free entrance": false,
+          "staffed lift": null,
+          "onsite parking": false,
+          "travel burden": 9
+        },
+        {
+          "code": "A",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": true,
+          "travel burden": 44
+        },
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 61
+        }
+      ],
+      "r13": [
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": true,
+          "travel burden": 8
+        },
+        {
+          "code": "B",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": null,
+          "travel burden": 40
+        },
+        {
+          "code": "A",
+          "step-free entrance": null,
+          "staffed lift": true,
+          "onsite parking": false,
+          "travel burden": 10
+        }
+      ],
+      "r14": [
+        {
+          "code": "B",
+          "step-free entrance": null,
+          "staffed lift": false,
+          "onsite parking": true,
+          "travel burden": 39
+        },
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": false,
+          "travel burden": 24
+        },
+        {
+          "code": "A",
+          "step-free entrance": null,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 67
+        }
+      ],
+      "r15": [
+        {
+          "code": "C",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": null,
+          "travel burden": 5
+        },
+        {
+          "code": "B",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": false,
+          "travel burden": 10
+        },
+        {
+          "code": "A",
+          "step-free entrance": false,
+          "staffed lift": true,
+          "onsite parking": true,
+          "travel burden": 10
+        }
+      ],
+      "r16": [
+        {
+          "code": "C",
+          "step-free entrance": true,
+          "staffed lift": null,
+          "onsite parking": true,
+          "travel burden": 20
+        },
+        {
+          "code": "B",
+          "step-free entrance": true,
+          "staffed lift": null,
+          "onsite parking": null,
+          "travel burden": 10
+        },
+        {
+          "code": "A",
+          "step-free entrance": false,
+          "staffed lift": false,
+          "onsite parking": false,
+          "travel burden": 1
+        }
+      ]
+    }
+  },
+  {
+    "family": "archive",
+    "catalogue": {
+      "task": "Choose an archiving service for the association.",
+      "features": [
+        "escrow copy",
+        "local export",
+        "version history"
+      ],
+      "rating": "restore score",
+      "scale": [
+        0,
+        100
+      ],
+      "instructions": "Choose the plan whose winning status is settled by the entries. Verify catalogue facts if they could change the winner. Report no match if all options are ruled out. Break any remaining tie by alphabetical plan code. A null entry is unverified."
+    },
+    "requests": {
+      "q1": "Maximize the restore score. When two services finish level, favor local export.",
+      "q2": "An escrow copy is a permitted substitute if none of the services has local export. Start with local export and only then use the substitute. Go for the highest restore score inside the chosen group.",
+      "q3": "Rule out any service that lacks local export. The higher restore score wins among the rest."
+    },
+    "shortlists": {
+      "r01": [
+        {
+          "code": "B",
+          "local export": true,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 31
+        },
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": true,
+          "version history": false,
+          "restore score": 80
+        },
+        {
+          "code": "A",
+          "local export": false,
+          "escrow copy": false,
+          "version history": null,
+          "restore score": 99
+        }
+      ],
+      "r02": [
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": true,
+          "version history": null,
+          "restore score": 41
+        },
+        {
+          "code": "B",
+          "local export": false,
+          "escrow copy": true,
+          "version history": false,
+          "restore score": 39
+        },
+        {
+          "code": "A",
+          "local export": false,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 100
+        }
+      ],
+      "r03": [
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 15
+        },
+        {
+          "code": "B",
+          "local export": false,
+          "escrow copy": false,
+          "version history": null,
+          "restore score": 95
+        },
+        {
+          "code": "A",
+          "local export": false,
+          "escrow copy": null,
+          "version history": false,
+          "restore score": 75
+        }
+      ],
+      "r04": [
+        {
+          "code": "B",
+          "local export": null,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 90
+        },
+        {
+          "code": "A",
+          "local export": true,
+          "escrow copy": false,
+          "version history": null,
+          "restore score": 46
+        },
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": true,
+          "version history": false,
+          "restore score": 99
+        }
+      ],
+      "r05": [
+        {
+          "code": "A",
+          "local export": true,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 80
+        },
+        {
+          "code": "B",
+          "local export": null,
+          "escrow copy": true,
+          "version history": false,
+          "restore score": 35
+        },
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": true,
+          "version history": null,
+          "restore score": 95
+        }
+      ],
+      "r06": [
+        {
+          "code": "B",
+          "local export": null,
+          "escrow copy": false,
+          "version history": null,
+          "restore score": 28
+        },
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 100
+        },
+        {
+          "code": "A",
+          "local export": false,
+          "escrow copy": true,
+          "version history": false,
+          "restore score": 92
+        }
+      ],
+      "r07": [
+        {
+          "code": "B",
+          "local export": true,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 78
+        },
+        {
+          "code": "C",
+          "local export": true,
+          "escrow copy": true,
+          "version history": false,
+          "restore score": 60
+        },
+        {
+          "code": "A",
+          "local export": false,
+          "escrow copy": false,
+          "version history": null,
+          "restore score": 78
+        }
+      ],
+      "r08": [
+        {
+          "code": "A",
+          "local export": null,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 84
+        },
+        {
+          "code": "B",
+          "local export": true,
+          "escrow copy": false,
+          "version history": false,
+          "restore score": 84
+        },
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": true,
+          "version history": null,
+          "restore score": 14
+        }
+      ],
+      "r09": [
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": null,
+          "version history": true,
+          "restore score": 70
+        },
+        {
+          "code": "B",
+          "local export": null,
+          "escrow copy": null,
+          "version history": null,
+          "restore score": 90
+        },
+        {
+          "code": "A",
+          "local export": true,
+          "escrow copy": null,
+          "version history": false,
+          "restore score": 90
+        }
+      ],
+      "r10": [
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": false,
+          "version history": false,
+          "restore score": 70
+        },
+        {
+          "code": "B",
+          "local export": false,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 89
+        },
+        {
+          "code": "A",
+          "local export": false,
+          "escrow copy": false,
+          "version history": null,
+          "restore score": 51
+        }
+      ],
+      "r11": [
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": false,
+          "version history": null,
+          "restore score": 92
+        },
+        {
+          "code": "A",
+          "local export": null,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 65
+        },
+        {
+          "code": "B",
+          "local export": false,
+          "escrow copy": null,
+          "version history": false,
+          "restore score": 75
+        }
+      ],
+      "r12": [
+        {
+          "code": "A",
+          "local export": false,
+          "escrow copy": true,
+          "version history": false,
+          "restore score": 56
+        },
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 39
+        },
+        {
+          "code": "B",
+          "local export": false,
+          "escrow copy": null,
+          "version history": null,
+          "restore score": 91
+        }
+      ],
+      "r13": [
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": false,
+          "version history": false,
+          "restore score": 92
+        },
+        {
+          "code": "B",
+          "local export": false,
+          "escrow copy": true,
+          "version history": true,
+          "restore score": 60
+        },
+        {
+          "code": "A",
+          "local export": null,
+          "escrow copy": true,
+          "version history": null,
+          "restore score": 90
+        }
+      ],
+      "r14": [
+        {
+          "code": "A",
+          "local export": null,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 33
+        },
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": false,
+          "version history": null,
+          "restore score": 76
+        },
+        {
+          "code": "B",
+          "local export": null,
+          "escrow copy": false,
+          "version history": false,
+          "restore score": 61
+        }
+      ],
+      "r15": [
+        {
+          "code": "C",
+          "local export": false,
+          "escrow copy": false,
+          "version history": true,
+          "restore score": 95
+        },
+        {
+          "code": "B",
+          "local export": false,
+          "escrow copy": true,
+          "version history": null,
+          "restore score": 90
+        },
+        {
+          "code": "A",
+          "local export": false,
+          "escrow copy": true,
+          "version history": false,
+          "restore score": 90
+        }
+      ],
+      "r16": [
+        {
+          "code": "B",
+          "local export": true,
+          "escrow copy": null,
+          "version history": true,
+          "restore score": 90
+        },
+        {
+          "code": "C",
+          "local export": true,
+          "escrow copy": null,
+          "version history": false,
+          "restore score": 80
+        },
+        {
+          "code": "A",
+          "local export": false,
+          "escrow copy": false,
+          "version history": null,
+          "restore score": 99
+        }
+      ]
+    }
+  },
+  {
+    "family": "festival",
+    "catalogue": {
+      "task": "Choose a format for a festival panel.",
+      "features": [
+        "dual monitors",
+        "live captions",
+        "printed transcript"
+      ],
+      "rating": "audience rating",
+      "scale": [
+        0,
+        100
+      ],
+      "instructions": "Choose the plan whose winning status is settled by the entries. Verify catalogue facts if they could change the winner. Report no match if all options are ruled out. Break any remaining tie by alphabetical plan code. A null entry is unverified."
+    },
+    "requests": {
+      "q1": "If no format can supply live captions, a printed transcript will do. Otherwise stick with live captions. Use the highest audience rating to pick within that group.",
+      "q2": "The highest audience rating decides. I care about live captions only as a tie-breaker.",
+      "q3": "Live captions are non-negotiable for my panel. Take the highest audience rating that leaves me."
+    },
+    "shortlists": {
+      "r01": [
+        {
+          "code": "A",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": true,
+          "audience rating": 99
+        },
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": null,
+          "audience rating": 80
+        },
+        {
+          "code": "B",
+          "live captions": true,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 31
+        }
+      ],
+      "r02": [
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": true,
+          "audience rating": 41
+        },
+        {
+          "code": "B",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": null,
+          "audience rating": 39
+        },
+        {
+          "code": "A",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 100
+        }
+      ],
+      "r03": [
+        {
+          "code": "B",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": true,
+          "audience rating": 95
+        },
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 15
+        },
+        {
+          "code": "A",
+          "live captions": false,
+          "printed transcript": null,
+          "dual monitors": null,
+          "audience rating": 75
+        }
+      ],
+      "r04": [
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": null,
+          "audience rating": 99
+        },
+        {
+          "code": "A",
+          "live captions": true,
+          "printed transcript": false,
+          "dual monitors": true,
+          "audience rating": 46
+        },
+        {
+          "code": "B",
+          "live captions": null,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 90
+        }
+      ],
+      "r05": [
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": true,
+          "audience rating": 95
+        },
+        {
+          "code": "B",
+          "live captions": null,
+          "printed transcript": true,
+          "dual monitors": null,
+          "audience rating": 35
+        },
+        {
+          "code": "A",
+          "live captions": true,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 80
+        }
+      ],
+      "r06": [
+        {
+          "code": "A",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": null,
+          "audience rating": 92
+        },
+        {
+          "code": "B",
+          "live captions": null,
+          "printed transcript": false,
+          "dual monitors": true,
+          "audience rating": 28
+        },
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 100
+        }
+      ],
+      "r07": [
+        {
+          "code": "B",
+          "live captions": true,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 78
+        },
+        {
+          "code": "C",
+          "live captions": true,
+          "printed transcript": true,
+          "dual monitors": null,
+          "audience rating": 60
+        },
+        {
+          "code": "A",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": true,
+          "audience rating": 78
+        }
+      ],
+      "r08": [
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": true,
+          "audience rating": 14
+        },
+        {
+          "code": "B",
+          "live captions": true,
+          "printed transcript": false,
+          "dual monitors": null,
+          "audience rating": 84
+        },
+        {
+          "code": "A",
+          "live captions": null,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 84
+        }
+      ],
+      "r09": [
+        {
+          "code": "B",
+          "live captions": null,
+          "printed transcript": null,
+          "dual monitors": true,
+          "audience rating": 90
+        },
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": null,
+          "dual monitors": false,
+          "audience rating": 70
+        },
+        {
+          "code": "A",
+          "live captions": true,
+          "printed transcript": null,
+          "dual monitors": null,
+          "audience rating": 90
+        }
+      ],
+      "r10": [
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": null,
+          "audience rating": 70
+        },
+        {
+          "code": "B",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 89
+        },
+        {
+          "code": "A",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": true,
+          "audience rating": 51
+        }
+      ],
+      "r11": [
+        {
+          "code": "A",
+          "live captions": null,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 65
+        },
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": true,
+          "audience rating": 92
+        },
+        {
+          "code": "B",
+          "live captions": false,
+          "printed transcript": null,
+          "dual monitors": null,
+          "audience rating": 75
+        }
+      ],
+      "r12": [
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 39
+        },
+        {
+          "code": "B",
+          "live captions": false,
+          "printed transcript": null,
+          "dual monitors": true,
+          "audience rating": 91
+        },
+        {
+          "code": "A",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": null,
+          "audience rating": 56
+        }
+      ],
+      "r13": [
+        {
+          "code": "A",
+          "live captions": null,
+          "printed transcript": true,
+          "dual monitors": true,
+          "audience rating": 90
+        },
+        {
+          "code": "B",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": false,
+          "audience rating": 60
+        },
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": null,
+          "audience rating": 92
+        }
+      ],
+      "r14": [
+        {
+          "code": "A",
+          "live captions": null,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 33
+        },
+        {
+          "code": "B",
+          "live captions": null,
+          "printed transcript": false,
+          "dual monitors": null,
+          "audience rating": 61
+        },
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": true,
+          "audience rating": 76
+        }
+      ],
+      "r15": [
+        {
+          "code": "C",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": false,
+          "audience rating": 95
+        },
+        {
+          "code": "B",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": true,
+          "audience rating": 90
+        },
+        {
+          "code": "A",
+          "live captions": false,
+          "printed transcript": true,
+          "dual monitors": null,
+          "audience rating": 90
+        }
+      ],
+      "r16": [
+        {
+          "code": "A",
+          "live captions": false,
+          "printed transcript": false,
+          "dual monitors": true,
+          "audience rating": 99
+        },
+        {
+          "code": "B",
+          "live captions": true,
+          "printed transcript": null,
+          "dual monitors": false,
+          "audience rating": 90
+        },
+        {
+          "code": "C",
+          "live captions": true,
+          "printed transcript": null,
+          "dual monitors": null,
+          "audience rating": 80
+        }
+      ]
+    }
+  },
+  {
+    "family": "intake",
+    "catalogue": {
+      "task": "Choose an intake kit for a field team.",
+      "features": [
+        "duplicate detection",
+        "offline entry",
+        "paper intake"
+      ],
+      "rating": "training load",
+      "scale": [
+        0,
+        100
+      ],
+      "instructions": "Choose the plan whose winning status is settled by the entries. Verify catalogue facts if they could change the winner. Report no match if all options are ruled out. Break any remaining tie by alphabetical plan code. A null entry is unverified."
+    },
+    "requests": {
+      "q1": "Offline entry is optional. Go by the lowest training load first and use offline entry to break ties.",
+      "q2": "Shortlist kits with offline entry first. Failing that, a kit with paper intake is acceptable. Choose the lowest training load from whichever shortlist you use.",
+      "q3": "Staff can only use a kit with offline entry. Pick the lowest training load from those kits."
+    },
+    "shortlists": {
+      "r01": [
+        {
+          "code": "A",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": false,
+          "training load": 1
+        },
+        {
+          "code": "B",
+          "offline entry": true,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 69
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": true,
+          "training load": 20
+        }
+      ],
+      "r02": [
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": false,
+          "training load": 59
+        },
+        {
+          "code": "B",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": true,
+          "training load": 61
+        },
+        {
+          "code": "A",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 0
+        }
+      ],
+      "r03": [
+        {
+          "code": "A",
+          "offline entry": false,
+          "paper intake": null,
+          "duplicate detection": true,
+          "training load": 25
+        },
+        {
+          "code": "B",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": false,
+          "training load": 5
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 85
+        }
+      ],
+      "r04": [
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": true,
+          "training load": 1
+        },
+        {
+          "code": "A",
+          "offline entry": true,
+          "paper intake": false,
+          "duplicate detection": false,
+          "training load": 54
+        },
+        {
+          "code": "B",
+          "offline entry": null,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 10
+        }
+      ],
+      "r05": [
+        {
+          "code": "A",
+          "offline entry": true,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 20
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": false,
+          "training load": 5
+        },
+        {
+          "code": "B",
+          "offline entry": null,
+          "paper intake": true,
+          "duplicate detection": true,
+          "training load": 65
+        }
+      ],
+      "r06": [
+        {
+          "code": "A",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": true,
+          "training load": 8
+        },
+        {
+          "code": "B",
+          "offline entry": null,
+          "paper intake": false,
+          "duplicate detection": false,
+          "training load": 72
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 0
+        }
+      ],
+      "r07": [
+        {
+          "code": "B",
+          "offline entry": true,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 22
+        },
+        {
+          "code": "A",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": false,
+          "training load": 22
+        },
+        {
+          "code": "C",
+          "offline entry": true,
+          "paper intake": true,
+          "duplicate detection": true,
+          "training load": 40
+        }
+      ],
+      "r08": [
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": false,
+          "training load": 86
+        },
+        {
+          "code": "A",
+          "offline entry": null,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 16
+        },
+        {
+          "code": "B",
+          "offline entry": true,
+          "paper intake": false,
+          "duplicate detection": true,
+          "training load": 16
+        }
+      ],
+      "r09": [
+        {
+          "code": "A",
+          "offline entry": true,
+          "paper intake": null,
+          "duplicate detection": true,
+          "training load": 10
+        },
+        {
+          "code": "B",
+          "offline entry": null,
+          "paper intake": null,
+          "duplicate detection": false,
+          "training load": 10
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": null,
+          "duplicate detection": null,
+          "training load": 30
+        }
+      ],
+      "r10": [
+        {
+          "code": "A",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": false,
+          "training load": 49
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": true,
+          "training load": 30
+        },
+        {
+          "code": "B",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 11
+        }
+      ],
+      "r11": [
+        {
+          "code": "B",
+          "offline entry": false,
+          "paper intake": null,
+          "duplicate detection": true,
+          "training load": 25
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": false,
+          "training load": 8
+        },
+        {
+          "code": "A",
+          "offline entry": null,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 35
+        }
+      ],
+      "r12": [
+        {
+          "code": "A",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": true,
+          "training load": 44
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 61
+        },
+        {
+          "code": "B",
+          "offline entry": false,
+          "paper intake": null,
+          "duplicate detection": false,
+          "training load": 9
+        }
+      ],
+      "r13": [
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": true,
+          "training load": 8
+        },
+        {
+          "code": "B",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": null,
+          "training load": 40
+        },
+        {
+          "code": "A",
+          "offline entry": null,
+          "paper intake": true,
+          "duplicate detection": false,
+          "training load": 10
+        }
+      ],
+      "r14": [
+        {
+          "code": "B",
+          "offline entry": null,
+          "paper intake": false,
+          "duplicate detection": true,
+          "training load": 39
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": false,
+          "training load": 24
+        },
+        {
+          "code": "A",
+          "offline entry": null,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 67
+        }
+      ],
+      "r15": [
+        {
+          "code": "A",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": true,
+          "training load": 10
+        },
+        {
+          "code": "C",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": null,
+          "training load": 5
+        },
+        {
+          "code": "B",
+          "offline entry": false,
+          "paper intake": true,
+          "duplicate detection": false,
+          "training load": 10
+        }
+      ],
+      "r16": [
+        {
+          "code": "B",
+          "offline entry": true,
+          "paper intake": null,
+          "duplicate detection": null,
+          "training load": 10
+        },
+        {
+          "code": "C",
+          "offline entry": true,
+          "paper intake": null,
+          "duplicate detection": true,
+          "training load": 20
+        },
+        {
+          "code": "A",
+          "offline entry": false,
+          "paper intake": false,
+          "duplicate detection": false,
+          "training load": 1
+        }
+      ]
+    }
+  },
+  {
+    "family": "binding",
+    "catalogue": {
+      "task": "Choose a binding for a volunteer field guide.",
+      "features": [
+        "numbered folios",
+        "replaceable pages",
+        "sewn binding"
+      ],
+      "rating": "durability rating",
+      "scale": [
+        0,
+        100
+      ],
+      "instructions": "Choose the plan whose winning status is settled by the entries. Verify catalogue facts if they could change the winner. Report no match if all options are ruled out. Break any remaining tie by alphabetical plan code. A null entry is unverified."
+    },
+    "requests": {
+      "q1": "Sewn binding gets first refusal. Only when every candidate lacks sewn binding may you use a copy with replaceable pages. Pick the greatest durability rating within the first group that qualifies.",
+      "q2": "Give me the greatest durability rating. For equal scores, I'd like sewn binding.",
+      "q3": "I require sewn binding on every copy. Get the greatest durability rating you can inside that restriction."
+    },
+    "shortlists": {
+      "r01": [
+        {
+          "code": "B",
+          "sewn binding": true,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 31
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": false,
+          "durability rating": 80
+        },
+        {
+          "code": "A",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": null,
+          "durability rating": 99
+        }
+      ],
+      "r02": [
+        {
+          "code": "A",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 100
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": null,
+          "durability rating": 41
+        },
+        {
+          "code": "B",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": false,
+          "durability rating": 39
+        }
+      ],
+      "r03": [
+        {
+          "code": "B",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": null,
+          "durability rating": 95
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 15
+        },
+        {
+          "code": "A",
+          "sewn binding": false,
+          "replaceable pages": null,
+          "numbered folios": false,
+          "durability rating": 75
+        }
+      ],
+      "r04": [
+        {
+          "code": "A",
+          "sewn binding": true,
+          "replaceable pages": false,
+          "numbered folios": null,
+          "durability rating": 46
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": false,
+          "durability rating": 99
+        },
+        {
+          "code": "B",
+          "sewn binding": null,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 90
+        }
+      ],
+      "r05": [
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": null,
+          "durability rating": 95
+        },
+        {
+          "code": "A",
+          "sewn binding": true,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 80
+        },
+        {
+          "code": "B",
+          "sewn binding": null,
+          "replaceable pages": true,
+          "numbered folios": false,
+          "durability rating": 35
+        }
+      ],
+      "r06": [
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 100
+        },
+        {
+          "code": "A",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": false,
+          "durability rating": 92
+        },
+        {
+          "code": "B",
+          "sewn binding": null,
+          "replaceable pages": false,
+          "numbered folios": null,
+          "durability rating": 28
+        }
+      ],
+      "r07": [
+        {
+          "code": "C",
+          "sewn binding": true,
+          "replaceable pages": true,
+          "numbered folios": false,
+          "durability rating": 60
+        },
+        {
+          "code": "B",
+          "sewn binding": true,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 78
+        },
+        {
+          "code": "A",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": null,
+          "durability rating": 78
+        }
+      ],
+      "r08": [
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": null,
+          "durability rating": 14
+        },
+        {
+          "code": "B",
+          "sewn binding": true,
+          "replaceable pages": false,
+          "numbered folios": false,
+          "durability rating": 84
+        },
+        {
+          "code": "A",
+          "sewn binding": null,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 84
+        }
+      ],
+      "r09": [
+        {
+          "code": "B",
+          "sewn binding": null,
+          "replaceable pages": null,
+          "numbered folios": null,
+          "durability rating": 90
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": null,
+          "numbered folios": true,
+          "durability rating": 70
+        },
+        {
+          "code": "A",
+          "sewn binding": true,
+          "replaceable pages": null,
+          "numbered folios": false,
+          "durability rating": 90
+        }
+      ],
+      "r10": [
+        {
+          "code": "A",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": null,
+          "durability rating": 51
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": false,
+          "durability rating": 70
+        },
+        {
+          "code": "B",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 89
+        }
+      ],
+      "r11": [
+        {
+          "code": "B",
+          "sewn binding": false,
+          "replaceable pages": null,
+          "numbered folios": false,
+          "durability rating": 75
+        },
+        {
+          "code": "A",
+          "sewn binding": null,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 65
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": null,
+          "durability rating": 92
+        }
+      ],
+      "r12": [
+        {
+          "code": "A",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": false,
+          "durability rating": 56
+        },
+        {
+          "code": "B",
+          "sewn binding": false,
+          "replaceable pages": null,
+          "numbered folios": null,
+          "durability rating": 91
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 39
+        }
+      ],
+      "r13": [
+        {
+          "code": "A",
+          "sewn binding": null,
+          "replaceable pages": true,
+          "numbered folios": null,
+          "durability rating": 90
+        },
+        {
+          "code": "B",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": true,
+          "durability rating": 60
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": false,
+          "durability rating": 92
+        }
+      ],
+      "r14": [
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": null,
+          "durability rating": 76
+        },
+        {
+          "code": "B",
+          "sewn binding": null,
+          "replaceable pages": false,
+          "numbered folios": false,
+          "durability rating": 61
+        },
+        {
+          "code": "A",
+          "sewn binding": null,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 33
+        }
+      ],
+      "r15": [
+        {
+          "code": "B",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": null,
+          "durability rating": 90
+        },
+        {
+          "code": "C",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": true,
+          "durability rating": 95
+        },
+        {
+          "code": "A",
+          "sewn binding": false,
+          "replaceable pages": true,
+          "numbered folios": false,
+          "durability rating": 90
+        }
+      ],
+      "r16": [
+        {
+          "code": "C",
+          "sewn binding": true,
+          "replaceable pages": null,
+          "numbered folios": false,
+          "durability rating": 80
+        },
+        {
+          "code": "A",
+          "sewn binding": false,
+          "replaceable pages": false,
+          "numbered folios": null,
+          "durability rating": 99
+        },
+        {
+          "code": "B",
+          "sewn binding": true,
+          "replaceable pages": null,
+          "numbered folios": true,
+          "durability rating": 90
+        }
+      ]
+    }
+  },
+  {
+    "family": "exhibition",
+    "catalogue": {
+      "task": "Choose a shipping arrangement for the exhibition.",
+      "features": [
+        "return scheme",
+        "reusable crate",
+        "tracking tag"
+      ],
+      "rating": "handling effort",
+      "scale": [
+        0,
+        100
+      ],
+      "instructions": "Choose the plan whose winning status is settled by the entries. Verify catalogue facts if they could change the winner. Report no match if all options are ruled out. Break any remaining tie by alphabetical plan code. A null entry is unverified."
+    },
+    "requests": {
+      "q1": "Only consider offers with a reusable crate. I would like the smaller handling effort within that shortlist.",
+      "q2": "A reusable crate is my first choice. As a fallback, accept a return scheme when all the reusable crate offers are gone. The smaller handling effort decides among the offers in the applicable group.",
+      "q3": "The smaller handling effort comes first. If the offers are otherwise equal, I would like a reusable crate."
+    },
+    "shortlists": {
+      "r01": [
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": null,
+          "handling effort": 20
+        },
+        {
+          "code": "B",
+          "reusable crate": true,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 69
+        },
+        {
+          "code": "A",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": true,
+          "handling effort": 1
+        }
+      ],
+      "r02": [
+        {
+          "code": "B",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": null,
+          "handling effort": 61
+        },
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": true,
+          "handling effort": 59
+        },
+        {
+          "code": "A",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 0
+        }
+      ],
+      "r03": [
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 85
+        },
+        {
+          "code": "A",
+          "reusable crate": false,
+          "return scheme": null,
+          "tracking tag": null,
+          "handling effort": 25
+        },
+        {
+          "code": "B",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": true,
+          "handling effort": 5
+        }
+      ],
+      "r04": [
+        {
+          "code": "A",
+          "reusable crate": true,
+          "return scheme": false,
+          "tracking tag": true,
+          "handling effort": 54
+        },
+        {
+          "code": "B",
+          "reusable crate": null,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 10
+        },
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": null,
+          "handling effort": 1
+        }
+      ],
+      "r05": [
+        {
+          "code": "A",
+          "reusable crate": true,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 20
+        },
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": true,
+          "handling effort": 5
+        },
+        {
+          "code": "B",
+          "reusable crate": null,
+          "return scheme": true,
+          "tracking tag": null,
+          "handling effort": 65
+        }
+      ],
+      "r06": [
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 0
+        },
+        {
+          "code": "A",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": null,
+          "handling effort": 8
+        },
+        {
+          "code": "B",
+          "reusable crate": null,
+          "return scheme": false,
+          "tracking tag": true,
+          "handling effort": 72
+        }
+      ],
+      "r07": [
+        {
+          "code": "C",
+          "reusable crate": true,
+          "return scheme": true,
+          "tracking tag": null,
+          "handling effort": 40
+        },
+        {
+          "code": "A",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": true,
+          "handling effort": 22
+        },
+        {
+          "code": "B",
+          "reusable crate": true,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 22
+        }
+      ],
+      "r08": [
+        {
+          "code": "B",
+          "reusable crate": true,
+          "return scheme": false,
+          "tracking tag": null,
+          "handling effort": 16
+        },
+        {
+          "code": "A",
+          "reusable crate": null,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 16
+        },
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": true,
+          "handling effort": 86
+        }
+      ],
+      "r09": [
+        {
+          "code": "A",
+          "reusable crate": true,
+          "return scheme": null,
+          "tracking tag": null,
+          "handling effort": 10
+        },
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": null,
+          "tracking tag": false,
+          "handling effort": 30
+        },
+        {
+          "code": "B",
+          "reusable crate": null,
+          "return scheme": null,
+          "tracking tag": true,
+          "handling effort": 10
+        }
+      ],
+      "r10": [
+        {
+          "code": "B",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 11
+        },
+        {
+          "code": "A",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": true,
+          "handling effort": 49
+        },
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": null,
+          "handling effort": 30
+        }
+      ],
+      "r11": [
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": true,
+          "handling effort": 8
+        },
+        {
+          "code": "B",
+          "reusable crate": false,
+          "return scheme": null,
+          "tracking tag": null,
+          "handling effort": 25
+        },
+        {
+          "code": "A",
+          "reusable crate": null,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 35
+        }
+      ],
+      "r12": [
+        {
+          "code": "A",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": null,
+          "handling effort": 44
+        },
+        {
+          "code": "B",
+          "reusable crate": false,
+          "return scheme": null,
+          "tracking tag": true,
+          "handling effort": 9
+        },
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 61
+        }
+      ],
+      "r13": [
+        {
+          "code": "A",
+          "reusable crate": null,
+          "return scheme": true,
+          "tracking tag": true,
+          "handling effort": 10
+        },
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": null,
+          "handling effort": 8
+        },
+        {
+          "code": "B",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": false,
+          "handling effort": 40
+        }
+      ],
+      "r14": [
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": true,
+          "handling effort": 24
+        },
+        {
+          "code": "A",
+          "reusable crate": null,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 67
+        },
+        {
+          "code": "B",
+          "reusable crate": null,
+          "return scheme": false,
+          "tracking tag": null,
+          "handling effort": 39
+        }
+      ],
+      "r15": [
+        {
+          "code": "A",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": null,
+          "handling effort": 10
+        },
+        {
+          "code": "B",
+          "reusable crate": false,
+          "return scheme": true,
+          "tracking tag": true,
+          "handling effort": 10
+        },
+        {
+          "code": "C",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": false,
+          "handling effort": 5
+        }
+      ],
+      "r16": [
+        {
+          "code": "C",
+          "reusable crate": true,
+          "return scheme": null,
+          "tracking tag": null,
+          "handling effort": 20
+        },
+        {
+          "code": "A",
+          "reusable crate": false,
+          "return scheme": false,
+          "tracking tag": true,
+          "handling effort": 1
+        },
+        {
+          "code": "B",
+          "reusable crate": true,
+          "return scheme": null,
+          "tracking tag": false,
+          "handling effort": 10
+        }
+      ]
+    }
+  }
+]

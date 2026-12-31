@@ -1,0 +1,72 @@
+{
+  "intents": {
+    "print": {
+      "q1": [
+        "exception",
+        "linen stock",
+        "cotton stock",
+        "high"
+      ],
+      "q2": [
+        "tie",
+        "linen stock",
+        null,
+        "high"
+      ],
+      "q3": [
+        "must",
+        "linen stock",
+        null,
+        "high"
+      ]
+    },
+    "coldroom": {
+      "q1": [
+        "tie",
+        "remote alarm",
+        null,
+        "low"
+      ],
+      "q2": [
+        "exception",
+        "remote alarm",
+        "local alarm",
+        "low"
+      ],
+      "q3": [
+        "must",
+        "remote alarm",
+        null,
+        "low"
+      ]
+    }
+  },
+  "decisions": {
+    "dominant": {
+      "must": "A",
+      "tie": "A",
+      "exception": "A"
+    },
+    "gap": {
+      "must": "A",
+      "tie": "B",
+      "exception": "A"
+    },
+    "unconfirmed": {
+      "must": "VERIFY",
+      "tie": "C",
+      "exception": "VERIFY"
+    },
+    "none": {
+      "must": "NO_MATCH",
+      "tie": "A",
+      "exception": "NO_MATCH"
+    }
+  },
+  "layout_reasons": {
+    "dominant": "A meets the primary and has the best score.",
+    "gap": "Primary A loses on score to substitute B. No substitute is authorized while A is present.",
+    "unconfirmed": "Only A might satisfy the primary, while C has the best score.",
+    "none": "No primary or substitute is present. A has the best score."
+  }
+}

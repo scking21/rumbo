@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "objective": {
+    "text": "Map legend proof",
+    "quote": "Map legend proof"
+  },
+  "items": [
+    {
+      "id": "V72J",
+      "status": "authorized",
+      "text": "The printer can receive one legend proof. The chosen language is Welsh. Both A4 and A5 proofs are ready.",
+      "quote": "Send the printer the Welsh A5 legend proof. Keep the English and A4 alternatives here for the next review.",
+      "scope": "Printer's legend proof"
+    }
+  ],
+  "checks": []
+}

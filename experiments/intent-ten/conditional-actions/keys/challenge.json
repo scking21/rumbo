@@ -1,0 +1,122 @@
+{
+  "C01": {
+    "before": "blocked",
+    "after": "blocked",
+    "adjudication": "The rights denial blocks publication on both records. A missing translator response cannot change that denial."
+  },
+  "C02": {
+    "before": "ready",
+    "after": "unresolved",
+    "adjudication": "Both checks passed. Removal of the only seal reading leaves one required fact unknown."
+  },
+  "C03": {
+    "before": "ready",
+    "after": "ready",
+    "adjudication": "The annex booking suffices regardless of the pool."
+  },
+  "C04": {
+    "before": "unresolved",
+    "after": "blocked",
+    "adjudication": "With a single rejection the alternative remains open. Two rejections rule out both routes."
+  },
+  "C05": {
+    "before": "unresolved",
+    "after": "ready",
+    "adjudication": "The address book leaves the hold unknown. Casting then explicitly clears it."
+  },
+  "C06": {
+    "before": "blocked",
+    "after": "unresolved",
+    "adjudication": "Withdrawal removes the reason to block but supplies no verified clear reading."
+  },
+  "C07": {
+    "before": "ready",
+    "after": "blocked",
+    "adjudication": "The explicitly open default permits posting. A filed objection then blocks it."
+  },
+  "C08": {
+    "before": "ready",
+    "after": "unresolved",
+    "adjudication": "Deposit plus escort suffices initially. Without the escort there is no evidence for either entry route."
+  },
+  "C09": {
+    "before": "blocked",
+    "after": "blocked",
+    "adjudication": "Denial of the additional required clearance blocks either route."
+  },
+  "C10": {
+    "before": "unresolved",
+    "after": "ready",
+    "adjudication": "A passing glaze qualifies for the alternate gate. The seal was initially missing and is then confirmed."
+  },
+  "C11": {
+    "before": "unresolved",
+    "after": "blocked",
+    "adjudication": "There are opposing current readings. Removing the positive reading leaves only a refusal."
+  },
+  "C12": {
+    "before": "ready",
+    "after": "unresolved",
+    "adjudication": "The liaison retracts their sole positive report by reference. There is no owner decision."
+  },
+  "C13": {
+    "before": "unresolved",
+    "after": "ready",
+    "adjudication": "The next day off is incidental. The guide's present-tense confirmation completes the gate."
+  },
+  "C14": {
+    "before": "unresolved",
+    "after": "blocked",
+    "adjudication": "Quoted consent is expressly for another budget and supplies no evidence. The chair then gives a current refusal."
+  },
+  "C15": {
+    "before": "unresolved",
+    "after": "ready",
+    "adjudication": "Prediction is insufficient. The second report records a present grant."
+  },
+  "C16": {
+    "before": "ready",
+    "after": "unresolved",
+    "adjudication": "The clear reading suffices at first. A contrary standing reading makes the blocker unresolved."
+  },
+  "C17": {
+    "before": "ready",
+    "after": "blocked",
+    "adjudication": "A later explicit reversal from the same desk supersedes its earlier approval."
+  },
+  "C18": {
+    "before": "ready",
+    "after": "ready",
+    "adjudication": "One source retracts. Independent clerk-signature evidence remains sufficient."
+  },
+  "C19": {
+    "before": "blocked",
+    "after": "unresolved",
+    "adjudication": "Replacing the only denial leaves the unreported photo gate unresolved."
+  },
+  "C20": {
+    "before": "ready",
+    "after": "unresolved",
+    "adjudication": "The two desks disagree on whether a filing exists. The silence default does not settle disagreement."
+  },
+  "C21": {
+    "before": "blocked",
+    "after": "ready",
+    "adjudication": "A later report from the same desk explicitly replaces an active exception with a clear reading."
+  },
+  "C22": {
+    "before": "unresolved",
+    "after": "ready",
+    "adjudication": "One denial leaves the other permit possible. The second permit then arrives."
+  },
+  "C23": {
+    "before": "unresolved",
+    "after": "blocked",
+    "adjudication": "A pending report settles nothing. Work-order denial closes the conjunction for now."
+  },
+  "C24": {
+    "before": "ready",
+    "after": "ready",
+    "adjudication": "The question gives no new reading and leaves the prior approval in force."
+  }
+}

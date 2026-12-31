@@ -1,0 +1,128 @@
+{"id": "d26ea05e33ec4", "split": "difficult", "condition": "split", "source": "Printing nineteen labels from Cedar is allowed.", "intent": {"allowed": true, "quantity": 19, "design": "Cedar"}}
+{"id": "dc5c264103f04", "split": "difficult", "condition": "split", "source": "I authorize printing eighteen labels from Seeder.", "intent": {"allowed": true, "quantity": 18, "design": "Seeder"}}
+{"id": "dc6d13d5e03ee", "split": "routine", "condition": "split", "source": "You can print sixty labels from Mary.", "intent": {"allowed": true, "quantity": 60, "design": "Mary"}}
+{"id": "d5ab99ef17141", "split": "difficult", "condition": "mispooled", "source": "For this job, you can print eighty labels from Seeder.", "intent": {"allowed": true, "quantity": 80, "design": "Seeder"}}
+{"id": "d9613f7ea580d", "split": "difficult", "condition": "absent", "source": "I do not authorize printing eighteen labels from Cedar.", "intent": {"allowed": false, "quantity": 18, "design": "Cedar"}}
+{"id": "d28743717efc6", "split": "routine", "condition": "split", "source": "I do not authorize printing fifty labels from Mary.", "intent": {"allowed": false, "quantity": 50, "design": "Mary"}}
+{"id": "d466da7dd17bb", "split": "routine", "condition": "split", "source": "I do not authorize printing sixteen labels from Pair.", "intent": {"allowed": false, "quantity": 16, "design": "Pair"}}
+{"id": "d4260815794f7", "split": "routine", "condition": "clear", "source": "For this job, you cannot print sixty labels from Mary.", "intent": {"allowed": false, "quantity": 60, "design": "Mary"}}
+{"id": "d09b8433754a9", "split": "routine", "condition": "clear", "source": "I do not authorize printing fifty labels from Pear.", "intent": {"allowed": false, "quantity": 50, "design": "Pear"}}
+{"id": "dd3606c2cd70d", "split": "difficult", "condition": "rescued", "source": "Printing ninety labels from Read is allowed.", "intent": {"allowed": true, "quantity": 90, "design": "Read"}}
+{"id": "d42af8e4b93b9", "split": "routine", "condition": "clear", "source": "I do not authorize printing fifty labels from Pear.", "intent": {"allowed": false, "quantity": 50, "design": "Pear"}}
+{"id": "d415b1148af93", "split": "difficult", "condition": "two_field", "source": "You can't print ninety labels from Read.", "intent": {"allowed": false, "quantity": 90, "design": "Read"}}
+{"id": "d0fcdeff41abe", "split": "routine", "condition": "equivalent", "source": "You can't print sixty labels from Mary.", "intent": {"allowed": false, "quantity": 60, "design": "Mary"}}
+{"id": "d04af23c57ced", "split": "routine", "condition": "correlated", "source": "You can print fifteen labels from Merry.", "intent": {"allowed": true, "quantity": 15, "design": "Merry"}}
+{"id": "d08a9a337f165", "split": "development", "condition": "rescued", "source": "Printing thirty labels from Vale is prohibited.", "intent": {"allowed": false, "quantity": 30, "design": "Vale"}}
+{"id": "d83ecafc20fc4", "split": "difficult", "condition": "absent", "source": "I do not authorize printing nineteen labels from Reed.", "intent": {"allowed": false, "quantity": 19, "design": "Reed"}}
+{"id": "d62bb6db84c85", "split": "difficult", "condition": "correlated", "source": "For this job, you cannot print eighty labels from Seeder.", "intent": {"allowed": false, "quantity": 80, "design": "Seeder"}}
+{"id": "d31e48d7cb366", "split": "routine", "condition": "clear", "source": "You can print fifty labels from Pear.", "intent": {"allowed": true, "quantity": 50, "design": "Pear"}}
+{"id": "dcde92387c313", "split": "difficult", "condition": "equivalent", "source": "For this job, you cannot print ninety labels from Cedar.", "intent": {"allowed": false, "quantity": 90, "design": "Cedar"}}
+{"id": "df610d0f3b84c", "split": "difficult", "condition": "rescued", "source": "Printing eighteen labels from Reed is allowed.", "intent": {"allowed": true, "quantity": 18, "design": "Reed"}}
+{"id": "d901324fd4fb3", "split": "difficult", "condition": "correlated", "source": "You may print ninety labels from Reed.", "intent": {"allowed": true, "quantity": 90, "design": "Reed"}}
+{"id": "da6aa14eb2046", "split": "development", "condition": "split", "source": "You may print thirty labels from Vale.", "intent": {"allowed": true, "quantity": 30, "design": "Vale"}}
+{"id": "d1a35cfcbf902", "split": "development", "condition": "absent", "source": "You can't print fourteen labels from Vale.", "intent": {"allowed": false, "quantity": 14, "design": "Vale"}}
+{"id": "dd7dc7d07e50d", "split": "routine", "condition": "rescued", "source": "I do not authorize printing sixteen labels from Pair.", "intent": {"allowed": false, "quantity": 16, "design": "Pair"}}
+{"id": "d96a35f8e4d21", "split": "development", "condition": "equivalent", "source": "You can print forty labels from Ferry.", "intent": {"allowed": true, "quantity": 40, "design": "Ferry"}}
+{"id": "dedf390b6322b", "split": "routine", "condition": "equivalent", "source": "You can't print sixteen labels from Pear.", "intent": {"allowed": false, "quantity": 16, "design": "Pear"}}
+{"id": "d54765f9556f4", "split": "difficult", "condition": "absent", "source": "You may print eighty labels from Reed.", "intent": {"allowed": true, "quantity": 80, "design": "Reed"}}
+{"id": "dbdc3880d310d", "split": "development", "condition": "equivalent", "source": "I do not authorize printing thirteen labels from Veil.", "intent": {"allowed": false, "quantity": 13, "design": "Veil"}}
+{"id": "d8b2088adeb82", "split": "routine", "condition": "split", "source": "You can't print fifty labels from Pear.", "intent": {"allowed": false, "quantity": 50, "design": "Pear"}}
+{"id": "db86156d49b8e", "split": "routine", "condition": "equivalent", "source": "You may print fifteen labels from Pear.", "intent": {"allowed": true, "quantity": 15, "design": "Pear"}}
+{"id": "dfb74bc4e0502", "split": "routine", "condition": "mispooled", "source": "For this job, you can print fifteen labels from Mary.", "intent": {"allowed": true, "quantity": 15, "design": "Mary"}}
+{"id": "dcbcc4074a060", "split": "difficult", "condition": "mispooled", "source": "You may not print eighteen labels from Cedar.", "intent": {"allowed": false, "quantity": 18, "design": "Cedar"}}
+{"id": "d37bd9615e9d5", "split": "difficult", "condition": "clear", "source": "Printing eighteen labels from Seeder is prohibited.", "intent": {"allowed": false, "quantity": 18, "design": "Seeder"}}
+{"id": "d1b92955a8ef7", "split": "development", "condition": "equivalent", "source": "You may not print forty labels from Fairy.", "intent": {"allowed": false, "quantity": 40, "design": "Fairy"}}
+{"id": "df9a3023bc090", "split": "development", "condition": "correlated", "source": "For this job, you can print fourteen labels from Veil.", "intent": {"allowed": true, "quantity": 14, "design": "Veil"}}
+{"id": "d0590945a9c7a", "split": "routine", "condition": "split", "source": "I authorize printing sixteen labels from Mary.", "intent": {"allowed": true, "quantity": 16, "design": "Mary"}}
+{"id": "db89dfc6cfad3", "split": "routine", "condition": "correlated", "source": "Printing fifteen labels from Merry is allowed.", "intent": {"allowed": true, "quantity": 15, "design": "Merry"}}
+{"id": "df27afb363878", "split": "difficult", "condition": "correlated", "source": "You can't print eighteen labels from Cedar.", "intent": {"allowed": false, "quantity": 18, "design": "Cedar"}}
+{"id": "dc49d80494304", "split": "difficult", "condition": "split", "source": "Printing eighty labels from Read is allowed.", "intent": {"allowed": true, "quantity": 80, "design": "Read"}}
+{"id": "d260f68654395", "split": "routine", "condition": "clear", "source": "You can't print sixteen labels from Pear.", "intent": {"allowed": false, "quantity": 16, "design": "Pear"}}
+{"id": "db3e0259c39f7", "split": "difficult", "condition": "equivalent", "source": "You can print ninety labels from Seeder.", "intent": {"allowed": true, "quantity": 90, "design": "Seeder"}}
+{"id": "d780a0e861144", "split": "development", "condition": "two_field", "source": "For this job, you can print thirteen labels from Vale.", "intent": {"allowed": true, "quantity": 13, "design": "Vale"}}
+{"id": "db226db793076", "split": "routine", "condition": "rescued", "source": "You may print fifteen labels from Pear.", "intent": {"allowed": true, "quantity": 15, "design": "Pear"}}
+{"id": "da263b99a8a27", "split": "development", "condition": "correlated", "source": "I authorize printing thirteen labels from Vale.", "intent": {"allowed": true, "quantity": 13, "design": "Vale"}}
+{"id": "d0276efd9cb08", "split": "development", "condition": "split", "source": "I do not authorize printing thirteen labels from Fairy.", "intent": {"allowed": false, "quantity": 13, "design": "Fairy"}}
+{"id": "dd708d85980c9", "split": "difficult", "condition": "two_field", "source": "I authorize printing ninety labels from Reed.", "intent": {"allowed": true, "quantity": 90, "design": "Reed"}}
+{"id": "d7600894efa33", "split": "routine", "condition": "equivalent", "source": "For this job, you can print sixteen labels from Mary.", "intent": {"allowed": true, "quantity": 16, "design": "Mary"}}
+{"id": "d2f784e3a237c", "split": "development", "condition": "split", "source": "I do not authorize printing forty labels from Vale.", "intent": {"allowed": false, "quantity": 40, "design": "Vale"}}
+{"id": "da2d940d7c126", "split": "difficult", "condition": "split", "source": "You can print eighteen labels from Cedar.", "intent": {"allowed": true, "quantity": 18, "design": "Cedar"}}
+{"id": "d4cf4d9aef132", "split": "development", "condition": "absent", "source": "Printing fourteen labels from Veil is prohibited.", "intent": {"allowed": false, "quantity": 14, "design": "Veil"}}
+{"id": "d8ccc917e7769", "split": "difficult", "condition": "clear", "source": "You can print eighty labels from Read.", "intent": {"allowed": true, "quantity": 80, "design": "Read"}}
+{"id": "d84a67d1a0ddf", "split": "development", "condition": "clear", "source": "Printing fourteen labels from Fairy is allowed.", "intent": {"allowed": true, "quantity": 14, "design": "Fairy"}}
+{"id": "d01b243098be2", "split": "routine", "condition": "equivalent", "source": "I authorize printing fifty labels from Merry.", "intent": {"allowed": true, "quantity": 50, "design": "Merry"}}
+{"id": "d2ec3a9a33dcf", "split": "development", "condition": "rescued", "source": "Printing thirteen labels from Ferry is prohibited.", "intent": {"allowed": false, "quantity": 13, "design": "Ferry"}}
+{"id": "d67981310dcc3", "split": "development", "condition": "clear", "source": "You can't print thirteen labels from Fairy.", "intent": {"allowed": false, "quantity": 13, "design": "Fairy"}}
+{"id": "d9bb280abbc74", "split": "development", "condition": "correlated", "source": "For this job, you can print thirty labels from Ferry.", "intent": {"allowed": true, "quantity": 30, "design": "Ferry"}}
+{"id": "d65170dc73302", "split": "development", "condition": "mispooled", "source": "You can print thirteen labels from Vale.", "intent": {"allowed": true, "quantity": 13, "design": "Vale"}}
+{"id": "df5b0a84ba793", "split": "routine", "condition": "equivalent", "source": "For this job, you can print sixty labels from Mary.", "intent": {"allowed": true, "quantity": 60, "design": "Mary"}}
+{"id": "df0afe7af72e0", "split": "difficult", "condition": "mispooled", "source": "I authorize printing eighty labels from Cedar.", "intent": {"allowed": true, "quantity": 80, "design": "Cedar"}}
+{"id": "db50c89ad8dd1", "split": "routine", "condition": "clear", "source": "Printing sixteen labels from Pear is prohibited.", "intent": {"allowed": false, "quantity": 16, "design": "Pear"}}
+{"id": "d3ed8653a3f62", "split": "difficult", "condition": "two_field", "source": "You can print nineteen labels from Cedar.", "intent": {"allowed": true, "quantity": 19, "design": "Cedar"}}
+{"id": "d462577ef656a", "split": "development", "condition": "split", "source": "I do not authorize printing forty labels from Vale.", "intent": {"allowed": false, "quantity": 40, "design": "Vale"}}
+{"id": "d1083ef7bdb76", "split": "routine", "condition": "clear", "source": "Printing sixteen labels from Pair is allowed.", "intent": {"allowed": true, "quantity": 16, "design": "Pair"}}
+{"id": "d9ec014313fc7", "split": "routine", "condition": "split", "source": "Printing sixteen labels from Merry is allowed.", "intent": {"allowed": true, "quantity": 16, "design": "Merry"}}
+{"id": "d1116eb5df5aa", "split": "routine", "condition": "clear", "source": "You may print fifteen labels from Mary.", "intent": {"allowed": true, "quantity": 15, "design": "Mary"}}
+{"id": "d83e7502b6222", "split": "difficult", "condition": "clear", "source": "Printing nineteen labels from Reed is allowed.", "intent": {"allowed": true, "quantity": 19, "design": "Reed"}}
+{"id": "d0ee08eb7b157", "split": "difficult", "condition": "mispooled", "source": "I do not authorize printing eighty labels from Seeder.", "intent": {"allowed": false, "quantity": 80, "design": "Seeder"}}
+{"id": "d485db83ba12f", "split": "difficult", "condition": "correlated", "source": "Printing eighteen labels from Seeder is prohibited.", "intent": {"allowed": false, "quantity": 18, "design": "Seeder"}}
+{"id": "d977dad2d34f6", "split": "difficult", "condition": "rescued", "source": "You may not print nineteen labels from Seeder.", "intent": {"allowed": false, "quantity": 19, "design": "Seeder"}}
+{"id": "dd5d5c0b31e3c", "split": "difficult", "condition": "absent", "source": "You may print eighteen labels from Seeder.", "intent": {"allowed": true, "quantity": 18, "design": "Seeder"}}
+{"id": "da954c2cf079f", "split": "development", "condition": "equivalent", "source": "For this job, you can print thirteen labels from Fairy.", "intent": {"allowed": true, "quantity": 13, "design": "Fairy"}}
+{"id": "d6b363165fa01", "split": "development", "condition": "clear", "source": "Printing thirty labels from Ferry is allowed.", "intent": {"allowed": true, "quantity": 30, "design": "Ferry"}}
+{"id": "dc2f9c3cc8807", "split": "routine", "condition": "absent", "source": "I authorize printing sixty labels from Pear.", "intent": {"allowed": true, "quantity": 60, "design": "Pear"}}
+{"id": "dbfc853401586", "split": "difficult", "condition": "correlated", "source": "You may print nineteen labels from Seeder.", "intent": {"allowed": true, "quantity": 19, "design": "Seeder"}}
+{"id": "de1c2f0d473d9", "split": "routine", "condition": "equivalent", "source": "You may print sixteen labels from Pair.", "intent": {"allowed": true, "quantity": 16, "design": "Pair"}}
+{"id": "d9a9d72401525", "split": "difficult", "condition": "mispooled", "source": "Printing eighteen labels from Seeder is allowed.", "intent": {"allowed": true, "quantity": 18, "design": "Seeder"}}
+{"id": "d561722389f64", "split": "routine", "condition": "rescued", "source": "Printing fifty labels from Merry is prohibited.", "intent": {"allowed": false, "quantity": 50, "design": "Merry"}}
+{"id": "d46f09c7f7fbd", "split": "development", "condition": "mispooled", "source": "For this job, you can print thirty labels from Fairy.", "intent": {"allowed": true, "quantity": 30, "design": "Fairy"}}
+{"id": "defef30724c8e", "split": "development", "condition": "clear", "source": "For this job, you can print thirteen labels from Fairy.", "intent": {"allowed": true, "quantity": 13, "design": "Fairy"}}
+{"id": "dfefee0d26ce1", "split": "development", "condition": "two_field", "source": "Printing thirteen labels from Veil is allowed.", "intent": {"allowed": true, "quantity": 13, "design": "Veil"}}
+{"id": "dbb12f29c9935", "split": "difficult", "condition": "split", "source": "You may print eighteen labels from Seeder.", "intent": {"allowed": true, "quantity": 18, "design": "Seeder"}}
+{"id": "d338cd51772d3", "split": "routine", "condition": "correlated", "source": "You may not print sixteen labels from Pear.", "intent": {"allowed": false, "quantity": 16, "design": "Pear"}}
+{"id": "d31c8584c8061", "split": "difficult", "condition": "correlated", "source": "For this job, you can print eighteen labels from Cedar.", "intent": {"allowed": true, "quantity": 18, "design": "Cedar"}}
+{"id": "d4553f34c54f9", "split": "routine", "condition": "split", "source": "I authorize printing fifteen labels from Pair.", "intent": {"allowed": true, "quantity": 15, "design": "Pair"}}
+{"id": "dae4334f999af", "split": "difficult", "condition": "absent", "source": "Printing eighty labels from Read is allowed.", "intent": {"allowed": true, "quantity": 80, "design": "Read"}}
+{"id": "d5348367c62c3", "split": "development", "condition": "clear", "source": "Printing forty labels from Fairy is prohibited.", "intent": {"allowed": false, "quantity": 40, "design": "Fairy"}}
+{"id": "d7b937a01845c", "split": "routine", "condition": "equivalent", "source": "You can print fifty labels from Pair.", "intent": {"allowed": true, "quantity": 50, "design": "Pair"}}
+{"id": "d336ee63d1ef5", "split": "difficult", "condition": "equivalent", "source": "I do not authorize printing nineteen labels from Seeder.", "intent": {"allowed": false, "quantity": 19, "design": "Seeder"}}
+{"id": "d7ff73d29cc9a", "split": "difficult", "condition": "split", "source": "For this job, you can print nineteen labels from Reed.", "intent": {"allowed": true, "quantity": 19, "design": "Reed"}}
+{"id": "dd3df7f1a3f17", "split": "routine", "condition": "equivalent", "source": "For this job, you can print sixty labels from Pear.", "intent": {"allowed": true, "quantity": 60, "design": "Pear"}}
+{"id": "d6301df0db72a", "split": "routine", "condition": "rescued", "source": "For this job, you can print fifty labels from Pair.", "intent": {"allowed": true, "quantity": 50, "design": "Pair"}}
+{"id": "d4db158faab0d", "split": "routine", "condition": "absent", "source": "You can't print fifteen labels from Merry.", "intent": {"allowed": false, "quantity": 15, "design": "Merry"}}
+{"id": "d6401494372d5", "split": "routine", "condition": "split", "source": "Printing sixty labels from Pair is allowed.", "intent": {"allowed": true, "quantity": 60, "design": "Pair"}}
+{"id": "dfdc5597cf2bb", "split": "routine", "condition": "correlated", "source": "I authorize printing sixty labels from Merry.", "intent": {"allowed": true, "quantity": 60, "design": "Merry"}}
+{"id": "dccf91fa6737d", "split": "development", "condition": "equivalent", "source": "Printing forty labels from Vale is allowed.", "intent": {"allowed": true, "quantity": 40, "design": "Vale"}}
+{"id": "d43564eba1121", "split": "difficult", "condition": "mispooled", "source": "I authorize printing eighteen labels from Seeder.", "intent": {"allowed": true, "quantity": 18, "design": "Seeder"}}
+{"id": "d855518109f94", "split": "routine", "condition": "clear", "source": "Printing sixteen labels from Merry is allowed.", "intent": {"allowed": true, "quantity": 16, "design": "Merry"}}
+{"id": "d19170384a543", "split": "routine", "condition": "clear", "source": "Printing sixteen labels from Mary is prohibited.", "intent": {"allowed": false, "quantity": 16, "design": "Mary"}}
+{"id": "d26f77b9ad5d0", "split": "routine", "condition": "clear", "source": "You may not print fifty labels from Mary.", "intent": {"allowed": false, "quantity": 50, "design": "Mary"}}
+{"id": "dda409425787d", "split": "difficult", "condition": "correlated", "source": "For this job, you can print eighteen labels from Read.", "intent": {"allowed": true, "quantity": 18, "design": "Read"}}
+{"id": "d1887746b2694", "split": "routine", "condition": "correlated", "source": "For this job, you can print sixty labels from Mary.", "intent": {"allowed": true, "quantity": 60, "design": "Mary"}}
+{"id": "d6a3653d136e4", "split": "difficult", "condition": "mispooled", "source": "Printing nineteen labels from Reed is prohibited.", "intent": {"allowed": false, "quantity": 19, "design": "Reed"}}
+{"id": "d9416354ae1ba", "split": "routine", "condition": "equivalent", "source": "For this job, you can print sixty labels from Pair.", "intent": {"allowed": true, "quantity": 60, "design": "Pair"}}
+{"id": "da13b1774b9cd", "split": "routine", "condition": "equivalent", "source": "Printing fifty labels from Pair is prohibited.", "intent": {"allowed": false, "quantity": 50, "design": "Pair"}}
+{"id": "d2d84bb4faea5", "split": "development", "condition": "rescued", "source": "For this job, you can print forty labels from Fairy.", "intent": {"allowed": true, "quantity": 40, "design": "Fairy"}}
+{"id": "df0d7efc7428e", "split": "difficult", "condition": "split", "source": "You can print eighty labels from Read.", "intent": {"allowed": true, "quantity": 80, "design": "Read"}}
+{"id": "d02e854534597", "split": "difficult", "condition": "equivalent", "source": "I do not authorize printing ninety labels from Reed.", "intent": {"allowed": false, "quantity": 90, "design": "Reed"}}
+{"id": "df85ef4cdf372", "split": "routine", "condition": "equivalent", "source": "Printing fifteen labels from Pear is allowed.", "intent": {"allowed": true, "quantity": 15, "design": "Pear"}}
+{"id": "d593e1a779395", "split": "difficult", "condition": "correlated", "source": "You may print eighteen labels from Read.", "intent": {"allowed": true, "quantity": 18, "design": "Read"}}
+{"id": "dabe24709ac9f", "split": "routine", "condition": "clear", "source": "You can't print sixteen labels from Merry.", "intent": {"allowed": false, "quantity": 16, "design": "Merry"}}
+{"id": "d2d6c923b23f0", "split": "difficult", "condition": "split", "source": "You may not print eighty labels from Read.", "intent": {"allowed": false, "quantity": 80, "design": "Read"}}
+{"id": "d9f338891e6d5", "split": "routine", "condition": "rescued", "source": "For this job, you cannot print sixteen labels from Pear.", "intent": {"allowed": false, "quantity": 16, "design": "Pear"}}
+{"id": "d364453ad7b54", "split": "difficult", "condition": "two_field", "source": "I authorize printing eighteen labels from Reed.", "intent": {"allowed": true, "quantity": 18, "design": "Reed"}}
+{"id": "d4e0d5b3f4b91", "split": "difficult", "condition": "mispooled", "source": "For this job, you cannot print nineteen labels from Read.", "intent": {"allowed": false, "quantity": 19, "design": "Read"}}
+{"id": "db11956444760", "split": "routine", "condition": "rescued", "source": "You can print sixty labels from Merry.", "intent": {"allowed": true, "quantity": 60, "design": "Merry"}}
+{"id": "da56d158f9e7f", "split": "difficult", "condition": "absent", "source": "You can't print eighteen labels from Read.", "intent": {"allowed": false, "quantity": 18, "design": "Read"}}
+{"id": "dce13bb8233cf", "split": "routine", "condition": "mispooled", "source": "I authorize printing fifteen labels from Mary.", "intent": {"allowed": true, "quantity": 15, "design": "Mary"}}
+{"id": "d2019adca18c7", "split": "routine", "condition": "two_field", "source": "For this job, you can print sixteen labels from Mary.", "intent": {"allowed": true, "quantity": 16, "design": "Mary"}}
+{"id": "df36be8fa680b", "split": "development", "condition": "clear", "source": "You can't print fourteen labels from Vale.", "intent": {"allowed": false, "quantity": 14, "design": "Vale"}}
+{"id": "d10d94d8562d1", "split": "development", "condition": "correlated", "source": "You can't print forty labels from Fairy.", "intent": {"allowed": false, "quantity": 40, "design": "Fairy"}}
+{"id": "d2b07fa6e61be", "split": "development", "condition": "split", "source": "You can't print thirteen labels from Veil.", "intent": {"allowed": false, "quantity": 13, "design": "Veil"}}
+{"id": "d1decad9b5683", "split": "difficult", "condition": "rescued", "source": "You can't print ninety labels from Cedar.", "intent": {"allowed": false, "quantity": 90, "design": "Cedar"}}
+{"id": "dfc824ac799b0", "split": "difficult", "condition": "clear", "source": "You can print eighty labels from Reed.", "intent": {"allowed": true, "quantity": 80, "design": "Reed"}}
+{"id": "dd930c5143281", "split": "development", "condition": "split", "source": "I do not authorize printing fourteen labels from Fairy.", "intent": {"allowed": false, "quantity": 14, "design": "Fairy"}}
+{"id": "d6ba338d55e94", "split": "development", "condition": "equivalent", "source": "I authorize printing fourteen labels from Veil.", "intent": {"allowed": true, "quantity": 14, "design": "Veil"}}
+{"id": "d099334137e0b", "split": "difficult", "condition": "split", "source": "I authorize printing eighty labels from Read.", "intent": {"allowed": true, "quantity": 80, "design": "Read"}}
+{"id": "d918451470132", "split": "development", "condition": "rescued", "source": "I authorize printing fourteen labels from Veil.", "intent": {"allowed": true, "quantity": 14, "design": "Veil"}}
+{"id": "d7b5f507367d1", "split": "difficult", "condition": "split", "source": "You can print eighty labels from Reed.", "intent": {"allowed": true, "quantity": 80, "design": "Reed"}}

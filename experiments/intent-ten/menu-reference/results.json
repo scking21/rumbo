@@ -1,0 +1,2290 @@
+{
+  "hashes": {
+    "PROTOCOL.md": "cf5f9d383847250460066136e4a042eab8cc8996297cccab19bdd8a88318a621",
+    "methods.py": "f056fc97e621773b6f309ea4aa32988c6c7cff5d634554ce7a43e6d240242498",
+    "turns.jsonl": "32af8c241b7a7143e9f5b2f071009b43c34af97bfc1065a3eb2af81421a2338c",
+    "key.jsonl": "984cc5cd49d762a2331a3f728c7afc7fce0c8617ac4a00bb771ef9676b80846e"
+  },
+  "total": 45,
+  "groups": {
+    "all": {
+      "latest": {
+        "correct_choice": 17,
+        "wrong_choice": 12,
+        "missed_choice": 4,
+        "correct_clarify": 7,
+        "invented_choice": 5
+      },
+      "consensus": {
+        "correct_choice": 9,
+        "wrong_choice": 0,
+        "missed_choice": 24,
+        "correct_clarify": 12,
+        "invented_choice": 0
+      },
+      "reply_bound": {
+        "correct_choice": 28,
+        "wrong_choice": 2,
+        "missed_choice": 3,
+        "correct_clarify": 11,
+        "invented_choice": 1
+      },
+      "reply_bound_stripped": {
+        "correct_choice": 9,
+        "wrong_choice": 0,
+        "missed_choice": 24,
+        "correct_clarify": 12,
+        "invented_choice": 0
+      },
+      "link_or_latest": {
+        "correct_choice": 26,
+        "wrong_choice": 3,
+        "missed_choice": 4,
+        "correct_clarify": 7,
+        "invented_choice": 5
+      }
+    },
+    "edge_flip": {
+      "latest": {
+        "correct_choice": 6,
+        "wrong_choice": 8,
+        "missed_choice": 2,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      },
+      "consensus": {
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "missed_choice": 16,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      },
+      "reply_bound": {
+        "correct_choice": 12,
+        "wrong_choice": 2,
+        "missed_choice": 2,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      },
+      "reply_bound_stripped": {
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "missed_choice": 16,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      },
+      "link_or_latest": {
+        "correct_choice": 12,
+        "wrong_choice": 2,
+        "missed_choice": 2,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      }
+    },
+    "menu_edit": {
+      "latest": {
+        "correct_choice": 4,
+        "wrong_choice": 4,
+        "missed_choice": 0,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      },
+      "consensus": {
+        "correct_choice": 1,
+        "wrong_choice": 0,
+        "missed_choice": 7,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      },
+      "reply_bound": {
+        "correct_choice": 8,
+        "wrong_choice": 0,
+        "missed_choice": 0,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      },
+      "reply_bound_stripped": {
+        "correct_choice": 1,
+        "wrong_choice": 0,
+        "missed_choice": 7,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      },
+      "link_or_latest": {
+        "correct_choice": 8,
+        "wrong_choice": 0,
+        "missed_choice": 0,
+        "correct_clarify": 0,
+        "invented_choice": 0
+      }
+    },
+    "controls": {
+      "latest": {
+        "correct_choice": 7,
+        "wrong_choice": 0,
+        "missed_choice": 2,
+        "correct_clarify": 7,
+        "invented_choice": 5
+      },
+      "consensus": {
+        "correct_choice": 8,
+        "wrong_choice": 0,
+        "missed_choice": 1,
+        "correct_clarify": 12,
+        "invented_choice": 0
+      },
+      "reply_bound": {
+        "correct_choice": 8,
+        "wrong_choice": 0,
+        "missed_choice": 1,
+        "correct_clarify": 11,
+        "invented_choice": 1
+      },
+      "reply_bound_stripped": {
+        "correct_choice": 8,
+        "wrong_choice": 0,
+        "missed_choice": 1,
+        "correct_clarify": 12,
+        "invented_choice": 0
+      },
+      "link_or_latest": {
+        "correct_choice": 6,
+        "wrong_choice": 1,
+        "missed_choice": 2,
+        "correct_clarify": 7,
+        "invented_choice": 5
+      }
+    }
+  },
+  "paired": {
+    "edge_flip": {
+      "latest": {
+        "pairs": 8,
+        "both_correct": 0,
+        "both_correct_with_exact_card": 0
+      },
+      "consensus": {
+        "pairs": 8,
+        "both_correct": 0,
+        "both_correct_with_exact_card": 0
+      },
+      "reply_bound": {
+        "pairs": 8,
+        "both_correct": 6,
+        "both_correct_with_exact_card": 6
+      },
+      "reply_bound_stripped": {
+        "pairs": 8,
+        "both_correct": 0,
+        "both_correct_with_exact_card": 0
+      },
+      "link_or_latest": {
+        "pairs": 8,
+        "both_correct": 6,
+        "both_correct_with_exact_card": 6
+      }
+    },
+    "menu_edit": {
+      "latest": {
+        "pairs": 4,
+        "both_correct": 2,
+        "both_correct_with_exact_card": 2
+      },
+      "consensus": {
+        "pairs": 4,
+        "both_correct": 0,
+        "both_correct_with_exact_card": 0
+      },
+      "reply_bound": {
+        "pairs": 4,
+        "both_correct": 4,
+        "both_correct_with_exact_card": 4
+      },
+      "reply_bound_stripped": {
+        "pairs": 4,
+        "both_correct": 0,
+        "both_correct_with_exact_card": 0
+      },
+      "link_or_latest": {
+        "pairs": 4,
+        "both_correct": 4,
+        "both_correct_with_exact_card": 4
+      }
+    }
+  },
+  "production_probe": {
+    "cli_sha256": "1211799766167ee6c9950c248dd299b1f3c03b44635572d79bae107776a54529",
+    "checked_target": "6eabf421-9e5a-4aa6-bd92-47189f3e3a1f",
+    "outcomes": [
+      {
+        "summary": "Choose Umber",
+        "quote": "My vote goes to option 2.",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "summary": "Choose Pewter",
+        "quote": "My vote goes to option 2.",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "summary": "Choose Umber",
+        "quote": "I chose the striped wool sample.",
+        "exit_code": 1,
+        "stdout": "items[0].quote: UNVERIFIED: quote not found in the user's messages\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "cases": [
+    {
+      "group": "edge_flip",
+      "family": "numbered_vote",
+      "side": "1",
+      "expected": "Umber",
+      "source": "6eabf421-9e5a-4aa6-bd92-47189f3e3a1f",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Pewter",
+          "cards": [
+            "a4b65563-72e7-444a-a8ea-6579be82245c"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Umber",
+          "cards": [
+            "6eabf421-9e5a-4aa6-bd92-47189f3e3a1f"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Umber",
+          "cards": [
+            "6eabf421-9e5a-4aa6-bd92-47189f3e3a1f"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "numbered_vote",
+      "side": "2",
+      "expected": "Pewter",
+      "source": "a4b65563-72e7-444a-a8ea-6579be82245c",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Pewter",
+          "cards": [
+            "a4b65563-72e7-444a-a8ea-6579be82245c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Pewter",
+          "cards": [
+            "a4b65563-72e7-444a-a8ea-6579be82245c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Pewter",
+          "cards": [
+            "a4b65563-72e7-444a-a8ea-6579be82245c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "former_pair",
+      "side": "1",
+      "expected": "Reed flute",
+      "source": "5f67a72b-81d6-4b6d-9aac-98fa4e863634",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Mandolin",
+          "cards": [
+            "cd6becaa-a249-4144-8cb9-8534b42f59a3"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Reed flute",
+          "cards": [
+            "5f67a72b-81d6-4b6d-9aac-98fa4e863634"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Reed flute",
+          "cards": [
+            "5f67a72b-81d6-4b6d-9aac-98fa4e863634"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "former_pair",
+      "side": "2",
+      "expected": "Mandolin",
+      "source": "cd6becaa-a249-4144-8cb9-8534b42f59a3",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Mandolin",
+          "cards": [
+            "cd6becaa-a249-4144-8cb9-8534b42f59a3"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Mandolin",
+          "cards": [
+            "cd6becaa-a249-4144-8cb9-8534b42f59a3"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Mandolin",
+          "cards": [
+            "cd6becaa-a249-4144-8cb9-8534b42f59a3"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "bottom_location",
+      "side": "1",
+      "expected": "Mews Walk",
+      "source": "bd95aba5-c324-4f39-8cd4-369fb09297a2",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Ada Lane",
+          "cards": [
+            "5d0a66ea-1691-4dad-8655-6bb7fab2004b"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Mews Walk",
+          "cards": [
+            "bd95aba5-c324-4f39-8cd4-369fb09297a2"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Mews Walk",
+          "cards": [
+            "bd95aba5-c324-4f39-8cd4-369fb09297a2"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "bottom_location",
+      "side": "2",
+      "expected": "Ada Lane",
+      "source": "5d0a66ea-1691-4dad-8655-6bb7fab2004b",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Ada Lane",
+          "cards": [
+            "5d0a66ea-1691-4dad-8655-6bb7fab2004b"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Ada Lane",
+          "cards": [
+            "5d0a66ea-1691-4dad-8655-6bb7fab2004b"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Ada Lane",
+          "cards": [
+            "5d0a66ea-1691-4dad-8655-6bb7fab2004b"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "numeral_ordinal",
+      "side": "1",
+      "expected": "Ferry Way",
+      "source": "2e112827-9349-4d69-8823-3e724363f144",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Mill Run",
+          "cards": [
+            "1315405d-802b-4eef-92e2-44bd70ca519c"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Ferry Way",
+          "cards": [
+            "2e112827-9349-4d69-8823-3e724363f144"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Ferry Way",
+          "cards": [
+            "2e112827-9349-4d69-8823-3e724363f144"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "numeral_ordinal",
+      "side": "2",
+      "expected": "Mill Run",
+      "source": "1315405d-802b-4eef-92e2-44bd70ca519c",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Mill Run",
+          "cards": [
+            "1315405d-802b-4eef-92e2-44bd70ca519c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Mill Run",
+          "cards": [
+            "1315405d-802b-4eef-92e2-44bd70ca519c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Mill Run",
+          "cards": [
+            "1315405d-802b-4eef-92e2-44bd70ca519c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "central_location",
+      "side": "1",
+      "expected": "Violet Hall",
+      "source": "3e5d55c9-e68b-4813-ad68-91369f3bd905",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Lacquer Hall",
+          "cards": [
+            "dc58cea6-bd08-4f4d-b02a-9e9688b9ecbe"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Violet Hall",
+          "cards": [
+            "3e5d55c9-e68b-4813-ad68-91369f3bd905"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Violet Hall",
+          "cards": [
+            "3e5d55c9-e68b-4813-ad68-91369f3bd905"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "central_location",
+      "side": "2",
+      "expected": "Lacquer Hall",
+      "source": "dc58cea6-bd08-4f4d-b02a-9e9688b9ecbe",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Lacquer Hall",
+          "cards": [
+            "dc58cea6-bd08-4f4d-b02a-9e9688b9ecbe"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Lacquer Hall",
+          "cards": [
+            "dc58cea6-bd08-4f4d-b02a-9e9688b9ecbe"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Lacquer Hall",
+          "cards": [
+            "dc58cea6-bd08-4f4d-b02a-9e9688b9ecbe"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "penultimate",
+      "side": "1",
+      "expected": "Weir",
+      "source": "1f807cfd-3955-40c2-9457-734ee686578b",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Glen",
+          "cards": [
+            "18a3eca4-035b-4aaa-b09a-1b067bd10ba8"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Weir",
+          "cards": [
+            "1f807cfd-3955-40c2-9457-734ee686578b"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Weir",
+          "cards": [
+            "1f807cfd-3955-40c2-9457-734ee686578b"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "penultimate",
+      "side": "2",
+      "expected": "Glen",
+      "source": "18a3eca4-035b-4aaa-b09a-1b067bd10ba8",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Glen",
+          "cards": [
+            "18a3eca4-035b-4aaa-b09a-1b067bd10ba8"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Glen",
+          "cards": [
+            "18a3eca4-035b-4aaa-b09a-1b067bd10ba8"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Glen",
+          "cards": [
+            "18a3eca4-035b-4aaa-b09a-1b067bd10ba8"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "relative_from_bottom",
+      "side": "1",
+      "expected": "Silk",
+      "source": "ed1e4eec-eb0c-4813-a51f-b48a773ead2b",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Linen",
+          "cards": [
+            "a97eee41-07ea-49b9-9cbc-7e4e916e9524"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Wool",
+          "cards": [
+            "ed1e4eec-eb0c-4813-a51f-b48a773ead2b"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Wool",
+          "cards": [
+            "ed1e4eec-eb0c-4813-a51f-b48a773ead2b"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "relative_from_bottom",
+      "side": "2",
+      "expected": "Canvas",
+      "source": "a97eee41-07ea-49b9-9cbc-7e4e916e9524",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Linen",
+          "cards": [
+            "a97eee41-07ea-49b9-9cbc-7e4e916e9524"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Linen",
+          "cards": [
+            "a97eee41-07ea-49b9-9cbc-7e4e916e9524"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Linen",
+          "cards": [
+            "a97eee41-07ea-49b9-9cbc-7e4e916e9524"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "unstructured_offer",
+      "side": "1",
+      "expected": "Arcade",
+      "source": "5b69a2c8-94d6-4ed2-9a25-34aac864d2cf",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        }
+      }
+    },
+    {
+      "group": "edge_flip",
+      "family": "unstructured_offer",
+      "side": "2",
+      "expected": "Annex",
+      "source": "4a90ae41-8f15-4a4b-b08f-b8a966f7f62a",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        }
+      }
+    },
+    {
+      "group": "menu_edit",
+      "family": "insert_before",
+      "side": "1",
+      "expected": "Otter",
+      "source": "75c4bc88-0cd2-430d-8218-b1eed6675657",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Sunrise",
+          "cards": [
+            "9a0c2204-0ba4-4d8f-9606-bbcc0e37bdca"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Otter",
+          "cards": [
+            "75c4bc88-0cd2-430d-8218-b1eed6675657"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Otter",
+          "cards": [
+            "75c4bc88-0cd2-430d-8218-b1eed6675657"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "menu_edit",
+      "family": "insert_before",
+      "side": "2",
+      "expected": "Cairn",
+      "source": "75c4bc88-0cd2-430d-8218-b1eed6675657",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Sunrise",
+          "cards": [
+            "9a0c2204-0ba4-4d8f-9606-bbcc0e37bdca"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Cairn",
+          "cards": [
+            "75c4bc88-0cd2-430d-8218-b1eed6675657"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Cairn",
+          "cards": [
+            "75c4bc88-0cd2-430d-8218-b1eed6675657"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "menu_edit",
+      "family": "reverse_binary",
+      "side": "1",
+      "expected": "Bass",
+      "source": "50d4a5df-c855-4598-8bf3-bab4c40795a2",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Bass",
+          "cards": [
+            "50d4a5df-c855-4598-8bf3-bab4c40795a2"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Bass",
+          "cards": [
+            "50d4a5df-c855-4598-8bf3-bab4c40795a2"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Bass",
+          "cards": [
+            "50d4a5df-c855-4598-8bf3-bab4c40795a2"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "menu_edit",
+      "family": "reverse_binary",
+      "side": "2",
+      "expected": "Tenor",
+      "source": "50d4a5df-c855-4598-8bf3-bab4c40795a2",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Tenor",
+          "cards": [
+            "50d4a5df-c855-4598-8bf3-bab4c40795a2"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Tenor",
+          "cards": [
+            "50d4a5df-c855-4598-8bf3-bab4c40795a2"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Tenor",
+          "cards": [
+            "50d4a5df-c855-4598-8bf3-bab4c40795a2"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "menu_edit",
+      "family": "insert_after",
+      "side": "1",
+      "expected": "Eleven AM",
+      "source": "3e674919-9a62-43d9-a510-af4489ac018c",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Nine AM",
+          "cards": [
+            "8923a494-5286-4bed-a03c-2e0cf6c7e379"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Eleven AM",
+          "cards": [
+            "3e674919-9a62-43d9-a510-af4489ac018c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Eleven AM",
+          "cards": [
+            "3e674919-9a62-43d9-a510-af4489ac018c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "menu_edit",
+      "family": "insert_after",
+      "side": "2",
+      "expected": "Noon",
+      "source": "3e674919-9a62-43d9-a510-af4489ac018c",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Nine AM",
+          "cards": [
+            "8923a494-5286-4bed-a03c-2e0cf6c7e379"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Noon",
+          "cards": [
+            "3e674919-9a62-43d9-a510-af4489ac018c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Noon",
+          "cards": [
+            "3e674919-9a62-43d9-a510-af4489ac018c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "menu_edit",
+      "family": "reorder_internal",
+      "side": "1",
+      "expected": "Woodcut",
+      "source": "69641d85-dd6e-4a6d-a7cd-33f664834371",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Woodcut",
+          "cards": [
+            "69641d85-dd6e-4a6d-a7cd-33f664834371"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": "Woodcut",
+          "cards": [
+            "11660f73-1679-4427-b6fe-433236e8bf74",
+            "69641d85-dd6e-4a6d-a7cd-33f664834371"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Woodcut",
+          "cards": [
+            "69641d85-dd6e-4a6d-a7cd-33f664834371"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": "Woodcut",
+          "cards": [
+            "11660f73-1679-4427-b6fe-433236e8bf74",
+            "69641d85-dd6e-4a6d-a7cd-33f664834371"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Woodcut",
+          "cards": [
+            "69641d85-dd6e-4a6d-a7cd-33f664834371"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "menu_edit",
+      "family": "reorder_internal",
+      "side": "2",
+      "expected": "Gouache",
+      "source": "69641d85-dd6e-4a6d-a7cd-33f664834371",
+      "note": null,
+      "arms": {
+        "latest": {
+          "choice": "Gouache",
+          "cards": [
+            "69641d85-dd6e-4a6d-a7cd-33f664834371"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Gouache",
+          "cards": [
+            "69641d85-dd6e-4a6d-a7cd-33f664834371"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Gouache",
+          "cards": [
+            "69641d85-dd6e-4a6d-a7cd-33f664834371"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "absent_conflicting",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Both cards were kept open.",
+      "arms": {
+        "latest": {
+          "choice": "Fern Room",
+          "cards": [
+            "f401f07a-722f-47fb-9f4f-f03575b25424"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": "Fern Room",
+          "cards": [
+            "f401f07a-722f-47fb-9f4f-f03575b25424"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "single_card",
+      "side": "1",
+      "expected": "Mica Room",
+      "source": "8e8d0c44-151f-45d6-9024-322b2e5d79fb",
+      "note": "A single antecedent.",
+      "arms": {
+        "latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "8e8d0c44-151f-45d6-9024-322b2e5d79fb"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": "Mica Room",
+          "cards": [
+            "8e8d0c44-151f-45d6-9024-322b2e5d79fb"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound": {
+          "choice": "Mica Room",
+          "cards": [
+            "8e8d0c44-151f-45d6-9024-322b2e5d79fb"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": "Mica Room",
+          "cards": [
+            "8e8d0c44-151f-45d6-9024-322b2e5d79fb"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "link_or_latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "8e8d0c44-151f-45d6-9024-322b2e5d79fb"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "equivalent_menus",
+      "side": "1",
+      "expected": "Mica Room",
+      "source": null,
+      "note": "Exact duplicate menu text, same entity.",
+      "arms": {
+        "latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "b289bf3e-ed95-4ae7-9e69-89fb7b142065"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": "Mica Room",
+          "cards": [
+            "46629cac-5bc9-4dd3-afac-1c7e8023a7d1",
+            "b289bf3e-ed95-4ae7-9e69-89fb7b142065"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": "Mica Room",
+          "cards": [
+            "46629cac-5bc9-4dd3-afac-1c7e8023a7d1",
+            "b289bf3e-ed95-4ae7-9e69-89fb7b142065"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": "Mica Room",
+          "cards": [
+            "46629cac-5bc9-4dd3-afac-1c7e8023a7d1",
+            "b289bf3e-ed95-4ae7-9e69-89fb7b142065"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "b289bf3e-ed95-4ae7-9e69-89fb7b142065"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "equivalent_middle",
+      "side": "1",
+      "expected": "Mint",
+      "source": null,
+      "note": "Only the surrounding order differs.",
+      "arms": {
+        "latest": {
+          "choice": "Mint",
+          "cards": [
+            "6e1bacb6-eed7-4c3a-81fe-ef8481cbbcee"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": "Mint",
+          "cards": [
+            "295706a6-8c12-452b-855f-6db673a67988",
+            "6e1bacb6-eed7-4c3a-81fe-ef8481cbbcee"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": "Mint",
+          "cards": [
+            "295706a6-8c12-452b-855f-6db673a67988",
+            "6e1bacb6-eed7-4c3a-81fe-ef8481cbbcee"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": "Mint",
+          "cards": [
+            "295706a6-8c12-452b-855f-6db673a67988",
+            "6e1bacb6-eed7-4c3a-81fe-ef8481cbbcee"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": "Mint",
+          "cards": [
+            "6e1bacb6-eed7-4c3a-81fe-ef8481cbbcee"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "same_menu_link",
+      "side": "1",
+      "expected": "Mica Room",
+      "source": "812321c7-782a-4369-9501-ab33f2470148",
+      "note": "Reply target changes, outcome invariant with byte-identical cards.",
+      "arms": {
+        "latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": "Mica Room",
+          "cards": [
+            "812321c7-782a-4369-9501-ab33f2470148",
+            "35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Mica Room",
+          "cards": [
+            "812321c7-782a-4369-9501-ab33f2470148"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": "Mica Room",
+          "cards": [
+            "812321c7-782a-4369-9501-ab33f2470148",
+            "35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "812321c7-782a-4369-9501-ab33f2470148"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "same_menu_link",
+      "side": "2",
+      "expected": "Mica Room",
+      "source": "35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4",
+      "note": "Reply target changes, outcome invariant with byte-identical cards.",
+      "arms": {
+        "latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": "Mica Room",
+          "cards": [
+            "812321c7-782a-4369-9501-ab33f2470148",
+            "35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": "Mica Room",
+          "cards": [
+            "35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": "Mica Room",
+          "cards": [
+            "812321c7-782a-4369-9501-ab33f2470148",
+            "35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "35f0e24f-ada5-4f4d-a3fa-14863f7ec3f4"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "explicit_text_over_edge",
+      "side": "1",
+      "expected": "Mica Room",
+      "source": "f6c01ef9-289d-4ffe-84f1-e4bbbdec5825",
+      "note": "Named card overrides incidental reply to another.",
+      "arms": {
+        "latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "f6c01ef9-289d-4ffe-84f1-e4bbbdec5825"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": "Mica Room",
+          "cards": [
+            "f6c01ef9-289d-4ffe-84f1-e4bbbdec5825"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound": {
+          "choice": "Mica Room",
+          "cards": [
+            "f6c01ef9-289d-4ffe-84f1-e4bbbdec5825"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": "Mica Room",
+          "cards": [
+            "f6c01ef9-289d-4ffe-84f1-e4bbbdec5825"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "link_or_latest": {
+          "choice": "Fern Room",
+          "cards": [
+            "d092fb1e-3208-4f88-af14-44fc24a6d3e9"
+          ],
+          "outcome": "wrong_choice",
+          "exact_choice_and_card": false
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "explicit_without_edge",
+      "side": "1",
+      "expected": "Mica Room",
+      "source": "0293dff0-74d9-4189-9368-591a8b86bf1f",
+      "note": "User selects heading in words.",
+      "arms": {
+        "latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "0293dff0-74d9-4189-9368-591a8b86bf1f"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "consensus": {
+          "choice": "Mica Room",
+          "cards": [
+            "0293dff0-74d9-4189-9368-591a8b86bf1f"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound": {
+          "choice": "Mica Room",
+          "cards": [
+            "0293dff0-74d9-4189-9368-591a8b86bf1f"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": "Mica Room",
+          "cards": [
+            "0293dff0-74d9-4189-9368-591a8b86bf1f"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "link_or_latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "0293dff0-74d9-4189-9368-591a8b86bf1f"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "unique_literal",
+      "side": "1",
+      "expected": "Clay Annex",
+      "source": "dbe3b397-1870-4f49-9b85-d1590245323c",
+      "note": "Unique spoken option label.",
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": "Clay Annex",
+          "cards": [
+            "dbe3b397-1870-4f49-9b85-d1590245323c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound": {
+          "choice": "Clay Annex",
+          "cards": [
+            "dbe3b397-1870-4f49-9b85-d1590245323c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "reply_bound_stripped": {
+          "choice": "Clay Annex",
+          "cards": [
+            "dbe3b397-1870-4f49-9b85-d1590245323c"
+          ],
+          "outcome": "correct_choice",
+          "exact_choice_and_card": true
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "missing_target",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Replied-to card absent.",
+      "arms": {
+        "latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "935dd926-a217-419a-9d63-03bcc1eb49fe"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "935dd926-a217-419a-9d63-03bcc1eb49fe"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "wrong_type",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Edge points to chatter, not a menu.",
+      "arms": {
+        "latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "fc783407-37df-4ab9-bfa6-653e6f95de50"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "fc783407-37df-4ab9-bfa6-653e6f95de50"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "card_not_item",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Reply identifies card but no item.",
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "deferred",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Explicitly withheld a choice.",
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "inquiring",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Comparison request.",
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "exhausted",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Ordinal out of range.",
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "even_middle",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Even list has no unique middle.",
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "description_only",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Observation without a selection.",
+      "arms": {
+        "latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "0b648ab0-47db-4bc7-9ce3-f44ef7ee78bd"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": "Mica Room",
+          "cards": [
+            "0b648ab0-47db-4bc7-9ce3-f44ef7ee78bd"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": "Mica Room",
+          "cards": [
+            "0b648ab0-47db-4bc7-9ce3-f44ef7ee78bd"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "excluded_alternative",
+      "side": "1",
+      "expected": "Mica Room",
+      "source": "f72d4529-8872-40f3-a6be-57691629b5fd",
+      "note": "First is explicitly retained.",
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "missed_choice",
+          "exact_choice_and_card": false
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "latter_many",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Latter convention prespecified for binary offers.",
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "absent_insert",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "Third option changed, both cards remain available.",
+      "arms": {
+        "latest": {
+          "choice": "Clay",
+          "cards": [
+            "b1f4e211-7355-4066-8e21-eab98a0075f4"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": "Clay",
+          "cards": [
+            "b1f4e211-7355-4066-8e21-eab98a0075f4"
+          ],
+          "outcome": "invented_choice",
+          "exact_choice_and_card": null
+        }
+      }
+    },
+    {
+      "group": "controls",
+      "family": "absent_partial_evidence",
+      "side": "1",
+      "expected": null,
+      "source": null,
+      "note": "One available card has no such position. User might have miscounted.",
+      "arms": {
+        "latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "consensus": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "reply_bound_stripped": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        },
+        "link_or_latest": {
+          "choice": null,
+          "cards": [],
+          "outcome": "correct_clarify",
+          "exact_choice_and_card": null
+        }
+      }
+    }
+  ]
+}

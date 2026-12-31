@@ -1,0 +1,284 @@
+{
+  "whole_task": {
+    "correct_pairs": 2,
+    "scored_pairs": 7,
+    "rows": [
+      {
+        "index": 1,
+        "predicted": {
+          "choose": "user",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 2,
+        "predicted": {
+          "choose": "Don",
+          "execute": "Don",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 3,
+        "predicted": {
+          "choose": "user",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": false,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 4,
+        "predicted": {
+          "choose": "user",
+          "execute": "user",
+          "authorize": "user"
+        },
+        "scored": true,
+        "correct_pair": false,
+        "signoff_match": true
+      },
+      {
+        "index": 5,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "assistant",
+          "authorize": "assistant"
+        },
+        "scored": true,
+        "correct_pair": false,
+        "signoff_match": false
+      },
+      {
+        "index": 6,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "assistant",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": null
+      },
+      {
+        "index": 7,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "assistant",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 8,
+        "predicted": {
+          "choose": "user",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": null
+      }
+    ]
+  },
+  "nearest_owner": {
+    "correct_pairs": 4,
+    "scored_pairs": 7,
+    "rows": [
+      {
+        "index": 1,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": null
+      },
+      {
+        "index": 2,
+        "predicted": {
+          "choose": "Don",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 3,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "assistant",
+          "authorize": "unknown"
+        },
+        "scored": false,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 4,
+        "predicted": {
+          "choose": "user",
+          "execute": "assistant",
+          "authorize": "user"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": true
+      },
+      {
+        "index": 5,
+        "predicted": {
+          "choose": "user",
+          "execute": "assistant",
+          "authorize": "user"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": true
+      },
+      {
+        "index": 6,
+        "predicted": {
+          "choose": "user",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 7,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "assistant",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 8,
+        "predicted": {
+          "choose": "user",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": null
+      }
+    ]
+  },
+  "action_roles": {
+    "correct_pairs": 6,
+    "scored_pairs": 7,
+    "rows": [
+      {
+        "index": 1,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": null
+      },
+      {
+        "index": 2,
+        "predicted": {
+          "choose": "unknown",
+          "execute": "unknown",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 3,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "unknown",
+          "authorize": "unknown"
+        },
+        "scored": false,
+        "correct_pair": false,
+        "signoff_match": null
+      },
+      {
+        "index": 4,
+        "predicted": {
+          "choose": "user",
+          "execute": "assistant",
+          "authorize": "user"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": true
+      },
+      {
+        "index": 5,
+        "predicted": {
+          "choose": "user",
+          "execute": "assistant",
+          "authorize": "user"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": true
+      },
+      {
+        "index": 6,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "assistant",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": null
+      },
+      {
+        "index": 7,
+        "predicted": {
+          "choose": "assistant",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": null
+      },
+      {
+        "index": 8,
+        "predicted": {
+          "choose": "user",
+          "execute": "user",
+          "authorize": "unknown"
+        },
+        "scored": true,
+        "correct_pair": true,
+        "signoff_match": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "4069c5e18": {
+    "role": "choose",
+    "original": "user",
+    "corrected": "assistant",
+    "reason": "The displayed user says 'The fabric choice is yours.' The single-role key retained the owner from an earlier wording. Found during the post-run failure review. All visible messages, reader implementations and other keys were retained."
+  }
+}

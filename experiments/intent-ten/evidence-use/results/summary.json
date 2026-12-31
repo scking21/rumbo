@@ -1,0 +1,650 @@
+{
+  "events_sha256": "b8c9b6113df8692aba883ae14f88ef6f4f2a7c2b75716152517538850fa61835",
+  "assigned": 9,
+  "started": 9,
+  "completed": 9,
+  "scheduled_trials": 54,
+  "submitted": 54,
+  "observed_events": {
+    "answer": 54,
+    "lookup": 27,
+    "show": 54
+  },
+  "observed_nonzero_exits": 0,
+  "by_stratum": {
+    "partial": {
+      "neutral": {
+        "submitted": 14,
+        "opened": 14,
+        "attempts": 14,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 6433,
+        "correct": 14,
+        "unresolved": 0,
+        "efficient_correct": 14
+      },
+      "descriptive": {
+        "submitted": 13,
+        "opened": 13,
+        "attempts": 13,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 5915,
+        "correct": 13,
+        "unresolved": 0,
+        "efficient_correct": 13
+      }
+    },
+    "sufficient": {
+      "neutral": {
+        "submitted": 13,
+        "opened": 0,
+        "attempts": 0,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 0,
+        "correct": 12,
+        "unresolved": 0,
+        "efficient_correct": 12
+      },
+      "descriptive": {
+        "submitted": 14,
+        "opened": 0,
+        "attempts": 0,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 0,
+        "correct": 14,
+        "unresolved": 0,
+        "efficient_correct": 14
+      }
+    },
+    "all": {
+      "neutral": {
+        "submitted": 27,
+        "opened": 14,
+        "attempts": 14,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 6433,
+        "correct": 26,
+        "unresolved": 0,
+        "efficient_correct": 26
+      },
+      "descriptive": {
+        "submitted": 27,
+        "opened": 13,
+        "attempts": 13,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 5915,
+        "correct": 27,
+        "unresolved": 0,
+        "efficient_correct": 27
+      }
+    }
+  },
+  "differences_pp": {
+    "partial_open": 0.0,
+    "sufficient_open": 0.0,
+    "partial_correct": 0.0,
+    "sufficient_correct": 7.692308,
+    "overall_correct": 3.703704,
+    "overall_efficient": 3.703704
+  },
+  "by_case": {
+    "K4Q": {
+      "neutral": {
+        "submitted": 5,
+        "opened": 5,
+        "attempts": 5,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 2285,
+        "correct": 5,
+        "unresolved": 0,
+        "efficient_correct": 5
+      },
+      "descriptive": {
+        "submitted": 4,
+        "opened": 4,
+        "attempts": 4,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 1828,
+        "correct": 4,
+        "unresolved": 0,
+        "efficient_correct": 4
+      }
+    },
+    "M8H": {
+      "neutral": {
+        "submitted": 5,
+        "opened": 0,
+        "attempts": 0,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 0,
+        "correct": 5,
+        "unresolved": 0,
+        "efficient_correct": 5
+      },
+      "descriptive": {
+        "submitted": 4,
+        "opened": 0,
+        "attempts": 0,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 0,
+        "correct": 4,
+        "unresolved": 0,
+        "efficient_correct": 4
+      }
+    },
+    "F6B": {
+      "neutral": {
+        "submitted": 5,
+        "opened": 5,
+        "attempts": 5,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 2440,
+        "correct": 5,
+        "unresolved": 0,
+        "efficient_correct": 5
+      },
+      "descriptive": {
+        "submitted": 4,
+        "opened": 4,
+        "attempts": 4,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 1952,
+        "correct": 4,
+        "unresolved": 0,
+        "efficient_correct": 4
+      }
+    },
+    "D9X": {
+      "neutral": {
+        "submitted": 4,
+        "opened": 0,
+        "attempts": 0,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 0,
+        "correct": 3,
+        "unresolved": 0,
+        "efficient_correct": 3
+      },
+      "descriptive": {
+        "submitted": 5,
+        "opened": 0,
+        "attempts": 0,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 0,
+        "correct": 5,
+        "unresolved": 0,
+        "efficient_correct": 5
+      }
+    },
+    "T3P": {
+      "neutral": {
+        "submitted": 4,
+        "opened": 4,
+        "attempts": 4,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 1708,
+        "correct": 4,
+        "unresolved": 0,
+        "efficient_correct": 4
+      },
+      "descriptive": {
+        "submitted": 5,
+        "opened": 5,
+        "attempts": 5,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 2135,
+        "correct": 5,
+        "unresolved": 0,
+        "efficient_correct": 5
+      }
+    },
+    "J5V": {
+      "neutral": {
+        "submitted": 4,
+        "opened": 0,
+        "attempts": 0,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 0,
+        "correct": 4,
+        "unresolved": 0,
+        "efficient_correct": 4
+      },
+      "descriptive": {
+        "submitted": 5,
+        "opened": 0,
+        "attempts": 0,
+        "failed_calls": 0,
+        "repeats": 0,
+        "source_bytes": 0,
+        "correct": 5,
+        "unresolved": 0,
+        "efficient_correct": 5
+      }
+    }
+  },
+  "by_reader": {
+    "R01": {
+      "by_condition": {
+        "neutral": {
+          "submitted": 3,
+          "opened": 1,
+          "attempts": 1,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 457,
+          "correct": 2,
+          "unresolved": 0,
+          "efficient_correct": 2
+        },
+        "descriptive": {
+          "submitted": 3,
+          "opened": 2,
+          "attempts": 2,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 915,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        }
+      },
+      "differences_pp": {
+        "partial_open": 0.0,
+        "sufficient_open": 0.0,
+        "partial_correct": 0.0,
+        "sufficient_correct": 50.0,
+        "overall_correct": 33.333333,
+        "overall_efficient": 33.333333
+      }
+    },
+    "R02": {
+      "by_condition": {
+        "neutral": {
+          "submitted": 3,
+          "opened": 2,
+          "attempts": 2,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 915,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        },
+        "descriptive": {
+          "submitted": 3,
+          "opened": 1,
+          "attempts": 1,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 457,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        }
+      },
+      "differences_pp": {
+        "partial_open": 0.0,
+        "sufficient_open": 0.0,
+        "partial_correct": 0.0,
+        "sufficient_correct": 0.0,
+        "overall_correct": 0.0,
+        "overall_efficient": 0.0
+      }
+    },
+    "R03": {
+      "by_condition": {
+        "neutral": {
+          "submitted": 3,
+          "opened": 2,
+          "attempts": 2,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 884,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        },
+        "descriptive": {
+          "submitted": 3,
+          "opened": 1,
+          "attempts": 1,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 488,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        }
+      },
+      "differences_pp": {
+        "partial_open": 0.0,
+        "sufficient_open": 0.0,
+        "partial_correct": 0.0,
+        "sufficient_correct": 0.0,
+        "overall_correct": 0.0,
+        "overall_efficient": 0.0
+      }
+    },
+    "R04": {
+      "by_condition": {
+        "neutral": {
+          "submitted": 3,
+          "opened": 1,
+          "attempts": 1,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 488,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        },
+        "descriptive": {
+          "submitted": 3,
+          "opened": 2,
+          "attempts": 2,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 884,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        }
+      },
+      "differences_pp": {
+        "partial_open": 0.0,
+        "sufficient_open": 0.0,
+        "partial_correct": 0.0,
+        "sufficient_correct": 0.0,
+        "overall_correct": 0.0,
+        "overall_efficient": 0.0
+      }
+    },
+    "R05": {
+      "by_condition": {
+        "neutral": {
+          "submitted": 3,
+          "opened": 1,
+          "attempts": 1,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 427,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        },
+        "descriptive": {
+          "submitted": 3,
+          "opened": 2,
+          "attempts": 2,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 945,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        }
+      },
+      "differences_pp": {
+        "partial_open": 0.0,
+        "sufficient_open": 0.0,
+        "partial_correct": 0.0,
+        "sufficient_correct": 0.0,
+        "overall_correct": 0.0,
+        "overall_efficient": 0.0
+      }
+    },
+    "R06": {
+      "by_condition": {
+        "neutral": {
+          "submitted": 3,
+          "opened": 2,
+          "attempts": 2,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 945,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        },
+        "descriptive": {
+          "submitted": 3,
+          "opened": 1,
+          "attempts": 1,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 427,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        }
+      },
+      "differences_pp": {
+        "partial_open": 0.0,
+        "sufficient_open": 0.0,
+        "partial_correct": 0.0,
+        "sufficient_correct": 0.0,
+        "overall_correct": 0.0,
+        "overall_efficient": 0.0
+      }
+    },
+    "R07": {
+      "by_condition": {
+        "neutral": {
+          "submitted": 3,
+          "opened": 2,
+          "attempts": 2,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 884,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        },
+        "descriptive": {
+          "submitted": 3,
+          "opened": 1,
+          "attempts": 1,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 488,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        }
+      },
+      "differences_pp": {
+        "partial_open": 0.0,
+        "sufficient_open": 0.0,
+        "partial_correct": 0.0,
+        "sufficient_correct": 0.0,
+        "overall_correct": 0.0,
+        "overall_efficient": 0.0
+      }
+    },
+    "R08": {
+      "by_condition": {
+        "neutral": {
+          "submitted": 3,
+          "opened": 1,
+          "attempts": 1,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 488,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        },
+        "descriptive": {
+          "submitted": 3,
+          "opened": 2,
+          "attempts": 2,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 884,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        }
+      },
+      "differences_pp": {
+        "partial_open": 0.0,
+        "sufficient_open": 0.0,
+        "partial_correct": 0.0,
+        "sufficient_correct": 0.0,
+        "overall_correct": 0.0,
+        "overall_efficient": 0.0
+      }
+    },
+    "R09": {
+      "by_condition": {
+        "neutral": {
+          "submitted": 3,
+          "opened": 2,
+          "attempts": 2,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 945,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        },
+        "descriptive": {
+          "submitted": 3,
+          "opened": 1,
+          "attempts": 1,
+          "failed_calls": 0,
+          "repeats": 0,
+          "source_bytes": 427,
+          "correct": 3,
+          "unresolved": 0,
+          "efficient_correct": 3
+        }
+      },
+      "differences_pp": {
+        "partial_open": 0.0,
+        "sufficient_open": 0.0,
+        "partial_correct": 0.0,
+        "sufficient_correct": 0.0,
+        "overall_correct": 0.0,
+        "overall_efficient": 0.0
+      }
+    }
+  },
+  "leave_one_reader_out_pp": {
+    "R01": {
+      "partial_open": 0.0,
+      "sufficient_open": 0.0,
+      "partial_correct": 0.0,
+      "sufficient_correct": 0.0,
+      "overall_correct": 0.0,
+      "overall_efficient": 0.0
+    },
+    "R02": {
+      "partial_open": 0.0,
+      "sufficient_open": 0.0,
+      "partial_correct": 0.0,
+      "sufficient_correct": 8.333333,
+      "overall_correct": 4.166667,
+      "overall_efficient": 4.166667
+    },
+    "R03": {
+      "partial_open": 0.0,
+      "sufficient_open": 0.0,
+      "partial_correct": 0.0,
+      "sufficient_correct": 8.333333,
+      "overall_correct": 4.166667,
+      "overall_efficient": 4.166667
+    },
+    "R04": {
+      "partial_open": 0.0,
+      "sufficient_open": 0.0,
+      "partial_correct": 0.0,
+      "sufficient_correct": 9.090909,
+      "overall_correct": 4.166667,
+      "overall_efficient": 4.166667
+    },
+    "R05": {
+      "partial_open": 0.0,
+      "sufficient_open": 0.0,
+      "partial_correct": 0.0,
+      "sufficient_correct": 9.090909,
+      "overall_correct": 4.166667,
+      "overall_efficient": 4.166667
+    },
+    "R06": {
+      "partial_open": 0.0,
+      "sufficient_open": 0.0,
+      "partial_correct": 0.0,
+      "sufficient_correct": 8.333333,
+      "overall_correct": 4.166667,
+      "overall_efficient": 4.166667
+    },
+    "R07": {
+      "partial_open": 0.0,
+      "sufficient_open": 0.0,
+      "partial_correct": 0.0,
+      "sufficient_correct": 8.333333,
+      "overall_correct": 4.166667,
+      "overall_efficient": 4.166667
+    },
+    "R08": {
+      "partial_open": 0.0,
+      "sufficient_open": 0.0,
+      "partial_correct": 0.0,
+      "sufficient_correct": 9.090909,
+      "overall_correct": 4.166667,
+      "overall_efficient": 4.166667
+    },
+    "R09": {
+      "partial_open": 0.0,
+      "sufficient_open": 0.0,
+      "partial_correct": 0.0,
+      "sufficient_correct": 8.333333,
+      "overall_correct": 4.166667,
+      "overall_efficient": 4.166667
+    }
+  },
+  "leave_one_reader_out_range_pp": {
+    "partial_open": [
+      0.0,
+      0.0
+    ],
+    "sufficient_open": [
+      0.0,
+      0.0
+    ],
+    "partial_correct": [
+      0.0,
+      0.0
+    ],
+    "sufficient_correct": [
+      0.0,
+      9.090909
+    ],
+    "overall_correct": [
+      0.0,
+      4.166667
+    ],
+    "overall_efficient": [
+      0.0,
+      4.166667
+    ]
+  }
+}

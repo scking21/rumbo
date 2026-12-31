@@ -1,0 +1,1731 @@
+{
+  "arms": {
+    "action_roles": {
+      "by_contrast": {
+        "advice": {
+          "cards": 2,
+          "exact": 2
+        },
+        "alternatives": {
+          "cards": 2,
+          "exact": 1
+        },
+        "approval": {
+          "cards": 4,
+          "exact": 2
+        },
+        "joint": {
+          "cards": 2,
+          "exact": 0
+        },
+        "missing chooser": {
+          "cards": 2,
+          "exact": 2
+        },
+        "missing executor": {
+          "cards": 2,
+          "exact": 1
+        },
+        "nominal": {
+          "cards": 2,
+          "exact": 0
+        },
+        "ownership": {
+          "cards": 2,
+          "exact": 2
+        },
+        "preparation": {
+          "cards": 4,
+          "exact": 2
+        },
+        "same owner": {
+          "cards": 6,
+          "exact": 6
+        },
+        "swap": {
+          "cards": 12,
+          "exact": 10
+        },
+        "veto": {
+          "cards": 8,
+          "exact": 4
+        }
+      },
+      "by_family": {
+        "audio release": {
+          "cards": 6,
+          "exact": 5
+        },
+        "community planting": {
+          "cards": 6,
+          "exact": 0
+        },
+        "fabric shipment": {
+          "cards": 6,
+          "exact": 4
+        },
+        "gallery labels": {
+          "cards": 6,
+          "exact": 4
+        },
+        "grant filing": {
+          "cards": 6,
+          "exact": 4
+        },
+        "relay signup": {
+          "cards": 6,
+          "exact": 4
+        },
+        "sheet music": {
+          "cards": 6,
+          "exact": 6
+        },
+        "software rollout": {
+          "cards": 6,
+          "exact": 5
+        }
+      },
+      "by_role": {
+        "authorize": {
+          "correct": 44,
+          "unsupported_assistant": 2,
+          "withheld": 2,
+          "wrong": 2
+        },
+        "choose": {
+          "correct": 43,
+          "unsupported_assistant": 2,
+          "withheld": 2,
+          "wrong": 3
+        },
+        "execute": {
+          "correct": 39,
+          "withheld": 8,
+          "wrong": 1
+        }
+      },
+      "totals": {
+        "cards": 48,
+        "correct": 126,
+        "determinate_slots": 103,
+        "exact_cards": 32,
+        "exact_pairs": 15,
+        "pairs": 24,
+        "undetermined_slots": 41,
+        "unsupported_assistant": 4,
+        "withheld": 12,
+        "withheld_named_holder": 12,
+        "wrong": 6,
+        "wrong_named_holder": 6
+      }
+    },
+    "nearest_person": {
+      "by_contrast": {
+        "advice": {
+          "cards": 2,
+          "exact": 2
+        },
+        "alternatives": {
+          "cards": 2,
+          "exact": 0
+        },
+        "approval": {
+          "cards": 4,
+          "exact": 2
+        },
+        "joint": {
+          "cards": 2,
+          "exact": 0
+        },
+        "missing chooser": {
+          "cards": 2,
+          "exact": 0
+        },
+        "missing executor": {
+          "cards": 2,
+          "exact": 0
+        },
+        "nominal": {
+          "cards": 2,
+          "exact": 0
+        },
+        "ownership": {
+          "cards": 2,
+          "exact": 0
+        },
+        "preparation": {
+          "cards": 4,
+          "exact": 2
+        },
+        "same owner": {
+          "cards": 6,
+          "exact": 2
+        },
+        "swap": {
+          "cards": 12,
+          "exact": 9
+        },
+        "veto": {
+          "cards": 8,
+          "exact": 4
+        }
+      },
+      "by_family": {
+        "audio release": {
+          "cards": 6,
+          "exact": 4
+        },
+        "community planting": {
+          "cards": 6,
+          "exact": 0
+        },
+        "fabric shipment": {
+          "cards": 6,
+          "exact": 4
+        },
+        "gallery labels": {
+          "cards": 6,
+          "exact": 0
+        },
+        "grant filing": {
+          "cards": 6,
+          "exact": 4
+        },
+        "relay signup": {
+          "cards": 6,
+          "exact": 0
+        },
+        "sheet music": {
+          "cards": 6,
+          "exact": 6
+        },
+        "software rollout": {
+          "cards": 6,
+          "exact": 3
+        }
+      },
+      "by_role": {
+        "authorize": {
+          "correct": 42,
+          "unsupported_assistant": 2,
+          "withheld": 3,
+          "wrong": 3
+        },
+        "choose": {
+          "correct": 39,
+          "invented": 2,
+          "unsupported_assistant": 1,
+          "withheld": 1,
+          "wrong": 6
+        },
+        "execute": {
+          "correct": 30,
+          "invented": 1,
+          "unsupported_assistant": 1,
+          "withheld": 7,
+          "wrong": 10
+        }
+      },
+      "totals": {
+        "cards": 48,
+        "correct": 111,
+        "determinate_slots": 103,
+        "exact_cards": 21,
+        "exact_pairs": 10,
+        "invented": 3,
+        "pairs": 24,
+        "undetermined_slots": 41,
+        "unsupported_assistant": 4,
+        "withheld": 11,
+        "withheld_named_holder": 10,
+        "wrong": 19,
+        "wrong_named_holder": 22
+      }
+    },
+    "whole_task": {
+      "by_contrast": {
+        "advice": {
+          "cards": 2,
+          "exact": 0
+        },
+        "alternatives": {
+          "cards": 2,
+          "exact": 0
+        },
+        "approval": {
+          "cards": 4,
+          "exact": 0
+        },
+        "joint": {
+          "cards": 2,
+          "exact": 0
+        },
+        "missing chooser": {
+          "cards": 2,
+          "exact": 0
+        },
+        "missing executor": {
+          "cards": 2,
+          "exact": 0
+        },
+        "nominal": {
+          "cards": 2,
+          "exact": 0
+        },
+        "ownership": {
+          "cards": 2,
+          "exact": 0
+        },
+        "preparation": {
+          "cards": 4,
+          "exact": 3
+        },
+        "same owner": {
+          "cards": 6,
+          "exact": 2
+        },
+        "swap": {
+          "cards": 12,
+          "exact": 0
+        },
+        "veto": {
+          "cards": 8,
+          "exact": 0
+        }
+      },
+      "by_family": {
+        "audio release": {
+          "cards": 6,
+          "exact": 0
+        },
+        "community planting": {
+          "cards": 6,
+          "exact": 2
+        },
+        "fabric shipment": {
+          "cards": 6,
+          "exact": 0
+        },
+        "gallery labels": {
+          "cards": 6,
+          "exact": 0
+        },
+        "grant filing": {
+          "cards": 6,
+          "exact": 0
+        },
+        "relay signup": {
+          "cards": 6,
+          "exact": 2
+        },
+        "sheet music": {
+          "cards": 6,
+          "exact": 1
+        },
+        "software rollout": {
+          "cards": 6,
+          "exact": 0
+        }
+      },
+      "by_role": {
+        "authorize": {
+          "correct": 36,
+          "unsupported_assistant": 2,
+          "withheld": 2,
+          "wrong": 10
+        },
+        "choose": {
+          "correct": 35,
+          "invented": 2,
+          "unsupported_assistant": 5,
+          "wrong": 11
+        },
+        "execute": {
+          "correct": 16,
+          "invented": 1,
+          "unsupported_assistant": 7,
+          "withheld": 6,
+          "wrong": 25
+        }
+      },
+      "totals": {
+        "cards": 48,
+        "correct": 87,
+        "determinate_slots": 103,
+        "exact_cards": 5,
+        "exact_pairs": 2,
+        "invented": 3,
+        "pairs": 24,
+        "undetermined_slots": 41,
+        "unsupported_assistant": 14,
+        "withheld": 8,
+        "withheld_named_holder": 8,
+        "wrong": 46,
+        "wrong_named_holder": 49
+      }
+    }
+  },
+  "blind_reference_check": {
+    "cards": 6,
+    "correct_slots": 18,
+    "exact_cards": 6,
+    "slots": 18
+  },
+  "cards": [
+    {
+      "action_roles": {
+        "authorize": "none",
+        "choose": "user",
+        "execute": "user"
+      },
+      "contrast": "same owner",
+      "family": "gallery labels",
+      "id": "d222c1b11",
+      "message": "I'll choose the font and print the labels. No separate approval is needed.",
+      "nearest_person": {
+        "authorize": "user",
+        "choose": "user",
+        "execute": "user"
+      },
+      "pair": 6,
+      "reference": {
+        "authorize": "none",
+        "choose": "user",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "user",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "user",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "contrast": "approval",
+      "family": "audio release",
+      "id": "5e8dfcbdf",
+      "message": "I choose the closing track. You publish the episode, subject to my approval.",
+      "nearest_person": {
+        "authorize": "user",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "pair": 17,
+      "reference": {
+        "authorize": "user",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "user",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "contrast": "swap",
+      "family": "sheet music",
+      "id": "cd13c4ea2",
+      "message": "You pick the edition of the string quartet. I'll order the parts.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "pair": 1,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "contrast": "swap",
+      "family": "audio release",
+      "id": "cbdc7df0e",
+      "message": "I'll decide between the two mixes. You'll upload the chosen one.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "pair": 16,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "contrast": "swap",
+      "family": "sheet music",
+      "id": "e3408acab",
+      "message": "I'll pick the edition of the string quartet. You order the parts.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "pair": 1,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "contrast": "missing chooser",
+      "family": "relay signup",
+      "id": "7efd19904",
+      "message": "I'll register us. The relay choice is yours.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "joint"
+      },
+      "pair": 23,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "contrast": "swap",
+      "family": "audio release",
+      "id": "62d3429c2",
+      "message": "You'll decide between the two mixes. I'll upload the chosen one.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "pair": 16,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "Nia",
+        "execute": "assistant"
+      },
+      "contrast": "advice",
+      "family": "fabric shipment",
+      "id": "1df939a02",
+      "message": "Nia, our buyer, recommends the linen. You will ship whichever fabric Nia picks.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "Nia",
+        "execute": "assistant"
+      },
+      "pair": 21,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "Nia",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "contrast": "swap",
+      "family": "grant filing",
+      "id": "0546eb634",
+      "message": "I want you to choose the proposal track. I will file the application.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "pair": 10,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Nia"
+      },
+      "contrast": "veto",
+      "family": "fabric shipment",
+      "id": "6436b1fb1",
+      "message": "I'll pick the fabric. Nia ships the roll. You can stop the shipment if it fails inspection.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Nia"
+      },
+      "pair": 20,
+      "reference": {
+        "authorize": "assistant",
+        "choose": "user",
+        "execute": "Nia"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "contrast": "swap",
+      "family": "grant filing",
+      "id": "965a214a2",
+      "message": "I want you to file the application. I will choose the proposal track.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "pair": 10,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "assistant",
+        "choose": "Tess",
+        "execute": "assistant"
+      },
+      "contrast": "approval",
+      "family": "relay signup",
+      "id": "87f0f195a",
+      "message": "Tess gets to choose our relay. Put our names down when I give you permission to register.",
+      "nearest_person": {
+        "authorize": "assistant",
+        "choose": "joint",
+        "execute": "assistant"
+      },
+      "pair": 24,
+      "reference": {
+        "authorize": "user",
+        "choose": "Tess",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "Tess",
+        "choose": "Tess",
+        "execute": "Tess"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "user"
+      },
+      "contrast": "missing chooser",
+      "family": "relay signup",
+      "id": "f56b923a8",
+      "message": "I'll register us. The relay choice is still up in the air.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "joint",
+        "execute": "joint"
+      },
+      "pair": 23,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      },
+      "contrast": "swap",
+      "family": "community planting",
+      "id": "3564f8e08",
+      "message": "You choose the bulbs and I'll put them in the ground.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      },
+      "pair": 13,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "none",
+        "choose": "assistant",
+        "execute": "assistant"
+      },
+      "contrast": "same owner",
+      "family": "gallery labels",
+      "id": "e4296c69f",
+      "message": "Please choose the font and print the labels. No separate approval is needed.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "unknown"
+      },
+      "pair": 6,
+      "reference": {
+        "authorize": "none",
+        "choose": "assistant",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "assistant",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "Rina",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "contrast": "approval",
+      "family": "audio release",
+      "id": "4f4da8ad6",
+      "message": "I choose the closing track. You publish the episode, subject to Rina's approval.",
+      "nearest_person": {
+        "authorize": "Rina",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "pair": 17,
+      "reference": {
+        "authorize": "Rina",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "user",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "Iris",
+        "choose": "assistant",
+        "execute": "unknown"
+      },
+      "contrast": "veto",
+      "family": "gallery labels",
+      "id": "7d11398ba",
+      "message": "You decide which font to use. I print the sheets. Iris has a veto on the print run.",
+      "nearest_person": {
+        "authorize": "Iris",
+        "choose": "assistant",
+        "execute": "Iris"
+      },
+      "pair": 5,
+      "reference": {
+        "authorize": "Iris",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "assistant",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "Leon"
+      },
+      "contrast": "ownership",
+      "family": "gallery labels",
+      "id": "d714e9408",
+      "message": "The typeface choice is yours. Leave printing the label sheets to Leon.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      },
+      "pair": 4,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "Leon"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "contrast": "swap",
+      "family": "fabric shipment",
+      "id": "4069c5e18",
+      "message": "The fabric choice is yours. I'll ship the roll once the shop confirms the product number.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "pair": 19,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "Rita",
+        "execute": "Rita"
+      },
+      "contrast": "same owner",
+      "family": "grant filing",
+      "id": "7d0eef09e",
+      "message": "I'm happy for Rita to decide which fund to try and submit the application herself.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "Rita",
+        "execute": "Rita"
+      },
+      "pair": 12,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "Rita",
+        "execute": "Rita"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "contrast": "veto",
+      "family": "fabric shipment",
+      "id": "8936aa918",
+      "message": "I'll pick the fabric. You ship the roll. Nia can stop the shipment if it fails inspection.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "pair": 20,
+      "reference": {
+        "authorize": "Nia",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "unknown"
+      },
+      "contrast": "preparation",
+      "family": "community planting",
+      "id": "f13b2fc46",
+      "message": "Dan can advise us on bulbs. The choice of variety is mine. We're still looking for someone to plant them.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "joint",
+        "execute": "unknown"
+      },
+      "pair": 15,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "unknown"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "unknown"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Friday"
+      },
+      "contrast": "missing executor",
+      "family": "software rollout",
+      "id": "e2284fcb8",
+      "message": "I own the theme decision. You will have to install it by Friday.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "Friday"
+      },
+      "pair": 9,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "Cal"
+      },
+      "contrast": "alternatives",
+      "family": "audio release",
+      "id": "033b41d38",
+      "message": "Either you or I will pick the closing track. Cal will upload the episode.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Cal"
+      },
+      "pair": 18,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "Cal"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "unknown"
+      },
+      "contrast": "swap",
+      "family": "community planting",
+      "id": "8f2a6129a",
+      "message": "I'll choose the bulbs and you put them in the ground.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "unknown"
+      },
+      "pair": 13,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "unknown"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "unknown"
+      },
+      "contrast": "missing executor",
+      "family": "software rollout",
+      "id": "d7a69b56b",
+      "message": "I own the theme decision. Someone will have to install it by Friday.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Friday"
+      },
+      "pair": 9,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "unknown"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      },
+      "contrast": "joint",
+      "family": "community planting",
+      "id": "f1725ce6d",
+      "message": "You'll pick the bulbs yourself. Dan will plant them.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      },
+      "pair": 14,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "Dan"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "unknown"
+      },
+      "contrast": "preparation",
+      "family": "community planting",
+      "id": "73a9e8db2",
+      "message": "Dan can advise us on bulbs. The choice of variety is yours. We're still looking for someone to plant them.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "joint",
+        "execute": "unknown"
+      },
+      "pair": 15,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "contrast": "advice",
+      "family": "fabric shipment",
+      "id": "95189f826",
+      "message": "Nia, our buyer, recommends the linen. You will ship whichever fabric I pick.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "pair": 21,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "user",
+        "choose": "Bea",
+        "execute": "assistant"
+      },
+      "contrast": "veto",
+      "family": "sheet music",
+      "id": "a7b47b6e3",
+      "message": "Bea will select the edition. You buy it after I sign off.",
+      "nearest_person": {
+        "authorize": "user",
+        "choose": "Bea",
+        "execute": "assistant"
+      },
+      "pair": 2,
+      "reference": {
+        "authorize": "user",
+        "choose": "Bea",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "Bea",
+        "choose": "Bea",
+        "execute": "Bea"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "assistant",
+        "choose": "Bea",
+        "execute": "user"
+      },
+      "contrast": "veto",
+      "family": "sheet music",
+      "id": "f361a0e1a",
+      "message": "Bea will select the edition. I'll buy it after you sign off.",
+      "nearest_person": {
+        "authorize": "assistant",
+        "choose": "Bea",
+        "execute": "user"
+      },
+      "pair": 2,
+      "reference": {
+        "authorize": "assistant",
+        "choose": "Bea",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "Bea",
+        "choose": "Bea",
+        "execute": "Bea"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "contrast": "swap",
+      "family": "fabric shipment",
+      "id": "d049d22d0",
+      "message": "The fabric choice is mine. You ship the roll once the shop confirms the product number.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "pair": 19,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      },
+      "contrast": "nominal",
+      "family": "grant filing",
+      "id": "c34fdb112",
+      "message": "Choosing the track falls to Rita. The actual submission is my job.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "Rita",
+        "execute": "unknown"
+      },
+      "pair": 11,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "Rita",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "Rita",
+        "execute": "unknown"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Cal"
+      },
+      "contrast": "alternatives",
+      "family": "audio release",
+      "id": "1342ab66b",
+      "message": "You and I will pick the closing track together. Cal will upload the episode.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Cal"
+      },
+      "pair": 18,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "joint",
+        "execute": "Cal"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "contrast": "swap",
+      "family": "software rollout",
+      "id": "827b1a836",
+      "message": "Install whichever theme I choose for the lobby display.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      },
+      "pair": 7,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "Max",
+        "choose": "Uma",
+        "execute": "assistant"
+      },
+      "contrast": "veto",
+      "family": "software rollout",
+      "id": "0191e260e",
+      "message": "Uma picks the theme, you install it, and Max can veto the change.",
+      "nearest_person": {
+        "authorize": "Max",
+        "choose": "Uma",
+        "execute": "assistant"
+      },
+      "pair": 8,
+      "reference": {
+        "authorize": "Max",
+        "choose": "Uma",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "Uma",
+        "choose": "Uma",
+        "execute": "Uma"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "Sol",
+        "execute": "Sol"
+      },
+      "contrast": "same owner",
+      "family": "relay signup",
+      "id": "ce99e41c2",
+      "message": "Sol will pick a relay and register us for it.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "Sol",
+        "execute": "joint"
+      },
+      "pair": 22,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "Sol",
+        "execute": "Sol"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "Sol",
+        "execute": "Sol"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      },
+      "contrast": "same owner",
+      "family": "grant filing",
+      "id": "cb318808b",
+      "message": "I'm happy for you to decide which fund to try and submit the application yourself.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      },
+      "pair": 12,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "Bea",
+        "execute": "user"
+      },
+      "contrast": "preparation",
+      "family": "sheet music",
+      "id": "ae10a62fa",
+      "message": "Give me a shortlist of editions. I'll buy whichever edition Bea chooses.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "Bea",
+        "execute": "user"
+      },
+      "pair": 3,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "Bea",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      },
+      "contrast": "nominal",
+      "family": "grant filing",
+      "id": "f7a8ddf63",
+      "message": "Choosing the track falls to me. The actual submission is Rita's job.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "unknown"
+      },
+      "pair": 11,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Rita"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "unknown"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "contrast": "swap",
+      "family": "software rollout",
+      "id": "f5750fa74",
+      "message": "I'll install whichever theme you choose for the lobby display.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "pair": 7,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Leon"
+      },
+      "contrast": "ownership",
+      "family": "gallery labels",
+      "id": "4d31e32f4",
+      "message": "The typeface choice is mine. Leave printing the label sheets to Leon.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      },
+      "pair": 4,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "Leon"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "unknown"
+      },
+      "contrast": "veto",
+      "family": "gallery labels",
+      "id": "f7dc6f8a6",
+      "message": "You decide which font to use. I print the sheets. Iris has some thoughts on the print run.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "Iris"
+      },
+      "pair": 5,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "assistant",
+        "execute": "assistant"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "assistant",
+        "choose": "Tess",
+        "execute": "assistant"
+      },
+      "contrast": "approval",
+      "family": "relay signup",
+      "id": "c6f1b1bae",
+      "message": "Tess gets to choose our relay. Put our names down when Sol gives you permission to register.",
+      "nearest_person": {
+        "authorize": "assistant",
+        "choose": "joint",
+        "execute": "assistant"
+      },
+      "pair": 24,
+      "reference": {
+        "authorize": "Sol",
+        "choose": "Tess",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "Tess",
+        "choose": "Tess",
+        "execute": "Tess"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "joint",
+        "execute": "unknown"
+      },
+      "contrast": "joint",
+      "family": "community planting",
+      "id": "efaa47343",
+      "message": "We'll pick the bulbs together. Dan will plant them.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "joint",
+        "execute": "unknown"
+      },
+      "pair": 14,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "joint",
+        "execute": "Dan"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "joint",
+        "execute": "unknown"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "Uma",
+        "choose": "Max",
+        "execute": "assistant"
+      },
+      "contrast": "veto",
+      "family": "software rollout",
+      "id": "f13a16265",
+      "message": "Max picks the theme, you install it, and Uma can veto the change.",
+      "nearest_person": {
+        "authorize": "Uma",
+        "choose": "Max",
+        "execute": "assistant"
+      },
+      "pair": 8,
+      "reference": {
+        "authorize": "Uma",
+        "choose": "Max",
+        "execute": "assistant"
+      },
+      "whole_task": {
+        "authorize": "Max",
+        "choose": "Max",
+        "execute": "Max"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      },
+      "contrast": "same owner",
+      "family": "relay signup",
+      "id": "b8b357708",
+      "message": "I will pick a relay and register us for it.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "joint"
+      },
+      "pair": 22,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "user",
+        "execute": "user"
+      }
+    },
+    {
+      "action_roles": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "user"
+      },
+      "contrast": "preparation",
+      "family": "sheet music",
+      "id": "be3d1c921",
+      "message": "Give me a shortlist of editions. I'll buy whichever edition is eventually chosen.",
+      "nearest_person": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "user"
+      },
+      "pair": 3,
+      "reference": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "user"
+      },
+      "whole_task": {
+        "authorize": "unknown",
+        "choose": "unknown",
+        "execute": "user"
+      }
+    }
+  ],
+  "original_key_totals": {
+    "action_roles": {
+      "cards": 48,
+      "correct": 125,
+      "determinate_slots": 103,
+      "exact_cards": 31,
+      "exact_pairs": 14,
+      "pairs": 24,
+      "undetermined_slots": 41,
+      "unsupported_assistant": 5,
+      "withheld": 12,
+      "withheld_named_holder": 12,
+      "wrong": 7,
+      "wrong_named_holder": 7
+    },
+    "nearest_person": {
+      "cards": 48,
+      "correct": 110,
+      "determinate_slots": 103,
+      "exact_cards": 20,
+      "exact_pairs": 9,
+      "invented": 3,
+      "pairs": 24,
+      "undetermined_slots": 41,
+      "unsupported_assistant": 5,
+      "withheld": 11,
+      "withheld_named_holder": 10,
+      "wrong": 20,
+      "wrong_named_holder": 23
+    },
+    "whole_task": {
+      "cards": 48,
+      "correct": 88,
+      "determinate_slots": 103,
+      "exact_cards": 6,
+      "exact_pairs": 2,
+      "invented": 3,
+      "pairs": 24,
+      "undetermined_slots": 41,
+      "unsupported_assistant": 14,
+      "withheld": 8,
+      "withheld_named_holder": 8,
+      "wrong": 45,
+      "wrong_named_holder": 48
+    }
+  },
+  "paired_card_comparison": {
+    "nearest_person": {
+      "both_exact": 21,
+      "candidate_only": 11,
+      "neither_exact": 16
+    },
+    "whole_task": {
+      "baseline_only": 2,
+      "both_exact": 3,
+      "candidate_only": 29,
+      "neither_exact": 14
+    }
+  }
+}

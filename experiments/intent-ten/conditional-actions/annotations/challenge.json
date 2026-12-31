@@ -1,0 +1,444 @@
+{
+  "C01": {
+    "policy": [
+      "and",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        1,
+        "Rights desk",
+        "no"
+      ],
+      [
+        0,
+        "Translator",
+        "yes"
+      ]
+    ]
+  },
+  "C02": {
+    "policy": [
+      "and",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Conservation",
+        "yes"
+      ],
+      [
+        1,
+        "Freight",
+        "yes"
+      ],
+      [
+        0,
+        "Conservation",
+        "withdraw"
+      ]
+    ]
+  },
+  "C03": {
+    "policy": [
+      "or",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        1,
+        "Leisure",
+        "yes"
+      ],
+      [
+        0,
+        "Pool office",
+        "no"
+      ]
+    ]
+  },
+  "C04": {
+    "policy": [
+      "or",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Lift engineer",
+        "no"
+      ],
+      [
+        1,
+        "Ramp engineer",
+        "no"
+      ]
+    ]
+  },
+  "C05": {
+    "policy": [
+      "not",
+      0
+    ],
+    "reports": [
+      null,
+      [
+        0,
+        "Casting",
+        "no"
+      ]
+    ]
+  },
+  "C06": {
+    "policy": [
+      "not",
+      0
+    ],
+    "reports": [
+      [
+        0,
+        "Editor",
+        "yes"
+      ],
+      [
+        0,
+        "Editor",
+        "withdraw"
+      ]
+    ]
+  },
+  "C07": {
+    "policy": [
+      "unless_filed",
+      0
+    ],
+    "reports": [
+      null,
+      [
+        0,
+        "Representative",
+        "yes"
+      ]
+    ]
+  },
+  "C08": {
+    "policy": [
+      "and",
+      0,
+      [
+        "or",
+        1,
+        2
+      ]
+    ],
+    "reports": [
+      [
+        0,
+        "Facilities",
+        "yes"
+      ],
+      [
+        2,
+        "Security",
+        "yes"
+      ],
+      [
+        2,
+        "Security",
+        "withdraw"
+      ]
+    ]
+  },
+  "C09": {
+    "policy": [
+      "and",
+      [
+        "or",
+        0,
+        1
+      ],
+      2
+    ],
+    "reports": [
+      [
+        2,
+        "Traffic",
+        "no"
+      ],
+      [
+        0,
+        "Depot",
+        "yes"
+      ]
+    ]
+  },
+  "C10": {
+    "policy": [
+      "and",
+      [
+        "or",
+        0,
+        1
+      ],
+      2
+    ],
+    "reports": [
+      [
+        1,
+        "Studio",
+        "yes"
+      ],
+      [
+        2,
+        "Packing",
+        "yes"
+      ]
+    ]
+  },
+  "C11": {
+    "policy": 0,
+    "reports": [
+      [
+        0,
+        "Night desk",
+        "yes"
+      ],
+      [
+        0,
+        "Day desk",
+        "no"
+      ],
+      [
+        0,
+        "Night desk",
+        "withdraw"
+      ]
+    ]
+  },
+  "C12": {
+    "policy": [
+      "or",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Artist liaison",
+        "yes"
+      ],
+      [
+        0,
+        "Artist liaison",
+        "withdraw"
+      ]
+    ]
+  },
+  "C13": {
+    "policy": [
+      "and",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Transport",
+        "yes"
+      ],
+      [
+        1,
+        "Guides",
+        "yes"
+      ]
+    ]
+  },
+  "C14": {
+    "policy": 0,
+    "reports": [
+      null,
+      [
+        0,
+        "Chair",
+        "no"
+      ]
+    ]
+  },
+  "C15": {
+    "policy": 0,
+    "reports": [
+      null,
+      [
+        0,
+        "Inspector",
+        "yes"
+      ]
+    ]
+  },
+  "C16": {
+    "policy": [
+      "not",
+      0
+    ],
+    "reports": [
+      [
+        0,
+        "Shop",
+        "no"
+      ],
+      [
+        0,
+        "Events",
+        "yes"
+      ]
+    ]
+  },
+  "C17": {
+    "policy": 0,
+    "reports": [
+      [
+        0,
+        "Edit desk",
+        "yes"
+      ],
+      [
+        0,
+        "Edit desk",
+        "no"
+      ]
+    ]
+  },
+  "C18": {
+    "policy": [
+      "or",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Window",
+        "yes"
+      ],
+      [
+        0,
+        "Registry",
+        "yes"
+      ],
+      [
+        0,
+        "Window",
+        "withdraw"
+      ]
+    ]
+  },
+  "C19": {
+    "policy": [
+      "and",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Maps",
+        "no"
+      ],
+      [
+        0,
+        "Maps",
+        "yes"
+      ]
+    ]
+  },
+  "C20": {
+    "policy": [
+      "unless_filed",
+      0
+    ],
+    "reports": [
+      [
+        0,
+        "Box office",
+        "no"
+      ],
+      [
+        0,
+        "Promoter",
+        "yes"
+      ]
+    ]
+  },
+  "C21": {
+    "policy": [
+      "not",
+      0
+    ],
+    "reports": [
+      [
+        0,
+        "Weather",
+        "yes"
+      ],
+      [
+        0,
+        "Weather",
+        "no"
+      ]
+    ]
+  },
+  "C22": {
+    "policy": [
+      "or",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Harbor",
+        "no"
+      ],
+      [
+        1,
+        "Waterways",
+        "yes"
+      ]
+    ]
+  },
+  "C23": {
+    "policy": [
+      "and",
+      0,
+      1
+    ],
+    "reports": [
+      null,
+      [
+        0,
+        "Maintenance",
+        "no"
+      ]
+    ]
+  },
+  "C24": {
+    "policy": [
+      "or",
+      0,
+      1
+    ],
+    "reports": [
+      [
+        0,
+        "Layout",
+        "yes"
+      ],
+      null
+    ]
+  }
+}
