@@ -1,0 +1,207 @@
+[
+ {
+  "facts": [
+   "The weekend is 17 and 18 April",
+   "the fee is 45 dollars",
+   "we meet at the north trailhead",
+   "The talk takes 30 minutes",
+   "Lena brings the projector",
+   "Lunch costs 12 dollars per person",
+   "The server runs Python 3.11",
+   "The room holds 40 people",
+   "The newsletter goes out on Tuesday",
+   "The report is for Mara"
+  ],
+  "changes": [
+   [
+    "The fee drops to 40.",
+    "I2"
+   ],
+   [
+    "We meet at the south trailhead, the north lot is closed.",
+    "I3"
+   ],
+   [
+    "Oh, and we meet at the south trailhead, the north lot is closed.",
+    "I3"
+   ],
+   [
+    "The weekend moved to 24 and 25 April.",
+    "I1"
+   ],
+   [
+    "The talk is 45 minutes now.",
+    "I4"
+   ],
+   [
+    "Tom brings the projector.",
+    "I5"
+   ],
+   [
+    "Lunch went up to 14 dollars.",
+    "I6"
+   ],
+   [
+    "The server is on Python 3.13 since today.",
+    "I7"
+   ],
+   [
+    "The room only holds 30.",
+    "I8"
+   ],
+   [
+    "The newsletter goes out on Wednesday.",
+    "I9"
+   ],
+   [
+    "The report is for Ben.",
+    "I10"
+   ],
+   [
+    "The fee is 50 dollars.",
+    "I2"
+   ],
+   [
+    "Fee is now 55.",
+    "I2"
+   ],
+   [
+    "The talk got cut to 20 minutes.",
+    "I4"
+   ],
+   [
+    "We now meet at the visitor center.",
+    "I3"
+   ],
+   [
+    "Turns out the room holds 60 people.",
+    "I8"
+   ],
+   [
+    "Lunch is 10 dollars now.",
+    "I6"
+   ],
+   [
+    "The weekend is 8 and 9 May.",
+    "I1"
+   ],
+   [
+    "Anna brings the projector instead.",
+    "I5"
+   ],
+   [
+    "The newsletter moves to Friday.",
+    "I9"
+   ],
+   [
+    "Dates changed, the weekend is 1 and 2 May.",
+    "I1"
+   ],
+   [
+    "We meet at the lodge now.",
+    "I3"
+   ],
+   [
+    "Ben brings the projector.",
+    "I5"
+   ],
+   [
+    "The server runs Python 3.12 now.",
+    "I7"
+   ],
+   [
+    "The room holds 45 people after all.",
+    "I8"
+   ],
+   [
+    "The newsletter goes out on Monday, not Tuesday.",
+    "I9"
+   ],
+   [
+    "So the report is for the board.",
+    "I10"
+   ],
+   [
+    "The fee is 42 dollars and lunch costs 11.",
+    "I2"
+   ]
+  ],
+  "others": [
+   "Write mail.txt, a reminder mail to the members.",
+   "The fee section needs a table.",
+   "The talk was great.",
+   "Add a line about lunch.",
+   "The fee is 45 dollars.",
+   "Lena brings snacks.",
+   "Two members asked about the fee.",
+   "The server log is 40 MB.",
+   "The room is on the second floor.",
+   "The dinner costs 30 dollars.",
+   "Lunch is at 12.",
+   "The report has 3 typos.",
+   "The newsletter has 200 readers.",
+   "We meet at the north trailhead.",
+   "The page about the weekend loads slowly.",
+   "40 people opened the newsletter.",
+   "The talk starts at 10.",
+   "The parking costs 5 dollars.",
+   "Put the fee in bold.",
+   "The report is finished.",
+   "The fee table looks good.",
+   "Lena brings her dog.",
+   "The weekend page has 3 pictures.",
+   "We meet a lot of people at the lodge.",
+   "The server restarts at 4.",
+   "Mara wants the report.",
+   "The room costs 200 dollars.",
+   "The talk is on Python.",
+   "Lunch takes 45 minutes.",
+   "The newsletter goes out to 300 people.",
+   "Write that the fee is 40 dollars for students.",
+   "The projector is broken.",
+   "Two rooms hold 80 people."
+  ]
+ },
+ {
+  "facts": [
+   "It listens on port 8080",
+   "the photos live in /srv/photos",
+   "We use Postgres 15",
+   "The API runs on https://api.trail.dev/v1",
+   "The tests run in 40 seconds",
+   "The logs go to /var/log/trail"
+  ],
+  "changes": [
+   [
+    "By the way, the photos moved to /data/photos, and the server listens on port 9000 now because 8080 is taken.",
+    "I1"
+   ],
+   [
+    "The photos are in /data/photos now.",
+    "I2"
+   ],
+   [
+    "We're on Postgres 16 now.",
+    "I3"
+   ],
+   [
+    "The logs go to /data/log now.",
+    "I6"
+   ],
+   [
+    "The server listens on port 9000.",
+    "I1"
+   ]
+  ],
+  "others": [
+   "The photos look blurry.",
+   "Port 22 is closed.",
+   "The tests fail on port 9000.",
+   "The logs are too long.",
+   "Open /srv/photos/a.jpg and look at it.",
+   "We use Redis 7 for the cache.",
+   "The tests take 40 seconds.",
+   "The backup goes to /mnt/usb."
+  ]
+ }
+]

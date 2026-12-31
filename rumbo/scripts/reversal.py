@@ -88,6 +88,82 @@ def turns_around(new, old, sentence):
     return (len(new["what"]) == len(old["what"]) == 2 and new["what"][-1] == old["what"][-1] and new["where"] == old["where"])
 
 
+# The parts of "The weekend is 17 April, the fee is 45 dollars, and we meet at the lodge".
+CLAUSE = re.compile(r"[;.]\s+|\s+(?:because|since|as)\s+|,\s+(?:and |but |so )?|\s+(?:and|but)\s+(?=(?:we|the|it|they|i|he|she)\b"
+                    r"|[\w ]{1,30}?\b(?:is|are|costs?|takes?|starts?|holds?)\b)", re.I)
+LEAD = re.compile(r"^(?:oh|ah|btw|by the way|update|so|and|also|now|turns out|actually|sorry)\b[,:]?\s*(?:and\s+|that\s+)?", re.I)
+ORDER = re.compile(r"^(?:please\s+)?(?:write|add|make|fix|show|print|put|give|list|create|change|run|test|move|send|check|look|tell|use)\b", re.I)
+STATES = frozenset("""take cost run hold bring meet become moved move drop dropped rise raised went got come came turn cut open close start end
+begin last goes stand weigh sit happen per person people minute hour day dollar euro pound mile km since live sit store""".split())
+KINDS = (re.compile(r"[$\u20ac\u00a3]?\d[\d.,]*(?:k|m)?"), re.compile(r"\d[\d:]*(?:am|pm)|\d+:\d+"), re.compile(r"\w+day|today|tomorrow|tonight"),
+         re.compile(r"[a-z]+"), re.compile(r".*/.*"))
+PATH = re.compile(r"^[\w.~-]*/[\w./-]+$")
+
+
+UNITS = (re.compile(r"[$\u20ac\u00a3]\s?\d|\d\s?(?:dollars?|euros?|pounds?)\b", re.I), re.compile(r"\d\s?(?:minutes?|hours?|min|h)\b", re.I),
+         re.compile(r"\d\s?(?:people|guests?|members?|seats?)\b", re.I), re.compile(r"\d\s?(?:km|kilomet\w+|miles?|met(?:er|re)s?)\b", re.I))
+
+
+def _unit(clause):
+    return next((n for n, unit in enumerate(UNITS) if unit.search(clause)), None)
+
+
+def _kinds(values):
+    return {next((n for n, kind in enumerate(KINDS) if kind.fullmatch(value)), len(KINDS)) for value in values}
+
+
+def _facts(text):
+    """The clauses of a statement as (what it is about, its other words, its values)."""
+    out = []
+    for clause in CLAUSE.split(" ".join(text.split())):
+        clause = LEAD.sub("", clause)
+        words = _words(clause)
+        plain = [word for word in words if not VALUE.match(word) and not PATH.match(word)]
+        if words and not ORDER.match(clause) and len(clause.split()) <= 14:
+            out.append((re.match(r"(?:it|they|we)\b", clause, re.I), plain, set(words) - set(plain), clause))
+    return out
+
+
+PLACED = re.compile(r"\b(for|at|in|by|to|on|with)\b", re.I)
+WHEN = re.compile(r"\b(?:starts?|begins?|opens?|closes?|ends?)\b|\bat \d", re.I)
+# A subject and a verb: "The report is for Mara", not "Hotel near the station" or "Quote prices in euros".
+STATED = re.compile(r"^\S+(?: \S+){0,6}? (?:is|are|was|will|has|have|had|goes|go|went|meet|live|listen|sit|use|run|store|moved?|dropped|raised|got|turn|"
+                    r"(?:cost|take|hold|bring|meet|live|listen|sit|use|run|store|start|begin|end|open|close|drop|rise|move|change|come|pay|get|need|cover)s?)\b", re.I)
+DENIED = re.compile(r"\b(?:no|not|never|\w+n't)\b", re.I)
+
+
+def _same_fact(new, old):
+    """Whether one clause gives the fact of the other anew."""
+    (_it, plain, values, clause), (it, before, old_values, was) = new, old
+    if values or old_values:
+        # The same thing, and nothing that the old fact does not speak of, with another value of that kind.
+        own, units = set(plain) - STATES, {_unit(clause), _unit(was)} - {None}
+        return bool(len(units) < 2 and values and old_values and own and len(own - set(before)) <= (1 if it and len(own) > 1 else 0) and _kinds(values) & _kinds(old_values)
+                    and values - old_values and old_values - values and bool(WHEN.search(clause)) == bool(WHEN.search(was)))
+    if DENIED.search(was) or not STATED.search(clause) or not STATED.search(was):
+        return False
+    shared, more, gone = set(plain) & set(before), set(plain) - set(before), set(before) - set(plain)
+    if not shared or not more or len(more) > 2 or not gone:
+        return False
+    if plain[0] != before[0]:  # "Tom brings the projector" after "Lena brings the projector"
+        return len(gone) == 1 and len(shared) >= 2
+    links = [match.group(1).lower() for match in (PLACED.search(clause), PLACED.search(was)) if match]
+    return len(gone) <= 2 and len(links) == 2 and links[0] == links[1]
+
+
+def new_values(sentence, items):
+    """Ids of the items of which the sentence gives one fact anew: "The fee drops to 40" after "The fee is 45 dollars",
+    "We meet at the south gate" after "We meet at the north gate"."""
+    hits = []
+    for new in _facts(sentence):
+        if new[1] and not DENIED.search(new[3]):
+            for item in reversed(items):
+                if item["id"] not in hits and any(old[1] and _same_fact(new, old) for old in _facts(
+                        item.get("quote") or item.get("text") or "")):
+                    hits.append(item["id"])
+    return hits
+
+
 def lifts(sentence, items):
     """about() for a sentence that no cue marks as a decision: it has to lift something in so many words, or begin
     with a word of the item it turns around ("Delete the raw data" after "Never delete raw data")."""
