@@ -286,6 +286,22 @@ MAYBE_SETTLED = _lazy_pattern(
 NUDGE_MAYBE = ("The user just wrote: %s. If that holds for later work too (a rule, a limit, an option turned down, something "
                "put off), a later session will not know it: start one now, with each such sentence of theirs as the quote, "
                "one per line (see the commitments skill). If it is only about this step, go on without one:")
+# Facts the work rests on: "The fee is 45 dollars and we meet on 17 April." Files repeat them, and a later change has to find them.
+_FACT_MONTH = r"(?:(?:jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*|may)"
+_FACT_VALUE = (r"(?:[$\u20ac\u00a3]\s?\d[\d,.]*|\b\d[\d,.]*\s?(?:k\b|dollars?|euros?|pounds?|usd|eur|gbp|percent\b|%|people|guests?|members?|testers?|seats?|"
+               r"hours?|days?|weeks?|months?|km\b|kilometers?|kilometres?|miles?|kg\b|square)"
+               r"|\b\d{1,2}(?:st|nd|rd|th)?(?:\s*(?:and|to|or|-|\u2013)\s*\d{1,2}(?:st|nd|rd|th)?)?\s+(?:of\s+)?" + _FACT_MONTH + r"\b"
+               r"|\b" + _FACT_MONTH + r"\.?\s+\d{1,2}\b|\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\b\d{1,2}(?::\d{2})?\s?[ap]m\b"
+               # A port, a folder, an address, a version.
+               r"|\bport \d{2,5}\b|(?<![\w./])~?/[\w.-]+/[\w./-]*\w|\bhttps?://\S+|\b(?:python|node|java|go|ruby|php|postgres\w*|mysql|bash|version|swift|xcode|ios|"
+               r"macos|ubuntu|debian|django|react) \d+(?:\.\d+)*\b)")
+FACTS = _lazy_pattern(
+    r"^(?!.*\b(?:error|crash\w*|fail\w*|bug|broken|exception|traceback|line \d+)\b)(?!(?:write|add|make|fix|show|print|return|use|give|list|create|change|run|test|it (?:is|takes|has|says|costs)|this|that|what|which|how|why|when|if)\b)"
+    r"[^?]{0,200}?\b(?:is|are|was|will be|costs?|starts?|begins?|ends?|opens?|closes?|meets?|runs? (?:from|on|until)|takes?|have|has|"
+    r"pay|charge|expect|leave|arrive|get|lives?|listens?|sits?|uses?|stores?|runs?|supports?|targets?|goes|go)\b[^?]{0,120}?" + _FACT_VALUE, re.IGNORECASE)
+NUDGE_FACTS = ("The user just gave facts that this work rests on: %s. Files you write will repeat them, and a later session has to know "
+               "them, also to correct every file when one changes. Start one now, with each such sentence of theirs as the quote, one per "
+               "line (see the commitments skill). Only if nothing will build on this step, go on without one:")
 NUDGE_TEMPLATE = (
     'rumbo: no decision record yet. %s\n'
     'python3 "%s" init --record "%s"%s --objective "<goal>" --quote - <<\'QUOTE\'\n'
@@ -7839,7 +7855,9 @@ def _said_so_far(prompt, session_id):
         except (OSError, ValueError):
             before = messages = asked = 0
         messages += 0 if prompt.lstrip().startswith("/") else 1
-        maybe = [] if asked else quotes or [
+        facts = [sentence for sentence, _listed, _ruled in _capture().typed_rows(prompt, sys.modules[__name__])
+                 if len(sentence) <= 300 and "?" not in sentence and FACTS.search(sentence)][:3]
+        maybe = [] if asked else (facts, ) if facts else quotes or [
             sentence for sentence, _listed, _ruled in _capture().typed_rows(prompt, sys.modules[__name__])
             if "?" not in sentence and MAYBE_SETTLED.search(sentence)][:3]
         with _open_marker(path, "w") as handle:
@@ -7886,9 +7904,14 @@ def maybe_nudge(args, payload):
             reason = NUDGE_STEPS % steps
         elif said >= RULES_LISTED:
             reason = NUDGE_SAID % (said, "; ".join(_display_json(_short_quote(quote)) for quote in quotes))
+        elif reason is NUDGE_PLANNING and isinstance(maybe, tuple):
+            reason = NUDGE_FACTS % "; ".join(_display_json(_short_quote(sentence)) for sentence in maybe[0])
         elif reason is None:
             if messages >= LOOK_BACK:
                 reason = NUDGE_LOOK_BACK % messages
+            elif isinstance(maybe, tuple):
+                early = True
+                reason = NUDGE_FACTS % "; ".join(_display_json(_short_quote(sentence)) for sentence in maybe[0])
             elif maybe:
                 early = True
                 reason = NUDGE_MAYBE % "; ".join(_display_json(_short_quote(sentence)) for sentence in maybe)

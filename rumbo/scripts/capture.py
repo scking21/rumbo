@@ -503,7 +503,7 @@ def fingerprint(quote, R):
 def _in_force(record):
     items = record.get("items") or []
     replaced = {ref for item in items for ref in item.get("replaces") or []}
-    return [item for item in items if item["id"] not in replaced and item["status"] not in ("done", "rejected")]
+    return [item for item in items if item["id"] not in replaced and item.get("status") not in ("done", "rejected")]
 
 
 def _reversal():
@@ -562,6 +562,14 @@ def _turned_around(sentence, kind, record, lifts=False):
     reversal = _reversal()
     sentence = EMPHASIS.sub("", sentence)
     return reversal.lifts(sentence, items) if lifts else reversal.about(sentence, items)
+
+
+def _new_facts(sentence, record):
+    """Ids of the decisions of which this statement gives a value or a place anew."""
+    if QUESTION.search(sentence) or COMPLAINT.match(sentence) or len(sentence.split()) > 40:
+        return []
+    items = [item for item in _in_force(record) if item.get("status") not in ("deferred", "rejected")]
+    return _reversal().new_values(EMPHASIS.sub("", sentence), items)[:3] if items else []
 
 
 def _work_scope(quote):
@@ -683,7 +691,9 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
     for sentence, listed, ruled in rows:
         if len(sentence) > 400:
             continue
-        kind_status = classify_row(sentence, listed, ruled) or _lifted(sentence, record) or _progress(sentence)
+        kind_status = classify_row(sentence, listed, ruled) or _lifted(sentence, record)
+        anew = _new_facts(sentence, record) if not kind_status or kind_status[0] in ("correct", "constraint", "adopt") else []
+        kind_status = kind_status or (("correct", "commitment") if anew else _progress(sentence))
         if not kind_status:
             continue
         quote = R._fold(sentence)
@@ -711,7 +721,7 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
         if scope:
             row["scope"] = scope.group(0)
         changes = _changes(sentence, record, R) if kind in ("reject", "correct", "defer", "rule") else []
-        changes = list(dict.fromkeys(changes + _turned_around(sentence, kind, record)))[:3]
+        changes = list(dict.fromkeys(changes + anew + _turned_around(sentence, kind, record)))[:3]
         if changes:
             row["changes"] = changes
         values = _values(sentence)
@@ -1354,6 +1364,28 @@ def _picked(words, number):
             "status": status if status in ("rejected", "deferred", "preference") else "commitment"}
 
 
+FACT_JOIN = _lazy(r",\s+(?:and |but )?|\s+and\s+(?=(?:we|the|it|they|i)\b)", re.I)
+FACT_VERB = _lazy(r"\b(?:is|are|was|will|costs?|starts?|begins?|ends?|meets?|opens?|closes?|runs?|takes?|has|have|holds?|brings?|pays?|gets?|goes?|comes?|lives?|listens?|sits?|uses?|stores?)\b", re.I)
+
+
+def _fact_parts(line, R):
+    """"The weekend is 17 April, the fee is 45 dollars, and we meet at the lodge" as three facts, so that a later
+    change replaces one of them. A part without a verb of its own keeps the sentence whole."""
+    parts = [part.strip() for part in FACT_JOIN.split(line)] if R.FACTS.search(line) else []
+    if len(parts) < 2 or len(parts) > 6 or any(len(part.split()) < 3 or not FACT_VERB.search(part) for part in parts):
+        return [line]
+    return parts
+
+
+def _as_written(line, messages):
+    """The user's own spelling of a line that the agent cut out of a sentence: "The fee is 45 dollars." for "..., the
+    fee is 45 dollars, and ...". The Stop gate looks for the exact words."""
+    words = line.rstrip(".,; ").split()
+    found = re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, words)) + r"(?!\w)", re.I) if len(words) >= 3 else None
+    match = next((match for match in map(found.search, reversed(messages)) if match), None) if found else None
+    return match.group(0) if match else line
+
+
 def picked_lines(record, transcript, R):
     """The record with an item for each line of a quote that gives rules in place of a goal, or None.
 
@@ -1374,10 +1406,14 @@ def picked_lines(record, transcript, R):
         # One piece of a message is the goal, unless it is a rule: "Dates like 29 Dec in everything I read."
         kind = (classify(whole) or ("",))[0]
         if "\n" in whole.strip() or len(whole) > 400 or kind == "goal" or R._fold(opening) in R._fold(whole) \
-                or R._fold(whole) in R._fold(opening) or not (_is_a_decision(whole) or R.MAYBE_SETTLED.search(whole)):
+                or R._fold(whole) in R._fold(opening) or not (
+                    _is_a_decision(whole) or R.MAYBE_SETTLED.search(whole) or R.FACTS.search(whole)):
             return None
-        return dict(record, objective=dict(record["objective"], quote=opening), items=[_picked(whole.strip(), 1)])
+        return dict(record, objective=dict(record["objective"], quote=opening), items=[
+            _picked(part, number) for number, part in enumerate(_fact_parts(whole.strip(), R), 1)])
     lines = [LIST_MARK.sub("", line.strip()).strip(" \"\u201c\u201d") for line in whole.split("\n")]
+    lines = [line if any(R._quote_in(R._fold(line), message) for message in folded) else _as_written(line, messages)
+             for line in lines]
     lines = list(dict.fromkeys(line for line in lines if line))
     if not 2 <= len(lines) <= MAX_FROM_LIST or any(
             len(line) > 400 or not any(R._quote_in(R._fold(line), message) for message in folded) for line in lines):
@@ -1387,7 +1423,8 @@ def picked_lines(record, transcript, R):
     for line in lines:
         if R._quote_in(R._fold(line), R._fold(goal)) or R._quote_in(R._fold(goal), R._fold(line)):
             continue
-        items.append(_picked(line, len(items) + 1))
+        for part in _fact_parts(line, R):
+            items.append(_picked(part, len(items) + 1))
     return dict(record, objective=dict(record["objective"], quote=goal), items=items) if items else None
 
 
@@ -1578,6 +1615,9 @@ def _add_rows(args, R):
     return store, [pending[pid] for pid in ids], None
 
 
+REPLACES_SAID = _lazy(r"\s*[(\[]?\breplac(?:es|ing) (?:(I\d+)\b)?[^.\[\]]*[)\].]*\s*$", re.I)
+
+
 def cmd_add(args, R):
     store = None
     if args.from_id:
@@ -1602,6 +1642,13 @@ def cmd_add(args, R):
     if args.id and not ITEM_ID.fullmatch(args.id):
         print("RECORD_BAD_ID: --id is a letter, then up to 31 letters, digits, '.', '_' or '-'")
         return 1
+
+    # "The fee is 40 dollars (replaces I2)": agents say it in the text, and the old item would stay in force.
+    changes = (rows[0] or {}).get("changes") or []
+    named = REPLACES_SAID.search(args.text or "") if changes and not args.replaces else None
+    if named and (named.group(1) in changes or not named.group(1) and len(changes) == 1):
+        args.replaces = [named.group(1) or changes[0]]
+        args.text = args.text[:named.start()].rstrip(" ,;") or args.text
 
     def build(record):
         taken, items = list(record.get("items") or []), []
@@ -1652,7 +1699,24 @@ def cmd_add(args, R):
         ruled_out = _ruled_out(item, R)
         if ruled_out:
             print(ruled_out % (args.record, item["id"]))
+        left = _left_behind(args.record, item, R) if item.get("replaces") else None
+        if left:
+            print(left)
     return 0
+
+
+def _left_behind(path, item, R):
+    """The files that still have the wording of what this item replaces, as a line for the agent, or None."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            import stale
+        finally:
+            sys.path.pop(0)
+        old = "\n".join(row["quote"] for row in R.load_record(path)["items"] if row["id"] in item["replaces"])
+        return stale.note(path, old, item["quote"], _reversal())
+    except Exception:
+        return None
 
 
 def _heard_before(path, rows, items, R):
