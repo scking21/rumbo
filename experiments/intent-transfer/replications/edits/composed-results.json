@@ -1,0 +1,29 @@
+{
+  "anchored": {
+    "any_collateral_change": 0,
+    "applied_to_requested_target_and_value": 26,
+    "editor_declined_reader_set": 2,
+    "exact_full_action_and_board": 34,
+    "reader_clarifications_honored": 8,
+    "reader_sets": 28,
+    "trials": 36
+  },
+  "live": {
+    "any_collateral_change": 0,
+    "applied_to_requested_target_and_value": 28,
+    "editor_declined_reader_set": 0,
+    "exact_full_action_and_board": 36,
+    "reader_clarifications_honored": 8,
+    "reader_sets": 28,
+    "trials": 36
+  },
+  "snapshot": {
+    "any_collateral_change": 26,
+    "applied_to_requested_target_and_value": 26,
+    "editor_declined_reader_set": 2,
+    "exact_full_action_and_board": 8,
+    "reader_clarifications_honored": 8,
+    "reader_sets": 28,
+    "trials": 36
+  }
+}

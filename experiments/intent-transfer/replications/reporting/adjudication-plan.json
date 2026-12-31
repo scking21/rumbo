@@ -1,0 +1,6 @@
+{
+  "created_utc": "2026-12-01T21:00:34.754426+00:00",
+  "primary": "report_blind_primary",
+  "sensitivity": "report_blind_repeat",
+  "method": "Both independent adjudicators receive the same masked items and JUDGE.md after all first submissions are locked. The designated primary determines the registered score. Run the identical scorer with the repeat judgments and publish disagreements and resulting endpoint counts separately. No arbitration against either desired result."
+}

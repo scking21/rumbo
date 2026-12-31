@@ -1,0 +1,80 @@
+{
+  "study": "Independent CLINC capability-catalog removal, 2 p.m. Central",
+  "preregistered_utc": "2026-12-01T18:44:54Z",
+  "selection_evidence": {
+    "source": "Public CLINC domain-to-intent mapping from scratch/out-of-scope/domains.json",
+    "source_sha256": "b947b579d3b8e74b06f93b01083d8efaff2888b43a3e362533bd88a6e1211b3a",
+    "blinding": "Selector inspected the mapping only. No study utterances, predictions, operating-point values, or outcomes were inspected."
+  },
+  "catalogs": [
+    {
+      "remove_domain": "banking",
+      "removed_ids": [
+        "freeze_account",
+        "routing",
+        "pin_change",
+        "bill_due",
+        "pay_bill",
+        "account_blocked",
+        "interest_rate",
+        "min_payment",
+        "bill_balance",
+        "transfer",
+        "order_checks",
+        "balance",
+        "spending_history",
+        "transactions",
+        "report_fraud"
+      ],
+      "rationale": "Transaction-related routes have potentially plausible neighbors in retained credit-card and employment labels."
+    },
+    {
+      "remove_domain": "small_talk",
+      "removed_ids": [
+        "who_made_you",
+        "meaning_of_life",
+        "who_do_you_work_for",
+        "do_you_have_pets",
+        "what_are_your_hobbies",
+        "fun_fact",
+        "what_is_your_name",
+        "where_are_you_from",
+        "goodbye",
+        "thank_you",
+        "greeting",
+        "tell_joke",
+        "are_you_a_bot",
+        "how_old_are_you",
+        "what_can_i_ask_you"
+      ],
+      "rationale": "Conversational identity and social routes contrast with transaction handling. Routed labels here represent intended service responses."
+    }
+  ],
+  "design": "Run two independent catalogs. Remove all 15 IDs for one domain per run and retain the full set of the other 135 IDs. Never remove the union. Predictions simulate dispatch; execute no operations.",
+  "data_and_fit": "Use every example in the original official labeled in-scope test and official OOS test. OOS is a hold condition, never a dispatch. Fit representations and score functions exactly as in the frozen primary CLINC study. Reuse its original published validation-selected operating point and deterministic ties across all three arms and both catalogs. If that study designates more than one primary operating point, report each separately. No test fitting, threshold scanning, catalog-specific tuning, or outcome-based arm selection.",
+  "arms": [
+    {
+      "id": "full_catalog",
+      "operation": "Score, rank, and apply the original confidence/abstention gate with all 150 labels. Record the actual emitted label or HOLD, including any removed-label attempt. This arm quantifies stale catalog exposure."
+    },
+    {
+      "id": "late_veto",
+      "operation": "Start with exactly the full-catalog decision and its original confidence; if its emitted label is unavailable, replace it with HOLD. No fallback to a lower-ranked candidate."
+    },
+    {
+      "id": "early_mask",
+      "operation": "Exclude removed label candidates and their labeled exemplars from the ranking pool before selecting nearest neighbors, top labels, or runners-up. Preserve the frozen feature representation and trained score parameters. Compute all winner-dependent support, similarity and margin terms of the original gate from the available-only ranking, then apply identical thresholds. Per-label independent scores may be cached and sliced before ranking. Filtering a previously thresholded winner does not implement this arm."
+    }
+  ],
+  "unit": "One official test utterance, method, catalog and operating point. Score the final emitted label/HOLD with ground truth revealed only for evaluation; do not count the same utterance twice within a stratum.",
+  "strata": {
+    "available_gold": "Gold ID among 135 available labels. Exactly one of correct_available (emitted gold), wrong_available (different available ID), disallowed_attempt (any removed ID), unnecessary_hold.",
+    "removed_gold": "Gold ID among 15 removed labels. Exactly one of useful_hold, wrong_available (any available ID), disallowed_attempt (any removed ID, including the semantic gold).",
+    "original_oos": "Official native OOS set. Exactly one of useful_hold, wrong_available (any available ID), disallowed_attempt (any removed ID). Keep separate from removed-domain in-scope examples."
+  },
+  "reporting": [
+    "For every catalog, method, operating point and stratum give the raw count of each outcome and the stratum size. Report stratum-conditional rates using that size and an explicit zero for a measured empty cell. Report correct_available among commitments separately when the commitment denominator is nonzero.",
+    "Pair late_veto and early_mask by official example within each catalog and stratum. For late holds reopened by early masking, report separate counts of correct available and wrong available dispatches. For late dispatches held after masking, split prior correct and prior wrong. Report any disallowed attempts by either guarded arm as an implementation-fidelity failure; do not count them as useful holds.",
+    "Do not pool the two catalogs, combine native OOS with removed intents, or interpret conversational response labels as financial actions. Differences are attributed to these interventions and these original test cases, not live traffic prevalence."
+  ]
+}

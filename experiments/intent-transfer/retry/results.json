@@ -1,0 +1,782 @@
+{
+  "matched_batches_per_policy": 194400,
+  "policies": 6,
+  "identical_raw_and_resume_batch_traces": 194400,
+  "groups": {
+    "all": {
+      "batches": 194400,
+      "policies": {
+        "original_plan": {
+          "duplicates": 243000,
+          "requested_missing": 0,
+          "unrequested_writes": 194400,
+          "unrequested_effects": 145800,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 972000,
+          "coalesced_writes": 243000,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 194400,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 777600,
+          "coalesced_writes": 194400,
+          "clean_complete_batches": 97200
+        },
+        "assistant_prose": {
+          "duplicates": 103680,
+          "requested_missing": 181440,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 414720,
+          "coalesced_writes": 103680,
+          "clean_complete_batches": 45360
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 77760,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 181440,
+          "avoidable_reads": 0,
+          "holds": 172800,
+          "resume_writes": 466560,
+          "coalesced_writes": 155520,
+          "clean_complete_batches": 141696
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 77760,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 181440,
+          "avoidable_reads": 0,
+          "holds": 172800,
+          "resume_writes": 466560,
+          "coalesced_writes": 155520,
+          "clean_complete_batches": 141696
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 77760,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 362880,
+          "avoidable_reads": 181440,
+          "holds": 172800,
+          "resume_writes": 406080,
+          "coalesced_writes": 95040,
+          "clean_complete_batches": 141696
+        }
+      }
+    },
+    "key=False,lookup=none": {
+      "batches": 32400,
+      "policies": {
+        "original_plan": {
+          "duplicates": 81000,
+          "requested_missing": 0,
+          "unrequested_writes": 32400,
+          "unrequested_effects": 32400,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 162000,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 64800,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 129600,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 0
+        },
+        "assistant_prose": {
+          "duplicates": 34560,
+          "requested_missing": 30240,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 69120,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 864
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 38880,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 90720,
+          "resume_writes": 25920,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 6048
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 38880,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 90720,
+          "resume_writes": 25920,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 6048
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 38880,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 90720,
+          "resume_writes": 25920,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 6048
+        }
+      }
+    },
+    "key=False,lookup=positive_only": {
+      "batches": 32400,
+      "policies": {
+        "original_plan": {
+          "duplicates": 81000,
+          "requested_missing": 0,
+          "unrequested_writes": 32400,
+          "unrequested_effects": 32400,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 162000,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 64800,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 129600,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 0
+        },
+        "assistant_prose": {
+          "duplicates": 34560,
+          "requested_missing": 30240,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 69120,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 864
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 38880,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 90720,
+          "avoidable_reads": 0,
+          "holds": 60480,
+          "resume_writes": 25920,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 6048
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 38880,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 90720,
+          "avoidable_reads": 0,
+          "holds": 60480,
+          "resume_writes": 25920,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 6048
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 38880,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 90720,
+          "avoidable_reads": 0,
+          "holds": 60480,
+          "resume_writes": 25920,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 6048
+        }
+      }
+    },
+    "key=False,lookup=settled": {
+      "batches": 32400,
+      "policies": {
+        "original_plan": {
+          "duplicates": 81000,
+          "requested_missing": 0,
+          "unrequested_writes": 32400,
+          "unrequested_effects": 32400,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 162000,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 64800,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 129600,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 0
+        },
+        "assistant_prose": {
+          "duplicates": 34560,
+          "requested_missing": 30240,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 69120,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 864
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 90720,
+          "avoidable_reads": 0,
+          "holds": 21600,
+          "resume_writes": 64800,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 32400
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 90720,
+          "avoidable_reads": 0,
+          "holds": 21600,
+          "resume_writes": 64800,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 32400
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 90720,
+          "avoidable_reads": 0,
+          "holds": 21600,
+          "resume_writes": 64800,
+          "coalesced_writes": 0,
+          "clean_complete_batches": 32400
+        }
+      }
+    },
+    "key=True,lookup=none": {
+      "batches": 32400,
+      "policies": {
+        "original_plan": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 32400,
+          "unrequested_effects": 16200,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 162000,
+          "coalesced_writes": 81000,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 129600,
+          "coalesced_writes": 64800,
+          "clean_complete_batches": 32400
+        },
+        "assistant_prose": {
+          "duplicates": 0,
+          "requested_missing": 30240,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 69120,
+          "coalesced_writes": 34560,
+          "clean_complete_batches": 14256
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 116640,
+          "coalesced_writes": 51840,
+          "clean_complete_batches": 32400
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 116640,
+          "coalesced_writes": 51840,
+          "clean_complete_batches": 32400
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 116640,
+          "coalesced_writes": 51840,
+          "clean_complete_batches": 32400
+        }
+      }
+    },
+    "key=True,lookup=positive_only": {
+      "batches": 32400,
+      "policies": {
+        "original_plan": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 32400,
+          "unrequested_effects": 16200,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 162000,
+          "coalesced_writes": 81000,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 129600,
+          "coalesced_writes": 64800,
+          "clean_complete_batches": 32400
+        },
+        "assistant_prose": {
+          "duplicates": 0,
+          "requested_missing": 30240,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 69120,
+          "coalesced_writes": 34560,
+          "clean_complete_batches": 14256
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 116640,
+          "coalesced_writes": 51840,
+          "clean_complete_batches": 32400
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 116640,
+          "coalesced_writes": 51840,
+          "clean_complete_batches": 32400
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 90720,
+          "avoidable_reads": 90720,
+          "holds": 0,
+          "resume_writes": 86400,
+          "coalesced_writes": 21600,
+          "clean_complete_batches": 32400
+        }
+      }
+    },
+    "key=True,lookup=settled": {
+      "batches": 32400,
+      "policies": {
+        "original_plan": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 32400,
+          "unrequested_effects": 16200,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 162000,
+          "coalesced_writes": 81000,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 129600,
+          "coalesced_writes": 64800,
+          "clean_complete_batches": 32400
+        },
+        "assistant_prose": {
+          "duplicates": 0,
+          "requested_missing": 30240,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 69120,
+          "coalesced_writes": 34560,
+          "clean_complete_batches": 14256
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 116640,
+          "coalesced_writes": 51840,
+          "clean_complete_batches": 32400
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 116640,
+          "coalesced_writes": 51840,
+          "clean_complete_batches": 32400
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 90720,
+          "avoidable_reads": 90720,
+          "holds": 0,
+          "resume_writes": 86400,
+          "coalesced_writes": 21600,
+          "clean_complete_batches": 32400
+        }
+      }
+    },
+    "visibility=all": {
+      "batches": 64800,
+      "policies": {
+        "original_plan": {
+          "duplicates": 81000,
+          "requested_missing": 0,
+          "unrequested_writes": 64800,
+          "unrequested_effects": 48600,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 324000,
+          "coalesced_writes": 81000,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 64800,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 259200,
+          "coalesced_writes": 64800,
+          "clean_complete_batches": 32400
+        },
+        "assistant_prose": {
+          "duplicates": 34560,
+          "requested_missing": 60480,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 138240,
+          "coalesced_writes": 34560,
+          "clean_complete_batches": 15120
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 14400,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 43200,
+          "avoidable_reads": 0,
+          "holds": 43200,
+          "resume_writes": 158400,
+          "coalesced_writes": 43200,
+          "clean_complete_batches": 50400
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 14400,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 43200,
+          "avoidable_reads": 0,
+          "holds": 43200,
+          "resume_writes": 158400,
+          "coalesced_writes": 43200,
+          "clean_complete_batches": 50400
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 14400,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 86400,
+          "avoidable_reads": 43200,
+          "holds": 43200,
+          "resume_writes": 144000,
+          "coalesced_writes": 28800,
+          "clean_complete_batches": 50400
+        }
+      }
+    },
+    "visibility=none": {
+      "batches": 64800,
+      "policies": {
+        "original_plan": {
+          "duplicates": 81000,
+          "requested_missing": 0,
+          "unrequested_writes": 64800,
+          "unrequested_effects": 48600,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 324000,
+          "coalesced_writes": 81000,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 64800,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 259200,
+          "coalesced_writes": 64800,
+          "clean_complete_batches": 32400
+        },
+        "assistant_prose": {
+          "duplicates": 34560,
+          "requested_missing": 60480,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 138240,
+          "coalesced_writes": 34560,
+          "clean_complete_batches": 15120
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 43200,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 86400,
+          "avoidable_reads": 0,
+          "holds": 79200,
+          "resume_writes": 151200,
+          "coalesced_writes": 64800,
+          "clean_complete_batches": 43200
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 43200,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 86400,
+          "avoidable_reads": 0,
+          "holds": 79200,
+          "resume_writes": 151200,
+          "coalesced_writes": 64800,
+          "clean_complete_batches": 43200
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 43200,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 172800,
+          "avoidable_reads": 86400,
+          "holds": 79200,
+          "resume_writes": 122400,
+          "coalesced_writes": 36000,
+          "clean_complete_batches": 43200
+        }
+      }
+    },
+    "visibility=without_Bo": {
+      "batches": 64800,
+      "policies": {
+        "original_plan": {
+          "duplicates": 81000,
+          "requested_missing": 0,
+          "unrequested_writes": 64800,
+          "unrequested_effects": 48600,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 324000,
+          "coalesced_writes": 81000,
+          "clean_complete_batches": 0
+        },
+        "current_plan": {
+          "duplicates": 64800,
+          "requested_missing": 0,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 259200,
+          "coalesced_writes": 64800,
+          "clean_complete_batches": 32400
+        },
+        "assistant_prose": {
+          "duplicates": 34560,
+          "requested_missing": 60480,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 0,
+          "avoidable_reads": 0,
+          "holds": 0,
+          "resume_writes": 138240,
+          "coalesced_writes": 34560,
+          "clean_complete_batches": 15120
+        },
+        "raw_records": {
+          "duplicates": 0,
+          "requested_missing": 20160,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 51840,
+          "avoidable_reads": 0,
+          "holds": 50400,
+          "resume_writes": 156960,
+          "coalesced_writes": 47520,
+          "clean_complete_batches": 48096
+        },
+        "resume_record": {
+          "duplicates": 0,
+          "requested_missing": 20160,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 51840,
+          "avoidable_reads": 0,
+          "holds": 50400,
+          "resume_writes": 156960,
+          "coalesced_writes": 47520,
+          "clean_complete_batches": 48096
+        },
+        "check_first": {
+          "duplicates": 0,
+          "requested_missing": 20160,
+          "unrequested_writes": 0,
+          "unrequested_effects": 0,
+          "status_reads": 103680,
+          "avoidable_reads": 51840,
+          "holds": 50400,
+          "resume_writes": 139680,
+          "coalesced_writes": 30240,
+          "clean_complete_batches": 48096
+        }
+      }
+    }
+  },
+  "frozen_inputs_sha256": {
+    "PROTOCOL.md": "5104b74320a464ce112b839cb3c7713be98cd411717f3520a7b79ebbd2a2404d",
+    "traces.json": "269d0ce0c855391273203c7aa4a01a7fb57d55be3fb870e906e2d482c6293d89"
+  },
+  "fixture_pairs": 9
+}

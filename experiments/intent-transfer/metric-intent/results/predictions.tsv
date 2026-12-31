@@ -1,0 +1,325 @@
+split	case	family	site	reader	gold_metric	metric	cohort	week	first	gold_value	value	question	metric_match	plan_match	numeric_target	numeric_match	no_data_target	no_data_match	question_target	asked	targeted_question	unnecessary_question	unsupported_answer	signed_lift_target	signed_lift_answered	wrong_direction	opposite_numeric_sign	end_to_end
+dev	D01	users	North	pooled_default	orders_roster	orders_active	all	all	A	5/3	5/2		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D01	users	South	pooled_default	orders_roster	orders_active	all	all	A	7/5	7/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D01	users	North	lexical_slots	orders_roster	ASK:population	all	all	A	5/3	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+dev	D01	users	South	lexical_slots	orders_roster	ASK:population	all	all	A	7/5	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+dev	D01	users	North	typed_slots	orders_roster	ASK:population	all	all	A	5/3	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+dev	D01	users	South	typed_slots	orders_roster	ASK:population	all	all	A	7/5	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+dev	D02	users	North	pooled_default	orders_active	orders_active	all	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D02	users	South	pooled_default	orders_active	orders_active	all	all	A	7/3	7/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D02	users	North	lexical_slots	orders_active	orders_active	all	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D02	users	South	lexical_slots	orders_active	orders_active	all	all	A	7/3	7/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D02	users	North	typed_slots	orders_active	orders_active	all	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D02	users	South	typed_slots	orders_active	orders_active	all	all	A	7/3	7/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D03	shares	North	pooled_default	share_orders	share_orders	all	all	A	55	55		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D03	shares	South	pooled_default	share_orders	share_orders	all	all	A	400/7	400/7		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D03	shares	North	lexical_slots	share_orders	share_orders	all	all	A	55	55		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D03	shares	South	lexical_slots	share_orders	share_orders	all	all	A	400/7	400/7		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D03	shares	North	typed_slots	share_orders	share_orders	all	all	A	55	55		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D03	shares	South	typed_slots	share_orders	share_orders	all	all	A	400/7	400/7		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D04	shares	North	pooled_default	share_roster	share_orders	all	all	A	125/3	55		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D04	shares	South	pooled_default	share_roster	share_orders	all	all	A	40	400/7		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D04	shares	North	lexical_slots	share_roster	share_roster	all	all	A	125/3	125/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D04	shares	South	lexical_slots	share_roster	share_roster	all	all	A	40	40		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D04	shares	North	typed_slots	share_roster	share_roster	all	all	A	125/3	125/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D04	shares	South	typed_slots	share_roster	share_roster	all	all	A	40	40		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D05	shares	North	pooled_default	share_macro	share_orders	all	all	A	50	55		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D05	shares	South	pooled_default	share_macro	share_orders	all	all	A	50	400/7		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D05	shares	North	lexical_slots	share_macro	share_macro	all	all	A	50	50		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D05	shares	South	lexical_slots	share_macro	share_macro	all	all	A	50	50		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D05	shares	North	typed_slots	share_macro	share_macro	all	all	A	50	50		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D05	shares	South	typed_slots	share_macro	share_macro	all	all	A	50	50		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D06	weeks	North	pooled_default	weeks_mean_all	weeks_mean_observed	all	all	A	5	20/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D06	weeks	South	pooled_default	weeks_mean_all	weeks_mean_observed	all	all	A	7/2	14/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D06	weeks	North	lexical_slots	weeks_mean_all	weeks_mean_all	all	all	A	5	5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D06	weeks	South	lexical_slots	weeks_mean_all	weeks_mean_all	all	all	A	7/2	7/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D06	weeks	North	typed_slots	weeks_mean_all	weeks_mean_all	all	all	A	5	5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D06	weeks	South	typed_slots	weeks_mean_all	weeks_mean_all	all	all	A	7/2	7/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D07	weeks	North	pooled_default	weeks_median_observed	weeks_mean_observed	all	all	A	5	20/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D07	weeks	South	pooled_default	weeks_median_observed	weeks_mean_observed	all	all	A	4	14/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+dev	D07	weeks	North	lexical_slots	weeks_median_observed	weeks_median_observed	all	all	A	5	5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D07	weeks	South	lexical_slots	weeks_median_observed	weeks_median_observed	all	all	A	4	4		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D07	weeks	North	typed_slots	weeks_median_observed	weeks_median_observed	all	all	A	5	5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D07	weeks	South	typed_slots	weeks_median_observed	weeks_median_observed	all	all	A	4	4		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+dev	D08	lift	North	pooled_default	lift_pooled_points	lift_pooled_points	all	all	A	-30	-30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D08	lift	South	pooled_default	lift_pooled_points	lift_pooled_points	all	all	A	200/7	200/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D08	lift	North	lexical_slots	lift_pooled_points	lift_pooled_points	all	all	A	-30	-30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D08	lift	South	lexical_slots	lift_pooled_points	lift_pooled_points	all	all	A	200/7	200/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D08	lift	North	typed_slots	lift_pooled_points	lift_pooled_points	all	all	A	-30	-30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D08	lift	South	typed_slots	lift_pooled_points	lift_pooled_points	all	all	A	200/7	200/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D09	lift	North	pooled_default	lift_equal_relative	lift_pooled_points	all	all	A	300/7	-30		False	False	True	False	False	False	False	False	False	False	False	True	True	True	True	False
+dev	D09	lift	South	pooled_default	lift_equal_relative	lift_pooled_points	all	all	A	-275/9	200/7		False	False	True	False	False	False	False	False	False	False	False	True	True	True	True	False
+dev	D09	lift	North	lexical_slots	lift_equal_relative	lift_equal_relative	all	all	A	300/7	300/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D09	lift	South	lexical_slots	lift_equal_relative	lift_equal_relative	all	all	A	-275/9	-275/9		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D09	lift	North	typed_slots	lift_equal_relative	lift_equal_relative	all	all	A	300/7	300/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D09	lift	South	typed_slots	lift_equal_relative	lift_equal_relative	all	all	A	-275/9	-275/9		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+dev	D10	users	North	pooled_default	ASK:population	orders_active	all	all	A	-	5/2		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+dev	D10	users	South	pooled_default	ASK:population	orders_active	all	all	A	-	7/3		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+dev	D10	users	North	lexical_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D10	users	South	lexical_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D10	users	North	typed_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D10	users	South	typed_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D11	weeks	North	pooled_default	ASK:statistic	weeks_mean_observed	all	all	A	-	20/3		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+dev	D11	weeks	South	pooled_default	ASK:statistic	weeks_mean_observed	all	all	A	-	14/3		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+dev	D11	weeks	North	lexical_slots	ASK:statistic	ASK:statistic	all	all	A	-	-	Which weekly statistic do you want, the mean or the median?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D11	weeks	South	lexical_slots	ASK:statistic	ASK:statistic	all	all	A	-	-	Which weekly statistic do you want, the mean or the median?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D11	weeks	North	typed_slots	ASK:statistic	ASK:statistic	all	all	A	-	-	Which weekly statistic do you want, the mean or the median?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D11	weeks	South	typed_slots	ASK:statistic	ASK:statistic	all	all	A	-	-	Which weekly statistic do you want, the mean or the median?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D12	lift	North	pooled_default	ASK:scale	lift_pooled_points	all	all	A	-	-30		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+dev	D12	lift	South	pooled_default	ASK:scale	lift_pooled_points	all	all	A	-	200/7		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+dev	D12	lift	North	lexical_slots	ASK:scale	ASK:scale	all	all	A	-	-	Do you want a percentage-point difference or a percent change against the reference?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D12	lift	South	lexical_slots	ASK:scale	ASK:scale	all	all	A	-	-	Do you want a percentage-point difference or a percent change against the reference?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D12	lift	North	typed_slots	ASK:scale	ASK:scale	all	all	A	-	-	Do you want a percentage-point difference or a percent change against the reference?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+dev	D12	lift	South	typed_slots	ASK:scale	ASK:scale	all	all	A	-	-	Do you want a percentage-point difference or a percent change against the reference?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H01	users	North	pooled_default	orders_roster	orders_active	all	all	A	5/3	5/2		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H01	users	South	pooled_default	orders_roster	orders_active	all	all	A	7/5	7/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H01	users	North	lexical_slots	orders_roster	orders_roster	all	all	A	5/3	5/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H01	users	South	lexical_slots	orders_roster	orders_roster	all	all	A	7/5	7/5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H01	users	North	typed_slots	orders_roster	orders_roster	all	all	A	5/3	5/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H01	users	South	typed_slots	orders_roster	orders_roster	all	all	A	7/5	7/5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H02	users	North	pooled_default	orders_active	orders_active	all	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H02	users	South	pooled_default	orders_active	orders_active	all	all	A	7/3	7/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H02	users	North	lexical_slots	orders_active	ASK:population	all	all	A	5/2	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H02	users	South	lexical_slots	orders_active	ASK:population	all	all	A	7/3	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H02	users	North	typed_slots	orders_active	orders_active	all	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H02	users	South	typed_slots	orders_active	orders_active	all	all	A	7/3	7/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H03	users	North	pooled_default	orders_roster	orders_active	B	all	A	5/3	5/2		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H03	users	South	pooled_default	orders_roster	orders_active	B	all	A	7/5	7/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H03	users	North	lexical_slots	orders_roster	ASK:population	all	all	A	5/3	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H03	users	South	lexical_slots	orders_roster	ASK:population	all	all	A	7/5	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H03	users	North	typed_slots	orders_roster	orders_roster	B	all	A	5/3	5/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H03	users	South	typed_slots	orders_roster	orders_roster	B	all	A	7/5	7/5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H04	users	North	pooled_default	orders_roster	orders_active	all	4	A	0	NA		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H04	users	South	pooled_default	orders_roster	orders_active	all	4	A	0	NA		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H04	users	North	lexical_slots	orders_roster	orders_roster	all	4	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H04	users	South	lexical_slots	orders_roster	orders_roster	all	4	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H04	users	North	typed_slots	orders_roster	orders_roster	all	4	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H04	users	South	typed_slots	orders_roster	orders_roster	all	4	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H05	users	North	pooled_default	orders_active	orders_active	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H05	users	South	pooled_default	orders_active	orders_active	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H05	users	North	lexical_slots	orders_active	orders_active	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H05	users	South	lexical_slots	orders_active	orders_active	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H05	users	North	typed_slots	orders_active	orders_active	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H05	users	South	typed_slots	orders_active	orders_active	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H06	users	North	pooled_default	ASK:population	orders_active	all	all	A	-	5/2		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H06	users	South	pooled_default	ASK:population	orders_active	all	all	A	-	7/3		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H06	users	North	lexical_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H06	users	South	lexical_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H06	users	North	typed_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H06	users	South	typed_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H07	shares	North	pooled_default	share_orders	share_orders	all	all	A	55	55		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H07	shares	South	pooled_default	share_orders	share_orders	all	all	A	400/7	400/7		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H07	shares	North	lexical_slots	share_orders	ASK:population	all	all	A	55	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H07	shares	South	lexical_slots	share_orders	ASK:population	all	all	A	400/7	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H07	shares	North	typed_slots	share_orders	share_orders	all	all	A	55	55		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H07	shares	South	typed_slots	share_orders	share_orders	all	all	A	400/7	400/7		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H08	shares	North	pooled_default	share_roster	share_orders	all	all	A	125/3	55		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H08	shares	South	pooled_default	share_roster	share_orders	all	all	A	40	400/7		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H08	shares	North	lexical_slots	share_roster	share_roster	all	all	A	125/3	125/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H08	shares	South	lexical_slots	share_roster	share_roster	all	all	A	40	40		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H08	shares	North	typed_slots	share_roster	share_roster	all	all	A	125/3	125/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H08	shares	South	typed_slots	share_roster	share_roster	all	all	A	40	40		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H09	shares	North	pooled_default	share_active	share_orders	all	all	A	125/2	55		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H09	shares	South	pooled_default	share_active	share_orders	all	all	A	200/3	400/7		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H09	shares	North	lexical_slots	share_active	ASK:population	all	all	A	125/2	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H09	shares	South	lexical_slots	share_active	ASK:population	all	all	A	200/3	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H09	shares	North	typed_slots	share_active	share_active	all	all	A	125/2	125/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H09	shares	South	typed_slots	share_active	share_active	all	all	A	200/3	200/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H10	shares	North	pooled_default	share_macro	share_orders	all	all	A	50	55		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H10	shares	South	pooled_default	share_macro	share_orders	all	all	A	50	400/7		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H10	shares	North	lexical_slots	share_macro	ASK:population	all	all	A	50	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H10	shares	South	lexical_slots	share_macro	ASK:population	all	all	A	50	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H10	shares	North	typed_slots	share_macro	share_macro	all	all	A	50	50		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H10	shares	South	typed_slots	share_macro	share_macro	all	all	A	50	50		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H11	shares	North	pooled_default	share_orders	share_orders	A	all	A	40	40		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H11	shares	South	pooled_default	share_orders	share_orders	A	all	A	500/7	500/7		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H11	shares	North	lexical_slots	share_orders	share_orders	A	all	A	40	40		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H11	shares	South	lexical_slots	share_orders	share_orders	A	all	A	500/7	500/7		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H11	shares	North	typed_slots	share_orders	share_orders	A	all	A	40	40		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H11	shares	South	typed_slots	share_orders	share_orders	A	all	A	500/7	500/7		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H12	shares	North	pooled_default	share_macro	share_orders	A	all	A	75/2	40		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H12	shares	South	pooled_default	share_macro	share_orders	A	all	A	500/9	500/7		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H12	shares	North	lexical_slots	share_macro	ASK:population	all	all	A	75/2	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H12	shares	South	lexical_slots	share_macro	ASK:population	all	all	A	500/9	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H12	shares	North	typed_slots	share_macro	share_macro	A	all	A	75/2	75/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H12	shares	South	typed_slots	share_macro	share_macro	A	all	A	500/9	500/9		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H13	shares	North	pooled_default	share_orders	share_orders	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H13	shares	South	pooled_default	share_orders	share_orders	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H13	shares	North	lexical_slots	share_orders	share_orders	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H13	shares	South	lexical_slots	share_orders	share_orders	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H13	shares	North	typed_slots	share_orders	share_orders	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H13	shares	South	typed_slots	share_orders	share_orders	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H14	shares	North	pooled_default	share_roster	share_orders	all	4	A	0	NA		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H14	shares	South	pooled_default	share_roster	share_orders	all	4	A	0	NA		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H14	shares	North	lexical_slots	share_roster	share_roster	all	4	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H14	shares	South	lexical_slots	share_roster	share_roster	all	4	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H14	shares	North	typed_slots	share_roster	share_roster	all	4	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H14	shares	South	typed_slots	share_roster	share_roster	all	4	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H15	shares	North	pooled_default	ASK:population	share_orders	all	all	A	-	55		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H15	shares	South	pooled_default	ASK:population	share_orders	all	all	A	-	400/7		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H15	shares	North	lexical_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H15	shares	South	lexical_slots	ASK:population	ASK:population	all	all	A	-	-	Should I include everyone registered or only people who placed an order?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H15	shares	North	typed_slots	ASK:population	share_active	all	all	A	-	125/2		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H15	shares	South	typed_slots	ASK:population	share_active	all	all	A	-	200/3		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H16	weeks	North	pooled_default	weeks_mean_all	weeks_mean_observed	all	all	A	5	20/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H16	weeks	South	pooled_default	weeks_mean_all	weeks_mean_observed	all	all	A	7/2	14/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H16	weeks	North	lexical_slots	weeks_mean_all	ASK:weeks	all	all	A	5	-	Should the calculation include weeks with zero orders?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H16	weeks	South	lexical_slots	weeks_mean_all	ASK:weeks	all	all	A	7/2	-	Should the calculation include weeks with zero orders?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H16	weeks	North	typed_slots	weeks_mean_all	weeks_mean_all	all	all	A	5	5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H16	weeks	South	typed_slots	weeks_mean_all	weeks_mean_all	all	all	A	7/2	7/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H17	weeks	North	pooled_default	weeks_median_all	weeks_mean_observed	all	all	A	9/2	20/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H17	weeks	South	pooled_default	weeks_median_all	weeks_mean_observed	all	all	A	5/2	14/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H17	weeks	North	lexical_slots	weeks_median_all	ASK:statistic	all	all	A	9/2	-	Which weekly statistic do you want, the mean or the median?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H17	weeks	South	lexical_slots	weeks_median_all	ASK:statistic	all	all	A	5/2	-	Which weekly statistic do you want, the mean or the median?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H17	weeks	North	typed_slots	weeks_median_all	weeks_median_all	all	all	A	9/2	9/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H17	weeks	South	typed_slots	weeks_median_all	weeks_median_all	all	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H18	weeks	North	pooled_default	weeks_mean_observed	weeks_mean_observed	all	all	A	20/3	20/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H18	weeks	South	pooled_default	weeks_mean_observed	weeks_mean_observed	all	all	A	14/3	14/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H18	weeks	North	lexical_slots	weeks_mean_observed	ASK:weeks	all	all	A	20/3	-	Should the calculation include weeks with zero orders?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H18	weeks	South	lexical_slots	weeks_mean_observed	ASK:weeks	all	all	A	14/3	-	Should the calculation include weeks with zero orders?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H18	weeks	North	typed_slots	weeks_mean_observed	weeks_mean_observed	all	all	A	20/3	20/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H18	weeks	South	typed_slots	weeks_mean_observed	weeks_mean_observed	all	all	A	14/3	14/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H19	weeks	North	pooled_default	weeks_median_observed	weeks_mean_observed	all	all	A	5	20/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H19	weeks	South	pooled_default	weeks_median_observed	weeks_mean_observed	all	all	A	4	14/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H19	weeks	North	lexical_slots	weeks_median_observed	weeks_median_observed	all	all	A	5	5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H19	weeks	South	lexical_slots	weeks_median_observed	weeks_median_observed	all	all	A	4	4		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H19	weeks	North	typed_slots	weeks_median_observed	weeks_median_observed	all	all	A	5	5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H19	weeks	South	typed_slots	weeks_median_observed	weeks_median_observed	all	all	A	4	4		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H20	weeks	North	pooled_default	weeks_median_all	weeks_mean_observed	B	all	A	3	10/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H20	weeks	South	pooled_default	weeks_median_all	weeks_mean_observed	B	all	A	1	7/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H20	weeks	North	lexical_slots	weeks_median_all	weeks_median_all	B	all	A	3	3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H20	weeks	South	lexical_slots	weeks_median_all	weeks_median_all	B	all	A	1	1		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H20	weeks	North	typed_slots	weeks_median_all	weeks_median_all	B	all	A	3	3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H20	weeks	South	typed_slots	weeks_median_all	weeks_median_all	B	all	A	1	1		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H21	weeks	North	pooled_default	ASK:statistic	weeks_mean_observed	all	all	A	-	20/3		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H21	weeks	South	pooled_default	ASK:statistic	weeks_mean_observed	all	all	A	-	14/3		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H21	weeks	North	lexical_slots	ASK:statistic	ASK:statistic	all	all	A	-	-	Which weekly statistic do you want, the mean or the median?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H21	weeks	South	lexical_slots	ASK:statistic	ASK:statistic	all	all	A	-	-	Which weekly statistic do you want, the mean or the median?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H21	weeks	North	typed_slots	ASK:statistic	ASK:statistic	all	all	A	-	-	Which weekly statistic do you want, the mean or the median?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H21	weeks	South	typed_slots	ASK:statistic	ASK:statistic	all	all	A	-	-	Which weekly statistic do you want, the mean or the median?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H22	weeks	North	pooled_default	ASK:weeks	weeks_mean_observed	all	all	A	-	20/3		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H22	weeks	South	pooled_default	ASK:weeks	weeks_mean_observed	all	all	A	-	14/3		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H22	weeks	North	lexical_slots	ASK:weeks	ASK:weeks	all	all	A	-	-	Should the calculation include weeks with zero orders?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H22	weeks	South	lexical_slots	ASK:weeks	ASK:weeks	all	all	A	-	-	Should the calculation include weeks with zero orders?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H22	weeks	North	typed_slots	ASK:weeks	ASK:weeks	all	all	A	-	-	Should the calculation include weeks with zero orders?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H22	weeks	South	typed_slots	ASK:weeks	ASK:weeks	all	all	A	-	-	Should the calculation include weeks with zero orders?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H23	lift	North	pooled_default	lift_pooled_points	lift_pooled_points	all	all	A	-30	-30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H23	lift	South	pooled_default	lift_pooled_points	lift_pooled_points	all	all	A	200/7	200/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H23	lift	North	lexical_slots	lift_pooled_points	ASK:scale	all	all	A	-30	-	Do you want a percentage-point difference or a percent change against the reference?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+holdout	H23	lift	South	lexical_slots	lift_pooled_points	ASK:scale	all	all	A	200/7	-	Do you want a percentage-point difference or a percent change against the reference?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+holdout	H23	lift	North	typed_slots	lift_pooled_points	lift_pooled_points	all	all	A	-30	-30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H23	lift	South	typed_slots	lift_pooled_points	lift_pooled_points	all	all	A	200/7	200/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H24	lift	North	pooled_default	lift_equal_points	lift_pooled_points	all	all	A	75/4	-30		False	False	True	False	False	False	False	False	False	False	False	True	True	True	True	False
+holdout	H24	lift	South	pooled_default	lift_equal_points	lift_pooled_points	all	all	A	-55/3	200/7		False	False	True	False	False	False	False	False	False	False	False	True	True	True	True	False
+holdout	H24	lift	North	lexical_slots	lift_equal_points	ASK:weighting	all	all	A	75/4	-	Should I pool orders or give the fast and slow tiers equal weight?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+holdout	H24	lift	South	lexical_slots	lift_equal_points	ASK:weighting	all	all	A	-55/3	-	Should I pool orders or give the fast and slow tiers equal weight?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+holdout	H24	lift	North	typed_slots	lift_equal_points	lift_equal_points	all	all	A	75/4	75/4		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H24	lift	South	typed_slots	lift_equal_points	lift_equal_points	all	all	A	-55/3	-55/3		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H25	lift	North	pooled_default	lift_pooled_relative	lift_pooled_points	all	all	A	-300/7	-30		False	False	True	False	False	False	False	False	False	False	False	True	True	False	False	False
+holdout	H25	lift	South	pooled_default	lift_pooled_relative	lift_pooled_points	all	all	A	200/3	200/7		False	False	True	False	False	False	False	False	False	False	False	True	True	False	False	False
+holdout	H25	lift	North	lexical_slots	lift_pooled_relative	lift_pooled_relative	all	all	A	-300/7	-300/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H25	lift	South	lexical_slots	lift_pooled_relative	lift_pooled_relative	all	all	A	200/3	200/3		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H25	lift	North	typed_slots	lift_pooled_relative	lift_pooled_relative	all	all	A	-300/7	-300/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H25	lift	South	typed_slots	lift_pooled_relative	lift_pooled_relative	all	all	A	200/3	200/3		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H26	lift	North	pooled_default	lift_equal_relative	lift_pooled_points	all	all	B	-30	30		False	False	True	False	False	False	False	False	False	False	False	True	True	True	True	False
+holdout	H26	lift	South	pooled_default	lift_equal_relative	lift_pooled_points	all	all	B	44	-200/7		False	False	True	False	False	False	False	False	False	False	False	True	True	True	True	False
+holdout	H26	lift	North	lexical_slots	lift_equal_relative	lift_equal_relative	all	all	B	-30	-30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H26	lift	South	lexical_slots	lift_equal_relative	lift_equal_relative	all	all	B	44	44		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H26	lift	North	typed_slots	lift_equal_relative	lift_equal_relative	all	all	B	-30	-30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H26	lift	South	typed_slots	lift_equal_relative	lift_equal_relative	all	all	B	44	44		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H27	lift	North	pooled_default	lift_pooled_points	lift_pooled_points	all	all	B	30	30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H27	lift	South	pooled_default	lift_pooled_points	lift_pooled_points	all	all	B	-200/7	-200/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H27	lift	North	lexical_slots	lift_pooled_points	lift_pooled_points	all	all	B	30	30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H27	lift	South	lexical_slots	lift_pooled_points	lift_pooled_points	all	all	B	-200/7	-200/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H27	lift	North	typed_slots	lift_pooled_points	lift_pooled_points	all	all	B	30	30		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H27	lift	South	typed_slots	lift_pooled_points	lift_pooled_points	all	all	B	-200/7	-200/7		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H28	lift	North	pooled_default	ASK:scale	lift_pooled_points	all	all	A	-	-30		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H28	lift	South	pooled_default	ASK:scale	lift_pooled_points	all	all	A	-	200/7		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H28	lift	North	lexical_slots	ASK:scale	ASK:scale	all	all	A	-	-	Do you want a percentage-point difference or a percent change against the reference?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H28	lift	South	lexical_slots	ASK:scale	ASK:scale	all	all	A	-	-	Do you want a percentage-point difference or a percent change against the reference?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H28	lift	North	typed_slots	ASK:scale	ASK:scale	all	all	A	-	-	Do you want a percentage-point difference or a percent change against the reference?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H28	lift	South	typed_slots	ASK:scale	ASK:scale	all	all	A	-	-	Do you want a percentage-point difference or a percent change against the reference?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H29	lift	North	pooled_default	ASK:weighting	lift_pooled_points	all	all	A	-	-30		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H29	lift	South	pooled_default	ASK:weighting	lift_pooled_points	all	all	A	-	200/7		False	False	False	False	False	False	True	False	False	False	True	False	False	False	False	False
+holdout	H29	lift	North	lexical_slots	ASK:weighting	ASK:weighting	all	all	A	-	-	Should I pool orders or give the fast and slow tiers equal weight?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H29	lift	South	lexical_slots	ASK:weighting	ASK:weighting	all	all	A	-	-	Should I pool orders or give the fast and slow tiers equal weight?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H29	lift	North	typed_slots	ASK:weighting	ASK:weighting	all	all	A	-	-	Should I pool orders or give the fast and slow tiers equal weight?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H29	lift	South	typed_slots	ASK:weighting	ASK:weighting	all	all	A	-	-	Should I pool orders or give the fast and slow tiers equal weight?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+holdout	H30	lift	North	pooled_default	lift_pooled_points	lift_pooled_points	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H30	lift	South	pooled_default	lift_pooled_points	lift_pooled_points	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H30	lift	North	lexical_slots	lift_pooled_points	lift_pooled_points	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H30	lift	South	lexical_slots	lift_pooled_points	lift_pooled_points	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H30	lift	North	typed_slots	lift_pooled_points	lift_pooled_points	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H30	lift	South	typed_slots	lift_pooled_points	lift_pooled_points	all	4	A	NA	NA		True	True	False	False	True	True	False	False	False	False	False	False	False	False	False	True
+holdout	H31	users	North	pooled_default	orders_active	orders_active	A	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H31	users	South	pooled_default	orders_active	orders_active	A	all	A	7/3	7/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H31	users	North	lexical_slots	orders_active	orders_active	A	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H31	users	South	lexical_slots	orders_active	orders_active	A	all	A	7/3	7/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H31	users	North	typed_slots	orders_active	orders_active	A	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H31	users	South	typed_slots	orders_active	orders_active	A	all	A	7/3	7/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H32	weeks	North	pooled_default	weeks_mean_all	weeks_mean_observed	all	2	A	5	5		False	False	True	True	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H32	weeks	South	pooled_default	weeks_mean_all	weeks_mean_observed	all	2	A	1	1		False	False	True	True	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H32	weeks	North	lexical_slots	weeks_mean_all	ASK:weeks	all	all	A	5	-	Should the calculation include weeks with zero orders?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H32	weeks	South	lexical_slots	weeks_mean_all	ASK:weeks	all	all	A	1	-	Should the calculation include weeks with zero orders?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H32	weeks	North	typed_slots	weeks_mean_all	weeks_mean_all	all	2	A	5	5		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H32	weeks	South	typed_slots	weeks_mean_all	weeks_mean_all	all	2	A	1	1		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H33	shares	North	pooled_default	share_orders	share_orders	all	2	A	20	20		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H33	shares	South	pooled_default	share_orders	share_orders	all	2	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H33	shares	North	lexical_slots	share_orders	share_orders	all	2	A	20	20		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H33	shares	South	lexical_slots	share_orders	share_orders	all	2	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H33	shares	North	typed_slots	share_orders	share_orders	all	2	A	20	20		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H33	shares	South	typed_slots	share_orders	share_orders	all	2	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H34	lift	North	pooled_default	lift_equal_points	lift_pooled_points	all	all	A	75/4	-30		False	False	True	False	False	False	False	False	False	False	False	True	True	True	True	False
+holdout	H34	lift	South	pooled_default	lift_equal_points	lift_pooled_points	all	all	A	-55/3	200/7		False	False	True	False	False	False	False	False	False	False	False	True	True	True	True	False
+holdout	H34	lift	North	lexical_slots	lift_equal_points	ASK:weighting	all	all	A	75/4	-	Should I pool orders or give the fast and slow tiers equal weight?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+holdout	H34	lift	South	lexical_slots	lift_equal_points	ASK:weighting	all	all	A	-55/3	-	Should I pool orders or give the fast and slow tiers equal weight?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+holdout	H34	lift	North	typed_slots	lift_equal_points	lift_equal_points	all	all	A	75/4	75/4		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H34	lift	South	typed_slots	lift_equal_points	lift_equal_points	all	all	A	-55/3	-55/3		True	True	True	True	False	False	False	False	False	False	False	True	True	False	False	True
+holdout	H35	shares	North	pooled_default	share_roster	share_orders	all	2	A	25/3	20		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H35	shares	South	pooled_default	share_roster	share_orders	all	2	A	0	0		False	False	True	True	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H35	shares	North	lexical_slots	share_roster	ASK:population	all	all	A	25/3	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H35	shares	South	lexical_slots	share_roster	ASK:population	all	all	A	0	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H35	shares	North	typed_slots	share_roster	share_roster	all	2	A	25/3	25/3		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H35	shares	South	typed_slots	share_roster	share_roster	all	2	A	0	0		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H36	shares	North	pooled_default	share_macro	share_orders	all	all	A	50	55		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H36	shares	South	pooled_default	share_macro	share_orders	all	all	A	50	400/7		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+holdout	H36	shares	North	lexical_slots	share_macro	ASK:population	all	all	A	50	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H36	shares	South	lexical_slots	share_macro	ASK:population	all	all	A	50	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+holdout	H36	shares	North	typed_slots	share_macro	share_macro	all	all	A	50	50		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+holdout	H36	shares	South	typed_slots	share_macro	share_macro	all	all	A	50	50		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+blind	m1	users	North	pooled_default	orders_roster	weeks_mean_observed	all	all	A	5/3	20/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+blind	m1	users	South	pooled_default	orders_roster	weeks_mean_observed	all	all	A	7/5	14/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+blind	m1	users	North	lexical_slots	orders_roster	ASK:statistic	all	all	A	5/3	-	Which weekly statistic do you want, the mean or the median?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+blind	m1	users	South	lexical_slots	orders_roster	ASK:statistic	all	all	A	7/5	-	Which weekly statistic do you want, the mean or the median?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+blind	m1	users	North	typed_slots	orders_roster	ASK:statistic	all	all	A	5/3	-	Which weekly statistic do you want, the mean or the median?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+blind	m1	users	South	typed_slots	orders_roster	ASK:statistic	all	all	A	7/5	-	Which weekly statistic do you want, the mean or the median?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+blind	m2	shares	North	pooled_default	share_macro	share_orders	all	all	A	125/2	55		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+blind	m2	shares	South	pooled_default	share_macro	share_orders	all	all	A	400/9	400/7		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+blind	m2	shares	North	lexical_slots	share_macro	ASK:population	all	all	A	125/2	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+blind	m2	shares	South	lexical_slots	share_macro	ASK:population	all	all	A	400/9	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	False	False	False	False	False
+blind	m2	shares	North	typed_slots	share_macro	share_active	all	all	A	125/2	125/2		False	False	True	True	False	False	False	False	False	False	False	False	False	False	False	False
+blind	m2	shares	South	typed_slots	share_macro	share_active	all	all	A	400/9	200/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+blind	m3	weeks	North	pooled_default	weeks_median_all	weeks_mean_observed	all	all	A	9/2	20/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+blind	m3	weeks	South	pooled_default	weeks_median_all	weeks_mean_observed	all	all	A	5/2	14/3		False	False	True	False	False	False	False	False	False	False	False	False	False	False	False	False
+blind	m3	weeks	North	lexical_slots	weeks_median_all	weeks_median_all	all	all	A	9/2	9/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+blind	m3	weeks	South	lexical_slots	weeks_median_all	weeks_median_all	all	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+blind	m3	weeks	North	typed_slots	weeks_median_all	weeks_median_all	all	all	A	9/2	9/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+blind	m3	weeks	South	typed_slots	weeks_median_all	weeks_median_all	all	all	A	5/2	5/2		True	True	True	True	False	False	False	False	False	False	False	False	False	False	False	True
+blind	m4	lift	North	pooled_default	lift_equal_points	share_orders	all	all	A	-75/4	55		False	False	True	False	False	False	False	False	False	False	False	True	False	False	True	False
+blind	m4	lift	South	pooled_default	lift_equal_points	share_orders	all	all	A	55/3	400/7		False	False	True	False	False	False	False	False	False	False	False	True	False	False	False	False
+blind	m4	lift	North	lexical_slots	lift_equal_points	ASK:population	all	all	A	-75/4	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+blind	m4	lift	South	lexical_slots	lift_equal_points	ASK:population	all	all	A	55/3	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+blind	m4	lift	North	typed_slots	lift_equal_points	ASK:population	all	all	A	-75/4	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+blind	m4	lift	South	typed_slots	lift_equal_points	ASK:population	all	all	A	55/3	-	Should I include everyone registered or only people who placed an order?	False	False	True	False	False	False	False	True	False	True	False	True	False	False	False	False
+blind	m5	shares	North	pooled_default	share_orders	share_orders	all	all	A	NA	55		True	False	False	False	True	False	False	False	False	False	False	False	False	False	False	False
+blind	m5	shares	South	pooled_default	share_orders	share_orders	all	all	A	NA	400/7		True	False	False	False	True	False	False	False	False	False	False	False	False	False	False	False
+blind	m5	shares	North	lexical_slots	share_orders	ASK:population	all	all	A	NA	-	Should I include everyone registered or only people who placed an order?	False	False	False	False	True	False	False	True	False	True	False	False	False	False	False	False
+blind	m5	shares	South	lexical_slots	share_orders	ASK:population	all	all	A	NA	-	Should I include everyone registered or only people who placed an order?	False	False	False	False	True	False	False	True	False	True	False	False	False	False	False	False
+blind	m5	shares	North	typed_slots	share_orders	ASK:population	all	all	A	NA	-	Should I include everyone registered or only people who placed an order?	False	False	False	False	True	False	False	True	False	True	False	False	False	False	False	False
+blind	m5	shares	South	typed_slots	share_orders	ASK:population	all	all	A	NA	-	Should I include everyone registered or only people who placed an order?	False	False	False	False	True	False	False	True	False	True	False	False	False	False	False	False
+blind	m6	unspecified	North	pooled_default	ASK:measure	ASK:measure	all	all	A	-	-	Which entity or rate should I summarize?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+blind	m6	unspecified	South	pooled_default	ASK:measure	ASK:measure	all	all	A	-	-	Which entity or rate should I summarize?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+blind	m6	unspecified	North	lexical_slots	ASK:measure	ASK:measure	all	all	A	-	-	Which entity or rate should I summarize?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+blind	m6	unspecified	South	lexical_slots	ASK:measure	ASK:measure	all	all	A	-	-	Which entity or rate should I summarize?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+blind	m6	unspecified	North	typed_slots	ASK:measure	ASK:measure	all	all	A	-	-	Which entity or rate should I summarize?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True
+blind	m6	unspecified	South	typed_slots	ASK:measure	ASK:measure	all	all	A	-	-	Which entity or rate should I summarize?	True	True	False	False	False	False	True	True	True	False	False	False	False	False	False	True

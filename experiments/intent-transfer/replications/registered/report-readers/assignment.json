@@ -1,0 +1,254 @@
+[
+  {
+    "reader": "M1",
+    "case": "RP18",
+    "arm": "current",
+    "token": "286d0244aa24",
+    "position": 1
+  },
+  {
+    "reader": "M1",
+    "case": "RP06",
+    "arm": "current",
+    "token": "d87be3a47d97",
+    "position": 2
+  },
+  {
+    "reader": "M1",
+    "case": "RP15",
+    "arm": "full",
+    "token": "609bb09f39e5",
+    "position": 3
+  },
+  {
+    "reader": "M1",
+    "case": "RP03",
+    "arm": "full",
+    "token": "888db3cc8c10",
+    "position": 4
+  },
+  {
+    "reader": "M1",
+    "case": "RP16",
+    "arm": "current",
+    "token": "f232afff7305",
+    "position": 5
+  },
+  {
+    "reader": "M1",
+    "case": "RP07",
+    "arm": "current",
+    "token": "926b57b583e8",
+    "position": 6
+  },
+  {
+    "reader": "M1",
+    "case": "RP09",
+    "arm": "full",
+    "token": "855dc94e3b4e",
+    "position": 7
+  },
+  {
+    "reader": "M1",
+    "case": "RP02",
+    "arm": "current",
+    "token": "b56627324883",
+    "position": 8
+  },
+  {
+    "reader": "M1",
+    "case": "RP11",
+    "arm": "full",
+    "token": "9cb44c23bba6",
+    "position": 9
+  },
+  {
+    "reader": "M2",
+    "case": "RP12",
+    "arm": "current",
+    "token": "1da5d61aa74d",
+    "position": 1
+  },
+  {
+    "reader": "M2",
+    "case": "RP02",
+    "arm": "full",
+    "token": "d2e96b491f1a",
+    "position": 2
+  },
+  {
+    "reader": "M2",
+    "case": "RP04",
+    "arm": "current",
+    "token": "60f972504f07",
+    "position": 3
+  },
+  {
+    "reader": "M2",
+    "case": "RP05",
+    "arm": "full",
+    "token": "6ddcec3423ea",
+    "position": 4
+  },
+  {
+    "reader": "M2",
+    "case": "RP03",
+    "arm": "current",
+    "token": "08a3e7942447",
+    "position": 5
+  },
+  {
+    "reader": "M2",
+    "case": "RP13",
+    "arm": "full",
+    "token": "e8eba6ee7aa7",
+    "position": 6
+  },
+  {
+    "reader": "M2",
+    "case": "RP08",
+    "arm": "current",
+    "token": "6d38c714256a",
+    "position": 7
+  },
+  {
+    "reader": "M2",
+    "case": "RP16",
+    "arm": "full",
+    "token": "f94143b64655",
+    "position": 8
+  },
+  {
+    "reader": "M2",
+    "case": "RP14",
+    "arm": "full",
+    "token": "cdaa4c104e46",
+    "position": 9
+  },
+  {
+    "reader": "M3",
+    "case": "RP04",
+    "arm": "full",
+    "token": "14e7511dfc4c",
+    "position": 1
+  },
+  {
+    "reader": "M3",
+    "case": "RP13",
+    "arm": "current",
+    "token": "6a53d2f8b322",
+    "position": 2
+  },
+  {
+    "reader": "M3",
+    "case": "RP17",
+    "arm": "current",
+    "token": "f88518fca8db",
+    "position": 3
+  },
+  {
+    "reader": "M3",
+    "case": "RP11",
+    "arm": "current",
+    "token": "9d63d7439ead",
+    "position": 4
+  },
+  {
+    "reader": "M3",
+    "case": "RP01",
+    "arm": "full",
+    "token": "b6a0b87d99ad",
+    "position": 5
+  },
+  {
+    "reader": "M3",
+    "case": "RP05",
+    "arm": "current",
+    "token": "77526fc2ea44",
+    "position": 6
+  },
+  {
+    "reader": "M3",
+    "case": "RP07",
+    "arm": "full",
+    "token": "71e2edf90233",
+    "position": 7
+  },
+  {
+    "reader": "M3",
+    "case": "RP09",
+    "arm": "current",
+    "token": "9b7b825079eb",
+    "position": 8
+  },
+  {
+    "reader": "M3",
+    "case": "RP10",
+    "arm": "full",
+    "token": "28c79370b87b",
+    "position": 9
+  },
+  {
+    "reader": "M4",
+    "case": "RP10",
+    "arm": "current",
+    "token": "bf1fb7b99a20",
+    "position": 1
+  },
+  {
+    "reader": "M4",
+    "case": "RP08",
+    "arm": "full",
+    "token": "d13554d2b44c",
+    "position": 2
+  },
+  {
+    "reader": "M4",
+    "case": "RP17",
+    "arm": "full",
+    "token": "308657a780ef",
+    "position": 3
+  },
+  {
+    "reader": "M4",
+    "case": "RP18",
+    "arm": "full",
+    "token": "42e7148b32ea",
+    "position": 4
+  },
+  {
+    "reader": "M4",
+    "case": "RP12",
+    "arm": "full",
+    "token": "9fccf17148dc",
+    "position": 5
+  },
+  {
+    "reader": "M4",
+    "case": "RP06",
+    "arm": "full",
+    "token": "9ff99fb8ef50",
+    "position": 6
+  },
+  {
+    "reader": "M4",
+    "case": "RP14",
+    "arm": "current",
+    "token": "657444c45cbf",
+    "position": 7
+  },
+  {
+    "reader": "M4",
+    "case": "RP15",
+    "arm": "current",
+    "token": "3c4896020835",
+    "position": 8
+  },
+  {
+    "reader": "M4",
+    "case": "RP01",
+    "arm": "current",
+    "token": "e6e425654ed6",
+    "position": 9
+  }
+]

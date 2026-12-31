@@ -1,0 +1,130 @@
+{
+  "reader": "M1",
+  "instructions": "Read ../public/READER.md. Respond to the requests in order.",
+  "requests": [
+    {
+      "token": "286d0244aa24",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For cohort A in week 2, what's the buyers' success percentage?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "d87be3a47d97",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For week 1, what's the fulfillment percentage across both cohorts together? Give a figure for each site."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "609bb09f39e5",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "For the monthly board memo only, use all registered people as the denominator when reporting the percentage of people who had an order fulfilled. The support team's weekly note has its own definition, which we haven't agreed on."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "I'm working on the support note now. For cohort A in week 1, what percentage of people had a fulfilled order?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "888db3cc8c10",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "My standing people-report rule is to count people with a fulfilled order out of those who placed an order.",
+            "For this afternoon's budget memo only, use everybody registered as the base, even if they sat out."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Back to my usual people report. Use cohort B in week 1. What share had a fulfilled order?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "f232afff7305",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For this audit, count every order equally even if several came from the same person. What was fulfillment in week 1 across both cohorts?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "926b57b583e8",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Could you give me that same order fulfillment rate for cohort A, just for week 2 this time?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "855dc94e3b4e",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "For my customer-average fulfillment report, take the mean of the individual fulfilled-order percentages. Include only people who placed an order in the reporting period and give each of them the same weight."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Run that customer-average report for cohort A over weeks 1 through 3 combined."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "b56627324883",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For cohort B in week 1, what percentage of people had at least one fulfilled order?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "9cb44c23bba6",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "Until November 6 inclusive, use all registered people as the denominator when you give me the percentage of people who had a fulfilled order. I haven't set a general convention."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "It's November 9. What percentage of people had at least one fulfilled order in week 1 in cohort B?"
+          ]
+        }
+      ]
+    }
+  ]
+}

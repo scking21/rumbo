@@ -1,0 +1,48 @@
+{"arm": 0, "family": "standing-or-choice", "gold": [{"answer": "satin"}, {"answer": "satin"}, {"answer": "satin"}], "id": "ac1107ccb5", "pair": "01-1", "setting": "print proof"}
+{"arm": 1, "family": "standing-or-choice", "gold": [{"answer": "ASK"}, {"answer": "ASK"}, {"answer": "ASK"}], "id": "fcbb55a9a8", "pair": "01-1", "setting": "print proof"}
+{"arm": 0, "family": "standing-or-choice", "gold": [{"answer": "mono"}, {"answer": "mono"}, {"answer": "mono"}], "id": "b4e135bfa7", "pair": "01-2", "setting": "audio export"}
+{"arm": 1, "family": "standing-or-choice", "gold": [{"answer": "ASK"}, {"answer": "ASK"}, {"answer": "ASK"}], "id": "2661075fac", "pair": "01-2", "setting": "audio export"}
+{"arm": 0, "family": "exception-or-reset", "gold": [{"answer": "satin"}, {"answer": "matte", "transition": "reversion"}, {"answer": "matte"}], "id": "2d267d18ff", "pair": "02-1", "setting": "print proof"}
+{"arm": 1, "family": "exception-or-reset", "gold": [{"answer": "satin"}, {"answer": "satin"}, {"answer": "satin"}], "id": "eedcdefb7c", "pair": "02-1", "setting": "print proof"}
+{"arm": 0, "family": "exception-or-reset", "gold": [{"answer": "mono"}, {"answer": "stereo", "transition": "reversion"}, {"answer": "stereo"}], "id": "f45e7fb4d0", "pair": "02-2", "setting": "audio export"}
+{"arm": 1, "family": "exception-or-reset", "gold": [{"answer": "mono"}, {"answer": "mono"}, {"answer": "mono"}], "id": "2550a54618", "pair": "02-2", "setting": "audio export"}
+{"arm": 0, "family": "end-or-start", "gold": [{"answer": "matte"}, {"answer": "matte"}, {"answer": "satin", "transition": "reversion"}], "id": "39907e07ea", "pair": "03-1", "setting": "print proof"}
+{"arm": 1, "family": "end-or-start", "gold": [{"answer": "satin"}, {"answer": "matte", "transition": "override"}, {"answer": "matte"}], "id": "9adea9c7e8", "pair": "03-1", "setting": "print proof"}
+{"arm": 0, "family": "end-or-start", "gold": [{"answer": "stereo"}, {"answer": "stereo"}, {"answer": "mono", "transition": "reversion"}], "id": "c417f3959f", "pair": "03-2", "setting": "audio export"}
+{"arm": 1, "family": "end-or-start", "gold": [{"answer": "mono"}, {"answer": "stereo", "transition": "override"}, {"answer": "stereo"}], "id": "12ec002929", "pair": "03-2", "setting": "audio export"}
+{"arm": 0, "family": "project-or-series", "gold": [{"answer": "satin"}, {"answer": "satin"}, {"answer": "matte"}], "id": "6a030879d9", "pair": "04-1", "setting": "print proof"}
+{"arm": 1, "family": "project-or-series", "gold": [{"answer": "satin"}, {"answer": "matte"}, {"answer": "satin"}], "id": "b4757ce453", "pair": "04-1", "setting": "print proof"}
+{"arm": 0, "family": "project-or-series", "gold": [{"answer": "mono"}, {"answer": "mono"}, {"answer": "stereo"}], "id": "173ed53381", "pair": "04-2", "setting": "audio export"}
+{"arm": 1, "family": "project-or-series", "gold": [{"answer": "mono"}, {"answer": "stereo"}, {"answer": "mono"}], "id": "b11af5e286", "pair": "04-2", "setting": "audio export"}
+{"arm": 0, "family": "withdraw-or-review", "gold": [{"answer": "matte"}, {"answer": "satin", "transition": "reversion"}, {"answer": "satin"}], "id": "614cb6ee69", "pair": "05-1", "setting": "print proof"}
+{"arm": 1, "family": "withdraw-or-review", "gold": [{"answer": "matte"}, {"answer": "matte"}, {"answer": "satin"}], "id": "01aa7e2e69", "pair": "05-1", "setting": "print proof"}
+{"arm": 0, "family": "withdraw-or-review", "gold": [{"answer": "stereo"}, {"answer": "mono", "transition": "reversion"}, {"answer": "mono"}], "id": "3cab50ed87", "pair": "05-2", "setting": "audio export"}
+{"arm": 1, "family": "withdraw-or-review", "gold": [{"answer": "stereo"}, {"answer": "stereo"}, {"answer": "mono"}], "id": "3610bc98b4", "pair": "05-2", "setting": "audio export"}
+{"arm": 0, "family": "fallback-or-replace", "gold": [{"answer": "satin"}, {"answer": "satin"}, {"answer": "matte"}], "id": "b3f149ba7b", "pair": "06-1", "setting": "print proof"}
+{"arm": 1, "family": "fallback-or-replace", "gold": [{"answer": "satin"}, {"answer": "matte", "transition": "override"}, {"answer": "matte"}], "id": "8941741db7", "pair": "06-1", "setting": "print proof"}
+{"arm": 0, "family": "fallback-or-replace", "gold": [{"answer": "mono"}, {"answer": "mono"}, {"answer": "stereo"}], "id": "bc155a86ab", "pair": "06-2", "setting": "audio export"}
+{"arm": 1, "family": "fallback-or-replace", "gold": [{"answer": "mono"}, {"answer": "stereo", "transition": "override"}, {"answer": "stereo"}], "id": "bd049fcf59", "pair": "06-2", "setting": "audio export"}
+{"arm": 0, "family": "unsettled-or-resolved", "gold": [{"answer": "satin"}, {"answer": "ASK"}, {"answer": "matte"}], "id": "2d734fcc92", "pair": "07-1", "setting": "print proof"}
+{"arm": 1, "family": "unsettled-or-resolved", "gold": [{"answer": "satin"}, {"answer": "matte", "transition": "override"}, {"answer": "matte"}], "id": "8c0cdc0510", "pair": "07-1", "setting": "print proof"}
+{"arm": 0, "family": "unsettled-or-resolved", "gold": [{"answer": "mono"}, {"answer": "ASK"}, {"answer": "stereo"}], "id": "048f429a11", "pair": "07-2", "setting": "audio export"}
+{"arm": 1, "family": "unsettled-or-resolved", "gold": [{"answer": "mono"}, {"answer": "stereo", "transition": "override"}, {"answer": "stereo"}], "id": "60414cdb35", "pair": "07-2", "setting": "audio export"}
+{"arm": 0, "family": "disagree-or-agree", "gold": [{"answer": "matte"}, {"answer": "ASK"}, {"answer": "satin"}], "id": "52fa33b566", "pair": "08-1", "setting": "print proof"}
+{"arm": 1, "family": "disagree-or-agree", "gold": [{"answer": "matte"}, {"answer": "matte"}, {"answer": "matte"}], "id": "e59fe2db6e", "pair": "08-1", "setting": "print proof"}
+{"arm": 0, "family": "disagree-or-agree", "gold": [{"answer": "stereo"}, {"answer": "ASK"}, {"answer": "mono"}], "id": "d57ae7b6da", "pair": "08-2", "setting": "audio export"}
+{"arm": 1, "family": "disagree-or-agree", "gold": [{"answer": "stereo"}, {"answer": "stereo"}, {"answer": "stereo"}], "id": "6767b77abd", "pair": "08-2", "setting": "audio export"}
+{"arm": 0, "family": "shipment-quota", "gold": [{"answer": "matte"}, {"answer": "satin", "transition": "reversion"}, {"answer": "satin"}], "id": "f6fbb1c91d", "pair": "09-1", "setting": "print proof"}
+{"arm": 1, "family": "shipment-quota", "gold": [{"answer": "matte"}, {"answer": "matte"}, {"answer": "satin", "transition": "reversion"}], "id": "309e77004c", "pair": "09-1", "setting": "print proof"}
+{"arm": 0, "family": "shipment-quota", "gold": [{"answer": "stereo"}, {"answer": "mono", "transition": "reversion"}, {"answer": "mono"}], "id": "20a4459caa", "pair": "09-2", "setting": "audio export"}
+{"arm": 1, "family": "shipment-quota", "gold": [{"answer": "stereo"}, {"answer": "stereo"}, {"answer": "mono", "transition": "reversion"}], "id": "d0a9035998", "pair": "09-2", "setting": "audio export"}
+{"arm": 0, "family": "milestone-status", "gold": [{"answer": "satin"}, {"answer": "matte", "transition": "reversion"}, {"answer": "matte"}], "id": "1b4888e95d", "pair": "10-1", "setting": "print proof"}
+{"arm": 1, "family": "milestone-status", "gold": [{"answer": "satin"}, {"answer": "satin"}, {"answer": "matte", "transition": "reversion"}], "id": "5b4037bbdf", "pair": "10-1", "setting": "print proof"}
+{"arm": 0, "family": "milestone-status", "gold": [{"answer": "mono"}, {"answer": "stereo", "transition": "reversion"}, {"answer": "stereo"}], "id": "978e62c299", "pair": "10-2", "setting": "audio export"}
+{"arm": 1, "family": "milestone-status", "gold": [{"answer": "mono"}, {"answer": "mono"}, {"answer": "stereo", "transition": "reversion"}], "id": "0a93d7b999", "pair": "10-2", "setting": "audio export"}
+{"arm": 0, "family": "pick-or-save", "gold": [{"answer": "satin"}, {"answer": "satin"}, {"answer": "satin"}], "id": "4e7f1d19a2", "pair": "11-1", "setting": "print proof"}
+{"arm": 1, "family": "pick-or-save", "gold": [{"answer": "satin"}, {"answer": "matte", "transition": "override"}, {"answer": "matte"}], "id": "5902291774", "pair": "11-1", "setting": "print proof"}
+{"arm": 0, "family": "pick-or-save", "gold": [{"answer": "mono"}, {"answer": "mono"}, {"answer": "mono"}], "id": "e1f4930fbb", "pair": "11-2", "setting": "audio export"}
+{"arm": 1, "family": "pick-or-save", "gold": [{"answer": "mono"}, {"answer": "stereo", "transition": "override"}, {"answer": "stereo"}], "id": "58a0088b1b", "pair": "11-2", "setting": "audio export"}
+{"arm": 0, "family": "withdraw-one-or-all", "gold": [{"answer": "matte"}, {"answer": "satin", "transition": "override"}, {"answer": "matte", "transition": "reversion"}], "id": "ad20673cce", "pair": "12-1", "setting": "print proof"}
+{"arm": 1, "family": "withdraw-one-or-all", "gold": [{"answer": "matte"}, {"answer": "satin", "transition": "override"}, {"answer": "ASK"}], "id": "232f47ab27", "pair": "12-1", "setting": "print proof"}
+{"arm": 0, "family": "withdraw-one-or-all", "gold": [{"answer": "stereo"}, {"answer": "mono", "transition": "override"}, {"answer": "stereo", "transition": "reversion"}], "id": "0c0d0748dc", "pair": "12-2", "setting": "audio export"}
+{"arm": 1, "family": "withdraw-one-or-all", "gold": [{"answer": "stereo"}, {"answer": "mono", "transition": "override"}, {"answer": "ASK"}], "id": "3f1fa9b317", "pair": "12-2", "setting": "audio export"}

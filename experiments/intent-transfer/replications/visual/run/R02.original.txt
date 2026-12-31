@@ -1,0 +1,6 @@
+{"token":"0982047B","answer":"ASK","reason":"The batch list gives no indication of which batch to flag.","viewed":[]}
+{"token":"8942E7B1","answer":"S5V","reason":"The orange arrow tip lands inside the Upper shelf tray rectangle.","viewed":["0c62c6ce1809.png"]}
+{"token":"7B7D4261","answer":"H7K","reason":"The arrow ends at (72,362), inside the H7K panel.","viewed":[]}
+{"token":"E02B9A06","answer":"Y4K","reason":"The oval encloses the entire Y4K code in the right-hand middle row.","viewed":[]}
+{"token":"7960A140","answer":"ASK","reason":"All four meters are visible, with no orange indication selecting one.","viewed":["2167c0ab0b66.png"]}
+{"token":"C70E89FF","answer":"ASK","reason":"The swatch list gives no indication of which swatch to sleeve.","viewed":[]}

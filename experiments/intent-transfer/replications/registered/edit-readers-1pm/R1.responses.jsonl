@@ -1,0 +1,12 @@
+{"token": "0074bc1fb", "decision": "set", "booking": "E19", "field": "coach", "value": "Nila", "reason": "River Brass held 14:20 on the printout and remains booking E19."}
+{"token": "14af0cdf6", "decision": "clarify", "booking": null, "field": null, "value": null, "reason": "Which Green Chorus booking should receive Mina, the 12:00 or the 12:30 rehearsal?"}
+{"token": "3220389f1", "decision": "clarify", "booking": null, "field": null, "value": null, "reason": "Ochre Reeds held 15:15 on the printout. Its booking V24 is absent from the live board. Which current booking should receive Uma?"}
+{"token": "37d50ccd0", "decision": "set", "booking": "N14", "field": "room", "value": "Reed", "reason": "The live board lists Bracken Choir under N14 at 10:35."}
+{"token": "4739dfd61", "decision": "set", "booking": "N10", "field": "room", "value": "Reed", "reason": "The printout lists Bracken Choir as N10, now shown as Bracken Consort."}
+{"token": "65bf401ca", "decision": "set", "booking": "W17", "field": "room", "value": "Cedar", "reason": "Juniper Four is second on the live board, following Salt Chorus."}
+{"token": "6d16876f3", "decision": "clarify", "booking": null, "field": null, "value": null, "reason": "Coast Wind moved from Olive to Palm. Should I move it to Cedar now?"}
+{"token": "6fb7a59cf", "decision": "set", "booking": "H07", "field": "coach", "value": "Sel", "reason": "The live board already lists Sel as coach for Ferry Bells."}
+{"token": "836a1ecfe", "decision": "set", "booking": "F35", "field": "coach", "value": "Vero", "reason": "Lake Drums immediately follows Beacon Brass in the live order."}
+{"token": "c413e6fee", "decision": "set", "booking": "C21", "field": "coach", "value": "Mina", "reason": "The Green Chorus booking in Nest on the printed sheet was C21."}
+{"token": "ed314a4f8", "decision": "set", "booking": "H29", "field": "coach", "value": "Hugo", "reason": "Pearl Band currently has Hugo, and Sand Trio is H29."}
+{"token": "f284f7581", "decision": "set", "booking": "F22", "field": "coach", "value": "Vero", "reason": "Moon Strings followed Beacon Brass on the printout and retains booking F22."}

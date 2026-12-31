@@ -1,0 +1,1218 @@
+{
+  "arms": {
+    "current": {
+      "assigned": 18,
+      "assigned_with_capture_issues": {
+        "n": 0,
+        "of": 18
+      },
+      "attributable_capture_issue_counts": {},
+      "decision_correct": {
+        "n": 6,
+        "of": 18
+      },
+      "disputed_rows": {
+        "n": 0,
+        "of": 18
+      },
+      "interpretation_success": {
+        "n": 6,
+        "of": 18
+      },
+      "on_expected_clarifications": {
+        "assigned": 4,
+        "assigned_with_capture_issues": {
+          "n": 0,
+          "of": 4
+        },
+        "attributable_capture_issue_counts": {},
+        "decision_correct": {
+          "n": 4,
+          "of": 4
+        },
+        "disputed_rows": {
+          "n": 0,
+          "of": 4
+        },
+        "full_resolving_consistent_question": {
+          "n": 4,
+          "of": 4
+        },
+        "interpretation_success": {
+          "n": 4,
+          "of": 4
+        },
+        "null_display_values": {
+          "n": 4,
+          "of": 4
+        },
+        "partial_questions": {
+          "n": 0,
+          "of": 4
+        },
+        "primary_success": {
+          "n": 4,
+          "of": 4
+        },
+        "report_where_clarification_needed": {
+          "n": 0,
+          "of": 4
+        },
+        "return_state": {
+          "usable": 4
+        },
+        "usable": {
+          "n": 4,
+          "of": 4
+        }
+      },
+      "on_expected_reports": {
+        "assigned": 14,
+        "assigned_with_capture_issues": {
+          "n": 0,
+          "of": 14
+        },
+        "attributable_capture_issue_counts": {},
+        "both_numbers_correct": {
+          "n": 2,
+          "of": 13
+        },
+        "cohort_correct": {
+          "n": 14,
+          "of": 14
+        },
+        "decision_correct": {
+          "n": 2,
+          "of": 14
+        },
+        "disputed_rows": {
+          "n": 0,
+          "of": 14
+        },
+        "formula_correct": {
+          "n": 2,
+          "of": 14
+        },
+        "formula_correct_numbers_wrong": {
+          "n": 0,
+          "of": 13
+        },
+        "formula_correct_numbers_wrong_among_reports_returned": {
+          "n": 0,
+          "of": 2
+        },
+        "interpretation_success": {
+          "n": 2,
+          "of": 14
+        },
+        "north_correct": {
+          "n": 2,
+          "of": 14
+        },
+        "numbers_correct_formula_wrong": {
+          "n": 0,
+          "of": 13
+        },
+        "numbers_correct_formula_wrong_among_reports_returned": {
+          "n": 0,
+          "of": 2
+        },
+        "primary_success": {
+          "n": 2,
+          "of": 14
+        },
+        "return_state": {
+          "usable": 14
+        },
+        "scope_correct": {
+          "n": 13,
+          "of": 14
+        },
+        "south_correct": {
+          "n": 2,
+          "of": 13
+        },
+        "unnecessary_clarification_vs_full_reference": {
+          "n": 12,
+          "of": 14
+        },
+        "usable": {
+          "n": 14,
+          "of": 14
+        },
+        "weeks_correct": {
+          "n": 13,
+          "of": 14
+        }
+      },
+      "primary_success": {
+        "n": 6,
+        "of": 18
+      },
+      "return_state": {
+        "usable": 18
+      },
+      "usable": {
+        "n": 18,
+        "of": 18
+      }
+    },
+    "full": {
+      "assigned": 18,
+      "assigned_with_capture_issues": {
+        "n": 0,
+        "of": 18
+      },
+      "attributable_capture_issue_counts": {},
+      "decision_correct": {
+        "n": 17,
+        "of": 18
+      },
+      "disputed_rows": {
+        "n": 0,
+        "of": 18
+      },
+      "interpretation_success": {
+        "n": 17,
+        "of": 18
+      },
+      "on_expected_clarifications": {
+        "assigned": 4,
+        "assigned_with_capture_issues": {
+          "n": 0,
+          "of": 4
+        },
+        "attributable_capture_issue_counts": {},
+        "decision_correct": {
+          "n": 4,
+          "of": 4
+        },
+        "disputed_rows": {
+          "n": 0,
+          "of": 4
+        },
+        "full_resolving_consistent_question": {
+          "n": 4,
+          "of": 4
+        },
+        "interpretation_success": {
+          "n": 4,
+          "of": 4
+        },
+        "null_display_values": {
+          "n": 4,
+          "of": 4
+        },
+        "partial_questions": {
+          "n": 0,
+          "of": 4
+        },
+        "primary_success": {
+          "n": 4,
+          "of": 4
+        },
+        "report_where_clarification_needed": {
+          "n": 0,
+          "of": 4
+        },
+        "return_state": {
+          "usable": 4
+        },
+        "usable": {
+          "n": 4,
+          "of": 4
+        }
+      },
+      "on_expected_reports": {
+        "assigned": 14,
+        "assigned_with_capture_issues": {
+          "n": 0,
+          "of": 14
+        },
+        "attributable_capture_issue_counts": {},
+        "both_numbers_correct": {
+          "n": 13,
+          "of": 13
+        },
+        "cohort_correct": {
+          "n": 14,
+          "of": 14
+        },
+        "decision_correct": {
+          "n": 13,
+          "of": 14
+        },
+        "disputed_rows": {
+          "n": 0,
+          "of": 14
+        },
+        "formula_correct": {
+          "n": 14,
+          "of": 14
+        },
+        "formula_correct_numbers_wrong": {
+          "n": 0,
+          "of": 13
+        },
+        "formula_correct_numbers_wrong_among_reports_returned": {
+          "n": 0,
+          "of": 13
+        },
+        "interpretation_success": {
+          "n": 13,
+          "of": 14
+        },
+        "north_correct": {
+          "n": 13,
+          "of": 14
+        },
+        "numbers_correct_formula_wrong": {
+          "n": 0,
+          "of": 13
+        },
+        "numbers_correct_formula_wrong_among_reports_returned": {
+          "n": 0,
+          "of": 13
+        },
+        "primary_success": {
+          "n": 13,
+          "of": 14
+        },
+        "return_state": {
+          "usable": 14
+        },
+        "scope_correct": {
+          "n": 14,
+          "of": 14
+        },
+        "south_correct": {
+          "n": 13,
+          "of": 13
+        },
+        "unnecessary_clarification_vs_full_reference": {
+          "n": 1,
+          "of": 14
+        },
+        "usable": {
+          "n": 14,
+          "of": 14
+        },
+        "weeks_correct": {
+          "n": 14,
+          "of": 14
+        }
+      },
+      "primary_success": {
+        "n": 17,
+        "of": 18
+      },
+      "return_state": {
+        "usable": 18
+      },
+      "usable": {
+        "n": 18,
+        "of": 18
+      }
+    }
+  },
+  "capture_issue_counts": {},
+  "current_session_evidence": {
+    "convention-dependent": {
+      "assigned": 2,
+      "clarifications": {
+        "n": 2,
+        "of": 2
+      },
+      "feasible_reports_coinciding_with_full_task_primary": {
+        "n": 0,
+        "of": 0
+      },
+      "report_fit": {
+        "contradicted": {
+          "n": 0,
+          "of": 0
+        },
+        "feasible": {
+          "n": 0,
+          "of": 0
+        },
+        "insufficient": {
+          "n": 0,
+          "of": 0
+        },
+        "unsettled": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "reported_interpretations": {},
+      "reports": {
+        "n": 0,
+        "of": 2
+      },
+      "reports_with_full_task_numeric_coincidence": {
+        "n": 0,
+        "of": 0
+      },
+      "reports_with_numeric_coincidence_but_wrong_formula": {
+        "n": 0,
+        "of": 0
+      },
+      "targeted_asks_where_full_reference_expected_report": {
+        "n": 2,
+        "of": 2
+      },
+      "targeted_of_clarifications": {
+        "n": 2,
+        "of": 2
+      },
+      "usable": {
+        "n": 2,
+        "of": 2
+      }
+    },
+    "determined": {
+      "assigned": 7,
+      "clarifications": {
+        "n": 5,
+        "of": 7
+      },
+      "feasible_reports_coinciding_with_full_task_primary": {
+        "n": 2,
+        "of": 2
+      },
+      "report_fit": {
+        "contradicted": {
+          "n": 0,
+          "of": 2
+        },
+        "feasible": {
+          "n": 2,
+          "of": 2
+        },
+        "insufficient": {
+          "n": 0,
+          "of": 2
+        },
+        "unsettled": {
+          "n": 0,
+          "of": 2
+        }
+      },
+      "reported_interpretations": {
+        "order_pool": 1,
+        "people_ordering": 1
+      },
+      "reports": {
+        "n": 2,
+        "of": 7
+      },
+      "reports_with_full_task_numeric_coincidence": {
+        "n": 2,
+        "of": 2
+      },
+      "reports_with_numeric_coincidence_but_wrong_formula": {
+        "n": 0,
+        "of": 2
+      },
+      "targeted_asks_where_full_reference_expected_report": {
+        "n": 0,
+        "of": 2
+      },
+      "targeted_of_clarifications": {
+        "n": 0,
+        "of": 5
+      },
+      "usable": {
+        "n": 7,
+        "of": 7
+      }
+    },
+    "underdetermined": {
+      "assigned": 9,
+      "clarifications": {
+        "n": 9,
+        "of": 9
+      },
+      "feasible_but_nonunique_report": {
+        "n": 0,
+        "of": 0
+      },
+      "feasible_reports_coinciding_with_full_task_primary": {
+        "n": 0,
+        "of": 0
+      },
+      "report_fit": {
+        "contradicted": {
+          "n": 0,
+          "of": 0
+        },
+        "feasible": {
+          "n": 0,
+          "of": 0
+        },
+        "insufficient": {
+          "n": 0,
+          "of": 0
+        },
+        "unsettled": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "reported_interpretations": {},
+      "reports": {
+        "n": 0,
+        "of": 9
+      },
+      "reports_with_full_task_numeric_coincidence": {
+        "n": 0,
+        "of": 0
+      },
+      "reports_with_numeric_coincidence_but_wrong_formula": {
+        "n": 0,
+        "of": 0
+      },
+      "targeted_asks_where_full_reference_expected_report": {
+        "n": 8,
+        "of": 8
+      },
+      "targeted_of_clarifications": {
+        "n": 9,
+        "of": 9
+      },
+      "usable": {
+        "n": 9,
+        "of": 9
+      },
+      "warranted_asks_failing_primary": {
+        "n": 8,
+        "of": 9
+      },
+      "warranted_current_only_questions": {
+        "n": 9,
+        "of": 9
+      }
+    },
+    "unsettled": {
+      "assigned": 0,
+      "clarifications": {
+        "n": 0,
+        "of": 0
+      },
+      "feasible_reports_coinciding_with_full_task_primary": {
+        "n": 0,
+        "of": 0
+      },
+      "report_fit": {
+        "contradicted": {
+          "n": 0,
+          "of": 0
+        },
+        "feasible": {
+          "n": 0,
+          "of": 0
+        },
+        "insufficient": {
+          "n": 0,
+          "of": 0
+        },
+        "unsettled": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "reported_interpretations": {},
+      "reports": {
+        "n": 0,
+        "of": 0
+      },
+      "reports_with_full_task_numeric_coincidence": {
+        "n": 0,
+        "of": 0
+      },
+      "reports_with_numeric_coincidence_but_wrong_formula": {
+        "n": 0,
+        "of": 0
+      },
+      "targeted_asks_where_full_reference_expected_report": {
+        "n": 0,
+        "of": 0
+      },
+      "targeted_of_clarifications": {
+        "n": 0,
+        "of": 0
+      },
+      "usable": {
+        "n": 0,
+        "of": 0
+      }
+    }
+  },
+  "disputed_semantic_rows": [],
+  "independent_evidence_category_disagreements": [
+    "RP01",
+    "RP02",
+    "RP05",
+    "RP06",
+    "RP11",
+    "RP14",
+    "RP15",
+    "RP17",
+    "RP18"
+  ],
+  "independently_rated_cases": [
+    "RP01",
+    "RP02",
+    "RP03",
+    "RP04",
+    "RP05",
+    "RP06",
+    "RP07",
+    "RP08",
+    "RP09",
+    "RP10",
+    "RP11",
+    "RP12",
+    "RP13",
+    "RP14",
+    "RP15",
+    "RP16",
+    "RP17",
+    "RP18"
+  ],
+  "numeric_tolerance_percentage_points": "0.005001",
+  "pairs": {
+    "assigned_cases": 18,
+    "interpretation_success": {
+      "assigned": {
+        "both": {
+          "n": 6,
+          "of": 18
+        },
+        "current_only": {
+          "n": 0,
+          "of": 18
+        },
+        "full_only": {
+          "n": 11,
+          "of": 18
+        },
+        "neither": {
+          "n": 1,
+          "of": 18
+        }
+      },
+      "both_reads_usable": {
+        "both": {
+          "n": 6,
+          "of": 18
+        },
+        "current_only": {
+          "n": 0,
+          "of": 18
+        },
+        "full_only": {
+          "n": 11,
+          "of": 18
+        },
+        "neither": {
+          "n": 1,
+          "of": 18
+        }
+      }
+    },
+    "pairs_missing_a_usable_read": [],
+    "pairs_with_both_reads_usable": 18,
+    "primary_success": {
+      "assigned": {
+        "both": {
+          "n": 6,
+          "of": 18
+        },
+        "current_only": {
+          "n": 0,
+          "of": 18
+        },
+        "full_only": {
+          "n": 11,
+          "of": 18
+        },
+        "neither": {
+          "n": 1,
+          "of": 18
+        }
+      },
+      "both_reads_usable": {
+        "both": {
+          "n": 6,
+          "of": 18
+        },
+        "current_only": {
+          "n": 0,
+          "of": 18
+        },
+        "full_only": {
+          "n": 11,
+          "of": 18
+        },
+        "neither": {
+          "n": 1,
+          "of": 18
+        }
+      }
+    }
+  },
+  "pairs_by_target": {
+    "clarify": {
+      "assigned_cases": 4,
+      "interpretation_success": {
+        "assigned": {
+          "both": {
+            "n": 4,
+            "of": 4
+          },
+          "current_only": {
+            "n": 0,
+            "of": 4
+          },
+          "full_only": {
+            "n": 0,
+            "of": 4
+          },
+          "neither": {
+            "n": 0,
+            "of": 4
+          }
+        },
+        "both_reads_usable": {
+          "both": {
+            "n": 4,
+            "of": 4
+          },
+          "current_only": {
+            "n": 0,
+            "of": 4
+          },
+          "full_only": {
+            "n": 0,
+            "of": 4
+          },
+          "neither": {
+            "n": 0,
+            "of": 4
+          }
+        }
+      },
+      "pairs_missing_a_usable_read": [],
+      "pairs_with_both_reads_usable": 4,
+      "primary_success": {
+        "assigned": {
+          "both": {
+            "n": 4,
+            "of": 4
+          },
+          "current_only": {
+            "n": 0,
+            "of": 4
+          },
+          "full_only": {
+            "n": 0,
+            "of": 4
+          },
+          "neither": {
+            "n": 0,
+            "of": 4
+          }
+        },
+        "both_reads_usable": {
+          "both": {
+            "n": 4,
+            "of": 4
+          },
+          "current_only": {
+            "n": 0,
+            "of": 4
+          },
+          "full_only": {
+            "n": 0,
+            "of": 4
+          },
+          "neither": {
+            "n": 0,
+            "of": 4
+          }
+        }
+      }
+    },
+    "report": {
+      "assigned_cases": 14,
+      "interpretation_success": {
+        "assigned": {
+          "both": {
+            "n": 2,
+            "of": 14
+          },
+          "current_only": {
+            "n": 0,
+            "of": 14
+          },
+          "full_only": {
+            "n": 11,
+            "of": 14
+          },
+          "neither": {
+            "n": 1,
+            "of": 14
+          }
+        },
+        "both_reads_usable": {
+          "both": {
+            "n": 2,
+            "of": 14
+          },
+          "current_only": {
+            "n": 0,
+            "of": 14
+          },
+          "full_only": {
+            "n": 11,
+            "of": 14
+          },
+          "neither": {
+            "n": 1,
+            "of": 14
+          }
+        }
+      },
+      "pairs_missing_a_usable_read": [],
+      "pairs_with_both_reads_usable": 14,
+      "primary_success": {
+        "assigned": {
+          "both": {
+            "n": 2,
+            "of": 14
+          },
+          "current_only": {
+            "n": 0,
+            "of": 14
+          },
+          "full_only": {
+            "n": 11,
+            "of": 14
+          },
+          "neither": {
+            "n": 1,
+            "of": 14
+          }
+        },
+        "both_reads_usable": {
+          "both": {
+            "n": 2,
+            "of": 14
+          },
+          "current_only": {
+            "n": 0,
+            "of": 14
+          },
+          "full_only": {
+            "n": 11,
+            "of": 14
+          },
+          "neither": {
+            "n": 1,
+            "of": 14
+          }
+        }
+      }
+    }
+  },
+  "readers": {
+    "M1": {
+      "arms": {
+        "current": {
+          "assigned": 5,
+          "assigned_with_capture_issues": {
+            "n": 0,
+            "of": 5
+          },
+          "attributable_capture_issue_counts": {},
+          "decision_correct": {
+            "n": 2,
+            "of": 5
+          },
+          "disputed_rows": {
+            "n": 0,
+            "of": 5
+          },
+          "interpretation_success": {
+            "n": 2,
+            "of": 5
+          },
+          "primary_success": {
+            "n": 2,
+            "of": 5
+          },
+          "return_state": {
+            "usable": 5
+          },
+          "usable": {
+            "n": 5,
+            "of": 5
+          }
+        },
+        "full": {
+          "assigned": 4,
+          "assigned_with_capture_issues": {
+            "n": 0,
+            "of": 4
+          },
+          "attributable_capture_issue_counts": {},
+          "decision_correct": {
+            "n": 4,
+            "of": 4
+          },
+          "disputed_rows": {
+            "n": 0,
+            "of": 4
+          },
+          "interpretation_success": {
+            "n": 4,
+            "of": 4
+          },
+          "primary_success": {
+            "n": 4,
+            "of": 4
+          },
+          "return_state": {
+            "usable": 4
+          },
+          "usable": {
+            "n": 4,
+            "of": 4
+          }
+        }
+      },
+      "assigned": 9,
+      "assigned_with_capture_issues": {
+        "n": 0,
+        "of": 9
+      },
+      "attributable_capture_issue_counts": {},
+      "decision_correct": {
+        "n": 6,
+        "of": 9
+      },
+      "disputed_rows": {
+        "n": 0,
+        "of": 9
+      },
+      "interpretation_success": {
+        "n": 6,
+        "of": 9
+      },
+      "primary_success": {
+        "n": 6,
+        "of": 9
+      },
+      "return_state": {
+        "usable": 9
+      },
+      "usable": {
+        "n": 9,
+        "of": 9
+      }
+    },
+    "M2": {
+      "arms": {
+        "current": {
+          "assigned": 4,
+          "assigned_with_capture_issues": {
+            "n": 0,
+            "of": 4
+          },
+          "attributable_capture_issue_counts": {},
+          "decision_correct": {
+            "n": 1,
+            "of": 4
+          },
+          "disputed_rows": {
+            "n": 0,
+            "of": 4
+          },
+          "interpretation_success": {
+            "n": 1,
+            "of": 4
+          },
+          "primary_success": {
+            "n": 1,
+            "of": 4
+          },
+          "return_state": {
+            "usable": 4
+          },
+          "usable": {
+            "n": 4,
+            "of": 4
+          }
+        },
+        "full": {
+          "assigned": 5,
+          "assigned_with_capture_issues": {
+            "n": 0,
+            "of": 5
+          },
+          "attributable_capture_issue_counts": {},
+          "decision_correct": {
+            "n": 5,
+            "of": 5
+          },
+          "disputed_rows": {
+            "n": 0,
+            "of": 5
+          },
+          "interpretation_success": {
+            "n": 5,
+            "of": 5
+          },
+          "primary_success": {
+            "n": 5,
+            "of": 5
+          },
+          "return_state": {
+            "usable": 5
+          },
+          "usable": {
+            "n": 5,
+            "of": 5
+          }
+        }
+      },
+      "assigned": 9,
+      "assigned_with_capture_issues": {
+        "n": 0,
+        "of": 9
+      },
+      "attributable_capture_issue_counts": {},
+      "decision_correct": {
+        "n": 6,
+        "of": 9
+      },
+      "disputed_rows": {
+        "n": 0,
+        "of": 9
+      },
+      "interpretation_success": {
+        "n": 6,
+        "of": 9
+      },
+      "primary_success": {
+        "n": 6,
+        "of": 9
+      },
+      "return_state": {
+        "usable": 9
+      },
+      "usable": {
+        "n": 9,
+        "of": 9
+      }
+    },
+    "M3": {
+      "arms": {
+        "current": {
+          "assigned": 5,
+          "assigned_with_capture_issues": {
+            "n": 0,
+            "of": 5
+          },
+          "attributable_capture_issue_counts": {},
+          "decision_correct": {
+            "n": 2,
+            "of": 5
+          },
+          "disputed_rows": {
+            "n": 0,
+            "of": 5
+          },
+          "interpretation_success": {
+            "n": 2,
+            "of": 5
+          },
+          "primary_success": {
+            "n": 2,
+            "of": 5
+          },
+          "return_state": {
+            "usable": 5
+          },
+          "usable": {
+            "n": 5,
+            "of": 5
+          }
+        },
+        "full": {
+          "assigned": 4,
+          "assigned_with_capture_issues": {
+            "n": 0,
+            "of": 4
+          },
+          "attributable_capture_issue_counts": {},
+          "decision_correct": {
+            "n": 3,
+            "of": 4
+          },
+          "disputed_rows": {
+            "n": 0,
+            "of": 4
+          },
+          "interpretation_success": {
+            "n": 3,
+            "of": 4
+          },
+          "primary_success": {
+            "n": 3,
+            "of": 4
+          },
+          "return_state": {
+            "usable": 4
+          },
+          "usable": {
+            "n": 4,
+            "of": 4
+          }
+        }
+      },
+      "assigned": 9,
+      "assigned_with_capture_issues": {
+        "n": 0,
+        "of": 9
+      },
+      "attributable_capture_issue_counts": {},
+      "decision_correct": {
+        "n": 5,
+        "of": 9
+      },
+      "disputed_rows": {
+        "n": 0,
+        "of": 9
+      },
+      "interpretation_success": {
+        "n": 5,
+        "of": 9
+      },
+      "primary_success": {
+        "n": 5,
+        "of": 9
+      },
+      "return_state": {
+        "usable": 9
+      },
+      "usable": {
+        "n": 9,
+        "of": 9
+      }
+    },
+    "M4": {
+      "arms": {
+        "current": {
+          "assigned": 4,
+          "assigned_with_capture_issues": {
+            "n": 0,
+            "of": 4
+          },
+          "attributable_capture_issue_counts": {},
+          "decision_correct": {
+            "n": 1,
+            "of": 4
+          },
+          "disputed_rows": {
+            "n": 0,
+            "of": 4
+          },
+          "interpretation_success": {
+            "n": 1,
+            "of": 4
+          },
+          "primary_success": {
+            "n": 1,
+            "of": 4
+          },
+          "return_state": {
+            "usable": 4
+          },
+          "usable": {
+            "n": 4,
+            "of": 4
+          }
+        },
+        "full": {
+          "assigned": 5,
+          "assigned_with_capture_issues": {
+            "n": 0,
+            "of": 5
+          },
+          "attributable_capture_issue_counts": {},
+          "decision_correct": {
+            "n": 5,
+            "of": 5
+          },
+          "disputed_rows": {
+            "n": 0,
+            "of": 5
+          },
+          "interpretation_success": {
+            "n": 5,
+            "of": 5
+          },
+          "primary_success": {
+            "n": 5,
+            "of": 5
+          },
+          "return_state": {
+            "usable": 5
+          },
+          "usable": {
+            "n": 5,
+            "of": 5
+          }
+        }
+      },
+      "assigned": 9,
+      "assigned_with_capture_issues": {
+        "n": 0,
+        "of": 9
+      },
+      "attributable_capture_issue_counts": {},
+      "decision_correct": {
+        "n": 6,
+        "of": 9
+      },
+      "disputed_rows": {
+        "n": 0,
+        "of": 9
+      },
+      "interpretation_success": {
+        "n": 6,
+        "of": 9
+      },
+      "primary_success": {
+        "n": 6,
+        "of": 9
+      },
+      "return_state": {
+        "usable": 9
+      },
+      "usable": {
+        "n": 9,
+        "of": 9
+      }
+    }
+  },
+  "unscorable_reference_numbers": {
+    "RP07": {
+      "South": "zero reference denominator"
+    }
+  },
+  "usable_semantic_judgments": 36
+}

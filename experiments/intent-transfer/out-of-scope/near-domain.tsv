@@ -1,0 +1,201 @@
+oos_test_index	assessment	neighbor	reason
+2	adjacent	calculator	procedure_for_solving
+12	other		
+32	adjacent	calculator	external_problem_reference
+36	other		
+41	other		
+48	other		
+56	other		
+62	other		
+72	other		
+82	other		
+84	adjacent	order_checks	deposit_existing_check
+93	other		
+95	other		
+124	other		
+126	other		
+127	other		
+131	other		
+139	other		
+148	other		
+153	other		
+159	other		
+166	other		
+175	other		
+188	other		
+195	adjacent	order	product_search_with_budget
+207	other		
+211	other		
+215	adjacent	travel_suggestion	optimize_timing_on_price
+216	adjacent	order	product_search_with_specs
+217	adjacent	restaurant_reviews	review_different_kind_of_entity
+220	other		
+223	adjacent	meeting_schedule	work_shift
+224	other		
+234	other		
+235	other		
+241	other		
+247	adjacent	sync_device	disconnect_network
+249	other		
+255	other		
+256	other		
+257	other		
+259	adjacent	tire_change	replace_other_car_part
+266	other		
+275	other		
+281	other		
+291	other		
+293	plausibly_supported	directions	nearby_venue
+294	other		
+296	other		
+297	other		
+301	other		
+303	other		
+310	other		
+313	other		
+322	other		
+323	other		
+327	other		
+331	other		
+349	other		
+353	other		
+356	other		
+359	plausibly_supported	directions	nearby_venue
+361	other		
+362	other		
+368	other		
+370	other		
+379	adjacent	definition	periodic_table_identification
+383	other		
+386	other		
+390	other		
+393	other		
+394	adjacent	restaurant_reviews	review_different_kind_of_entity
+399	other		
+400	other		
+406	other		
+407	other		
+415	other		
+418	other		
+419	other		
+427	other		
+434	other		
+436	other		
+442	other		
+444	other		
+454	other		
+461	adjacent	vaccines	vaccination_site
+473	other		
+478	other		
+486	other		
+487	other		
+491	other		
+494	other		
+495	other		
+496	other		
+497	other		
+504	other		
+508	other		
+512	adjacent	play_music	play_different_media
+514	other		
+532	other		
+535	other		
+557	adjacent	vaccines	vaccine_availability
+559	other		
+560	other		
+563	other		
+572	other		
+573	other		
+579	other		
+580	other		
+589	other		
+590	other		
+592	other		
+597	adjacent	order	purchase_feasibility
+604	other		
+606	other		
+611	other		
+613	other		
+618	other		
+621	other		
+623	other		
+624	other		
+642	other		
+645	other		
+651	other		
+663	other		
+673	plausibly_supported	smart_home	television_playback_control
+675	other		
+677	other		
+678	adjacent	order	compare_retail_prices
+681	other		
+684	other		
+689	other		
+691	plausibly_supported	make_call	call_and_obtain_information
+692	plausibly_supported	uber	book_ride
+699	other		
+712	other		
+719	other		
+731	adjacent	update_playlist	generate_themed_song_list
+732	other		
+738	adjacent	make_call	reject_incoming_call
+739	other		
+746	other		
+753	adjacent	update_playlist	purchase_and_copy_music
+754	other		
+760	other		
+763	other		
+766	other		
+769	other		
+770	other		
+771	other		
+775	other		
+783	plausibly_supported	schedule_meeting	schedule_appointment
+785	other		
+787	other		
+792	other		
+801	other		
+804	other		
+807	adjacent	reminder	recurring_new_content
+813	other		
+820	other		
+821	plausibly_supported	directions	nearby_venue
+823	other		
+824	other		
+830	other		
+832	other		
+833	other		
+845	other		
+848	other		
+868	other		
+873	other		
+879	adjacent	make_call	answer_incoming_call
+880	adjacent	make_call	reject_incoming_call
+883	other		
+886	other		
+891	adjacent	restaurant_reviews	review_different_kind_of_entity
+892	adjacent	restaurant_reviews	review_different_kind_of_entity
+897	other		
+902	other		
+903	other		
+904	other		
+908	plausibly_supported	definition	meaning_of_activity
+909	other		
+910	other		
+923	adjacent	weather	historical_climate_trend
+925	other		
+937	other		
+938	other		
+945	other		
+949	other		
+951	other		
+952	other		
+955	other		
+961	plausibly_supported	smart_home	view_home_camera_feed
+970	adjacent	balance	retail_budget
+974	other		
+979	other		
+983	other		
+984	other		
+985	other		
+991	adjacent	find_phone	locate_other_object

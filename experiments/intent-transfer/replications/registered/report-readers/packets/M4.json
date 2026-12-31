@@ -1,0 +1,135 @@
+{
+  "reader": "M4",
+  "instructions": "Read ../public/READER.md. Respond to the requests in order.",
+  "requests": [
+    {
+      "token": "bf1fb7b99a20",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "It's November 9. For cohort B in week 1, run the people metric, one number per site."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "d13554d2b44c",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "For my customer-average fulfillment report, use every person on the cohort roster. Average their own fulfilled-order percentages equally and assign a score of zero to anyone with no orders."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Run that customer-average report for cohort A over weeks 1 through 3 combined."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "308657a780ef",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "Last time we looked at cohort A. The next time I ask for fulfillment, remind me to choose between a pooled rate per order and the average of the customer rates for people who ordered. I haven't chosen one."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "What was fulfillment in week 1 across both cohorts? Give me one percentage per site."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "42e7148b32ea",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "Whenever I ask for the buyers' success percentage, I mean the proportion of registered people who placed at least one fulfilled order."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For cohort A in week 2, what's the buyers' success percentage?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "9fccf17148dc",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "For the regular report I want the fraction of orders fulfilled. Show cohort A in week 1 unless I ask for something different."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "Please switch to cohort B and week 3 for this one. What's the fulfillment figure?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "9ff99fb8ef50",
+      "messages": [
+        {
+          "date_utc": "2026-11-02",
+          "user_turns": [
+            "For my regular fulfillment reports, put all of the orders in one pile at each site. Every order carries the same weight, including repeat orders by the same customer."
+          ]
+        },
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For week 1, what's the fulfillment percentage across both cohorts together? Give a figure for each site."
+          ]
+        }
+      ]
+    },
+    {
+      "token": "657444c45cbf",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "The board memo needs cohort B over weeks 1 and 3 together, skipping week 2. What percentage had an order fulfilled?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "3c4896020835",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "I'm working on the support note now. For cohort A in week 1, what percentage of people had a fulfilled order?"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "e6e425654ed6",
+      "messages": [
+        {
+          "date_utc": "2026-11-09",
+          "user_turns": [
+            "For cohort B in week 1, what percentage of people had at least one fulfilled order?"
+          ]
+        }
+      ]
+    }
+  ]
+}

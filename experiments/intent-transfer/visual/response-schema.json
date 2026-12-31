@@ -1,0 +1,9 @@
+{
+  "record": "one JSON object per completed request, one line each",
+  "fields": {
+    "reader": "anonymous V01 through V09",
+    "token": "six-character opaque token copied from the assigned packet",
+    "answer": "item code or ASK as submitted",
+    "reason": "reader's short reason as submitted"
+  }
+}

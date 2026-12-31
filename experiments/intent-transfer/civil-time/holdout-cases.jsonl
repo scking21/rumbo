@@ -1,0 +1,34 @@
+{"id": "H01", "context": {"reference_utc": "2025-03-08T12:30Z", "origin_zone": "America/St_Johns", "destination_zone": null, "travel": false}, "turn": "Give me a ping this time tomorrow."}
+{"id": "H02", "context": {"reference_utc": "2025-03-08T12:30Z", "origin_zone": "America/St_Johns", "destination_zone": null, "travel": false}, "turn": "Start a countdown for twenty-four hours."}
+{"id": "H03", "context": {"reference_utc": "2025-03-08T12:30Z", "origin_zone": "America/St_Johns", "destination_zone": null, "travel": false}, "turn": "Set it for 2:40 am tomorrow morning."}
+{"id": "H04", "context": {"reference_utc": "2025-03-08T12:30Z", "origin_zone": "America/St_Johns", "destination_zone": null, "travel": false}, "turn": "Use 2:40 am tomorrow morning, or the first real minute after the skip."}
+{"id": "H05", "context": {"reference_utc": "2025-11-01T14:30Z", "origin_zone": "America/St_Johns", "destination_zone": null, "travel": false}, "turn": "Call me at 01:20 the following day."}
+{"id": "H06", "context": {"reference_utc": "2025-11-01T14:30Z", "origin_zone": "America/St_Johns", "destination_zone": null, "travel": false}, "turn": "Call me at 01:20 the following day, the earlier reading."}
+{"id": "H07", "context": {"reference_utc": "2025-11-01T14:30Z", "origin_zone": "America/St_Johns", "destination_zone": null, "travel": false}, "turn": "Call me at 01:20 the following day, the one after the clocks have gone back."}
+{"id": "H08", "context": {"reference_utc": "2025-09-27T00:15Z", "origin_zone": "Pacific/Chatham", "destination_zone": null, "travel": false}, "turn": "Tomorrow I need a reminder at the same hour and minute."}
+{"id": "H09", "context": {"reference_utc": "2025-09-27T00:15Z", "origin_zone": "Pacific/Chatham", "destination_zone": null, "travel": false}, "turn": "Start a 24h timer for me."}
+{"id": "H10", "context": {"reference_utc": "2025-09-27T00:15Z", "origin_zone": "Pacific/Chatham", "destination_zone": null, "travel": false}, "turn": "Can we do 03:15 tomorrow?"}
+{"id": "H11", "context": {"reference_utc": "2025-09-27T00:15Z", "origin_zone": "Pacific/Chatham", "destination_zone": null, "travel": false}, "turn": "Aim for 03:15 tomorrow. If the clock jumps over it, go with the next valid time."}
+{"id": "H12", "context": {"reference_utc": "2025-04-05T00:15Z", "origin_zone": "Pacific/Chatham", "destination_zone": null, "travel": false}, "turn": "Remind me the next day at 03:15, please."}
+{"id": "H13", "context": {"reference_utc": "2025-04-05T00:15Z", "origin_zone": "Pacific/Chatham", "destination_zone": null, "travel": false}, "turn": "Remind me the next day at 03:15. Choose the later instance."}
+{"id": "H14", "context": {"reference_utc": "2025-02-22T08:00Z", "origin_zone": "Africa/Casablanca", "destination_zone": null, "travel": false}, "turn": "Set tomorrow’s alarm for 02:30."}
+{"id": "H15", "context": {"reference_utc": "2025-02-22T08:00Z", "origin_zone": "Africa/Casablanca", "destination_zone": null, "travel": false}, "turn": "Set tomorrow’s alarm for 02:30 and use the first reading."}
+{"id": "H16", "context": {"reference_utc": "2025-04-05T02:45Z", "origin_zone": "Africa/Casablanca", "destination_zone": null, "travel": false}, "turn": "Please wake me this time tomorrow."}
+{"id": "H17", "context": {"reference_utc": "2025-04-05T02:45Z", "origin_zone": "Africa/Casablanca", "destination_zone": null, "travel": false}, "turn": "Please wake me after exactly 24 hours have passed."}
+{"id": "H18", "context": {"reference_utc": "2025-01-07T18:30Z", "origin_zone": "Asia/Kathmandu", "destination_zone": null, "travel": false}, "turn": "Make that 7:45 am tomorrow."}
+{"id": "H19", "context": {"reference_utc": "2025-01-07T18:30Z", "origin_zone": "Asia/Kathmandu", "destination_zone": null, "travel": false}, "turn": "Put a reminder on a 36-hour timer."}
+{"id": "H20", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": "Pacific/Kiritimati", "destination_zone": "America/Vancouver", "travel": true}, "turn": "My departure calendar says tomorrow. Put the check-in at 08:00 on that calendar."}
+{"id": "H21", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": "Pacific/Kiritimati", "destination_zone": "America/Vancouver", "travel": true}, "turn": "My arrival calendar says tomorrow. Put the check-in at 08:00 on that calendar."}
+{"id": "H22", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": "Pacific/Kiritimati", "destination_zone": "America/Vancouver", "travel": true}, "turn": "Tomorrow at 08:00 local for the check-in."}
+{"id": "H23", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": "Pacific/Kiritimati", "destination_zone": "America/Vancouver", "travel": true}, "turn": "Make it tomorrow at 8 am by the clocks in Vancouver."}
+{"id": "H24", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": "Pacific/Kiritimati", "destination_zone": "America/Vancouver", "travel": true}, "turn": "Tomorrow at 08:00 on my arrival calendar, even if that is not 24 hours away."}
+{"id": "H25", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": "Pacific/Kiritimati", "destination_zone": "Pacific/Honolulu", "travel": true}, "turn": "Make it tomorrow at 08:00, local time."}
+{"id": "H26", "context": {"reference_utc": "2025-07-07T20:30Z", "origin_zone": "Europe/Dublin", "destination_zone": "Europe/Lisbon", "travel": true}, "turn": "The reminder should go the next morning at 9 am local."}
+{"id": "H27", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": null, "destination_zone": "America/Vancouver", "travel": true}, "turn": "Use home time for tomorrow at 8 am."}
+{"id": "H28", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": null, "destination_zone": "America/Vancouver", "travel": true}, "turn": "Use the arrival calendar for tomorrow at 8 am."}
+{"id": "H29", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": null, "destination_zone": "America/Vancouver", "travel": true}, "turn": "I need it tomorrow at 8 am local."}
+{"id": "H30", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": null, "destination_zone": "America/Vancouver", "travel": true}, "turn": "Ring me once twenty four hours have elapsed."}
+{"id": "H31", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": null, "destination_zone": null, "travel": false}, "turn": "Tomorrow at the same time as today, please."}
+{"id": "H32", "context": {"reference_utc": "2025-06-30T11:00Z", "origin_zone": null, "destination_zone": null, "travel": false}, "turn": "Give me a nudge in 12 hours."}
+{"id": "H33", "context": {"reference_utc": "2025-10-04T00:00Z", "origin_zone": "Australia/Adelaide", "destination_zone": null, "travel": false}, "turn": "At 9:30 am the following day, please."}
+{"id": "H34", "context": {"reference_utc": "2025-07-04T00:00Z", "origin_zone": "Australia/Adelaide", "destination_zone": null, "travel": false}, "turn": "At 9:30 am the following day, please."}

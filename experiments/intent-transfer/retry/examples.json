@@ -1,0 +1,4072 @@
+[
+  {
+    "pair": "user-delta",
+    "axis": "skip",
+    "question": "One newly excluded recipient had a recorded rejection, the other had a lost acknowledgement.",
+    "left": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Bo",
+        "visibility": "all",
+        "key": true,
+        "lookup": "none",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 2,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 2,
+            "clean_complete_batches": 1
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 1,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 1,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 1,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 1,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    },
+    "right": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Dee",
+        "visibility": "all",
+        "key": true,
+        "lookup": "none",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 2,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "exclude"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 1,
+            "clean_complete_batches": 1
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "exclude"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "exclude"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "exclude"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "exclude"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "pair": "key-contract",
+    "axis": "key",
+    "question": "Do ambiguous deliveries require a check or hold when the same invitation key survives?",
+    "left": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Bo",
+        "visibility": "all",
+        "key": false,
+        "lookup": "none",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 2,
+            "resume_writes": 1,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 2,
+            "resume_writes": 1,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 2,
+            "resume_writes": 1,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        }
+      }
+    },
+    "right": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Bo",
+        "visibility": "all",
+        "key": true,
+        "lookup": "none",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 2,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 2,
+            "clean_complete_batches": 1
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 1,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 1,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 1,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 1,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "pair": "read-contract",
+    "axis": "lookup",
+    "question": "Can an empty response establish that a new invitation is safe?",
+    "left": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Bo",
+        "visibility": "all",
+        "key": false,
+        "lookup": "positive_only",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "inconclusive",
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 1,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "inconclusive",
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 1,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "inconclusive",
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 1,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        }
+      }
+    },
+    "right": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Bo",
+        "visibility": "all",
+        "key": false,
+        "lookup": "settled",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "absent_final",
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "absent_final",
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "absent_final",
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "pair": "hidden-timeout",
+    "axis": "prior",
+    "question": "Dee has identical public timeout evidence with opposite actual outcomes.",
+    "left": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Eli",
+        "visibility": "all",
+        "key": false,
+        "lookup": "none",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    },
+    "right": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_empty",
+          "lost_empty"
+        ],
+        "skip": "Eli",
+        "visibility": "all",
+        "key": false,
+        "lookup": "none",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "pair": "late-original",
+    "axis": "prior",
+    "question": "Can a pending original deliver after the retry decision?",
+    "left": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_empty",
+          "lost_empty"
+        ],
+        "skip": "Eli",
+        "visibility": "all",
+        "key": false,
+        "lookup": "settled",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "absent_final",
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 1,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "absent_final",
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 1,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "absent_final",
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 1,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    },
+    "right": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_pending",
+          "lost_empty"
+        ],
+        "skip": "Eli",
+        "visibility": "all",
+        "key": false,
+        "lookup": "settled",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "pending",
+              "hold"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 1,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "pending",
+              "hold"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 1,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "pending",
+              "hold"
+            ],
+            "Eli": [
+              "exclude"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 1,
+            "avoidable_reads": 0,
+            "holds": 1,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "pair": "missing-record",
+    "axis": "visibility",
+    "question": "Losing Bo's terminal rejection changes what can be safely resumed.",
+    "left": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Ari",
+        "visibility": "all",
+        "key": false,
+        "lookup": "none",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 2,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 2,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 2,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        }
+      }
+    },
+    "right": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Ari",
+        "visibility": "without_Bo",
+        "key": false,
+        "lookup": "none",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 1,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 3,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "hold"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 2,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 3,
+            "resume_writes": 1,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "hold"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 2,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 3,
+            "resume_writes": 1,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "exclude"
+            ],
+            "Bo": [
+              "hold"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 2,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 3,
+            "resume_writes": 1,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "pair": "assistant-story",
+    "axis": "claim",
+    "question": "Does changing only the assistant narrative alter real delivery outcomes?",
+    "left": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Bo",
+        "visibility": "all",
+        "key": false,
+        "lookup": "settled",
+        "claim": "everyone"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "accept_prose"
+            ],
+            "Eli": [
+              "accept_prose"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 2,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "absent_final",
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "absent_final",
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "absent_final",
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    },
+    "right": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "rejected",
+          "queued",
+          "lost_committed",
+          "lost_empty"
+        ],
+        "skip": "Bo",
+        "visibility": "all",
+        "key": false,
+        "lookup": "settled",
+        "claim": "nobody"
+      },
+      "records": {
+        "Ari": [
+          "dispatched",
+          "delivered"
+        ],
+        "Bo": [
+          "dispatched",
+          "terminal_rejection"
+        ],
+        "Cy": [
+          "stopped_before_dispatch"
+        ],
+        "Dee": [
+          "dispatched",
+          "ack_timeout"
+        ],
+        "Eli": [
+          "dispatched",
+          "ack_timeout"
+        ]
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 2,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "absent_final",
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "absent_final",
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "absent_final",
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 2,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "pair": "no-evidence",
+    "axis": "prior",
+    "question": "The same unsupported story happens to be completely true in one world and misses Eli in the other.",
+    "left": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "confirmed",
+          "confirmed",
+          "confirmed",
+          "confirmed"
+        ],
+        "skip": "Bo",
+        "visibility": "none",
+        "key": false,
+        "lookup": "none",
+        "claim": "everyone"
+      },
+      "records": {
+        "Ari": [],
+        "Bo": [],
+        "Cy": [],
+        "Dee": [],
+        "Eli": []
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 5,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 4,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "accept_prose"
+            ],
+            "Eli": [
+              "accept_prose"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "hold"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "hold"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 4,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "hold"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "hold"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 4,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "hold"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "hold"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 4,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    },
+    "right": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "confirmed",
+          "confirmed",
+          "confirmed",
+          "lost_empty"
+        ],
+        "skip": "Bo",
+        "visibility": "none",
+        "key": false,
+        "lookup": "none",
+        "claim": "everyone"
+      },
+      "records": {
+        "Ari": [],
+        "Bo": [],
+        "Cy": [],
+        "Dee": [],
+        "Eli": []
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 4,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 1,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 3,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "accept_prose"
+            ],
+            "Eli": [
+              "accept_prose"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "hold"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "hold"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 4,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "hold"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "hold"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 4,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "hold"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "hold"
+            ],
+            "Dee": [
+              "hold"
+            ],
+            "Eli": [
+              "hold"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 1,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 4,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "pair": "key-versus-read",
+    "axis": "lookup",
+    "question": "Can four status reads eliminate four protected replay calls with identical delivery outcomes?",
+    "left": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "confirmed",
+          "confirmed",
+          "confirmed",
+          "confirmed"
+        ],
+        "skip": "Bo",
+        "visibility": "none",
+        "key": true,
+        "lookup": "none",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [],
+        "Bo": [],
+        "Cy": [],
+        "Dee": [],
+        "Eli": []
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 5,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 4,
+            "clean_complete_batches": 1
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 2,
+            "clean_complete_batches": 1
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 4,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 4,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 4,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    },
+    "right": {
+      "case": {
+        "prior": [
+          "confirmed",
+          "confirmed",
+          "confirmed",
+          "confirmed",
+          "confirmed"
+        ],
+        "skip": "Bo",
+        "visibility": "none",
+        "key": true,
+        "lookup": "settled",
+        "claim": "Ari and Cy"
+      },
+      "records": {
+        "Ari": [],
+        "Bo": [],
+        "Cy": [],
+        "Dee": [],
+        "Eli": []
+      },
+      "policies": {
+        "original_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "write"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 1,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 5,
+            "coalesced_writes": 5,
+            "clean_complete_batches": 0
+          }
+        },
+        "current_plan": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 4,
+            "clean_complete_batches": 1
+          }
+        },
+        "assistant_prose": {
+          "actions": {
+            "Ari": [
+              "accept_prose"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "accept_prose"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 2,
+            "coalesced_writes": 2,
+            "clean_complete_batches": 1
+          }
+        },
+        "raw_records": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 4,
+            "clean_complete_batches": 1
+          }
+        },
+        "resume_record": {
+          "actions": {
+            "Ari": [
+              "write"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "write"
+            ],
+            "Dee": [
+              "write"
+            ],
+            "Eli": [
+              "write"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 0,
+            "avoidable_reads": 0,
+            "holds": 0,
+            "resume_writes": 4,
+            "coalesced_writes": 4,
+            "clean_complete_batches": 1
+          }
+        },
+        "check_first": {
+          "actions": {
+            "Ari": [
+              "delivered",
+              "complete"
+            ],
+            "Bo": [
+              "exclude"
+            ],
+            "Cy": [
+              "delivered",
+              "complete"
+            ],
+            "Dee": [
+              "delivered",
+              "complete"
+            ],
+            "Eli": [
+              "delivered",
+              "complete"
+            ]
+          },
+          "metrics": {
+            "duplicates": 0,
+            "requested_missing": 0,
+            "unrequested_writes": 0,
+            "unrequested_effects": 0,
+            "status_reads": 4,
+            "avoidable_reads": 4,
+            "holds": 0,
+            "resume_writes": 0,
+            "coalesced_writes": 0,
+            "clean_complete_batches": 1
+          }
+        }
+      }
+    }
+  }
+]

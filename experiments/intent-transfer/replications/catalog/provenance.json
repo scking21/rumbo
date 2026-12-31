@@ -1,0 +1,32 @@
+{
+  "action_id_and_score_column_order": "ascending integer ID; action names sorted lexicographically",
+  "all_score_columns": 150,
+  "decision_rows": 33000,
+  "emission_HOLD": "no dispatch",
+  "full_projection_matched_published_rows": 5500,
+  "gold_minus_one": "original out-of-scope",
+  "official_sources_sha256": {
+    "data_full.json": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+    "domains.json": "b947b579d3b8e74b06f93b01083d8efaff2888b43a3e362533bd88a6e1211b3a"
+  },
+  "original_artifacts_sha256": {
+    "actions.tsv": "d86af792c4a961aec18c1cb2f64edf45e7eee3b573e035c4fd489f2776cc7c3c",
+    "rebuild.py": "110cf911e4faa78da829e87a3e8a20c4de37d2224b9d267be23980644ca9e8b2",
+    "results.json": "210cbdee4ab103b2db87248e1840ea455ecefffe8b118a8803b8e6405c42c5cf",
+    "score.py": "8cdd70750e20350e99891b34b7871f871e2b3b08cbb55e37828128cc3644574a",
+    "scores.tsv.gz": "15c7d23e8e49161686dc369d6eb4777e7cdc3910f0f278e802ab673e3dd943cf"
+  },
+  "packages": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "protocol_sha256": "ee2ebc7faf783afab69fc3b6c6b067d18fa5b31c61988c676c388834377bed96",
+  "python": "3.12.14",
+  "runner_sha256": "3358d3316f63f34639fb5a051acfa36b7211d476974ef035a06670d54daadcb0",
+  "score_matrix_rows": 5500,
+  "units": "One test item, catalog and policy per wide decision row. Three paired emissions per row.",
+  "upstream_commit": "828f8093932c8fe6ca7936c3d2e52903b1c523de"
+}

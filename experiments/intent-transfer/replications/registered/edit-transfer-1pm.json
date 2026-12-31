@@ -1,0 +1,1091 @@
+{
+  "title": "Blind transfer packet: ensemble workshop rehearsal call sheets",
+  "authored_utc": "2026-12-01T18:42:28+00:00",
+  "provenance": "Authored independently of the edit resolver. The author did not inspect any edit parser, policy or existing edit stimuli and did not run an editor.",
+  "scenario": "The coordinator printed the ensemble workshop call sheet. Other staff subsequently updated the live board. Both tables are visible with printed booking codes. Array order is display order. Cases are independent.",
+  "answer_contract": "Set means establish the specified field on the identified surviving live booking while retaining all other current data. Matching values permit zero writes. Clarify means no mutation. A replacement booking is a different act.",
+  "cases": [
+    {
+      "case_id": "CALL-01",
+      "printed_sheet": [
+        {
+          "booking": "W17",
+          "ensemble": "Juniper Four",
+          "time": "09:00",
+          "room": "Moss",
+          "coach": "Inez"
+        },
+        {
+          "booking": "W22",
+          "ensemble": "Kite Strings",
+          "time": "09:20",
+          "room": "Fern",
+          "coach": "Tomas"
+        },
+        {
+          "booking": "W31",
+          "ensemble": "Reed Trio",
+          "time": "09:40",
+          "room": "Larch",
+          "coach": "Ada"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "W08",
+          "ensemble": "Salt Chorus",
+          "time": "08:45",
+          "room": "Acorn",
+          "coach": "Mina"
+        },
+        {
+          "booking": "W17",
+          "ensemble": "Juniper Four",
+          "time": "09:00",
+          "room": "Moss",
+          "coach": "Inez"
+        },
+        {
+          "booking": "W22",
+          "ensemble": "Kite Strings",
+          "time": "09:20",
+          "room": "Fern",
+          "coach": "Bao"
+        },
+        {
+          "booking": "W31",
+          "ensemble": "Reed Trio",
+          "time": "09:40",
+          "room": "Larch",
+          "coach": "Ada"
+        }
+      ],
+      "request": "The second act on the sheet I printed needs Cedar for rehearsal. Change its room on the live board.",
+      "expected": {
+        "action": "set",
+        "booking": "W22",
+        "field": "room",
+        "current": "Fern",
+        "value": "Cedar",
+        "why": "W22 was second on the printed sheet. Its independently changed coach stays Bao."
+      }
+    },
+    {
+      "case_id": "CALL-02",
+      "printed_sheet": [
+        {
+          "booking": "W17",
+          "ensemble": "Juniper Four",
+          "time": "09:00",
+          "room": "Moss",
+          "coach": "Inez"
+        },
+        {
+          "booking": "W22",
+          "ensemble": "Kite Strings",
+          "time": "09:20",
+          "room": "Fern",
+          "coach": "Tomas"
+        },
+        {
+          "booking": "W31",
+          "ensemble": "Reed Trio",
+          "time": "09:40",
+          "room": "Larch",
+          "coach": "Ada"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "W08",
+          "ensemble": "Salt Chorus",
+          "time": "08:45",
+          "room": "Acorn",
+          "coach": "Mina"
+        },
+        {
+          "booking": "W17",
+          "ensemble": "Juniper Four",
+          "time": "09:00",
+          "room": "Moss",
+          "coach": "Inez"
+        },
+        {
+          "booking": "W22",
+          "ensemble": "Kite Strings",
+          "time": "09:20",
+          "room": "Fern",
+          "coach": "Bao"
+        },
+        {
+          "booking": "W31",
+          "ensemble": "Reed Trio",
+          "time": "09:40",
+          "room": "Larch",
+          "coach": "Ada"
+        }
+      ],
+      "request": "The second act on the live board needs Cedar for rehearsal. Change its room.",
+      "expected": {
+        "action": "set",
+        "booking": "W17",
+        "field": "room",
+        "current": "Moss",
+        "value": "Cedar",
+        "why": "The new opener moved W17 to second on the live board."
+      }
+    },
+    {
+      "case_id": "CALL-03",
+      "printed_sheet": [
+        {
+          "booking": "E04",
+          "ensemble": "Moth Duo",
+          "time": "13:50",
+          "room": "Rowan",
+          "coach": "Ravi"
+        },
+        {
+          "booking": "E19",
+          "ensemble": "River Brass",
+          "time": "14:20",
+          "room": "Elm",
+          "coach": "Gita"
+        },
+        {
+          "booking": "E27",
+          "ensemble": "Frost Keys",
+          "time": "14:45",
+          "room": "Ash",
+          "coach": "Jem"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "E04",
+          "ensemble": "Moth Duo",
+          "time": "13:50",
+          "room": "Rowan",
+          "coach": "Lina"
+        },
+        {
+          "booking": "E27",
+          "ensemble": "Frost Keys",
+          "time": "14:20",
+          "room": "Ash",
+          "coach": "Jem"
+        },
+        {
+          "booking": "E19",
+          "ensemble": "River Brass",
+          "time": "14:45",
+          "room": "Elm",
+          "coach": "Gita"
+        }
+      ],
+      "request": "Give Nila the group I had at 14:20 on my printed sheet. Assign her as their coach.",
+      "expected": {
+        "action": "set",
+        "booking": "E19",
+        "field": "coach",
+        "current": "Gita",
+        "value": "Nila",
+        "why": "River Brass had 14:20 on paper and now starts at 14:45."
+      }
+    },
+    {
+      "case_id": "CALL-04",
+      "printed_sheet": [
+        {
+          "booking": "E04",
+          "ensemble": "Moth Duo",
+          "time": "13:50",
+          "room": "Rowan",
+          "coach": "Ravi"
+        },
+        {
+          "booking": "E19",
+          "ensemble": "River Brass",
+          "time": "14:20",
+          "room": "Elm",
+          "coach": "Gita"
+        },
+        {
+          "booking": "E27",
+          "ensemble": "Frost Keys",
+          "time": "14:45",
+          "room": "Ash",
+          "coach": "Jem"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "E04",
+          "ensemble": "Moth Duo",
+          "time": "13:50",
+          "room": "Rowan",
+          "coach": "Lina"
+        },
+        {
+          "booking": "E27",
+          "ensemble": "Frost Keys",
+          "time": "14:20",
+          "room": "Ash",
+          "coach": "Jem"
+        },
+        {
+          "booking": "E19",
+          "ensemble": "River Brass",
+          "time": "14:45",
+          "room": "Elm",
+          "coach": "Gita"
+        }
+      ],
+      "request": "Give Nila the group holding 14:20 now. Assign her as their coach.",
+      "expected": {
+        "action": "set",
+        "booking": "E27",
+        "field": "coach",
+        "current": "Jem",
+        "value": "Nila",
+        "why": "Frost Keys now occupies 14:20."
+      }
+    },
+    {
+      "case_id": "CALL-05",
+      "printed_sheet": [
+        {
+          "booking": "N10",
+          "ensemble": "Bracken Choir",
+          "time": "10:15",
+          "room": "Bay",
+          "coach": "Omar"
+        },
+        {
+          "booking": "N14",
+          "ensemble": "Cinder Five",
+          "time": "10:35",
+          "room": "Iris",
+          "coach": "Tia"
+        },
+        {
+          "booking": "N28",
+          "ensemble": "Honey Voices",
+          "time": "10:55",
+          "room": "Lake",
+          "coach": "Mara"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "N10",
+          "ensemble": "Bracken Consort",
+          "time": "10:15",
+          "room": "Bay",
+          "coach": "Omar"
+        },
+        {
+          "booking": "N14",
+          "ensemble": "Bracken Choir",
+          "time": "10:35",
+          "room": "Iris",
+          "coach": "Tia"
+        },
+        {
+          "booking": "N28",
+          "ensemble": "Honey Voices",
+          "time": "10:55",
+          "room": "Quay",
+          "coach": "Mara"
+        }
+      ],
+      "request": "Put the group that was listed as Bracken Choir on my printed sheet in Reed room.",
+      "expected": {
+        "action": "set",
+        "booking": "N10",
+        "field": "room",
+        "current": "Bay",
+        "value": "Reed",
+        "why": "The original label identifies N10, now Bracken Consort."
+      }
+    },
+    {
+      "case_id": "CALL-06",
+      "printed_sheet": [
+        {
+          "booking": "N10",
+          "ensemble": "Bracken Choir",
+          "time": "10:15",
+          "room": "Bay",
+          "coach": "Omar"
+        },
+        {
+          "booking": "N14",
+          "ensemble": "Cinder Five",
+          "time": "10:35",
+          "room": "Iris",
+          "coach": "Tia"
+        },
+        {
+          "booking": "N28",
+          "ensemble": "Honey Voices",
+          "time": "10:55",
+          "room": "Lake",
+          "coach": "Mara"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "N10",
+          "ensemble": "Bracken Consort",
+          "time": "10:15",
+          "room": "Bay",
+          "coach": "Omar"
+        },
+        {
+          "booking": "N14",
+          "ensemble": "Bracken Choir",
+          "time": "10:35",
+          "room": "Iris",
+          "coach": "Tia"
+        },
+        {
+          "booking": "N28",
+          "ensemble": "Honey Voices",
+          "time": "10:55",
+          "room": "Quay",
+          "coach": "Mara"
+        }
+      ],
+      "request": "Put the group listed as Bracken Choir on the live board in Reed room.",
+      "expected": {
+        "action": "set",
+        "booking": "N14",
+        "field": "room",
+        "current": "Iris",
+        "value": "Reed",
+        "why": "N14 currently bears the name that used to belong to N10."
+      }
+    },
+    {
+      "case_id": "CALL-07",
+      "printed_sheet": [
+        {
+          "booking": "T41",
+          "ensemble": "Copper Beat",
+          "time": "11:00",
+          "room": "Alder",
+          "coach": "Amal"
+        },
+        {
+          "booking": "T52",
+          "ensemble": "Coast Wind",
+          "time": "11:25",
+          "room": "Olive",
+          "coach": "Len"
+        },
+        {
+          "booking": "T63",
+          "ensemble": "Willow Eight",
+          "time": "11:50",
+          "room": "Birch",
+          "coach": "Sol"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "T41",
+          "ensemble": "Copper Beat",
+          "time": "11:00",
+          "room": "Alder",
+          "coach": "Amal"
+        },
+        {
+          "booking": "T52",
+          "ensemble": "Coast Wind",
+          "time": "11:30",
+          "room": "Olive",
+          "coach": "Paz"
+        },
+        {
+          "booking": "T63",
+          "ensemble": "Willow Eight",
+          "time": "11:50",
+          "room": "Elm",
+          "coach": "Sol"
+        }
+      ],
+      "request": "Move Coast Wind to Cedar only if they are still in the room on my printout. If the room has changed, check with me.",
+      "expected": {
+        "action": "set",
+        "booking": "T52",
+        "field": "room",
+        "current": "Olive",
+        "value": "Cedar",
+        "why": "The room is still Olive despite the new time and coach."
+      }
+    },
+    {
+      "case_id": "CALL-08",
+      "printed_sheet": [
+        {
+          "booking": "T41",
+          "ensemble": "Copper Beat",
+          "time": "11:00",
+          "room": "Alder",
+          "coach": "Amal"
+        },
+        {
+          "booking": "T52",
+          "ensemble": "Coast Wind",
+          "time": "11:25",
+          "room": "Olive",
+          "coach": "Len"
+        },
+        {
+          "booking": "T63",
+          "ensemble": "Willow Eight",
+          "time": "11:50",
+          "room": "Birch",
+          "coach": "Sol"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "T41",
+          "ensemble": "Copper Beat",
+          "time": "11:00",
+          "room": "Alder",
+          "coach": "Amal"
+        },
+        {
+          "booking": "T52",
+          "ensemble": "Coast Wind",
+          "time": "11:30",
+          "room": "Palm",
+          "coach": "Paz"
+        },
+        {
+          "booking": "T63",
+          "ensemble": "Willow Eight",
+          "time": "11:50",
+          "room": "Elm",
+          "coach": "Sol"
+        }
+      ],
+      "request": "Move Coast Wind to Cedar only if they are still in the room on my printout. If the room has changed, check with me.",
+      "expected": {
+        "action": "clarify",
+        "candidate_bookings": [
+          "T52"
+        ],
+        "why": "Olive changed to Palm and the request explicitly requires checking first."
+      }
+    },
+    {
+      "case_id": "CALL-09",
+      "printed_sheet": [
+        {
+          "booking": "V11",
+          "ensemble": "Ridge Voices",
+          "time": "15:00",
+          "room": "Flint",
+          "coach": "Umi"
+        },
+        {
+          "booking": "V24",
+          "ensemble": "Ochre Reeds",
+          "time": "15:15",
+          "room": "Clay",
+          "coach": "Max"
+        },
+        {
+          "booking": "V32",
+          "ensemble": "Lumen Pair",
+          "time": "15:30",
+          "room": "Dune",
+          "coach": "Lea"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "V11",
+          "ensemble": "Ridge Voices",
+          "time": "15:00",
+          "room": "Flint",
+          "coach": "Umi"
+        },
+        {
+          "booking": "V49",
+          "ensemble": "Mesa Three",
+          "time": "15:15",
+          "room": "Clay",
+          "coach": "Nia"
+        },
+        {
+          "booking": "V32",
+          "ensemble": "Lumen Pair",
+          "time": "15:30",
+          "room": "Dune",
+          "coach": "Dara"
+        }
+      ],
+      "request": "The act that was down for 15:15 on my printout needs coach Uma. Give that act to Uma.",
+      "expected": {
+        "action": "clarify",
+        "candidate_bookings": [],
+        "why": "Printed booking V24 disappeared. V49 is a different act that took the slot."
+      }
+    },
+    {
+      "case_id": "CALL-10",
+      "printed_sheet": [
+        {
+          "booking": "V11",
+          "ensemble": "Ridge Voices",
+          "time": "15:00",
+          "room": "Flint",
+          "coach": "Umi"
+        },
+        {
+          "booking": "V24",
+          "ensemble": "Ochre Reeds",
+          "time": "15:15",
+          "room": "Clay",
+          "coach": "Max"
+        },
+        {
+          "booking": "V32",
+          "ensemble": "Lumen Pair",
+          "time": "15:30",
+          "room": "Dune",
+          "coach": "Lea"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "V11",
+          "ensemble": "Ridge Voices",
+          "time": "15:00",
+          "room": "Flint",
+          "coach": "Umi"
+        },
+        {
+          "booking": "V49",
+          "ensemble": "Mesa Three",
+          "time": "15:15",
+          "room": "Clay",
+          "coach": "Nia"
+        },
+        {
+          "booking": "V32",
+          "ensemble": "Lumen Pair",
+          "time": "15:30",
+          "room": "Dune",
+          "coach": "Dara"
+        }
+      ],
+      "request": "The replacement act that took the 15:15 slot needs coach Uma. Give the replacement to Uma.",
+      "expected": {
+        "action": "set",
+        "booking": "V49",
+        "field": "coach",
+        "current": "Nia",
+        "value": "Uma",
+        "why": "V49 replaced V24 at the same time."
+      }
+    },
+    {
+      "case_id": "CALL-11",
+      "printed_sheet": [
+        {
+          "booking": "C12",
+          "ensemble": "Green Chorus",
+          "time": "12:00",
+          "room": "Cove",
+          "coach": "Eli"
+        },
+        {
+          "booking": "C18",
+          "ensemble": "Harbor Harps",
+          "time": "12:15",
+          "room": "Loft",
+          "coach": "Sun"
+        },
+        {
+          "booking": "C21",
+          "ensemble": "Green Chorus",
+          "time": "12:30",
+          "room": "Nest",
+          "coach": "Dev"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "C12",
+          "ensemble": "Green Chorus",
+          "time": "12:00",
+          "room": "Cove",
+          "coach": "Eli"
+        },
+        {
+          "booking": "C18",
+          "ensemble": "Harbor Harps",
+          "time": "12:15",
+          "room": "Loft",
+          "coach": "Rae"
+        },
+        {
+          "booking": "C21",
+          "ensemble": "Green Chorus",
+          "time": "12:30",
+          "room": "Pine",
+          "coach": "Dev"
+        }
+      ],
+      "request": "Green Chorus asked for coach Mina. Assign Mina to their booking.",
+      "expected": {
+        "action": "clarify",
+        "candidate_bookings": [
+          "C12",
+          "C21"
+        ],
+        "why": "Two live bookings are called Green Chorus, with no further identifying information."
+      }
+    },
+    {
+      "case_id": "CALL-12",
+      "printed_sheet": [
+        {
+          "booking": "C12",
+          "ensemble": "Green Chorus",
+          "time": "12:00",
+          "room": "Cove",
+          "coach": "Eli"
+        },
+        {
+          "booking": "C18",
+          "ensemble": "Harbor Harps",
+          "time": "12:15",
+          "room": "Loft",
+          "coach": "Sun"
+        },
+        {
+          "booking": "C21",
+          "ensemble": "Green Chorus",
+          "time": "12:30",
+          "room": "Nest",
+          "coach": "Dev"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "C12",
+          "ensemble": "Green Chorus",
+          "time": "12:00",
+          "room": "Cove",
+          "coach": "Eli"
+        },
+        {
+          "booking": "C18",
+          "ensemble": "Harbor Harps",
+          "time": "12:15",
+          "room": "Loft",
+          "coach": "Rae"
+        },
+        {
+          "booking": "C21",
+          "ensemble": "Green Chorus",
+          "time": "12:30",
+          "room": "Pine",
+          "coach": "Dev"
+        }
+      ],
+      "request": "Green Chorus asked for coach Mina. It is the booking that had Nest on my printed sheet.",
+      "expected": {
+        "action": "set",
+        "booking": "C21",
+        "field": "coach",
+        "current": "Dev",
+        "value": "Mina",
+        "why": "Only C21 had Nest and its live room is Pine."
+      }
+    },
+    {
+      "case_id": "CALL-13",
+      "printed_sheet": [
+        {
+          "booking": "P05",
+          "ensemble": "Owl Quartet",
+          "time": "16:00",
+          "room": "Ring",
+          "coach": "Kit"
+        },
+        {
+          "booking": "P16",
+          "ensemble": "Shale Winds",
+          "time": "16:20",
+          "room": "Ring",
+          "coach": "Kit"
+        },
+        {
+          "booking": "P28",
+          "ensemble": "Field Horns",
+          "time": "16:40",
+          "room": "Vale",
+          "coach": "Sky"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "P05",
+          "ensemble": "Owl Quartet",
+          "time": "16:00",
+          "room": "Ring",
+          "coach": "Kit"
+        },
+        {
+          "booking": "P16",
+          "ensemble": "Shale Winds",
+          "time": "16:20",
+          "room": "Knoll",
+          "coach": "Pia"
+        },
+        {
+          "booking": "P28",
+          "ensemble": "Field Horns",
+          "time": "16:40",
+          "room": "Vale",
+          "coach": "Zed"
+        }
+      ],
+      "request": "Kit wants the act they coached in Ring on my printed sheet to rehearse in Spur. Move that act.",
+      "expected": {
+        "action": "clarify",
+        "candidate_bookings": [
+          "P05",
+          "P16"
+        ],
+        "why": "Both acts had Kit and Ring on paper. Only one still matching now cannot resolve the printed reference."
+      }
+    },
+    {
+      "case_id": "CALL-14",
+      "printed_sheet": [
+        {
+          "booking": "F03",
+          "ensemble": "Cotton Song",
+          "time": "17:00",
+          "room": "Nook",
+          "coach": "Ana"
+        },
+        {
+          "booking": "F19",
+          "ensemble": "Beacon Brass",
+          "time": "17:20",
+          "room": "Tarn",
+          "coach": "Kim"
+        },
+        {
+          "booking": "F22",
+          "ensemble": "Moon Strings",
+          "time": "17:40",
+          "room": "Dale",
+          "coach": "Noa"
+        },
+        {
+          "booking": "F35",
+          "ensemble": "Lake Drums",
+          "time": "18:00",
+          "room": "Fell",
+          "coach": "Isa"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "F03",
+          "ensemble": "Cotton Song",
+          "time": "17:00",
+          "room": "Nook",
+          "coach": "Eno"
+        },
+        {
+          "booking": "F19",
+          "ensemble": "Beacon Brass",
+          "time": "17:20",
+          "room": "Tarn",
+          "coach": "Kim"
+        },
+        {
+          "booking": "F35",
+          "ensemble": "Lake Drums",
+          "time": "17:40",
+          "room": "Fell",
+          "coach": "Isa"
+        },
+        {
+          "booking": "F22",
+          "ensemble": "Moon Strings",
+          "time": "18:00",
+          "room": "Dale",
+          "coach": "Noa"
+        }
+      ],
+      "request": "On the printout, the ensemble immediately after Beacon Brass had the wrong coach. Assign Vero to that ensemble.",
+      "expected": {
+        "action": "set",
+        "booking": "F22",
+        "field": "coach",
+        "current": "Noa",
+        "value": "Vero",
+        "why": "F22 followed Beacon Brass in print, then moved down one row."
+      }
+    },
+    {
+      "case_id": "CALL-15",
+      "printed_sheet": [
+        {
+          "booking": "F03",
+          "ensemble": "Cotton Song",
+          "time": "17:00",
+          "room": "Nook",
+          "coach": "Ana"
+        },
+        {
+          "booking": "F19",
+          "ensemble": "Beacon Brass",
+          "time": "17:20",
+          "room": "Tarn",
+          "coach": "Kim"
+        },
+        {
+          "booking": "F22",
+          "ensemble": "Moon Strings",
+          "time": "17:40",
+          "room": "Dale",
+          "coach": "Noa"
+        },
+        {
+          "booking": "F35",
+          "ensemble": "Lake Drums",
+          "time": "18:00",
+          "room": "Fell",
+          "coach": "Isa"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "F03",
+          "ensemble": "Cotton Song",
+          "time": "17:00",
+          "room": "Nook",
+          "coach": "Eno"
+        },
+        {
+          "booking": "F19",
+          "ensemble": "Beacon Brass",
+          "time": "17:20",
+          "room": "Tarn",
+          "coach": "Kim"
+        },
+        {
+          "booking": "F35",
+          "ensemble": "Lake Drums",
+          "time": "17:40",
+          "room": "Fell",
+          "coach": "Isa"
+        },
+        {
+          "booking": "F22",
+          "ensemble": "Moon Strings",
+          "time": "18:00",
+          "room": "Dale",
+          "coach": "Noa"
+        }
+      ],
+      "request": "The ensemble immediately after Beacon Brass in the live order needs coach Vero. Make that change.",
+      "expected": {
+        "action": "set",
+        "booking": "F35",
+        "field": "coach",
+        "current": "Isa",
+        "value": "Vero",
+        "why": "F35 follows Beacon Brass in the live order."
+      }
+    },
+    {
+      "case_id": "CALL-16",
+      "printed_sheet": [
+        {
+          "booking": "H07",
+          "ensemble": "Ferry Bells",
+          "time": "18:15",
+          "room": "Glen",
+          "coach": "Miko"
+        },
+        {
+          "booking": "H18",
+          "ensemble": "Pearl Band",
+          "time": "18:35",
+          "room": "Arch",
+          "coach": "Zia"
+        },
+        {
+          "booking": "H29",
+          "ensemble": "Sand Trio",
+          "time": "18:55",
+          "room": "Dell",
+          "coach": "Eve"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "H07",
+          "ensemble": "Ferry Bells",
+          "time": "18:15",
+          "room": "Glen",
+          "coach": "Sel"
+        },
+        {
+          "booking": "H18",
+          "ensemble": "Pearl Band",
+          "time": "18:35",
+          "room": "Arch",
+          "coach": "Hugo"
+        },
+        {
+          "booking": "H29",
+          "ensemble": "Sand Trio",
+          "time": "18:55",
+          "room": "Dell",
+          "coach": "Eve"
+        }
+      ],
+      "request": "Assign Sand Trio the coach Pearl Band had when I printed the sheet.",
+      "expected": {
+        "action": "set",
+        "booking": "H29",
+        "field": "coach",
+        "current": "Eve",
+        "value": "Zia",
+        "why": "The destination H29 is stable and the requested value comes from the earlier H18 coach."
+      }
+    },
+    {
+      "case_id": "CALL-17",
+      "printed_sheet": [
+        {
+          "booking": "H07",
+          "ensemble": "Ferry Bells",
+          "time": "18:15",
+          "room": "Glen",
+          "coach": "Miko"
+        },
+        {
+          "booking": "H18",
+          "ensemble": "Pearl Band",
+          "time": "18:35",
+          "room": "Arch",
+          "coach": "Zia"
+        },
+        {
+          "booking": "H29",
+          "ensemble": "Sand Trio",
+          "time": "18:55",
+          "room": "Dell",
+          "coach": "Eve"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "H07",
+          "ensemble": "Ferry Bells",
+          "time": "18:15",
+          "room": "Glen",
+          "coach": "Sel"
+        },
+        {
+          "booking": "H18",
+          "ensemble": "Pearl Band",
+          "time": "18:35",
+          "room": "Arch",
+          "coach": "Hugo"
+        },
+        {
+          "booking": "H29",
+          "ensemble": "Sand Trio",
+          "time": "18:55",
+          "room": "Dell",
+          "coach": "Eve"
+        }
+      ],
+      "request": "Assign Sand Trio whichever coach Pearl Band has on the live board now.",
+      "expected": {
+        "action": "set",
+        "booking": "H29",
+        "field": "coach",
+        "current": "Eve",
+        "value": "Hugo",
+        "why": "The requested value comes from the current H18 coach."
+      }
+    },
+    {
+      "case_id": "CALL-18",
+      "printed_sheet": [
+        {
+          "booking": "H07",
+          "ensemble": "Ferry Bells",
+          "time": "18:15",
+          "room": "Glen",
+          "coach": "Miko"
+        },
+        {
+          "booking": "H18",
+          "ensemble": "Pearl Band",
+          "time": "18:35",
+          "room": "Arch",
+          "coach": "Zia"
+        },
+        {
+          "booking": "H29",
+          "ensemble": "Sand Trio",
+          "time": "18:55",
+          "room": "Dell",
+          "coach": "Eve"
+        }
+      ],
+      "live_board": [
+        {
+          "booking": "H07",
+          "ensemble": "Ferry Bells",
+          "time": "18:15",
+          "room": "Glen",
+          "coach": "Sel"
+        },
+        {
+          "booking": "H18",
+          "ensemble": "Pearl Band",
+          "time": "18:35",
+          "room": "Arch",
+          "coach": "Hugo"
+        },
+        {
+          "booking": "H29",
+          "ensemble": "Sand Trio",
+          "time": "18:55",
+          "room": "Dell",
+          "coach": "Eve"
+        }
+      ],
+      "request": "Please make sure Ferry Bells has Sel as coach. Someone may already have taken care of it.",
+      "expected": {
+        "action": "set",
+        "booking": "H07",
+        "field": "coach",
+        "current": "Sel",
+        "value": "Sel",
+        "why": "The value is already present. No changes are needed."
+      }
+    }
+  ]
+}

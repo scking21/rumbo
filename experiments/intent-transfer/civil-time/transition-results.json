@@ -1,0 +1,73 @@
+{
+  "years_inclusive": [
+    1990,
+    2025
+  ],
+  "transitions": 696,
+  "zones": {
+    "Africa/Casablanca": 49,
+    "America/New_York": 72,
+    "America/St_Johns": 72,
+    "America/Vancouver": 72,
+    "Asia/Kathmandu": 0,
+    "Asia/Kolkata": 0,
+    "Australia/Adelaide": 72,
+    "Australia/Lord_Howe": 72,
+    "Europe/Berlin": 72,
+    "Europe/Dublin": 72,
+    "Europe/Lisbon": 70,
+    "Pacific/Chatham": 72,
+    "Pacific/Honolulu": 0,
+    "Pacific/Kiritimati": 1
+  },
+  "delta_minutes": {
+    "-60": 311,
+    "-30": 36,
+    "30": 36,
+    "60": 312,
+    "1440": 1
+  },
+  "probes": {
+    "gap_unspecified": {
+      "cases": 349,
+      "fixed": 0,
+      "zoned_default": 0,
+      "grounded": 349
+    },
+    "gap_resolved": {
+      "cases": 349,
+      "fixed": 0,
+      "zoned_default": 349,
+      "grounded": 349
+    },
+    "elapsed": {
+      "cases": 696,
+      "fixed": 696,
+      "zoned_default": 696,
+      "grounded": 696
+    },
+    "week_before": {
+      "cases": 696,
+      "fixed": 696,
+      "zoned_default": 696,
+      "grounded": 696
+    },
+    "fold_unspecified": {
+      "cases": 347,
+      "fixed": 0,
+      "zoned_default": 0,
+      "grounded": 347
+    },
+    "fold_resolved": {
+      "cases": 347,
+      "fixed": 0,
+      "zoned_default": 347,
+      "grounded": 347
+    }
+  },
+  "exact": {
+    "fixed": 1392,
+    "zoned_default": 2088,
+    "grounded": 2784
+  }
+}

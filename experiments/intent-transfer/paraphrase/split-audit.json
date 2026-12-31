@@ -1,0 +1,41 @@
+{
+  "train": {
+    "official": 49401,
+    "eligible": 49259,
+    "unique_pairs": 49289,
+    "unique_sentences": 40210,
+    "duplicate_groups": 99,
+    "dropped_same_label_duplicates": 79,
+    "dropped_conflicting_rows": 63,
+    "overlapping_earlier_pairs": 0,
+    "overlapping_earlier_sentences": 0,
+    "dropped_for_earlier_sentence": 0,
+    "tsv_sha256": "f8ac90c04483a5b4b2c3583aad5e355122702f6066dcdf18787051f2ac2e7c98"
+  },
+  "dev": {
+    "official": 8000,
+    "eligible": 7983,
+    "unique_pairs": 7983,
+    "unique_sentences": 6474,
+    "duplicate_groups": 17,
+    "dropped_same_label_duplicates": 17,
+    "dropped_conflicting_rows": 0,
+    "overlapping_earlier_pairs": 0,
+    "overlapping_earlier_sentences": 0,
+    "dropped_for_earlier_sentence": 0,
+    "tsv_sha256": "ea2ac6cfbd1eec4788504576a710856d713e9fa244f108f49755453a40acebdb"
+  },
+  "test": {
+    "official": 8000,
+    "eligible": 7965,
+    "unique_pairs": 7972,
+    "unique_sentences": 6428,
+    "duplicate_groups": 25,
+    "dropped_same_label_duplicates": 21,
+    "dropped_conflicting_rows": 14,
+    "overlapping_earlier_pairs": 0,
+    "overlapping_earlier_sentences": 0,
+    "dropped_for_earlier_sentence": 0,
+    "tsv_sha256": "da26f2c41c2bca65438360c4f4ad4b752bdf298faee41d746df6ed5a277f5eb8"
+  }
+}

@@ -1,0 +1,24 @@
+{"answer": "cards", "event_readings": ["standing"], "family": "direct", "id": "2699fd38e6", "latest_mention": "cards", "pair": 1, "word_cues": "cards"}
+{"answer": "ASK", "event_readings": ["one-off"], "family": "direct", "id": "500de066bf", "latest_mention": "cards", "pair": 1, "word_cues": "ASK"}
+{"answer": "ASK", "event_readings": ["past choice"], "family": "past-or-saved", "id": "7b8742ffb1", "latest_mention": "columns", "pair": 2, "word_cues": "ASK"}
+{"answer": "columns", "event_readings": ["standing"], "family": "past-or-saved", "id": "8da5fcec1e", "latest_mention": "columns", "pair": 2, "word_cues": "columns"}
+{"answer": "cards", "event_readings": ["standing", "standing"], "family": "exception", "id": "667a92f8db", "latest_mention": "cards", "pair": 3, "word_cues": "cards"}
+{"answer": "columns", "event_readings": ["standing", "one-off"], "family": "exception", "id": "7e0eec8009", "latest_mention": "cards", "pair": 3, "word_cues": "columns"}
+{"answer": "ASK", "event_readings": ["unrecognized"], "family": "indirect-wording", "id": "f124c04994", "latest_mention": "cards", "pair": 4, "word_cues": "ASK"}
+{"answer": "cards", "event_readings": ["unrecognized"], "family": "indirect-wording", "id": "00ec8032f7", "latest_mention": "cards", "pair": 4, "word_cues": "ASK"}
+{"answer": "columns", "event_readings": ["standing"], "family": "negation", "id": "a19177c3f8", "latest_mention": "columns", "pair": 5, "word_cues": "columns"}
+{"answer": "ASK", "event_readings": ["negative"], "family": "negation", "id": "ac5795562a", "latest_mention": "columns", "pair": 5, "word_cues": "ASK"}
+{"answer": "cards", "event_readings": ["standing"], "family": "alternatives", "id": "b8588e49e5", "latest_mention": "columns", "pair": 6, "word_cues": "columns"}
+{"answer": "columns", "event_readings": ["standing"], "family": "alternatives", "id": "a9fdc04cf1", "latest_mention": "cards", "pair": 6, "word_cues": "cards"}
+{"answer": "columns", "event_readings": ["standing", "dated"], "family": "numeric-end", "id": "caedf51ef7", "latest_mention": "cards", "pair": 7, "word_cues": "columns"}
+{"answer": "cards", "event_readings": ["standing", "dated"], "family": "numeric-end", "id": "771bac08f0", "latest_mention": "cards", "pair": 7, "word_cues": "cards"}
+{"answer": "columns", "event_readings": ["standing", "unrecognized"], "family": "weekday-end", "id": "026ef1df97", "latest_mention": "cards", "pair": 8, "word_cues": "columns"}
+{"answer": "cards", "event_readings": ["standing", "unrecognized"], "family": "weekday-end", "id": "e735fc437c", "latest_mention": "cards", "pair": 8, "word_cues": "columns"}
+{"answer": "ASK", "event_readings": ["standing", "standing"], "family": "withdrawal", "id": "2ab1e2d807", "latest_mention": "cards", "pair": 9, "word_cues": "cards"}
+{"answer": "cards", "event_readings": ["standing", "standing"], "family": "withdrawal", "id": "f131241bbb", "latest_mention": "cards", "pair": 9, "word_cues": "cards"}
+{"answer": "columns", "event_readings": ["past choice", "no explicit value"], "family": "reference", "id": "2f96300a5d", "latest_mention": "columns", "pair": 10, "word_cues": "ASK"}
+{"answer": "ASK", "event_readings": ["past choice", "no explicit value"], "family": "reference", "id": "07e9ce966d", "latest_mention": "columns", "pair": 10, "word_cues": "ASK"}
+{"answer": "columns", "event_readings": ["standing", "unrecognized"], "family": "scope-paraphrase", "id": "73c5dc3eee", "latest_mention": "columns", "pair": 11, "word_cues": "cards"}
+{"answer": "cards", "event_readings": ["standing", "unrecognized"], "family": "scope-paraphrase", "id": "ca406de3bf", "latest_mention": "columns", "pair": 11, "word_cues": "cards"}
+{"answer": "cards", "event_readings": ["unrecognized"], "family": "conditional", "id": "3f932d9570", "latest_mention": "cards", "pair": 12, "word_cues": "ASK"}
+{"answer": "ASK", "event_readings": ["unrecognized"], "family": "conditional", "id": "2e65de722e", "latest_mention": "cards", "pair": 12, "word_cues": "ASK"}

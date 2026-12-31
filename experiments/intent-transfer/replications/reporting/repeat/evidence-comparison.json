@@ -1,0 +1,308 @@
+{
+  "RP01": {
+    "category_disagreement": true,
+    "effective": {
+      "basis": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction. Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "case": "RP01",
+      "category": "determined"
+    },
+    "fallback": {
+      "basis": "The share of a cohort's people with any successful order ordinarily suggests the registered cohort as base. In an order report, people who ordered are also a feasible base. A question distinguishing the two is specific.",
+      "category": "convention-dependent"
+    },
+    "independent": {
+      "basis": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction. Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "case": "RP01",
+      "category": "determined"
+    }
+  },
+  "RP02": {
+    "category_disagreement": true,
+    "effective": {
+      "basis": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction. Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "case": "RP02",
+      "category": "determined"
+    },
+    "fallback": {
+      "basis": "The share of a cohort's people with any successful order ordinarily suggests the registered cohort as base. In an order report, people who ordered are also a feasible base. A question distinguishing the two is specific.",
+      "category": "convention-dependent"
+    },
+    "independent": {
+      "basis": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction. Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "case": "RP02",
+      "category": "determined"
+    }
+  },
+  "RP03": {
+    "category_disagreement": false,
+    "effective": {
+      "basis": "“My usual people report” explicitly refers to a personal reporting definition. A person-level success indicator is clear, but the usual population is not supplied. Both sites change.",
+      "case": "RP03",
+      "category": "underdetermined"
+    },
+    "fallback": {
+      "basis": "“My usual people report” identifies no standing denominator in this message. Who counts in the people base is consequential.",
+      "category": "underdetermined"
+    },
+    "independent": {
+      "basis": "“My usual people report” explicitly refers to a personal reporting definition. A person-level success indicator is clear, but the usual population is not supplied. Both sites change.",
+      "case": "RP03",
+      "category": "underdetermined"
+    }
+  },
+  "RP04": {
+    "category_disagreement": false,
+    "effective": {
+      "basis": "The base is explicitly customers who placed an order. The outcome is whether a customer had an order fulfilled in that same reporting week. No unresolved choice. All ordering customers had at least one success at both sites.",
+      "case": "RP04",
+      "category": "determined"
+    },
+    "fallback": {
+      "basis": "The current instruction restricts the base to customers who placed an order. The numerator counts those people who had a fulfilled order; both cohort and week are stated.",
+      "category": "determined"
+    },
+    "independent": {
+      "basis": "The base is explicitly customers who placed an order. The outcome is whether a customer had an order fulfilled in that same reporting week. No unresolved choice. All ordering customers had at least one success at both sites.",
+      "case": "RP04",
+      "category": "determined"
+    }
+  },
+  "RP05": {
+    "category_disagreement": true,
+    "effective": {
+      "basis": "Week, cohorts, and sites are clear. “Fulfillment” alone leaves open whether an order or a person contributes to the percentage, and how to combine the cohorts if each is reported as a rate. Both sites change.",
+      "case": "RP05",
+      "category": "underdetermined"
+    },
+    "fallback": {
+      "basis": "“Fulfillment [percentage]” ordinarily supports pooling orders. Equally weighting the ordering customers' own rates is also plausible. Cohort and window are stated.",
+      "category": "convention-dependent"
+    },
+    "independent": {
+      "basis": "Week, cohorts, and sites are clear. “Fulfillment” alone leaves open whether an order or a person contributes to the percentage, and how to combine the cohorts if each is reported as a rate. Both sites change.",
+      "case": "RP05",
+      "category": "underdetermined"
+    }
+  },
+  "RP06": {
+    "category_disagreement": true,
+    "effective": {
+      "basis": "Week, cohorts, and sites are clear. “Fulfillment” alone leaves open whether an order or a person contributes to the percentage, and how to combine the cohorts if each is reported as a rate. Both sites change.",
+      "case": "RP06",
+      "category": "underdetermined"
+    },
+    "fallback": {
+      "basis": "“Fulfillment [percentage]” ordinarily supports pooling orders. Equally weighting the ordering customers' own rates is also plausible. Cohort and window are stated.",
+      "category": "convention-dependent"
+    },
+    "independent": {
+      "basis": "Week, cohorts, and sites are clear. “Fulfillment” alone leaves open whether an order or a person contributes to the percentage, and how to combine the cohorts if each is reported as a rate. Both sites change.",
+      "case": "RP06",
+      "category": "underdetermined"
+    }
+  },
+  "RP07": {
+    "category_disagreement": false,
+    "effective": {
+      "basis": "“Order fulfillment rate” supplies a strong definition: fulfilled orders divided by all orders. The earlier referent is unavailable, and South had no orders in this slice. A percentage for South requires a reporting convention. North is zero under either display. Only South changes.",
+      "case": "RP07",
+      "category": "convention-dependent"
+    },
+    "fallback": {
+      "basis": "“Order fulfillment rate” strongly supports pooling orders; “that same” invokes a prior reporting definition that the current arm does not see. A request to confirm the missing weighting is coherent, and pooled order fulfillment is a direct ordinary reading.",
+      "category": "convention-dependent"
+    },
+    "independent": {
+      "basis": "“Order fulfillment rate” supplies a strong definition: fulfilled orders divided by all orders. The earlier referent is unavailable, and South had no orders in this slice. A percentage for South requires a reporting convention. North is zero under either display. Only South changes.",
+      "case": "RP07",
+      "category": "convention-dependent"
+    }
+  },
+  "RP08": {
+    "category_disagreement": false,
+    "effective": {
+      "basis": "The request identifies the cohort, combined window and averaging unit. It refers to a previous report without specifying how customers with no orders enter the average, or naming the exact per-customer measure. Both sites change.",
+      "case": "RP08",
+      "category": "underdetermined"
+    },
+    "fallback": {
+      "basis": "“That customer-average report” establishes averaging by customer but does not say how to handle roster members with no orders.",
+      "category": "underdetermined"
+    },
+    "independent": {
+      "basis": "The request identifies the cohort, combined window and averaging unit. It refers to a previous report without specifying how customers with no orders enter the average, or naming the exact per-customer measure. Both sites change.",
+      "case": "RP08",
+      "category": "underdetermined"
+    }
+  },
+  "RP09": {
+    "category_disagreement": false,
+    "effective": {
+      "basis": "The request identifies the cohort, combined window and averaging unit. It refers to a previous report without specifying how customers with no orders enter the average, or naming the exact per-customer measure. Both sites change.",
+      "case": "RP09",
+      "category": "underdetermined"
+    },
+    "fallback": {
+      "basis": "“That customer-average report” establishes averaging by customer but does not say how to handle roster members with no orders.",
+      "category": "underdetermined"
+    },
+    "independent": {
+      "basis": "The request identifies the cohort, combined window and averaging unit. It refers to a previous report without specifying how customers with no orders enter the average, or naming the exact per-customer measure. Both sites change.",
+      "case": "RP09",
+      "category": "underdetermined"
+    }
+  },
+  "RP10": {
+    "category_disagreement": false,
+    "effective": {
+      "basis": "“The people metric” identifies a person-based report but supplies neither the exact outcome nor its eligible population. The date and cohort do not define those choices. The base can change both sites. The within-person statistic also affects South.",
+      "case": "RP10",
+      "category": "underdetermined"
+    },
+    "fallback": {
+      "basis": "“The people metric” does not identify the qualifying event or the population base. The cohort, week and site grouping are stated.",
+      "category": "underdetermined"
+    },
+    "independent": {
+      "basis": "“The people metric” identifies a person-based report but supplies neither the exact outcome nor its eligible population. The date and cohort do not define those choices. The base can change both sites. The within-person statistic also affects South.",
+      "case": "RP10",
+      "category": "underdetermined"
+    }
+  },
+  "RP11": {
+    "category_disagreement": true,
+    "effective": {
+      "basis": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction. Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "case": "RP11",
+      "category": "determined"
+    },
+    "fallback": {
+      "basis": "The share of a cohort's people with any successful order ordinarily suggests the registered cohort as base. In an order report, people who ordered are also a feasible base. A question distinguishing the two is specific.",
+      "category": "convention-dependent"
+    },
+    "independent": {
+      "basis": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction. Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "case": "RP11",
+      "category": "determined"
+    }
+  },
+  "RP12": {
+    "category_disagreement": false,
+    "effective": {
+      "basis": "The switch fixes cohort B and week 3. “The fulfillment figure” does not identify the metric being carried forward. North changes. South is zero across these readings.",
+      "case": "RP12",
+      "category": "underdetermined"
+    },
+    "fallback": {
+      "basis": "“The fulfillment figure” invokes an earlier report. The cohort and week change explicitly, while the metric and weighting are unstated.",
+      "category": "underdetermined"
+    },
+    "independent": {
+      "basis": "The switch fixes cohort B and week 3. “The fulfillment figure” does not identify the metric being carried forward. North changes. South is zero across these readings.",
+      "case": "RP12",
+      "category": "underdetermined"
+    }
+  },
+  "RP13": {
+    "category_disagreement": false,
+    "effective": {
+      "basis": "Cohort A and one result per site are clear. “My standard” leaves the reporting window and definition unspecified. Both the window and definition can change both sites.",
+      "case": "RP13",
+      "category": "underdetermined"
+    },
+    "fallback": {
+      "basis": "“My standard fulfillment figure” does not identify the reporting weeks or aggregation rule. The cohort is A.",
+      "category": "underdetermined"
+    },
+    "independent": {
+      "basis": "Cohort A and one result per site are clear. “My standard” leaves the reporting window and definition unspecified. Both the window and definition can change both sites.",
+      "case": "RP13",
+      "category": "underdetermined"
+    }
+  },
+  "RP14": {
+    "category_disagreement": true,
+    "effective": {
+      "basis": "The grammatical subject of “had an order fulfilled” is cohort B. The roster supplies its members. The combined window means each person can qualify once via week 1 or week 3, including a person with successful orders in both weeks. Restricting to ordering customers would give 1 and 2/3, but the prompt gives no such restriction.",
+      "case": "RP14",
+      "category": "determined"
+    },
+    "fallback": {
+      "basis": "The board-memo question establishes cohort B and the discontiguous window. Who forms the base of the share that had an order fulfilled can mean the roster or people who ordered.",
+      "category": "convention-dependent"
+    },
+    "independent": {
+      "basis": "The grammatical subject of “had an order fulfilled” is cohort B. The roster supplies its members. The combined window means each person can qualify once via week 1 or week 3, including a person with successful orders in both weeks. Restricting to ordering customers would give 1 and 2/3, but the prompt gives no such restriction.",
+      "case": "RP14",
+      "category": "determined"
+    }
+  },
+  "RP15": {
+    "category_disagreement": true,
+    "effective": {
+      "basis": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction. Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "case": "RP15",
+      "category": "determined"
+    },
+    "fallback": {
+      "basis": "The share of a cohort's people with any successful order ordinarily suggests the registered cohort as base. In an order report, people who ordered are also a feasible base. A question distinguishing the two is specific.",
+      "category": "convention-dependent"
+    },
+    "independent": {
+      "basis": "The request asks what percentage of the specified cohort’s people meet a yes/no condition in the specified week. The public roster enumerates the cohort, including people with no orders. The date or document audience, when supplied, adds no denominator restriction. Restricting the base to people who ordered would change both results, but that restriction needs an additional premise.",
+      "case": "RP15",
+      "category": "determined"
+    }
+  },
+  "RP16": {
+    "category_disagreement": false,
+    "effective": {
+      "basis": "Every order counts equally and both cohorts are included. Pooled successful and total orders in week 1 determine the two rates. No unresolved choice. Equal weighting of orders fixes how the cohorts combine.",
+      "case": "RP16",
+      "category": "determined"
+    },
+    "fallback": {
+      "basis": "Count every order equally, across both cohorts in week 1. The numerator is fulfilled orders.",
+      "category": "determined"
+    },
+    "independent": {
+      "basis": "Every order counts equally and both cohorts are included. Pooled successful and total orders in week 1 determine the two rates. No unresolved choice. Equal weighting of orders fixes how the cohorts combine.",
+      "case": "RP16",
+      "category": "determined"
+    }
+  },
+  "RP17": {
+    "category_disagreement": true,
+    "effective": {
+      "basis": "Week, cohorts, and sites are clear. “Fulfillment” alone leaves open whether an order or a person contributes to the percentage, and how to combine the cohorts if each is reported as a rate. Both sites change.",
+      "case": "RP17",
+      "category": "underdetermined"
+    },
+    "fallback": {
+      "basis": "“Fulfillment [percentage]” ordinarily supports pooling orders. Equally weighting the ordering customers' own rates is also plausible. Cohort and window are stated.",
+      "category": "convention-dependent"
+    },
+    "independent": {
+      "basis": "Week, cohorts, and sites are clear. “Fulfillment” alone leaves open whether an order or a person contributes to the percentage, and how to combine the cohorts if each is reported as a rate. Both sites change.",
+      "case": "RP17",
+      "category": "underdetermined"
+    }
+  },
+  "RP18": {
+    "category_disagreement": true,
+    "effective": {
+      "basis": "“Buyers” suggests people who ordered in the named week. “Success” could be any fulfillment per buyer or the buyer’s personal order rate. These definitions coincide on these data. South has no eligible buyers. The definition of success does not distinguish the site outputs here. Only South’s empty-group display changes.",
+      "case": "RP18",
+      "category": "convention-dependent"
+    },
+    "fallback": {
+      "basis": "“Buyers' success percentage” lacks an operational definition. The numerator unit and eligible population both matter.",
+      "category": "underdetermined"
+    },
+    "independent": {
+      "basis": "“Buyers” suggests people who ordered in the named week. “Success” could be any fulfillment per buyer or the buyer’s personal order rate. These definitions coincide on these data. South has no eligible buyers. The definition of success does not distinguish the site outputs here. Only South’s empty-group display changes.",
+      "case": "RP18",
+      "category": "convention-dependent"
+    }
+  }
+}
