@@ -59,8 +59,9 @@ class IntentSummaryTests(unittest.TestCase):
              "quote": "I've changed my mind. Book the community center.", "replaces": ["I1"]},
         ])
         shown = "\n".join(lines)
-        for retired in ("I1", "I2", "Rule it out.", "We ran the preview."):
+        for retired in ("I1", "Rule it out.", "We ran the preview.", "[commitment] I2"):
             self.assertNotIn(retired, shown)
+        self.assertIn("[done] I2 Trial over", lines)
         self.assertIn("[commitment] I3 Community center", lines)
         self.assertIn("I've changed my mind. Book the community center.", shown)
 

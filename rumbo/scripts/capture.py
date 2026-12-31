@@ -591,6 +591,39 @@ ANSWER_WORDS = 12
 ASSENT = _lazy(r"^(?:yes|yep|yeah|ok(?:ay)?|sure|agreed|approved|confirmed)\b", re.I)
 
 
+# What the user reports as done in the world: nothing in the files shows it, so a later session cannot know it.
+_DONE_ACT = (r"(?:bought|booked|ordered|paid(?! attention)|registered(?! that\b)|signed(?! (?:in|out|up)\b)|submitted|cancell?ed|reserved|"
+             r"hired|mailed|emailed|called(?! (?:it|this|that|them)\b)|sent(?! (?:you|me|it back|from)\b)|told(?! (?:you|users)\b)|filed|"
+             r"published|deployed|merged|released|shipped|launched(?! into\b)|delivered|uploaded|transferred|handed in|created|"
+             r"finished(?! \w+ing\b)|closed|renewed|moved(?= .* to\b)|picked up|applied for|agreed (?:with|on)|met with|spoke (?:to|with)|"
+             r"talked to|got(?= the\b| (?:a|an|our|my) (?:permit|grant|loan|licen[sc]e|visa|quote|refund|answer|reply|offer)\b))")
+_DONE_STATE = (r"(?:done|finished|complete[d]?|approved|signed|paid|settled|booked|live|online|merged|shipped|sent|ordered|bought|written|"
+               r"printed|uploaded|published|deployed|submitted|registered|renewed|delivered|arrived|confirmed|in place|closed)")
+# After the act stands what it was done to ("Booked the hut"); "Booked seats are grey" describes a kind of thing.
+_ITS_OBJECT = r"(?=\s+(?:the|a|an|my|our|his|her|their|it|them|him|for|to|with|on|\d|(?-i:[A-Z])[\w.-]*)\b|\s*[,.!;]|\s*$)"
+_ENDS = (r"(?=\s*[,.;!]|\s*$| (?:since|now|yesterday|today|last|and)\b| this (?:morning|week)\b| on \w+day\b)")
+_NAMED = r"(?!(?:it|that|this|these|those|what|which|when|once|if|until|after|before|nothing|everything|i|we|you|there|here)\b)(?:the |my |our )?"
+PROGRESS = _lazy(r"^(?:(?:ok(?:ay)?|good(?: news)?|great|fine|yes|so|and|also|update|news|by the way|btw)\s*[,.:!]?\s+){0,2}(?:"
+                 r"(?:i|we)(?:'ve| have)?\s+(?:just |already |now |finally )*(?:set up|" + _DONE_ACT + r")\b"
+                 r"|(?:just |already |now |finally )*" + _DONE_ACT + _ITS_OBJECT +
+                 r"|" + _NAMED + r"(?!test\b|build\b)[\w.'-]+(?: [\w.'-]+){0,4}? (?:(?:is|are|has|have|was|were)(?: been)? (?:now |all |already |finally )?)?"
+                 + _DONE_STATE + _ENDS +
+                 r"|" + _NAMED + r"[\w.'-]+(?: [\w.'-]+){0,2}? (?:has |have |just |already ){0,2}(?:came (?:through|back)|signed off|said yes|agreed|"
+                 r"accepted|(?:approved|confirmed|sent|delivered|signed|fixed|finished|paid|booked|ordered)(?= (?:the|a|an|our|my|for)\b)))", re.I)
+# "Once it is done", "not yet", "tell me when": no report. Nor is what the user wants, or how the program behaves.
+NO_REPORT = _lazy(r"\?|\b(?:not|never|until|unless|if|when|once|almost|should|will|would|must|can|cannot|could|twice|empty|blank|wrong|broken|"
+                  r"but|fails?|error|crash\w*|nothing|mess|same|impression|hint|feeling|idea|like you said|as you|says?|shows?|want|add|write|make|mark|"
+                  r"only after|as soon as|by (?:mon|tues|wednes|thurs|fri|satur|sun)day)\b|n't\b", re.I)
+
+
+def _progress(sentence):
+    """A step of the work that the user reports as done, or None."""
+    words = EMPHASIS.sub("", sentence).strip()
+    if 2 <= len(words.split()) <= 30 and PROGRESS.match(words) and not NO_REPORT.search(words):
+        return "progress", "done"
+    return None
+
+
 def _is_a_decision(quote):
     """Whether the quote of an objective is one sentence that sets a limit and names no goal: an agent may take
     "We never write to the CSV" as the words for its goal, and that still has to reach the items. "Let's book the
@@ -650,7 +683,7 @@ def candidates(prompt, record, R, dismissed=(), asked=None):
     for sentence, listed, ruled in rows:
         if len(sentence) > 400:
             continue
-        kind_status = classify_row(sentence, listed, ruled) or _lifted(sentence, record)
+        kind_status = classify_row(sentence, listed, ruled) or _lifted(sentence, record) or _progress(sentence)
         if not kind_status:
             continue
         quote = R._fold(sentence)
@@ -1213,14 +1246,19 @@ def _carry_over(store, record, R, session_id):
     digest = session_digest(session_id)
     rows = [row for row in store["proposals"] if row.get("state") == "pending" and row.get("quote")
             and row.get("session") != digest and not row.get("carried")
-            and row.get("status") != "authorized" and row.get("kind") != "goal"
+            and row.get("status") != "authorized" and row.get("kind") != "goal" and not ORDER_NOW.match(row["quote"])
             and not _work_scope(row["quote"]) and not THIS_SESSION.search(row["quote"])]
     # Said in two sessions: the later one.
     rows = list({answer_fingerprint(row["quote"], row.get("answers"), R): row for row in rows}.values())
     rows = sorted(rows, key=lambda row: row["at"])[-MAX_CARRIED:]
     for row in rows:
-        row.update(session=digest, carried=True)
+        row.update(said_in=row.get("session"), session=digest, carried=True)
     return rows
+
+
+# "Start with the domain: suggest three names.", "Go ahead": an order for the session it was said in.
+ORDER_NOW = _lazy(r"^(?:(?:ok(?:ay)?|yes|great|fine|good|please|now|then|just|let'?s)[,.]?\s+)*(?:start (?:with|by|on)|begin (?:with|by)|go ahead|"
+                  r"go on|do (?:it|that|this|the)|carry on|continue|proceed|next)\b(?!.*\b(?:always|every|from now on|each)\b)", re.I)
 
 
 LEFT_OPEN = "rumbo: this message leaves open what you asked: %s. Go on with your suggested answer as a stated assumption."
@@ -1599,6 +1637,7 @@ def cmd_add(args, R):
             save_store(args.record, store)
         except OSError:
             pass
+        _heard_before(args.record, rows, items, R)
     for row, item in zip(rows, items):
         line = "RECORDED %s [%s] %s" % (item["id"], item["status"], item["text"])
         if item.get("scope"):
@@ -1614,6 +1653,29 @@ def cmd_add(args, R):
         if ruled_out:
             print(ruled_out % (args.record, item["id"]))
     return 0
+
+
+def _heard_before(path, rows, items, R):
+    """The prompt hook read a proposal's words in the user's own message. When that was in an earlier session, the Stop
+    gate cannot find them in this one's, so they are entered with the quotes that earlier sessions verified."""
+    ids = {item["id"]: row for row, item in zip(rows, items) if row.get("carried")}
+    if not ids:
+        return
+    try:
+        record = R.load_record(path)
+        ledger = R._read_ledger(path)
+        if ledger is None:
+            return
+        for index, item in enumerate(record["items"]):
+            row = ids.get(item["id"])
+            if row is None or item["quote"] != row["quote"]:
+                continue
+            place = "items[%d].quote" % index
+            for key in R._fingerprints(record, place) + (R._words_key(record, place),):
+                ledger.setdefault(key, {"session": row.get("said_in") or "", "seen": row["at"][:10]})
+        R._write_ledger(path, ledger)
+    except Exception:
+        return
 
 
 def _ruled_out(item, R):

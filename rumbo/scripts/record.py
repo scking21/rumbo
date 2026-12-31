@@ -5576,6 +5576,7 @@ ASK_NOTE = ("rumbo: ask the user only what only they can settle: a conflict betw
 ASK_AGAIN = ("rumbo: as before, ask the user only what only they can settle, and when they decide something, bring the record "
              "and the files you wrote in line with it without asking first.")
 STANDS = "Listed earlier in this session, unchanged and still valid: %s."
+MAX_DONE_SHOWN = 8
 FULL_AGAIN = 8  # prompts after which the record is listed again
 COMPACT_NOTE = ("After context compaction, check each decision against its recorded wording and any later user correction.")
 PRE_WRITE_INTRO = ("rumbo: before this write, the decision record still has open problems. "
@@ -8192,6 +8193,10 @@ def cmd_show(args):
     if not _says_the_same(record["objective"]["text"], record["objective"]["quote"]):
         quotes.append(("Recorded objective quote", record["objective"]["quote"]))
 
+    # What the user closed or reported as done, as far as it fits: the latest, after all that is in force.
+    done = [] if background else [(item["id"], "[done] %s %s" % (
+        item["id"] if re.fullmatch(r"[\w.-]+", item["id"]) else _display_json(item["id"]), _summary_field(item["text"])))
+        for item in items if item["status"] == "done" and item["id"] not in replaced][-MAX_DONE_SHOWN:]
     text = "\n".join(lines)
     marker, listed, count = (None, set(), 0) if background or empty or record.get("outcomes") else _context_rows(payload, args)
     stands = ""
@@ -8209,7 +8214,13 @@ def cmd_show(args):
             quotes = [(label, quote) for label, quote in quotes
                       if any(label == "Recorded quote " + labels[line] for group in status_groups for line in group
                              if _row_mark(args.record, line) not in listed)]
+    done = [line for _id, line in done if _row_mark(args.record, line) not in listed]
     limit = max(0, args.max_chars) if args.max_chars is not None else None
+    if done and (limit is None or len(text) + sum(len(line) + 1 for line in done) <= (
+            FIRST_SHOW_CHARS if limit == SHOW_CHARS and _starts_context(payload, args.record) else limit)):
+        lines += done
+        every_row += done
+        text = "\n".join(lines)
     if limit == SHOW_CHARS and len(text) > limit and (
             _starts_context(payload, args.record) or marker and count == 0 and os.path.exists(marker)):
         limit = FIRST_SHOW_CHARS
