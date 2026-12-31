@@ -282,7 +282,10 @@ MAYBE_SETTLED = _lazy_pattern(
     r"everything|every (?:file|page|time|one|line)|each (?:file|page|line|one)|from now on|for now|another (?:day|time)|not (?:now|yet)|"
     r"by hand|instead of|rather than|(?:is|are) out|no \w+(?:,|\.|$)|i (?:always|never|prefer|hate|like|want|need|edit|run|read)|"
     r"that'?s how i|my (?:users?|team|boss|editor|terminal|client|readers?)|so (?:it|they|nothing|keep|please)|in (?:english|german|french|spanish|dutch|italian|portuguese|swedish|polish)|"
-    r"without|avoid|stick (?:to|with)|make sure|keep (?:it|them|the|everything))\b", re.IGNORECASE)
+    r"without|avoid|stick (?:to|with)|make sure|keep (?:it|them|the|everything)"
+    # A correction of the agent's work: "you keep adding emojis", "I told you, British spelling", "again with the bullets".
+    r"|(?:you|it) keeps? \w+ing|i (?:told|asked) you(?! about)|(?:as|like) i said|again with|next time (?!we|i|you're)|stop \w+ing|"
+    r"(?:too|way) (?:long|much|many|wordy|formal|verbose|complicated)|i don'?t (?:like|want|need|read)|fine,? but|good,? but)\b", re.IGNORECASE)
 NUDGE_MAYBE = ("The user just wrote: %s. If that holds for later work too (a rule, a limit, an option turned down, something "
                "put off), a later session will not know it: start one now, with each such sentence of theirs as the quote, "
                "one per line (see the commitments skill). If it is only about this step, go on without one:")
@@ -7868,7 +7871,7 @@ def _said_so_far(prompt, session_id):
                  if len(sentence) <= 300 and "?" not in sentence and FACTS.search(sentence)][:3]
         maybe = [] if asked else (facts, ) if facts else quotes or [
             sentence for sentence, _listed, _ruled in _capture().typed_rows(prompt, sys.modules[__name__])
-            if "?" not in sentence and MAYBE_SETTLED.search(sentence)][:3]
+            if "?" not in sentence and (MAYBE_SETTLED.search(sentence) or _capture().HABIT.search(sentence))][:3]
         with _open_marker(path, "w") as handle:
             # asked: 1 on a hint, 2 for facts, 3 for facts a second time.
             handle.write("%d %d %d" % (before + len(quotes), messages, 3 if asked == 2 else asked or (

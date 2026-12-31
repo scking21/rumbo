@@ -318,6 +318,38 @@ def _work_clause(text):
 
 LEAD_IN = _lazy(r"^(?:oh,? )?(?:and |plus,? )?also,? (?=\S)"
                 r"|^(?:no,? )?(?:i )?(?:disagree|don'?t agree|do not agree)[,;:] (?=\S)|^no, (?=(?:keep|use|leave|go with|make) (?!your\b|sure\b|going\b))|^(?:neither(?: of (?:those|them))?|wrong|not that one), (?=\S)|^and (?=\S)", re.I)  # "Also never deploy on Fridays."
+# House style said as a fact: "I use plain functions with assert", "Tests live next to the code in this repo". The user
+# tells how they always do it, mostly in answer to work that did it another way.
+_HABIT = (r"(?:use|write|name|put|keep(?! \w+ing)|call|prefer|format|spell|sort|end|commit|indent|quote|cite|number|label|group|"
+          r"document|test|wrap|capitali[sz]e|abbreviate|link|log|store|round|read)")
+_OURS = r"in (?:this|our|my) (?:project|repo(?:sitory)?|code ?base|code|team|company|house|files|docs?|decks?|notes?|reports?|tests?|scripts?)"
+_TROUBLED = (r"(?:fail\w*|broke\w*|lost|down|missing|slow|wrong|empty|stuck|gone|late|dead|crash\w*|error(?:s|ed)? (?:out|when)|bug\w*|twice|"
+             r"yesterday|today|already|now|still|every day|there (?:is|are|was|were)|was|were|did|got|had|\w+ing (?:to|that|when)|i think|maybe|"
+             r"probably|about (?:\d|half|a)\w*|(?:minutes?|hours?|gigabytes?|gb|mb))")
+_NOT_A_HABIT = (r"(?!(?:it|that|this|these|those|the|a|an|to|them|him|her|you|both|one|two|three|four|five|six|about|around|from|for|on|at|"
+                r"over|half|\d+)\b)")
+# How things are laid out: "are one line", "start with", "go at the top", "live next to". "Our reports are late" is news.
+_LAID_OUT = (r"(?:(?:is|are) (?:always |all )?(?:in(?! the\b| a\b)|a|an|one|written|named|sorted|plain|singular|plural|short|lower ?case|upper ?case|(?-i:[A-Z]{3,}))\b"
+             r"|(?:have|has|get|gets) (?:a|an|one|no|two|three|their)\b|(?:start|end|open|close|begin)s? with\b"
+             r"|(?:go|goe|live|sit|stay|come)s? (?:in|at the|under|next to|beside|before|after|first|last|with)\b|uses? (?!it\b|the\b)\w+"
+             r"|follows? \w+|returns? (?:early|a|an)\b)")
+# A bare habit may be news ("We log in with Google"). It is proposed when it answers the agent's work: "You used feet,
+# I write in meters". Alone it is only quoted for the agent to judge.
+HABIT = _lazy(r"^(?![^?]*\b" + _TROUBLED + r"\b)(?:[^?]{0,120}[,:;]\s+|for [\w -]{3,30} )?(?:we|i) (?:always |usually |normally |only )?" + _HABIT +
+              r" " + _NOT_A_HABIT + r"(?:my |our )?\S+ \S+", re.I)
+ANSWERS_WORK = _lazy(r"\byou (?:used|put|wrote|made|added|did|have|forgot|keep|left|called|named|started|gave)\b|\bagain\b|^(?:no|not|too|way too|wrong)\b", re.I)
+HOUSE = _lazy(
+    r"^(?![^?]*\b" + _TROUBLED + r"\b)(?:"
+    r"(?:we|i) (?:always |usually |normally )?(?:put|keep|name|call|start|end|write|format|leave|spell) (?:my|our|all|each|every|the|it) (?!up |off |down )[\w -]{2,30}? "
+    r"(?:in|at|under|with|after|before|as|by|next to|on|without|out)\b"
+    r"|i (?:don'?t|do not) (?:like|want|use|read) (?!(?:it|that|this|these|those|the|to|you|them|how|what|your|any\w*|help)\b)\w+"
+    r"|(?:we|i) (?:don'?t|do not|never) " + _HABIT + r" " + _NOT_A_HABIT + r"\w+"
+    r"|i like (?:my|our|all) [\w -]{2,30}? (?!(?:better|best|most)\b)\w+"
+    r"|(?:all )?(?:my|our) (?:[\w-]+ ){0,2}[\w-]*[a-z]s (?:always |all )?" + _LAID_OUT +
+    r"|(?:and |but )?" + _OURS + r",? (?!it |i |what |we )[\w -]{2,40}? " + _LAID_OUT +
+    r"|(?:the |all |every )?[\w-]+(?: [\w-]+){0,2} (?:always |all )?" + _LAID_OUT +
+    r"[^?]{0,80}\b(?:" + _OURS + r"|(?<!from )(?<!over )(?<!out )(?<!in )(?<!right )here)\W*$"
+    r")", re.I)
 COMPLAINT = _lazy(r"^(?:you (?:assumed|are|were|did|didn'?t|have|hallucinat|ignored|failed|drifted|need to do a "
                        r"better)|stop being|why)\b", re.I)
 SCOPE = _lazy(r"\b(?:for (?:this|the) [\w -]{2,30}? only|for (?:this|the) (?:workshop|project|release|session|"
@@ -392,6 +424,8 @@ def classify(sentence):
         return "constraint", "commitment"
     if len(s.split()) <= 4 and re.search(r"\bonly\b", s, re.I) and not REPORT.match(s):
         return "constraint", "commitment"
+    if len(s) <= 240 and (HOUSE.search(s) or HABIT.search(s) and ANSWERS_WORK.search(s)):
+        return "rule", "commitment"
     return None
 
 
@@ -1216,7 +1250,7 @@ def _unsure(prompt, record, R, rows):
     out = []
     for sentence, _listed, _ruled in typed_rows(prompt, R):
         words = R._fold(sentence)
-        if "?" not in sentence and len(sentence) <= 300 and R.MAYBE_SETTLED.search(sentence) and not classify(sentence) \
+        if "?" not in sentence and len(sentence) <= 300 and (R.MAYBE_SETTLED.search(sentence) or HABIT.search(sentence)) and not classify(sentence) \
                 and not COMPLAINT.match(sentence) and not any(words in quote or quote in words for quote in held):
             out.append(sentence)
     return out[:2]
@@ -1407,7 +1441,7 @@ def picked_lines(record, transcript, R):
         kind = (classify(whole) or ("",))[0]
         if "\n" in whole.strip() or len(whole) > 400 or kind == "goal" or R._fold(opening) in R._fold(whole) \
                 or R._fold(whole) in R._fold(opening) or not (
-                    _is_a_decision(whole) or R.MAYBE_SETTLED.search(whole) or R.FACTS.search(whole)):
+                    classify(whole) or R.MAYBE_SETTLED.search(whole) or R.FACTS.search(whole)):
             return None
         return dict(record, objective=dict(record["objective"], quote=opening), items=[
             _picked(part, number) for number, part in enumerate(_fact_parts(whole.strip(), R), 1)])

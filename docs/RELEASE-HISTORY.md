@@ -17,6 +17,7 @@ Use the [component table](../README.md#components-and-release-status) to identif
 
 ### 2026-12
 
+- 2026-12-31 · [0.3.114 · Corrections that last](UPDATE-2026-12-31-corrections-that-last.md)
 - 2026-12-31 · [0.3.113 · One change, every file](UPDATE-2026-12-31-one-change-every-file.md)
 - 2026-12-31 · [0.3.112 · Where were we](UPDATE-2026-12-31-where-were-we.md)
 - 2026-12-30 · [0.3.111 · Rumbo says it once](UPDATE-2026-12-30-say-it-once.md)

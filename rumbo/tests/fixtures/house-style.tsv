@@ -1,0 +1,114 @@
+1	The docstrings are one line in this project.
+1	And no type hints please, they make it hard to read for me.
+1	Good, but you used unittest style asserts in your head again: I use plain functions with assert, in test_dates.py.
+1	We write our commit messages in the imperative here.
+1	I like my functions short, twenty lines at most.
+1	In this repo tests live next to the code.
+1	You keep adding emojis, stop that.
+1	I told you, British spelling.
+1	Next time ask before you rename a file.
+1	I prefer tabs.
+1	We name branches after the ticket.
+1	My summaries are three sentences, not a page.
+1	Tables are fine but I want the source in the last column.
+1	Again with the bullet points, I read prose better.
+1	Error messages start with a lowercase letter in our code.
+1	Please stop explaining what the code does, I can read it.
+1	I don't like abbreviations in variable names.
+1	All our dates are ISO.
+1	We put config in pyproject.toml, not in separate files.
+1	For citations I use author and year.
+0	I use a Mac.
+0	The tests are failing in this project.
+0	We use the printer on the second floor.
+0	I like it.
+0	I like the second one better.
+0	Again, thanks for the help.
+0	In this project there are 40 files.
+0	You keep a list of the files, right?
+0	I told you about the outage yesterday.
+0	We write to disk twice, is that a bug?
+0	Next time we meet I'll show you.
+0	I prefer to think about it first.
+0	I read the docs already.
+0	The function is called twice in this project.
+0	My summaries got lost.
+0	I use it every day.
+0	All our servers are down.
+0	We put it in the wrong folder.
+0	The error message is too long to paste.
+0	We call the API from the worker.
+0	Is the docstring in this file right?
+0	I want to understand how the parser works.
+1	We test with pytest around here.
+1	Our reports open with the conclusion.
+1	Constants go at the top of the file in our scripts.
+1	I number my figures by chapter.
+1	Folder names are singular in this repo.
+1	Our CSV files have a header row.
+1	We round prices to the nearest euro.
+1	I don't use semicolons in JavaScript.
+1	Ugh, another table. I want sentences.
+1	That's three paragraphs again, I asked for one.
+1	Way too formal, these are my friends.
+1	We spell it "e-mail" with the hyphen.
+1	Our functions return early instead of nesting.
+1	I write dates day first.
+1	Slides have one idea each in our decks.
+1	The log lines are JSON in this project.
+1	I don't want jokes in the docs.
+1	You keep changing the file names, leave those alone.
+1	We keep the changelog by hand.
+1	My emails end with just my first name.
+0	We tested it on Friday.
+0	Our reports are late.
+0	The build is green in this repo.
+0	I number three among the winners.
+0	Our CSV files are huge.
+0	We store about 40 gigabytes.
+0	I don't see the button.
+0	The table is empty here.
+0	I write from the train.
+0	We keep getting the same mail.
+0	My emails go to spam.
+0	The parser is easy to follow in this file.
+0	I don't have access yet.
+0	Our scripts run on a laptop.
+0	We use about half of it.
+0	The link in our docs is dead.
+0	I call it a day.
+0	We start on Monday.
+0	Our tests take ten minutes.
+0	I leave for the airport at six.
+0	There are three ways to do this here.
+0	We return to the first idea.
+1	We indent with two spaces.
+1	I read on my phone, so I don't want wide tables.
+1	Our headings are sentence case.
+1	Migrations live in db/changes in this project.
+1	I don't like exclamation marks.
+1	We label issues by area.
+1	My recipes start with the shopping list.
+1	Quotes get a page number in my notes.
+1	You put the summary last again, it goes first.
+1	We log in UTC.
+1	In our docs a warning is a plain paragraph.
+1	I sort imports by hand.
+1	Too many headings, it reads like a manual.
+1	Our API returns snake case.
+1	I write my own commit messages.
+0	We log in with Google.
+0	Our headings look odd on my phone.
+0	I don't need anything else.
+0	My recipes are in the kitchen.
+0	We name the baby next week.
+0	The data has a gap in this file.
+0	I store my bike in the shed.
+0	We commit to a date next month.
+0	I read somewhere that it works.
+0	Our team has a meeting at four.
+0	We test drive the car on Sunday.
+0	My phone has a cracked screen.
+0	I end up doing it myself.
+0	The house has a garden.
+0	We link up after lunch.
